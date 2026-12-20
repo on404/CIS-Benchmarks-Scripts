@@ -1,0 +1,198 @@
+{
+  "document_title": "CIS ExtremeNetworks SLX-OS-20.X.X Benchmark v1.0.1",
+  "document_version": "1.0.1",
+  "recommendations": [
+    {
+      "Number": "1.1",
+      "Level": "L1",
+      "Title": "Ensure the system is on a supported Network Operating System (Manual)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "Extreme Networks releases software releases periodically to close defects, upgrade\nsecurity postures, and close security vulnerabilities. Customers are expected to be\nutilizing a supported software release.",
+      "Rationale": "Having up to date software is important for the security of your environment. Software\ndefects, bugs, and vulnerabilities are patched in new software releases. Failing to\nupdate can result in a compromise to your network.",
+      "Audit": "Enter the following command\nconfig#show version | in SLX-OS.*:\nThis command should display the following with the current version running on the\ndevice\ndevice# show version | in SLX-OS.*:SLX-OS Operating System Version: 20.1.1",
+      "Remediation": "Update to the latest stable release"
+    },
+    {
+      "Number": "1.2",
+      "Level": "L1",
+      "Title": "Configure Host Name (Automated)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "Extreme Networks switches ship with a default host name. The host-name property\nshould be set up to be unique name on the management network. This enables the\nswitch to be resolved with a unique FQDN.",
+      "Rationale": "Assigning a unique hostname allows you to pinpoint what device you are looking for in\nlogs and prevents confusion when a security incident happens.",
+      "Audit": "config#show system | in Unit.*:",
+      "Remediation": "SLX#config terminal\nSLX(config)#switch-attributes host-name new_switch\nSLX(config)#end"
+    },
+    {
+      "Number": "1.3",
+      "Level": "L1",
+      "Title": "Ensure that the Default Chassis Name is changed (Manual)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "It is incredibly important to change default ID's to ensure that they are not easily\ncompromised from an attacker.",
+      "Rationale": "The default name of the chassis is the product model. This should be changed",
+      "Audit": "SLX#show chassis | in Chassis.*Name:",
+      "Remediation": "SLX#config terminal\nSLX(config)#switch-attributes chassis-name new_switch\nSLX(config)#end"
+    },
+    {
+      "Number": "2.1.1",
+      "Level": "L1",
+      "Title": "Login Banner (Automated)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "An approved use notification, in the form of a Login Banner, should be displayed before\ngranting access to the switch. Such a banner ensures that the privacy and security\nnotification verbiage used is consistent with applicable federal laws, Executive Orders,\ndirectives, policies, regulations, standards, and guidance.",
+      "Rationale": "",
+      "Audit": "SLX# show running-config | in banner",
+      "Remediation": "SLX(config)# banner login “Please do not disturb the setup on this switch”"
+    },
+    {
+      "Number": "2.2.1",
+      "Level": "L1",
+      "Title": "Change default username and password (Manual)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "Extreme switches have a default username and password. These need to be changed\nfrom their default values.",
+      "Rationale": "Changing the default username and password is critical for maintaining the security of\nany system. Here’s why it’s important:\n• Prevent Unauthorized Access: Default credentials are well-known to attackers,\nmaking it easy for them to gain access to systems that use default usernames\nand passwords. Changing these credentials significantly reduces this risk.\n• Improve Security Posture: Customized usernames and strong, unique passwords\nadd an additional layer of security, making it harder for attackers to guess or\nbrute-force their way into your system.\n• Compliance: Many security standards and regulations require changing default\ncredentials as a basic security measure. Adhering to these requirements helps in\nachieving compliance and avoiding potential penalties.\n• Reduce Attack Surface: Using default credentials increases the attack surface of\nyour system. By changing them, you reduce the number of potential entry points\nfor attackers.\n• Protection of Sensitive Data: Default credentials can expose sensitive data to\nunauthorized users. Changing them ensures that only authorized personnel have\naccess to important information.\nBy updating default usernames and passwords, you enhance your system’s security,\nprotect sensitive data, and comply with regulatory standards, ultimately maintaining a\nsafer and more secure environment.",
+      "Audit": "SLX# show running-config | in username.*password\nSample output:\nSLX# show running-config | in username.*password\nusername admin password\n6$mAog0c./JxVGu1zy$6wFogQmek0KOEgTav.0DVKXz1vRodc1UCAbipYft/DWnT5R6/Y3qpq7V3J\nHlhRNVtwguLgXnzdtBDKPKaXbBg/ encryption-level 10 role admin desc\nAdministrator\nusername user password\n$6$mAog0c./JxVGu1zy$6wFogQmek0KOEgTav.0DVKXz1vRodc1UCAbipYft/DWnT5R6/Y3qpq7V3\nJHlhRNVtwguLgXnzdtBDKPKaXbBg/ encryption-level 10 role user desc User\nSLX#",
+      "Remediation": "password_digest = ^username.admin.(*).encryption-level"
+    },
+    {
+      "Number": "2.2.2",
+      "Level": "L1",
+      "Title": "Ensure Password complexity is configured (Automated)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "It is prudent to use a minimum length to 14 characters. Maximum length should be as\nlong as possible based on system constraints",
+      "Rationale": "Password composition or complexity requirements are often used to increase the\nstrength of a user-created password of a given length. For example, a complex\npassword would need some number of characters from all three of the following\ncategories: • Uppercase characters • Lowercase characters • Non-alphabetic characters\nsuch as numbers or special characters like <*&(^%$>!: While there is no standard for\npassword composition in use today, it is very common for these requirements to vary\nfrom system to system (e.g., system one allows special characters, but system two\ndoes not). Using a radius system to manage logins will decrease the need to have\nactual passwords and username on the device. Generally, it is recommended to have 1\nemergency account on the device with the password stored in a secure location to use\nin case of loss of communication with the Radius servers.\nThis password should be changed after every use.",
+      "Audit": "SLX#show running-config | in password",
+      "Remediation": "SLX(config)# password-attributes min-length 8\nSLX(config)# password-attributes max-retry 4\nSLX(config)# password-attributes character-restriction upper 1\nSLX(config)# password-attributes character-restriction lower 2\nSLX(config)# password-attributes character-restriction numeric 1\nSLX(config)# password-attributes character-restriction special-char 1",
+      "References": "1. https://www.cisecurity.org/insights/white-papers/cis-password-policy-guide"
+    },
+    {
+      "Number": "2.3.1",
+      "Level": "L1",
+      "Title": "Ensure system is running TLS 1.2 or later (Manual)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "Ensuring secure data transmission is crucial in our digital age. TLS 1.2 stands out by\noffering advanced encryption algorithms, improved key exchange mechanisms, and\nenhanced protection against known vulnerabilities. This level of security ensures the\nprivacy and integrity of sensitive information transmitted over the internet. As a result,\nmost modern browsers and services now mandate the use of TLS 1.2 or higher for\nsecure connections.",
+      "Rationale": "Using TLS 1.2 or higher is crucial for ensuring secure and reliable communication over\nthe internet. Here’s why it’s so important:\n• Enhanced Security: TLS 1.2 and higher versions incorporate stronger encryption\nalgorithms and improved cryptographic techniques, making it much harder for\nattackers to intercept and decipher data.\n• Protection Against Vulnerabilities: Older versions like TLS 1.0 and TLS 1.1 have\nknown vulnerabilities that can be exploited by attackers. TLS 1.2 and higher\nprovide better defenses against these threats, ensuring that data remains secure\nduring transmission.\n• Compliance with Standards: Many regulatory frameworks and security standards\nnow require the use of TLS 1.2 or higher. Adopting these versions helps\norganizations stay compliant and avoid potential legal and financial penalties.\n• Interoperability with Modern Systems: Most modern browsers, servers, and\napplications require TLS 1.2 or higher to establish secure connections. Using\noutdated protocols can lead to compatibility issues and interrupted service.\n• Improved Performance: Newer versions of TLS offer optimizations that can\nenhance performance, providing faster and more efficient secure connections.\nOverall, migrating to TLS 1.2 or higher is essential for maintaining robust security,\nensuring regulatory compliance, and achieving seamless interoperability with\ncontemporary technology.",
+      "Audit": "SLX# show running-config management-security\nSample Output\nSLX# show running-config management-security\nmanagement-security\n ssl-profile server\n  tls min-version 1.2\n !\n ssl-profile client\n  tls min-version 1.2\n !\n!",
+      "Remediation": ""
+    },
+    {
+      "Number": "2.4.1",
+      "Level": "L1",
+      "Title": "Ensure multiple NTP servers are configured (Automated)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "NTP servers ensure that the system maintains the correct time to prevent drift and\ndelays. If an adversary gains access to an NTP server it is more difficult to cause issues\nif there are multiple servers configured on the device",
+      "Rationale": "Using multiple Network Time Protocol (NTP) servers is vital for maintaining accurate\nand reliable time synchronization across systems. Here’s why having multiple NTP\nservers is important:\n• Redundancy: If one NTP server fails or becomes unreachable, having additional\nservers ensures that time synchronization can continue without interruption.\n• Accuracy: Multiple NTP servers provide a more accurate and reliable time by\naveraging the time received from various sources, reducing the impact of any\nsingle incorrect or misleading time source.\n• Load Balancing: Distributing the time synchronization load across multiple\nservers prevents any single server from being overwhelmed, leading to more\nstable and reliable timekeeping.\n• Fault Tolerance: In case of network issues or server maintenance, multiple NTP\nservers provide fault tolerance, ensuring that time synchronization remains\nconsistent and accurate.\n• Diverse Sources: Using NTP servers from different geographic locations or\nnetworks helps mitigate the risk of localized issues affecting the accuracy and\nreliability of time synchronization.\nOverall, leveraging multiple NTP servers helps ensure accurate, reliable, and resilient\ntime synchronization, which is essential for the smooth operation of many systems and\napplications.",
+      "Audit": "SLX# show running-config | in ntp.server\nSample output:\nntp server 192.168.0.10 source-interface-type management source-interface-\nnumber 0",
+      "Remediation": "SLX(config)# ntp server 192.168.0.10 source-interface-type management source-\ninterface-number 0"
+    },
+    {
+      "Number": "2.4.2",
+      "Level": "L1",
+      "Title": "Enable NTP Server Authentication (Automated)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "The switch should be synchronized with NTP server with authentication turned on.\nAuthenticating to the NTP servers prevent an adversary from spoofing the NTP address\nand establishing connection.",
+      "Rationale": "NTP server authentication is essential for ensuring the accuracy and security of time\nsynchronization across networks. Here’s why it should be done:\n• Preventing Spoofing: Without authentication, malicious actors can send false\ntime information to your systems, leading to incorrect time synchronization.\nAuthentication ensures that the time data comes from a legitimate source.\n• Ensuring Data Integrity: Authentication verifies that the time data has not been\ntampered with during transmission. This maintains the integrity of the time\ninformation being synchronized across your network.\n• Maintaining Network Security: Accurate time synchronization is critical for many\nsecurity protocols, such as Kerberos. Authentication helps maintain the accuracy\nof time, which in turn supports the overall security of your network.\n• Compliance: Many regulatory frameworks require secure time synchronization.\nUsing authenticated NTP servers helps meet these compliance requirements by\nensuring that time data is accurate and trustworthy.\n• Troubleshooting and Forensics: Accurate time stamps are essential for\ntroubleshooting and forensic analysis in case of security incidents. Authentication\nensures that these time stamps are reliable and precise.\nBy implementing NTP server authentication, you enhance the reliability, accuracy, and\nsecurity of time synchronization in your network, supporting both operational efficiency\nand regulatory compliance.",
+      "Audit": "SLX# show running-config | in ntp.authenticate",
+      "Remediation": "Configure the NTP Server configuration and authentication\nSLX(config)# ntp authenticate"
+    },
+    {
+      "Number": "2.5.1",
+      "Level": "L1",
+      "Title": "Syslog Server Configuration (Automated)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "Switches should have a syslog server configuration to enable the syslog logging activity\nto function.",
+      "Rationale": "The syslog logging function plays a crucial role in maintaining the security and efficiency\nof a system by centralizing log data from various sources. Here’s why it’s important:\n• Security Monitoring: Syslog helps detect security breaches and suspicious\nactivities by providing real-time alerts and historical data for analysis.\n• Troubleshooting: It aids in diagnosing issues by logging errors and unusual\nsystem behavior, allowing for quick identification and resolution of problems.\n• Compliance: Many industries require strict adherence to regulations that\nmandate the logging of specific events. Syslog ensures that these requirements\nare met.\n• Centralized Management: It consolidates logs from multiple devices into a single\nlocation, simplifying the monitoring and management of a network.\n• Audit Trails: Syslog maintains detailed records of system and user activities,\nwhich are essential for audits and forensic investigations.\nOverall, syslog is a foundational tool for maintaining system integrity, ensuring security,\nand complying with regulatory requirements.",
+      "Audit": "SLX# show running-config | in logging.*syslog-facility\nSample Output:\nlogging syslog-server 192.168.0.10 use-vrf mgmt-vrf source-interface\nmanagement 0",
+      "Remediation": "SLX(config)# logging syslog-server 192.168.0.10 use-vrf mgmt-vrf source-\ninterface management 0"
+    },
+    {
+      "Number": "2.5.2",
+      "Level": "L1",
+      "Title": "Syslog Facility Configuration (Automated)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "Switches should have a syslog server configuration to enable the syslog logging activity\nto function.",
+      "Rationale": "Configuring the syslog facility correctly is vital for effective log management and system\nsecurity. Here are some reasons why it's important:\n• Efficient Log Categorization: By properly configuring syslog facilities, logs from\ndifferent sources (e.g., applications, system processes, security events) can be\ncategorized and stored separately. This makes it easier to locate and analyze\nspecific logs.\n• Enhanced Security Monitoring: Proper facility configuration ensures that security-\nrelated events are logged to the appropriate facility, making it simpler to monitor\nand respond to potential threats.\n• Simplified Troubleshooting: When logs are organized by facility, troubleshooting\nbecomes more efficient. You can quickly identify and address issues by focusing\non the relevant log entries.\n• Compliance and Audit Readiness: Accurate facility configuration helps meet\nregulatory and compliance requirements by ensuring that critical events are\nlogged correctly and are easily accessible for audits.\n• Resource Management: Configuring facilities helps manage storage and\nprocessing resources efficiently by preventing unnecessary or redundant logging,\nensuring that only important data is captured.\nBy configuring syslog facilities properly, you can improve log management, security,\nand system performance, ultimately leading to a more robust and secure IT\nenvironment.",
+      "Audit": "SLX# show running-config | in logging.*syslog-server\nSample Output:\nlogging syslog-facility local LOG_LOCAL7",
+      "Remediation": "SLX(config)# logging syslog-facility local LOG_LOCAL7"
+    },
+    {
+      "Number": "2.5.3",
+      "Level": "L1",
+      "Title": "Syslog Audit Class Configuration (Automated)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "A syslog audit class is a categorization mechanism used in logging systems to classify\nand group different types of audit events. This allows administrators to define what\nspecific events or activities should be logged.",
+      "Rationale": "Syslog audit classes are essential for maintaining a comprehensive and organized\nlogging system. Here's why they're important:\n• Targeted Logging: Audit classes allow you to specify which types of events to\nlog. This ensures that only relevant information is captured, reducing\nunnecessary clutter and making the logs more manageable.\n• Improved Security: By configuring audit classes, you can focus on logging\nsecurity-related events such as login attempts, permission changes, and access\nto sensitive data. This makes it easier to detect and respond to potential security\nthreats.\n• Compliance: Many regulations require detailed logs of specific activities.\nConfiguring audit classes helps ensure that all necessary events are recorded,\nmaking it easier to meet compliance requirements.\n• Efficient Troubleshooting: When audit classes are properly configured, it\nbecomes easier to pinpoint issues by analyzing logs related to specific system\ncomponents or activities. This speeds up the troubleshooting process.\n• Resource Optimization: Audit classes help manage logging resources by\nensuring that only pertinent events are logged. This prevents excessive use of\nstorage and processing power, maintaining system performance.\nBy effectively utilizing syslog audit classes, you can enhance security monitoring,\nsimplify compliance, and optimize system resources.",
+      "Audit": "SLX# show running-config | in logging.*auditlog.[SECURITY|CONFIG|FIRMWARE]\nSample Output:\nlogging auditlog class SECURITY\nlogging auditlog class CONFIGURATION\nlogging auditlog class FIRMWARE",
+      "Remediation": "SLX(config)# logging auditlog class SECURITY\nSLX(config)# logging auditlog class CONFIGURATION\nSLX(config)# logging auditlog class FIRMWARE"
+    },
+    {
+      "Number": "2.6.1",
+      "Level": "L1",
+      "Title": "Enable Local Login Authentication (Automated)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "Enabling local login authentication in AAA (Authentication, Authorization, and\nAccounting) allows a system to authenticate users using a local database instead of\nrelying on an external server like RADIUS or TACACS+. Here’s how it works:\n• Local User Database: The system uses its own local database to store\nusernames and passwords.\n• Authentication Process: When a user attempts to log in, the system checks the\nlocal database for the credentials.\n• Fallback Option: It can be used as a fallback method if the external\nauthentication server is unavailable.\nThis setup is useful as a backup method to ensure users can still authenticate even if\nthe external server is down.",
+      "Rationale": "Enabling local login with AAA (Authentication, Authorization, and Accounting) provides\nseveral key benefits:\n• Redundancy and Reliability: In scenarios where the external authentication\nservers (like RADIUS or TACACS+) are unavailable due to network issues or\nmaintenance, local login serves as a reliable fallback method. This ensures\ncontinuous access for users.\n• Simplified Configuration: For smaller networks or environments with a limited\nnumber of users, using a local database can simplify the configuration and\nmanagement of authentication processes.\n• Immediate Access Control: Local login allows for immediate adjustments to user\naccess, such as quickly adding or removing users, without needing to interact\nwith external authentication servers.\n• Testing and Troubleshooting: Local login is useful for testing and troubleshooting\nthe AAA configuration. It allows administrators to verify that the system's\nauthentication mechanisms are working properly without relying on external\nfactors.\n• Enhanced Security: By keeping a local user database, you can secure critical\naccounts that must always have access, even if external systems are\ncompromised or offline. This is particularly important for emergency situations or\nmaintenance activities.\nUsing local login with AAA ensures that you have a robust, flexible, and reliable\nauthentication mechanism that enhances overall system security and availability.",
+      "Audit": "SLX# show running-config | in aaa.authentication.*login.local\nSample Output:\naaa authentication login local",
+      "Remediation": "SLX(config)# aaa authentication login local"
+    },
+    {
+      "Number": "2.6.2",
+      "Level": "L1",
+      "Title": "Enable Accounting (Automated)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "AAA accounting, a crucial component of the AAA framework, stands for Authentication,\nAuthorization, and Accounting. Here's a breakdown of what AAA accounting entails:\n• Tracking User Activities: AAA accounting monitors and records user activities on\na network, such as login attempts, resource access, and changes to system\nconfigurations.\n• Usage Auditing: It helps in auditing the usage of network resources by keeping\ndetailed logs of user interactions with the system, which can be vital for both\nsecurity and performance analysis.\n• Resource Management: By tracking resource utilization, AAA accounting aids in\nmanaging network resources efficiently, ensuring that users are billed or charged\naccurately for the resources they consume.\n• Compliance and Reporting: It supports compliance with regulatory requirements\nby maintaining detailed records of user actions, which can be used for reporting\nand auditing purposes.\n• Troubleshooting and Diagnostics: Detailed logs generated by AAA accounting\nassist in troubleshooting network issues and diagnosing problems by providing a\nhistorical record of user activities and system events.\nIn essence, AAA accounting ensures that all user actions are tracked and recorded,\nwhich is essential for maintaining security, compliance, and efficient resource\nmanagement in a network environment.",
+      "Rationale": "Using accounting in AAA (Authentication, Authorization, and Accounting) is essential for\nseveral reasons:\n• Security and Monitoring: Accounting provides detailed logs of user activities,\nwhich are crucial for monitoring and detecting unauthorized access or unusual\nbehavior. This enhances overall network security.\n• Compliance: Many regulatory frameworks require organizations to maintain\ndetailed records of user activities. Accounting helps meet these compliance\nrequirements by providing a comprehensive log of interactions and transactions.\n• Troubleshooting and Auditing: Detailed accounting logs are invaluable for\ntroubleshooting network issues and performing audits. They provide a historical\nrecord of user activities and system events, making it easier to diagnose\nproblems and ensure accountability.\n• Performance Analysis: Accounting data can be used to analyze the performance\nof the network and identify areas for improvement. It helps in understanding how\nresources are being used and where potential bottlenecks might occur.\nBy implementing accounting within the AAA framework, organizations can enhance\nsecurity, comply with regulations, manage resources more effectively, and ensure\naccurate billing and performance analysis.",
+      "Audit": "SLX# show running-config | in aaa.accounting\nSample Output:\naaa accounting exec default start-stop none\naaa accounting commands default start-stop none\naaa authorization command none",
+      "Remediation": "SLX(config)# aaa authentication login local\nSLX(config)# aaa accounting exec default start-stop none\nSLX(config)# aaa accounting commands default start-stop none\nSLX(config)# aaa authorization command none"
+    },
+    {
+      "Number": "3.1.1",
+      "Level": "L1",
+      "Title": "Disable Unused Interfaces (Manual)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "Any unused interface should be disabled. The SLX-OS switches enable all ports by\ndefault. However, unused ports should be disabled and only used ports should be\nenabled.",
+      "Rationale": "Disabling unused network interfaces is a crucial best practice for maintaining security\nand optimizing network performance. Here’s why:\n• Enhanced Security: Unused network interfaces can be exploited by attackers to\ngain unauthorized access to a network. Disabling these interfaces reduces the\nattack surface, making it harder for malicious actors to find entry points.\n• Preventing Misconfigurations: Active but unused interfaces might inadvertently\nbe configured incorrectly or left with default settings, which can pose security\nrisks. Disabling them ensures they don’t become unintentional vulnerabilities.\n• Network Performance: Active interfaces consume system resources, even if\nthey’re not in use. Disabling them can free up resources, leading to improved\nnetwork performance and efficiency.\n• Simplified Network Management: Managing a network with fewer active\ninterfaces simplifies monitoring and maintenance tasks. It’s easier to keep track\nof active devices and their configurations.\n• Compliance: Some security standards and policies require minimizing the\nnumber of active network interfaces to reduce risks. Disabling unused interfaces\nhelps meet these compliance requirements.\n• Fault Isolation: During troubleshooting, having unused interfaces disabled makes\nit easier to isolate and identify issues, as there are fewer potential sources of\nproblems.\nBy disabling unused network interfaces, you enhance the security, performance, and\nmanageability of your network, ultimately creating a more robust and resilient IT\nenvironment.",
+      "Audit": "SLX# show interface status | in Eth.*Down | count\nSample Output:\nSLX# show interface status | in Eth.*Down | count\nCount: 32 lines",
+      "Remediation": "SLX(config)# interface ethernet 1-32\nSLX(config)# shutdown",
+      "Default Value": "Enabled"
+    },
+    {
+      "Number": "3.1.2",
+      "Level": "L1",
+      "Title": "Disable Proxy Arp (Manual)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "Proxy ARP (Proxy Address Resolution Protocol) is a network technique that allows one\ndevice on a local network to respond to ARP (Address Resolution Protocol) requests on\nbehalf of another device\nWhile Proxy ARP can be useful, it also has some drawbacks:\n• Security Risks: It can potentially expose the network to security risks, such as\nARP spoofing and man-in-the-middle attacks.\n• Network Performance: It can introduce additional traffic on the network, which\nmay impact performance.",
+      "Rationale": "Disabling Proxy ARP is often recommended for several important reasons:\n• Security Enhancement: Proxy ARP can expose your network to various security\nrisks, including ARP spoofing and man-in-the-middle attacks. Disabling Proxy\nARP helps mitigate these vulnerabilities, thereby enhancing overall network\nsecurity.\n• Preventing Network Loops: Proxy ARP can create complex and hard-to-\ntroubleshoot network loops, leading to potential broadcast storms and other\nnetwork issues. Disabling it simplifies network topology and reduces the risk of\nsuch problems.\n• Improved Performance: Proxy ARP can generate unnecessary ARP traffic, which\ncan degrade network performance. Disabling it helps reduce this overhead,\nensuring more efficient use of network resources.\n• Better Network Control: When Proxy ARP is disabled, network administrators\nhave better control over routing and traffic management, leading to more\npredictable and manageable network behavior.\n• Simplified Troubleshooting: Without Proxy ARP, troubleshooting network issues\nbecomes simpler and more straightforward, as the network’s behavior is easier to\nunderstand and diagnose.\nBy disabling Proxy ARP, you can enhance the security, performance, and manageability\nof your network, leading to a more stable and reliable IT environment.",
+      "Audit": "SLX# show running config | in Eth.*Down | count\nSample Output:\nSLX# show interface status | in Eth.*Down | count\nCount: 32 lines",
+      "Remediation": "SLX(config)# interface ethernet 1-32\nSLX(config)# shutdown"
+    },
+    {
+      "Number": "4.1.1",
+      "Level": "BGP Enabled",
+      "Title": "Ensure BGP Configuration (Automated)",
+      "Profile Applicability": "•  BGP Enabled",
+      "Description": "BGP, or Border Gateway Protocol, is a standardized exterior gateway protocol used to\nexchange routing information between different autonomous systems (AS) on the\ninternet.",
+      "Rationale": "Ensuring proper BGP (Border Gateway Protocol) configuration is essential for\nmaintaining the stability, performance, and security of a network. Here’s why it's crucial:\n• Network Stability: Proper BGP configuration ensures that routing information is\naccurate and up-to-date, preventing routing loops and black holes that can\ndisrupt network stability.\n• Optimal Path Selection: BGP configurations influence how data is routed through\nthe network. Correctly setting policies and attributes ensures that traffic takes the\nmost efficient path, improving performance and reducing latency.\n• Redundancy and Failover: BGP can provide multiple paths for data to travel.\nProper configuration ensures seamless failover in case one path becomes\nunavailable, maintaining continuous connectivity.\n• Security: Incorrect BGP configurations can expose networks to route hijacking\nand other security threats. Proper configuration includes implementing route\nfiltering, prefix lists, and other security measures to protect against these risks.\n• Scalability: BGP is designed to handle large numbers of routes. Proper\nconfiguration ensures that the network can scale efficiently as it grows, avoiding\nperformance issues and routing table overloads.\n• Compliance and Best Practices: Following industry standards and best practices\nin BGP configuration helps ensure compliance with regulatory requirements and\nreduces the risk of network misconfigurations.\nBy ensuring BGP is correctly configured, organizations can maintain a robust, secure,\nand efficient network, capable of handling the demands of modern internet traffic.",
+      "Audit": "SLX# show running config | in router.bgp\nSample Output:\nrouter bgp",
+      "Remediation": "SLX(config)# router bgp\nSLX(config)# write"
+    },
+    {
+      "Number": "4.1.2",
+      "Level": "BGP Enabled",
+      "Title": "Ensure AS number configuration (Automated)",
+      "Profile Applicability": "•  BGP Enabled",
+      "Description": "A BGP AS number (ASN), or Autonomous System Number, is a unique identifier\nassigned to each autonomous system (AS) on the internet.",
+      "Rationale": "BGP AS are important because:\n• Global Internet Routing: ASNs enable the global routing of IP traffic by ensuring\nthat routing policies are maintained and followed. This is critical for the stability\nand efficiency of the internet.\n• Network Identity: An ASN provides a unique identity to an autonomous system,\ndistinguishing it from others on the internet.\n• Policy Implementation: ASNs are used to implement and manage routing\npolicies, allowing organizations to control how traffic enters and exits their\nnetworks.\nIn summary, ASNs are a fundamental component of BGP, enabling the internet to\nfunction as a cohesive and interconnected network of networks.",
+      "Audit": "SLX# show running config | in local-as\nSample Output:\nlocal-as 64512",
+      "Remediation": "SLX(config)# router bgp\nSLX(bgp)# local-as 65512\nSLX(bgp)# capability as4-enable\nSLX(bgp)# fast-external-fallover\nSLX(bgp)# end"
+    },
+    {
+      "Number": "5.1.1",
+      "Level": "L1",
+      "Title": "Check V3 host configuration (Automated)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "SNMPv3 (Simple Network Management Protocol version 3) is the latest version of\nSNMP, designed to provide secure access to devices by incorporating robust security\nfeatures",
+      "Rationale": "Using SNMPv3 (Simple Network Management Protocol version 3) offers significant\nadvantages for network management, mainly due to its enhanced security features.\nHere are the key reasons to use SNMPv3:\n• Improved Security: SNMPv3 incorporates strong security mechanisms, including\nmessage integrity, authentication, and encryption. This ensures that the data\nbeing transmitted is protected from tampering and unauthorized access.\n• Confidentiality: With encryption, SNMPv3 keeps sensitive information, such as\nnetwork configuration and management data, confidential. This is particularly\nimportant in preventing data breaches and ensuring that only authorized users\ncan view the information.\n• Authentication: SNMPv3 verifies the identity of users and devices, preventing\nunauthorized entities from accessing or altering network management data. This\nhelps maintain the integrity and trustworthiness of the network.\n• Compliance: Many organizations and regulatory bodies require secure network\nmanagement protocols. SNMPv3 meets these requirements, helping\norganizations comply with industry standards and regulations.\n• Compatibility and Interoperability: SNMPv3 is a standardized protocol, ensuring\ncompatibility and interoperability with a wide range of network devices and\nmanagement systems. This makes it easier to integrate SNMPv3 into existing\nnetwork environments.\n• Reliability: By providing mechanisms to ensure data integrity and confidentiality,\nSNMPv3 enhances the reliability of network management. This means\nadministrators can trust the data they receive and make informed decisions\nbased on accurate information.\nOverall, SNMPv3 is a robust and secure protocol that enhances the safety and\nefficiency of network management, making it a vital tool for modern network\nenvironments.",
+      "Audit": "SLX# show running-config | in snmp-server\nSample Output:\nsnmp-server v3host 10.18.120.110 efav3User",
+      "Remediation": "SLX(config)# snmp-server v3host 10.18.120.110 efav3User"
+    }
+  ]
+}

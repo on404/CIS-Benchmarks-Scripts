@@ -1,0 +1,127 @@
+{
+  "document_title": "CIS macOS Safari Benchmark v2.0.0 (archived)",
+  "document_version": "2.0.0",
+  "recommendations": [
+    {
+      "Number": "1.1",
+      "Level": "L1",
+      "Title": "Ensure 'Open \"safe\" files after downloading' is 'Disabled' (Scored)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "The Safari browser contains a feature which causes all files considered \"safe\" to be\nautomatically opened once they have finished downloading.",
+      "Rationale": "This feature is meant to be a benefit but having the browser automatically open files that\ncould be malicious and downloaded by mistake is a security risk.",
+      "Audit": "Follow the below steps and verify that Open \"safe\" files after downloading is\nDisabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click General.\n4. Verify Open \"safe\" files after downloading is unchecked.\nTo verify the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>AutoOpenSafeDownloads</key>\n3. verify this token is immediately followed by <false/>",
+      "Remediation": "Follow the below steps to set Open \"safe\" files after downloading to Disabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click General.\n4. Uncheck the Open \"safe\" files after downloading checkbox.\nTo configure the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>AutoOpenSafeDownloads</key>\n3. Ensure this token is immediately followed by <false/>",
+      "Default Value": "Enabled."
+    },
+    {
+      "Number": "3.1",
+      "Level": "L2",
+      "Title": "Ensure 'AutoFill web forms: User names and passwords' is 'Disabled' (Scored)",
+      "Profile Applicability": "•  Level 2",
+      "Description": "Safari can utilize a user-level keychain for credential storage, and then access that\ninformation when revisiting websites on the same domain. By disabling this feature the\nuser will be prompted to manually enter their credentials when they visit a website.",
+      "Rationale": "If this setting is enabled, users can have Safari store and retrieve passwords through a\nuser-level keychain and provide them automatically the next time they visit a site. An\nintruder who has unrestricted access to your computer can gain access to secure site areas.",
+      "Audit": "Follow the below steps and verify that AutoFill web forms: User names and passwords\nis Disabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click AutoFill.\n4. Verify AutoFill web forms: User names and passwords is unchecked.\nTo verify the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>AutoFillPasswords</key>\n3. verify this token is immediately followed by <false/>",
+      "Remediation": "Follow the below steps to set AutoFill web forms: User names and passwords to\nDisabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click AutoFill.\n4. Uncheck AutoFill web forms: User names and passwords.\nTo configure the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>AutoFillPasswords</key>\n3. Ensure this token is immediately followed by <false/>",
+      "Default Value": "Enabled."
+    },
+    {
+      "Number": "3.2",
+      "Level": "L2",
+      "Title": "Ensure 'AutoFill web forms: Credit cards' is 'Disabled' (Scored)",
+      "Profile Applicability": "•  Level 2",
+      "Description": "Safari can store and retrieve payment card information in the user-level keychain. The\ninformation is collected during an online purchase, following the user's permission. It is\nrecommended that Safari be configured to not store payment card information in cases\nwhere security is paramount.",
+      "Rationale": "If a user's console session is compromised, credit card information may be auto-filled into a\nwebsite for a malicious purpose.",
+      "Audit": "Follow the below steps and verify that AutoFill web forms: Credit cards is Disabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click AutoFill.\n4. Verify AutoFill web forms: Credit cards is unchecked.\nTo verify the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>AutoFillCreditCardData</key>\n3. verify this token is immediately followed by <false/>",
+      "Remediation": "Follow the below steps to set AutoFill web forms: Credit cards to Disabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click AutoFill.\n4. Uncheck AutoFill web forms: Credit cards.\nTo configure the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>AutoFillCreditCardData</key>\n3. Ensure this token is immediately followed by <false/>",
+      "Default Value": "Enabled."
+    },
+    {
+      "Number": "3.3",
+      "Level": "L2",
+      "Title": "Ensure 'AutoFill web forms: Other forms' is 'Disabled' (Scored)",
+      "Profile Applicability": "•  Level 2",
+      "Description": "Safari can store the information typed in forms for later use on other websites. It is\nrecommended that Safari be configured such that it does not store and auto-fill form\ncontents.",
+      "Rationale": "If Safari or other applications executing at equal or higher security contexts is\ncompromised, potentially sensitive, persisted, form data is at increased risk.",
+      "Audit": "Follow the below steps and verify that AutoFill web forms: Other forms is Disabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click AutoFill.\n4. Verify AutoFill web forms: Other forms is unchecked.\nTo verify the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>AutoFillMiscellaneousForms</key>\n3. verify this token is immediately followed by <false/>",
+      "Remediation": "Follow the below steps to set AutoFill web forms: Other forms to Disabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click AutoFill.\n4. Uncheck AutoFill web forms: Other forms.\nTo configure the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>AutoFillMiscellaneousForms</key>\n3. Ensure this token is immediately followed by <false/>",
+      "Default Value": "Enabled."
+    },
+    {
+      "Number": "4.1",
+      "Level": "L2",
+      "Title": "Ensure 'AutoFill user names and passwords' is 'Disabled' (Scored)",
+      "Profile Applicability": "•  Level 2",
+      "Description": "Safari can utilize a user-level keychain for credential storage, and then access that\ninformation when revisiting websites on the same domain. By disabling this feature the\nuser will be prompted to manually enter their credentials when they visit a website.",
+      "Rationale": "If this setting is enabled, users can have Safari store and retrieve passwords through the\nuser-level Keychain and provide them automatically the next time they log in to a site. An\nintruder who has unrestricted access to your computer for even a minute can gain access to\nsecure site areas.",
+      "Audit": "Follow the below steps and verify that AutoFill user names and passwords is Disabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click Passwords.\n4. Verify AutoFill user names and passwords is unchecked.\nTo verify the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>AutoFillPasswords</key>\n3. verify this token is immediately followed by <false/>",
+      "Remediation": "Follow the below steps to set AutoFill user names and passwords to Disabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click Passwords.\n4. Uncheck the AutoFill user names and passwords checkbox.\nTo configure the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>AutoFillPasswords</key>\n3. Ensure this token is immediately followed by <false/>",
+      "Default Value": "Enabled."
+    },
+    {
+      "Number": "6.1",
+      "Level": "L1",
+      "Title": "Ensure 'Warn when visiting a fraudulent website' is 'Enabled' (Scored)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "Safari can be configured to alert the user that the site they are visiting is known to be\nmalicious. It is recommended that this capability be enabled.",
+      "Rationale": "Users will be alerted about known malicious web sites, thus decreasing the probability of a\nuser’s browser or system being exploited by known malware or phishing site.",
+      "Audit": "Follow the below steps and verify that Warn when visiting a fraudulent website is\nEnabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click Security.\n4. Verify Warn when visiting a fraudulent website is checked.\nTo verify the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>WarnAboutFraudulentWebsites</key>\n3. verify this token is immediately followed by <true/>",
+      "Remediation": "Follow the below steps to set Warn when visiting a fraudulent website to Enabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click AutoFill.\n4. Check the Warn when visiting a fraudulent website checkbox.\nTo configure the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>WarnAboutFraudulentWebsites</key>\n3. Ensure this token is immediately followed by <true/>",
+      "Default Value": "Enabled."
+    },
+    {
+      "Number": "6.2",
+      "Level": "L2",
+      "Title": "Ensure 'Enable JavaScript' is 'Disabled' (Scored)",
+      "Profile Applicability": "•  Level 2",
+      "Description": "JavaScript enables web site authors to create enhanced user interfaces. In support of this,\nJavaScript enables web sites to programmatically read and alter the document object\nmodel (DOM) for the rendered web site as well as instantiate various objects, such as\nasynchronous XML HTTP request (XHR) objects. It is recommended that JavaScript be\ndisabled.",
+      "Rationale": "JavaScript continues to be an attack vector for exploiting vulnerabilities in the browser.\nAdditionally, JavaScript is commonly leveraged by exploit authors to create a deterministic\nmemory layout in support of increasing the reliability of exploits.",
+      "Audit": "Follow the below steps and verify that Enable JavaScript is Disabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click Security.\n4. Verify Enable JavaScript is unchecked.\nTo verify the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>WebKitJavaScriptEnabled</key>\n3. verify this token is immediately followed by <false/>",
+      "Remediation": "Follow the below steps to set Enable JavaScript to Disabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click AutoFill.\n4. Uncheck the Enable JavaScript checkbox.\nTo configure the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>WebKitJavaScriptEnabled</key>\n3. Ensure this token is immediately followed by <false/>",
+      "Default Value": "Enabled."
+    },
+    {
+      "Number": "6.3",
+      "Level": "L2",
+      "Title": "Ensure 'Block pop-up windows' is 'Enabled' (Scored)",
+      "Profile Applicability": "•  Level 2",
+      "Description": "The Block pop-up windows feature is used to block pop-up windows which a website\nmight open with or without any user interaction. Pop-ups can be used to open un-trusted\nmalicious content. It is recommended that the Popup Blocker be enabled.",
+      "Rationale": "By enabling Block pop-up windows, pop-ups will be blocked which will reduce the\nlikelihood of being redirected to a malicious site.",
+      "Audit": "Follow the below steps and verify that Block pop-up windows is Enabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click Security.\n4. Verify Block pop-up windows is checked\nTo verify the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>WebKitJavaScriptCanOpenWindowsAutomatically</key>\n3. verify this token is immediately followed by <false/>",
+      "Remediation": "Follow the below steps to set Block pop-up windows to Enabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click Security.\n4. Check the Block pop-up windows checkbox\nTo configure the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>WebKitJavaScriptCanOpenWindowsAutomatically</key>\n3. Ensure this token is immediately followed by <false/>",
+      "Default Value": "Enabled."
+    },
+    {
+      "Number": "7.1",
+      "Level": "L1",
+      "Title": "Ensure 'Cookies and website data' is set to 'Allow from websites I visit' (Scored)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "This setting Allow from websites I visit allows all first-party cookies and blocks all\nthird-party cookies.",
+      "Rationale": "Blocking third party cookies can help protect a user's privacy by eliminating some tracking\ncookies.",
+      "Audit": "Follow the below steps and verify that Cookies and website data is set to Allow from\nwebsites I visit:\n1. Click Safari.\n2. Click Preferences.\n3. Click Privacy.\n4. Verify Cookies and website data is set to Allow from websites I visit.\nTo verify the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>BlockStoragePolicy</key>\n3. verify this token is immediately followed by <integer>3</integer>",
+      "Remediation": "Follow the below steps to set Cookies and website data to Allow from websites I\nvisit:\n1. Click Safari.\n2. Click Preferences.\n3. Click Privacy.\n4. Set Cookies and website data to Allow from websites I visit.\nTo configure the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>BlockStoragePolicy</key>\n3. Ensure this token is immediately followed by <integer>3</integer>",
+      "Default Value": "Allow from websites I visit."
+    },
+    {
+      "Number": "10.1",
+      "Level": "L1",
+      "Title": "Ensure 'Show full website address' is 'Enabled' (Scored)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "This setting controls how the URL is displayed. With it enabled, the full path will be shown.\nWith it disabled, only the high-level domain will be displayed.",
+      "Rationale": "By displaying the full URL, the user is better informed as to where they are browsing on a\ngiven site and may even see sensitive parameters that are being passed via URL.",
+      "Audit": "Follow the below steps and verify that Show full website address is set to Enabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click Advanced.\n4. Verify the Show full website address checkbox is checked.\nTo verify the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>ShowFullURLInSmartSearchField</key>\n3. verify this token is immediately followed by <true/>",
+      "Remediation": "Follow the below steps to set Show full website address to Enabled:\n1. Click Safari.\n2. Click Preferences.\n3. Click Advanced.\n4. Check Show full website address checkbox.\nTo configure the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>ShowFullURLInSmartSearchField</key>\n3. Ensure this token is immediately followed by <true/>",
+      "Default Value": "Disabled. (Shortens URL)"
+    },
+    {
+      "Number": "11.1",
+      "Level": "L1",
+      "Title": "Ensure 'Show Status Bar' is not 'Hidden' (Scored)",
+      "Profile Applicability": "•  Level 1",
+      "Description": "This setting controls whether mousing over a link displays the full URL that the link will\nfollow.",
+      "Rationale": "Showing the full URL allows users to validate that a link is performing the action it claims,\nand may prevent users from following malicious links.",
+      "Audit": "Follow the below steps and verify that Show Status Bar is not 'Hidden`:\n1. Click View.\n2. Verify Hide Status bar is displayed.\nTo verify the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>ShowOverlayStatusBar<key>\n3. Verify this token is immediately followed by <true/>.",
+      "Remediation": "Follow the below steps to set Show Status Bar:\n1. Click View.\n2. Click Show Status Bar.\nTo configure the plist follow the below steps:\n1. Open the com.apple.Safari.plist.\n2. Find the token <key>ShowOverlayStatusBar<key>\n3. Ensure this token is immediately followed by <true/>",
+      "Default Value": "Hidden."
+    }
+  ]
+}

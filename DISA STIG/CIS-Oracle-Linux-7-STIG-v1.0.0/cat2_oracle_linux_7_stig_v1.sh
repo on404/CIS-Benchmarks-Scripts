@@ -1,0 +1,749 @@
+#!/usr/bin/env bash
+# CIS Oracle Linux 7 STIG Benchmark v1.0.0 - STIG category II
+# Made by cis_repo_builder.py from the commands in the benchmark.
+#
+#   ./cat2_oracle_linux_7_stig_v1.sh                          list the settings, change nothing
+#   ./cat2_oracle_linux_7_stig_v1.sh --show                   list them with their commands
+#   sudo ./cat2_oracle_linux_7_stig_v1.sh --apply             run every "ready" setting
+#   sudo ./cat2_oracle_linux_7_stig_v1.sh --apply --only ID   run one setting, also a "review" one
+#
+# Other options: --profile server|workstation|master|worker|edge, --skip ID, --force (ignore the system check)
+# Read the commands and test on a virtual machine first.
+
+APPLY=0; SHOW=0; FORCE=0; PROFILE=""; ONLY=" "; SKIP=" "
+NEED_ROOT=1; WANT_SYSTEM='Linux'; WANT_ID='ol'; WANT_VERSION='7'
+need() { [ -n "$2" ] || { echo "$1 needs a value"; exit 2; }; }
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --apply) APPLY=1 ;;
+        --show) SHOW=1 ;;
+        --force) FORCE=1 ;;
+        --profile) need "$1" "$2"; PROFILE="$2"; shift ;;
+        --only) need "$1" "$2"; ONLY="$ONLY$2 "; shift ;;
+        --skip) need "$1" "$2"; SKIP="$SKIP$2 "; shift ;;
+        -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+        *) echo "Unknown option: $1 (see --help)"; exit 2 ;;
+    esac
+    shift
+done
+case "$PROFILE" in ""|server|workstation|master|worker|edge) ;; *) echo "--profile must be server, workstation, master, worker or edge"; exit 2 ;; esac
+
+if [ "$APPLY" = 1 ]; then
+    [ "$NEED_ROOT" = 0 ] || [ "$(id -u)" = 0 ] || { echo "Run this with sudo."; exit 1; }
+    system=$(uname -s); id=""; version=""
+    if [ "$system" = Darwin ]; then
+        id=macos; version=$(sw_vers -productVersion)
+    elif [ "$system" = AIX ]; then
+        version=$(oslevel)
+    elif [ "$system" = FreeBSD ]; then
+        version=$(uname -r)
+    elif [ -r /etc/os-release ]; then
+        id=$(. /etc/os-release; echo "$ID"); version=$(. /etc/os-release; echo "$VERSION_ID")
+    fi
+    match=1
+    [ -z "$WANT_SYSTEM" ] || [ "$system" = "$WANT_SYSTEM" ] || match=0
+    [ -z "$WANT_ID" ] || [ "$id" = "$WANT_ID" ] || match=0
+    [ -z "$WANT_VERSION" ] || case "$version." in "$WANT_VERSION".*) ;; *) match=0 ;; esac
+    if [ "$match" = 0 ] && [ "$FORCE" = 0 ]; then
+        echo "This script is for Oracle Linux 7 STIG, but this computer runs $system $id $version."
+        echo "Use the right script, or --force to run it anyway."
+        exit 1
+    fi
+    LOG="$PWD/cat2_oracle_linux_7_stig_v1-$(date +%Y%m%d-%H%M%S).log"
+    WORK="${TMPDIR:-/tmp}/cis-$$-$RANDOM$RANDOM"
+    (umask 077; mkdir "$WORK" && mkdir "$WORK/empty") || exit 1
+    TMP="$WORK/commands"
+    # Package managers must not stop to ask a question
+    export DEBIAN_FRONTEND=noninteractive
+    apt() { command apt-get -y "$@"; }; apt-get() { command apt-get -y "$@"; }
+    dnf() { command dnf -y "$@"; }; yum() { command yum -y "$@"; }
+    zypper() { command zypper --non-interactive "$@"; }
+    export -f apt apt-get dnf yum zypper
+    trap 'rm -rf "$WORK"' EXIT
+fi
+done_count=0; failed=0; review=0; other=0; ready=0
+
+TOTAL=87; seen=0; LIVE=0; CLEAR=""; COLS=80
+if [ "$APPLY" = 1 ] && [ -t 1 ]; then
+    LIVE=1; CLEAR=$(printf '\r\033[K')
+    COLS=$(tput cols 2>/dev/null) || COLS=80
+    [ "${COLS:-0}" -gt 20 ] || COLS=80
+fi
+
+# The progress bar: one line that updates in place, only in a terminal
+progress() {
+    [ "$LIVE" = 1 ] || return 0
+    local full=$((seen * 24 / TOTAL)) marks="########################" dots="........................" line
+    line="[${marks:0:full}${dots:full}] $((seen * 100 / TOTAL))% $seen/$TOTAL | $1"
+    printf '%s%s' "$CLEAR" "${line:0:$((COLS - 1))}"
+}
+say() { printf '%s%s\n' "$CLEAR" "$1"; }
+
+# setting ID ROLE STATE TITLE REASON, with the commands on standard input
+setting() {
+    local id="$1" role="$2" state="$3" title="$4" reason="$5" code chosen=0
+    code=$(cat)
+    progress "$id $title"
+    seen=$((seen + 1))
+    case "$SKIP" in *" $id "*) return ;; esac
+    if [ "$ONLY" != " " ]; then
+        case "$ONLY" in *" $id "*) chosen=1 ;; *) return ;; esac
+    fi
+    if [ "$role" != all ] && [ "$role" != "$PROFILE" ]; then
+        other=$((other + 1))
+        [ "$PROFILE" ] || say "[$role only] $id $title (choose with --profile)"
+        return
+    fi
+    if [ "$APPLY" = 0 ]; then
+        if [ "$state" = ready ]; then ready=$((ready + 1)); else review=$((review + 1)); fi
+        say "[$state] $id $title${reason:+ - $reason}"
+        [ "$SHOW" = 1 ] && printf '%s\n' "$code" | sed 's/^/      /'
+        return
+    fi
+    if [ "$state" != ready ] && [ "$chosen" = 0 ]; then review=$((review + 1)); return; fi
+    if printf '%s\n' "$code" | grep -E '(^|[^<])<[A-Za-z][^<>]*>' > /dev/null; then
+        failed=$((failed + 1)); say "[failed] $id $title - first replace the <...> values in this script"; return
+    fi
+    printf '%s\n' "$code" > "$TMP"
+    { echo; echo "=== $id $title"; } >> "$LOG"
+    if ! bash -n "$TMP" >> "$LOG" 2>&1; then
+        failed=$((failed + 1)); say "[failed] $id $title - the commands are not complete, see the PDF"; return
+    fi
+    # Run in an empty folder: some commands act on the current folder when a file they expect is missing
+    if (cd "$WORK/empty" && bash "$TMP") < /dev/null > "$WORK/output" 2>&1; then
+        done_count=$((done_count + 1)); say "[done] $id $title"
+    else
+        failed=$((failed + 1)); say "[failed] $id $title - $(grep . "$WORK/output" | tail -n 1 | cut -c1-150)"
+    fi
+    cat "$WORK/output" >> "$LOG"
+}
+
+setting 1.2 all review 'OL07-00-010019 The Oracle Linux operating system must ensure cryptographic verification of vendor software packages. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo cp /media/cdrom/RPM-GPG-KEY-oracle /etc/pki/rpm-gpg/
+
+sudo rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
+:
+CIS_COMMANDS
+
+setting 1.4 all review 'OL07-00-010030 The Oracle Linux operating system must display the Standard Mandatory DoD Notice and Consent Banner before granting local or remote access to the system via a graphical user logon. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+touch /etc/dconf/db/local.d/01-banner-message
+
+dconf update
+:
+CIS_COMMANDS
+
+setting 1.5 all review 'OL07-00-010040 The Oracle Linux operating system must display the approved Standard Mandatory DoD Notice and Consent Banner before granting local or remote access to the system via a graphical user logon. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+touch /etc/dconf/db/local.d/01-banner-message
+
+dconf update
+:
+CIS_COMMANDS
+
+setting 1.7 all review 'OL07-00-010060 The Oracle Linux operating system must enable a user session lock until that user re-establishes access using established identification and authentication procedures. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; a file has to be edited; it comes with an example to adapt' <<'CIS_COMMANDS'
+set -e
+touch /etc/dconf/db/local.d/00-screensaver
+
+# Set this to true to lock the screen when the screensaver activates
+lock-enabled=true
+
+dconf update
+:
+CIS_COMMANDS
+
+setting 1.8 all review 'OL07-00-010062 The Oracle Linux operating system must prevent a user from overriding the screensaver lock-enabled setting for the graphical user interface. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+touch /etc/dconf/db/local.d/locks/session
+:
+CIS_COMMANDS
+
+setting 1.9 all review 'OL07-00-010061 The Oracle Linux operating system must uniquely identify and must authenticate users using multifactor authentication via a graphical user logon. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+touch /etc/dconf/db/local.d/00-defaults
+
+dconf update
+:
+CIS_COMMANDS
+
+setting 1.10 all review 'OL07-00-010063 The Oracle Linux operating system must disable the login screen user list for graphical user interfaces. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+sudo vi /etc/dconf/profile/gdm
+user-db:user
+system-db:gdm
+file-db:/usr/share/gdm/greeter-dconf-defaults
+
+sudo vi /etc/dconf/db/gdm.d/00-login-screen
+[org/gnome/login-screen]
+disable-user-list=true
+
+sudo dconf update
+
+sudo systemctl restart gdm
+:
+CIS_COMMANDS
+
+setting 1.11 all review 'OL07-00-010070 The Oracle Linux operating system must initiate a screensaver after a 15-minute period of inactivity for graphical user interfaces. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; a command was rejoined from several lines; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+touch /etc/dconf/db/local.d/00-screensaver
+
+[org/gnome/desktop/session]
+# Set the lock time out to 900 seconds before the session is considered idle idle-delay=uint32 900
+
+dconf update
+:
+CIS_COMMANDS
+
+setting 1.12 all review 'OL07-00-010081 The Oracle Linux operating system must prevent a user from overriding the screensaver lock-delay setting for the graphical user interface. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+touch /etc/dconf/db/local.d/locks/session
+:
+CIS_COMMANDS
+
+setting 1.13 all review 'OL07-00-010082 The Oracle Linux operating system must prevent a user from overriding the session idle-delay setting for the graphical user interface. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+touch /etc/dconf/db/local.d/locks/session
+:
+CIS_COMMANDS
+
+setting 1.14 all review 'OL07-00-010100 The Oracle Linux operating system must initiate a session lock for the screensaver after a period of inactivity for graphical user interfaces. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+touch /etc/dconf/db/local.d/00-screensaver
+
+dconf update
+:
+CIS_COMMANDS
+
+setting 1.15 all review 'OL07-00-010101 The Oracle Linux operating system must prevent a user from overriding the screensaver idle-activation-enabled setting for the graphical user interface. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+touch /etc/dconf/db/local.d/locks/session
+:
+CIS_COMMANDS
+
+setting 1.16 all review 'OL07-00-010110 The Oracle Linux operating system must initiate a session lock for graphical user interfaces when the screensaver is activated. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+touch /etc/dconf/db/local.d/00-screensaver
+
+dconf update
+:
+CIS_COMMANDS
+
+setting 1.27 all review 'OL07-00-010199 The Oracle Linux operating system must be configured to prevent overwriting of custom authentication configuration settings by the authconfig utility. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; it also needs file content or a setting that is not a command; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo mv /etc/pam.d/system-auth /etc/pam.d/system-auth-ac
+sudo mv /etc/pam.d/password-auth /etc/pam.d/password-auth-ac
+
+sudo vi /etc/pam.d/system-auth-local
+
+sudo vi /etc/pam.d/password-auth-local
+
+sudo ln -sf /etc/pam.d/system-auth-local /etc/pam.d/system-auth
+sudo ln -sf /etc/pam.d/password-auth-local /etc/pam.d/password-auth
+
+sudo ls -1 /etc/pam.d/{password,system}-auth*
+/etc/pam.d/password-auth
+/etc/pam.d/password-auth-ac
+/etc/pam.d/password-auth-local
+/etc/pam.d/system-auth
+/etc/pam.d/system-auth-ac
+/etc/pam.d/system-auth-local
+:
+CIS_COMMANDS
+
+setting 1.33 all review 'OL07-00-010240 The Oracle Linux operating system must be configured so that passwords are restricted to a 24 hours/1 day minimum lifetime. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+chage -m 1 [user]
+:
+CIS_COMMANDS
+
+setting 1.34 all review 'OL07-00-010260 The Oracle Linux operating system must be configured so that existing passwords are restricted to a 60-day maximum lifetime. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+chage -M 60 [user]
+:
+CIS_COMMANDS
+
+setting 1.35 all review 'OL07-00-010271 The Oracle Linux operating system must automatically expire temporary accounts within 72 hours. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo chage -E $(date -d +3days +%Y-%m-%d) <temporary_account_name>
+:
+CIS_COMMANDS
+
+setting 1.43 all review 'OL07-00-010339 The Oracle Linux operating system must specify the default "include" directory for the /etc/sudoers file. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo visudo
+:
+CIS_COMMANDS
+
+setting 1.44 all review 'OL07-00-010340 The Oracle Linux operating system must be configured so that users must provide a password for privilege escalation. (Manual)' 'CIS marks it as Manual; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo visudo
+
+sudo grep -ir nopasswd /etc/sudoers.d
+:
+CIS_COMMANDS
+
+setting 1.47 all review 'OL07-00-010343 The Oracle Linux operating system must require re-authentication when using the "sudo" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo visudo
+:
+CIS_COMMANDS
+
+setting 1.48 all review 'OL07-00-010344 The Oracle Linux operating system must not be configured to bypass password requirements for privilege escalation. (Manual)' 'CIS marks it as Manual; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo vi /etc/pam.d/sudo
+:
+CIS_COMMANDS
+
+setting 1.49 all review 'OL07-00-010350 The Oracle Linux operating system must be configured so users must re-authenticate for privilege escalation. (Manual)' 'CIS marks it as Manual; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+visudo
+
+grep -i authenticate /etc/sudoers /etc/sudoers.d/* || true
+:
+CIS_COMMANDS
+
+setting 1.58 all review 'OL07-00-010483 Oracle Linux operating systems version 7.2 or newer booted with a BIOS must have a unique name for the grub superusers account when booting into single-user and maintenance modes. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+:
+CIS_COMMANDS
+
+setting 1.60 all review 'OL07-00-010492 Oracle Linux operating systems version 7.2 or newer booted with United Extensible Firmware Interface (UEFI) must have a unique name for the grub superusers account when booting into single-user mode and maintenance. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo grub2-mkconfig -o /boot/efi/EFI/redhat/grub.cfg
+:
+CIS_COMMANDS
+
+setting 1.61 all review 'OL07-00-010500 The Oracle Linux operating system must uniquely identify and must authenticate organizational users (or processes acting on behalf of organizational users) using multifactor authentication. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; it has alternatives or conditions' <<'CIS_COMMANDS'
+set -e
+authconfig --enablesmartcard --smartcardaction=0 --update
+authconfig --enablerequiresmartcard -update
+:
+CIS_COMMANDS
+
+setting 1.64 all review 'OL07-00-020020 The Oracle Linux operating system must prevent nonprivileged users from executing privileged functions to include disabling, circumventing, or altering implemented security safeguards/countermeasures. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo semanage login -a -s staff_u <username>
+
+sudo semanage login -m -s staff_u <username>
+
+sudo semanage login -a -s user_u <username>
+
+sudo semanage login -m -s user_u <username>
+:
+CIS_COMMANDS
+
+setting 1.65 all review 'OL07-00-020021 The Oracle Linux operating system must confine SELinux users to roles that conform to least privilege. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo semanage user -m staff_u -R staff_r -R sysadm_r
+
+sudo semanage -m user_u -R user_r
+:
+CIS_COMMANDS
+
+setting 1.66 all review 'OL07-00-020022 The Oracle Linux operating system must not allow privileged accounts to utilize SSH. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo setsebool -P ssh_sysadm_login off
+
+sudo setsebool -P ssh_sysadm_login on
+:
+CIS_COMMANDS
+
+setting 1.67 all review 'OL07-00-020023 The Oracle Linux operating system must elevate the SELinux context when an administrator calls the sudo command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; it has a placeholder to fill in; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo visudo -f /etc/sudoers.d/<customfile>
+:
+CIS_COMMANDS
+
+setting 1.68 all review 'OL07-00-020028 The Oracle Linux operating system must be configured to allow sending email notifications of unauthorized configuration changes to designated personnel. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo yum install mailx
+:
+CIS_COMMANDS
+
+setting 1.69 all review 'OL07-00-020029 The Oracle Linux operating system must use a file integrity tool to verify correct operation of all security functions. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
+set -e
+sudo yum install aide
+
+sudo /usr/sbin/aide --init
+AIDE, version 0.15.1
+### AIDE database at /var/lib/aide/aide.db.new.gz initialized.
+
+sudo mv /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz
+
+sudo /usr/sbin/aide --check
+AIDE, version 0.15.1
+### All files match AIDE database. Looks okay!
+:
+CIS_COMMANDS
+
+setting 1.74 all review 'OL07-00-020100 The Oracle Linux operating system must be configured to disable USB mass storage. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+touch /etc/modprobe.d/usb-storage.conf
+
+vi /etc/modprobe.d/blacklist.conf
+:
+CIS_COMMANDS
+
+setting 1.75 all review 'OL07-00-020101 The Oracle Linux operating system must be configured so that the Datagram Congestion Control Protocol (DCCP) kernel module is disabled unless required. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+touch /etc/modprobe.d/dccp.conf
+
+vi /etc/modprobe.d/blacklist.conf
+:
+CIS_COMMANDS
+
+setting 1.76 all review 'OL07-00-020110 The Oracle Linux operating system must disable the file system automounter unless required. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+systemctl stop autofs
+systemctl disable autofs
+:
+CIS_COMMANDS
+
+setting 1.77 all review 'OL07-00-020111 The Oracle Linux operating system must disable the graphical user interface automounter unless required. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; it has alternatives or conditions; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+dconf update
+:
+CIS_COMMANDS
+
+setting 1.89 all review 'OL07-00-020320 The Oracle Linux operating system must be configured so that all files and directories have a valid owner. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+chown <user> <file>
+:
+CIS_COMMANDS
+
+setting 1.90 all review 'OL07-00-020330 The Oracle Linux operating system must be configured so that all files and directories have a valid group owner. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+chgrp <group> <file>
+:
+CIS_COMMANDS
+
+setting 1.92 all review 'OL07-00-020620 The Oracle Linux operating system must be configured so that all local interactive users have a home directory assigned and defined in the /etc/passwd file. (Manual)' 'CIS marks it as Manual; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+mkdir /home/smithj
+chown smithj /home/smithj
+chgrp users /home/smithj
+chmod 0750 /home/smithj
+:
+CIS_COMMANDS
+
+setting 1.93 all review 'OL07-00-020630 The Oracle Linux operating system must be configured so that all local interactive user home directories have mode 0750 or less permissive. (Manual)' 'CIS marks it as Manual; it uses an example user name; it comes with an example to adapt' <<'CIS_COMMANDS'
+set -e
+chmod 0750 /home/smithj
+:
+CIS_COMMANDS
+
+setting 1.94 all review 'OL07-00-020640 The Oracle Linux operating system must be configured so that all local interactive user home directories are owned by their respective users. (Manual)' 'CIS marks it as Manual; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+chown smithj /home/smithj
+:
+CIS_COMMANDS
+
+setting 1.95 all review 'OL07-00-020650 The Oracle Linux operating system must be configured so that all local interactive user home directories are group-owned by the home directory owners primary group. (Manual)' 'CIS marks it as Manual; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+chgrp users /home/smithj
+:
+CIS_COMMANDS
+
+setting 1.96 all review 'OL07-00-020660 The Oracle Linux operating system must be configured so that all files and directories contained in local interactive user home directories have a valid owner. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+sudo chown smithj /home/smithj/<file or directory>
+:
+CIS_COMMANDS
+
+setting 1.97 all review 'OL07-00-020670 The Oracle Linux operating system must be configured so that all files and directories contained in local interactive user home directories are group-owned by a group of which the home directory owner is a member. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+chgrp users /home/smithj/<file>
+:
+CIS_COMMANDS
+
+setting 1.98 all review 'OL07-00-020680 The Oracle Linux operating system must be configured so that all files and directories contained in local interactive user home directories have a mode of 0750 or less permissive. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+chmod 0750 /home/smithj/<file>
+:
+CIS_COMMANDS
+
+setting 1.99 all review 'OL07-00-020690 The Oracle Linux operating system must be configured so that all local initialization files for interactive users are owned by the home directory user or root. (Manual)' 'CIS marks it as Manual; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+chown smithj /home/smithj/.[^.]*
+:
+CIS_COMMANDS
+
+setting 1.100 all review 'OL07-00-020700 The Oracle Linux operating system must be configured so that all local initialization files for local interactive users are be group-owned by the users primary group or root. (Manual)' 'CIS marks it as Manual; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+chgrp users /home/smithj/.[^.]*
+:
+CIS_COMMANDS
+
+setting 1.101 all review 'OL07-00-020710 The Oracle Linux operating system must be configured so that all local initialization files have mode 0740 or less permissive. (Manual)' 'CIS marks it as Manual; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+chmod 0740 /home/smithj/.[^.]*
+:
+CIS_COMMANDS
+
+setting 1.103 all review 'OL07-00-020730 The Oracle Linux operating system must be configured so that local initialization files do not execute world-writable programs. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+chmod 0755 <file>
+:
+CIS_COMMANDS
+
+setting 1.104 all review 'OL07-00-020900 The Oracle Linux operating system must be configured so that all system device files are correctly labeled to prevent unauthorized modification. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it has alternatives or conditions' <<'CIS_COMMANDS'
+set -e
+rpm -qf <filename>
+
+sudo yum reinstall <packagename>
+
+sudo rpm -Uvh <packagename>
+:
+CIS_COMMANDS
+
+setting 1.113 all review 'OL07-00-021100 The Oracle Linux operating system must have cron logging implemented. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart rsyslog.service
+:
+CIS_COMMANDS
+
+setting 1.114 all review 'OL07-00-021110 The Oracle Linux operating system must be configured so that the cron.allow file, if it exists, is owned by root. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+chown root /etc/cron.allow
+:
+CIS_COMMANDS
+
+setting 1.115 all review 'OL07-00-021120 The Oracle Linux operating system must be configured so that the cron.allow file, if it exists, is group-owned by root. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+chgrp root /etc/cron.allow
+:
+CIS_COMMANDS
+
+setting 1.116 all review 'OL07-00-021300 The Oracle Linux operating system must disable Kernel core dumps unless needed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+systemctl disable kdump.service
+:
+CIS_COMMANDS
+
+setting 1.127 all review 'OL07-00-030000 The Oracle Linux operating system must be configured so that auditing is configured to produce records containing information to establish what type of events occurred, where the events occurred, the source of the events, and the outcome of the events. These audit records must also identify individual identities of group account users. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+systemctl start auditd.service
+:
+CIS_COMMANDS
+
+setting 1.128 all review 'OL07-00-030010 The Oracle Linux operating system must shut down upon audit processing failure, unless availability is an overriding concern. If availability is a concern, the system must alert the designated staff (System Administrator [SA] and Information System Security Officer [ISSO] at a minimum) in the event of an audit processing failure. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+auditctl -f 2
+
+auditctl -f 1
+:
+CIS_COMMANDS
+
+setting 1.129 all review 'OL07-00-030201 The Oracle Linux operating system must be configured to off-load audit logs onto a different system or storage media from the system being audited. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.130 all review 'OL07-00-030210 The Oracle Linux operating system must take appropriate action when the remote logging buffer is full. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.131 all review 'OL07-00-030211 The Oracle Linux operating system must label all off-loaded audit logs before sending them to the central log server. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.136 all review 'OL07-00-030330 The Oracle Linux operating system must initiate an action to notify the System Administrator (SA) and Information System Security Officer (ISSO), at a minimum, when allocated audit record storage volume reaches 75 percent of the repository maximum audit record storage capacity. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.166 all review 'OL07-00-030805 OL 7 must audit any script or executable called by cron as root or by any privileged user. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo augenrules --load
+:
+CIS_COMMANDS
+
+setting 1.176 all review 'OL07-00-030874 The Oracle Linux operating system must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/security/opasswd. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+systemctl restart auditd
+:
+CIS_COMMANDS
+
+setting 1.184 all review 'OL07-00-040160 The Oracle Linux operating system must be configured so that all network connections associated with a communication session are terminated at the end of the session or after 15 minutes of inactivity from the user at a command prompt, except to fulfill documented and validated mission requirements. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+#!/bin/bash
+declare -xr TMOUT=600
+CIS_COMMANDS
+
+setting 1.189 all review 'OL07-00-040201 The Oracle Linux operating system must implement virtual address space randomization. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.190 all review 'OL07-00-040300 The Oracle Linux operating system must be configured so that all networked systems have SSH installed. (Manual)' 'CIS marks it as Manual; it can cut off remote access' <<'CIS_COMMANDS'
+set -e
+yum install openssh-server.x86_64
+:
+CIS_COMMANDS
+
+setting 1.191 all review 'OL07-00-040310 The Oracle Linux operating system must be configured so that all networked systems use SSH for confidentiality and integrity of transmitted and received information as well as information during preparation for transmission. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+systemctl enable sshd.service
+:
+CIS_COMMANDS
+
+setting 1.201 all review 'OL07-00-040410 The Oracle Linux operating system must be configured so that the SSH public host key files have mode 0644 or less permissive. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+chmod 0644 /etc/ssh/*.key.pub
+:
+CIS_COMMANDS
+
+setting 1.202 all review 'OL07-00-040420 The Oracle Linux operating system must be configured so the SSH private host key files have mode 0640 or less permissive. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+chmod 0640 /path/to/file/ssh_host*key
+:
+CIS_COMMANDS
+
+setting 1.208 all review 'OL07-00-040500 The Oracle Linux operating system must, for networked systems, synchronize clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers, a time server designated for the appropriate DoD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+systemctl restart ntpd
+
+systemctl start ntpd
+
+systemctl restart chronyd.service
+
+systemctl start chronyd.service
+:
+CIS_COMMANDS
+
+setting 1.209 all review 'OL07-00-040510 The Oracle Linux operating system must protect against or limit the effects of Denial of Service (DoS) attacks by validating the operating system is implementing rate-limiting measures on impacted network interfaces. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.210 all review 'OL07-00-040520 The Oracle Linux operating system must enable an application firewall, if available. (Manual)' 'CIS marks it as Manual; a firewall change can cut off remote access' <<'CIS_COMMANDS'
+set -e
+yum install firewalld
+
+systemctl start firewalld
+:
+CIS_COMMANDS
+
+setting 1.215 all review 'OL07-00-040610 The Oracle Linux operating system must not forward Internet Protocol version 4 (IPv4) source-routed packets. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl -system
+:
+CIS_COMMANDS
+
+setting 1.216 all review 'OL07-00-040611 The Oracle Linux operating system must use a reverse-path filter for IPv4 network traffic when possible on all interfaces. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.217 all review 'OL07-00-040612 The Oracle Linux operating system must use a reverse-path filter for IPv4 network traffic when possible by default. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.218 all review 'OL07-00-040620 The Oracle Linux operating system must not forward Internet Protocol version 4 (IPv4) source-routed packets by default. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.219 all review 'OL07-00-040630 The Oracle Linux operating system must not respond to Internet Protocol version 4 (IPv4) Internet Control Message Protocol (ICMP) echoes sent to a broadcast address. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.220 all review 'OL07-00-040640 The Oracle Linux operating system must prevent Internet Protocol version 4 (IPv4) Internet Control Message Protocol (ICMP) redirect messages from being accepted. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.221 all review 'OL07-00-040641 The Oracle Linux operating system must ignore Internet Protocol version 4 (IPv4) Internet Control Message Protocol (ICMP) redirect messages. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.222 all review 'OL07-00-040650 The Oracle Linux operating system must not allow interfaces to perform Internet Protocol version 4 (IPv4) Internet Control Message Protocol (ICMP) redirects by default. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.223 all review 'OL07-00-040660 The Oracle Linux operating system must not send Internet Protocol version 4 (IPv4) Internet Control Message Protocol (ICMP) redirects. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.225 all review 'OL07-00-040680 The Oracle Linux operating system must be configured to prevent unrestricted mail relaying. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+postconf -e 'smtpd_client_restrictions = permit_mynetworks,reject'
+:
+CIS_COMMANDS
+
+setting 1.228 all review 'OL07-00-040710 The Oracle Linux operating system must be configured so that remote X connections are disabled, unless to fulfill documented and validated mission requirements. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+systemctl restart sshd
+:
+CIS_COMMANDS
+
+setting 1.230 all review 'OL07-00-040712 The Oracle Linux operating system SSH server must be configured to use only FIPS-validated key exchange algorithms. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sshd
+:
+CIS_COMMANDS
+
+setting 1.232 all review 'OL07-00-040730 The Oracle Linux operating system must not have a graphical display manager installed unless approved. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it; it turns off the graphical desktop' <<'CIS_COMMANDS'
+set -e
+sudo systemctl set-default multi-user.target
+sudo yum remove xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils
+:
+CIS_COMMANDS
+
+setting 1.233 all review 'OL07-00-040740 The Oracle Linux operating system must not be performing packet forwarding unless the system is a router. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.238 all review 'OL07-00-040830 The Oracle Linux operating system must not forward IPv6 source-routed packets. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.239 all review 'OL07-00-041001 The Oracle Linux operating system must have the required packages for multifactor authentication installed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+yum install pam_pkcs11
+:
+CIS_COMMANDS
+
+setting 1.243 all review 'OL07-00-910055 The Oracle Linux operating system must protect audit information from unauthorized read, modification, or deletion. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+chmod 0600 [audit_file]
+
+chown root:root [audit_file]
+:
+CIS_COMMANDS
+
+
+progress "finished"
+echo
+if [ "$APPLY" = 1 ]; then
+    echo "$done_count done, $failed failed, $review left to review, $other for another profile. Log: $LOG"
+    [ "$failed" = 0 ]
+else
+    echo "$ready ready, $review to review, $other for another profile. Nothing was changed."
+fi

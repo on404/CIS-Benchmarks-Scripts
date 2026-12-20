@@ -1,0 +1,296 @@
+{
+  "document_title": "CIS BottleRocket Benchmark v1.0.0",
+  "document_version": "1.0.0",
+  "recommendations": [
+    {
+      "Number": "1.1.1.1",
+      "Level": "L2",
+      "Title": "Ensure mounting of udf filesystems is disabled (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "The udf filesystem type is the universal disk format used to implement ISO/IEC 13346\nand ECMA-167 specifications. This is an open vendor filesystem type for data storage\non a broad range of media. This filesystem type is necessary to support writing DVDs\nand newer optical disc formats.",
+      "Rationale": "Removing support for unneeded filesystem types reduces the local attack surface of the\nsystem. If this filesystem type is not needed, disable it.",
+      "Audit": "Run the following commands and verify the output is as indicated:\n# modprobe -n -v udf\ninstall /bin/true\n# grep -Fw udf /proc/modules\n<No output>",
+      "Remediation": "Run the following command to disable the udf module:\n# apiclient set kernel.modules.udf.allowed=false\nRun the following command to unload the udf module:\n# rmmod udf"
+    },
+    {
+      "Number": "1.2.1",
+      "Level": "L1",
+      "Title": "Ensure software update repositories are configured (Manual)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "Systems need to have software update repositories configured to ensure they receive\nthe latest updates.",
+      "Rationale": "If a system's software update repositories are misconfigured, important updates may not\nbe identified.",
+      "Audit": "Verify software update repositories are configured correctly. This command should\ndisplay a list of available updates and return without error:\n# apiclient update check",
+      "Remediation": "Configure your software update repositories according to site policy."
+    },
+    {
+      "Number": "1.3.1",
+      "Level": "L1",
+      "Title": "Ensure dm-verity is configured (Automated)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "dm-verity provides transparent integrity checking of block devices using a cryptographic\ndigest. Because dm-verity devices are read-only, filesystems mounted from the devices\nare also read-only.",
+      "Rationale": "Using dm-verity prevents direct modification of the root filesystem. Indirect\nmodifications, whether accidental or malicious, can be detected by rebooting the system\nif corrupt blocks are found.",
+      "Audit": "Verify that the root filesystem is using dm-verity, and that the kernel is configured to\nrestart if corruption is detected.\n# grep -Fw \"dm-mod.create=root,,,ro,0\" /proc/cmdline\n# grep -Fw \"root=/dev/dm-0\" /proc/cmdline\n# grep -Fw \"restart_on_corruption\" /proc/cmdline",
+      "Remediation": "Replace the system or reinstall the distribution.",
+      "References": "1. dm-verity: https://www.kernel.org/doc/html/latest/admin-guide/device-\nmapper/verity.html"
+    },
+    {
+      "Number": "1.4.1",
+      "Level": "L1",
+      "Title": "Ensure setuid programs do not create core dumps (Automated)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "A core dump is the memory of an executable program. It is generally used to determine\nwhy a program aborted. It can also be used to glean confidential information from a core\nfile.",
+      "Rationale": "Setting the fs.suid_dumpable variable to 0 will prevent setuid programs from dumping\ncore.",
+      "Audit": "Run the following command and verify output matches:\n# sysctl fs.suid_dumpable\nfs.suid_dumpable = 0",
+      "Remediation": "Run the following command to set the active kernel parameter and persist the setting:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"fs.suid_dumpable\" = \"0\"\nEOF"
+    },
+    {
+      "Number": "1.4.2",
+      "Level": "L1",
+      "Title": "Ensure address space layout randomization (ASLR) is enabled (Automated)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "Address space layout randomization (ASLR) is an exploit mitigation technique which\nrandomly arranges the address space of key data areas of a process.",
+      "Rationale": "Randomly placing virtual memory regions will make it difficult to write memory page\nexploits as the memory placement will be consistently shifting.",
+      "Audit": "Run the following command and verify output matches:\n# sysctl kernel.randomize_va_space\nkernel.randomize_va_space = 2",
+      "Remediation": "Run the following command to set the active kernel parameter and persist the setting:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"kernel.randomize_va_space\" = \"2\"\nEOF"
+    },
+    {
+      "Number": "1.4.3",
+      "Level": "L1",
+      "Title": "Ensure unprivileged eBPF is disabled (Automated)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "Unprivileged users should not have access to eBPF.",
+      "Rationale": "eBPF requires complex verification and JIT compilation procedures, and any bugs in\nthis logic can compromise kernel security. Access to eBPF can also facilitate\nspeculative execution attacks.",
+      "Audit": "Run the following command and verify output matches:\n# sysctl kernel.unprivileged_bpf_disabled\nkernel.unprivileged_bpf_disabled = 1",
+      "Remediation": "Run the following command to set the active kernel parameter and persist the setting:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"kernel.unprivileged_bpf_disabled\" = \"1\"\nEOF"
+    },
+    {
+      "Number": "1.4.4",
+      "Level": "L2",
+      "Title": "Ensure user namespaces are disabled (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "User namespaces should be disabled unless required.\nNote that user namespaces can be necessary in environments where containers\nrunning as unprivileged users are meant to run other containers. These are often\nreferred to as \"rootless\" containers.",
+      "Rationale": "If user namespaces are enabled, then an unprivileged user can create a new user\nnamespace where their processes have capabilities such as CAP_SYS_ADMIN. This opens\na large attack surface within the kernel that would otherwise be unreachable.",
+      "Audit": "Run the following command and verify output matches:\n# sysctl user.max_user_namespaces\nuser.max_user_namespaces = 0",
+      "Remediation": "Run the following command to set the active kernel parameter and persist the setting:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"user.max_user_namespaces\" = \"0\"\nEOF"
+    },
+    {
+      "Number": "1.5.1",
+      "Level": "L1",
+      "Title": "Ensure SELinux is configured (Automated)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "SELinux must be enabled and in enforcing mode.",
+      "Rationale": "The mandatory access controls provided by the default SELinux policy are a critical\nmechanism to prevent containers from accessing sensitive data or modifying system\nfiles that belong to the host or to other containers.",
+      "Audit": "Verify that SELinux is enabled, that it is set to enforcing mode, and that the expected\npolicy is loaded.\n# sestatus\nSELinux status:                 enabled\nLoaded policy name:             fortified\nCurrent mode:                   enforcing\nMode from config file:          enforcing\nPolicy MLS status:              enabled\nPolicy deny_unknown status:     denied\nMemory protection checking:     actual (secure)",
+      "Remediation": "Replace the system or reinstall the distribution.",
+      "References": "1. SELinux Project: https://github.com/SELinuxProject"
+    },
+    {
+      "Number": "1.5.2",
+      "Level": "L2",
+      "Title": "Ensure Lockdown is configured (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "Lockdown must be enabled in integrity mode.\nNote that this prevents unsigned kernel modules from being loaded. This could interfere\nwith the operation of hardware or third-party software that depends on these modules.",
+      "Rationale": "Many security mechanisms ultimately depend on the kernel for enforcement. This\nincludes access controls such as capabilities and SELinux, and integrity checks such as\ndm-verity. Modifications to the running kernel could bypass or subvert these\nmechanisms.",
+      "Audit": "Verify that Lockdown is enabled in integrity mode.\n# grep -Fw '[integrity]' /sys/kernel/security/lockdown\nnone [integrity] confidentiality",
+      "Remediation": "Run the following command to enable Lockdown in integrity mode:\n# apiclient set kernel.lockdown=integrity"
+    },
+    {
+      "Number": "1.6",
+      "Level": "L1",
+      "Title": "Ensure updates, patches, and additional security software are installed (Manual)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "Periodically updates are released for included software either due to security flaws or to\ninclude additional functionality.",
+      "Rationale": "It is recommended that the latest software updates be used to take advantage of the\nlatest functionality and security enhancements. As with any software installation,\norganizations need to determine if a given update meets their requirements and verify\nthe compatibility and supportability of any additional software against the update\nrevision that is selected.",
+      "Audit": "Verify there are no updates to install. This command should display a list of available\nupdates and return without error:\n# apiclient update check",
+      "Remediation": "Update the software on the system according to site policy.\nThis command will apply the latest available update and reboot the system to apply it if\nnecessary:\n# apiclient update apply --check --reboot",
+      "Additional Information": "Site policy may mandate a testing period before install onto production systems for\navailable updates."
+    },
+    {
+      "Number": "2.1.1.1",
+      "Level": "L1",
+      "Title": "Ensure chrony is configured (Automated)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "chrony is a daemon which implements the Network Time Protocol (NTP). It is designed\nto synchronize system clocks across a variety of systems and use a source that is\nhighly accurate.",
+      "Rationale": "Proper configuration of chrony is vital to ensuring time synchronization is working\nproperly.",
+      "Audit": "Run the following command and verify that time servers are configured:\n# apiclient get settings.ntp.time-servers\n{\n  \"settings\": {\n    \"ntp\": {\n      \"time-servers\": [\n        \"...\"\n      ]\n    }\n  }\n}\nRun the following command and verify that chrony is active:\n# systemctl is-active chronyd\nactive",
+      "Remediation": "Configure additional time servers as needed.\nThe following command would add \"2.pool.ntp.org\" to the list of time servers.\n# apiclient apply <<EOF\n[settings.ntp]\ntime-servers = [ \"2.pool.ntp.org\" ]\nEOF\nIf chrony is not running, update to a version of the OS with the correct service\nconfiguration.",
+      "References": "1. chrony: http://chrony.tuxfamily.org"
+    },
+    {
+      "Number": "3.1.1",
+      "Level": "L2",
+      "Title": "Ensure packet redirect sending is disabled (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "ICMP Redirects are used to send routing information to other hosts. As a host itself\ndoes not act as a router (in a host only configuration), there is no need to send\nredirects.",
+      "Rationale": "An attacker could use a compromised host to send invalid ICMP redirects to other\nrouter devices in an attempt to corrupt routing and have users access a system set up\nby the attacker as opposed to a valid system.",
+      "Audit": "Run the following commands and verify output matches:\n# sysctl net.ipv4.conf.all.send_redirects\nnet.ipv4.conf.all.send_redirects = 0\n# sysctl net.ipv4.conf.default.send_redirects\nnet.ipv4.conf.default.send_redirects = 0",
+      "Remediation": "Run the following command to set the active kernel parameters and persist the settings:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"net.ipv4.conf.all.send_redirects\" = \"0\"\n\"net.ipv4.conf.default.send_redirects\" = \"0\"\nEOF\nRun the following command to flush the routing cache:\n# sysctl -w net.ipv4.route.flush=1"
+    },
+    {
+      "Number": "3.2.1",
+      "Level": "L2",
+      "Title": "Ensure source routed packets are not accepted (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "In networking, source routing allows a sender to partially or fully specify the route\npackets take through a network. In contrast, non-source routed packets travel a path\ndetermined by routers in the network. In some cases, systems may not be routable or\nreachable from some locations (e.g. private addresses vs. Internet routable), and so\nsource routed packets would need to be used.",
+      "Rationale": "Setting net.ipv4.conf.all.accept_source_route,\nnet.ipv4.conf.default.accept_source_route,\nnet.ipv6.conf.all.accept_source_route and\nnet.ipv6.conf.default.accept_source_route to 0 disables the system from accepting\nsource routed packets. Assume this system was capable of routing packets to Internet\nroutable addresses on one interface and private addresses on another interface.\nAssume that the private addresses were not routable to the Internet routable addresses\nand vice versa. Under normal routing circumstances, an attacker from the Internet\nroutable addresses could not use the system as a way to reach the private address\nsystems. If, however, source routed packets were allowed, they could be used to gain\naccess to the private address systems as the route could be specified, rather than rely\non routing protocols that did not allow this routing.",
+      "Audit": "Run the following commands and verify output matches:\n# sysctl net.ipv4.conf.all.accept_source_route\nnet.ipv4.conf.all.accept_source_route = 0\n# sysctl net.ipv4.conf.default.accept_source_route\nnet.ipv4.conf.default.accept_source_route = 0\n# sysctl net.ipv6.conf.all.accept_source_route\nnet.ipv6.conf.all.accept_source_route = 0\n# sysctl net.ipv6.conf.default.accept_source_route\nnet.ipv6.conf.default.accept_source_route = 0",
+      "Remediation": "Run the following command to set the active kernel parameters and persist the settings:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"net.ipv4.conf.all.accept_source_route\" = \"0\"\n\"net.ipv4.conf.default.accept_source_route\" = \"0\"\n\"net.ipv6.conf.all.accept_source_route\" = \"0\"\n\"net.ipv6.conf.default.accept_source_route\" = \"0\"\nEOF\nRun the following command to flush the routing caches:\n# sysctl -w net.ipv4.route.flush=1\n# sysctl -w net.ipv6.route.flush=1"
+    },
+    {
+      "Number": "3.2.2",
+      "Level": "L2",
+      "Title": "Ensure ICMP redirects are not accepted (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "ICMP redirect messages are packets that convey routing information and tell your host\n(acting as a router) to send packets via an alternate path. It is a way of allowing an\noutside routing device to update your system routing tables. By setting\nnet.ipv4.conf.all.accept_redirects and net.ipv6.conf.all.accept_redirects to 0,\nthe system will not accept any ICMP redirect messages, and therefore, won't allow\noutsiders to update the system's routing tables.",
+      "Rationale": "Attackers could use bogus ICMP redirect messages to maliciously alter the system\nrouting tables and get them to send packets to incorrect networks and allow your\nsystem packets to be captured.",
+      "Audit": "Run the following commands and verify output matches:\n# sysctl net.ipv4.conf.all.accept_redirects\nnet.ipv4.conf.all.accept_redirects = 0\n# sysctl net.ipv4.conf.default.accept_redirects\nnet.ipv4.conf.default.accept_redirects = 0\n# sysctl net.ipv6.conf.all.accept_redirects\nnet.ipv6.conf.all.accept_redirects = 0\n# sysctl net.ipv6.conf.default.accept_redirects\nnet.ipv6.conf.default.accept_redirects = 0",
+      "Remediation": "Run the following command to set the active kernel parameters and persist the settings:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"net.ipv4.conf.all.accept_redirects\" = \"0\"\n\"net.ipv4.conf.default.accept_redirects\" = \"0\"\n\"net.ipv6.conf.all.accept_redirects\" = \"0\"\n\"net.ipv6.conf.default.accept_redirects\" = \"0\"\nEOF\nRun the following commands to flush the routing caches:\n# sysctl -w net.ipv4.route.flush=1\n# sysctl -w net.ipv6.route.flush=1"
+    },
+    {
+      "Number": "3.2.3",
+      "Level": "L2",
+      "Title": "Ensure secure ICMP redirects are not accepted (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "Secure ICMP redirects are the same as ICMP redirects, except they come from\ngateways listed on the default gateway list. It is assumed that these gateways are\nknown to your system, and that they are likely to be secure.",
+      "Rationale": "It is still possible for even known gateways to be compromised. Setting\nnet.ipv4.conf.all.secure_redirects to 0 protects the system from routing table\nupdates by possibly compromised known gateways.",
+      "Audit": "Run the following commands and verify output matches:\n# sysctl net.ipv4.conf.all.secure_redirects\nnet.ipv4.conf.all.secure_redirects = 0\n# sysctl net.ipv4.conf.default.secure_redirects\nnet.ipv4.conf.default.secure_redirects = 0",
+      "Remediation": "Run the following command to set the active kernel parameters and persist the settings:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"net.ipv4.conf.all.secure_redirects\" = \"0\"\n\"net.ipv4.conf.default.secure_redirects\" = \"0\"\nEOF\nRun the following command to flush the routing cache:\n# sysctl -w net.ipv4.route.flush=1"
+    },
+    {
+      "Number": "3.2.4",
+      "Level": "L2",
+      "Title": "Ensure suspicious packets are logged (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "When enabled, this feature logs packets with un-routable source addresses to the\nkernel log.",
+      "Rationale": "Enabling this feature and logging these packets allows an administrator to investigate\nthe possibility that an attacker is sending spoofed packets to their system.",
+      "Audit": "Run the following commands and verify output matches:\n# sysctl net.ipv4.conf.all.log_martians\nnet.ipv4.conf.all.log_martians = 1\n# sysctl net.ipv4.conf.default.log_martians\nnet.ipv4.conf.default.log_martians = 1",
+      "Remediation": "Run the following command to set the active kernel parameters and persist the settings:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"net.ipv4.conf.all.log_martians\" = \"1\"\n\"net.ipv4.conf.default.log_martians\" = \"1\"\nEOF\nRun the following command to flush the routing cache:\n# sysctl -w net.ipv4.route.flush=1"
+    },
+    {
+      "Number": "3.2.5",
+      "Level": "L1",
+      "Title": "Ensure broadcast ICMP requests are ignored (Automated)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "Setting net.ipv4.icmp_echo_ignore_broadcasts to 1 will cause the system to ignore all\nICMP echo and timestamp requests to broadcast and multicast addresses.",
+      "Rationale": "Accepting ICMP echo and timestamp requests with broadcast or multicast destinations\nfor your network could be used to trick your host into starting (or participating) in a\nSmurf attack. A Smurf attack relies on an attacker sending large amounts of ICMP\nbroadcast messages with a spoofed source address. All hosts receiving this message\nand responding would send echo-reply messages back to the spoofed address, which is\nprobably not routable. If many hosts respond to the packets, the amount of traffic on the\nnetwork could be significantly multiplied.",
+      "Audit": "Run the following command and verify output matches:\n# sysctl net.ipv4.icmp_echo_ignore_broadcasts\nnet.ipv4.icmp_echo_ignore_broadcasts = 1",
+      "Remediation": "Run the following command to set the active kernel parameter and persist the setting:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"net.ipv4.icmp_echo_ignore_broadcasts\" = \"1\"\nEOF\nRun the following command to flush the routing cache:\n# sysctl -w net.ipv4.route.flush=1"
+    },
+    {
+      "Number": "3.2.6",
+      "Level": "L1",
+      "Title": "Ensure bogus ICMP responses are ignored (Automated)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "Setting icmp_ignore_bogus_error_responses to 1 prevents the kernel from logging\nbogus responses (RFC-1122 non-compliant) from broadcast reframes, keeping file\nsystems from filling up with useless log messages.",
+      "Rationale": "Some routers (and some attackers) will send responses that violate RFC-1122 and\nattempt to fill up a log file system with many useless error messages.",
+      "Audit": "Run the following command and verify output matches:\n# sysctl net.ipv4.icmp_ignore_bogus_error_responses\nnet.ipv4.icmp_ignore_bogus_error_responses = 1",
+      "Remediation": "Run the following command to set the active kernel parameter and persist the setting:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"net.ipv4.icmp_ignore_bogus_error_responses\" = \"1\"\nEOF\nRun the following command to flush the routing cache:\n# sysctl -w net.ipv4.route.flush=1"
+    },
+    {
+      "Number": "3.2.7",
+      "Level": "L1",
+      "Title": "Ensure TCP SYN Cookies is enabled (Automated)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "When tcp_syncookies is set, the kernel will handle TCP SYN packets normally until the\nhalf-open connection queue is full, at which time, the SYN cookie functionality kicks in.\nSYN cookies work by not using the SYN queue at all. Instead, the kernel simply replies\nto the SYN with a SYN|ACK, but will include a specially crafted TCP sequence number\nthat encodes the source and destination IP address and port number and the time the\npacket was sent. A legitimate connection would send the ACK packet of the three way\nhandshake with the specially crafted sequence number. This allows the system to verify\nthat it has received a valid response to a SYN cookie and allow the connection, even\nthough there is no corresponding SYN in the queue.",
+      "Rationale": "Attackers use SYN flood attacks to perform a denial of service attacked on a system by\nsending many SYN packets without completing the three way handshake. This will\nquickly use up slots in the kernel's half-open connection queue and prevent legitimate\nconnections from succeeding. SYN cookies allow the system to keep accepting valid\nconnections, even if under a denial of service attack.",
+      "Audit": "Run the following command and verify output matches:\n# sysctl net.ipv4.tcp_syncookies\nnet.ipv4.tcp_syncookies = 1",
+      "Remediation": "Run the following command to set the active kernel parameter and persist the setting:\n# apiclient apply <<EOF\n[settings.kernel.sysctl]\n\"net.ipv4.tcp_syncookies\" = \"1\"\nEOF\nRun the following command to flush the routing cache:\n# sysctl -w net.ipv4.route.flush=1"
+    },
+    {
+      "Number": "3.3.1",
+      "Level": "L2",
+      "Title": "Ensure SCTP is disabled (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "The Stream Control Transmission Protocol (SCTP) is a transport layer protocol used to\nsupport message oriented communication, with several streams of messages in one\nconnection. It serves a similar function as TCP and UDP, incorporating features of both.\nIt is message-oriented like UDP, and ensures reliable in-sequence transport of\nmessages with congestion control like TCP.",
+      "Rationale": "If the protocol is not being used, it is recommended that kernel module not be loaded,\ndisabling the service to reduce the potential attack surface.",
+      "Audit": "Run the following commands and verify the output is as indicated:\n# modprobe -n -v sctp\ninstall /bin/true\n# grep -w sctp /proc/modules\n<No output>",
+      "Remediation": "Run the following command to disable the sctp module:\n# apiclient set kernel.modules.sctp.allowed=false"
+    },
+    {
+      "Number": "3.4.1.1",
+      "Level": "L2",
+      "Title": "Ensure IPv4 default deny firewall policy (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "A default deny all policy on connections ensures that any unconfigured network usage\nwill be rejected.",
+      "Rationale": "With a default accept policy the firewall will accept any packet that is not configured to\nbe denied. It is easier to allow list acceptable usage than to deny list unacceptable\nusage.",
+      "Audit": "Run the following command and verify that the policy for the INPUT, OUTPUT, and FORWARD\nchains is DROP or REJECT :\n# iptables -L\nChain INPUT (policy DROP)\nChain FORWARD (policy DROP)\nChain OUTPUT (policy DROP)",
+      "Remediation": "Run the following commands to implement a default DROP policy:\n# iptables -P INPUT DROP\n# iptables -P OUTPUT DROP\n# iptables -P FORWARD DROP",
+      "Additional Information": "Changing firewall settings while connected over network can result in being locked out\nof the system.\nRemediation will only affect the active system firewall, be sure to configure the default\npolicy in your firewall management to apply on boot as well."
+    },
+    {
+      "Number": "3.4.1.2",
+      "Level": "L2",
+      "Title": "Ensure IPv4 loopback traffic is configured (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "Configure the loopback interface to accept traffic. Configure all other interfaces to deny\ntraffic to the loopback network (127.0.0.0/8).",
+      "Rationale": "Loopback traffic is generated between processes on machine and is typically critical to\noperation of the system. The loopback interface is the only place that loopback network\n(127.0.0.0/8) traffic should be seen, all other interfaces should ignore traffic on this\nnetwork as an anti-spoofing measure.",
+      "Audit": "Run the following commands and verify output includes the listed rules in order (packet\nand byte counts may differ):\n# iptables -L INPUT -v -n\nChain INPUT (policy DROP 0 packets, 0 bytes)\n pkts bytes target     prot opt in     out     source\ndestination\n    0     0 ACCEPT     all  --  lo     *       0.0.0.0/0            0.0.0.0/0\n    0     0 DROP       all  --  *      *       127.0.0.0/8          0.0.0.0/0\n # iptables -L OUTPUT -v -n\nChain OUTPUT (policy DROP 0 packets, 0 bytes)\n pkts bytes target     prot opt in     out     source\ndestination\n    0     0 ACCEPT     all  --  *      lo      0.0.0.0/0            0.0.0.0/0",
+      "Remediation": "Run the following commands to implement the loopback rules:\n# iptables -A INPUT -i lo -j ACCEPT\n# iptables -A OUTPUT -o lo -j ACCEPT\n# iptables -A INPUT -s 127.0.0.0/8 -j DROP",
+      "Additional Information": "Changing firewall settings while connected over network can result in being locked out\nof the system.\nRemediation will only affect the active system firewall, be sure to configure the default\npolicy in your firewall management to apply on boot as well."
+    },
+    {
+      "Number": "3.4.1.3",
+      "Level": "L2",
+      "Title": "Ensure IPv4 outbound and established connections are configured (Manual)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "Configure the firewall rules for new outbound, and established connections.",
+      "Rationale": "If rules are not in place for new outbound, and established connections all packets will\nbe dropped by the default policy preventing network usage.",
+      "Audit": "Run the following command and verify all rules for new outbound, and established\nconnections match site policy:\n# iptables -L -v -n",
+      "Remediation": "Configure iptables in accordance with site policy. The following commands will\nimplement a policy to allow all outbound connections and all established connections:\n# iptables -A OUTPUT -p tcp -m state --state NEW,ESTABLISHED -j ACCEPT\n# iptables -A OUTPUT -p udp -m state --state NEW,ESTABLISHED -j ACCEPT\n# iptables -A OUTPUT -p icmp -m state --state NEW,ESTABLISHED -j ACCEPT\n# iptables -A INPUT -p tcp -m state --state ESTABLISHED -j ACCEPT\n# iptables -A INPUT -p udp -m state --state ESTABLISHED -j ACCEPT\n# iptables -A INPUT -p icmp -m state --state ESTABLISHED -j ACCEPT",
+      "Additional Information": "Changing firewall settings while connected over network can result in being locked out\nof the system.\nRemediation will only affect the active system firewall, be sure to configure the default\npolicy in your firewall management to apply on boot as well."
+    },
+    {
+      "Number": "3.4.2.1",
+      "Level": "L2",
+      "Title": "Ensure IPv6 default deny firewall policy (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "A default deny all policy on connections ensures that any unconfigured network usage\nwill be rejected.",
+      "Rationale": "With a default accept policy the firewall will accept any packet that is not configured to\nbe denied. It is easier to allow list acceptable usage than to deny list unacceptable\nusage.",
+      "Audit": "Run the following command and verify that the policy for the INPUT, OUTPUT, and FORWARD\nchains is DROP or REJECT:\n# ip6tables -L\nChain INPUT (policy DROP)\nChain FORWARD (policy DROP)\nChain OUTPUT (policy DROP)",
+      "Remediation": "Run the following commands to implement a default DROP policy:\n# ip6tables -P INPUT DROP\n# ip6tables -P OUTPUT DROP\n# ip6tables -P FORWARD DROP",
+      "Additional Information": "Changing firewall settings while connected over network can result in being locked out\nof the system.\nRemediation will only affect the active system firewall, be sure to configure the default\npolicy in your firewall management to apply on boot as well."
+    },
+    {
+      "Number": "3.4.2.2",
+      "Level": "L2",
+      "Title": "Ensure IPv6 loopback traffic is configured (Automated)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "Configure the loopback interface to accept traffic. Configure all other interfaces to deny\ntraffic to the loopback network (::1).",
+      "Rationale": "Loopback traffic is generated between processes on machine and is typically critical to\noperation of the system. The loopback interface is the only place that loopback network\n(::1) traffic should be seen, all other interfaces should ignore traffic on this network as\nan anti-spoofing measure.",
+      "Audit": "Run the following commands and verify output includes the listed rules in order (packet\nand byte counts may differ):\n# ip6tables -L INPUT -v -n\nChain INPUT (policy DROP 0 packets, 0 bytes)\npkts bytes target     prot opt in     out     source\ndestination\n    0     0 ACCEPT     all      lo     *       ::/0                 ::/0\n    0     0 DROP       all      *      *       ::1                  ::/0\n# ip6tables -L OUTPUT -v -n\nChain OUTPUT (policy DROP 0 packets, 0 bytes)\npkts bytes target     prot opt in     out     source\ndestination\n    0     0 ACCEPT     all      *      lo      ::/0                 ::/0",
+      "Remediation": "Run the following commands to implement the loopback rules:\n# ip6tables -A INPUT -i lo -j ACCEPT\n# ip6tables -A OUTPUT -o lo -j ACCEPT\n# ip6tables -A INPUT -s ::1 -j DROP",
+      "Additional Information": "Changing firewall settings while connected over network can result in being locked out\nof the system.\nRemediation will only affect the active system firewall, be sure to configure the default\npolicy in your firewall management to apply on boot as well."
+    },
+    {
+      "Number": "3.4.2.3",
+      "Level": "L2",
+      "Title": "Ensure IPv6 outbound and established connections are configured (Manual)",
+      "Profile Applicability": "•  Level 2 - Server",
+      "Description": "Configure the firewall rules for new outbound, and established IPv6 connections.",
+      "Rationale": "If rules are not in place for new outbound, and established connections all packets will\nbe dropped by the default policy preventing network usage.",
+      "Audit": "Run the following command and verify all rules for new outbound, and established\nconnections match site policy:\n# ip6tables -L -v -n",
+      "Remediation": "Configure iptables in accordance with site policy. The following commands will\nimplement a policy to allow all outbound connections and all established connections:\n# ip6tables -A OUTPUT -p tcp -m state --state NEW,ESTABLISHED -j ACCEPT\n# ip6tables -A OUTPUT -p udp -m state --state NEW,ESTABLISHED -j ACCEPT\n# ip6tables -A OUTPUT -p icmp -m state --state NEW,ESTABLISHED -j ACCEPT\n# ip6tables -A INPUT -p tcp -m state --state ESTABLISHED -j ACCEPT\n# ip6tables -A INPUT -p udp -m state --state ESTABLISHED -j ACCEPT\n# ip6tables -A INPUT -p icmp -m state --state ESTABLISHED -j ACCEPT",
+      "Additional Information": "Changing firewall settings while connected over network can result in being locked out\nof the system.\nRemediation will only affect the active system firewall, be sure to configure the default\npolicy in your firewall management to apply on boot as well."
+    },
+    {
+      "Number": "4.1.1.1",
+      "Level": "L1",
+      "Title": "Ensure journald is configured to write logs to persistent disk (Automated)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "Data from the journal may be stored in volatile memory or persisted locally on the\nserver. Logs in memory will be lost upon a system reboot. By persisting logs to local\ndisk on the server they are protected from loss.",
+      "Rationale": "Writing log data to disk will provide the ability to forensically reconstruct events which\nmay have impacted the operations or security of a system even after a system crash or\nreboot.",
+      "Audit": "Review /usr/lib/systemd/journald.conf.d/journald.conf and verify that logs are\npersisted to disk:\n# grep -Fw Storage /usr/lib/systemd/journald.conf.d/journald.conf\nStorage=persistent",
+      "Remediation": "Update to a version of the OS with the correct journald configuration."
+    },
+    {
+      "Number": "4.1.2",
+      "Level": "L1",
+      "Title": "Ensure permissions on journal files are configured (Automated)",
+      "Profile Applicability": "•  Level 1 - Server",
+      "Description": "The journal is stored in /var/log/journal, and contains logged information from all\nservices on the system.",
+      "Rationale": "It is important to ensure that log files have the correct permissions to ensure that\nsensitive data is archived and protected.",
+      "Audit": "Run the following command and verify that other has no permissions on any files and\ngroup does not have write or execute permissions on any files:\n# find /var/log/journal -type f -perm /g+wx,o+rwx",
+      "Remediation": "Run the following commands to set permissions on all existing log files:\n# find /var/log/journal -type f -perm /g+wx,o+rwx -exec chmod g-wx,o-rwx \"{}\"\n+"
+    }
+  ]
+}

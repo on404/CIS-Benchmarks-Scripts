@@ -1,0 +1,718 @@
+﻿#Requires -Version 5.1
+#Requires -RunAsAdministrator
+<#
+  CIS Microsoft Windows Server 2019 Stand-alone Benchmark v2.0.0 - Level 1
+  Applies the registry settings for this level. Made by cis_repo_builder.py.
+  Preview without changing anything:   .\l1_windows_server_2019_stand_alone_v2.ps1 -WhatIf
+  Test on a virtual machine before you use it on real computers.
+#>
+[CmdletBinding(SupportsShouldProcess)]
+param(
+    [switch]$Force   # run even if this is a different version of Windows
+)
+
+$expected = 'Windows Server 2019(?! R2)(?![\d.])'
+$caption = (Get-CimInstance Win32_OperatingSystem).Caption
+if ($expected -and $caption -notmatch $expected -and -not $Force) {
+    throw ('This script is for Microsoft Windows Server 2019 Stand-alone, but this computer runs ' + $caption + '. Use -Force to run it anyway.')
+}
+
+# Machine settings (HKLM)
+$l1hklm = @(
+    # 2.3.1.1 Ensure 'Accounts: Block Microsoft accounts' is set to 'Users can't add or log on with Microsoft accounts' (Automated)
+    #   Benchmark: REG_DWORD value of 3
+    @{ Id = '2.3.1.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'NoConnectedUser'; Type = 'DWord'; Value = 3 }
+    # 2.3.1.3 Ensure 'Accounts: Limit local account use of blank passwords to console logon only' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.1.3'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'LimitBlankPasswordUse'; Type = 'DWord'; Value = 1 }
+    # 2.3.2.1 Ensure 'Audit: Force audit policy subcategory settings (Windows Vista or later) to override audit policy category settings' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.2.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'SCENoApplyLegacyAuditPolicy'; Type = 'DWord'; Value = 1 }
+    # 2.3.2.2 Ensure 'Audit: Shut down system immediately if unable to log security audits' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '2.3.2.2'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'CrashOnAuditFail'; Type = 'DWord'; Value = 0 }
+    # 2.3.4.1 Ensure 'Devices: Prevent users from installing printer drivers' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.4.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Print\Providers\LanMan Print Services\Servers'; Name = 'AddPrinterDrivers'; Type = 'DWord'; Value = 1 }
+    # 2.3.7.1 Ensure 'Interactive logon: Do not require CTRL+ALT+DEL' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '2.3.7.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'DisableCAD'; Type = 'DWord'; Value = 0 }
+    # 2.3.7.2 Ensure 'Interactive logon: Don't display last signed-in' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.7.2'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'DontDisplayLastUserName'; Type = 'DWord'; Value = 1 }
+    # 2.3.7.3 Ensure 'Interactive logon: Machine inactivity limit' is set to '900 or fewer second(s), but not 0' (Automated)
+    #   Benchmark: REG_DWORD value of 900 or less, but not 0
+    @{ Id = '2.3.7.3'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'InactivityTimeoutSecs'; Type = 'DWord'; Value = 900 }
+    # 2.3.7.6 Ensure 'Interactive logon: Prompt user to change password before expiration' is set to 'between 5 and 14 days' (Automated)
+    #   Benchmark: REG_DWORD value between 5 and 14
+    @{ Id = '2.3.7.6'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'PasswordExpiryWarning'; Type = 'DWord'; Value = 5 }
+    # 2.3.7.7 Ensure 'Interactive logon: Require Domain Controller Authentication to unlock workstation' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.7.7'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'ForceUnlockLogon'; Type = 'DWord'; Value = 1 }
+    # 2.3.7.8 Ensure 'Interactive logon: Smart card removal behavior' is set to 'Lock Workstation' or higher (Automated)
+    #   Benchmark: REG_SZ value of 1, 2, or 3
+    @{ Id = '2.3.7.8'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'ScRemoveOption'; Type = 'String'; Value = '1' }
+    # 2.3.8.1 Ensure 'Microsoft network client: Digitally sign communications (always)' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.8.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters'; Name = 'RequireSecuritySignature'; Type = 'DWord'; Value = 1 }
+    # 2.3.8.2 Ensure 'Microsoft network client: Digitally sign communications (if server agrees)' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.8.2'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters'; Name = 'EnableSecuritySignature'; Type = 'DWord'; Value = 1 }
+    # 2.3.8.3 Ensure 'Microsoft network client: Send unencrypted password to third-party SMB servers' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '2.3.8.3'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters'; Name = 'EnablePlainTextPassword'; Type = 'DWord'; Value = 0 }
+    # 2.3.9.1 Ensure 'Microsoft network server: Amount of idle time required before suspending session' is set to '15 or fewer minute(s)' (Automated)
+    #   Benchmark: REG_DWORD value of 15 or less
+    @{ Id = '2.3.9.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'AutoDisconnect'; Type = 'DWord'; Value = 15 }
+    # 2.3.9.2 Ensure 'Microsoft network server: Digitally sign communications (always)' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.9.2'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'RequireSecuritySignature'; Type = 'DWord'; Value = 1 }
+    # 2.3.9.3 Ensure 'Microsoft network server: Digitally sign communications (if client agrees)' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.9.3'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'EnableSecuritySignature'; Type = 'DWord'; Value = 1 }
+    # 2.3.9.4 Ensure 'Microsoft network server: Disconnect clients when logon hours expire' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.9.4'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'enableforcedlogoff'; Type = 'DWord'; Value = 1 }
+    # 2.3.9.5 Ensure 'Microsoft network server: Server SPN target name validation level' is set to 'Accept if provided by client' or higher (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.9.5'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'SMBServerNameHardeningLevel'; Type = 'DWord'; Value = 1 }
+    # 2.3.10.1 Ensure 'Network access: Allow anonymous SID/Name translation' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.10.1'; Role = ''; Key = 'System\CurrentControlSet\Control\Lsa'; Name = 'TurnOffAnonymousBlock'; Type = 'DWord'; Value = 1 }
+    # 2.3.10.2 Ensure 'Network access: Do not allow anonymous enumeration of SAM accounts' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.10.2'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'RestrictAnonymousSAM'; Type = 'DWord'; Value = 1 }
+    # 2.3.10.3 Ensure 'Network access: Do not allow anonymous enumeration of SAM accounts and shares' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.10.3'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'RestrictAnonymous'; Type = 'DWord'; Value = 1 }
+    # 2.3.10.5 Ensure 'Network access: Let Everyone permissions apply to anonymous users' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '2.3.10.5'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'EveryoneIncludesAnonymous'; Type = 'DWord'; Value = 0 }
+    # 2.3.10.6 Configure 'Network access: Named Pipes that can be accessed anonymously' (Automated)
+    #   Benchmark: REG_MULTI_SZ value of 0
+    @{ Id = '2.3.10.6'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'NullSessionPipes'; Type = 'MultiString'; Value = @('0') }
+    # 2.3.10.7 Configure 'Network access: Remotely accessible registry paths' is configured (Automated)
+    #   Benchmark: REG_MULTI_SZ value of System\CurrentControlSet\Control\ProductOptions,System\CurrentControlSet\Control\Server Applications,Software\Microsoft\Windows NT\CurrentVersion
+    @{ Id = '2.3.10.7'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedExactPaths'; Name = 'Machine'; Type = 'MultiString'; Value = @('System\CurrentControlSet\Control\ProductOptions', 'System\CurrentControlSet\Control\Server Applications', 'Software\Microsoft\Windows NT\CurrentVersion') }
+    # 2.3.10.8 Configure 'Network access: Remotely accessible registry paths and sub-paths' is configured (Automated)
+    #   Benchmark: REG_MULTI_SZ value of System\CurrentControlSet\Control\Print\Printers,System\CurrentControlSet\Services\Eventlog,Software\Microsoft\OLAP Server,Software\Microsoft\Windows NT\CurrentVersion\Print,Software\Microsoft\Windows NT\CurrentVersion\Windows,System\CurrentControlSet\Control\
+    @{ Id = '2.3.10.8'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedPaths'; Name = 'Machine'; Type = 'MultiString'; Value = @('System\CurrentControlSet\Control\Print\Printers', 'System\CurrentControlSet\Services\Eventlog', 'Software\Microsoft\OLAP Server', 'Software\Microsoft\Windows NT\CurrentVersion\Print', 'Software\Microsoft\Windows NT\CurrentVersion\Windows', 'System\CurrentControlSet\Control\ContentIndex', 'System\CurrentControlSet\Control\Terminal Server', 'System\CurrentControlSet\Control\Terminal Server\UserConfig', 'System\CurrentControlSet\Control\Terminal Server\DefaultUserConfiguration', 'Software\Microsoft\Windows NT\CurrentVersion\Perflib', 'System\CurrentControlSet\Services\SysmonLog', 'System\CurrentControlSet\Services\CertSvc', 'System\CurrentControlSet\Services\WINS') }
+    # 2.3.10.9 Ensure 'Network access: Restrict anonymous access to Named Pipes and Shares' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.10.9'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'RestrictNullSessAccess'; Type = 'DWord'; Value = 1 }
+    # 2.3.10.10 Ensure 'Network access: Restrict clients allowed to make remote calls to SAM' is set to 'Administrators: Remote Access: Allow' (Automated)
+    #   Benchmark: REG_SZ value of O:BAG:BAD:(A;;RC;;;BA)
+    @{ Id = '2.3.10.10'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'restrictremotesam'; Type = 'String'; Value = 'O:BAG:BAD:(A;;RC;;;BA)' }
+    # 2.3.10.11 Ensure 'Network access: Shares that can be accessed anonymously' is set to 'None' (Automated)
+    #   Benchmark: REG_MULTI_SZ value that is blank i.e. no value in key
+    @{ Id = '2.3.10.11'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'NullSessionShares'; Type = 'MultiString'; Value = @() }
+    # 2.3.10.12 Ensure 'Network access: Sharing and security model for local accounts' is set to 'Classic - local users authenticate as themselves' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '2.3.10.12'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'ForceGuest'; Type = 'DWord'; Value = 0 }
+    # 2.3.11.1 Ensure 'Network security: Allow Local System to use computer identity for NTLM' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.11.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'UseMachineId'; Type = 'DWord'; Value = 1 }
+    # 2.3.11.2 Ensure 'Network security: Allow LocalSystem NULL session fallback' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '2.3.11.2'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'; Name = 'AllowNullSessionFallback'; Type = 'DWord'; Value = 0 }
+    # 2.3.11.3 Ensure 'Network Security: Allow PKU2U authentication requests to this computer to use online identities' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '2.3.11.3'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\pku2u'; Name = 'AllowOnlineID'; Type = 'DWord'; Value = 0 }
+    # 2.3.11.4 Ensure 'Network security: Configure encryption types allowed for Kerberos' is set to 'AES128_HMAC_SHA1, AES256_HMAC_SHA1, Future encryption types' (Automated)
+    #   Benchmark: REG_DWORD value of 2147483640
+    @{ Id = '2.3.11.4'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters'; Name = 'SupportedEncryptionTypes'; Type = 'DWord'; Value = 2147483640 }
+    # 2.3.11.5 Ensure 'Network security: Do not store LAN Manager hash value on next password change' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.11.5'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'NoLMHash'; Type = 'DWord'; Value = 1 }
+    # 2.3.11.7 Ensure 'Network security: LAN Manager authentication level' is set to 'Send NTLMv2 response only. Refuse LM & NTLM' (Automated)
+    #   Benchmark: REG_DWORD value of 5
+    @{ Id = '2.3.11.7'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'LmCompatibilityLevel'; Type = 'DWord'; Value = 5 }
+    # 2.3.11.8 Ensure 'Network security: LDAP client signing requirements' is set to 'Negotiate signing' or higher (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.11.8'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LDAP'; Name = 'LDAPClientIntegrity'; Type = 'DWord'; Value = 1 }
+    # 2.3.11.9 Ensure 'Network security: Minimum session security for NTLM SSP based (including secure RPC) clients' is set to 'Require NTLMv2 session security, Require 128-bit encryption' (Automated)
+    #   Benchmark: REG_DWORD value of 537395200
+    @{ Id = '2.3.11.9'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'; Name = 'NTLMMinClientSec'; Type = 'DWord'; Value = 537395200 }
+    # 2.3.11.10 Ensure 'Network security: Minimum session security for NTLM SSP based (including secure RPC) servers' is set to 'Require NTLMv2 session security, Require 128-bit encryption' (Automated)
+    #   Benchmark: REG_DWORD value of 537395200
+    @{ Id = '2.3.11.10'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'; Name = 'NTLMMinServerSec'; Type = 'DWord'; Value = 537395200 }
+    # 2.3.11.11 Ensure 'Network security: Restrict NTLM: Audit Incoming NTLM Traffic' is set to 'Enable auditing for all accounts' (Automated)
+    #   Benchmark: REG_DWORD value of 2
+    @{ Id = '2.3.11.11'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'; Name = 'AuditReceivingNTLMTraffic'; Type = 'DWord'; Value = 2 }
+    # 2.3.11.12 Ensure 'Network security: Restrict NTLM: Outgoing NTLM traffic to remote servers' is set to 'Audit all' or higher (Automated)
+    #   Benchmark: REG_DWORD value of 2
+    @{ Id = '2.3.11.12'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'; Name = 'RestrictSendingNTLMTraffic'; Type = 'DWord'; Value = 2 }
+    # 2.3.13.1 Ensure 'Shutdown: Allow system to be shut down without having to log on' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '2.3.13.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'ShutdownWithoutLogon'; Type = 'DWord'; Value = 0 }
+    # 2.3.15.1 Ensure 'System objects: Require case insensitivity for non-Windows subsystems' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.15.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Session Manager\Kernel'; Name = 'ObCaseInsensitive'; Type = 'DWord'; Value = 1 }
+    # 2.3.15.2 Ensure 'System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links)' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.15.2'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Session Manager'; Name = 'ProtectionMode'; Type = 'DWord'; Value = 1 }
+    # 2.3.17.1 Ensure 'User Account Control: Admin Approval Mode for the Built-in Administrator account' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.17.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'FilterAdministratorToken'; Type = 'DWord'; Value = 1 }
+    # 2.3.17.2 Ensure 'User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode' is set to 'Prompt for consent on the secure desktop' or higher (Automated)
+    #   Benchmark: REG_DWORD value of 1 or2
+    @{ Id = '2.3.17.2'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'ConsentPromptBehaviorAdmin'; Type = 'DWord'; Value = 1 }
+    # 2.3.17.3 Ensure 'User Account Control: Behavior of the elevation prompt for standard users' is set to 'Automatically deny elevation requests' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '2.3.17.3'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'ConsentPromptBehaviorUser'; Type = 'DWord'; Value = 0 }
+    # 2.3.17.4 Ensure 'User Account Control: Detect application installations and prompt for elevation' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.17.4'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'EnableInstallerDetection'; Type = 'DWord'; Value = 1 }
+    # 2.3.17.5 Ensure 'User Account Control: Only elevate UIAccess applications that are installed in secure locations' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.17.5'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'EnableSecureUIAPaths'; Type = 'DWord'; Value = 1 }
+    # 2.3.17.6 Ensure 'User Account Control: Run all administrators in Admin Approval Mode' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.17.6'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'EnableLUA'; Type = 'DWord'; Value = 1 }
+    # 2.3.17.7 Ensure 'User Account Control: Switch to the secure desktop when prompting for elevation' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.17.7'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'PromptOnSecureDesktop'; Type = 'DWord'; Value = 1 }
+    # 2.3.17.8 Ensure 'User Account Control: Virtualize file and registry write failures to per-user locations' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.17.8'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'EnableVirtualization'; Type = 'DWord'; Value = 1 }
+    # 9.2.1 Ensure 'Windows Firewall: Private: Firewall state' is set to 'On (recommended)' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '9.2.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile'; Name = 'EnableFirewall'; Type = 'DWord'; Value = 1 }
+    # 9.2.2 Ensure 'Windows Firewall: Private: Inbound connections' is set to 'Block (default)' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '9.2.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile'; Name = 'DefaultInboundAction'; Type = 'DWord'; Value = 1 }
+    # 9.2.3 Ensure 'Windows Firewall: Private: Settings: Display a notification' is set to 'No' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '9.2.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile'; Name = 'DisableNotifications'; Type = 'DWord'; Value = 1 }
+    # 9.2.4 Ensure 'Windows Firewall: Private: Logging: Name' is set to '%SystemRoot%\System32\logfiles\firewall\privatefw.log' (Automated)
+    #   Benchmark: REG_SZ value of %SystemRoot%\System32\logfiles\firewall\privatefw.log
+    @{ Id = '9.2.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging'; Name = 'LogFilePath'; Type = 'String'; Value = '%SystemRoot%\System32\logfiles\firewall\privatefw.log' }
+    # 9.2.5 Ensure 'Windows Firewall: Private: Logging: Size limit (KB)' is set to '16,384 KB or greater' (Automated)
+    #   Benchmark: REG_DWORD value of 16384
+    @{ Id = '9.2.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging'; Name = 'LogFileSize'; Type = 'DWord'; Value = 16384 }
+    # 9.2.6 Ensure 'Windows Firewall: Private: Logging: Log dropped packets' is set to 'Yes' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '9.2.6'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging'; Name = 'LogDroppedPackets'; Type = 'DWord'; Value = 1 }
+    # 9.2.7 Ensure 'Windows Firewall: Private: Logging: Log successful connections' is set to 'Yes' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '9.2.7'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging'; Name = 'LogSuccessfulConnections'; Type = 'DWord'; Value = 1 }
+    # 9.3.1 Ensure 'Windows Firewall: Public: Firewall state' is set to 'On (recommended)' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '9.3.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile'; Name = 'EnableFirewall'; Type = 'DWord'; Value = 1 }
+    # 9.3.2 Ensure 'Windows Firewall: Public: Inbound connections' is set to 'Block (default)' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '9.3.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile'; Name = 'DefaultInboundAction'; Type = 'DWord'; Value = 1 }
+    # 9.3.3 Ensure 'Windows Firewall: Public: Settings: Display a notification' is set to 'No' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '9.3.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile'; Name = 'DisableNotifications'; Type = 'DWord'; Value = 1 }
+    # 9.3.4 Ensure 'Windows Firewall: Public: Settings: Apply local firewall rules' is set to 'No' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '9.3.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile'; Name = 'AllowLocalPolicyMerge'; Type = 'DWord'; Value = 0 }
+    # 9.3.5 Ensure 'Windows Firewall: Public: Settings: Apply local connection security rules' is set to 'No' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '9.3.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile'; Name = 'AllowLocalIPsecPolicyMerge'; Type = 'DWord'; Value = 0 }
+    # 9.3.6 Ensure 'Windows Firewall: Public: Logging: Name' is set to '%SystemRoot%\System32\logfiles\firewall\publicfw.log' (Automated)
+    #   Benchmark: REG_SZ value of %SystemRoot%\System32\logfiles\firewall\publicfw.log
+    @{ Id = '9.3.6'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging'; Name = 'LogFilePath'; Type = 'String'; Value = '%SystemRoot%\System32\logfiles\firewall\publicfw.log' }
+    # 9.3.7 Ensure 'Windows Firewall: Public: Logging: Size limit (KB)' is set to '16,384 KB or greater' (Automated)
+    #   Benchmark: REG_DWORD value of 16384
+    @{ Id = '9.3.7'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging'; Name = 'LogFileSize'; Type = 'DWord'; Value = 16384 }
+    # 9.3.8 Ensure 'Windows Firewall: Public: Logging: Log dropped packets' is set to 'Yes' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '9.3.8'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging'; Name = 'LogDroppedPackets'; Type = 'DWord'; Value = 1 }
+    # 9.3.9 Ensure 'Windows Firewall: Public: Logging: Log successful connections' is set to 'Yes' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '9.3.9'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging'; Name = 'LogSuccessfulConnections'; Type = 'DWord'; Value = 1 }
+    # 18.1.1.1 Ensure 'Prevent enabling lock screen camera' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.1.1.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Personalization'; Name = 'NoLockScreenCamera'; Type = 'DWord'; Value = 1 }
+    # 18.1.1.2 Ensure 'Prevent enabling lock screen slide show' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.1.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Personalization'; Name = 'NoLockScreenSlideshow'; Type = 'DWord'; Value = 1 }
+    # 18.1.2.2 Ensure 'Allow users to enable online speech recognition services' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.1.2.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\InputPersonalization'; Name = 'AllowInputPersonalization'; Type = 'DWord'; Value = 0 }
+    # 18.4.1 Ensure 'Configure RPC packet level privacy setting for incoming connections' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.4.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Print'; Name = 'RpcAuthnLevelPrivacyEnabled'; Type = 'DWord'; Value = 1 }
+    # 18.4.2 Ensure 'Configure SMB v1 client driver' is set to 'Enabled: Disable driver (recommended)' (Automated)
+    #   Benchmark: REG_DWORD value of 4
+    @{ Id = '18.4.2'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\mrxsmb10'; Name = 'Start'; Type = 'DWord'; Value = 4 }
+    # 18.4.3 Ensure 'Configure SMB v1 server' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.4.3'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters'; Name = 'SMB1'; Type = 'DWord'; Value = 0 }
+    # 18.4.4 Ensure 'Enable Certificate Padding' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.4.4'; Role = ''; Key = 'SOFTWARE\Microsoft\Cryptography\Wintrust\Config'; Name = 'EnableCertPaddingCheck'; Type = 'DWord'; Value = 1 }
+    # 18.4.5 Ensure 'Enable Structured Exception Handling Overwrite Protection (SEHOP)' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.4.5'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Session Manager\kernel'; Name = 'DisableExceptionChainValidation'; Type = 'DWord'; Value = 0 }
+    # 18.4.6 Ensure 'LSA Protection' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.4.6'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'RunAsPPL'; Type = 'DWord'; Value = 1 }
+    # 18.4.7 Ensure 'NetBT NodeType configuration' is set to 'Enabled: P-node (recommended)' (Automated)
+    #   Benchmark: REG_DWORD value of 2
+    @{ Id = '18.4.7'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\NetBT\Parameters'; Name = 'NodeType'; Type = 'DWord'; Value = 2 }
+    # 18.4.8 Ensure 'WDigest Authentication' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.4.8'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest'; Name = 'UseLogonCredential'; Type = 'DWord'; Value = 0 }
+    # 18.5.1 Ensure 'MSS: (AutoAdminLogon) Enable Automatic Logon' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_SZ value of 0
+    @{ Id = '18.5.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'AutoAdminLogon'; Type = 'String'; Value = '0' }
+    # 18.5.2 Ensure 'MSS: (DisableIPSourceRouting IPv6) IP source routing protection level' is set to 'Enabled: Highest protection, source routing is completely disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 2
+    @{ Id = '18.5.2'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters'; Name = 'DisableIPSourceRouting'; Type = 'DWord'; Value = 2 }
+    # 18.5.3 Ensure 'MSS: (DisableIPSourceRouting) IP source routing protection level' is set to 'Enabled: Highest protection, source routing is completely disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 2
+    @{ Id = '18.5.3'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Tcpip\Parameters'; Name = 'DisableIPSourceRouting'; Type = 'DWord'; Value = 2 }
+    # 18.5.4 Ensure 'MSS: (EnableICMPRedirect) Allow ICMP redirects to override OSPF generated routes' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.5.4'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Tcpip\Parameters'; Name = 'EnableICMPRedirect'; Type = 'DWord'; Value = 0 }
+    # 18.5.6 Ensure 'MSS: (NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.5.6'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\NetBT\Parameters'; Name = 'NoNameReleaseOnDemand'; Type = 'DWord'; Value = 1 }
+    # 18.5.8 Ensure 'MSS: (SafeDllSearchMode) Enable Safe DLL search mode' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.5.8'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Session Manager'; Name = 'SafeDllSearchMode'; Type = 'DWord'; Value = 1 }
+    # 18.5.9 Ensure 'MSS: (ScreenSaverGracePeriod) The time in seconds before the screen saver grace period expires' is set to 'Enabled: 5 or fewer seconds' (Automated)
+    #   Benchmark: REG_SZ value of 5
+    @{ Id = '18.5.9'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'ScreenSaverGracePeriod'; Type = 'String'; Value = '5' }
+    # 18.5.12 Ensure 'MSS: (WarningLevel) Percentage threshold for the security event log at which the system will generate a warning' is set to 'Enabled: 90% or less' (Automated)
+    #   Benchmark: REG_DWORD value of 90
+    @{ Id = '18.5.12'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Eventlog\Security'; Name = 'WarningLevel'; Type = 'DWord'; Value = 90 }
+    # 18.6.8.1 Ensure 'Enable insecure guest logons' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.6.8.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LanmanWorkstation'; Name = 'AllowInsecureGuestAuth'; Type = 'DWord'; Value = 0 }
+    # 18.6.11.2 Ensure 'Prohibit installation and configuration of Network Bridge on your DNS domain network' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.6.11.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Network Connections'; Name = 'NC_AllowNetBridge_NLA'; Type = 'DWord'; Value = 0 }
+    # 18.6.11.3 Ensure 'Prohibit use of Internet Connection Sharing on your DNS domain network' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.6.11.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Network Connections'; Name = 'NC_ShowSharedAccessUI'; Type = 'DWord'; Value = 0 }
+    # 18.6.14.1 Ensure 'Hardened UNC Paths' is set to 'Enabled, with "Require Mutual Authentication", "Require Integrity", and “Require Privacy” set for all NETLOGON and SYSVOL shares' (Automated)
+    #   Benchmark: REG_SZ value of RequireMutualAuthentication=1, RequireIntegrity=1, RequirePrivacy=1
+    @{ Id = '18.6.14.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths'; Name = '\\*\NETLOGON'; Type = 'String'; Value = 'RequireMutualAuthentication=1, RequireIntegrity=1, RequirePrivacy=1' }
+    @{ Id = '18.6.14.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths'; Name = '\\*\SYSVOL'; Type = 'String'; Value = 'RequireMutualAuthentication=1, RequireIntegrity=1, RequirePrivacy=1' }
+    # 18.6.21.1 Ensure 'Minimize the number of simultaneous connections to the Internet or a Windows Domain' is set to 'Enabled: 3 = Prevent Wi-Fi when on Ethernet' (Automated)
+    #   Benchmark: REG_DWORD value of 3
+    @{ Id = '18.6.21.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WcmSvc\GroupPolicy'; Name = 'fMinimizeConnections'; Type = 'DWord'; Value = 3 }
+    # 18.7.1 Ensure 'Allow Print Spooler to accept client connections' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 2
+    @{ Id = '18.7.1'; Role = ''; Key = 'Software\Policies\Microsoft\Windows NT\Printers'; Name = 'RegisterSpoolerRemoteRpcEndPoint'; Type = 'DWord'; Value = 2 }
+    # 18.7.2 Ensure 'Configure Redirection Guard' is set to 'Enabled: Redirection Guard Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.7.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers'; Name = 'RedirectionguardPolicy'; Type = 'DWord'; Value = 1 }
+    # 18.7.3 Ensure 'Configure RPC connection settings: Protocol to use for outgoing RPC connections' is set to 'Enabled: RPC over TCP' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.7.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers\RPC'; Name = 'RpcUseNamedPipeProtocol'; Type = 'DWord'; Value = 0 }
+    # 18.7.4 Ensure 'Configure RPC connection settings: Use authentication for outgoing RPC connections' is set to 'Enabled: Default' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.7.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers\RPC'; Name = 'RpcAuthentication'; Type = 'DWord'; Value = 0 }
+    # 18.7.5 Ensure 'Configure RPC listener settings: Protocols to allow for incoming RPC connections' is set to 'Enabled: RPC over TCP' (Automated)
+    #   Benchmark: REG_DWORD value of 5
+    @{ Id = '18.7.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers\RPC'; Name = 'RpcProtocols'; Type = 'DWord'; Value = 5 }
+    # 18.7.6 Ensure 'Configure RPC listener settings: Authentication protocol to use for incoming RPC connections:' is set to 'Enabled: Negotiate' or higher (Automated)
+    #   Benchmark: REG_DWORD value of 0 or 1
+    @{ Id = '18.7.6'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers\RPC'; Name = 'ForceKerberosForRpc'; Type = 'DWord'; Value = 0 }
+    # 18.7.7 Ensure 'Configure RPC over TCP port' is set to 'Enabled: 0' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.7.7'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers\RPC'; Name = 'RpcTcpPort'; Type = 'DWord'; Value = 0 }
+    # 18.7.8 Ensure 'Limits print driver installation to Administrators' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.7.8'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers\PointAndPrint'; Name = 'RestrictDriverInstallationToAdministrators'; Type = 'DWord'; Value = 1 }
+    # 18.7.9 Ensure 'Manage processing of Queue-specific files' is set to 'Enabled: Limit Queue-specific files to Color profiles' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.7.9'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers'; Name = 'CopyFilesPolicy'; Type = 'DWord'; Value = 1 }
+    # 18.7.10 Ensure 'Point and Print Restrictions: When installing drivers for a new connection' is set to 'Enabled: Show warning and elevation prompt' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.7.10'; Role = ''; Key = 'Software\Policies\Microsoft\Windows NT\Printers\PointAndPrint'; Name = 'NoWarningNoElevationOnInstall'; Type = 'DWord'; Value = 0 }
+    # 18.7.11 Ensure 'Point and Print Restrictions: When updating drivers for an existing connection' is set to 'Enabled: Show warning and elevation prompt' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.7.11'; Role = ''; Key = 'Software\Policies\Microsoft\Windows NT\Printers\PointAndPrint'; Name = 'UpdatePromptSettings'; Type = 'DWord'; Value = 0 }
+    # 18.9.3.1 Ensure 'Include command line in process creation events' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.3.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit'; Name = 'ProcessCreationIncludeCmdLine_Enabled'; Type = 'DWord'; Value = 1 }
+    # 18.9.4.1 Ensure 'Encryption Oracle Remediation' is set to 'Enabled: Force Updated Clients' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.4.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\CredSSP\Parameters'; Name = 'AllowEncryptionOracle'; Type = 'DWord'; Value = 0 }
+    # 18.9.4.2 Ensure 'Remote host allows delegation of non- exportable credentials' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.4.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\CredentialsDelegation'; Name = 'AllowProtectedCreds'; Type = 'DWord'; Value = 1 }
+    # 18.9.7.2 Ensure 'Prevent device metadata retrieval from the Internet' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.7.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Device Metadata'; Name = 'PreventDeviceMetadataFromNetwork'; Type = 'DWord'; Value = 1 }
+    # 18.9.13.1 Ensure 'Boot-Start Driver Initialization Policy' is set to 'Enabled: Good, unknown and bad but critical' (Automated)
+    #   Benchmark: REG_DWORD value of 3
+    @{ Id = '18.9.13.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Policies\EarlyLaunch'; Name = 'DriverLoadPolicy'; Type = 'DWord'; Value = 3 }
+    # 18.9.19.2 Ensure 'Continue experiences on this device' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.19.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'EnableCdp'; Type = 'DWord'; Value = 0 }
+    # 18.9.20.1.1 Ensure 'Turn off downloading of print drivers over HTTP' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.20.1.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers'; Name = 'DisableWebPnPDownload'; Type = 'DWord'; Value = 1 }
+    # 18.9.20.1.5 Ensure 'Turn off Internet download for Web publishing and online ordering wizards' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.20.1.5'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoWebServices'; Type = 'DWord'; Value = 1 }
+    # 18.9.24.1 Ensure 'Enumeration policy for external devices incompatible with Kernel DMA Protection' is set to 'Enabled: Block All' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.24.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Kernel DMA Protection'; Name = 'DeviceEnumerationPolicy'; Type = 'DWord'; Value = 0 }
+    # 18.9.28.1 Ensure 'Block user from showing account details on sign-in' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.28.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'BlockUserFromShowingAccountDetailsOnSignin'; Type = 'DWord'; Value = 1 }
+    # 18.9.28.2 Ensure 'Do not display network selection UI' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.28.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'DontDisplayNetworkSelectionUI'; Type = 'DWord'; Value = 1 }
+    # 18.9.28.3 Ensure 'Turn off app notifications on the lock screen' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.28.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'DisableLockScreenAppNotifications'; Type = 'DWord'; Value = 1 }
+    # 18.9.28.4 Ensure 'Turn on convenience PIN sign-in' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.28.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'AllowDomainPINLogon'; Type = 'DWord'; Value = 0 }
+    # 18.9.33.6.3 Ensure 'Require a password when a computer wakes (on battery)' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.33.6.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51'; Name = 'DCSettingIndex'; Type = 'DWord'; Value = 1 }
+    # 18.9.33.6.4 Ensure 'Require a password when a computer wakes (plugged in)' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.33.6.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51'; Name = 'ACSettingIndex'; Type = 'DWord'; Value = 1 }
+    # 18.9.35.1 Ensure 'Configure Offer Remote Assistance' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.35.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fAllowUnsolicited'; Type = 'DWord'; Value = 0 }
+    # 18.9.35.2 Ensure 'Configure Solicited Remote Assistance' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.35.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fAllowToGetHelp'; Type = 'DWord'; Value = 0 }
+    # 18.9.36.1 Ensure 'Enable RPC Endpoint Mapper Client Authentication' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.36.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Rpc'; Name = 'EnableAuthEpResolution'; Type = 'DWord'; Value = 1 }
+    # 18.9.51.1.1 Ensure 'Enable Windows NTP Client' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.51.1.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\W32Time\TimeProviders\NtpClient'; Name = 'Enabled'; Type = 'DWord'; Value = 1 }
+    # 18.10.5.1 Ensure 'Allow Microsoft accounts to be optional' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.5.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'MSAOptional'; Type = 'DWord'; Value = 1 }
+    # 18.10.7.1 Ensure 'Disallow Autoplay for non-volume devices' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.7.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'NoAutoplayfornonVolume'; Type = 'DWord'; Value = 1 }
+    # 18.10.7.2 Ensure 'Set the default behavior for AutoRun' is set to 'Enabled: Do not execute any autorun commands' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.7.2'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoAutorun'; Type = 'DWord'; Value = 1 }
+    # 18.10.7.3 Ensure 'Turn off Autoplay' is set to 'Enabled: All drives' (Automated)
+    #   Benchmark: REG_DWORD value of 255
+    @{ Id = '18.10.7.3'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoDriveTypeAutoRun'; Type = 'DWord'; Value = 255 }
+    # 18.10.8.1.1 Ensure 'Configure enhanced anti-spoofing' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.8.1.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Biometrics\FacialFeatures'; Name = 'EnhancedAntiSpoofing'; Type = 'DWord'; Value = 1 }
+    # 18.10.12.1 Ensure 'Turn off cloud consumer account state content' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.12.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\CloudContent'; Name = 'DisableConsumerAccountStateContent'; Type = 'DWord'; Value = 1 }
+    # 18.10.12.2 Ensure 'Turn off Microsoft consumer experiences' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.12.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\CloudContent'; Name = 'DisableWindowsConsumerFeatures'; Type = 'DWord'; Value = 1 }
+    # 18.10.14.1 Ensure 'Do not display the password reveal button' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.14.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\CredUI'; Name = 'DisablePasswordReveal'; Type = 'DWord'; Value = 1 }
+    # 18.10.14.2 Ensure 'Enumerate administrator accounts on elevation' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.14.2'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI'; Name = 'EnumerateAdministrators'; Type = 'DWord'; Value = 0 }
+    # 18.10.15.1 Ensure 'Allow Diagnostic Data' is set to 'Enabled: Diagnostic data off (not recommended)' or 'Enabled: Send required diagnostic data' (Automated)
+    #   Benchmark: REG_DWORD value of 0 or 1
+    @{ Id = '18.10.15.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'AllowTelemetry'; Type = 'DWord'; Value = 0 }
+    # 18.10.15.3 Ensure 'Disable OneSettings Downloads' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.15.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'DisableOneSettingsDownloads'; Type = 'DWord'; Value = 1 }
+    # 18.10.15.4 Ensure 'Do not show feedback notifications' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.15.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'DoNotShowFeedbackNotifications'; Type = 'DWord'; Value = 1 }
+    # 18.10.15.5 Ensure 'Enable OneSettings Auditing' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.15.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'EnableOneSettingsAuditing'; Type = 'DWord'; Value = 1 }
+    # 18.10.15.6 Ensure 'Limit Diagnostic Log Collection' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.15.6'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'LimitDiagnosticLogCollection'; Type = 'DWord'; Value = 1 }
+    # 18.10.15.7 Ensure 'Limit Dump Collection' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.15.7'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'LimitDumpCollection'; Type = 'DWord'; Value = 1 }
+    # 18.10.15.8 Ensure 'Toggle user control over Insider builds' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.15.8'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds'; Name = 'AllowBuildPreview'; Type = 'DWord'; Value = 0 }
+    # 18.10.17.1 Ensure 'Enable App Installer' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.17.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\AppInstaller'; Name = 'EnableAppInstaller'; Type = 'DWord'; Value = 0 }
+    # 18.10.17.2 Ensure 'Enable App Installer Experimental Features' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.17.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\AppInstaller'; Name = 'EnableExperimentalFeatures'; Type = 'DWord'; Value = 0 }
+    # 18.10.17.3 Ensure 'Enable App Installer Hash Override' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.17.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\AppInstaller'; Name = 'EnableHashOverride'; Type = 'DWord'; Value = 0 }
+    # 18.10.17.4 Ensure 'Enable App Installer ms-appinstaller protocol' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.17.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\AppInstaller'; Name = 'EnableMSAppInstallerProtocol'; Type = 'DWord'; Value = 0 }
+    # 18.10.25.1.1 Ensure 'Application: Control Event Log behavior when the log file reaches its maximum size' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_SZ value of 0
+    @{ Id = '18.10.25.1.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Application'; Name = 'Retention'; Type = 'String'; Value = '0' }
+    # 18.10.25.1.2 Ensure 'Application: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Automated)
+    #   Benchmark: REG_DWORD value of 32768
+    @{ Id = '18.10.25.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Application'; Name = 'MaxSize'; Type = 'DWord'; Value = 32768 }
+    # 18.10.25.2.1 Ensure 'Security: Control Event Log behavior when the log file reaches its maximum size' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_SZ value of 0
+    @{ Id = '18.10.25.2.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Security'; Name = 'Retention'; Type = 'String'; Value = '0' }
+    # 18.10.25.2.2 Ensure 'Security: Specify the maximum log file size (KB)' is set to 'Enabled: 196,608 or greater' (Automated)
+    #   Benchmark: REG_DWORD value of 196608
+    @{ Id = '18.10.25.2.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Security'; Name = 'MaxSize'; Type = 'DWord'; Value = 196608 }
+    # 18.10.25.3.1 Ensure 'Setup: Control Event Log behavior when the log file reaches its maximum size' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_SZ value of 0
+    @{ Id = '18.10.25.3.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Setup'; Name = 'Retention'; Type = 'String'; Value = '0' }
+    # 18.10.25.3.2 Ensure 'Setup: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Automated)
+    #   Benchmark: REG_DWORD value of 32768
+    @{ Id = '18.10.25.3.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Setup'; Name = 'MaxSize'; Type = 'DWord'; Value = 32768 }
+    # 18.10.25.4.1 Ensure 'System: Control Event Log behavior when the log file reaches its maximum size' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_SZ value of 0
+    @{ Id = '18.10.25.4.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\System'; Name = 'Retention'; Type = 'String'; Value = '0' }
+    # 18.10.25.4.2 Ensure 'System: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Automated)
+    #   Benchmark: REG_DWORD value of 32768
+    @{ Id = '18.10.25.4.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\System'; Name = 'MaxSize'; Type = 'DWord'; Value = 32768 }
+    # 18.10.28.2 Ensure 'Turn off Data Execution Prevention for Explorer' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.28.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'NoDataExecutionPrevention'; Type = 'DWord'; Value = 0 }
+    # 18.10.28.3 Ensure 'Turn off heap termination on corruption' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.28.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'NoHeapTerminationOnCorruption'; Type = 'DWord'; Value = 0 }
+    # 18.10.28.4 Ensure 'Turn off shell protocol protected mode' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.28.4'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'PreXPSP2ShellProtocolBehavior'; Type = 'DWord'; Value = 0 }
+    # 18.10.41.1 Ensure 'Block all consumer Microsoft account user authentication' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.41.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\MicrosoftAccount'; Name = 'DisableUserAuth'; Type = 'DWord'; Value = 1 }
+    # 18.10.42.5.1 Ensure 'Configure local setting override for reporting to Microsoft MAPS' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.42.5.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Spynet'; Name = 'LocalSettingOverrideSpynetReporting'; Type = 'DWord'; Value = 0 }
+    # 18.10.42.6.1.1 Ensure 'Configure Attack Surface Reduction rules' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.42.6.1.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR'; Name = 'ExploitGuard_ASR_Rules'; Type = 'DWord'; Value = 1 }
+    # 18.10.42.6.1.2 Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is configured (Automated)
+    #   Benchmark: REG_SZ value of 1
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = '26190899-1602-49e8-8b27-eb1d0a1ce869'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = '3b576869-a4ec-4529-8536-b80a7769e899'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = '56a863a9-875e-4185-98a7-b882c64b5ce5'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = '5beb7efe-fd9a-4556-801d-275e5ffc04cc'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = '75668c1f-73b5-4cf0-bb93-3ecf5cb7cc84'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = '7674ba52-37eb-4a4f-a9a1-f0f9a1619a2c'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = '92e97fa1-2edf-4476-bdd6-9dd0b4dddc7b'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = '9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = 'b2b3f03d-6a65-4f7b-a9c7-1c7ef74a9ba4'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = 'be9ba2d9-53ea-4cdc-84e5-9b1eeee46550'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = 'd3e037e1-3eb8-44c8-a917-57927947596d'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = 'd4f940ab-401b-4efc-aadc-ad5f3c50688a'; Type = 'String'; Value = '1' }
+    @{ Id = '18.10.42.6.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules'; Name = 'e6db77e5-3df2-4cf1-b95a-636979351e5b'; Type = 'String'; Value = '1' }
+    # 18.10.42.6.3.1 Ensure 'Prevent users and apps from accessing dangerous websites' is set to 'Enabled: Block' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.42.6.3.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection'; Name = 'EnableNetworkProtection'; Type = 'DWord'; Value = 1 }
+    # 18.10.42.7.1 Ensure 'Enable file hash computation feature' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.42.7.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\MpEngine'; Name = 'EnableFileHashComputation'; Type = 'DWord'; Value = 1 }
+    # 18.10.42.10.1 Ensure 'Scan all downloaded files and attachments' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.42.10.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection'; Name = 'DisableIOAVProtection'; Type = 'DWord'; Value = 0 }
+    # 18.10.42.10.2 Ensure 'Turn off real-time protection' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.42.10.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection'; Name = 'DisableRealtimeMonitoring'; Type = 'DWord'; Value = 0 }
+    # 18.10.42.10.3 Ensure 'Turn on behavior monitoring' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.42.10.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection'; Name = 'DisableBehaviorMonitoring'; Type = 'DWord'; Value = 0 }
+    # 18.10.42.10.4 Ensure 'Turn on script scanning' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.42.10.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection'; Name = 'DisableScriptScanning'; Type = 'DWord'; Value = 0 }
+    # 18.10.42.13.1 Ensure 'Scan packed executables' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.42.13.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Scan'; Name = 'DisablePackedExeScanning'; Type = 'DWord'; Value = 0 }
+    # 18.10.42.13.2 Ensure 'Scan removable drives' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.42.13.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Scan'; Name = 'DisableRemovableDriveScanning'; Type = 'DWord'; Value = 0 }
+    # 18.10.42.13.3 Ensure 'Turn on e-mail scanning' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.42.13.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Scan'; Name = 'DisableEmailScanning'; Type = 'DWord'; Value = 0 }
+    # 18.10.42.16 Ensure 'Configure detection for potentially unwanted applications' is set to 'Enabled: Block' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.42.16'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender'; Name = 'PUAProtection'; Type = 'DWord'; Value = 1 }
+    # 18.10.42.17 Ensure 'Turn off Microsoft Defender AntiVirus' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.42.17'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender'; Name = 'DisableAntiSpyware'; Type = 'DWord'; Value = 0 }
+    # 18.10.50.1 Ensure 'Prevent the usage of OneDrive for file storage' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.50.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\OneDrive'; Name = 'DisableFileSyncNGSC'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.2.2 Ensure 'Do not allow passwords to be saved' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.56.2.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'DisablePasswordSaving'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.3.3.2 Ensure 'Do not allow drive redirection' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.56.3.3.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fDisableCdm'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.3.9.1 Ensure 'Always prompt for password upon connection' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.56.3.9.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fPromptForPassword'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.3.9.2 Ensure 'Require secure RPC communication' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.56.3.9.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fEncryptRPCTraffic'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.3.9.3 Ensure 'Require use of specific security layer for remote (RDP) connections' is set to 'Enabled: SSL' (Automated)
+    #   Benchmark: REG_DWORD value of 2
+    @{ Id = '18.10.56.3.9.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'SecurityLayer'; Type = 'DWord'; Value = 2 }
+    # 18.10.56.3.9.4 Ensure 'Require user authentication for remote connections by using Network Level Authentication' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.56.3.9.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'UserAuthentication'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.3.9.5 Ensure 'Set client connection encryption level' is set to 'Enabled: High Level' (Automated)
+    #   Benchmark: REG_DWORD value of 3
+    @{ Id = '18.10.56.3.9.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'MinEncryptionLevel'; Type = 'DWord'; Value = 3 }
+    # 18.10.56.3.11.1 Ensure 'Do not delete temp folders upon exit' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.56.3.11.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'DeleteTempDirsOnExit'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.3.11.2 Ensure 'Do not use temporary folders per session' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.56.3.11.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'PerSessionTempDir'; Type = 'DWord'; Value = 1 }
+    # 18.10.57.1 Ensure 'Prevent downloading of enclosures' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.57.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Internet Explorer\Feeds'; Name = 'DisableEnclosureDownload'; Type = 'DWord'; Value = 1 }
+    # 18.10.58.3 Ensure 'Allow indexing of encrypted files' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.58.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'AllowIndexingEncryptedStoresOrItems'; Type = 'DWord'; Value = 0 }
+    # 18.10.75.2.1 Ensure 'Configure Windows Defender SmartScreen' is set to 'Enabled: Warn and prevent bypass' (Automated)
+    #   Benchmark: REG_DWORD value of 1 (EnableSmartScreen) and REG_SZ value of Block (ShellSmartScreenLevel)
+    @{ Id = '18.10.75.2.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'EnableSmartScreen'; Type = 'DWord'; Value = 1 }
+    @{ Id = '18.10.75.2.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'ShellSmartScreenLevel'; Type = 'String'; Value = 'Block' }
+    # 18.10.79.2 Ensure 'Allow Windows Ink Workspace' is set to 'Enabled: On, but disallow access above lock' OR 'Enabled: Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0 or 1
+    @{ Id = '18.10.79.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsInkWorkspace'; Name = 'AllowWindowsInkWorkspace'; Type = 'DWord'; Value = 0 }
+    # 18.10.80.1 Ensure 'Allow user control over installs' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.80.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Installer'; Name = 'EnableUserControl'; Type = 'DWord'; Value = 0 }
+    # 18.10.80.2 Ensure 'Always install with elevated privileges' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.80.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Installer'; Name = 'AlwaysInstallElevated'; Type = 'DWord'; Value = 0 }
+    # 18.10.81.1 Ensure 'Sign-in and lock last interactive user automatically after a restart' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.81.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'DisableAutomaticRestartSignOn'; Type = 'DWord'; Value = 1 }
+    # 18.10.88.1.1 Ensure 'Allow Basic authentication' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.88.1.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Client'; Name = 'AllowBasic'; Type = 'DWord'; Value = 0 }
+    # 18.10.88.1.2 Ensure 'Allow unencrypted traffic' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.88.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Client'; Name = 'AllowUnencryptedTraffic'; Type = 'DWord'; Value = 0 }
+    # 18.10.88.1.3 Ensure 'Disallow Digest authentication' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.88.1.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Client'; Name = 'AllowDigest'; Type = 'DWord'; Value = 0 }
+    # 18.10.88.2.1 Ensure 'Allow Basic authentication' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.88.2.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Service'; Name = 'AllowBasic'; Type = 'DWord'; Value = 0 }
+    # 18.10.88.2.3 Ensure 'Allow unencrypted traffic' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.88.2.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Service'; Name = 'AllowUnencryptedTraffic'; Type = 'DWord'; Value = 0 }
+    # 18.10.88.2.4 Ensure 'Disallow WinRM from storing RunAs credentials' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.88.2.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Service'; Name = 'DisableRunAs'; Type = 'DWord'; Value = 1 }
+    # 18.10.91.2.1 Ensure 'Prevent users from modifying settings' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.91.2.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender Security Center\App and Browser protection'; Name = 'DisallowExploitProtectionOverride'; Type = 'DWord'; Value = 1 }
+    # 18.10.92.1.1 Ensure 'No auto-restart with logged on users for scheduled automatic updates installations' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.92.1.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'; Name = 'NoAutoRebootWithLoggedOnUsers'; Type = 'DWord'; Value = 0 }
+    # 18.10.92.2.1 Ensure 'Configure Automatic Updates' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.92.2.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'; Name = 'NoAutoUpdate'; Type = 'DWord'; Value = 0 }
+    # 18.10.92.2.2 Ensure 'Configure Automatic Updates: Scheduled install day' is set to '0 - Every day' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.92.2.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'; Name = 'ScheduledInstallDay'; Type = 'DWord'; Value = 0 }
+    # 18.10.92.4.1 Ensure 'Manage preview builds' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.92.4.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Name = 'ManagePreviewBuildsPolicyValue'; Type = 'DWord'; Value = 1 }
+    # 18.10.92.4.2 Ensure 'Select when Preview Builds and Feature Updates are received' is set to 'Enabled: 180 or more days' (Automated)
+    #   Benchmark: REG_DWORD value of 1 (DeferFeatureUpdates) and 180 (DeferFeatureUpdatesPeriodInDays)
+    @{ Id = '18.10.92.4.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Name = 'DeferFeatureUpdates'; Type = 'DWord'; Value = 1 }
+    @{ Id = '18.10.92.4.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Name = 'DeferFeatureUpdatesPeriodInDays'; Type = 'DWord'; Value = 180 }
+    # 18.10.92.4.3 Ensure 'Select when Quality Updates are received' is set to 'Enabled: 0 days' (Automated)
+    #   Benchmark: REG_DWORD value of 1 (DeferQualityUpdates) and 0 (DeferQualityUpdatesPeriodInDays)
+    @{ Id = '18.10.92.4.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Name = 'DeferQualityUpdates'; Type = 'DWord'; Value = 1 }
+    @{ Id = '18.10.92.4.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Name = 'DeferQualityUpdatesPeriodInDays'; Type = 'DWord'; Value = 0 }
+)
+
+# User settings (applied to every user profile that is loaded)
+$l1hku = @(
+    # 19.5.1.1 Ensure 'Turn off toast notifications on the lock screen' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '19.5.1.1'; Role = ''; Key = 'Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications'; Name = 'NoToastApplicationNotificationOnLockScreen'; Type = 'DWord'; Value = 1 }
+    # 19.7.5.1 Ensure 'Do not preserve zone information in file attachments' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 2
+    @{ Id = '19.7.5.1'; Role = ''; Key = 'Software\Microsoft\Windows\CurrentVersion\Policies\Attachments'; Name = 'SaveZoneInformation'; Type = 'DWord'; Value = 2 }
+    # 19.7.5.2 Ensure 'Notify antivirus programs when opening attachments' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 3
+    @{ Id = '19.7.5.2'; Role = ''; Key = 'Software\Microsoft\Windows\CurrentVersion\Policies\Attachments'; Name = 'ScanWithAntiVirus'; Type = 'DWord'; Value = 3 }
+    # 19.7.8.1 Ensure 'Configure Windows spotlight on lock screen' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 2
+    @{ Id = '19.7.8.1'; Role = ''; Key = 'Software\Policies\Microsoft\Windows\CloudContent'; Name = 'ConfigureWindowsSpotlight'; Type = 'DWord'; Value = 2 }
+    # 19.7.8.2 Ensure 'Do not suggest third-party content in Windows spotlight' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '19.7.8.2'; Role = ''; Key = 'Software\Policies\Microsoft\Windows\CloudContent'; Name = 'DisableThirdPartySuggestions'; Type = 'DWord'; Value = 1 }
+    # 19.7.26.1 Ensure 'Prevent users from sharing files within their profile.' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '19.7.26.1'; Role = ''; Key = 'Software\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoInplaceSharing'; Type = 'DWord'; Value = 1 }
+    # 19.7.42.1 Ensure 'Always install with elevated privileges' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '19.7.42.1'; Role = ''; Key = 'Software\Policies\Microsoft\Windows\Installer'; Name = 'AlwaysInstallElevated'; Type = 'DWord'; Value = 0 }
+)
+
+$script:Applied = 0
+$script:Skipped = 0
+$script:Failed = 0
+
+function Set-RegistryValue {
+    param([string]$Root, [string]$Key, $Rule)
+    $path = $Root + '\' + $Key
+    if (-not $script:Cmdlet.ShouldProcess($path + ' : ' + $Rule.Name, 'Set ' + $Rule.Type + ' = ' + ($Rule.Value -join ', '))) { return }
+    try {
+        $value = $Rule.Value
+        if ($Rule.Type -eq 'MultiString') { $value = [string[]]@($Rule.Value) }
+        if ($Rule.Type -eq 'DWord') { $value = [BitConverter]::ToInt32([BitConverter]::GetBytes([uint32]$Rule.Value), 0) }
+        [Microsoft.Win32.Registry]::SetValue($path, $Rule.Name, $value, [Microsoft.Win32.RegistryValueKind]$Rule.Type)
+        $script:Applied++
+    }
+    catch {
+        $script:Failed++
+        Write-Warning ($Rule.Id + ' failed: ' + $_.Exception.Message)
+    }
+}
+
+$script:Cmdlet = $PSCmdlet
+$isDC = (Get-CimInstance Win32_ComputerSystem).DomainRole -ge 4
+
+function Show-Progress {
+    param([int]$Done, [int]$Total, [string]$Id)
+    Write-Progress -Activity 'CIS Microsoft Windows Server 2019 Stand-alone Benchmark v2.0.0 - Level 1' -Status ('Setting ' + $Done + ' of ' + $Total + ': ' + $Id) -PercentComplete ([Math]::Min(100, 100 * $Done / $Total))
+}
+
+$sids = @()
+if ($l1hku.Count -gt 0) {
+    $sids = @([Microsoft.Win32.Registry]::Users.GetSubKeyNames() | Where-Object { $_ -match '^S-1-(5-21|12-1)-[\d-]+$' })
+}
+$total = [Math]::Max(1, $l1hklm.Count + $sids.Count * $l1hku.Count)
+$done = 0
+
+foreach ($rule in $l1hklm) {
+    $done++
+    Show-Progress -Done $done -Total $total -Id $rule.Id
+    # Rules marked DC or MS are only for domain controllers or member servers
+    if (($rule.Role -eq 'DC' -and -not $isDC) -or ($rule.Role -eq 'MS' -and $isDC)) { $script:Skipped++; continue }
+    # Do not create entries for Windows services that are not installed
+    if ($rule.Name -eq 'Start' -and $rule.Key -match '\\Services\\[^\\]+$') {
+        if (-not (Test-Path -LiteralPath ('HKLM:\' + $rule.Key))) { $script:Skipped++; continue }
+    }
+    Set-RegistryValue -Root 'HKEY_LOCAL_MACHINE' -Key $rule.Key -Rule $rule
+}
+
+foreach ($sid in $sids) {
+    foreach ($rule in $l1hku) {
+        $done++
+        Show-Progress -Done $done -Total $total -Id $rule.Id
+        Set-RegistryValue -Root ('HKEY_USERS\' + $sid) -Key $rule.Key -Rule $rule
+    }
+}
+Write-Progress -Activity 'CIS Microsoft Windows Server 2019 Stand-alone Benchmark v2.0.0 - Level 1' -Completed
+
+if (-not $WhatIfPreference) {
+    Write-Host ('Level 1 finished: ' + $script:Applied + ' applied, ' + $script:Skipped + ' skipped, ' + $script:Failed + ' failed. Restart the computer.')
+}

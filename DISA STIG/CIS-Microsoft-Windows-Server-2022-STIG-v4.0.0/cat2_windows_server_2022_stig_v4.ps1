@@ -1,0 +1,295 @@
+﻿#Requires -Version 5.1
+#Requires -RunAsAdministrator
+<#
+  CIS Microsoft Windows Server 2022 STIG Benchmark v4.0.0 - STIG category II
+  Applies the registry settings for this level. Made by cis_repo_builder.py.
+  Preview without changing anything:   .\cat2_windows_server_2022_stig_v4.ps1 -WhatIf
+  Test on a virtual machine before you use it on real computers.
+#>
+[CmdletBinding(SupportsShouldProcess)]
+param(
+    [switch]$Force   # run even if this is a different version of Windows
+)
+
+$expected = 'Windows Server 2022(?! R2)(?![\d.])'
+$caption = (Get-CimInstance Win32_OperatingSystem).Caption
+if ($expected -and $caption -notmatch $expected -and -not $Force) {
+    throw ('This script is for Microsoft Windows Server 2022 STIG, but this computer runs ' + $caption + '. Use -Force to run it anyway.')
+}
+
+# Machine settings (HKLM)
+$cat2hklm = @(
+    # 1.38 WN22-00-000390 Windows Server 2022 must have the Server Message Block (SMB) v1 protocol disabled on the SMB server. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.38'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters'; Name = 'SMB1'; Type = 'DWord'; Value = 0 }
+    # 1.39 WN22-00-000400 Windows Server 2022 must have the Server Message Block (SMB) v1 protocol disabled on the SMB client. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000004 (4)
+    @{ Id = '1.39'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\mrxsmb10'; Name = 'Start'; Type = 'DWord'; Value = 4 }
+    # 1.99 WN22-CC-000010 Windows Server 2022 must prevent the display of slide shows on the lock screen. (Manual)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.99'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Personalization'; Name = 'NoLockScreenSlideshow'; Type = 'DWord'; Value = 1 }
+    # 1.100 WN22-CC-000020 Windows Server 2022 must have WDigest Authentication disabled. (Manual)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.100'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\SecurityProviders\Wdigest'; Name = 'UseLogonCredential'; Type = 'DWord'; Value = 0 }
+    # 1.105 WN22-CC-000070 Windows Server 2022 insecure logons to an SMB server must be disabled. (Manual)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.105'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LanmanWorkstation'; Name = 'AllowInsecureGuestAuth'; Type = 'DWord'; Value = 0 }
+    # 1.107 WN22-CC-000090 Windows Server 2022 command line data must be included in process creation events. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.107'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit'; Name = 'ProcessCreationIncludeCmdLine_Enabled'; Type = 'DWord'; Value = 1 }
+    # 1.108 WN22-CC-000100 Windows Server 2022 must be configured to enable Remote host allows delegation of nonexportable credentials. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.108'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\CredentialsDelegation'; Name = 'AllowProtectedCreds'; Type = 'DWord'; Value = 1 }
+    # 1.111 WN22-CC-000140 Windows Server 2022 group policy objects must be reprocessed even if they have not changed. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.111'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}'; Name = 'NoGPOListChanges'; Type = 'DWord'; Value = 0 }
+    # 1.112 WN22-CC-000150 Windows Server 2022 downloading print driver packages over HTTP must be turned off. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.112'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers'; Name = 'DisableWebPnPDownload'; Type = 'DWord'; Value = 1 }
+    # 1.113 WN22-CC-000160 Windows Server 2022 printing over HTTP must be turned off. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.113'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers'; Name = 'DisableHTTPPrinting'; Type = 'DWord'; Value = 1 }
+    # 1.114 WN22-CC-000170 Windows Server 2022 network selection user interface (UI) must not be displayed on the logon screen. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.114'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'DontDisplayNetworkSelectionUI'; Type = 'DWord'; Value = 1 }
+    # 1.115 WN22-CC-000180 Windows Server 2022 users must be prompted to authenticate when the system wakes from sleep (on battery). (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.115'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51'; Name = 'DCSettingIndex'; Type = 'DWord'; Value = 1 }
+    # 1.116 WN22-CC-000190 Windows Server 2022 users must be prompted to authenticate when the system wakes from sleep (plugged in). (Manual)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.116'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51'; Name = 'ACSettingIndex'; Type = 'DWord'; Value = 1 }
+    # 1.121 WN22-CC-000240 Windows Server 2022 administrator accounts must not be enumerated during elevation. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.121'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI'; Name = 'EnumerateAdministrators'; Type = 'DWord'; Value = 0 }
+    # 1.124 WN22-CC-000270 Windows Server 2022 Application event log size must be configured to 32768 KB or greater. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00008000 (32768) (or greater)
+    @{ Id = '1.124'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Application'; Name = 'MaxSize'; Type = 'DWord'; Value = 32768 }
+    # 1.126 WN22-CC-000290 Windows Server 2022 System event log size must be configured to 32768 KB or greater. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00008000 (32768) (or greater)
+    @{ Id = '1.126'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\System'; Name = 'MaxSize'; Type = 'DWord'; Value = 32768 }
+    # 1.127 WN22-CC-000300 Windows Server 2022 Microsoft Defender antivirus SmartScreen must be enabled. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.127'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'EnableSmartScreen'; Type = 'DWord'; Value = 1 }
+    # 1.131 WN22-CC-000340 Windows Server 2022 must not save passwords in the Remote Desktop Client. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.131'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'DisablePasswordSaving'; Type = 'DWord'; Value = 1 }
+    # 1.132 WN22-CC-000350 Windows Server 2022 Remote Desktop Services must prevent drive redirection. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.132'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fDisableCdm'; Type = 'DWord'; Value = 1 }
+    # 1.133 WN22-CC-000360 Windows Server 2022 Remote Desktop Services must always prompt a client for passwords upon connection. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.133'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fPromptForPassword'; Type = 'DWord'; Value = 1 }
+    # 1.134 WN22-CC-000370 Windows Server 2022 Remote Desktop Services must require secure Remote Procedure Call (RPC) communications. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.134'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fEncryptRPCTraffic'; Type = 'DWord'; Value = 1 }
+    # 1.135 WN22-CC-000380 Windows Server 2022 Remote Desktop Services must be configured with the client connection encryption set to High Level. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000003 (3)
+    @{ Id = '1.135'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'MinEncryptionLevel'; Type = 'DWord'; Value = 3 }
+    # 1.136 WN22-CC-000390 Windows Server 2022 must prevent attachments from being downloaded from RSS feeds. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.136'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Internet Explorer\Feeds'; Name = 'DisableEnclosureDownload'; Type = 'DWord'; Value = 1 }
+    # 1.138 WN22-CC-000410 Windows Server 2022 must prevent Indexing of encrypted files. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.138'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'AllowIndexingEncryptedStoresOrItems'; Type = 'DWord'; Value = 0 }
+    # 1.139 WN22-CC-000420 Windows Server 2022 must prevent users from changing installation options. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.139'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Installer'; Name = 'EnableUserControl'; Type = 'DWord'; Value = 0 }
+    # 1.142 WN22-CC-000450 Windows Server 2022 must disable automatically signing in the last interactive user after a system-initiated restart. (Manual)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.142'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'DisableAutomaticRestartSignOn'; Type = 'DWord'; Value = 1 }
+    # 1.143 WN22-CC-000460 Windows Server 2022 PowerShell script block logging must be enabled. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.143'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'; Name = 'EnableScriptBlockLogging'; Type = 'DWord'; Value = 1 }
+    # 1.145 WN22-CC-000480 Windows Server 2022 Windows Remote Management (WinRM) client must not allow unencrypted traffic. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.145'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Client'; Name = 'AllowUnencryptedTraffic'; Type = 'DWord'; Value = 0 }
+    # 1.146 WN22-CC-000490 Windows Server 2022 Windows Remote Management (WinRM) client must not use Digest authentication. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.146'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Client'; Name = 'AllowDigest'; Type = 'DWord'; Value = 0 }
+    # 1.148 WN22-CC-000510 Windows Server 2022 Windows Remote Management (WinRM) service must not allow unencrypted traffic. (Manual)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.148'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Service'; Name = 'AllowUnencryptedTraffic'; Type = 'DWord'; Value = 0 }
+    # 1.149 WN22-CC-000520 Windows Server 2022 Windows Remote Management (WinRM) service must not store RunAs credentials. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.149'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Service'; Name = 'DisableRunAs'; Type = 'DWord'; Value = 1 }
+    # 1.150 WN22-CC-000530 Windows Server 2022 must have PowerShell Transcription enabled. (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '1.150'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\PowerShell\Transcription'; Name = 'EnableTranscripting'; Type = 'DWord'; Value = 1 }
+    # 1.181 WN22-DC-000320 Windows Server 2022 domain controllers must require LDAP access signing. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000002 (2)
+    @{ Id = '1.181'; Role = 'DC'; Key = 'SYSTEM\CurrentControlSet\Services\NTDS\Parameters'; Name = 'LDAPServerIntegrity'; Type = 'DWord'; Value = 2 }
+    # 1.182 WN22-DC-000330 Windows Server 2022 domain controllers must be configured to allow reset of machine account passwords. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.182'; Role = 'DC'; Key = 'SYSTEM\CurrentControlSet\Services\Netlogon\Parameters'; Name = 'RefusePasswordChange'; Type = 'DWord'; Value = 0 }
+    # 1.195 WN22-MS-000020 Windows Server 2022 local administrator accounts must have their privileged token filtered to prevent elevated privileges from being used over the network on domain-joined member servers. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.195'; Role = 'MS'; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'LocalAccountTokenFilterPolicy'; Type = 'DWord'; Value = 0 }
+    # 1.196 WN22-MS-000030 Windows Server 2022 local users on domain-joined member servers must not be enumerated. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.196'; Role = 'MS'; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'EnumerateLocalUsers'; Type = 'DWord'; Value = 0 }
+    # 1.197 WN22-MS-000040 Windows Server 2022 must restrict unauthenticated Remote Procedure Call (RPC) clients from connecting to the RPC server on domain-joined member servers and standalone or nondomain-joined systems. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.197'; Role = 'MS'; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Rpc'; Name = 'RestrictRemoteClients'; Type = 'DWord'; Value = 1 }
+    # 1.198 WN22-MS-000050 Windows Server 2022 must limit the caching of logon credentials to four or less on domain-joined member servers. (Automated)
+    #   Benchmark: REG_SZ value of 4 (or less)
+    @{ Id = '1.198'; Role = 'MS'; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'CachedLogonsCount'; Type = 'String'; Value = '4' }
+    # 1.199 WN22-MS-000060 Windows Server 2022 must restrict remote calls to the Security Account Manager (SAM) to Administrators on domain-joined member servers and standalone or nondomain-joined systems. (Automated)
+    #   Benchmark: REG_SZ value of O:BAG:BAD:(A;;RC;;;BA)
+    @{ Id = '1.199'; Role = 'MS'; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'RestrictRemoteSAM'; Type = 'String'; Value = 'O:BAG:BAD:(A;;RC;;;BA)' }
+    # 1.215 WN22-SO-000050 Windows Server 2022 must force audit policy subcategory settings to override audit policy category settings. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.215'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'SCENoApplyLegacyAuditPolicy'; Type = 'DWord'; Value = 1 }
+    # 1.216 WN22-SO-000060 Windows Server 2022 setting Domain member: Digitally encrypt or sign secure channel data (always) must be configured to Enabled. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.216'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Netlogon\Parameters'; Name = 'RequireSignOrSeal'; Type = 'DWord'; Value = 1 }
+    # 1.217 WN22-SO-000070 Windows Server 2022 setting Domain member: Digitally encrypt secure channel data (when possible) must be configured to Enabled. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.217'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Netlogon\Parameters'; Name = 'SealSecureChannel'; Type = 'DWord'; Value = 1 }
+    # 1.218 WN22-SO-000080 Windows Server 2022 setting Domain member: Digitally sign secure channel data (when possible) must be configured to Enabled. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.218'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Netlogon\Parameters'; Name = 'SignSecureChannel'; Type = 'DWord'; Value = 1 }
+    # 1.219 WN22-SO-000090 Windows Server 2022 computer account password must not be prevented from being reset. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.219'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Netlogon\Parameters'; Name = 'DisablePasswordChange'; Type = 'DWord'; Value = 0 }
+    # 1.220 WN22-SO-000100 Windows Server 2022 maximum age for machine account passwords must be configured to 30 days or less. (Automated)
+    #   Benchmark: REG_DWORD value of 0x0000001e (30) (or less, but not 0)
+    @{ Id = '1.220'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Netlogon\Parameters'; Name = 'MaximumPasswordAge'; Type = 'DWord'; Value = 30 }
+    # 1.221 WN22-SO-000110 Windows Server 2022 must be configured to require a strong session key. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.221'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Netlogon\Parameters'; Name = 'RequireStrongKey'; Type = 'DWord'; Value = 1 }
+    # 1.222 WN22-SO-000120 Windows Server 2022 machine inactivity limit must be set to 15 minutes or less, locking the system with the screen saver. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000384 (900) (or less, excluding "0" which is effectively disabled)
+    @{ Id = '1.222'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'InactivityTimeoutSecs'; Type = 'DWord'; Value = 900 }
+    # 1.226 WN22-SO-000160 Windows Server 2022 setting Microsoft network client: Digitally sign communications (always) must be configured to Enabled. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.226'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters'; Name = 'RequireSecuritySignature'; Type = 'DWord'; Value = 1 }
+    # 1.227 WN22-SO-000170 Windows Server 2022 setting Microsoft network client: Digitally sign communications (if server agrees) must be configured to Enabled. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.227'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters'; Name = 'EnableSecuritySignature'; Type = 'DWord'; Value = 1 }
+    # 1.228 WN22-SO-000180 Windows Server 2022 unencrypted passwords must not be sent to third-party Server Message Block (SMB) servers. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.228'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters'; Name = 'EnablePlainTextPassword'; Type = 'DWord'; Value = 0 }
+    # 1.229 WN22-SO-000190 Windows Server 2022 setting Microsoft network server: Digitally sign communications (always) must be configured to Enabled. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.229'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'RequireSecuritySignature'; Type = 'DWord'; Value = 1 }
+    # 1.230 WN22-SO-000200 Windows Server 2022 setting Microsoft network server: Digitally sign communications (if client agrees) must be configured to Enabled. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.230'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'EnableSecuritySignature'; Type = 'DWord'; Value = 1 }
+    # 1.234 WN22-SO-000240 Windows Server 2022 must be configured to prevent anonymous users from having the same permissions as the Everyone group. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.234'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'EveryoneIncludesAnonymous'; Type = 'DWord'; Value = 0 }
+    # 1.236 WN22-SO-000260 Windows Server 2022 services using Local System that use Negotiate when reverting to NTLM authentication must use the computer identity instead of authenticating anonymously. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.236'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\LSA'; Name = 'UseMachineId'; Type = 'DWord'; Value = 1 }
+    # 1.237 WN22-SO-000270 Windows Server 2022 must prevent NTLM from falling back to a Null session. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.237'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\LSA\MSV1_0'; Name = 'allownullsessionfallback'; Type = 'DWord'; Value = 0 }
+    # 1.238 WN22-SO-000280 Windows Server 2022 must prevent PKU2U authentication using online identities. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.238'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\LSA\pku2u'; Name = 'AllowOnlineID'; Type = 'DWord'; Value = 0 }
+    # 1.239 WN22-SO-000290 Windows Server 2022 Kerberos encryption types must be configured to prevent the use of DES and RC4 encryption suites. (Automated)
+    #   Benchmark: REG_DWORD value of 0x7ffffff8 (2147483640)
+    @{ Id = '1.239'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters'; Name = 'SupportedEncryptionTypes'; Type = 'DWord'; Value = 2147483640 }
+    # 1.242 WN22-SO-000320 Windows Server 2022 must be configured to at least negotiate signing for LDAP client signing. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.242'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LDAP'; Name = 'LDAPClientIntegrity'; Type = 'DWord'; Value = 1 }
+    # 1.243 WN22-SO-000330 Windows Server 2022 session security for NTLM SSP-based clients must be configured to require NTLMv2 session security and 128-bit encryption. (Automated)
+    #   Benchmark: REG_DWORD value of 0x20080000 (537395200)
+    @{ Id = '1.243'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'; Name = 'NTLMMinClientSec'; Type = 'DWord'; Value = 537395200 }
+    # 1.244 WN22-SO-000340 Windows Server 2022 session security for NTLM SSP-based servers must be configured to require NTLMv2 session security and 128-bit encryption. (Automated)
+    #   Benchmark: REG_DWORD value of 0x20080000 (537395200)
+    @{ Id = '1.244'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'; Name = 'NTLMMinServerSec'; Type = 'DWord'; Value = 537395200 }
+    # 1.245 WN22-SO-000350 Windows Server 2022 users must be required to enter a password to access private keys stored on the computer. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000002 (2)
+    @{ Id = '1.245'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Cryptography'; Name = 'ForceKeyProtection'; Type = 'DWord'; Value = 2 }
+    # 1.246 WN22-SO-000360 Windows Server 2022 must be configured to use FIPS-compliant algorithms for encryption, hashing, and signing. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.246'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\FIPSAlgorithmPolicy'; Name = 'Enabled'; Type = 'DWord'; Value = 1 }
+    # 1.248 WN22-SO-000380 Windows Server 2022 User Account Control (UAC) approval mode for the built-in Administrator must be enabled. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.248'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'FilterAdministratorToken'; Type = 'DWord'; Value = 1 }
+    # 1.249 WN22-SO-000390 Windows Server 2022 UIAccess applications must not be allowed to prompt for elevation without using the secure desktop. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.249'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'EnableUIADesktopToggle'; Type = 'DWord'; Value = 0 }
+    # 1.251 WN22-SO-000410 Windows Server 2022 User Account Control (UAC) must automatically deny standard user requests for elevation. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000000 (0)
+    @{ Id = '1.251'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'ConsentPromptBehaviorUser'; Type = 'DWord'; Value = 0 }
+    # 1.252 WN22-SO-000420 Windows Server 2022 User Account Control (UAC) must be configured to detect application installations and prompt for elevation. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.252'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'EnableInstallerDetection'; Type = 'DWord'; Value = 1 }
+    # 1.253 WN22-SO-000430 Windows Server 2022 User Account Control (UAC) must only elevate UIAccess applications that are installed in secure locations. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.253'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'EnableSecureUIAPaths'; Type = 'DWord'; Value = 1 }
+    # 1.254 WN22-SO-000440 Windows Server 2022 User Account Control (UAC) must run all administrators in Admin Approval Mode, enabling UAC. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.254'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'EnableLUA'; Type = 'DWord'; Value = 1 }
+    # 1.255 WN22-SO-000450 Windows Server 2022 User Account Control (UAC) must virtualize file and registry write failures to per-user locations. (Automated)
+    #   Benchmark: REG_DWORD value of 0x00000001 (1)
+    @{ Id = '1.255'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'EnableVirtualization'; Type = 'DWord'; Value = 1 }
+)
+
+# User settings (applied to every user profile that is loaded)
+$cat2hku = @(
+
+)
+
+$script:Applied = 0
+$script:Skipped = 0
+$script:Failed = 0
+
+function Set-RegistryValue {
+    param([string]$Root, [string]$Key, $Rule)
+    $path = $Root + '\' + $Key
+    if (-not $script:Cmdlet.ShouldProcess($path + ' : ' + $Rule.Name, 'Set ' + $Rule.Type + ' = ' + ($Rule.Value -join ', '))) { return }
+    try {
+        $value = $Rule.Value
+        if ($Rule.Type -eq 'MultiString') { $value = [string[]]@($Rule.Value) }
+        if ($Rule.Type -eq 'DWord') { $value = [BitConverter]::ToInt32([BitConverter]::GetBytes([uint32]$Rule.Value), 0) }
+        [Microsoft.Win32.Registry]::SetValue($path, $Rule.Name, $value, [Microsoft.Win32.RegistryValueKind]$Rule.Type)
+        $script:Applied++
+    }
+    catch {
+        $script:Failed++
+        Write-Warning ($Rule.Id + ' failed: ' + $_.Exception.Message)
+    }
+}
+
+$script:Cmdlet = $PSCmdlet
+$isDC = (Get-CimInstance Win32_ComputerSystem).DomainRole -ge 4
+
+function Show-Progress {
+    param([int]$Done, [int]$Total, [string]$Id)
+    Write-Progress -Activity 'CIS Microsoft Windows Server 2022 STIG Benchmark v4.0.0 - STIG category II' -Status ('Setting ' + $Done + ' of ' + $Total + ': ' + $Id) -PercentComplete ([Math]::Min(100, 100 * $Done / $Total))
+}
+
+$sids = @()
+if ($cat2hku.Count -gt 0) {
+    $sids = @([Microsoft.Win32.Registry]::Users.GetSubKeyNames() | Where-Object { $_ -match '^S-1-(5-21|12-1)-[\d-]+$' })
+}
+$total = [Math]::Max(1, $cat2hklm.Count + $sids.Count * $cat2hku.Count)
+$done = 0
+
+foreach ($rule in $cat2hklm) {
+    $done++
+    Show-Progress -Done $done -Total $total -Id $rule.Id
+    # Rules marked DC or MS are only for domain controllers or member servers
+    if (($rule.Role -eq 'DC' -and -not $isDC) -or ($rule.Role -eq 'MS' -and $isDC)) { $script:Skipped++; continue }
+    # Do not create entries for Windows services that are not installed
+    if ($rule.Name -eq 'Start' -and $rule.Key -match '\\Services\\[^\\]+$') {
+        if (-not (Test-Path -LiteralPath ('HKLM:\' + $rule.Key))) { $script:Skipped++; continue }
+    }
+    Set-RegistryValue -Root 'HKEY_LOCAL_MACHINE' -Key $rule.Key -Rule $rule
+}
+
+foreach ($sid in $sids) {
+    foreach ($rule in $cat2hku) {
+        $done++
+        Show-Progress -Done $done -Total $total -Id $rule.Id
+        Set-RegistryValue -Root ('HKEY_USERS\' + $sid) -Key $rule.Key -Rule $rule
+    }
+}
+Write-Progress -Activity 'CIS Microsoft Windows Server 2022 STIG Benchmark v4.0.0 - STIG category II' -Completed
+
+if (-not $WhatIfPreference) {
+    Write-Host ('STIG category II finished: ' + $script:Applied + ' applied, ' + $script:Skipped + ' skipped, ' + $script:Failed + ' failed. Restart the computer.')
+}

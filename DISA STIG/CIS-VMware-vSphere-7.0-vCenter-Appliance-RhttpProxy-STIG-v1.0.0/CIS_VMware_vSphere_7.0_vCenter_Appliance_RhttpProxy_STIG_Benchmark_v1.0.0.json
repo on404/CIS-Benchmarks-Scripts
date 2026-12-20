@@ -1,0 +1,94 @@
+{
+  "document_title": "CIS VMware vSphere 7.0 vCenter Appliance RhttpProxy STIG Benchmark v1.0.0",
+  "document_version": "1.0.0",
+  "recommendations": [
+    {
+      "Number": "1.1",
+      "Level": "CAT II",
+      "Title": "VCRP-70-000001 Envoy must drop connections to disconnected clients. (Manual)",
+      "Profile Applicability": "•  SEVERITY: CAT II",
+      "Description": "Envoy must drop connections to disconnected clients.\nGROUP ID: V-256737\nRULE ID: SV-256737r889149",
+      "Rationale": "Envoy client connections that are established but no longer connected can consume\nresources that might otherwise be required by active connections. It is a best practice to\nterminate connections that are no longer connected to an active client.\nEnvoy is hard coded to drop connections after three minutes of idle time. The absence\nof any \"tcpKeepAliveTimeSec\" settings means this default is in effect. This configuration\nmust be verified and maintained.",
+      "Audit": "At the command prompt, run the following command:\n# xmllint --xpath '/config/envoy/L4Filter/tcpKeepAliveTimeSec/text()'\n/etc/vmware-rhttpproxy/config.xml\nExpected result:\n180\nor\nXPath set is empty\nIf the output does not match the expected result, this is a finding.",
+      "Remediation": "Navigate to and open:\n/etc/vmware-rhttpproxy/config.xml\nLocate the <config>/<envoy>/<L4Filter> block and configure\n<tcpKeepAliveTimeSec> as follows:\n<tcpKeepAliveTimeSec>180</tcpKeepAliveTimeSec>\nRestart the service for changes to take effect.\n# vmon-cli --restart rhttpproxy",
+      "Additional Information": "CCI-000054 Limit the number of concurrent sessions for each organization-defined\naccount and/or account type to an organization-defined number.\n• NIST SP 800-53::AC-10\n• NIST SP 800-53A::AC-10.1 (ii)\n• NIST SP 800-53 Revision 4::AC-10\n• NIST SP 800-53 Revision 5::AC-10"
+    },
+    {
+      "Number": "1.2",
+      "Level": "CAT II",
+      "Title": "VCRP-70-000002 Envoy must set a limit on established connections. (Manual)",
+      "Profile Applicability": "•  SEVERITY: CAT II",
+      "Description": "Envoy must set a limit on established connections.\nGROUP ID: V-256738\nRULE ID: SV-256738r889152",
+      "Rationale": "Envoy client connections must be limited to preserve system resources and continue\nservicing connections without interruption. Without a limit set, the system would be\nvulnerable to a trivial denial-of-service attack where connections are created en masse\nand vCenter resources are entirely consumed.\nEnvoy comes hard coded with a tested and supported value for \"maxHttpsConnections\"\nthat must be verified and maintained.",
+      "Audit": "At the command prompt, run the following command:\n# xmllint --xpath '/config/envoy/L4Filter/maxHttpsConnections/text()'\n/etc/vmware-rhttpproxy/config.xml\nExpected result:\n2048\nor\nXPath set is empty\nIf the output does not match the expected result, this is a finding.",
+      "Remediation": "Navigate to and open:\n/etc/vmware-rhttpproxy/config.xml\nLocate the <config>/<envoy>/<L4Filter> block and configure\n<maxHttpsConnections> as follows:\n<maxHttpsConnections>2048</maxHttpsConnections>\nRestart the service for changes to take effect.\n# vmon-cli --restart rhttpproxy",
+      "Additional Information": "CCI-000054 Limit the number of concurrent sessions for each organization-defined\naccount and/or account type to an organization-defined number.\n• NIST SP 800-53::AC-10\n• NIST SP 800-53A::AC-10.1 (ii)\n• NIST SP 800-53 Revision 4::AC-10\n• NIST SP 800-53 Revision 5::AC-10"
+    },
+    {
+      "Number": "1.3",
+      "Level": "CAT II",
+      "Title": "VCRP-70-000003 Envoy must be configured to operate in FIPS mode. (Manual)",
+      "Profile Applicability": "•  SEVERITY: CAT II",
+      "Description": "Envoy must be configured to operate in FIPS mode.\nGROUP ID: V-256739\nRULE ID: SV-256739r889155",
+      "Rationale": "Envoy ships with FIPS 140-2 validated OpenSSL cryptographic libraries and is\nconfigured by default to run in FIPS mode. This module is used for all cryptographic\noperations performed by Envoy, including protection of data-in-transit over the client\nTransport Layer Security (TLS) connection.\nSatisfies: SRG-APP-000014-WSR-000006, SRG-APP-000179-WSR-000111, SRG-\nAPP-000416-WSR-000118, SRG-APP-000439-WSR-000188, SRG-APP-000179-WSR-\n000110",
+      "Audit": "At the command prompt, run the following command:\n# xmllint --xpath '/config/vmacore/ssl/fips' /etc/vmware-\nrhttpproxy/config.xml\nExpected result:\n<fips>true</fips>\nIf the output does not match the expected result, this is a finding.",
+      "Remediation": "Navigate to and open:\n/etc/vmware-rhttpproxy/config.xml\nLocate the <config>/<vmacore>/<ssl> block and configure <fips> as follows:\n<fips>true</fips>\nRestart the service for changes to take effect.\n# vmon-cli --restart rhttpproxy",
+      "Additional Information": "CCI-000068 Implement cryptographic mechanisms to protect the confidentiality of\nremote access sessions.\n• NIST SP 800-53::AC-17 (2)\n• NIST SP 800-53A::AC-17 (2).1\n• NIST SP 800-53 Revision 4::AC-17 (2)\n• NIST SP 800-53 Revision 5::AC-17 (2)\nCCI-000803 Implement mechanisms for authentication to a cryptographic module that\nmeet the requirements of applicable laws, Executive Orders, directives, policies,\nregulations, standards, and guidance for such authentication.\n• NIST SP 800-53::IA-7\n• NIST SP 800-53A::IA-7.1\n• NIST SP 800-53 Revision 4::IA-7\n• NIST SP 800-53 Revision 5::IA-7\nCCI-002418 Protect the confidentiality and/or integrity of transmitted information.\n• NIST SP 800-53 Revision 4::SC-8\n• NIST SP 800-53 Revision 5::SC-8\nCCI-002450 Implement organization-defined types of cryptography for each specified\ncryptography use.\n• NIST SP 800-53 Revision 4::SC-13\n• NIST SP 800-53 Revision 5::SC-13 b"
+    },
+    {
+      "Number": "1.4",
+      "Level": "CAT II",
+      "Title": "VCRP-70-000004 Envoy must use only Transport Layer Security (TLS) 1.2 for the protection of client connections. (Manual)",
+      "Profile Applicability": "•  SEVERITY: CAT II",
+      "Description": "Envoy must use only Transport Layer Security (TLS) 1.2 for the protection of client\nconnections.\nGROUP ID: V-256740\nRULE ID: SV-256740r889158",
+      "Rationale": "Envoy can be configured to support TLS 1.0, 1.1, and 1.2. Due to intrinsic problems in\nTLS 1.0 and TLS 1.1, they are disabled by default. The block in the rhttpproxy\nconfiguration is commented out by default, and this configuration forces TLS 1.2.\nThe block may also be set to \"tls1.2\" in certain upgrade scenarios, but the effect is the\nsame. Uncommenting the block and enabling older protocols is possible; therefore, TLS\n1.2 restriction must be verified and maintained.\nSatisfies: SRG-APP-000015-WSR-000014, SRG-APP-000172-WSR-000104, SRG-\nAPP-000439-WSR-000151, SRG-APP-000439-WSR-000152, SRG-APP-000439-WSR-\n000156, SRG-APP-000441-WSR-000181, SRG-APP-000442-WSR-000182",
+      "Audit": "At the command prompt, run the following command:\n# xmllint --xpath '/config/vmacore/ssl/protocols' /etc/vmware-\nrhttpproxy/config.xml\nExpected result:\nXPath set is empty\nor\n<protocols>tls1.2</protocols>\nIf the output does not match the expected result, this is a finding.",
+      "Remediation": "Navigate to and open:\n/etc/vmware-rhttpproxy/config.xml\nLocate the <config>/<vmacore>/<ssl> block and configure <protocols> as follows:\n<protocols>tls1.2</protocols>\nRestart the service for changes to take effect.\n# vmon-cli --restart rhttpproxy",
+      "Additional Information": "CCI-000197 For password-based authentication, transmit passwords only over\ncryptographically-protected channels.\n• NIST SP 800-53::IA-5 (1) (c)\n• NIST SP 800-53A::IA-5 (1).1 (v)\n• NIST SP 800-53 Revision 4::IA-5 (1) (c)\n• NIST SP 800-53 Revision 5::IA-5 (1) (c)\nCCI-001453 Implement cryptographic mechanisms to protect the integrity of remote\naccess sessions.\n• NIST SP 800-53::AC-17 (2)\n• NIST SP 800-53A::AC-17 (2).1\n• NIST SP 800-53 Revision 4::AC-17 (2)\n• NIST SP 800-53 Revision 5::AC-17 (2)\nCCI-002418 Protect the confidentiality and/or integrity of transmitted information.\n• NIST SP 800-53 Revision 4::SC-8\n• NIST SP 800-53 Revision 5::SC-8\nCCI-002420 Maintain the confidentiality and/or integrity of information during\npreparation for transmission.\n• NIST SP 800-53 Revision 4::SC-8 (2)\n• NIST SP 800-53 Revision 5::SC-8 (2)\nCCI-002422 Maintain the confidentiality and/or integrity of information during reception.\n• NIST SP 800-53 Revision 4::SC-8 (2)\n• NIST SP 800-53 Revision 5::SC-8 (2)"
+    },
+    {
+      "Number": "1.5",
+      "Level": "CAT II",
+      "Title": "VCRP-70-000005 The Envoy private key file must be protected from unauthorized access. (Manual)",
+      "Profile Applicability": "•  SEVERITY: CAT II",
+      "Description": "The Envoy private key file must be protected from unauthorized access.\nGROUP ID: V-256741\nRULE ID: SV-256741r889161",
+      "Rationale": "Envoy's private key is used to prove the identity of the server to clients and securely\nexchange the shared secret key used to encrypt communications between the web\nserver and clients.\nBy gaining access to the private key, an attacker can pretend to be an authorized server\nand decrypt the Transport Layer Security (TLS) traffic between a client and the web\nserver.",
+      "Audit": "At  the command prompt, run the following command:\n# stat -c \"%n permissions are %a, is owned by %U and group owned by %G\"\n/etc/vmware-rhttpproxy/ssl/rui.key\nExpected result:\n/etc/vmware-rhttpproxy/ssl/rui.key permissions are 600, is owned by root and group\nowned by root\nIf the output does not match the expected result, this is a finding.",
+      "Remediation": "At the command prompt, run the following commands:\n# chmod 600 /etc/vmware-rhttpproxy/ssl/rui.key\n# chown root:root /etc/vmware-rhttpproxy/ssl/rui.key",
+      "Additional Information": "CCI-000186 For public key-based authentication, enforce authorized access to the\ncorresponding private key.\n• NIST SP 800-53::IA-5 (2)\n• NIST SP 800-53A::IA-5 (2).1\n• NIST SP 800-53 Revision 4::IA-5 (2) (b)\n• NIST SP 800-53 Revision 5::IA-5 (2) (a) (1)"
+    },
+    {
+      "Number": "1.6",
+      "Level": "CAT II",
+      "Title": "VCRP-70-000006 Envoy must exclusively use the HTTPS protocol for client connections. (Manual)",
+      "Profile Applicability": "•  SEVERITY: CAT II",
+      "Description": "Envoy must exclusively use the HTTPS protocol for client connections.\nGROUP ID: V-256742\nRULE ID: SV-256742r889164",
+      "Rationale": "Remotely accessing vCenter via Envoy involves sensitive information going over the\nwire. To protect the confidentiality and integrity of these communications, Envoy must\nbe configured to use an encrypted session of HTTPS rather than plain-text HTTP. The\nSecure Sockets Layer (SSL) configuration block inside the rhttpproxy configuration must\nbe present and correctly configured to safely enable Transport Layer Security (TLS).",
+      "Audit": "At the command prompt, run the following command:\n# xmllint --xpath '/config/ssl' /etc/vmware-rhttpproxy/config.xml\nExpected result:\n<ssl>\n    <!-- The server private key file -->\n    <privateKey>/etc/vmware-rhttpproxy/ssl/rui.key</privateKey>\n    <!-- The server side certificate file -->\n    <certificate>/etc/vmware-rhttpproxy/ssl/rui.crt</certificate>\n    <!-- vecs server name. Currently vecs runs on all node types. -->\n    <vecsServerName>localhost</vecsServerName>\n  </ssl>\nIf the output does not match the expected result, this is a finding.",
+      "Remediation": "Navigate to and open:\n/etc/vmware-rhttpproxy/config.xml\nLocate the first <ssl> block and set its content to the following:\n<ssl>\n    <!-- The server private key file -->\n    <privateKey>/etc/vmware-rhttpproxy/ssl/rui.key</privateKey>\n    <!-- The server side certificate file -->\n    <certificate>/etc/vmware-rhttpproxy/ssl/rui.crt</certificate>\n    <!-- vecs server name. Currently vecs runs on all node types. -->\n    <vecsServerName>localhost</vecsServerName>\n</ssl>\nRestart the service for changes to take effect.\n# vmon-cli --restart rhttpproxy",
+      "Additional Information": "CCI-002314 Employ automated mechanisms to control remote access methods.\n• NIST SP 800-53 Revision 4::AC-17 (1)\n• NIST SP 800-53 Revision 5::AC-17 (1)"
+    },
+    {
+      "Number": "1.7",
+      "Level": "CAT II",
+      "Title": "VCRP-70-000007 Envoy (rhttpproxy) log files must be shipped via syslog to a central log server. (Manual)",
+      "Profile Applicability": "•  SEVERITY: CAT II",
+      "Description": "Envoy (rhttpproxy) log files must be shipped via syslog to a central log server.\nGROUP ID: V-256743\nRULE ID: SV-256743r889167",
+      "Rationale": "Envoy produces several logs that must be offloaded from the originating system. This\ninformation can then be used for diagnostic purposes, forensics purposes, or other\npurposes relevant to ensuring the availability and integrity of the hosted application.\nEnvoy (rhttpproxy) rsyslog configuration is included in the \"VMware-visl-integration\"\npackage and unpacked to \"/etc/vmware-syslog/vmware-services-rhttpproxy.conf\".\nEnsuring the package hashes are as expected also ensures the shipped rsyslog\nconfiguration is present and unmodified.",
+      "Audit": "At the command prompt, run the following command:\n# rpm -V VMware-visl-integration|grep vmware-services-rhttpproxy.conf|grep\n\"^..5......\"\nIf the command returns any output, this is a finding.",
+      "Remediation": "Navigate to and open:\n/etc/vmware-syslog/vmware-services-rhttpproxy.conf\nCreate the file if it does not exist.\nSet the contents of the file as follows:\n#rhttpproxy log\ninput(type=\"imfile\"\n      File=\"/var/log/vmware/rhttpproxy/rhttpproxy.log\"\n      Tag=\"rhttpproxy-main\"\n      Severity=\"info\"\n      Facility=\"local0\")",
+      "Additional Information": "CCI-001851 Transfer audit logs per organization-defined frequency to a different\nsystem, system component, or media than the system or system component conducting\nthe logging.\n• NIST SP 800-53 Revision 4::AU-4 (1)\n• NIST SP 800-53 Revision 5::AU-4 (1)"
+    },
+    {
+      "Number": "1.8",
+      "Level": "CAT II",
+      "Title": "VCRP-70-000008 Envoy log files must be shipped via syslog to a central log server. (Manual)",
+      "Profile Applicability": "•  SEVERITY: CAT II",
+      "Description": "Envoy log files must be shipped via syslog to a central log server.\nGROUP ID: V-256744\nRULE ID: SV-256744r889170",
+      "Rationale": "Envoy rsyslog configuration is included in the \"VMware-visl-integration\" package and\nunpacked to \"/etc/vmware-syslog/vmware-services-envoy.conf\". Ensuring the package\nhashes are as expected also ensures the shipped rsyslog configuration is present and\nunmodified.",
+      "Audit": "At the command prompt, run the following command:\n# rpm -V VMware-visl-integration|grep vmware-services-envoy.conf|grep\n\"^..5......\"\nIf the command returns any output, this is a finding.",
+      "Remediation": "Navigate to and open:\n/etc/vmware-syslog/vmware-services-envoy.conf\nCreate the file if it does not exist.\nSet the contents of the file as follows:\n#envoy service log\ninput(type=\"imfile\"\n      File=\"/var/log/vmware/envoy/envoy.log\"\n      Tag=\"envoy-main\"\n      Severity=\"info\"\n      Facility=\"local0\")\n#envoy access log\ninput(type=\"imfile\"\n      File=\"/var/log/vmware/envoy/envoy-access.log\"\n      Tag=\"envoy-access\"\n      Severity=\"info\"\n      Facility=\"local0\")",
+      "Additional Information": "CCI-001851 Transfer audit logs per organization-defined frequency to a different\nsystem, system component, or media than the system or system component conducting\nthe logging.\n• NIST SP 800-53 Revision 4::AU-4 (1)\n• NIST SP 800-53 Revision 5::AU-4 (1)\nAppendix: Summary Table\nCIS Benchmark Recommendation Set\nCorrectly\nYes No\n1 STIG RULES\n1.1 VCRP-70-000001 (Manual)  \n1.2 VCRP-70-000002 (Manual)  \n 1.3 VCRP-70-000003 (Manual)\n1.4 VCRP-70-000004 (Manual)  \n1.5 VCRP-70-000005 (Manual)  \n1.6 VCRP-70-000006 (Manual)  \n1.7 VCRP-70-000007 (Manual)  \n1.8 VCRP-70-000008 (Manual)  \nAppendix: Change History\nDate Version Changes for this version\nAug 20, 2025 1.0.0 Initial CIS Release"
+    }
+  ]
+}

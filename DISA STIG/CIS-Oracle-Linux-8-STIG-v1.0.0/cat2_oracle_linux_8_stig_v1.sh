@@ -1,0 +1,1465 @@
+#!/usr/bin/env bash
+# CIS Oracle Linux 8 STIG Benchmark v1.0.0 - STIG category II
+# Made by cis_repo_builder.py from the commands in the benchmark.
+#
+#   ./cat2_oracle_linux_8_stig_v1.sh                          list the settings, change nothing
+#   ./cat2_oracle_linux_8_stig_v1.sh --show                   list them with their commands
+#   sudo ./cat2_oracle_linux_8_stig_v1.sh --apply             run every "ready" setting
+#   sudo ./cat2_oracle_linux_8_stig_v1.sh --apply --only ID   run one setting, also a "review" one
+#
+# Other options: --profile server|workstation|master|worker|edge, --skip ID, --force (ignore the system check)
+# Read the commands and test on a virtual machine first.
+
+APPLY=0; SHOW=0; FORCE=0; PROFILE=""; ONLY=" "; SKIP=" "
+NEED_ROOT=1; WANT_SYSTEM='Linux'; WANT_ID='ol'; WANT_VERSION='8'
+need() { [ -n "$2" ] || { echo "$1 needs a value"; exit 2; }; }
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --apply) APPLY=1 ;;
+        --show) SHOW=1 ;;
+        --force) FORCE=1 ;;
+        --profile) need "$1" "$2"; PROFILE="$2"; shift ;;
+        --only) need "$1" "$2"; ONLY="$ONLY$2 "; shift ;;
+        --skip) need "$1" "$2"; SKIP="$SKIP$2 "; shift ;;
+        -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+        *) echo "Unknown option: $1 (see --help)"; exit 2 ;;
+    esac
+    shift
+done
+case "$PROFILE" in ""|server|workstation|master|worker|edge) ;; *) echo "--profile must be server, workstation, master, worker or edge"; exit 2 ;; esac
+
+if [ "$APPLY" = 1 ]; then
+    [ "$NEED_ROOT" = 0 ] || [ "$(id -u)" = 0 ] || { echo "Run this with sudo."; exit 1; }
+    system=$(uname -s); id=""; version=""
+    if [ "$system" = Darwin ]; then
+        id=macos; version=$(sw_vers -productVersion)
+    elif [ "$system" = AIX ]; then
+        version=$(oslevel)
+    elif [ "$system" = FreeBSD ]; then
+        version=$(uname -r)
+    elif [ -r /etc/os-release ]; then
+        id=$(. /etc/os-release; echo "$ID"); version=$(. /etc/os-release; echo "$VERSION_ID")
+    fi
+    match=1
+    [ -z "$WANT_SYSTEM" ] || [ "$system" = "$WANT_SYSTEM" ] || match=0
+    [ -z "$WANT_ID" ] || [ "$id" = "$WANT_ID" ] || match=0
+    [ -z "$WANT_VERSION" ] || case "$version." in "$WANT_VERSION".*) ;; *) match=0 ;; esac
+    if [ "$match" = 0 ] && [ "$FORCE" = 0 ]; then
+        echo "This script is for Oracle Linux 8 STIG, but this computer runs $system $id $version."
+        echo "Use the right script, or --force to run it anyway."
+        exit 1
+    fi
+    LOG="$PWD/cat2_oracle_linux_8_stig_v1-$(date +%Y%m%d-%H%M%S).log"
+    WORK="${TMPDIR:-/tmp}/cis-$$-$RANDOM$RANDOM"
+    (umask 077; mkdir "$WORK" && mkdir "$WORK/empty") || exit 1
+    TMP="$WORK/commands"
+    # Package managers must not stop to ask a question
+    export DEBIAN_FRONTEND=noninteractive
+    apt() { command apt-get -y "$@"; }; apt-get() { command apt-get -y "$@"; }
+    dnf() { command dnf -y "$@"; }; yum() { command yum -y "$@"; }
+    zypper() { command zypper --non-interactive "$@"; }
+    export -f apt apt-get dnf yum zypper
+    trap 'rm -rf "$WORK"' EXIT
+fi
+done_count=0; failed=0; review=0; other=0; ready=0
+
+TOTAL=207; seen=0; LIVE=0; CLEAR=""; COLS=80
+if [ "$APPLY" = 1 ] && [ -t 1 ]; then
+    LIVE=1; CLEAR=$(printf '\r\033[K')
+    COLS=$(tput cols 2>/dev/null) || COLS=80
+    [ "${COLS:-0}" -gt 20 ] || COLS=80
+fi
+
+# The progress bar: one line that updates in place, only in a terminal
+progress() {
+    [ "$LIVE" = 1 ] || return 0
+    local full=$((seen * 24 / TOTAL)) marks="########################" dots="........................" line
+    line="[${marks:0:full}${dots:full}] $((seen * 100 / TOTAL))% $seen/$TOTAL | $1"
+    printf '%s%s' "$CLEAR" "${line:0:$((COLS - 1))}"
+}
+say() { printf '%s%s\n' "$CLEAR" "$1"; }
+
+# setting ID ROLE STATE TITLE REASON, with the commands on standard input
+setting() {
+    local id="$1" role="$2" state="$3" title="$4" reason="$5" code chosen=0
+    code=$(cat)
+    progress "$id $title"
+    seen=$((seen + 1))
+    case "$SKIP" in *" $id "*) return ;; esac
+    if [ "$ONLY" != " " ]; then
+        case "$ONLY" in *" $id "*) chosen=1 ;; *) return ;; esac
+    fi
+    if [ "$role" != all ] && [ "$role" != "$PROFILE" ]; then
+        other=$((other + 1))
+        [ "$PROFILE" ] || say "[$role only] $id $title (choose with --profile)"
+        return
+    fi
+    if [ "$APPLY" = 0 ]; then
+        if [ "$state" = ready ]; then ready=$((ready + 1)); else review=$((review + 1)); fi
+        say "[$state] $id $title${reason:+ - $reason}"
+        [ "$SHOW" = 1 ] && printf '%s\n' "$code" | sed 's/^/      /'
+        return
+    fi
+    if [ "$state" != ready ] && [ "$chosen" = 0 ]; then review=$((review + 1)); return; fi
+    if printf '%s\n' "$code" | grep -E '(^|[^<])<[A-Za-z][^<>]*>' > /dev/null; then
+        failed=$((failed + 1)); say "[failed] $id $title - first replace the <...> values in this script"; return
+    fi
+    printf '%s\n' "$code" > "$TMP"
+    { echo; echo "=== $id $title"; } >> "$LOG"
+    if ! bash -n "$TMP" >> "$LOG" 2>&1; then
+        failed=$((failed + 1)); say "[failed] $id $title - the commands are not complete, see the PDF"; return
+    fi
+    # Run in an empty folder: some commands act on the current folder when a file they expect is missing
+    if (cd "$WORK/empty" && bash "$TMP") < /dev/null > "$WORK/output" 2>&1; then
+        done_count=$((done_count + 1)); say "[done] $id $title"
+    else
+        failed=$((failed + 1)); say "[failed] $id $title - $(grep . "$WORK/output" | tail -n 1 | cut -c1-150)"
+    fi
+    cat "$WORK/output" >> "$LOG"
+}
+
+setting 1.3 all review 'OL08-00-010019 OL 8 must ensure cryptographic verification of vendor software packages. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo cp /media/cdrom/RPM-GPG-KEY-oracle /etc/pki/rpm-gpg/
+
+sudo rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
+:
+CIS_COMMANDS
+
+setting 1.7 all review 'OL08-00-010050 OL 8 must display the Standard Mandatory DoD Notice and Consent Banner before granting local or remote access to the system via a graphical user logon. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo dconf update
+:
+CIS_COMMANDS
+
+setting 1.8 all review 'OL08-00-010049 OL 8 must display a banner before granting local or remote access to the system via a graphical user logon. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo touch /etc/dconf/db/local.d/01-banner-message
+
+sudo dconf update
+:
+CIS_COMMANDS
+
+setting 1.10 all review 'OL08-00-010070 All OL 8 remote access methods must be monitored. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo yum install rsyslog
+
+sudo systemctl restart rsyslog.service
+:
+CIS_COMMANDS
+
+setting 1.12 all review 'OL08-00-010100 OL 8, for certificate-based authentication, must enforce authorized access to the corresponding private key. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo ssh-keygen -n [passphrase]
+:
+CIS_COMMANDS
+
+setting 1.18 all review 'OL08-00-010141 OL 8 operating systems booted with United Extensible Firmware Interface (UEFI) must have a unique name for the grub superusers account when booting into single-user mode and maintenance. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo grub2-mkconfig -o /boot/efi/EFI/redhat/grub.cfg
+:
+CIS_COMMANDS
+
+setting 1.19 all review 'OL08-00-010149 OL 8 operating systems booted with a BIOS must have a unique name for the grub superusers account when booting into single-user and maintenance modes. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+:
+CIS_COMMANDS
+
+setting 1.26 all review 'OL08-00-010162 The krb5-workstation package must not be installed on OL 8. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
+set -e
+sudo yum remove krb5-workstation
+:
+CIS_COMMANDS
+
+setting 1.27 all review 'OL08-00-010163 The krb5-server package must not be installed on OL 8. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
+set -e
+sudo yum remove krb5-server
+:
+CIS_COMMANDS
+
+setting 1.30 all review 'OL08-00-010190 A sticky bit must be set on all OL 8 public directories to prevent unauthorized and unintended information transferred via shared system resources. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chmod 1777 [World-Writable Directory]
+:
+CIS_COMMANDS
+
+setting 1.31 all review 'OL08-00-010200 OL 8 must be configured so that all network connections associated with SSH traffic terminate after becoming unresponsive. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sshd.service
+:
+CIS_COMMANDS
+
+setting 1.32 all review 'OL08-00-010201 OL 8 must be configured so that all network connections associated with SSH traffic are terminated after 10 minutes of becoming unresponsive. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sshd.service
+:
+CIS_COMMANDS
+
+setting 1.33 all review 'OL08-00-010210 The OL 8 "/var/log/messages" file must have mode 0640 or less permissive. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0640 /var/log/messages
+:
+CIS_COMMANDS
+
+setting 1.34 all review 'OL08-00-010220 The OL 8 "/var/log/messages" file must be owned by root. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chown root /var/log/messages
+:
+CIS_COMMANDS
+
+setting 1.35 all review 'OL08-00-010230 The OL 8 "/var/log/messages" file must be group-owned by root. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chgrp root /var/log/messages
+:
+CIS_COMMANDS
+
+setting 1.36 all review 'OL08-00-010240 The OL 8 "/var/log" directory must have mode 0755 or less permissive. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0755 /var/log
+:
+CIS_COMMANDS
+
+setting 1.37 all review 'OL08-00-010250 The OL 8 "/var/log" directory must be owned by root. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chown root /var/log
+:
+CIS_COMMANDS
+
+setting 1.38 all review 'OL08-00-010260 The OL 8 "/var/log" directory must be group-owned by root. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chgrp root /var/log
+:
+CIS_COMMANDS
+
+setting 1.39 all review 'OL08-00-010287 The OL 8 SSH daemon must be configured to use system-wide crypto policies. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+CRYPTO_POLICY=
+:
+CIS_COMMANDS
+
+setting 1.43 all review 'OL08-00-010293 The OL 8 operating system must implement DoD-approved encryption in the OpenSSL package. (Manual)' 'CIS marks it as Manual; FIPS mode can stop software and remote connections from working' <<'CIS_COMMANDS'
+set -e
+sudo fips-mode-setup --enable
+:
+CIS_COMMANDS
+
+setting 1.46 all review 'OL08-00-010300 OL 8 system commands must have mode 755 or less permissive. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chmod 755 [FILE]
+:
+CIS_COMMANDS
+
+setting 1.47 all review 'OL08-00-010310 OL 8 system commands must be owned by root. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chown root [FILE]
+:
+CIS_COMMANDS
+
+setting 1.48 all review 'OL08-00-010320 OL 8 system commands must be group-owned by root or a system account. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chgrp root [FILE]
+:
+CIS_COMMANDS
+
+setting 1.49 all review 'OL08-00-010330 OL 8 library files must have mode 755 or less permissive. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chmod 755 [FILE]
+:
+CIS_COMMANDS
+
+setting 1.50 all review 'OL08-00-010331 OL 8 library directories must have mode 755 or less permissive. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chmod 755 [DIRECTORY]
+:
+CIS_COMMANDS
+
+setting 1.51 all review 'OL08-00-010340 OL 8 library files must be owned by root. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chown root [FILE]
+:
+CIS_COMMANDS
+
+setting 1.52 all review 'OL08-00-010341 OL 8 library directories must be owned by root. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chown root [DIRECTORY]
+:
+CIS_COMMANDS
+
+setting 1.53 all review 'OL08-00-010350 OL 8 library files must be group-owned by root. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chgrp root [FILE]
+:
+CIS_COMMANDS
+
+setting 1.54 all review 'OL08-00-010351 OL 8 library directories must be group-owned by root or a system account. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chgrp root [DIRECTORY]
+:
+CIS_COMMANDS
+
+setting 1.55 all review 'OL08-00-010358 OL 8 must be configured to allow sending email notifications of unauthorized configuration changes to designated personnel. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo yum install mailx
+:
+CIS_COMMANDS
+
+setting 1.56 all review 'OL08-00-010359 The OL 8 operating system must use a file integrity tool to verify correct operation of all security functions. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo yum install aide
+
+sudo /usr/sbin/aide --init
+
+sudo mv /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz
+
+sudo /usr/sbin/aide --check
+:
+CIS_COMMANDS
+
+setting 1.57 all review 'OL08-00-010360 The OL 8 file integrity tool must notify the system administrator (SA) when changes to the baseline configuration or anomalies in the operation of any security functions are discovered within an organizationally defined frequency. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; a command was rejoined from several lines; it uses a value that you have to set first' <<'CIS_COMMANDS'
+set -e
+sudo more /etc/cron.d/aide
+#!/bin/bash
+/usr/sbin/aide --check |/bin/mail -s "$HOSTNAME - Daily AIDE integrity check run" root@example_server_name.mil
+:
+CIS_COMMANDS
+
+setting 1.60 all review 'OL08-00-010372 OL 8 must prevent the loading of a new kernel for later execution. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.61 all review 'OL08-00-010373 OL 8 must enable kernel parameters to enforce Discretionary Access Control (DAC) on symlinks. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.64 all review 'OL08-00-010374 OL 8 must enable kernel parameters to enforce Discretionary Access Control (DAC) on hardlinks. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.65 all review 'OL08-00-010379 OL 8 must specify the default "include" directory for the /etc/sudoers file. (Manual)' 'CIS marks it as Manual; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo visudo
+:
+CIS_COMMANDS
+
+setting 1.66 all review 'OL08-00-010380 OL 8 must require users to provide a password for privilege escalation. (Manual)' 'CIS marks it as Manual; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo visudo
+
+sudo grep -ir nopasswd /etc/sudoers.d
+:
+CIS_COMMANDS
+
+setting 1.70 all review 'OL08-00-010384 OL 8 must require reauthentication when using the "sudo" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo visudo
+:
+CIS_COMMANDS
+
+setting 1.71 all review 'OL08-00-010385 The OL 8 operating system must not be configured to bypass password requirements for privilege escalation. (Manual)' 'CIS marks it as Manual; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo vi /etc/pam.d/sudo
+:
+CIS_COMMANDS
+
+setting 1.73 all review 'OL08-00-010400 OL 8 must implement certificate status checking for multifactor authentication. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; the next step depends on what the command shows' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sssd.service
+:
+CIS_COMMANDS
+
+setting 1.74 all review 'OL08-00-010410 OL 8 must accept Personal Identity Verification (PIV) credentials. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo yum install opensc
+:
+CIS_COMMANDS
+
+setting 1.76 all review 'OL08-00-010421 OL 8 must clear the page allocator to prevent use-after-free attacks. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo grubby --update-kernel=ALL --args="page_poison=1"
+:
+CIS_COMMANDS
+
+setting 1.77 all review 'OL08-00-010422 OL 8 must disable virtual syscalls. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo grubby --update-kernel=ALL --args="vsyscall=none"
+:
+CIS_COMMANDS
+
+setting 1.78 all review 'OL08-00-010423 OL 8 must clear memory when it is freed to prevent use-after-free attacks. (Manual)' 'CIS marks it as Manual; it restarts the computer or removes data; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo grubby --update-kernel=ALL --args="init_on_free=1"
+
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+
+sudo reboot
+:
+CIS_COMMANDS
+
+setting 1.79 all review 'OL08-00-010424 OL 8 must not let Meltdown and Spectre exploit critical vulnerabilities in modern processors. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; it has a placeholder to fill in; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo grubby --default-kernel
+/boot/vmlinuz-5.4.17-2011.1.2.el8uek.x86_64
+
+sudo grubby --update-kernel=<path-to-default-kernel>  --remove-args=mitigations=off
+:
+CIS_COMMANDS
+
+setting 1.80 all review 'OL08-00-010430 OL 8 must implement address space layout randomization (ASLR) to protect its memory from unauthorized code execution. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.87 all review 'OL08-00-010480 The OL 8 SSH public host key files must have mode "0644" or less permissive. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0644 /etc/ssh/*key.pub
+
+sudo systemctl restart sshd.service
+:
+CIS_COMMANDS
+
+setting 1.88 all review 'OL08-00-010490 The OL 8 SSH private host key files must have mode "0640" or less permissive. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0640 /etc/ssh/ssh_host*key
+
+sudo systemctl restart sshd.service
+:
+CIS_COMMANDS
+
+setting 1.89 all review 'OL08-00-010500 The OL 8 SSH daemon must perform strict mode checking of home directory configuration files. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sshd.service
+:
+CIS_COMMANDS
+
+setting 1.90 all review 'OL08-00-010520 The OL 8 SSH daemon must not allow authentication using known host'\''s authentication. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sshd.service
+:
+CIS_COMMANDS
+
+setting 1.91 all review 'OL08-00-010521 The OL 8 SSH daemon must not allow Kerberos authentication, except to fulfill documented and validated mission requirements. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sshd.service
+:
+CIS_COMMANDS
+
+setting 1.92 all review 'OL08-00-010522 The OL 8 SSH daemon must not allow GSSAPI authentication, except to fulfill documented and validated mission requirements. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sshd.service
+:
+CIS_COMMANDS
+
+setting 1.98 all review 'OL08-00-010550 OL 8 must not permit direct logons to the root account using remote access via SSH. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sshd.service
+:
+CIS_COMMANDS
+
+setting 1.99 all review 'OL08-00-010561 OL 8 must have the rsyslog service enabled and active. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo systemctl start rsyslog.service
+sudo systemctl enable rsyslog.service
+:
+CIS_COMMANDS
+
+setting 1.111 all review 'OL08-00-010660 Local OL 8 initialization files must not execute world-writable programs. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0755 <file>
+:
+CIS_COMMANDS
+
+setting 1.112 all review 'OL08-00-010670 OL 8 must disable kernel dumps unless needed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo systemctl disable kdump.service
+:
+CIS_COMMANDS
+
+setting 1.113 all review 'OL08-00-010671 OL 8 must disable the "kernel.core_pattern". (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.114 all review 'OL08-00-010672 OL 8 must disable acquiring, saving, and processing core dumps. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl disable --now systemd-coredump.socket
+sudo systemctl mask systemd-coredump.socket
+Created symlink /etc/systemd/system/systemd-coredump.socket -> /dev/null
+:
+CIS_COMMANDS
+
+setting 1.118 all review 'OL08-00-010680 For OL 8 systems using Domain Name Servers (DNS) resolution, at least two name servers must be configured. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo echo -n > /etc/resolv.conf
+:
+CIS_COMMANDS
+
+setting 1.123 all review 'OL08-00-010730 All OL 8 local interactive user home directories must have mode "0750" or less permissive. (Manual)' 'CIS marks it as Manual; it uses an example user name; it comes with an example to adapt' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0750 /home/smithj
+:
+CIS_COMMANDS
+
+setting 1.124 all review 'OL08-00-010731 All OL 8 local interactive user home directory files must have mode "0750" or less permissive. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0750 /home/smithj/<file or directory>
+:
+CIS_COMMANDS
+
+setting 1.125 all review 'OL08-00-010740 All OL 8 local interactive user home directories must be group-owned by the home directory owner'\''s primary group. (Manual)' 'CIS marks it as Manual; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+sudo chgrp users /home/smithj
+:
+CIS_COMMANDS
+
+setting 1.127 all review 'OL08-00-010750 All OL 8 local interactive user home directories defined in the "/etc/passwd" file must exist. (Manual)' 'CIS marks it as Manual; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+sudo mkdir /home/smithj
+sudo chown smithj /home/smithj
+sudo chgrp users /home/smithj
+sudo chmod 0750 /home/smithj
+:
+CIS_COMMANDS
+
+setting 1.128 all review 'OL08-00-010741 OL 8 must be configured so that all files and directories contained in local interactive user home directories are group-owned by a group of which the home directory owner is a member. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+sudo chgrp smithj /home/smithj/<file or directory>
+:
+CIS_COMMANDS
+
+setting 1.129 all review 'OL08-00-010780 All OL 8 files and directories must have a valid owner. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chown <user> <file>
+:
+CIS_COMMANDS
+
+setting 1.130 all review 'OL08-00-010790 All OL 8 files and directories must have a valid group owner. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chgrp <group> <file>
+:
+CIS_COMMANDS
+
+setting 1.131 all review 'OL08-00-010770 All OL 8 local initialization files must have mode "0740" or less permissive. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it uses an example user name' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0740 /home/smithj/.<INIT_FILE>
+:
+CIS_COMMANDS
+
+setting 1.135 all review 'OL08-00-020000 OL 8 temporary user accounts must be provisioned with an expiration time of 72 hours or less. (Manual)' 'CIS marks it as Manual; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo chage -E `date -d "+3 days" +%Y-%m-%d` system_account_name
+:
+CIS_COMMANDS
+
+setting 1.136 all review 'OL08-00-020010 OL 8 systems below version 8.2 must automatically lock an account when three unsuccessful logon attempts occur. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sssd.service
+:
+CIS_COMMANDS
+
+setting 1.138 all review 'OL08-00-020012 OL 8 systems below version 8.2 must automatically lock an account when three unsuccessful logon attempts occur during a 15-minute time period. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sssd.service
+:
+CIS_COMMANDS
+
+setting 1.140 all review 'OL08-00-020014 OL 8 systems below version 8.2 must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sssd.service
+:
+CIS_COMMANDS
+
+setting 1.142 all review 'OL08-00-020016 OL 8 systems below version 8.2 must ensure account lockouts persist. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sssd.service
+:
+CIS_COMMANDS
+
+setting 1.144 all review 'OL08-00-020018 OL 8 systems below version 8.2 must prevent system messages from being presented when three unsuccessful logon attempts occur. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sssd.service
+:
+CIS_COMMANDS
+
+setting 1.146 all review 'OL08-00-020020 OL 8 systems below version 8.2 must log user name information when unsuccessful logon attempts occur. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sssd.service
+:
+CIS_COMMANDS
+
+setting 1.148 all review 'OL08-00-020022 OL 8 systems below version 8.2 must include root when automatically locking an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sssd.service
+:
+CIS_COMMANDS
+
+setting 1.153 all review 'OL08-00-020027 OL 8 systems, versions 8.2 and above, must configure SELinux context type to allow the use of a non-default faillock tally directory. (Manual)' 'CIS marks it as Manual; it comes with an example to adapt; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo mkdir /var/log/faillock
+
+sudo semanage fcontext -a -t faillog_t "/var/log/faillock(/.*)?"
+
+sudo restorecon -R -v /var/log/faillock
+:
+CIS_COMMANDS
+
+setting 1.154 all review 'OL08-00-020028 OL 8 systems below version 8.2 must configure SELinux context type to allow the use of a non-default faillock tally directory. (Manual)' 'CIS marks it as Manual; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo semanage fcontext -a -t faillog_t "/var/log/faillock(/.*)?"
+
+sudo restorecon -R -v /var/log/faillock
+:
+CIS_COMMANDS
+
+setting 1.155 all review 'OL08-00-020030 OL 8 must enable a user session lock until that user reestablishes access using established identification and authentication procedures for graphical user sessions. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; a file has to be edited; it comes with an example to adapt' <<'CIS_COMMANDS'
+set -e
+sudo vi /etc/dconf/db/local.d/00-screensaver
+
+# Set this to true to lock the screen when the screensaver activates
+lock-enabled=true
+
+sudo dconf update
+:
+CIS_COMMANDS
+
+setting 1.156 all review 'OL08-00-020031 OL 8 must initiate a session lock for graphical user interfaces when the screensaver is activated. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; a command was rejoined from several lines' <<'CIS_COMMANDS'
+set -e
+sudo touch /etc/dconf/db/local.d/00-screensaver [org/gnome/desktop/screensaver]
+lock-delay=uint32 5
+
+sudo dconf update
+:
+CIS_COMMANDS
+
+setting 1.157 all review 'OL08-00-020032 OL 8 must disable the user list at logon for graphical user interfaces. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
+set -e
+sudo touch /etc/dconf/db/local.d/02-login-screen
+[org/gnome/login-screen]
+disable-user-list=true
+
+sudo dconf update
+:
+CIS_COMMANDS
+
+setting 1.158 all review 'OL08-00-020035 OL 8 must terminate idle user sessions. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart systemd-logind
+:
+CIS_COMMANDS
+
+setting 1.159 all review 'OL08-00-020043 OL 8 must enable a user session lock until that user reestablishes access using established identification and authentication procedures for command line sessions. (Manual)' 'CIS marks it as Manual; it has alternatives or conditions' <<'CIS_COMMANDS'
+set -e
+sudo yum install kbd.x86_64
+:
+CIS_COMMANDS
+
+setting 1.160 all review 'OL08-00-020050 OL 8 must be able to initiate directly a session lock for all connection types using smartcard when the smartcard is removed. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; it has alternatives or conditions; a file has to be edited; it comes with an example to adapt; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo authselect select sssd with-smartcard with-smartcard-lock-on-removal
+
+sudo dconf update
+:
+CIS_COMMANDS
+
+setting 1.161 all review 'OL08-00-020060 OL 8 must automatically lock graphical user sessions after 15 minutes of inactivity. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; a command was rejoined from several lines; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+sudo touch /etc/dconf/db/local.d/00-screensaver
+
+[org/gnome/desktop/session]
+# Set the lock time out to 900 seconds before the session is considered idle idle-delay=uint32 900
+
+sudo dconf update
+:
+CIS_COMMANDS
+
+setting 1.162 all review 'OL08-00-020080 OL 8 must prevent a user from overriding the session lock-delay setting for the graphical user interface. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo touch /etc/dconf/db/local.d/locks/session
+:
+CIS_COMMANDS
+
+setting 1.163 all review 'OL08-00-020081 OL 8 must prevent a user from overriding the session idle-delay setting for the graphical user interface. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo touch /etc/dconf/db/local.d/locks/session
+:
+CIS_COMMANDS
+
+setting 1.164 all review 'OL08-00-020082 OL 8 must prevent a user from overriding the session lock-enabled setting for the graphical user interface. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo touch /etc/dconf/db/local.d/locks/session
+:
+CIS_COMMANDS
+
+setting 1.165 all review 'OL08-00-020090 OL 8 must map the authenticated identity to the user or group account for PKI-based authentication. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sssd.service
+:
+CIS_COMMANDS
+
+setting 1.178 all review 'OL08-00-020180 OL 8 passwords for new users or password changes must have a 24 hours/one day minimum password lifetime restriction in "/etc/shadow". (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo chage -m 1 [user]
+:
+CIS_COMMANDS
+
+setting 1.181 all review 'OL08-00-020210 OL 8 user account passwords must be configured so that existing passwords are restricted to a 60-day maximum lifetime. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo chage -M 60 [user]
+:
+CIS_COMMANDS
+
+setting 1.185 all review 'OL08-00-020250 OL 8 must implement multifactor authentication for access to interactive accounts. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sssd.service
+:
+CIS_COMMANDS
+
+setting 1.188 all review 'OL08-00-020262 The OL 8 lastlog command must have a mode of "0750" or less permissive. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0750 /usr/bin/lastlog
+:
+CIS_COMMANDS
+
+setting 1.189 all review 'OL08-00-020263 The OL 8 lastlog command must be owned by root. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chown root /usr/bin/lastlog
+:
+CIS_COMMANDS
+
+setting 1.190 all review 'OL08-00-020264 The OL 8 lastlog command must be group-owned by root. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chgrp root /usr/bin/lastlog
+:
+CIS_COMMANDS
+
+setting 1.191 all review 'OL08-00-020270 OL 8 must automatically expire temporary accounts within 72 hours. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo chage -E $(date -d +3days +%Y-%m-%d) <temporary_account_name>
+:
+CIS_COMMANDS
+
+setting 1.205 all review 'OL08-00-030000 The OL 8 audit system must be configured to audit the execution of privileged functions and prevent all software from executing at higher privilege levels than users executing the software. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.206 all review 'OL08-00-030010 Cron logging must be implemented in OL 8. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart rsyslog.service
+:
+CIS_COMMANDS
+
+setting 1.214 all review 'OL08-00-030070 OL 8 audit logs must have a mode of "0600" or less permissive to prevent unauthorized read access. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0600 [audit_log_file]
+:
+CIS_COMMANDS
+
+setting 1.215 all review 'OL08-00-030080 OL 8 audit logs must be owned by root to prevent unauthorized read access. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chown root [audit_log_file]
+:
+CIS_COMMANDS
+
+setting 1.216 all review 'OL08-00-030090 OL 8 audit logs must be group-owned by root to prevent unauthorized read access. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chgrp root [audit_log_file]
+:
+CIS_COMMANDS
+
+setting 1.217 all review 'OL08-00-030100 The OL 8 audit log directory must be owned by root to prevent unauthorized read access. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chown root [audit_log_directory]
+:
+CIS_COMMANDS
+
+setting 1.218 all review 'OL08-00-030110 The OL 8 audit log directory must be group-owned by root to prevent unauthorized read access. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chgrp root [audit_log_directory]
+:
+CIS_COMMANDS
+
+setting 1.219 all review 'OL08-00-030120 The OL 8 audit log directory must have a mode of 0700 or less permissive to prevent unauthorized read access. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0700 [audit_log_directory]
+:
+CIS_COMMANDS
+
+setting 1.222 all review 'OL08-00-030130 OL 8 must generate audit records for all account creation events that affect "/etc/shadow". (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.223 all review 'OL08-00-030140 OL 8 must generate audit records for all account creation events that affect "/etc/security/opasswd". (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.224 all review 'OL08-00-030150 OL 8 must generate audit records for all account creation events that affect "/etc/passwd". (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.225 all review 'OL08-00-030160 OL 8 must generate audit records for all account creation events that affect "/etc/gshadow". (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.226 all review 'OL08-00-030170 OL 8 must generate audit records for all account creation events that affect "/etc/group". (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.227 all review 'OL08-00-030171 OL 8 must generate audit records for all account creations, modifications, disabling, and termination events that affect "/etc/sudoers". (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.228 all review 'OL08-00-030172 OL 8 must generate audit records for all account creations, modifications, disabling, and termination events that affect "/etc/sudoers.d/". (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.229 all review 'OL08-00-030180 The OL 8 audit package must be installed. (Manual)' 'CIS marks it as Manual; it has alternatives or conditions' <<'CIS_COMMANDS'
+set -e
+sudo yum install audit
+:
+CIS_COMMANDS
+
+setting 1.230 all review 'OL08-00-030181 OL 8 audit records must contain information to establish what type of events occurred, the source of events, where events occurred, and the outcome of events. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo systemctl enable auditd.service
+sudo systemctl start auditd.service
+:
+CIS_COMMANDS
+
+setting 1.231 all review 'OL08-00-030190 OL 8 must generate audit records for any use of the "su" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.232 all review 'OL08-00-030200 The OL 8 audit system must be configured to audit any use of the "setxattr", "fsetxattr", "lsetxattr", "removexattr", "fremovexattr", and "lremovexattr" system calls. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.233 all review 'OL08-00-030250 OL 8 must generate audit records for any use of the "chage" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.234 all review 'OL08-00-030260 OL 8 must generate audit records for any uses of the "chcon" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.235 all review 'OL08-00-030280 OL 8 must generate audit records for any use of the "ssh-agent" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.236 all review 'OL08-00-030290 OL 8 must generate audit records for any use of the "passwd" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.237 all review 'OL08-00-030300 OL 8 must generate audit records for any use of the "mount" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.238 all review 'OL08-00-030301 OL 8 must generate audit records for any use of the "umount" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.239 all review 'OL08-00-030302 OL 8 must generate audit records for any use of the "mount" syscall. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.240 all review 'OL08-00-030310 OL 8 must generate audit records for any use of the "unix_update" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.241 all review 'OL08-00-030311 OL 8 must generate audit records for any use of the "postdrop" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.242 all review 'OL08-00-030312 OL 8 must generate audit records for any use of the "postqueue" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.243 all review 'OL08-00-030313 OL 8 must generate audit records for any use of the "semanage" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.244 all review 'OL08-00-030314 OL 8 must generate audit records for any use of the "setfiles" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.245 all review 'OL08-00-030315 OL 8 must generate audit records for any use of the "userhelper" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.246 all review 'OL08-00-030316 OL 8 must generate audit records for any use of the "setsebool" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.247 all review 'OL08-00-030317 OL 8 must generate audit records for any use of the "unix_chkpwd" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.248 all review 'OL08-00-030320 OL 8 must generate audit records for any use of the "ssh-keysign" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.249 all review 'OL08-00-030330 OL 8 must generate audit records for any use of the "setfacl" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.250 all review 'OL08-00-030340 OL 8 must generate audit records for any use of the "pam_timestamp_check" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.251 all review 'OL08-00-030350 OL 8 must generate audit records for any use of the "newgrp" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.252 all review 'OL08-00-030360 OL 8 must generate audit records for any use of the "init_module" and "finit_module" system calls. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.253 all review 'OL08-00-030361 OL 8 must generate audit records for any use of the "rename", "unlink", "rmdir", "renameat", and "unlinkat" system calls. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.254 all review 'OL08-00-030370 OL 8 must generate audit records for any use of the "gpasswd" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.255 all review 'OL08-00-030390 OL 8 must generate audit records for any use of the delete_module syscall. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.256 all review 'OL08-00-030400 OL 8 must generate audit records for any use of the "crontab" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.257 all review 'OL08-00-030410 OL 8 must generate audit records for any use of the "chsh" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.258 all review 'OL08-00-030420 OL 8 must generate audit records for any use of the "truncate", "ftruncate", "creat", "open", "openat", and "open_by_handle_at" system calls. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.259 all review 'OL08-00-030480 OL 8 must generate audit records for any use of the "chown", "fchown", "fchownat", and "lchown" system calls. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.260 all review 'OL08-00-030490 OL 8 must generate audit records for any use of the "chmod", "fchmod", and "fchmodat" system calls. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.261 all review 'OL08-00-030550 OL 8 must generate audit records for any use of the "sudo" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.262 all review 'OL08-00-030560 OL 8 must generate audit records for any use of the "usermod" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.263 all review 'OL08-00-030570 OL 8 must generate audit records for any use of the "chacl" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.264 all review 'OL08-00-030580 OL 8 must generate audit records for any use of the "kmod" command. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.265 all review 'OL08-00-030590 OL 8 must generate audit records for any attempted modifications to the "faillock" log file. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.266 all review 'OL08-00-030600 OL 8 must generate audit records for any attempted modifications to the "lastlog" file. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo service auditd restart
+:
+CIS_COMMANDS
+
+setting 1.267 all review 'OL08-00-030601 OL 8 must enable auditing of processes that start prior to the audit daemon. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+set -e
+sudo grubby --update-kernel=ALL --args="audit=1"
+:
+CIS_COMMANDS
+
+setting 1.270 all review 'OL08-00-030610 OL 8 must allow only the Information System Security Manager (ISSM) (or individuals or roles appointed by the ISSM) to select which auditable events are to be audited. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0640 /etc/audit/rules.d/*.rules
+sudo chmod 0640 /etc/audit/auditd.conf
+:
+CIS_COMMANDS
+
+setting 1.271 all review 'OL08-00-030620 OL 8 audit tools must have a mode of "0755" or less permissive. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chmod 0755 [audit_tool]
+:
+CIS_COMMANDS
+
+setting 1.272 all review 'OL08-00-030630 OL 8 audit tools must be owned by root. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chown root [audit_tool]
+:
+CIS_COMMANDS
+
+setting 1.273 all review 'OL08-00-030640 OL 8 audit tools must be group-owned by root. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo chgrp root [audit_tool]
+:
+CIS_COMMANDS
+
+setting 1.274 all review 'OL08-00-030650 OL 8 must use cryptographic mechanisms to protect the integrity of audit tools. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
+set -e
+Audit Tools
+/usr/sbin/auditctl p+i+n+u+g+s+b+acl+xattrs+sha512
+/usr/sbin/auditd p+i+n+u+g+s+b+acl+xattrs+sha512
+/usr/sbin/ausearch p+i+n+u+g+s+b+acl+xattrs+sha512
+/usr/sbin/aureport p+i+n+u+g+s+b+acl+xattrs+sha512
+/usr/sbin/autrace p+i+n+u+g+s+b+acl+xattrs+sha512
+/usr/sbin/rsyslogd p+i+n+u+g+s+b+acl+xattrs+sha512
+/usr/sbin/augenrules p+i+n+u+g+s+b+acl+xattrs+sha512
+:
+CIS_COMMANDS
+
+setting 1.276 all review 'OL08-00-030670 OL 8 must have the packages required for offloading audit logs installed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo yum install rsyslog
+:
+CIS_COMMANDS
+
+setting 1.277 all review 'OL08-00-030680 OL 8 must have the packages required for encrypting offloaded audit logs installed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo yum install rsyslog-gnutls
+:
+CIS_COMMANDS
+
+setting 1.288 all review 'OL08-00-040001 OL 8 must not have any automated bug reporting tools installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
+set -e
+sudo yum remove abrt*
+:
+CIS_COMMANDS
+
+setting 1.289 all review 'OL08-00-040002 OL 8 must not have the sendmail package installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
+set -e
+sudo yum remove sendmail
+:
+CIS_COMMANDS
+
+setting 1.293 all review 'OL08-00-040021 OL 8 must not have the asynchronous transfer mode (ATM) kernel module installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo touch /etc/modprobe.d/atm.conf
+
+sudo vi /etc/modprobe.d/blacklist.conf
+:
+CIS_COMMANDS
+
+setting 1.294 all review 'OL08-00-040022 OL 8 must not have the Controller Area Network (CAN) kernel module installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo touch /etc/modprobe.d/can.conf
+
+sudo vi /etc/modprobe.d/blacklist.conf
+:
+CIS_COMMANDS
+
+setting 1.295 all review 'OL08-00-040023 OL 8 must not have the stream control transmission protocol (SCTP) kernel module installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo touch /etc/modprobe.d/sctp.conf
+
+sudo vi /etc/modprobe.d/blacklist.conf
+:
+CIS_COMMANDS
+
+setting 1.300 all review 'OL08-00-040070 The OL 8 file system automounter must be disabled unless required. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo systemctl stop autofs
+sudo systemctl disable autofs
+:
+CIS_COMMANDS
+
+setting 1.301 all review 'OL08-00-040080 OL 8 must be configured to disable the ability to use USB mass storage devices. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo vi /etc/modprobe.d/blacklist.conf
+:
+CIS_COMMANDS
+
+setting 1.302 all review 'OL08-00-040090 An OL 8 firewall must employ a deny-all, allow-by-exception policy for allowing connections to other systems. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a firewall change can cut off remote access' <<'CIS_COMMANDS'
+set -e
+sudo firewall-cmd --reload
+
+sudo firewall-cmd --set-default-zone=[custom]
+
+sudo firewall-cmd --permanent --zone=[custom] --change-interface=ens33
+
+sudo firewall-cmd --reload
+:
+CIS_COMMANDS
+
+setting 1.303 all review 'OL08-00-040100 A firewall must be installed on OL 8. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo yum install firewalld.noarch
+:
+CIS_COMMANDS
+
+setting 1.304 all review 'OL08-00-040101 A firewall must be active on OL 8. (Manual)' 'CIS marks it as Manual; a firewall change can cut off remote access' <<'CIS_COMMANDS'
+set -e
+sudo systemctl enable firewalld
+sudo systemctl start firewalld
+:
+CIS_COMMANDS
+
+setting 1.305 all review 'OL08-00-040110 OL 8 wireless network adapters must be disabled. (Manual)' 'CIS marks it as Manual; it turns off Wi-Fi' <<'CIS_COMMANDS'
+set -e
+sudo nmcli radio all off
+:
+CIS_COMMANDS
+
+setting 1.306 all review 'OL08-00-040111 OL 8 Bluetooth must be disabled. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo vi /etc/modprobe.d/blacklist.conf
+:
+CIS_COMMANDS
+
+setting 1.322 all review 'OL08-00-040135 The OL 8 "fapolicy" module must be installed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo yum install fapolicyd.x86_64
+:
+CIS_COMMANDS
+
+setting 1.323 all review 'OL08-00-040136 The OL 8 "fapolicy" module must be enabled. (Manual)' 'CIS marks it as Manual; it blocks programs that are not on its list' <<'CIS_COMMANDS'
+set -e
+sudo systemctl enable --now fapolicyd
+:
+CIS_COMMANDS
+
+setting 1.325 all review 'OL08-00-040139 OL 8 must have the USBGuard installed. (Manual)' 'CIS marks it as Manual; it can block keyboards and other USB devices' <<'CIS_COMMANDS'
+set -e
+sudo yum install usbguard.x86_64
+:
+CIS_COMMANDS
+
+setting 1.326 all review 'OL08-00-040140 OL 8 must block unauthorized peripherals before establishing a connection. (Manual)' 'CIS marks it as Manual; it can block keyboards and other USB devices' <<'CIS_COMMANDS'
+set -e
+usbguard generate-policy > /etc/usbguard/rules.conf
+:
+CIS_COMMANDS
+
+setting 1.327 all review 'OL08-00-040141 OL 8 must enable the USBGuard. (Manual)' 'CIS marks it as Manual; it can block keyboards and other USB devices' <<'CIS_COMMANDS'
+set -e
+sudo systemctl enable usbguard.service
+sudo systemctl start usbguard.service
+:
+CIS_COMMANDS
+
+setting 1.329 all review 'OL08-00-040159 All OL 8 networked systems must have SSH installed. (Manual)' 'CIS marks it as Manual; it can cut off remote access' <<'CIS_COMMANDS'
+set -e
+sudo yum install openssh-server.x86_64
+:
+CIS_COMMANDS
+
+setting 1.330 all review 'OL08-00-040160 All OL 8 networked systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for transmission. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo systemctl enable sshd.service
+:
+CIS_COMMANDS
+
+setting 1.331 all review 'OL08-00-040161 OL 8 must force a frequent session key renegotiation for SSH connections to the server. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sshd.service
+:
+CIS_COMMANDS
+
+setting 1.334 all review 'OL08-00-040172 OL 8 must disable the systemd Ctrl-Alt-Delete burst key sequence. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo systemctl daemon-reload
+:
+CIS_COMMANDS
+
+setting 1.338 all review 'OL08-00-040209 OL 8 must prevent IPv4 Internet Control Message Protocol (ICMP) redirect messages from being accepted. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv4.conf.default.accept_redirects=0
+:
+CIS_COMMANDS
+
+setting 1.339 all review 'OL08-00-040210 OL 8 must prevent IPv6 Internet Control Message Protocol (ICMP) redirect messages from being accepted. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv6.conf.default.accept_redirects=0
+:
+CIS_COMMANDS
+
+setting 1.340 all review 'OL08-00-040220 OL 8 must not send Internet Control Message Protocol (ICMP) redirects. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv4.conf.all.send_redirects=0
+:
+CIS_COMMANDS
+
+setting 1.341 all review 'OL08-00-040230 OL 8 must not respond to Internet Control Message Protocol (ICMP) echoes sent to a broadcast address. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv4.icmp_echo_ignore_broadcasts=1
+:
+CIS_COMMANDS
+
+setting 1.342 all review 'OL08-00-040239 OL 8 must not forward IPv4 source-routed packets. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv4.conf.all.accept_source_route=0
+:
+CIS_COMMANDS
+
+setting 1.343 all review 'OL08-00-040240 OL 8 must not forward IPv6 source-routed packets. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv6.conf.all.accept_source_route=0
+:
+CIS_COMMANDS
+
+setting 1.344 all review 'OL08-00-040249 OL 8 must not forward IPv4 source-routed packets by default. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv4.conf.default.accept_source_route=0
+:
+CIS_COMMANDS
+
+setting 1.345 all review 'OL08-00-040250 OL 8 must not forward IPv6 source-routed packets by default. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv6.conf.default.accept_source_route=0
+:
+CIS_COMMANDS
+
+setting 1.346 all review 'OL08-00-040259 OL 8 must not enable IPv4 packet forwarding unless the system is a router. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.347 all review 'OL08-00-040260 OL 8 must not enable IPv6 packet forwarding unless the system is a router. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; it stops this computer from passing on network traffic, which Docker and virtual machines need' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv6.conf.all.forwarding=0
+:
+CIS_COMMANDS
+
+setting 1.348 all review 'OL08-00-040261 OL 8 must not accept router advertisements on all IPv6 interfaces. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; computers that get their IPv6 address automatically can lose it' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv6.conf.all.accept_ra=0
+:
+CIS_COMMANDS
+
+setting 1.349 all review 'OL08-00-040262 OL 8 must not accept router advertisements on all IPv6 interfaces by default. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; computers that get their IPv6 address automatically can lose it' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv6.conf.default.accept_ra=0
+:
+CIS_COMMANDS
+
+setting 1.350 all review 'OL08-00-040270 OL 8 must not allow interfaces to perform Internet Control Message Protocol (ICMP) redirects by default. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv4.conf.default.send_redirects=0
+:
+CIS_COMMANDS
+
+setting 1.351 all review 'OL08-00-040279 OL 8 must ignore IPv4 Internet Control Message Protocol (ICMP) redirect messages. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv4.conf.all.accept_redirects=0
+:
+CIS_COMMANDS
+
+setting 1.352 all review 'OL08-00-040280 OL 8 must ignore IPv6 Internet Control Message Protocol (ICMP) redirect messages. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl -w net.ipv6.conf.all.accept_redirects=0
+:
+CIS_COMMANDS
+
+setting 1.353 all review 'OL08-00-040281 OL 8 must disable access to the network "bpf" syscall from unprivileged processes. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.354 all review 'OL08-00-040282 OL 8 must restrict the use of "ptrace" to descendant processes. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.355 all review 'OL08-00-040283 OL 8 must restrict exposed kernel pointer addresses access. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.356 all review 'OL08-00-040284 OL 8 must disable the use of user namespaces. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.357 all review 'OL08-00-040285 OL 8 must use reverse path filtering on all IPv4 interfaces. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.358 all review 'OL08-00-040286 OL 8 must enable hardening for the Berkeley Packet Filter Just-in-time compiler. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+set -e
+sudo sysctl --system
+:
+CIS_COMMANDS
+
+setting 1.359 all review 'OL08-00-040290 OL 8 must be configured to prevent unrestricted mail relaying. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+set -e
+sudo postconf -e 'smtpd_client_restrictions = permit_mynetworks,reject'
+:
+CIS_COMMANDS
+
+setting 1.362 all review 'OL08-00-040320 The graphical display manager must not be installed on OL 8 unless approved. (Manual)' 'CIS marks it as Manual; it comes with an example to adapt' <<'CIS_COMMANDS'
+set -e
+sudo rpm -e xorg-x11-server-common
+:
+CIS_COMMANDS
+
+setting 1.363 all review 'OL08-00-040321 The graphical display manager must not be the default target on OL 8 unless approved. (Manual)' 'CIS marks it as Manual; it turns off the graphical desktop' <<'CIS_COMMANDS'
+set -e
+sudo systemctl set-default multi-user.target
+:
+CIS_COMMANDS
+
+setting 1.364 all review 'OL08-00-040330 OL 8 network interfaces must not be in promiscuous mode. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo ip link set dev <devicename> multicast off promisc off
+:
+CIS_COMMANDS
+
+setting 1.365 all review 'OL08-00-040340 OL 8 remote X connections for interactive users must be disabled unless to fulfill documented and validated mission requirements. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+set -e
+sudo systemctl restart sshd
+:
+CIS_COMMANDS
+
+setting 1.370 all review 'OL08-00-040370 OL 8 must not have the "gssproxy" package installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
+set -e
+sudo yum remove gssproxy
+:
+CIS_COMMANDS
+
+setting 1.371 all review 'OL08-00-040380 OL 8 must not have the "iprutils" package installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
+set -e
+sudo yum remove iprutils
+:
+CIS_COMMANDS
+
+setting 1.372 all review 'OL08-00-040390 OL 8 must not have the "tuned" package installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
+set -e
+sudo yum remove tuned
+:
+CIS_COMMANDS
+
+setting 1.373 all review 'OL08-00-040400 OL 8 must prevent nonprivileged users from executing privileged functions, including disabling, circumventing, or altering implemented security safeguards/countermeasures. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+set -e
+sudo semanage login -a -s sysadm_u <username>
+
+sudo semanage login -m -s sysadm_u <username>
+
+sudo semanage login -a -s staff_u <username>
+
+sudo semanage login -m -s staff_u <username>
+
+sudo  semanage login -a -s user_u <username>
+
+sudo semanage login -m -s user_u <username>
+
+sudo setsebool -P ssh_sysadm_login on
+:
+CIS_COMMANDS
+
+
+progress "finished"
+echo
+if [ "$APPLY" = 1 ]; then
+    echo "$done_count done, $failed failed, $review left to review, $other for another profile. Log: $LOG"
+    [ "$failed" = 0 ]
+else
+    echo "$ready ready, $review to review, $other for another profile. Nothing was changed."
+fi
