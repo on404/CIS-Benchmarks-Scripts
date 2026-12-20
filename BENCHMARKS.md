@@ -549,8 +549,8 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [PostgreSQL 16 v1.1.0](Server%20Software/CIS-PostgreSQL-16-v1.1.0) | 71 | 0 | shell script |
 | [PostgreSQL 17 v1.1.0](Server%20Software/CIS-PostgreSQL-17-v1.1.0) | 72 | 0 | shell script |
 | [PostgreSQL 18 v1.0.1](Server%20Software/CIS-PostgreSQL-18-v1.0.1) | 72 | 0 | shell script |
-| [PostgreSQL 9.5 v1.1.0 archive](Server%20Software/CIS-PostgreSQL-9.5-v1.1.0-archive) | 68 | 1 | shell script |
-| [PostgreSQL 9.6 v1.0.0 archive](Server%20Software/CIS-PostgreSQL-9.6-v1.0.0-archive) | 57 | 1 | shell script |
+| [PostgreSQL 9.5 v1.1.0 archive](Server%20Software/CIS-PostgreSQL-9.5-v1.1.0-archive) | 68 | 0 | shell script |
+| [PostgreSQL 9.6 v1.0.0 archive](Server%20Software/CIS-PostgreSQL-9.6-v1.0.0-archive) | 57 | 0 | shell script |
 | [Red Hat OpenShift Container Platform v1.6.0](Server%20Software/CIS-Red-Hat-OpenShift-Container-Platform-v1.6.0) | 118 | 0 | shell script |
 | [Red Hat Openshift Container Platform v1.7.0](Server%20Software/CIS-Red-Hat-Openshift-Container-Platform-v1.7.0) | 118 | 0 | shell script |
 | [Red Hat Openshift Container Platform v1.8.0](Server%20Software/CIS-Red-Hat-Openshift-Container-Platform-v1.8.0) | 115 | 0 | shell script |

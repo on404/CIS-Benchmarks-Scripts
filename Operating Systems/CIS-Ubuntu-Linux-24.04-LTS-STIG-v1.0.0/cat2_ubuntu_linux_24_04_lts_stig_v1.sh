@@ -79,6 +79,17 @@ progress() {
 }
 say() { printf '%s%s\n' "$CLEAR" "$1"; }
 
+# Run commands with the shell their first line names (ksh on AIX, for example), or else bash
+run_with_shell() {
+    local first shell
+    first=$(head -n 1 "$1")
+    shell=${first#\#!}; shell=${shell%% *}
+    case "$first" in
+        "#!"*/env\ *) shell=$(command -v "$(printf '%s' "${first#*env }" | cut -d' ' -f1)") ;;
+    esac
+    if [ "${first:0:2}" = "#!" ] && [ -n "$shell" ] && [ -x "$shell" ]; then "$shell" "$1"; else bash "$1"; fi
+}
+
 # setting ID ROLE STATE TITLE REASON, with the commands on standard input
 setting() {
     local id="$1" role="$2" state="$3" title="$4" reason="$5" code chosen=0
@@ -110,7 +121,7 @@ setting() {
         failed=$((failed + 1)); say "[failed] $id $title - the commands are not complete, see the PDF"; return
     fi
     # Run in an empty folder: some commands act on the current folder when a file they expect is missing
-    if (cd "$WORK/empty" && bash "$TMP") < /dev/null > "$WORK/output" 2>&1; then
+    if (cd "$WORK/empty" && run_with_shell "$TMP") < /dev/null > "$WORK/output" 2>&1; then
         done_count=$((done_count + 1)); say "[done] $id $title"
     else
         failed=$((failed + 1)); say "[failed] $id $title - $(grep . "$WORK/output" | tail -n 1 | cut -c1-150)"
@@ -483,7 +494,7 @@ sudo passwd -l root
 :
 CIS_COMMANDS
 
-setting 1.92 all review 'UBTU-24-400360 Ubuntu 24.04 LTS, for PKI-based authentication, SSSD must validate certificates by constructing a certification path (which includes status information) to an accepted trust anchor. (Automated)' 'part of it is file content or output, not a command; it has a placeholder to fill in' <<'CIS_COMMANDS'
+setting 1.92 all review 'UBTU-24-400360 Ubuntu 24.04 LTS, for PKI-based authentication, SSSD must validate certificates by constructing a certification path (which includes status information) to an accepted trust anchor. (Automated)' 'part of it is file content or output, not a command; it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own' <<'CIS_COMMANDS'
 set -e
 sudo vi /etc/sssd/sssd.conf
 [sssd]

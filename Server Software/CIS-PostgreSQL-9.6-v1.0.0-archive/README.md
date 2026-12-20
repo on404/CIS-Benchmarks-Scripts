@@ -8,7 +8,7 @@ Working files for the CIS PostgreSQL 9.6 Benchmark v1.0.0 (archived).
 | --- | --- |
 | `CIS_PostgreSQL_9.6_Benchmark_v1.0.0_ARCHIVE.xlsx` | All 57 recommendations with their audit and remediation details |
 | `CIS_PostgreSQL_9.6_Benchmark_v1.0.0_ARCHIVE.json` | The same recommendations as JSON |
-| `l1_postgresql_9_6_v1.sh` | Shell script: 1 ready to run, 19 to review first |
+| `l1_postgresql_9_6_v1.sh` | Shell script: 0 ready to run, 20 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -37,7 +37,7 @@ Each script holds only its own level.
 
 **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (19)
+## Review first (20)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
@@ -57,6 +57,7 @@ Each script holds only its own level.
 | 5.2 | Ensure login via "host" TCP/IP Socket is configured correctly (Scored) | it also needs file content or a setting that is not a command |
 | 6.7 | Ensure FIPS 140-2 OpenSSL Cryptography Is Used (Scored) | part of it is file content or output, not a command; a command was rejoined from several lines |
 | 6.8 | Ensure SSL is enabled and configured correctly (Scored) | part of it is file content or output, not a command; a command was rejoined from several lines; it also needs file content or a setting that is not a command; it has a placeholder to fill in; a file has to be edited |
+| 7.1 | Ensure SSL Certificates are Configured For Replication (Scored) | it uses example details, such as a company name or email, to replace with your own |
 | 7.2 | Ensure a replication-only user is created and used for streaming replication (Not Scored) | CIS marks it as Manual; part of it is file content or output, not a command; it also needs file content or a setting that is not a command |
 | 7.3 | Ensure base backups are configured and functional (Not Scored) | CIS marks it as Manual; part of it is file content or output, not a command; it also needs file content or a setting that is not a command |
 | 8.3 | Ensure the backup and restore tool, 'pgBackRest', is installed and configured (Not Scored) | CIS marks it as Manual; part of it is file content or output, not a command; a command was rejoined from several lines |

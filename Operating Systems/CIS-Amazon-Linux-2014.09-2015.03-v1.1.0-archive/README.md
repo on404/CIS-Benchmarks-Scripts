@@ -104,7 +104,7 @@ Each script holds only its own level, so for Level 2 run the Level 1 script as w
 | 4.6 | Enable iptables (Scored) | it has alternatives or conditions; a firewall change can cut off remote access |
 | 5.1.3 | Configure /etc/rsyslog.conf (Not Scored) | CIS marks it as Manual; part of it is file content or output, not a command; a file has to be edited |
 | 5.1.4 | Create and Set Permissions on rsyslog Log Files (Scored) | it has a placeholder to fill in |
-| 5.1.5 | Configure rsyslog to Send Logs to a Remote Log Host (Scored) | part of it is file content or output, not a command; it has a placeholder to fill in; a file has to be edited |
+| 5.1.5 | Configure rsyslog to Send Logs to a Remote Log Host (Scored) | part of it is file content or output, not a command; it has a placeholder to fill in; a file has to be edited; it uses example details, such as a company name or email, to replace with your own |
 | 5.1.6 | Accept Remote rsyslog Messages Only on Designated Log Hosts (Not Scored) | CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited |
 | 5.2.4 | Record Events That Modify Date and Time Information (Scored) | part of it is file content or output, not a command; a file has to be edited |
 | 5.2.5 | Record Events That Modify User/Group Information (Scored) | part of it is file content or output, not a command; a mistake can block sign-in or start-up |

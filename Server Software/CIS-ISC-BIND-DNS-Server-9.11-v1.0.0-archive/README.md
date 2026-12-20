@@ -52,17 +52,17 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 2.6 | Set Group named or root for BIND Directories and Files (Automated) | it uses a value that you have to set first |
 | 2.8 | Set Other Permissions Read-Only for All BIND Directories and Files (Automated) | it also needs file content or a setting that is not a command; it has alternatives or conditions; the next step depends on what the command shows; it uses a value that you have to set first |
 | 2.9 | Isolate BIND with chroot'ed Subdirectory (Automated) | it also needs file content or a setting that is not a command; a file has to be edited |
-| 4.1 | Use TSIG Keys 256 Bits in Length (Automated) | part of it is file content or output, not a command |
+| 4.1 | Use TSIG Keys 256 Bits in Length (Automated) | part of it is file content or output, not a command; it uses example details, such as a company name or email, to replace with your own |
 | 4.2 | Include Cryptographic Key Files (Automated) | part of it is file content or output, not a command |
 | 4.3 | Use Unique Keys for Each Pair of Hosts (Automated) | part of it is file content or output, not a command; a command was rejoined from several lines |
 | 4.4 | Restrict Access to All Key Files (Automated) | it also needs file content or a setting that is not a command; the next step depends on what the command shows; it uses a value that you have to set first |
-| 8.2 | Ensure Signing Keys are Generated with a Secure Algorithm (Automated) | it has a placeholder to fill in |
-| 8.3 | Ensure Any Signing Keys using RSA Have a Length of 2048 or Greater (Automated) | it has a placeholder to fill in |
+| 8.2 | Ensure Signing Keys are Generated with a Secure Algorithm (Automated) | it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own |
+| 8.3 | Ensure Any Signing Keys using RSA Have a Length of 2048 or Greater (Automated) | it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own |
 | 8.4 | Restrict Access to Zone and Key Signing Keys (Automated) | it uses a value that you have to set first |
-| 8.6 | Ensure Full Digital Chain of Trust can be Validated (Automated) | part of it is file content or output, not a command; it has a placeholder to fill in |
-| 8.7 | Ensure Signing Keys are Unique (Automated) | it has a placeholder to fill in; it comes with an example to adapt |
-| 8.8 | Ensure Zones are Signed with NSEC or NSEC3 (Automated) | part of it is file content or output, not a command; a command was rejoined from several lines; it has a placeholder to fill in; it comes with an example to adapt |
-| 9.6 | Ensure Signing Keys are Scheduled to be Replaced Periodically (Automated) | it has a placeholder to fill in; it comes with an example to adapt |
+| 8.6 | Ensure Full Digital Chain of Trust can be Validated (Automated) | part of it is file content or output, not a command; it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own |
+| 8.7 | Ensure Signing Keys are Unique (Automated) | it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own; it comes with an example to adapt |
+| 8.8 | Ensure Zones are Signed with NSEC or NSEC3 (Automated) | part of it is file content or output, not a command; a command was rejoined from several lines; it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own; it comes with an example to adapt |
+| 9.6 | Ensure Signing Keys are Scheduled to be Replaced Periodically (Automated) | it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own; it comes with an example to adapt |
 | 10.1 | Ensure SELinux Is Enabled in Enforcing Mode (Automated) | it also needs file content or a setting that is not a command; a file has to be edited |
 | 10.2 | Ensure BIND Processes Run in the named_t Confined Context Type (Automated) | part of it is file content or output, not a command; a command was rejoined from several lines |
 

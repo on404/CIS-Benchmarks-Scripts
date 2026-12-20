@@ -79,6 +79,17 @@ progress() {
 }
 say() { printf '%s%s\n' "$CLEAR" "$1"; }
 
+# Run commands with the shell their first line names (ksh on AIX, for example), or else bash
+run_with_shell() {
+    local first shell
+    first=$(head -n 1 "$1")
+    shell=${first#\#!}; shell=${shell%% *}
+    case "$first" in
+        "#!"*/env\ *) shell=$(command -v "$(printf '%s' "${first#*env }" | cut -d' ' -f1)") ;;
+    esac
+    if [ "${first:0:2}" = "#!" ] && [ -n "$shell" ] && [ -x "$shell" ]; then "$shell" "$1"; else bash "$1"; fi
+}
+
 # setting ID ROLE STATE TITLE REASON, with the commands on standard input
 setting() {
     local id="$1" role="$2" state="$3" title="$4" reason="$5" code chosen=0
@@ -110,7 +121,7 @@ setting() {
         failed=$((failed + 1)); say "[failed] $id $title - the commands are not complete, see the PDF"; return
     fi
     # Run in an empty folder: some commands act on the current folder when a file they expect is missing
-    if (cd "$WORK/empty" && bash "$TMP") < /dev/null > "$WORK/output" 2>&1; then
+    if (cd "$WORK/empty" && run_with_shell "$TMP") < /dev/null > "$WORK/output" 2>&1; then
         done_count=$((done_count + 1)); say "[done] $id $title"
     else
         failed=$((failed + 1)); say "[failed] $id $title - $(grep . "$WORK/output" | tail -n 1 | cut -c1-150)"
@@ -135,14 +146,14 @@ systemctl start haveged
 :
 CIS_COMMANDS
 
-setting 8.2 server review 'Ensure Signing Keys are Generated with a Secure Algorithm (Automated)' 'it has a placeholder to fill in' <<'CIS_COMMANDS'
+setting 8.2 server review 'Ensure Signing Keys are Generated with a Secure Algorithm (Automated)' 'it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own' <<'CIS_COMMANDS'
 set -e
 dnssec-keygen -a RSASHA256 -b 2048 example.com
 dnssec-keygen -a ECDSAP384SHA384 cisecurity.org
 :
 CIS_COMMANDS
 
-setting 8.3 server review 'Ensure Any Signing Keys using RSA Have a Length of 2048 or Greater (Automated)' 'it has a placeholder to fill in' <<'CIS_COMMANDS'
+setting 8.3 server review 'Ensure Any Signing Keys using RSA Have a Length of 2048 or Greater (Automated)' 'it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own' <<'CIS_COMMANDS'
 set -e
 dnssec-keygen -a RSASHA256 -b 2048 example.com
 dnssec-keygen -a ECDSAP384SHA384 cisecurity.org
@@ -155,20 +166,20 @@ chmod  -R g-w,o-rwX $KEYDIR
 :
 CIS_COMMANDS
 
-setting 8.6 server review 'Ensure Full Digital Chain of Trust can be Validated (Automated)' 'part of it is file content or output, not a command; it has a placeholder to fill in' <<'CIS_COMMANDS'
+setting 8.6 server review 'Ensure Full Digital Chain of Trust can be Validated (Automated)' 'part of it is file content or output, not a command; it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own' <<'CIS_COMMANDS'
 set -e
 dnssec-dsfromkey -a SHA-256 Kexample.com.+013+09798.key
 example.com. IN DS 9798 13 2 D9AA106E44 . . .
 :
 CIS_COMMANDS
 
-setting 8.7 server review 'Ensure Signing Keys are Unique (Automated)' 'it has a placeholder to fill in; it comes with an example to adapt' <<'CIS_COMMANDS'
+setting 8.7 server review 'Ensure Signing Keys are Unique (Automated)' 'it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own; it comes with an example to adapt' <<'CIS_COMMANDS'
 set -e
 dnssec-keygen -a ECDSAP256SHA256 example.org
 :
 CIS_COMMANDS
 
-setting 8.8 server review 'Ensure Zones are Signed with NSEC or NSEC3 (Automated)' 'part of it is file content or output, not a command; a command was rejoined from several lines; it has a placeholder to fill in; it comes with an example to adapt' <<'CIS_COMMANDS'
+setting 8.8 server review 'Ensure Zones are Signed with NSEC or NSEC3 (Automated)' 'part of it is file content or output, not a command; a command was rejoined from several lines; it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own; it comes with an example to adapt' <<'CIS_COMMANDS'
 set -e
 dig @127.0.0.1 example.org AXFR | grep -w 'NSEC'
 example.org. 86400 IN NSEC www.example.org. A NS SOA RRSIG NSEC DNSKEY TYPE65534
@@ -187,7 +198,7 @@ example.org. 0 IN RRSIG  NSEC3PARAM 8 2 0 20200422125535 20200323125407 42363 ex
 :
 CIS_COMMANDS
 
-setting 9.6 server review 'Ensure Signing Keys are Scheduled to be Replaced Periodically (Automated)' 'it has a placeholder to fill in; it comes with an example to adapt' <<'CIS_COMMANDS'
+setting 9.6 server review 'Ensure Signing Keys are Scheduled to be Replaced Periodically (Automated)' 'it has a placeholder to fill in; it uses example details, such as a company name or email, to replace with your own; it comes with an example to adapt' <<'CIS_COMMANDS'
 set -e
 dnssec-keygen -a ED25519 example.org
 dnssec-keygen -a ED25519 -f KSK example.org

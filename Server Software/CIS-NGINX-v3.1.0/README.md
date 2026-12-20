@@ -48,7 +48,7 @@ Each script holds only its own level, so for Level 2 run the Level 1 script as w
 | 2.3.1 | Sicherstellen, dass NGINX-Verzeichnisse und -Dateien root gehören (Manual) | CIS marks it as Manual |
 | 2.3.2 | Sicherstellen, dass der Zugriff auf NGINX-Verzeichnisse und -Dateien eingeschränkt ist (Manual) | CIS marks it as Manual |
 | 2.3.3 | Sicherstellen, dass die NGINX-Prozess-ID-Datei (`PID`) abgesichert ist (Manual) | CIS marks it as Manual |
-| 2.5.3 | Sicherstellen, dass das Bereitstellen versteckter Dateien deaktiviert ist (Manual) | CIS marks it as Manual; part of it is file content or output, not a command; it also needs file content or a setting that is not a command |
+| 2.5.3 | Sicherstellen, dass das Bereitstellen versteckter Dateien deaktiviert ist (Manual) | CIS marks it as Manual; part of it is file content or output, not a command; it also needs file content or a setting that is not a command; it uses example details, such as a company name or email, to replace with your own |
 | 3.3 | Sicherstellen, dass Error-Logging aktiviert und auf den Log- Level `info` gesetzt ist (Manual) | CIS marks it as Manual; part of it is file content or output, not a command |
 | 4.1.2 | Sicherstellen, dass ein vertrauenswürdiges Zertifikat und eine Vertrauenskette installiert sind (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command |
 | 4.1.3 | Sicherstellen, dass die Berechtigungen privater Schlüssel eingeschränkt sind (Manual) | CIS marks it as Manual |

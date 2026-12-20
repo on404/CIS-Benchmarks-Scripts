@@ -216,7 +216,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 6.1.2.7 | Ensure rsyslog is not configured as a log server (Automated) | it also needs file content or a setting that is not a command; a file has to be edited |
 | 6.1.2.8 | Ensure rsyslog logging rules are configured (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited |
 | 6.1.2.9 | Ensure rsyslog is configured to send logs to a remote log host (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited |
-| 6.1.2.11 | Ensure rsyslog network forwarding uses TLS (Automated) | part of it is file content or output, not a command; it has a placeholder to fill in; the next step depends on what the command shows |
+| 6.1.2.11 | Ensure rsyslog network forwarding uses TLS (Automated) | part of it is file content or output, not a command; it has a placeholder to fill in; the next step depends on what the command shows; it uses example details, such as a company name or email, to replace with your own |
 | 6.1.2.12 | Ensure rsyslog TLS CA certificate is configured (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command; it comes with an example to adapt |
 | 6.1.2.13 | Ensure rsyslog TLS client certificate is configured (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command |
 | 6.1.2.14 | Ensure logrotate is configured (Manual) | CIS marks it as Manual; part of it is file content or output, not a command; a file has to be edited |

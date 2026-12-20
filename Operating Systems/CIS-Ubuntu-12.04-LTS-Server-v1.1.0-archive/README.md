@@ -108,7 +108,7 @@ Each script holds only its own level, so for Level 2 run the Level 1 script as w
 | 8.1.16 | Collect System Administrator Actions (sudolog) (Scored) | part of it is file content or output, not a command |
 | 8.2.3 | Configure /etc/rsyslog.conf (Not Scored) | CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited |
 | 8.2.4 | Create and Set Permissions on rsyslog Log Files (Scored) | part of it is file content or output, not a command; it has a placeholder to fill in |
-| 8.2.5 | Configure rsyslog to Send Logs to a Remote Log Host (Scored) | part of it is file content or output, not a command; it has a placeholder to fill in; a file has to be edited |
+| 8.2.5 | Configure rsyslog to Send Logs to a Remote Log Host (Scored) | part of it is file content or output, not a command; it has a placeholder to fill in; a file has to be edited; it uses example details, such as a company name or email, to replace with your own |
 | 8.2.6 | Accept Remote rsyslog Messages Only on Designated Log Hosts (Not Scored) | CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited |
 | 8.3.2 | Implement Periodic Execution of File Integrity (Scored) | it also needs file content or a setting that is not a command; a file has to be edited |
 | 9.2.3 | Limit Password Reuse (Scored) | it also needs file content or a setting that is not a command; it can cut off remote access |

@@ -178,7 +178,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 6.1.2.5 | Ensure rsyslog logging is configured (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited |
 | 6.1.2.6 | Ensure rsyslog is configured to send logs to a remote log host (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited |
 | 6.1.2.7 | Ensure rsyslog is not configured to receive logs from a remote client (Automated) | it also needs file content or a setting that is not a command |
-| 6.1.2.10 | Ensure rsyslog forwarding uses gtls (Automated) | part of it is file content or output, not a command; a command was rejoined from several lines; it has a placeholder to fill in; a file has to be edited; it comes with an example to adapt |
+| 6.1.2.10 | Ensure rsyslog forwarding uses gtls (Automated) | part of it is file content or output, not a command; a command was rejoined from several lines; it has a placeholder to fill in; a file has to be edited; it uses example details, such as a company name or email, to replace with your own; it comes with an example to adapt |
 | 6.1.2.11 | Ensure rsyslog CA certificates are configured (Manual) | CIS marks it as Manual; it has a placeholder to fill in; a file has to be edited; it comes with an example to adapt |
 | 6.1.3.1 | Ensure access to all logfiles has been configured (Automated) | a long script had wrapped lines; a mistake can block sign-in or start-up |
 | 6.2.1.2 | Ensure auditing for processes that start prior to auditd is enabled (Automated) | it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up |
