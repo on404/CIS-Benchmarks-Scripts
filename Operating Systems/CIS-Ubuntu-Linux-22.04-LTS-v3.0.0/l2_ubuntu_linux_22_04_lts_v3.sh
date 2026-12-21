@@ -521,25 +521,31 @@ setting() {
     cat "$WORK/output" >> "$LOG"
 }
 
-setting 1.1.1.6 all review 'Ensure overlay kernel module is not available (Automated)' 'part of it is file content or output, not a command; it can stop Snap packages or Docker from working' <<'CIS_COMMANDS'
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/modprobe.d/60-overlay.conf "install overlay /bin/false"
+cis_has_lines /etc/modprobe.d/60-overlay.conf "blacklist overlay"
+CIS_CHECK
+setting 1.1.1.6 all review 'Ensure overlay kernel module is not available (Automated)' 'it can stop Snap packages or Docker from working' <<'CIS_COMMANDS'
 set -e
 modprobe -r overlay 2>/dev/null || true
 rmmod overlay 2>/dev/null || true
 
-cis_add_lines /etc/modprobe.d/60- "install overlay /bin/false"
-overlay.conf
+cis_add_lines /etc/modprobe.d/60-overlay.conf "install overlay /bin/false"
 
 cis_add_lines /etc/modprobe.d/60-overlay.conf "blacklist overlay"
 :
 CIS_COMMANDS
 
-setting 1.1.1.7 all review 'Ensure squashfs kernel module is not available (Automated)' 'part of it is file content or output, not a command; it can stop Snap packages or Docker from working' <<'CIS_COMMANDS'
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/modprobe.d/60-squashfs.conf "install squashfs /bin/false"
+cis_has_lines /etc/modprobe.d/60-squashfs.conf "blacklist squashfs"
+CIS_CHECK
+setting 1.1.1.7 all review 'Ensure squashfs kernel module is not available (Automated)' 'it can stop Snap packages or Docker from working' <<'CIS_COMMANDS'
 set -e
 modprobe -r squashfs 2>/dev/null || true
 rmmod squashfs 2>/dev/null || true
 
-cis_add_lines /etc/modprobe.d/60- "install squashfs /bin/false"
-squashfs.conf
+cis_add_lines /etc/modprobe.d/60-squashfs.conf "install squashfs /bin/false"
 
 cis_add_lines /etc/modprobe.d/60-squashfs.conf "blacklist squashfs"
 :
@@ -560,16 +566,18 @@ cis_add_lines /etc/modprobe.d/60-udf.conf "blacklist udf"
 :
 CIS_COMMANDS
 
-setting 1.1.1.9 workstation review 'Ensure usb-storage kernel module is not available (Automated)' 'part of it is file content or output, not a command; USB drives stop working' <<'CIS_COMMANDS'
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/modprobe.d/60-usb-storage.conf "install usb_storage /bin/false"
+cis_has_lines /etc/modprobe.d/60-usb-storage.conf "blacklist usb_storage"
+CIS_CHECK
+setting 1.1.1.9 workstation review 'Ensure usb-storage kernel module is not available (Automated)' 'USB drives stop working' <<'CIS_COMMANDS'
 set -e
 modprobe -r usb-storage 2>/dev/null || true
 rmmod usb-storage 2>/dev/null || true
 
-cis_add_lines /etc/modprobe.d/60- "install usb_storage /bin/false"
-usb-storage.conf
+cis_add_lines /etc/modprobe.d/60-usb-storage.conf "install usb_storage /bin/false"
 
-cis_add_lines /etc/modprobe.d/60-usb- "blacklist usb_storage"
-storage.conf
+cis_add_lines /etc/modprobe.d/60-usb-storage.conf "blacklist usb_storage"
 :
 CIS_COMMANDS
 

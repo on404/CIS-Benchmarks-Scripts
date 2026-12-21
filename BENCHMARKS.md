@@ -418,7 +418,7 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Ubuntu Linux 18.04 LTS v2.2.0](Operating%20Systems/CIS-Ubuntu-Linux-18.04-LTS-v2.2.0) | 282 | 43 | shell script |
 | [Ubuntu Linux 18.04 LXD Host v1.0.0 archive](Operating%20Systems/CIS-Ubuntu-Linux-18.04-LXD-Host-v1.0.0-archive) | 241 | 44 | shell script |
 | [Ubuntu Linux 20.04 LTS v3.0.0](Operating%20Systems/CIS-Ubuntu-Linux-20.04-LTS-v3.0.0) | 313 | 51 | shell script |
-| [Ubuntu Linux 22.04 LTS v3.0.0](Operating%20Systems/CIS-Ubuntu-Linux-22.04-LTS-v3.0.0) | 306 | 57 | shell script |
+| [Ubuntu Linux 22.04 LTS v3.0.0](Operating%20Systems/CIS-Ubuntu-Linux-22.04-LTS-v3.0.0) | 306 | 61 | shell script |
 | [Ubuntu Linux 24.04 LTS v2.0.0](Operating%20Systems/CIS-Ubuntu-Linux-24.04-LTS-v2.0.0) | 332 | 80 | shell script |
 | [Ubuntu Linux 26.04 LTS v1.0.0](Operating%20Systems/CIS-Ubuntu-Linux-26.04-LTS-v1.0.0) | 350 | 87 | shell script |
 | [Wind River eLxr 12 v1.2.0](Operating%20Systems/CIS-Wind-River-eLxr-12-v1.2.0) | 309 | 71 | shell script |

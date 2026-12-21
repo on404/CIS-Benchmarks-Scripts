@@ -521,25 +521,31 @@ setting() {
     cat "$WORK/output" >> "$LOG"
 }
 
-setting 1.1.1.1 all review 'Ensure cramfs kernel module is not available (Automated)' 'part of it is file content or output, not a command' <<'CIS_COMMANDS'
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/modprobe.d/60-cramfs.conf "install cramfs /bin/false"
+cis_has_lines /etc/modprobe.d/60-cramfs.conf "blacklist cramfs"
+CIS_CHECK
+setting 1.1.1.1 all ready 'Ensure cramfs kernel module is not available (Automated)' '' <<'CIS_COMMANDS'
 set -e
 modprobe -r cramfs 2>/dev/null || true
 rmmod cramfs 2>/dev/null || true
 
-cis_add_lines /etc/modprobe.d/60- "install cramfs /bin/false"
-cramfs.conf
+cis_add_lines /etc/modprobe.d/60-cramfs.conf "install cramfs /bin/false"
 
 cis_add_lines /etc/modprobe.d/60-cramfs.conf "blacklist cramfs"
 :
 CIS_COMMANDS
 
-setting 1.1.1.2 all review 'Ensure freevxfs kernel module is not available (Automated)' 'part of it is file content or output, not a command' <<'CIS_COMMANDS'
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/modprobe.d/60-freevxfs.conf "install freevxfs /bin/false"
+cis_has_lines /etc/modprobe.d/60-freevxfs.conf "blacklist freevxfs"
+CIS_CHECK
+setting 1.1.1.2 all ready 'Ensure freevxfs kernel module is not available (Automated)' '' <<'CIS_COMMANDS'
 set -e
 modprobe -r freevxfs 2>/dev/null || true
 rmmod freevxfs 2>/dev/null || true
 
-cis_add_lines /etc/modprobe.d/60- "install freevxfs /bin/false"
-freevxfs.conf
+cis_add_lines /etc/modprobe.d/60-freevxfs.conf "install freevxfs /bin/false"
 
 cis_add_lines /etc/modprobe.d/60-freevxfs.conf "blacklist freevxfs"
 :
@@ -560,40 +566,48 @@ cis_add_lines /etc/modprobe.d/60-hfs.conf "blacklist hfs"
 :
 CIS_COMMANDS
 
-setting 1.1.1.4 all review 'Ensure hfsplus kernel module is not available (Automated)' 'part of it is file content or output, not a command' <<'CIS_COMMANDS'
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/modprobe.d/60-hfsplus.conf "install hfsplus /bin/false"
+cis_has_lines /etc/modprobe.d/60-hfsplus.conf "blacklist hfsplus"
+CIS_CHECK
+setting 1.1.1.4 all ready 'Ensure hfsplus kernel module is not available (Automated)' '' <<'CIS_COMMANDS'
 set -e
 modprobe -r hfsplus 2>/dev/null || true
 rmmod hfsplus 2>/dev/null || true
 
-cis_add_lines /etc/modprobe.d/60- "install hfsplus /bin/false"
-hfsplus.conf
+cis_add_lines /etc/modprobe.d/60-hfsplus.conf "install hfsplus /bin/false"
 
 cis_add_lines /etc/modprobe.d/60-hfsplus.conf "blacklist hfsplus"
 :
 CIS_COMMANDS
 
-setting 1.1.1.5 all review 'Ensure jffs2 kernel module is not available (Automated)' 'part of it is file content or output, not a command' <<'CIS_COMMANDS'
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/modprobe.d/60-jffs2.conf "install jffs2 /bin/false"
+cis_has_lines /etc/modprobe.d/60-jffs2.conf "blacklist jffs2"
+CIS_CHECK
+setting 1.1.1.5 all ready 'Ensure jffs2 kernel module is not available (Automated)' '' <<'CIS_COMMANDS'
 set -e
 modprobe -r jffs2 2>/dev/null || true
 rmmod jffs2 2>/dev/null || true
 
-cis_add_lines /etc/modprobe.d/60- "install jffs2 /bin/false"
-jffs2.conf
+cis_add_lines /etc/modprobe.d/60-jffs2.conf "install jffs2 /bin/false"
 
 cis_add_lines /etc/modprobe.d/60-jffs2.conf "blacklist jffs2"
 :
 CIS_COMMANDS
 
-setting 1.1.1.9 server review 'Ensure usb-storage kernel module is not available (Automated)' 'part of it is file content or output, not a command; USB drives stop working' <<'CIS_COMMANDS'
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/modprobe.d/60-usb-storage.conf "install usb_storage /bin/false"
+cis_has_lines /etc/modprobe.d/60-usb-storage.conf "blacklist usb_storage"
+CIS_CHECK
+setting 1.1.1.9 server review 'Ensure usb-storage kernel module is not available (Automated)' 'USB drives stop working' <<'CIS_COMMANDS'
 set -e
 modprobe -r usb-storage 2>/dev/null || true
 rmmod usb-storage 2>/dev/null || true
 
-cis_add_lines /etc/modprobe.d/60- "install usb_storage /bin/false"
-usb-storage.conf
+cis_add_lines /etc/modprobe.d/60-usb-storage.conf "install usb_storage /bin/false"
 
-cis_add_lines /etc/modprobe.d/60-usb- "blacklist usb_storage"
-storage.conf
+cis_add_lines /etc/modprobe.d/60-usb-storage.conf "blacklist usb_storage"
 :
 CIS_COMMANDS
 
