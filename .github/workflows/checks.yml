@@ -13,7 +13,7 @@ jobs:
     name: Folders, JSON and script settings
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check the repo
         run: python3 tools/check_repo.py
       - name: Check every JSON file against the schema
@@ -25,7 +25,7 @@ jobs:
     name: PowerShell syntax
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Parse every .ps1
         shell: pwsh
         run: ./tools/check_powershell.ps1
@@ -34,6 +34,6 @@ jobs:
     name: Run a script on Ubuntu 24.04
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: List, check, apply twice, undo
         run: bash tools/test_ubuntu.sh

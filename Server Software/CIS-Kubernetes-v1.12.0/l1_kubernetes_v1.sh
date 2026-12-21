@@ -329,6 +329,10 @@ finish_backup() {
 run_undo() {
     local list kind p owner mode failed n_restore n_remove n_dir
     list="$UNDO/changes.txt"
+    if [ -d "$UNDO" ] && [ ! -r "$UNDO" ] && [ "$(id -u)" != 0 ]; then
+        echo "Only root can read this backup. Run this with sudo."
+        exit 1
+    fi
     if [ ! -f "$list" ] || [ ! -f "$UNDO/files.tar" ]; then
         echo "$UNDO is not a backup made by --apply (changes.txt or files.tar is missing)."
         exit 2
