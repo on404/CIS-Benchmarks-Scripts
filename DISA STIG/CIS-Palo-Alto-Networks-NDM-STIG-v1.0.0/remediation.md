@@ -79,7 +79,7 @@ the management interface.
 11. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 Select "OK" when the confirmation dialog appears.
 
-## 1.5 PANW-NM-000046 The Palo Alto Networks security platform must be configured to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability assessments. (Manual)
+## 1.5 PANW-NM-000046 The Palo Alto Networks security platform must be configured to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services, as defined in the PPSM CAL and ... (Manual)
 
 Level: CAT II
 
@@ -161,7 +161,7 @@ symbol in the upper-right corner of the pane).
 5. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 6. Select "OK" when the confirmation dialog appears.
 
-## 1.9 PANW-NM-000055 If multifactor authentication is not available and passwords must be used, the Palo Alto Networks security platform must enforce password complexity by requiring that at least one uppercase character be used. (Manual)
+## 1.9 PANW-NM-000055 If multifactor authentication is not available and passwords must be used, the Palo Alto Networks security platform must enforce password complexity by requiring that at least one uppercase character ... (Manual)
 
 Level: CAT II
 
@@ -173,7 +173,7 @@ symbol in the upper-right corner of the pane).
 5. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 6. Select "OK" when the confirmation dialog appears.
 
-## 1.10 PANW-NM-000056 If multifactor authentication is not available and passwords must be used, the Palo Alto Networks security platform must enforce password complexity by requiring that at least one lowercase character be used. (Manual)
+## 1.10 PANW-NM-000056 If multifactor authentication is not available and passwords must be used, the Palo Alto Networks security platform must enforce password complexity by requiring that at least one lowercase character ... (Manual)
 
 Level: CAT II
 
@@ -185,7 +185,7 @@ symbol in the upper-right corner of the pane).
 5. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 6. Select "OK" when the confirmation dialog appears.
 
-## 1.11 PANW-NM-000057 If multifactor authentication is not available and passwords must be used, the Palo Alto Networks security platform must enforce password complexity by requiring that at least one numeric character be used. (Manual)
+## 1.11 PANW-NM-000057 If multifactor authentication is not available and passwords must be used, the Palo Alto Networks security platform must enforce password complexity by requiring that at least one numeric character ... (Manual)
 
 Level: CAT II
 
@@ -197,7 +197,7 @@ symbol in the upper-right corner of the pane).
 5. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 6. Select "OK" when the confirmation dialog appears.
 
-## 1.12 PANW-NM-000058 If multifactor authentication is not available and passwords must be used, the Palo Alto Networks security platform must enforce password complexity by requiring that at least one special character be used. (Manual)
+## 1.12 PANW-NM-000058 If multifactor authentication is not available and passwords must be used, the Palo Alto Networks security platform must enforce password complexity by requiring that at least one special character ... (Manual)
 
 Level: CAT II
 
@@ -209,7 +209,7 @@ symbol in the upper-right corner of the pane).
 5. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 6. Select "OK" when the confirmation dialog appears.
 
-## 1.13 PANW-NM-000059 If multifactor authentication is not available and passwords must be used, the Palo Alto Networks security platform must require that when a password is changed, the characters are changed in at least 8 of the positions within the password. (Manual)
+## 1.13 PANW-NM-000059 If multifactor authentication is not available and passwords must be used, the Palo Alto Networks security platform must require that when a password is changed, the characters are changed in at ... (Manual)
 
 Level: CAT II
 
@@ -347,7 +347,7 @@ authentication key.
 • Commit changes by selecting "Commit" in the upper-right corner of the screen.
 • Select "OK" when the confirmation dialog appears.
 
-## 1.22 PANW-NM-000100 The Palo Alto Networks security platform must be configured to synchronize internal information system clocks with the primary and secondary time sources located in different geographic regions using redundant authoritative time sources. (Manual)
+## 1.22 PANW-NM-000100 The Palo Alto Networks security platform must be configured to synchronize internal information system clocks with the primary and secondary time sources located in different geographic regions using ... (Manual)
 
 Level: CAT II
 
@@ -409,7 +409,7 @@ field, add the DOD/DISA OCSP URL.
 14. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 15. Select "OK" when the confirmation dialog appears.
 
-## 1.25 PANW-NM-000117 The Palo Alto Networks security platform must only allow the use of secure protocols that implement cryptographic mechanisms to protect the integrity of maintenance and diagnostic communications for nonlocal maintenance sessions. (Manual)
+## 1.25 PANW-NM-000117 The Palo Alto Networks security platform must only allow the use of secure protocols that implement cryptographic mechanisms to protect the integrity of maintenance and diagnostic communications for ... (Manual)
 
 Level: CAT II
 

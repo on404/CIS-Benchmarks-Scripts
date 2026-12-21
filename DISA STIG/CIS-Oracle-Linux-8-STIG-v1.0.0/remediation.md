@@ -39,7 +39,7 @@ $ sudo rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
 Using the steps listed in the Check Text, confirm the newly imported key shows as
 installed on the system and verify its fingerprint matches vendor value.
 
-## 1.4 OL08-00-010020 OL 8 must implement NIST FIPS-validated cryptography for the following: To provision digital signatures, to generate cryptographic hashes, and to protect data requiring data-at-rest protections in accordance with applicable federal laws, Executive Orders, directives, policies, regulations, and standards. (Manual)
+## 1.4 OL08-00-010020 OL 8 must implement NIST FIPS-validated cryptography for the following (Manual)
 
 Level: CAT I
 
@@ -825,7 +825,7 @@ AIDE found differences between database and filesystem!!
 Done.
 ```
 
-## 1.57 OL08-00-010360 The OL 8 file integrity tool must notify the system administrator (SA) when changes to the baseline configuration or anomalies in the operation of any security functions are discovered within an organizationally defined frequency. (Manual)
+## 1.57 OL08-00-010360 The OL 8 file integrity tool must notify the system administrator (SA) when changes to the baseline configuration or anomalies in the operation of any security functions are discovered within an ... (Manual)
 
 Level: CAT II
 
@@ -847,7 +847,7 @@ $ sudo more /etc/cron.d/aide
 Note: Per requirement OL08-00-010358, the "mailx" package must be installed on the
 system to enable email functionality.
 
-## 1.58 OL08-00-010370 YUM must be configured to prevent the installation of patches, service packs, device drivers, or OL 8 system components that have not been digitally signed using a certificate that is recognized and approved by the organization. (Manual)
+## 1.58 OL08-00-010370 YUM must be configured to prevent the installation of patches, service packs, device drivers, or OL 8 system components that have not been digitally signed using a certificate that is recognized and ... (Manual)
 
 Level: CAT I
 
@@ -858,7 +858,7 @@ setting the following option in the "/etc/yum.repos.d/[your_repo_name].repo" fil
 gpgcheck=1
 ```
 
-## 1.59 OL08-00-010371 OL 8 must prevent the installation of software, patches, service packs, device drivers, or operating system components of local packages without verification they have been digitally signed using a certificate that is issued by a Certificate Authority (CA) that is recognized and approved by the organization. (Manual)
+## 1.59 OL08-00-010371 OL 8 must prevent the installation of software, patches, service packs, device drivers, or operating system components of local packages without verification they have been digitally signed using a ... (Manual)
 
 Level: CAT I
 
@@ -1989,7 +1989,7 @@ service, run the following command:
 $ sudo systemctl restart sssd.service
 ```
 
-## 1.141 OL08-00-020015 OL 8 systems, versions 8.2 and above, must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period. (Manual)
+## 1.141 OL08-00-020015 OL 8 systems, versions 8.2 and above, must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time ... (Manual)
 
 Level: CAT II
 
@@ -2101,7 +2101,7 @@ Add/modify the "/etc/security/faillock.conf" file to match the following line:
 audit
 ```
 
-## 1.148 OL08-00-020022 OL 8 systems below version 8.2 must include root when automatically locking an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period. (Manual)
+## 1.148 OL08-00-020022 OL 8 systems below version 8.2 must include root when automatically locking an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a ... (Manual)
 
 Level: CAT II
 
@@ -2122,7 +2122,7 @@ service, run the following command:
 $ sudo systemctl restart sssd.service
 ```
 
-## 1.149 OL08-00-020023 OL 8 systems, versions 8.2 and above, must include root when automatically locking an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period. (Manual)
+## 1.149 OL08-00-020023 OL 8 systems, versions 8.2 and above, must include root when automatically locking an account until the locked account is released by an administrator when three unsuccessful logon attempts occur ... (Manual)
 
 Level: CAT II
 
@@ -4305,7 +4305,7 @@ space_left_action = email
 
 Note: Option names and values in the auditd.conf file are case insensitive.
 
-## 1.284 OL08-00-030740 OL 8 must compare internal information system clocks at least every 24 hours with a server synchronized to an authoritative time source, such as the United States Naval Observatory (USNO) time servers, or a time server designated for the appropriate DOD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Manual)
+## 1.284 OL08-00-030740 OL 8 must compare internal information system clocks at least every 24 hours with a server synchronized to an authoritative time source, such as the United States Naval Observatory (USNO) time ... (Manual)
 
 Level: CAT II
 
@@ -4544,7 +4544,7 @@ blacklist firewire-core
 
 Reboot the system for the settings to take effect.
 
-## 1.299 OL08-00-040030 OL 8 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List (CAL) and vulnerability assessments. (Manual)
+## 1.299 OL08-00-040030 OL 8 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List ... (Manual)
 
 Level: CAT II
 

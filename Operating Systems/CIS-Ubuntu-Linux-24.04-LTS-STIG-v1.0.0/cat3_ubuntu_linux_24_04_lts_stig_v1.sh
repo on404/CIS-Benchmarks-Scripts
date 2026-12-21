@@ -177,7 +177,7 @@ sudo systemctl restart chrony.service
 :
 CIS_COMMANDS
 
-setting 1.173 all review 'UBTU-24-900920 The operating system must allocate audit record storage capacity to store at least one weeks'\'' worth of audit records, when audit records are not immediately sent to a central audit record storage facility. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
+setting 1.173 all review 'UBTU-24-900920 The operating system must allocate audit record storage capacity to store at least one weeks'\'' worth of audit records, when audit records are not immediately sent to a central audit record storage ... (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
 sudo sed -i -E 's@^(log_file\s*=\s*).*@\1 <audit_partition_mountpoint>/audit.log@' /etc/audit/auditd.conf
 :

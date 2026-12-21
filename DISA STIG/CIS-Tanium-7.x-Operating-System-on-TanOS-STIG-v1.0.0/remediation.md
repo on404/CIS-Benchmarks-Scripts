@@ -153,7 +153,7 @@ Level: CAT II
 4. Enter "M" to "Require Multi-Factor Authentication".
 5. Enter "E" to "Enable Require Multi-factor Authentication".
 
-## 1.10 TANS-OS-000385 The Tanium Operating System (TanOS) must use FIPS-validated SHA-2 or higher hash function to protect the integrity of hash message authentication code (HMAC), Key Derivation Functions (KDFs), Random Bit Generation, and hash-only applications. (Manual)
+## 1.10 TANS-OS-000385 The Tanium Operating System (TanOS) must use FIPS-validated SHA-2 or higher hash function to protect the integrity of hash message authentication code (HMAC), Key Derivation Functions (KDFs), Random ... (Manual)
 
 Level: CAT II
 
@@ -183,7 +183,7 @@ Level: CAT II
 4. Enter "X" to go to the "Advanced Security" menu.
 5. Enter "6" to enable DoS protection. The screen updates with an enabled status.
 
-## 1.12 TANS-OS-000465 Tanium Operating System (TanOS) must terminate all network connections associated with a communications session at the end of the session, or as follows: For in-band management sessions (privileged sessions), the session must be terminated after 10 minutes of inactivity; for user sessions (nonprivileged session), the session must be terminated after 15 minutes of inactivity, except to fulfill documented and validated mission requirements. (Manual)
+## 1.12 TANS-OS-000465 Tanium Operating System (TanOS) must terminate all network connections associated with a communications session at the end of the session, or as follows (Manual)
 
 Level: CAT II
 
@@ -199,7 +199,7 @@ The timeout is not applied until a new login session is started.
 9. Press "Z" for "Log out," and then press Enter.
 The session will disconnect and the menu timeout will be active at next sign in.
 
-## 1.13 TANS-OS-000515 The Tanium Operating System (TanOS) must use FIPS-validated encryption and hashing algorithms to protect the confidentiality and integrity of operating system configuration and user-generated data stored on the host. (Manual)
+## 1.13 TANS-OS-000515 The Tanium Operating System (TanOS) must use FIPS-validated encryption and hashing algorithms to protect the confidentiality and integrity of operating system configuration and user-generated data ... (Manual)
 
 Level: CAT II
 
@@ -355,7 +355,7 @@ and then press "Enter".
 8. Enter the destination protocol, "udp" or "tcp", and then press "Enter".
 9. Work with the SIEM administrator to validate events are being received.
 
-## 1.23 TANS-OS-001035 The Tanium operating system (TanOS) must provide an immediate warning to the SA and ISSO (at a minimum) when allocated audit record storage volume reaches 75 percent of repository maximum audit record storage capacity. (Manual)
+## 1.23 TANS-OS-001035 The Tanium operating system (TanOS) must provide an immediate warning to the SA and ISSO (at a minimum) when allocated audit record storage volume reaches 75 percent of repository maximum audit ... (Manual)
 
 Level: CAT II
 
@@ -387,7 +387,7 @@ and press "Enter".
 9. Work with the SIEM administrator to validate events are being received, and to
 configure notifications for audit failure events.
 
-## 1.25 TANS-OS-001095 The Tanium operating system (TanOS) must, for networked systems, compare internal information system clocks at least every 24 hours with a server synchronized to one of the redundant United States Naval Observatory (USNO) time servers or a time server designated for the appropriate DOD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Manual)
+## 1.25 TANS-OS-001095 The Tanium operating system (TanOS) must, for networked systems, compare internal information system clocks at least every 24 hours with a server synchronized to one of the redundant United States ... (Manual)
 
 Level: CAT II
 
@@ -417,7 +417,7 @@ then press "Enter".
 8. Type the second NTP server address and then press "Enter".
 9. Press "Enter" to return to the "Appliance Configuration" menu.
 
-## 1.27 TANS-OS-001105 The Tanium Operating System (TanOS) must be configured to synchronize internal information system clocks with the primary and secondary time sources located in different geographic regions using redundant authoritative time sources. (Manual)
+## 1.27 TANS-OS-001105 The Tanium Operating System (TanOS) must be configured to synchronize internal information system clocks with the primary and secondary time sources located in different geographic regions using ... (Manual)
 
 Level: CAT II
 

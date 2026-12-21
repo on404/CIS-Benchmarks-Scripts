@@ -563,7 +563,7 @@ Level: CAT II
 
 Install the most current, approved service pack.
 
-## 1.59 EX16-MB-002870 The application must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs. (Manual)
+## 1.59 EX16-MB-002870 The application must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration guides, ... (Manual)
 
 Level: CAT II
 

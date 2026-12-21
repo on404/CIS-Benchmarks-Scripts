@@ -236,7 +236,7 @@
     {
       "Number": "1.22",
       "Level": "CAT I",
-      "Title": "CISC-RT-000280 The Cisco perimeter router must be configured to protect an enclave connected to an alternate gateway by using an inbound filter that only permits packets with destination addresses within the sites address space. (Manual)",
+      "Title": "CISC-RT-000280 The Cisco perimeter router must be configured to protect an enclave connected to an alternate gateway by using an inbound filter that only permits packets with destination addresses within the sites ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Cisco perimeter router must be configured to protect an enclave connected to an\nalternate gateway by using an inbound filter that only permits packets with destination\naddresses within the sites address space.\nGROUP ID: V-216576\nRULE ID: SV-216576r531085",
       "Rationale": "Enclaves with alternate gateway connections must take additional steps to ensure there\nis no compromise on the enclave network or NIPRNet. Without verifying the destination\naddress of traffic coming from the site's alternate gateway, the perimeter router could be\nrouting transit data from the Internet into the NIPRNet. This could also make the\nperimeter router vulnerable to a denial-of-service (DoS) attack as well as provide a back\ndoor into the NIPRNet. The DoD enclave must ensure the ingress filter applied to\nexternal interfaces on a perimeter router connecting to an Approved Gateway is secure\nthrough filters permitting packets with a destination address belonging to the DoD\nenclave's address block.",
@@ -269,7 +269,7 @@
     {
       "Number": "1.25",
       "Level": "CAT I",
-      "Title": "CISC-RT-000310 The Cisco perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF). (Manual)",
+      "Title": "CISC-RT-000310 The Cisco perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Cisco perimeter router must be configured to restrict it from accepting outbound IP\npackets that contain an illegitimate address in the source address field via egress filter\nor by enabling Unicast Reverse Path Forwarding (uRPF).\nGROUP ID: V-216989\nRULE ID: SV-216989r531085",
       "Rationale": "A compromised host in an enclave can be used by a malicious platform to launch\ncyberattacks on third parties. This is a common practice in \"botnets\", which are a\ncollection of compromised computers using malware to attack other computers or\nnetworks. DDoS attacks frequently leverage IP source address spoofing to send\npackets to multiple hosts that in turn will then send return traffic to the hosts with the IP\naddresses that were forged. This can generate significant amounts of traffic. Therefore,\nprotection measures to counteract IP source address spoofing must be taken. When\nuRPF is enabled in strict mode, the packet must be received on the interface that the\ndevice would use to forward the return packet; thereby mitigating IP source address\nspoofing.",
@@ -456,7 +456,7 @@
     {
       "Number": "1.42",
       "Level": "CAT II",
-      "Title": "CISC-RT-000400 The Cisco out-of-band management (OOBM) gateway router must be configured to transport management traffic to the Network Operations Center (NOC) via dedicated circuit, MPLS/VPN service, or IPsec tunnel. (Manual)",
+      "Title": "CISC-RT-000400 The Cisco out-of-band management (OOBM) gateway router must be configured to transport management traffic to the Network Operations Center (NOC) via dedicated circuit, MPLS/VPN service, or IPsec ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco out-of-band management (OOBM) gateway router must be configured to\ntransport management traffic to the Network Operations Center (NOC) via dedicated\ncircuit, MPLS/VPN service, or IPsec tunnel.\nGROUP ID: V-216588\nRULE ID: SV-216588r531085",
       "Rationale": "Using dedicated paths, the OOBM backbone connects the OOBM gateway routers\nlocated at the edge of the managed network and at the NOC. Dedicated links can be\ndeployed using provisioned circuits or MPLS Layer 2 and Layer 3 VPN services or\nimplementing a secured path with gateway-to-gateway IPsec tunnels. The tunnel mode\nensures that the management traffic will be logically separated from any other traffic\ntraversing the same path.",
@@ -687,7 +687,7 @@
     {
       "Number": "1.63",
       "Level": "CAT III",
-      "Title": "CISC-RT-000610 The MPLS router with RSVP-TE enabled must be configured with message pacing to adjust maximum burst and maximum number of RSVP messages to an output queue based on the link speed and input queue size of adjacent core routers. (Manual)",
+      "Title": "CISC-RT-000610 The MPLS router with RSVP-TE enabled must be configured with message pacing to adjust maximum burst and maximum number of RSVP messages to an output queue based on the link speed and input queue size ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The MPLS router with RSVP-TE enabled must be configured with message pacing to\nadjust maximum burst and maximum number of RSVP messages to an output queue\nbased on the link speed and input queue size of adjacent core routers.\nGROUP ID: V-216609\nRULE ID: SV-216609r531085",
       "Rationale": "RSVP-TE can be used to perform constraint-based routing when building LSP tunnels\nwithin the network core that will support QoS and traffic engineering requirements.\nRSVP-TE is also used to enable MPLS Fast Reroute, a network restoration mechanism\nthat will reroute traffic onto a backup LSP in case of a node or link failure along the\nprimary path. When there is a disruption in the MPLS core, such as a link flap or router\nreboot, the result is a significant amount of RSVP signaling, such as \"PathErr\" and\n\"ResvErr\" messages that need to be sent for every LSP using that link.\nWhen RSVP messages are sent out, they are sent either hop by hop or with the router\nalert bit set in the IP header. This means that every router along the path must examine\nthe packet to determine if additional processing is required for these RSVP messages. If\nthere is enough signaling traffic in the network, it is possible for an interface to receive\nmore packets for its input queue than it can hold, resulting in dropped RSVP messages\nand hence slower RSVP convergence. Increasing the size of the interface input queue\ncan help prevent dropping packets; however, there is still the risk of having a burst of\nsignaling traffic that can fill the queue. Solutions to mitigate this risk are RSVP message\npacing or refresh reduction to control the rate at which RSVP messages are sent. RSVP\nrefresh reduction includes the following features: RSVP message bundling, RSVP\nMessage ID to reduce message processing overhead, Reliable delivery of RSVP\nmessages using Message ID, and summary refresh to reduce the amount of information\ntransmitted every refresh interval.",
@@ -709,7 +709,7 @@
     {
       "Number": "1.65",
       "Level": "CAT I",
-      "Title": "CISC-RT-000630 The Cisco PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all MPLS L3VPNs. (Manual)",
+      "Title": "CISC-RT-000630 The Cisco PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Cisco PE router must be configured to have each Virtual Routing and Forwarding\n(VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic\nseparation between all MPLS L3VPNs.\nGROUP ID: V-216611\nRULE ID: SV-216611r531085",
       "Rationale": "The primary security model for an MPLS L3VPN infrastructure is traffic separation. The\nservice provider must guarantee the customer that traffic from one VPN does not leak\ninto another VPN or into the core, and that core traffic must not leak into any VPN.\nHence, it is imperative that each CE-facing interface can only be associated to one\nVRF—that alone is the fundamental framework for traffic separation.",
@@ -742,7 +742,7 @@
     {
       "Number": "1.68",
       "Level": "CAT II",
-      "Title": "CISC-RT-000660 The Cisco PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) information using a FIPS-approved message authentication code algorithm. (Manual)",
+      "Title": "CISC-RT-000660 The Cisco PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services\nmust be configured to authenticate targeted Label Distribution Protocol (LDP) sessions\nused to exchange virtual circuit (VC) information using a FIPS-approved message\nauthentication code algorithm.\nGROUP ID: V-216614\nRULE ID: SV-216614r864155",
       "Rationale": "LDP provides the signaling required for setting up and tearing down pseudowires\n(virtual circuits used to transport Layer 2 frames) across an MPLS IP core network.\nUsing a targeted LDP session, each PE router advertises a virtual circuit label mapping\nthat is used as part of the label stack imposed on the frames by the ingress PE router\nduring packet forwarding. Authentication provides protection against spoofed TCP\nsegments that can be introduced into the LDP sessions.",
@@ -863,7 +863,7 @@
     {
       "Number": "1.79",
       "Level": "CAT III",
-      "Title": "CISC-RT-000820 The Cisco multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries. (Manual)",
+      "Title": "CISC-RT-000820 The Cisco multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco multicast Rendezvous Point (RP) router must be configured to limit the\nmulticast forwarding cache so that its resources are not saturated by managing an\noverwhelming number of Protocol Independent Multicast (PIM) and Multicast Source\nDiscovery Protocol (MSDP) source-active entries.\nGROUP ID: V-216625\nRULE ID: SV-216625r864156",
       "Rationale": "MSDP peering between networks enables sharing of multicast source information.\nEnclaves with an existing multicast topology using PIM-SM can configure their RP\nrouters to peer with MSDP routers. As a first step of defense against a denial-of-service\n(DoS) attack, all RP routers must limit the multicast forwarding cache to ensure that\nrouter resources are not saturated managing an overwhelming number of PIM and\nMSDP source-active entries.",
@@ -874,7 +874,7 @@
     {
       "Number": "1.80",
       "Level": "CAT III",
-      "Title": "CISC-RT-000830 The Cisco multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sources. (Manual)",
+      "Title": "CISC-RT-000830 The Cisco multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco multicast Rendezvous Point (RP) router must be configured to filter Protocol\nIndependent Multicast (PIM) Register messages received from the Designated Router\n(DR) for any undesirable multicast groups and sources.\nGROUP ID: V-216626\nRULE ID: SV-216626r531085",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. An attacker can flood a\nnetwork segment with multicast packets, over-using the available bandwidth and\nthereby creating a denial-of-service (DoS) condition. Hence, it is imperative that register\nmessages are accepted only for authorized multicast groups and sources.",
@@ -885,7 +885,7 @@
     {
       "Number": "1.81",
       "Level": "CAT III",
-      "Title": "CISC-RT-000840 The Cisco multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Router (DR) for any undesirable multicast groups. (Manual)",
+      "Title": "CISC-RT-000840 The Cisco multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Router (DR) for any undesirable multicast ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco multicast Rendezvous Point (RP) router must be configured to filter Protocol\nIndependent Multicast (PIM) Join messages received from the Designated Router (DR)\nfor any undesirable multicast groups.\nGROUP ID: V-216627\nRULE ID: SV-216627r531085",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. An attacker can flood a\nnetwork segment with multicast packets, over-using the available bandwidth and\nthereby creating a denial-of-service (DoS) condition. Hence, it is imperative that join\nmessages are only accepted for authorized multicast groups.",
@@ -907,7 +907,7 @@
     {
       "Number": "1.83",
       "Level": "CAT III",
-      "Title": "CISC-RT-000860 The Cisco multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization. (Manual)",
+      "Title": "CISC-RT-000860 The Cisco multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco multicast Designated Router (DR) must be configured to filter the Internet\nGroup Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report\nmessages to allow hosts to join only multicast groups that have been approved by the\norganization.\nGROUP ID: V-216629\nRULE ID: SV-216629r864157",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. Large unicast flows\ntend to be fairly isolated (i.e., someone doing a file download here or there), whereas\nmulticast can have broader impact on bandwidth consumption, resulting in extreme\nnetwork congestion. Hence, it is imperative that there is multicast admission control to\nrestrict which multicast groups hosts are allowed to join via IGMP or MLD.",
@@ -918,7 +918,7 @@
     {
       "Number": "1.84",
       "Level": "CAT II",
-      "Title": "CISC-RT-000870 The Cisco multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization. (Manual)",
+      "Title": "CISC-RT-000870 The Cisco multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco multicast Designated Router (DR) must be configured to filter the Internet\nGroup Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report\nmessages to allow hosts to join a multicast group only from sources that have been\napproved by the organization.\nGROUP ID: V-216630\nRULE ID: SV-216630r864158",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. Large unicast flows\ntend to be fairly isolated (i.e., someone doing a file download here or there), whereas\nmulticast can have broader impact on bandwidth consumption, resulting in extreme\nnetwork congestion. Hence, it is imperative that there is multicast admission control to\nrestrict which multicast groups hosts are allowed to join via IGMP or MLD.",
@@ -929,7 +929,7 @@
     {
       "Number": "1.85",
       "Level": "CAT II",
-      "Title": "CISC-RT-000880 The Cisco multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports. (Manual)",
+      "Title": "CISC-RT-000880 The Cisco multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco multicast Designated Router (DR) must be configured to limit the number of\nmroute states resulting from Internet Group Management Protocol (IGMP) and Multicast\nListener Discovery (MLD) Host Membership Reports.\nGROUP ID: V-216631\nRULE ID: SV-216631r856199",
       "Rationale": "The current multicast paradigm can let any host join any multicast group at any time by\nsending an IGMP or MLD membership report to the DR. In a Protocol Independent\nMulticast (PIM) Sparse Mode network, the DR will send a PIM Join message for the\ngroup to the RP. Without any form of admission control, this can pose a security risk to\nthe entire multicast domain - specifically the multicast routers along the shared tree from\nthe DR to the RP that must maintain the mroute state information for each group join\nrequest. Hence, it is imperative that the DR is configured to limit the number of mroute\nstate information that must be maintained to mitigate the risk of IGMP or MLD flooding.",
@@ -940,7 +940,7 @@
     {
       "Number": "1.86",
       "Level": "CAT II",
-      "Title": "CISC-RT-000890 The Cisco multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed. (Automated)",
+      "Title": "CISC-RT-000890 The Cisco multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any ... (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco multicast Designated Router (DR) must be configured to set the shortest-\npath tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the\nmulticast topology where Any Source Multicast (ASM) is deployed.\nGROUP ID: V-216632\nRULE ID: SV-216632r856200",
       "Rationale": "ASM can have many sources for the same groups (many-to-many). For many receivers,\nthe path via the RP may not be ideal compared with the shortest path from the source to\nthe receiver. By default, the last-hop router will initiate a switch from the shared tree to a\nsource-specific SPT to obtain lower latencies. This is accomplished by the last-hop\nrouter sending an (S, G) Protocol Independent Multicast (PIM) Join toward S (the\nsource).\nWhen the last-hop router begins to receive traffic for the group from the source via the\nSPT, it will send a PIM Prune message to the RP for the (S, G). The RP will then send a\nPrune message toward the source. The SPT switchover becomes a scaling issue for\nlarge multicast topologies that have many receivers and many sources for many groups\nbecause (S, G) entries require more memory than (*, G). Hence, it is imperative to\nminimize the amount of (S, G) state to be maintained by increasing the threshold that\ndetermines when the SPT switchover occurs.",
@@ -984,7 +984,7 @@
     {
       "Number": "1.90",
       "Level": "CAT III",
-      "Title": "CISC-RT-000930 The Cisco Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups. (Manual)",
+      "Title": "CISC-RT-000930 The Cisco Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco Multicast Source Discovery Protocol (MSDP) router must be configured to\nfilter source-active multicast advertisements to external MSDP peers to avoid global\nvisibility of local-only multicast sources and groups.\nGROUP ID: V-216636\nRULE ID: SV-216636r531085",
       "Rationale": "To avoid global visibility of local information, there are a number of source-group (S, G)\nstates in a PIM-SM domain that must not be leaked to another domain, such as\nmulticast sources with private address, administratively scoped multicast addresses,\nand the auto-RP groups (224.0.1.39 and 224.0.1.40).\nAllowing a multicast distribution tree, local to the core, to extend beyond its boundary\ncould enable local multicast traffic to leak into other autonomous systems and customer\nnetworks.",

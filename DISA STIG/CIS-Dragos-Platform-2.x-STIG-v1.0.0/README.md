@@ -58,14 +58,14 @@ Each script holds only its own level.
 | 1.9 | DRAG-OT-000520 Dragos Platforms must limit privileges and not allow the ability to run shell. (Manual) | the benchmark gives no command |
 | 1.10 | DRAG-OT-000610 Dragos must allow only the individuals appointed by the information system security manager (ISSM) to have full admin rights to the system. (Manual) | the benchmark gives no command |
 | 1.11 | DRAG-OT-000650 The Dragos Platform must configure local password policies. (Manual) | the benchmark gives no command |
-| 1.12 | DRAG-OT-001010 Dragos must use FIPS-validated encryption and hashing algorithms to protect the confidentiality and integrity of application configuration files and user-generated data stored or aggregated on the device. (Manual) | the benchmark gives no command |
+| 1.12 | DRAG-OT-001010 Dragos must use FIPS-validated encryption and hashing algorithms to protect the confidentiality and integrity of application configuration files and user-generated data stored or aggregated on the ... (Manual) | the benchmark gives no command |
 | 1.13 | DRAG-OT-001190 The Dragos Platform must notify system administrators and information system security officer (ISSO) of local account activity. (Manual) | the benchmark gives no command |
 | 1.14 | DRAG-OT-001430 Dragos Platform must allocate audit record storage retention length. (Manual) | the benchmark gives no command |
 | 1.15 | DRAG-OT-001630 The Syslog client must use TCP connections. (Manual) | the benchmark gives no command |
 | 1.16 | DRAG-OT-001750 Dragos Platform must accept the DOD CAC or other PKI credential for identity management and personal authentication. (Manual) | the benchmark gives no command |
 | 1.17 | DRAG-OT-001910 The Dragos Platform must only allow the use of DOD PKI established certificate authorities for verification of the establishment of protected sessions. (Manual) | the benchmark gives no command |
-| 1.18 | DRAG-OT-002120 The Dragos Platform must alert the information system security officer (ISSO), information system security manager (ISSM), and other individuals designated by the local organization when events are detected that indicate a compromise or potential for compromise. (Manual) | the benchmark gives no command |
-| 1.19 | DRAG-OT-002480 Before establishing a network connection with a Network Time Protocol (NTP) server, Dragos Platform must authenticate using a bidirectional, cryptographically based authentication method that uses a FIPS-validated Advanced Encryption Standard (AES) cipher block algorithm to authenticate with the NTP server. (Manual) | the benchmark gives no command |
+| 1.18 | DRAG-OT-002120 The Dragos Platform must alert the information system security officer (ISSO), information system security manager (ISSM), and other individuals designated by the local organization when events are ... (Manual) | the benchmark gives no command |
+| 1.19 | DRAG-OT-002480 Before establishing a network connection with a Network Time Protocol (NTP) server, Dragos Platform must authenticate using a bidirectional, cryptographically based authentication method that uses a ... (Manual) | the benchmark gives no command |
 
 ## Acknowledgments
 

@@ -155,7 +155,7 @@ sudo dnf -y remove tuned
 :
 CIS_COMMANDS
 
-setting 1.19 all review 'RHEL-10-200050 RHEL 10 must not have a Trivial File Transfer Protocol (TFTP) server package installed unless it is required by the mission, and if required, the TFTP daemon must be configured to operate in secure mode.' 'the benchmark does not say that it can be automated; it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
+setting 1.19 all review 'RHEL-10-200050 RHEL 10 must not have a Trivial File Transfer Protocol (TFTP) server package installed unless it is required by the mission, and if required, the TFTP daemon must be configured to operate in secure ...' 'the benchmark does not say that it can be automated; it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y remove tftp-server
 
@@ -2055,7 +2055,7 @@ sudo firewall-cmd --permanent --add-service=service_name
 :
 CIS_COMMANDS
 
-setting 1.402 all review 'RHEL-10-800010 RHEL 10 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List (CAL) and vulnerability assessments.' 'the benchmark does not say that it can be automated; a firewall change can cut off remote access' <<'CIS_COMMANDS'
+setting 1.402 all review 'RHEL-10-800010 RHEL 10 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments ...' 'the benchmark does not say that it can be automated; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
 sudo firewall-cmd --reload
 :

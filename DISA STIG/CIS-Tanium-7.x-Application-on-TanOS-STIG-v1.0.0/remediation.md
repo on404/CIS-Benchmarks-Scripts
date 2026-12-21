@@ -324,7 +324,7 @@ for "Platform Setting Name".
 5. Enter "banner.html" for "Value:".
 6. Click "Save".
 
-## 1.22 TANS-AP-000180 The publicly accessible Tanium application must retain the Standard Mandatory DOD Notice and Consent Banner on the screen until users acknowledge the usage conditions and take explicit actions to log on for further access. (Manual)
+## 1.22 TANS-AP-000180 The publicly accessible Tanium application must retain the Standard Mandatory DOD Notice and Consent Banner on the screen until users acknowledge the usage conditions and take explicit actions to log ... (Manual)
 
 Level: CAT II
 
@@ -572,7 +572,7 @@ Level: CAT II
 configure host-based and network firewall rules to allow the following:
 1A. Tanium Clients or Zone Clients over TCP port 17472, bi-directionally.
 
-## 1.34 TANS-AP-000370 The Tanium Application Server must be configured to prohibit or restrict the use of organization-defined functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability assessments. (Manual)
+## 1.34 TANS-AP-000370 The Tanium Application Server must be configured to prohibit or restrict the use of organization-defined functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability ... (Manual)
 
 Level: CAT II
 
@@ -1046,7 +1046,7 @@ type.
 8. In the "Schedule" section, select the desired schedule.
 9. Click "Save".
 
-## 1.59 TANS-AP-000870 The Tanium application must provide an immediate warning to the SA and ISSO (at a minimum) when allocated audit record storage volume reaches 75 percent of repository maximum audit record storage capacity. (Manual)
+## 1.59 TANS-AP-000870 The Tanium application must provide an immediate warning to the SA and ISSO (at a minimum) when allocated audit record storage volume reaches 75 percent of repository maximum audit record storage ... (Manual)
 
 Level: CAT II
 
@@ -1055,7 +1055,7 @@ Level: CAT II
 3. Enter "3" to access the "Tanium Support" menu.
 4. Enter "5" to Run a Health Check.
 
-## 1.60 TANS-AP-000875 The Tanium application must provide an immediate real-time alert to the system administrator (SA) and information system security officer (ISSO), at a minimum, of all audit failure events requiring real-time alerts. (Manual)
+## 1.60 TANS-AP-000875 The Tanium application must provide an immediate real-time alert to the system administrator (SA) and information system security officer (ISSO), at a minimum, of all audit failure events requiring ... (Manual)
 
 Level: CAT II
 
@@ -1202,7 +1202,7 @@ Tanium Administrator to update those modules or content.
 If the Tanium application is an "airgap" installation, work with the Tanium Technical
 System Administrator to determine if the modules are up to date.
 
-## 1.71 TANS-AP-001250 Tanium must alert the ISSO, ISSM, and other individuals designated by the local organization when the following Indicators of Compromise (IOCs) or potential compromise are detected: real time intrusion detection; threats identified by authoritative sources (e.g., CTOs); and Category I, II, IV, and VII incidents in accordance with CJCSM 6510.01B. (Manual)
+## 1.71 TANS-AP-001250 Tanium must alert the ISSO, ISSM, and other individuals designated by the local organization when the following Indicators of Compromise (IOCs) or potential compromise are detected (Manual)
 
 Level: CAT II
 

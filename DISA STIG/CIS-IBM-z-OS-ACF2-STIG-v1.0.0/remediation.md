@@ -2677,7 +2677,7 @@ access to the shared volume(s), thereby protecting the data set(s) whether the d
 set(s) are used or not used on the systems that have the shared volume(s) available to
 them.
 
-## 1.154 ACF2-OS-000360 IBM z/OS Policy agent must contain a policy that protects against or limits the effects of Denial of Service (DoS) attacks by ensuring the operating system is implementing rate-limiting measures on impacted network interfaces. (Manual)
+## 1.154 ACF2-OS-000360 IBM z/OS Policy agent must contain a policy that protects against or limits the effects of Denial of Service (DoS) attacks by ensuring the operating system is implementing rate-limiting measures on ... (Manual)
 
 Level: CAT II
 
@@ -2747,7 +2747,7 @@ Level: CAT II
 Develop a procedure to remove all software components after updated versions have
 been installed.
 
-## 1.164 ACF2-OS-002430 IBM z/OS system administrator must develop a procedure to shut down the information system, restart the information system, and/or notify the system administrator when anomalies in the operation of any security functions are discovered. (Manual)
+## 1.164 ACF2-OS-002430 IBM z/OS system administrator must develop a procedure to shut down the information system, restart the information system, and/or notify the system administrator when anomalies in the operation of ... (Manual)
 
 Level: CAT II
 

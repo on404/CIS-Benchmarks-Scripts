@@ -2,7 +2,7 @@
 
 Text between `<` and `>` is a placeholder to replace with your own value.
 
-## 1.1 KNOX-15-800200 The EMM system supporting the Samsung Android 15 BYOAD must be configured for autonomous monitoring, compliance, and validation to ensure security/configuration settings of mobile devices do not deviate from the approved configuration baseline. (Manual)
+## 1.1 KNOX-15-800200 The EMM system supporting the Samsung Android 15 BYOAD must be configured for autonomous monitoring, compliance, and validation to ensure security/configuration settings of mobile devices do not ... (Manual)
 
 Level: CAT II
 
@@ -11,7 +11,7 @@ autonomous monitoring, compliance, and validation to ensure security/configurati
 settings of mobile devices do not deviate from the approved configuration baseline. The
 exact procedure will depend on the EMM system used at the site.
 
-## 1.2 KNOX-15-800300 The EMM system supporting the Samsung Android 15 BYOAD must be configured to initiate autonomous monitoring, compliance, and validation prior to granting the Samsung Android 15 BYOAD access to DOD information and IT resources. (Manual)
+## 1.2 KNOX-15-800300 The EMM system supporting the Samsung Android 15 BYOAD must be configured to initiate autonomous monitoring, compliance, and validation prior to granting the Samsung Android 15 BYOAD access to DOD ... (Manual)
 
 Level: CAT II
 
@@ -28,7 +28,7 @@ Configure the EMM system supporting the Samsung Android 15 BYOAD to detect if th
 BYOAD native security controls are disabled. The exact procedure will depend on the
 EMM system used at the site.
 
-## 1.4 KNOX-15-800500 The EMM system supporting the Samsung Android 15 BYOAD must be configured to detect if known malicious applications, blocked, or prohibited applications are installed on the Samsung Android 15 BYOAD (DOD-managed segment only). (Manual)
+## 1.4 KNOX-15-800500 The EMM system supporting the Samsung Android 15 BYOAD must be configured to detect if known malicious applications, blocked, or prohibited applications are installed on the Samsung Android 15 BYOAD ... (Manual)
 
 Level: CAT II
 
@@ -43,7 +43,7 @@ Configure the EMM detection/monitoring system to use continuous monitoring of
 enrolled Samsung Android 15 BYOAD. The exact procedure will depend on the EMM
 system used at the site.
 
-## 1.6 KNOX-15-800800 The Samsung Android 15 BYOAD must be configured to either disable access to DOD data and IT systems and user accounts or wipe the work profile if the EMM system detects native security controls are disabled. (Manual)
+## 1.6 KNOX-15-800800 The Samsung Android 15 BYOAD must be configured to either disable access to DOD data and IT systems and user accounts or wipe the work profile if the EMM system detects native security controls are ... (Manual)
 
 Level: CAT II
 
@@ -52,7 +52,7 @@ accounts on the Samsung Android 15 BYOAD or wipe the work profile if it has been
 detected that native BYOAD security controls are disabled (e.g., jailbroken/rooted). The
 exact procedure will depend on the EMM system used at the site.
 
-## 1.7 KNOX-15-800900 The Samsung Android 15 BYOAD must be configured to either disable access to DOD data and IT systems and user accounts or wipe the work profile if the EMM system detects the Samsung Android 15 BYOAD device has known malicious, blocked, or prohibited applications, or configured to access nonapproved third-party applications stores in the work profile. (Manual)
+## 1.7 KNOX-15-800900 The Samsung Android 15 BYOAD must be configured to either disable access to DOD data and IT systems and user accounts or wipe the work profile if the EMM system detects the Samsung Android 15 BYOAD ... (Manual)
 
 Level: CAT II
 
@@ -78,7 +78,7 @@ Configure the EMM system and DOD enterprise to limit the Samsung Android 15
 BYOAD access to only AO-approved enterprise IT resources. The exact procedure will
 depend on the EMM system used and IT resources at the site.
 
-## 1.10 KNOX-15-802000 The EMM system supporting the Samsung Android 15 BYOAD must be NIAP validated (included on the NIAP list of compliant products or products in evaluation) unless the DOD CIO has granted an Approved Exception to Policy (E2P). (Manual)
+## 1.10 KNOX-15-802000 The EMM system supporting the Samsung Android 15 BYOAD must be NIAP validated (included on the NIAP list of compliant products or products in evaluation) unless the DOD CIO has granted an Approved ... (Manual)
 
 Level: CAT I
 

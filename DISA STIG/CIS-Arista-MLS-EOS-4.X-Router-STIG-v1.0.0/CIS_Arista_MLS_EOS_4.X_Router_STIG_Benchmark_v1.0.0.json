@@ -82,7 +82,7 @@
     {
       "Number": "1.8",
       "Level": "CAT III",
-      "Title": "ARST-RT-000080 The Arista Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups. (Manual)",
+      "Title": "ARST-RT-000080 The Arista Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Arista Multicast Source Discovery Protocol (MSDP) router must be configured to\nfilter source-active multicast advertisements to external MSDP peers to avoid global\nvisibility of local-only multicast sources and groups.\nGROUP ID: V-255994\nRULE ID: SV-255994r882324",
       "Rationale": "To avoid global visibility of local information, there are a number of source-group (S, G)\nstates in a PIM-SM domain that must not be leaked to another domain, such as\nmulticast sources with private address, administratively scoped multicast addresses,\nand the auto-RP groups (224.0.1.39 and 224.0.1.40).\nAllowing a multicast distribution tree, local to the core, to extend beyond its boundary\ncould enable local multicast traffic to leak into other autonomous systems and customer\nnetworks.",
@@ -170,7 +170,7 @@
     {
       "Number": "1.16",
       "Level": "CAT I",
-      "Title": "ARST-RT-000160 The Arista perimeter router must be configured to protect an enclave connected to an alternate gateway by using an inbound filter that only permits packets with destination addresses within the sites address space. (Manual)",
+      "Title": "ARST-RT-000160 The Arista perimeter router must be configured to protect an enclave connected to an alternate gateway by using an inbound filter that only permits packets with destination addresses within the sites ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Arista perimeter router must be configured to protect an enclave connected to an\nalternate gateway by using an inbound filter that only permits packets with destination\naddresses within the sites address space.\nGROUP ID: V-256002\nRULE ID: SV-256002r882348",
       "Rationale": "Enclaves with alternate gateway connections must take additional steps to ensure there\nis no compromise on the enclave network or NIPRNet. Without verifying the destination\naddress of traffic coming from the site's alternate gateway, the perimeter router could be\nrouting transit data from the internet into the NIPRNet. This could also make the\nperimeter router vulnerable to a denial-of-service (DoS) attack as well as provide a back\ndoor into the NIPRNet. The DOD enclave must ensure the ingress filter applied to\nexternal interfaces on a perimeter router connecting to an Approved Gateway is secure\nthrough filters permitting packets with a destination address belonging to the DOD\nenclave's address block.",
@@ -225,7 +225,7 @@
     {
       "Number": "1.21",
       "Level": "CAT III",
-      "Title": "ARST-RT-000210 The multicast Rendezvous Point (RP) Arista router must be configured to filter Protocol Independent Multicast (PIM) Register and Join messages received from the Designated Router (DR) for any undesirable multicast groups and sources. (Manual)",
+      "Title": "ARST-RT-000210 The multicast Rendezvous Point (RP) Arista router must be configured to filter Protocol Independent Multicast (PIM) Register and Join messages received from the Designated Router (DR) for any ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The multicast Rendezvous Point (RP) Arista router must be configured to filter Protocol\nIndependent Multicast (PIM) Register and Join messages received from the Designated\nRouter (DR) for any undesirable multicast groups and sources.\nGROUP ID: V-256007\nRULE ID: SV-256007r882363",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. An attacker can flood a\nnetwork segment with multicast packets, over-using the available bandwidth and\nthereby creating a denial-of-service (DoS) condition. Hence, it is imperative that register\nmessages are accepted only for authorized multicast groups and sources.\nSatisfies: SRG-NET-000019-RTR-000013, SRG-NET-000019-RTR-000014",
@@ -269,7 +269,7 @@
     {
       "Number": "1.25",
       "Level": "CAT III",
-      "Title": "ARST-RT-000290 The MPLS router with RSVP-TE enabled must be configured with message pacing or refresh reduction to adjust maximum number of RSVP messages to an output queue based on the link speed and input queue size of adjacent core routers. (Manual)",
+      "Title": "ARST-RT-000290 The MPLS router with RSVP-TE enabled must be configured with message pacing or refresh reduction to adjust maximum number of RSVP messages to an output queue based on the link speed and input queue ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The MPLS router with RSVP-TE enabled must be configured with message pacing or\nrefresh reduction to adjust maximum number of RSVP messages to an output queue\nbased on the link speed and input queue size of adjacent core routers.\nGROUP ID: V-256011\nRULE ID: SV-256011r882375",
       "Rationale": "RSVP-TE can be used to perform constraint-based routing when building LSP tunnels\nwithin the network core that will support QoS and traffic engineering requirements.\nRSVP-TE is also used to enable MPLS Fast Reroute, a network restoration mechanism\nthat will reroute traffic onto a backup LSP in case of a node or link failure along the\nprimary path. When there is a disruption in the MPLS core, such as a link flap or router\nreboot, the result is a significant amount of RSVP signaling, such as \"PathErr\" and\n\"ResvErr\" messages that need to be sent for every LSP using that link.\nWhen RSVP messages are sent out, they are sent either hop by hop or with the router\nalert bit set in the IP header. This means that every router along the path must examine\nthe packet to determine if additional processing is required for these RSVP messages. If\nthere is enough signaling traffic in the network, it is possible for an interface to receive\nmore packets for its input queue than it can hold, resulting in dropped RSVP messages\nand hence slower RSVP convergence. Increasing the size of the interface input queue\ncan help prevent dropping packets; however, there is still the risk of having a burst of\nsignaling traffic that can fill the queue. Solutions to mitigate this risk are RSVP message\npacing or refresh reduction to control the rate at which RSVP messages are sent. RSVP\nrefresh reduction includes the following features: RSVP message bundling, RSVP\nMessage ID to reduce message processing overhead, Reliable delivery of RSVP\nmessages using Message ID, and summary refresh to reduce the amount of information\ntransmitted every refresh interval.",
@@ -434,7 +434,7 @@
     {
       "Number": "1.40",
       "Level": "CAT I",
-      "Title": "ARST-RT-000450 The Arista perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF). (Manual)",
+      "Title": "ARST-RT-000450 The Arista perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Arista perimeter router must be configured to restrict it from accepting outbound IP\npackets that contain an illegitimate address in the source address field via egress filter\nor by enabling Unicast Reverse Path Forwarding (uRPF).\nGROUP ID: V-256026\nRULE ID: SV-256026r945858",
       "Rationale": "A compromised host in an enclave can be used by a malicious platform to launch\ncyberattacks on third parties. This is a common practice in \"botnets\", a collection of\ncompromised computers using malware to attack other computers or networks. DDoS\nattacks frequently leverage IP source address spoofing to send packets to multiple\nhosts that in turn will then send return traffic to the hosts with the IP addresses that\nwere forged. This can generate significant amounts of traffic. Therefore, protection\nmeasures to counteract IP source address spoofing must be taken. When uRPF is\nenabled in strict mode, the packet must be received on the interface that the device\nwould use to forward the return packet; thereby mitigating IP source address spoofing.",
@@ -456,7 +456,7 @@
     {
       "Number": "1.42",
       "Level": "CAT II",
-      "Title": "ARST-RT-000480 The PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) information using a FIPS-approved message authentication code algorithm. (Manual)",
+      "Title": "ARST-RT-000480 The PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must\nbe configured to authenticate targeted Label Distribution Protocol (LDP) sessions used\nto exchange virtual circuit (VC) information using a FIPS-approved message\nauthentication code algorithm.\nGROUP ID: V-256028\nRULE ID: SV-256028r882426",
       "Rationale": "LDP provides the signaling required for setting up and tearing down pseudowires\n(virtual circuits used to transport Layer 2 frames) across an MPLS IP core network.\nUsing a targeted LDP session, each PE router advertises a virtual circuit label mapping\nthat is used as part of the label stack imposed on the frames by the ingress PE router\nduring packet forwarding. Authentication provides protection against spoofed TCP\nsegments that can be introduced into the LDP sessions.",
@@ -555,7 +555,7 @@
     {
       "Number": "1.51",
       "Level": "CAT III",
-      "Title": "ARST-RT-000580 The multicast Rendezvous Point (RP) Arista router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries. (Manual)",
+      "Title": "ARST-RT-000580 The multicast Rendezvous Point (RP) Arista router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The multicast Rendezvous Point (RP) Arista router must be configured to limit the\nmulticast forwarding cache so that its resources are not saturated by managing an\noverwhelming number of Protocol Independent Multicast (PIM) and Multicast Source\nDiscovery Protocol (MSDP) source-active entries.\nGROUP ID: V-256037\nRULE ID: SV-256037r882453",
       "Rationale": "MSDP peering between networks enables sharing of multicast source information.\nEnclaves with an existing multicast topology using PIM-SM can configure their RP\nrouters to peer with MSDP routers. As a first step of defense against a denial-of-service\n(DoS) attack, all RP routers must limit the multicast forwarding cache to ensure that\nrouter resources are not saturated managing an overwhelming number of PIM and\nMSDP source-active entries.",
@@ -566,7 +566,7 @@
     {
       "Number": "1.52",
       "Level": "CAT II",
-      "Title": "ARST-RT-000590 The Arista multicast Designated Router (DR) must be configured to increase the shortest-path tree (SPT) threshold or set it to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed. (Manual)",
+      "Title": "ARST-RT-000590 The Arista multicast Designated Router (DR) must be configured to increase the shortest-path tree (SPT) threshold or set it to infinity to minimalize source-group (S, G) state within the multicast ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Arista multicast Designated Router (DR) must be configured to increase the\nshortest-path tree (SPT) threshold or set it to infinity to minimalize source-group (S, G)\nstate within the multicast topology where Any Source Multicast (ASM) is deployed.\nGROUP ID: V-256038\nRULE ID: SV-256038r945856",
       "Rationale": "ASM can have many sources for the same groups (many-to-many). For many receivers,\nthe path via the RP may not be ideal compared with the shortest path from the source to\nthe receiver. By default, the last-hop router will initiate a router from the shared tree to a\nsource-specific SPT to obtain lower latencies. This is accomplished by the last-hop\nrouter sending an (S, G) Protocol Independent Multicast (PIM) Join toward S (the\nsource).\nWhen the last-hop router begins to receive traffic for the group from the source via the\nSPT, it will send a PIM Prune message to the RP for the (S, G). The RP will then send a\nPrune message toward the source. The SPT routerover becomes a scaling issue for\nlarge multicast topologies that have many receivers and many sources for many groups\nbecause (S, G) entries require more memory than (*, G). Hence, it is imperative to\nminimize the amount of (S, G) state to be maintained by increasing the threshold that\ndetermines when the SPT routerover occurs.",
@@ -643,7 +643,7 @@
     {
       "Number": "1.59",
       "Level": "CAT III",
-      "Title": "ARST-RT-000660 The Arista multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization. (Manual)",
+      "Title": "ARST-RT-000660 The Arista multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Arista multicast Designated Router (DR) must be configured to filter the Internet\nGroup Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report\nmessages to allow hosts to join only multicast groups that have been approved by the\norganization.\nGROUP ID: V-256045\nRULE ID: SV-256045r882477",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. Large unicast flows\ntend to be fairly isolated (i.e., someone doing a file download here or there), whereas\nmulticast can have broader impact on bandwidth consumption, resulting in extreme\nnetwork congestion. Hence, it is imperative that there is multicast admission control to\nrestrict which multicast groups hosts are allowed to join via IGMP or MLD.",
@@ -665,7 +665,7 @@
     {
       "Number": "1.61",
       "Level": "CAT II",
-      "Title": "ARST-RT-000670 The Arista multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization. (Manual)",
+      "Title": "ARST-RT-000670 The Arista multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Arista multicast Designated Router (DR) must be configured to filter the Internet\nGroup Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report\nmessages to allow hosts to join a multicast group only from sources that have been\napproved by the organization.\nGROUP ID: V-256046\nRULE ID: SV-256046r882480",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. Large unicast flows\ntend to be fairly isolated (i.e., someone doing a file download here or there), whereas\nmulticast can have broader impact on bandwidth consumption, resulting in extreme\nnetwork congestion. Hence, it is imperative that there is multicast admission control to\nrestrict which multicast groups hosts are allowed to join via IGMP or MLD.",
@@ -720,7 +720,7 @@
     {
       "Number": "1.66",
       "Level": "CAT I",
-      "Title": "ARST-RT-000730 The PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all MPLS L3VPNs. (Manual)",
+      "Title": "ARST-RT-000730 The PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all MPLS ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The PE router must be configured to have each Virtual Routing and Forwarding (VRF)\ninstance bound to the appropriate physical or logical interfaces to maintain traffic\nseparation between all MPLS L3VPNs.\nGROUP ID: V-256052\nRULE ID: SV-256052r991791",
       "Rationale": "The primary security model for an MPLS L3VPN infrastructure is traffic separation. The\nservice provider must guarantee the customer that traffic from one VPN does not leak\ninto another VPN or into the core, and that core traffic must not leak into any VPN.\nHence, it is imperative that each CE-facing interface can only be associated to one\nVRF—that alone is the fundamental framework for traffic separation.",

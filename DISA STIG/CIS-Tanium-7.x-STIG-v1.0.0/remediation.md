@@ -209,7 +209,7 @@ directory.
 directory.
 20. Ensure [Tanium Admins] group has full permissions on the directory.
 
-## 1.12 TANS-00-001195 The Tanium application must employ automated mechanisms to determine the state of information system components with regard to flaw remediation using the following frequency: continuously, where HBSS is used; 30 days, for any additional internal network scans not covered by HBSS; and annually, for external scans by Computer Network Defense Service Provider (CNDSP). (Manual)
+## 1.12 TANS-00-001195 The Tanium application must employ automated mechanisms to determine the state of information system components with regard to flaw remediation using the following frequency (Manual)
 
 Level: CAT II
 
@@ -298,7 +298,7 @@ type.
 8. In the "Schedule" section, select the desired schedule.
 9. Click "Save".
 
-## 1.15 TANS-00-001315 The Tanium application must provide an immediate warning to the system administrator and information system security officer (at a minimum) when allocated audit record storage volume reaches 75% of repository maximum audit record storage capacity. (Manual)
+## 1.15 TANS-00-001315 The Tanium application must provide an immediate warning to the system administrator and information system security officer (at a minimum) when allocated audit record storage volume reaches 75% of ... (Manual)
 
 Level: CAT II
 
@@ -330,7 +330,7 @@ menu.
 Work with the SIEM administrator to configure an alert when Disk Free Space of the
 Tanium SQL Server reaches below 25% of maximum.
 
-## 1.16 TANS-00-001320 The Tanium application must provide an immediate real-time alert to the system administrator and information system security officer, at a minimum, of all audit failure events requiring real-time alerts. (Manual)
+## 1.16 TANS-00-001320 The Tanium application must provide an immediate real-time alert to the system administrator and information system security officer, at a minimum, of all audit failure events requiring real-time ... (Manual)
 
 Level: CAT II
 
@@ -525,7 +525,7 @@ Tanium administrator to update those modules or content.
 If the Tanium application is an "airgap" installation, work with the Tanium technical
 system administrator to determine if the modules are up to date.
 
-## 1.24 TANS-00-001600 Tanium must alert the ISSO, ISSM, and other individuals designated by the local organization when the following Indicators of Compromise (IOCs) or potential compromise are detected: real-time intrusion detection; threats identified by authoritative sources (e.g., CTOs); and Category I, II, IV, and VII incidents in accordance with CJCSM 6510.01B. (Manual)
+## 1.24 TANS-00-001600 Tanium must alert the ISSO, ISSM, and other individuals designated by the local organization when the following Indicators of Compromise (IOCs) or potential compromise are detected (Manual)
 
 Level: CAT II
 
@@ -1318,7 +1318,7 @@ Consult with the personnel who maintain the Enterprise Security Suite to configu
 based and network firewall rules to allow the following:
 Tanium Clients or Zone Clients over TCP port 17472, bidirectionally.
 
-## 1.72 TANS-SV-000019 The Tanium Application Server must be configured to prohibit or restrict the use of organization-defined functions, ports, protocols, and/or services, as defined in the PPSM Category Assurance List (CAL) and vulnerability assessments. (Manual)
+## 1.72 TANS-SV-000019 The Tanium Application Server must be configured to prohibit or restrict the use of organization-defined functions, ports, protocols, and/or services, as defined in the PPSM Category Assurance List ... (Manual)
 
 Level: CAT II
 

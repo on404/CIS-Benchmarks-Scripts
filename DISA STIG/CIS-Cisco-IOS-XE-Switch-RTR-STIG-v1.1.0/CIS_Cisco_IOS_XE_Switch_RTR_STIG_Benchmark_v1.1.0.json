@@ -236,7 +236,7 @@
     {
       "Number": "1.22",
       "Level": "CAT I",
-      "Title": "CISC-RT-000310 The Cisco perimeter switch must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF). (Manual)",
+      "Title": "CISC-RT-000310 The Cisco perimeter switch must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Cisco perimeter switch must be configured to restrict it from accepting outbound IP\npackets that contain an illegitimate address in the source address field via egress filter\nor by enabling Unicast Reverse Path Forwarding (uRPF).\nGROUP ID: V-221011\nRULE ID: SV-221011r945858",
       "Rationale": "A compromised host in an enclave can be used by a malicious platform to launch\ncyberattacks on third parties. This is a common practice in \"botnets\", which are a\ncollection of compromised computers using malware to attack other computers or\nnetworks. DDoS attacks frequently leverage IP source address spoofing to send\npackets to multiple hosts that in turn will then send return traffic to the hosts with the IP\naddresses that were forged. This can generate significant amounts of traffic. Therefore,\nprotection measures to counteract IP source address spoofing must be taken. When\nuRPF is enabled in strict mode, the packet must be received on the interface that the\ndevice would use to forward the return packet, thereby mitigating IP source address\nspoofing.",
@@ -577,7 +577,7 @@
     {
       "Number": "1.53",
       "Level": "CAT III",
-      "Title": "CISC-RT-000610 The MPLS switch with RSVP-TE enabled must be configured with message pacing to adjust maximum burst and maximum number of RSVP messages to an output queue based on the link speed and input queue size of adjacent core switches. (Manual)",
+      "Title": "CISC-RT-000610 The MPLS switch with RSVP-TE enabled must be configured with message pacing to adjust maximum burst and maximum number of RSVP messages to an output queue based on the link speed and input queue size ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The MPLS switch with RSVP-TE enabled must be configured with message pacing to\nadjust maximum burst and maximum number of RSVP messages to an output queue\nbased on the link speed and input queue size of adjacent core switches.\nGROUP ID: V-221035\nRULE ID: SV-221035r622190",
       "Rationale": "RSVP-TE can be used to perform constraint-based routing when building LSP tunnels\nwithin the network core that will support QoS and traffic engineering requirements.\nRSVP-TE is also used to enable MPLS Fast Reroute, a network restoration mechanism\nthat will reroute traffic onto a backup LSP in case of a node or link failure along the\nprimary path. When there is a disruption in the MPLS core, such as a link flap or switch\nreboot, the result is a significant amount of RSVP signaling, such as \"PathErr\" and\n\"ResvErr\" messages that need to be sent for every LSP using that link.\nWhen RSVP messages are sent out, they are sent either hop by hop or with the switch\nalert bit set in the IP header. This means that every switch along the path must examine\nthe packet to determine if additional processing is required for these RSVP messages. If\nthere is enough signaling traffic in the network, it is possible for an interface to receive\nmore packets for its input queue than it can hold, resulting in dropped RSVP messages\nand hence slower RSVP convergence. Increasing the size of the interface input queue\ncan help prevent dropping packets; however, there is still the risk of having a burst of\nsignaling traffic that can fill the queue. Solutions to mitigate this risk are RSVP message\npacing or refresh reduction to control the rate at which RSVP messages are sent. RSVP\nrefresh reduction includes the following features: RSVP message bundling, RSVP\nMessage ID to reduce message processing overhead, reliable delivery of RSVP\nmessages using Message ID, and summary refresh to reduce the amount of information\ntransmitted every refresh interval.",
@@ -588,7 +588,7 @@
     {
       "Number": "1.54",
       "Level": "CAT III",
-      "Title": "CISC-RT-000600 The Cisco MPLS switch must be configured to synchronize Interior Gateway Protocol (IGP) and LDP to minimize packet loss when an IGP adjacency is established prior to LDP peers completing label exchange. (Manual)",
+      "Title": "CISC-RT-000600 The Cisco MPLS switch must be configured to synchronize Interior Gateway Protocol (IGP) and LDP to minimize packet loss when an IGP adjacency is established prior to LDP peers completing label ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco MPLS switch must be configured to synchronize Interior Gateway Protocol\n(IGP) and LDP to minimize packet loss when an IGP adjacency is established prior to\nLDP peers completing label exchange.\nGROUP ID: V-221034\nRULE ID: SV-221034r622190",
       "Rationale": "Packet loss can occur when an IGP adjacency is established and the switch begins\nforwarding packets using the new adjacency before the LDP label exchange completes\nbetween the peers on that link. Packet loss can also occur if an LDP session closes and\nthe switch continues to forward traffic using the link associated with the LDP peer rather\nthan an alternate pathway with a fully synchronized LDP session. The MPLS LDP-IGP\nSynchronization feature provides a means to synchronize LDP with OSPF or IS-IS to\nminimize MPLS packet loss. When an IGP adjacency is established on a link but LDP-\nIGP synchronization is not yet achieved or is lost, the IGP will advertise the max-metric\non that link.",
@@ -610,7 +610,7 @@
     {
       "Number": "1.56",
       "Level": "CAT I",
-      "Title": "CISC-RT-000630 The Cisco PE switch must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all MPLS L3VPNs. (Manual)",
+      "Title": "CISC-RT-000630 The Cisco PE switch must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Cisco PE switch must be configured to have each Virtual Routing and Forwarding\n(VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic\nseparation between all MPLS L3VPNs.\nGROUP ID: V-221037\nRULE ID: SV-221037r622190",
       "Rationale": "The primary security model for an MPLS L3VPN infrastructure is traffic separation. The\nservice provider must guarantee the customer that traffic from one VPN does not leak\ninto another VPN or into the core, and that core traffic must not leak into any VPN.\nHence, it is imperative that each CE-facing interface can only be associated to one\nVRF—that alone is the fundamental framework for traffic separation.",
@@ -643,7 +643,7 @@
     {
       "Number": "1.59",
       "Level": "CAT II",
-      "Title": "CISC-RT-000660 The Cisco PE switch providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) information using a FIPS-approved message authentication code algorithm. (Manual)",
+      "Title": "CISC-RT-000660 The Cisco PE switch providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco PE switch providing MPLS Layer 2 Virtual Private Network (L2VPN) services\nmust be configured to authenticate targeted Label Distribution Protocol (LDP) sessions\nused to exchange virtual circuit (VC) information using a FIPS-approved message\nauthentication code algorithm.\nGROUP ID: V-221040\nRULE ID: SV-221040r863378",
       "Rationale": "LDP provides the signaling required for setting up and tearing down pseudowires\n(virtual circuits used to transport Layer 2 frames) across an MPLS IP core network.\nUsing a targeted LDP session, each PE switch advertises a virtual circuit label mapping\nthat is used as part of the label stack imposed on the frames by the ingress PE switch\nduring packet forwarding. Authentication provides protection against spoofed TCP\nsegments that can be introduced into the LDP sessions.",
@@ -665,7 +665,7 @@
     {
       "Number": "1.61",
       "Level": "CAT I",
-      "Title": "CISC-RT-000680 The Cisco PE switch providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the virtual forwarding instance (VFI) with the globally unique VPN ID assigned for each customer VLAN. (Manual)",
+      "Title": "CISC-RT-000680 The Cisco PE switch providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the virtual forwarding instance (VFI) with the globally unique VPN ID ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Cisco PE switch providing Virtual Private LAN Services (VPLS) must be configured\nto have all attachment circuits defined to the virtual forwarding instance (VFI) with the\nglobally unique VPN ID assigned for each customer VLAN.\nGROUP ID: V-221042\nRULE ID: SV-221042r622190",
       "Rationale": "VPLS defines an architecture that delivers Ethernet multipoint services over an MPLS\nnetwork. Customer Layer 2 frames are forwarded across the MPLS core via\npseudowires using IEEE 802.1q Ethernet bridging principles. A pseudowire is a virtual\nbidirectional connection between two attachment circuits (virtual connections between\nPE and CE switches). A pseudowire contains two unidirectional label-switched paths\n(LSP) between two PE switches. Each MAC virtual forwarding table instance (VFI) is\ninterconnected using pseudowires provisioned for the bridge domain, thereby\nmaintaining privacy and logical separation between each VPLS bridge domain.\nThe VFI specifies the pseudowires associated with connecting PE switches and the\ncustomer-facing attachment circuits belonging to a given VLAN. Resembling a Layer 2\nswitch, the VFI is responsible for learning MAC addresses and providing loop-free\nforwarding of customer traffic to the appropriate end nodes. Each VPLS domain is\nidentified by a globally unique VPN ID; hence, VFIs of the same VPLS domain must be\nconfigured with the same VPN ID on all participating PE switches. To guarantee traffic\nseparation for all customer VLANs and that all packets are forwarded to the correct\ndestination, it is imperative that the correct attachment circuits are associated with the\nappropriate VFI and that each VFI is associated to the unique VPN ID assigned to the\ncustomer VLAN.",
@@ -819,7 +819,7 @@
     {
       "Number": "1.75",
       "Level": "CAT III",
-      "Title": "CISC-RT-000820 The Cisco multicast Rendezvous Point (RP) switch must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries. (Manual)",
+      "Title": "CISC-RT-000820 The Cisco multicast Rendezvous Point (RP) switch must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco multicast Rendezvous Point (RP) switch must be configured to limit the\nmulticast forwarding cache so that its resources are not saturated by managing an\noverwhelming number of Protocol Independent Multicast (PIM) and Multicast Source\nDiscovery Protocol (MSDP) source-active entries.\nGROUP ID: V-221056\nRULE ID: SV-221056r863379",
       "Rationale": "MSDP peering between networks enables sharing of multicast source information.\nEnclaves with an existing multicast topology using PIM-SM can configure their RP\nswitches to peer with MSDP switches. As a first step of defense against a denial-of-\nservice (DoS) attack, all RP switches must limit the multicast forwarding cache to\nensure that switch resources are not saturated managing an overwhelming number of\nPIM and MSDP source-active entries.",
@@ -830,7 +830,7 @@
     {
       "Number": "1.76",
       "Level": "CAT III",
-      "Title": "CISC-RT-000830 The Cisco multicast Rendezvous Point (RP) switch must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated switch (DR) for any undesirable multicast groups and sources. (Manual)",
+      "Title": "CISC-RT-000830 The Cisco multicast Rendezvous Point (RP) switch must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated switch (DR) for any undesirable ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco multicast Rendezvous Point (RP) switch must be configured to filter Protocol\nIndependent Multicast (PIM) Register messages received from the Designated switch\n(DR) for any undesirable multicast groups and sources.\nGROUP ID: V-221057\nRULE ID: SV-221057r622190",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. An attacker can flood a\nnetwork segment with multicast packets, over-using the available bandwidth and\nthereby creating a denial-of-service (DoS) condition. Hence, it is imperative that register\nmessages are accepted only for authorized multicast groups and sources.",
@@ -841,7 +841,7 @@
     {
       "Number": "1.77",
       "Level": "CAT III",
-      "Title": "CISC-RT-000840 The Cisco multicast Rendezvous Point (RP) switch must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Cisco switch (DR) for any undesirable multicast groups. (Manual)",
+      "Title": "CISC-RT-000840 The Cisco multicast Rendezvous Point (RP) switch must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Cisco switch (DR) for any undesirable ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco multicast Rendezvous Point (RP) switch must be configured to filter Protocol\nIndependent Multicast (PIM) Join messages received from the Designated Cisco switch\n(DR) for any undesirable multicast groups.\nGROUP ID: V-221058\nRULE ID: SV-221058r622190",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. An attacker can flood a\nnetwork segment with multicast packets, over-using the available bandwidth and\nthereby creating a denial-of-service (DoS) condition. Hence, it is imperative that join\nmessages are only accepted for authorized multicast groups.",
@@ -863,7 +863,7 @@
     {
       "Number": "1.79",
       "Level": "CAT III",
-      "Title": "CISC-RT-000860 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization. (Manual)",
+      "Title": "CISC-RT-000860 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco multicast Designated switch (DR) must be configured to filter the Internet\nGroup Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report\nmessages to allow hosts to join only multicast groups that have been approved by the\norganization.\nGROUP ID: V-221060\nRULE ID: SV-221060r863380",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. Large unicast flows\ntend to be fairly isolated (i.e., someone doing a file download here or there), whereas\nmulticast can have broader impact on bandwidth consumption, resulting in extreme\nnetwork congestion. Hence, it is imperative that there is multicast admission control to\nrestrict which multicast groups hosts are allowed to join via IGMP or MLD.",
@@ -874,7 +874,7 @@
     {
       "Number": "1.80",
       "Level": "CAT II",
-      "Title": "CISC-RT-000870 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization. (Manual)",
+      "Title": "CISC-RT-000870 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco multicast Designated switch (DR) must be configured to filter the Internet\nGroup Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report\nmessages to allow hosts to join a multicast group only from sources that have been\napproved by the organization.\nGROUP ID: V-221061\nRULE ID: SV-221061r863381",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. Large unicast flows\ntend to be fairly isolated (i.e., someone doing a file download here or there), whereas\nmulticast can have broader impact on bandwidth consumption, resulting in extreme\nnetwork congestion. Hence, it is imperative that there is multicast admission control to\nrestrict which multicast groups hosts are allowed to join via IGMP or MLD.",
@@ -885,7 +885,7 @@
     {
       "Number": "1.81",
       "Level": "CAT II",
-      "Title": "CISC-RT-000880 The Cisco multicast Designated switch (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports. (Manual)",
+      "Title": "CISC-RT-000880 The Cisco multicast Designated switch (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco multicast Designated switch (DR) must be configured to limit the number of\nmroute states resulting from Internet Group Management Protocol (IGMP) and Multicast\nListener Discovery (MLD) Host Membership Reports.\nGROUP ID: V-221062\nRULE ID: SV-221062r856425",
       "Rationale": "The current multicast paradigm can let any host join any multicast group at any time by\nsending an IGMP or MLD membership report to the DR. In a Protocol Independent\nMulticast (PIM) Sparse Mode network, the DR will send a PIM Join message for the\ngroup to the RP. Without any form of admission control, this can pose a security risk to\nthe entire multicast domain, specifically the multicast switches along the shared tree\nfrom the DR to the RP that must maintain the mroute state information for each group\njoin request. Hence, it is imperative that the DR is configured to limit the number of\nmroute state information that must be maintained to mitigate the risk of IGMP or MLD\nflooding.",
@@ -896,7 +896,7 @@
     {
       "Number": "1.82",
       "Level": "CAT II",
-      "Title": "CISC-RT-000890 The Cisco multicast Designated switch (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed. (Automated)",
+      "Title": "CISC-RT-000890 The Cisco multicast Designated switch (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any ... (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco multicast Designated switch (DR) must be configured to set the shortest-path\ntree (SPT) threshold to infinity to minimalize source-group (S, G) state within the\nmulticast topology where Any Source Multicast (ASM) is deployed.\nGROUP ID: V-221063\nRULE ID: SV-221063r945856",
       "Rationale": "ASM can have many sources for the same groups (many-to-many). For many receivers,\nthe path via the RP may not be ideal compared with the shortest path from the source to\nthe receiver. By default, the last-hop switch will initiate a switch from the shared tree to\na source-specific SPT to obtain lower latencies. This is accomplished by the last-hop\nswitch sending an (S, G) Protocol Independent Multicast (PIM) Join toward S (the\nsource).\nWhen the last-hop switch begins to receive traffic for the group from the source via the\nSPT, it will send a PIM Prune message to the RP for the (S, G). The RP will then send a\nPrune message toward the source. The SPT switchover becomes a scaling issue for\nlarge multicast topologies that have many receivers and many sources for many groups\nbecause (S, G) entries require more memory than (*, G). Hence, it is imperative to\nminimize the amount of (S, G) state to be maintained by increasing the threshold that\ndetermines when the SPT switchover occurs.",
@@ -940,7 +940,7 @@
     {
       "Number": "1.86",
       "Level": "CAT III",
-      "Title": "CISC-RT-000930 The Cisco Multicast Source Discovery Protocol (MSDP) switch must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups. (Manual)",
+      "Title": "CISC-RT-000930 The Cisco Multicast Source Discovery Protocol (MSDP) switch must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco Multicast Source Discovery Protocol (MSDP) switch must be configured to\nfilter source-active multicast advertisements to external MSDP peers to avoid global\nvisibility of local-only multicast sources and groups.\nGROUP ID: V-221067\nRULE ID: SV-221067r622190",
       "Rationale": "To avoid global visibility of local information, there are a number of source-group (S, G)\nstates in a PIM-SM domain that must not be leaked to another domain, such as\nmulticast sources with private address, administratively scoped multicast addresses,\nand the auto-RP groups (224.0.1.39 and 224.0.1.40).\nAllowing a multicast distribution tree, local to the core, to extend beyond its boundary\ncould enable local multicast traffic to leak into other autonomous systems and customer\nnetworks.",

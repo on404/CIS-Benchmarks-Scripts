@@ -475,7 +475,7 @@ SW1(config-if)#ip access-group FILTER_PERIMETER in
 SW1(config-if)#end
 ```
 
-## 1.22 CISC-RT-000310 The Cisco perimeter switch must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF). (Manual)
+## 1.22 CISC-RT-000310 The Cisco perimeter switch must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling ... (Manual)
 
 Level: CAT I
 
@@ -1086,7 +1086,7 @@ loopback address.
 SW1(config)#mpls ldp router-id lo0
 ```
 
-## 1.53 CISC-RT-000610 The MPLS switch with RSVP-TE enabled must be configured with message pacing to adjust maximum burst and maximum number of RSVP messages to an output queue based on the link speed and input queue size of adjacent core switches. (Manual)
+## 1.53 CISC-RT-000610 The MPLS switch with RSVP-TE enabled must be configured with message pacing to adjust maximum burst and maximum number of RSVP messages to an output queue based on the link speed and input queue size ... (Manual)
 
 Level: CAT III
 
@@ -1097,7 +1097,7 @@ example.
 SW2(config)#ip rsvp signalling rate-limit burst 9 maxsize 2100 period 30 limit 50
 ```
 
-## 1.54 CISC-RT-000600 The Cisco MPLS switch must be configured to synchronize Interior Gateway Protocol (IGP) and LDP to minimize packet loss when an IGP adjacency is established prior to LDP peers completing label exchange. (Manual)
+## 1.54 CISC-RT-000600 The Cisco MPLS switch must be configured to synchronize Interior Gateway Protocol (IGP) and LDP to minimize packet loss when an IGP adjacency is established prior to LDP peers completing label ... (Manual)
 
 Level: CAT III
 
@@ -1127,7 +1127,7 @@ Configure the MPLS switch to disable TTL propagation as shown in the example bel
 SW1(config)#no mpls ip propagate-ttl
 ```
 
-## 1.56 CISC-RT-000630 The Cisco PE switch must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all MPLS L3VPNs. (Manual)
+## 1.56 CISC-RT-000630 The Cisco PE switch must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all ... (Manual)
 
 Level: CAT I
 
@@ -1159,7 +1159,7 @@ SW1(config-vrf)#rd 13:13
 SW1(config-vrf)#end
 ```
 
-## 1.59 CISC-RT-000660 The Cisco PE switch providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) information using a FIPS-approved message authentication code algorithm. (Manual)
+## 1.59 CISC-RT-000660 The Cisco PE switch providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual ... (Manual)
 
 Level: CAT II
 
@@ -1177,7 +1177,7 @@ Level: CAT I
 Assign globally unique VC IDs for each virtual circuit and configure the attachment
 circuits with the appropriate VC ID.
 
-## 1.61 CISC-RT-000680 The Cisco PE switch providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the virtual forwarding instance (VFI) with the globally unique VPN ID assigned for each customer VLAN. (Manual)
+## 1.61 CISC-RT-000680 The Cisco PE switch providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the virtual forwarding instance (VFI) with the globally unique VPN ID ... (Manual)
 
 Level: CAT I
 
@@ -1493,7 +1493,7 @@ SW2(config-if)#ip multicast boundary MULTICAST_SCOPE
 SW2(config-if)#end
 ```
 
-## 1.75 CISC-RT-000820 The Cisco multicast Rendezvous Point (RP) switch must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries. (Manual)
+## 1.75 CISC-RT-000820 The Cisco multicast Rendezvous Point (RP) switch must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol ... (Manual)
 
 Level: CAT III
 
@@ -1539,7 +1539,7 @@ SW1(config-ext-nacl)#permit pim host x.1.28.2 host x.1.28.8
 SW1(config-ext-nacl)#deny ip any any
 ```
 
-## 1.76 CISC-RT-000830 The Cisco multicast Rendezvous Point (RP) switch must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated switch (DR) for any undesirable multicast groups and sources. (Manual)
+## 1.76 CISC-RT-000830 The Cisco multicast Rendezvous Point (RP) switch must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated switch (DR) for any undesirable ... (Manual)
 
 Level: CAT III
 
@@ -1559,7 +1559,7 @@ SW2(config)#ip pim accept-register list PIM_REGISTER_FILTER
 SW2(config)#end
 ```
 
-## 1.77 CISC-RT-000840 The Cisco multicast Rendezvous Point (RP) switch must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Cisco switch (DR) for any undesirable multicast groups. (Manual)
+## 1.77 CISC-RT-000840 The Cisco multicast Rendezvous Point (RP) switch must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Cisco switch (DR) for any undesirable ... (Manual)
 
 Level: CAT III
 
@@ -1585,7 +1585,7 @@ Configure the RP to rate limit the number of multicast register messages.
 SW2(config)#ip pim register-rate-limit nn
 ```
 
-## 1.79 CISC-RT-000860 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization. (Manual)
+## 1.79 CISC-RT-000860 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join ... (Manual)
 
 Level: CAT III
 
@@ -1608,7 +1608,7 @@ SW2(config)#int vlan3
 SW2(config-if)#ip igmp access-group IGMP_JOIN_FILTER
 ```
 
-## 1.80 CISC-RT-000870 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization. (Manual)
+## 1.80 CISC-RT-000870 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a ... (Manual)
 
 Level: CAT II
 
@@ -1631,7 +1631,7 @@ SW2(config)#int vlan3
 SW2(config-if)#ip igmp access-group IGMP_JOIN_FILTER
 ```
 
-## 1.81 CISC-RT-000880 The Cisco multicast Designated switch (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports. (Manual)
+## 1.81 CISC-RT-000880 The Cisco multicast Designated switch (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host ... (Manual)
 
 Level: CAT II
 
@@ -1643,7 +1643,7 @@ SW2(config)#int vlan3
 SW2(config-if)#ip igmp limit 2
 ```
 
-## 1.82 CISC-RT-000890 The Cisco multicast Designated switch (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed. (Automated)
+## 1.82 CISC-RT-000890 The Cisco multicast Designated switch (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any ... (Automated)
 
 Level: CAT II
 
@@ -1714,7 +1714,7 @@ SW1(config-ext-nacl)#exit
 SW1(config)#ip msdp sa-filter in x.1.28.2 list INBOUND_MSDP_SA_FILTER
 ```
 
-## 1.86 CISC-RT-000930 The Cisco Multicast Source Discovery Protocol (MSDP) switch must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups. (Manual)
+## 1.86 CISC-RT-000930 The Cisco Multicast Source Discovery Protocol (MSDP) switch must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only ... (Manual)
 
 Level: CAT III
 

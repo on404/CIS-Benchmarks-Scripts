@@ -913,7 +913,7 @@ are installed" and select the box "Give me updates for other Microsoft products 
 update Windows" if the Exchange server is connected to the web or internal Windows
 Update Services.
 
-## 1.67 EX19-MB-000283 Exchange must be configured in accordance with the security configuration settings based on DOD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs. (Manual)
+## 1.67 EX19-MB-000283 Exchange must be configured in accordance with the security configuration settings based on DOD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and ... (Manual)
 
 Level: CAT II
 

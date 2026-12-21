@@ -79,8 +79,8 @@ Each script holds only its own level.
 | 1.20 | MADB-10-002600 MariaDB must limit privileges to change software modules, to include stored procedures, functions and triggers, and links to software external to the DBMS. (Manual) | the benchmark gives no command |
 | 1.21 | MADB-10-002700 The MariaDB software installation account must be restricted to authorized users. (Manual) | the benchmark gives no command |
 | 1.22 | MADB-10-002800 Database software, including MariaDB configuration files, must be stored in dedicated directories, separate from the host OS and other applications. (Manual) | the benchmark gives no command |
-| 1.23 | MADB-10-002900 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to MariaDB, etc.) must be owned by database/MariaDB principals authorized for ownership. (Manual) | the benchmark gives no command |
-| 1.24 | MADB-10-003000 The role(s)/group(s) used to modify database structure (including but not necessarily limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to software external to the MariaDB, etc.) must be restricted to authorized users. (Manual) | the benchmark gives no command |
+| 1.23 | MADB-10-002900 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to MariaDB, etc.) must be owned by database/MariaDB ... (Manual) | the benchmark gives no command |
+| 1.24 | MADB-10-003000 The role(s)/group(s) used to modify database structure (including but not necessarily limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to ... (Manual) | the benchmark gives no command |
 | 1.26 | MADB-10-003200 Unused database components, DBMS software, and database objects must be removed. (Manual) | the benchmark gives no command |
 | 1.27 | MADB-10-003400 Access to external executables must be disabled or restricted. (Manual) | the benchmark gives no command |
 | 1.28 | MADB-10-003500 MariaDB must be configured to prohibit or restrict the use of organization-defined functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability assessments. (Manual) | the benchmark gives no command |
@@ -97,7 +97,7 @@ Each script holds only its own level.
 | 1.41 | MADB-10-004700 MariaDB must invalidate session identifiers upon user logout or other session termination. (Automated) | the benchmark gives no command |
 | 1.42 | MADB-10-004900 MariaDB must maintain the authenticity of communications sessions by guarding against man-in-the-middle attacks that guess at Session ID values. (Automated) | the benchmark gives no command |
 | 1.43 | MADB-10-005000 MariaDB must fail to a secure state if system initialization fails, shutdown fails, or aborts fail. (Automated) | the benchmark gives no command |
-| 1.44 | MADB-10-005100 In the event of a system failure, MariaDB must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission processes. (Automated) | the benchmark gives no command |
+| 1.44 | MADB-10-005100 In the event of a system failure, MariaDB must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission ... (Automated) | the benchmark gives no command |
 | 1.46 | MADB-10-005400 Database contents must be protected from unauthorized and unintended information transfer by enforcement of a data-transfer policy. (Manual) | the benchmark gives no command |
 | 1.47 | MADB-10-005500 MariaDB must prevent unauthorized and unintended information transfer via shared system resources. (Manual) | the benchmark gives no command |
 | 1.48 | MADB-10-005600 Access to database files must be limited to relevant processes and to authorized, administrative users. (Manual) | the benchmark gives no command |
@@ -122,7 +122,7 @@ Each script holds only its own level.
 | 1.69 | MADB-10-008300 MariaDB must prohibit the use of cached authenticators after an organization-defined time period. (Automated) | the benchmark gives no command |
 | 1.70 | MADB-10-008400 MariaDB must use NSA-approved cryptography to protect classified information in accordance with the data owner's requirements. (Manual) | the benchmark gives no command |
 | 1.71 | MADB-10-008500 MariaDB must only accept end entity certificates issued by DoD PKI or DoD-approved PKI Certification Authorities (CAs) for the establishment of all encrypted sessions. (Manual) | the benchmark gives no command |
-| 1.72 | MADB-10-008600 MariaDB must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on organization-defined information system components. (Manual) | the benchmark gives no command |
+| 1.72 | MADB-10-008600 MariaDB must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on ... (Manual) | the benchmark gives no command |
 | 1.74 | MADB-10-008900 MariaDB must maintain the confidentiality and integrity of information during preparation for transmission. (Manual) | the benchmark gives no command |
 | 1.75 | MADB-10-009000 MariaDB must maintain the confidentiality and integrity of information during reception. (Manual) | the benchmark gives no command |
 | 1.76 | MADB-10-009100 When invalid inputs are received, MariaDB must behave in a predictable and documented manner that reflects organizational and system objectives. (Manual) | the benchmark gives no command |
@@ -154,7 +154,7 @@ Each script holds only its own level.
 | 1.103 | MADB-10-011800 MariaDB must be able to generate audit records when successful accesses to objects occur. (Manual) | the benchmark gives no command |
 | 1.104 | MADB-10-011900 MariaDB must generate audit records when unsuccessful accesses to objects occur. (Manual) | the benchmark gives no command |
 | 1.105 | MADB-10-012000 MariaDB must generate audit records for all direct access to the database(s). (Automated) | the benchmark gives no command |
-| 1.106 | MADB-10-012400 MariaDB must off-load audit data to a separate log management facility; this must be continuous and in near real time for systems with a network connection to the storage facility and weekly or more often for stand-alone systems. (Manual) | the benchmark gives no command |
+| 1.106 | MADB-10-012400 MariaDB must off-load audit data to a separate log management facility (Manual) | the benchmark gives no command |
 | 1.107 | MADB-10-012600 MariaDB products must be an enterprise version supported by the vendor. (Manual) | the benchmark gives no command |
 
 ## Acknowledgments

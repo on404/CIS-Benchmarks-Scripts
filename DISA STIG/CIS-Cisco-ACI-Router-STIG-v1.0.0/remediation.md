@@ -107,7 +107,7 @@ apci1(config)# address-family ipv4 unicast
 apci1(config)# route-map <route-map-name> permit
 ```
 
-## 1.6 CACI-RT-000006 The Cisco ACI Multicast Source Discovery Protocol (MSDP) must be configured to filter source-active (SA) multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups. (Manual)
+## 1.6 CACI-RT-000006 The Cisco ACI Multicast Source Discovery Protocol (MSDP) must be configured to filter source-active (SA) multicast advertisements to external MSDP peers to avoid global visibility of local-only ... (Manual)
 
 Level: CAT III
 
@@ -219,7 +219,7 @@ router bgp 100   // Management network routing instance
        redistribute connected route-map deny
 ```
 
-## 1.13 CACI-RT-000013 The Cisco ACI multicast rendezvous point (RP) must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the designated router (DR) for any undesirable multicast groups and sources. (Manual)
+## 1.13 CACI-RT-000013 The Cisco ACI multicast rendezvous point (RP) must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the designated router (DR) for any undesirable ... (Manual)
 
 Level: CAT III
 
@@ -251,7 +251,7 @@ APIC1 (config-if)# ip pim sparse-mode
 # accept-register <access-list-name>
 ```
 
-## 1.14 CACI-RT-000014 The multicast rendezvous point (RP) Cisco ACI must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the designated router (DR) for any undesirable multicast groups. (Manual)
+## 1.14 CACI-RT-000014 The multicast rendezvous point (RP) Cisco ACI must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the designated router (DR) for any undesirable multicast ... (Manual)
 
 Level: CAT III
 
@@ -589,7 +589,7 @@ apic1(config)# interface Ethernet0/1
 apic(config-if)# no ip icmp mask-reply
 ```
 
-## 1.30 CACI-RT-000030 The Cisco ACI multicast rendezvous point (RP) must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries. (Manual)
+## 1.30 CACI-RT-000030 The Cisco ACI multicast rendezvous point (RP) must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol ... (Manual)
 
 Level: CAT III
 
@@ -616,7 +616,7 @@ apic(config)#  vrf <vrf-name>
  apic(config)# ip pim register rate limit 10
 ```
 
-## 1.32 CACI-RT-000032 The Cisco ACI must be configured to limit the mroute states created by Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) reports on a Cisco APIC Bridge Domain (BD) or interface. (Manual)
+## 1.32 CACI-RT-000032 The Cisco ACI must be configured to limit the mroute states created by Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) reports on a Cisco APIC Bridge Domain (BD) or ... (Manual)
 
 Level: CAT II
 
@@ -688,7 +688,7 @@ no neighbor 10.1.1.1 ebgp-multihop
 neighbor 10.1.1.1 ttl-security
 ```
 
-## 1.35 CACI-RT-000035 The Cisco ACI multicast must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization. (Manual)
+## 1.35 CACI-RT-000035 The Cisco ACI multicast must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups ... (Manual)
 
 Level: CAT III
 
@@ -727,7 +727,7 @@ apic(config)# interface Ethernet1/1
 apic(config-if)# ip igmp snooping access-group allowed-groups
 ```
 
-## 1.36 CACI-RT-000036 The Cisco ACI multicast must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization. (Manual)
+## 1.36 CACI-RT-000036 The Cisco ACI multicast must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only ... (Manual)
 
 Level: CAT II
 
@@ -1056,7 +1056,7 @@ apic(config)# leaf 101
         (config-leaf-if)# service-policy type CONTROL-PLANE-POLICY
 ```
 
-## 1.45 CACI-RT-000045 The MPLS Cisco ACI with Resource Reservation Protocol Traffic Engineering (RSVP-TE) enabled must be configured with message pacing or refresh reduction to adjust the maximum number of RSVP messages to an output queue based on the link speed and input queue size of adjacent core Cisco ACIs. (Manual)
+## 1.45 CACI-RT-000045 The MPLS Cisco ACI with Resource Reservation Protocol Traffic Engineering (RSVP-TE) enabled must be configured with message pacing or refresh reduction to adjust the maximum number of RSVP messages ... (Manual)
 
 Level: CAT III
 

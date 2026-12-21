@@ -128,7 +128,7 @@ If the installed CPU is hardware capable of NX protection, check if the system's
 BIOS/UEFI setup configuration permits toggling the "NX bit" or "no execution bit", and
 set it to "enabled".
 
-## 1.8 UBTU-22-214010 The operating system must be configured so that the Advance Package Tool (APT) prevents the installation of patches, service packs, device drivers, or operating system components without verification they have been digitally signed using a certificate that is recognized and approved by the organization. (Automated)
+## 1.8 UBTU-22-214010 The operating system must be configured so that the Advance Package Tool (APT) prevents the installation of patches, service packs, device drivers, or operating system components without verification ... (Automated)
 
 Level: CAT III
 
@@ -648,7 +648,7 @@ To deny access to ports, protocols, or services, use:
 $ sudo ufw deny <direction> <port/protocol/service>
 ```
 
-## 1.51 UBTU-22-252010 The operating system must, for networked systems, compare internal information system clocks at least every 24 hours with a server synchronized to one of the redundant United States Naval Observatory (USNO) time servers, or a time server designated for the appropriate DOD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Automated)
+## 1.51 UBTU-22-252010 The operating system must, for networked systems, compare internal information system clocks at least every 24 hours with a server synchronized to one of the redundant United States Naval Observatory ... (Automated)
 
 Level: CAT III
 
@@ -869,7 +869,7 @@ Restart the SSH server for the changes to take effect:
 $ sudo systemctl restart sshd.service
 ```
 
-## 1.64 UBTU-22-255055 The operating system must configure the SSH daemon to use Message Authentication Codes (MACs) employing FIPS 140-3-approved cryptographic hashes to prevent the unauthorized disclosure of information and/or detect changes to information during transmission. (Automated)
+## 1.64 UBTU-22-255055 The operating system must configure the SSH daemon to use Message Authentication Codes (MACs) employing FIPS 140-3-approved cryptographic hashes to prevent the unauthorized disclosure of information ... (Automated)
 
 Level: CAT II
 
@@ -1411,7 +1411,7 @@ Add or modify the following line in the "/etc/login.defs" file:
 ENCRYPT_METHOD SHA512
 ```
 
-## 1.102 UBTU-22-612010 The operating system must implement multifactor authentication for remote access to privileged accounts in such a way that one of the factors is provided by a device separate from the system gaining access. (Automated)
+## 1.102 UBTU-22-612010 The operating system must implement multifactor authentication for remote access to privileged accounts in such a way that one of the factors is provided by a device separate from the system gaining ... (Automated)
 
 Level: CAT II
 
@@ -1583,7 +1583,7 @@ The attributes of the (uncompressed) database(s): ------------------------------
 End timestamp: 2024-04-01 04:29:16 +1300 (run time: 9m 16s)
 ```
 
-## 1.113 UBTU-22-651020 The operating system must notify designated personnel if baseline configurations are changed in an unauthorized manner. The file integrity tool must notify the system administrator when changes to the baseline configuration or anomalies in the operation of any security functions are discovered. (Automated)
+## 1.113 UBTU-22-651020 The operating system must notify designated personnel if baseline configurations are changed in an unauthorized manner (Automated)
 
 Level: CAT II
 
@@ -1682,7 +1682,7 @@ Install the "auditd" package by using the following command:
 $ sudo apt-get install auditd
 ```
 
-## 1.120 UBTU-22-653015 The operating system must produce audit records and reports containing information to establish when, where, what type, the source, and the outcome for all DOD-defined auditable events and actions in near real time. (Automated)
+## 1.120 UBTU-22-653015 The operating system must produce audit records and reports containing information to establish when, where, what type, the source, and the outcome for all DOD-defined auditable events and actions in ... (Automated)
 
 Level: CAT II
 
@@ -1776,7 +1776,7 @@ is documented with the ISSO, configure Ubuntu 22.04 LTS to notify system
 administration staff and ISSO staff in the event of an audit processing failure by setting
 the "disk_full_action" to "SYSLOG" or "SINGLE".
 
-## 1.124 UBTU-22-653035 The operating system must allocate audit record storage capacity to store at least one weeks' worth of audit records, when audit records are not immediately sent to a central audit record storage facility. (Manual)
+## 1.124 UBTU-22-653035 The operating system must allocate audit record storage capacity to store at least one weeks' worth of audit records, when audit records are not immediately sent to a central audit record storage ... (Manual)
 
 Level: CAT III
 
@@ -1796,7 +1796,7 @@ located:
 
 where \<audit_partition_mountpoint\> is the aforementioned mount point.
 
-## 1.125 UBTU-22-653040 The operating system must immediately notify the system administrator (SA) and information system security officer (ISSO) when the audit record storage volume reaches 25 percent remaining of the allocated capacity. (Manual)
+## 1.125 UBTU-22-653040 The operating system must immediately notify the system administrator (SA) and information system security officer (ISSO) when the audit record storage volume reaches 25 percent remaining of the ... (Manual)
 
 Level: CAT III
 
@@ -2849,7 +2849,7 @@ $ sudo augenrules --load
 Note: The "-k " at the end of the line gives the rule a unique meaning to help during an
 audit investigation. he does not need to match the example above.
 
-## 1.177 UBTU-22-654230 The operating system must prevent all software from executing at higher privilege levels than users executing the software and the audit system must be configured to audit the execution of privileged functions. (Automated)
+## 1.177 UBTU-22-654230 The operating system must prevent all software from executing at higher privilege levels than users executing the software and the audit system must be configured to audit the execution of privileged ... (Automated)
 
 Level: CAT II
 
@@ -2893,7 +2893,7 @@ $ sudo augenrules --load
 Note: The "-k " at the end of the line gives the rule a unique meaning to help during an
 audit investigation. The does not need to match the example above.
 
-## 1.179 UBTU-22-671010 The operating system must implement NIST FIPS-validated cryptography to protect classified information and for the following: To provision digital signatures, to generate cryptographic hashes, and to protect unclassified information requiring confidentiality and cryptographic protection in accordance with applicable federal laws, Executive Orders, directives, policies, regulations, and standards. (Automated)
+## 1.179 UBTU-22-671010 The operating system must implement NIST FIPS-validated cryptography to protect classified information and for the following (Automated)
 
 Level: CAT I
 

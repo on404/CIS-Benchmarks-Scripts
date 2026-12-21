@@ -141,7 +141,7 @@ Protection Profile.
 9. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 Select "OK" when the confirmation dialog appears.
 
-## 1.4 PANW-IP-000010 In the event of a logging failure caused by the lack of audit record storage capacity, the Palo Alto Networks security platform must continue generating and storing audit records if possible, overwriting the oldest audit records in a first-in-first-out manner. (Manual)
+## 1.4 PANW-IP-000010 In the event of a logging failure caused by the lack of audit record storage capacity, the Palo Alto Networks security platform must continue generating and storing audit records if possible, ... (Manual)
 
 Level: CAT II
 
@@ -159,7 +159,7 @@ If no changes were made, it is not necessary or possible to commit a change. If 
 change was made, commit changes by selecting "Commit" in the upper-right corner of
 the screen. Select "OK" when the confirmation dialog appears.
 
-## 1.5 PANW-IP-000018 The Palo Alto Networks security platform must have a denial-of-service (DoS) Protection Profile for outbound traffic applied to a policy for traffic originating from the internal zone going to the external zone. (Manual)
+## 1.5 PANW-IP-000018 The Palo Alto Networks security platform must have a denial-of-service (DoS) Protection Profile for outbound traffic applied to a policy for traffic originating from the internal zone going to the ... (Manual)
 
 Level: CAT II
 
@@ -238,7 +238,7 @@ Protection Profile”.
 9. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 10. Select "OK" when the confirmation dialog appears.
 
-## 1.7 PANW-IP-000024 The Palo Alto Networks security platform must install updates for application software files, signature definitions, detection heuristics, and vendor-provided rules when new releases are available in accordance with organizational configuration management policy and procedures. (Manual)
+## 1.7 PANW-IP-000024 The Palo Alto Networks security platform must install updates for application software files, signature definitions, detection heuristics, and vendor-provided rules when new releases are available in ... (Manual)
 
 Level: CAT II
 
@@ -417,7 +417,7 @@ Setting and Profile Settings as necessary.
 13. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 Select "OK" when the confirmation dialog appears.
 
-## 1.13 PANW-IP-000032 To protect against unauthorized data mining, the Palo Alto Networks security platform must detect and prevent SQL and other code injection attacks launched against data storage objects, including, at a minimum, databases, database records, queries, and fields. (Manual)
+## 1.13 PANW-IP-000032 To protect against unauthorized data mining, the Palo Alto Networks security platform must detect and prevent SQL and other code injection attacks launched against data storage objects, including, at ... (Manual)
 
 Level: CAT II
 
@@ -455,7 +455,7 @@ Protection" field, select the configured Vulnerability Protection Profile.
 6. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 Select "OK" when the confirmation dialog appears.
 
-## 1.14 PANW-IP-000033 To protect against unauthorized data mining, the Palo Alto Networks security platform must detect and prevent code injection attacks launched against application objects including, at a minimum, application URLs and application code. (Manual)
+## 1.14 PANW-IP-000033 To protect against unauthorized data mining, the Palo Alto Networks security platform must detect and prevent code injection attacks launched against application objects including, at a minimum, ... (Manual)
 
 Level: CAT II
 
@@ -565,7 +565,7 @@ security profiles to the rule.
 5. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 Select "OK" when the confirmation dialog appears.
 
-## 1.16 PANW-IP-000041 The Palo Alto Networks security platform must protect against or limit the effects of known and unknown types of denial-of-service (DoS) attacks by employing rate-based attack prevention behavior analysis (traffic thresholds). (Manual)
+## 1.16 PANW-IP-000041 The Palo Alto Networks security platform must protect against or limit the effects of known and unknown types of denial-of-service (DoS) attacks by employing rate-based attack prevention behavior ... (Manual)
 
 Level: CAT II
 
@@ -861,7 +861,7 @@ Session End" is preferred.
 6. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 7. Select "OK" when the confirmation dialog appears.
 
-## 1.26 PANW-IP-000053 The Palo Alto Networks security platform must generate an alert to, at a minimum, the ISSO and ISSM when rootkits or other malicious software which allows unauthorized privileged or non-privileged access is detected. (Manual)
+## 1.26 PANW-IP-000053 The Palo Alto Networks security platform must generate an alert to, at a minimum, the ISSO and ISSM when rootkits or other malicious software which allows unauthorized privileged or non-privileged ... (Manual)
 
 Level: CAT II
 
@@ -913,7 +913,7 @@ Log Forwarding Profile.
 6. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 Select "OK" when the confirmation dialog appears.
 
-## 1.28 PANW-IP-000056 The Palo Alto Networks security platform must generate an alert to, at a minimum, the ISSO and ISSM when new active propagation of malware infecting DoD systems or malicious code adversely affecting the operations and/or security of DoD systems is detected. (Manual)
+## 1.28 PANW-IP-000056 The Palo Alto Networks security platform must generate an alert to, at a minimum, the ISSO and ISSM when new active propagation of malware infecting DoD systems or malicious code adversely affecting ... (Manual)
 
 Level: CAT II
 

@@ -129,7 +129,7 @@ Copy it to the cron.daily directory:
 $  sudo cp -f /usr/share/aide/config/cron.daily/aide /etc/cron.daily/dailyaidecheck*
 ```
 
-## 1.9 UBTU-24-100130 The operating system must notify designated personnel if baseline configurations are changed in an unauthorized manner. The file integrity tool must notify the system administrator when changes to the baseline configuration or anomalies in the operation of any security functions are discovered. (Automated)
+## 1.9 UBTU-24-100130 The operating system must notify designated personnel if baseline configurations are changed in an unauthorized manner (Automated)
 
 Level: CAT II
 
@@ -187,7 +187,7 @@ Install the "auditd" package by using the following command:
 $ sudo apt-get install auditd
 ```
 
-## 1.14 UBTU-24-100410 The operating system must produce audit records and reports containing information to establish when, where, what type, the source, and the outcome for all DOD-defined auditable events and actions in near real time. (Automated)
+## 1.14 UBTU-24-100410 The operating system must produce audit records and reports containing information to establish when, where, what type, the source, and the outcome for all DOD-defined auditable events and actions in ... (Automated)
 
 Level: CAT II
 
@@ -355,7 +355,7 @@ Restart the SSH server for the changes to take effect:
 $ sudo systemctl restart sshd.service
 ```
 
-## 1.25 UBTU-24-100830 The operating system must configure the SSH daemon to use Message Authentication Codes (MACs) employing FIPS 140-3-approved cryptographic hashes to prevent the unauthorized disclosure of information and/or detect changes to information during transmission. (Automated)
+## 1.25 UBTU-24-100830 The operating system must configure the SSH daemon to use Message Authentication Codes (MACs) employing FIPS 140-3-approved cryptographic hashes to prevent the unauthorized disclosure of information ... (Automated)
 
 Level: CAT II
 
@@ -712,7 +712,7 @@ $ sudo augenrules --load
 Note: The "-k " at the end of the line gives the rule a unique meaning to help during an
 audit investigation. The does not need to match the example above.
 
-## 1.46 UBTU-24-200580 The operating system must prevent all software from executing at higher privilege levels than users executing the software and the audit system must be configured to audit the execution of privileged functions. (Automated)
+## 1.46 UBTU-24-200580 The operating system must prevent all software from executing at higher privilege levels than users executing the software and the audit system must be configured to audit the execution of privileged ... (Automated)
 
 Level: CAT II
 
@@ -862,7 +862,7 @@ fi
 
 Note: The "ssh_confirm.sh" script is provided as a supplemental file to this document.
 
-## 1.52 UBTU-24-300001 The operating system must be configured so that the Advance Package Tool (APT) prevents the installation of patches, service packs, device drivers, or operating system components without verification they have been digitally signed using a certificate that is recognized and approved by the organization. (Automated)
+## 1.52 UBTU-24-300001 The operating system must be configured so that the Advance Package Tool (APT) prevents the installation of patches, service packs, device drivers, or operating system components without verification ... (Automated)
 
 Level: CAT III
 
@@ -1423,7 +1423,7 @@ adding the following line to the "/etc/sssd/sssd.conf" file:
 ldap_user_certificate=userCertificate;binary
 ```
 
-## 1.94 UBTU-24-400375 The operating system, for PKI-based authentication, Privileged Access Management (PAM) must validate certificates by constructing a certification path (which includes status information) to an accepted trust anchor. (Automated)
+## 1.94 UBTU-24-400375 The operating system, for PKI-based authentication, Privileged Access Management (PAM) must validate certificates by constructing a certification path (which includes status information) to an ... (Automated)
 
 Level: CAT II
 
@@ -1547,7 +1547,7 @@ Restart the SSH daemon for the changes to take effect:
 $ sudo systemctl restart sshd.service
 ```
 
-## 1.101 UBTU-24-600030 The operating system must implement NIST FIPS-validated cryptography to protect classified information and for the following: To provision digital signatures, to generate cryptographic hashes, and to protect unclassified information requiring confidentiality and cryptographic protection in accordance with applicable federal laws, Executive Orders, directives, policies, regulations, and standards. (Automated)
+## 1.101 UBTU-24-600030 The operating system must implement NIST FIPS-validated cryptography to protect classified information and for the following (Automated)
 
 Level: CAT I
 
@@ -2868,7 +2868,7 @@ $ sudo augenrules --load
 Note: The "-k " at the end of the line gives the rule a unique meaning to help during an
 audit investigation. The does not need to match the example above.
 
-## 1.173 UBTU-24-900920 The operating system must allocate audit record storage capacity to store at least one weeks' worth of audit records, when audit records are not immediately sent to a central audit record storage facility. (Manual)
+## 1.173 UBTU-24-900920 The operating system must allocate audit record storage capacity to store at least one weeks' worth of audit records, when audit records are not immediately sent to a central audit record storage ... (Manual)
 
 Level: CAT III
 
@@ -2895,7 +2895,7 @@ Level: CAT III
 Create a script that offloads audit logs to external media and runs weekly.
 The script must be located in the "/etc/cron.weekly" directory.
 
-## 1.175 UBTU-24-900960 The operating system must immediately notify the system administrator (SA) and information system security officer (ISSO) (at a minimum) when allocated audit record storage volume reaches 75 percent of the repository maximum audit record storage capacity. (Manual)
+## 1.175 UBTU-24-900960 The operating system must immediately notify the system administrator (SA) and information system security officer (ISSO) (at a minimum) when allocated audit record storage volume reaches 75 percent ... (Manual)
 
 Level: CAT III
 

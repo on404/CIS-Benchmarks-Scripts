@@ -20,7 +20,7 @@ file IDP_Log {
 any any;
 match RT_IDP;
 
-## 1.2 JUSX-IP-000002 The Juniper Networks SRX Series Gateway IDPS must enforce approved authorizations by restricting or blocking the flow of harmful or suspicious communications traffic within the network as defined in the PPSM CAL and vulnerability assessments. (Manual)
+## 1.2 JUSX-IP-000002 The Juniper Networks SRX Series Gateway IDPS must enforce approved authorizations by restricting or blocking the flow of harmful or suspicious communications traffic within the network as defined in ... (Manual)
 
 Level: CAT II
 
@@ -38,7 +38,7 @@ set security policies from-zone \<FROM ZONE NAME\> to-zone \<TO ZONE NAME\>
 policy \<POLICY
 NAME\> then permit application-services idp
 
-## 1.3 JUSX-IP-000003 The Juniper Networks SRX Series Gateway IDPS must restrict or block harmful or suspicious communications traffic between interconnected networks based on attribute-and content-based inspection of the source, destination, headers, and/or content of the communications traffic. (Manual)
+## 1.3 JUSX-IP-000003 The Juniper Networks SRX Series Gateway IDPS must restrict or block harmful or suspicious communications traffic between interconnected networks based on attribute-and content-based inspection of the ... (Manual)
 
 Level: CAT II
 
@@ -85,7 +85,7 @@ set match source-address any destination-address any application any
 [edit security policies from-zone to-zone untrusted-zone-name\> policy ]
 set then permit application-services idp
 
-## 1.6 JUSX-IP-000006 The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that signature-based objects are applied to outbound communications traffic. (Manual)
+## 1.6 JUSX-IP-000006 The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that signature-based objects are applied to outbound communications ... (Manual)
 
 Level: CAT II
 
@@ -103,7 +103,7 @@ set attack-type signature protocol ip ttl value 128 match equal
 set attack-type signature protocol-binding tcp minimum-port 50 maximum-port 100
 set attack-type signature direction any
 
-## 1.7 JUSX-IP-000007 The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that anomaly-based attack objects are applied to outbound communications traffic. (Manual)
+## 1.7 JUSX-IP-000007 The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that anomaly-based attack objects are applied to outbound communications ... (Manual)
 
 Level: CAT II
 
@@ -126,7 +126,7 @@ set attack-type anomaly service TCP
 u set attack-type anomaly direction any
 attack-type anomaly shellcode spark
 
-## 1.8 JUSX-IP-000008 The Juniper Networks SRX Series Gateway IDPS must detect, at a minimum, mobile code that is unsigned or exhibiting unusual behavior, has not undergone a risk assessment, or is prohibited for use based on a risk assessment. (Manual)
+## 1.8 JUSX-IP-000008 The Juniper Networks SRX Series Gateway IDPS must detect, at a minimum, mobile code that is unsigned or exhibiting unusual behavior, has not undergone a risk assessment, or is prohibited for use ... (Manual)
 
 Level: CAT II
 
@@ -159,7 +159,7 @@ set security policies from-zone \<FROM ZONE NAME\> to-zone \<TO ZONE NAME\>
 policy \<POLICY
 NAME\> then permit application-services idp
 
-## 1.10 JUSX-IP-000010 The Juniper Networks SRX Series Gateway IDPS must install updates for predefined signature objects, applications signatures, IDPS policy templates, and device software when new releases are available in accordance with organizational configuration management policy and procedures. (Manual)
+## 1.10 JUSX-IP-000010 The Juniper Networks SRX Series Gateway IDPS must install updates for predefined signature objects, applications signatures, IDPS policy templates, and device software when new releases are available ... (Manual)
 
 Level: CAT I
 
@@ -175,7 +175,7 @@ by the site's CCB procedures and are authorized for installation. Once all files
 been downloaded and approved, install the security package on SRX from root.
 Request security idp security-package install source-path /var/db/idpd/sec-download
 
-## 1.11 JUSX-IP-000011 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against data storage objects, including, at a minimum, databases, database records, queries, and fields. (Manual)
+## 1.11 JUSX-IP-000011 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against data storage objects, including, at a minimum, ... (Manual)
 
 Level: CAT II
 
@@ -186,7 +186,7 @@ detection. Then add the attack group to a policy.
 Specify the attack group as match criteria in an IDP policy rule. Specify a match criteria
 and IDP action to block the IP packet or terminate the connection.
 
-## 1.12 JUSX-IP-000012 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against application objects, including, at a minimum, application URLs and application code. (Manual)
+## 1.12 JUSX-IP-000012 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against application objects, including, at a minimum, ... (Manual)
 
 Level: CAT II
 
@@ -197,7 +197,7 @@ detection. Then add the attack group to a policy.
 Specify the attack group as match criteria in an IDP policy rule. Specify a match criteria
 and IDP action to block the IP packet or terminate the connection.
 
-## 1.13 JUSX-IP-000013 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and database fields. (Manual)
+## 1.13 JUSX-IP-000013 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent SQL injection attacks launched against data storage objects, including, at a minimum, databases, ... (Manual)
 
 Level: CAT II
 
@@ -208,7 +208,7 @@ Then add the attack group to a policy.
 Specify the attack group as match criteria in an IDP policy rule. Specify a match criteria
 and IDP action to block the IP packet or terminate the connection.
 
-## 1.14 JUSX-IP-000014 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against data storage objects, including, at a minimum, databases, database records, queries, and fields. (Manual)
+## 1.14 JUSX-IP-000014 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against data storage objects, including, at a minimum, databases, ... (Manual)
 
 Level: CAT II
 
@@ -218,7 +218,7 @@ website for a list and details of each attack, along with recommended action upo
 detection. Then add the attack group to a policy.
 Specify the attack group as match criteria in an IDP policy rule.
 
-## 1.15 JUSX-IP-000015 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against application objects, including, at a minimum, application URLs and application code. (Manual)
+## 1.15 JUSX-IP-000015 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against application objects, including, at a minimum, application ... (Manual)
 
 Level: CAT II
 
@@ -228,7 +228,7 @@ signatures website for a list and details of each attack, along with recommended
 upon detection. Then add the attack group to a policy.
 Specify the attack group as match criteria in an IDP policy rule.
 
-## 1.16 JUSX-IP-000016 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and database fields. (Manual)
+## 1.16 JUSX-IP-000016 To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect SQL injection attacks launched against data storage objects, including, at a minimum, databases, ... (Manual)
 
 Level: CAT II
 
@@ -238,7 +238,7 @@ for a list and details of each attack, along with recommended action upon detect
 Then add the attack group to a policy.
 Specify the attack group as match criteria in an IDP policy rule.
 
-## 1.17 JUSX-IP-000017 The Juniper Networks SRX Series Gateway IDPS must protect against or limit the effects of known and unknown types of Denial of Service (DoS) attacks by employing rate-based attack prevention behavior analysis. (Manual)
+## 1.17 JUSX-IP-000017 The Juniper Networks SRX Series Gateway IDPS must protect against or limit the effects of known and unknown types of Denial of Service (DoS) attacks by employing rate-based attack prevention behavior ... (Manual)
 
 Level: CAT II
 
@@ -387,7 +387,7 @@ Level: CAT II
 Update the expired licenses immediately following the procedures on the vendor
 website.
 
-## 1.28 JUSX-IP-000031 The Juniper Networks SRX Series Gateway IDPS must either forward the traffic from inbound connections to be more deeply inspected for malicious code and Layer 7 threats, or the Antivirus and Unified Threat Management (UTM) license must be installed, active, and policies and rules configured. (Manual)
+## 1.28 JUSX-IP-000031 The Juniper Networks SRX Series Gateway IDPS must either forward the traffic from inbound connections to be more deeply inspected for malicious code and Layer 7 threats, or the Antivirus and Unified ... (Manual)
 
 Level: CAT II
 

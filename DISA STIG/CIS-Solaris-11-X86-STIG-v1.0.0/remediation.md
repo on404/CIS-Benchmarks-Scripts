@@ -73,7 +73,7 @@ If the command output is "global", this action applies.
 If auditing has been disabled, it must be enabled with the following command:
 pfexec audit -s
 
-## 1.7 SOL-11.1-010130 The operating system must support the capability to compile audit records from multiple components within the system into a system-wide (logical or physical) audit trail that is time-correlated to within organization-defined level of tolerance. (Manual)
+## 1.7 SOL-11.1-010130 The operating system must support the capability to compile audit records from multiple components within the system into a system-wide (logical or physical) audit trail that is time-correlated to ... (Manual)
 
 Level: CAT II
 
@@ -338,7 +338,7 @@ Enable the audit policy to collect command line arguments.
 pfexec auditconfig -setpolicy +argv
 These changes will not affect users that are currently logged in.
 
-## 1.24 SOL-11.1-010350 The operating system must protect against an individual falsely denying having performed a particular action. In order to do so the system must be configured to send audit records to a remote audit server. (Manual)
+## 1.24 SOL-11.1-010350 The operating system must protect against an individual falsely denying having performed a particular action (Manual)
 
 Level: CAT III
 
@@ -827,7 +827,7 @@ Level: CAT II
 
 Disable the X Windows server on the system.
 
-## 1.68 SOL-11.1-030010 The graphical login service provides the capability of logging into the system using an X-Windows type interface from the console. If graphical login access for the console is required, the service must be in local-only mode. (Manual)
+## 1.68 SOL-11.1-030010 The graphical login service provides the capability of logging into the system using an X-Windows type interface from the console (Manual)
 
 Level: CAT II
 
@@ -1434,7 +1434,7 @@ If using the default GNOME desktop: Activities \>\> Show Applications \>\> selec
 If using the GNOME Classic desktop: Applications \>\> Other \>\> Screensaver.
 Ensure that "Mode" is set to "Blank Screen only".
 
-## 1.112 SOL-11.1-040470 The operating system session lock mechanism, when activated on a device with a display screen, must place a publicly viewable pattern onto the associated display, hiding what was previously visible on the screen. (Manual)
+## 1.112 SOL-11.1-040470 The operating system session lock mechanism, when activated on a device with a display screen, must place a publicly viewable pattern onto the associated display, hiding what was previously visible ... (Manual)
 
 Level: CAT II
 
@@ -1852,7 +1852,7 @@ Level: CAT II
 
 Configure the system to disable all wireless network interfaces.
 
-## 1.139 SOL-11.1-060010 The operating system must use mechanisms for authentication to a cryptographic module meeting the requirements of applicable federal laws, Executive orders, directives, policies, regulations, standards, and guidance for such authentication. (Manual)
+## 1.139 SOL-11.1-060010 The operating system must use mechanisms for authentication to a cryptographic module meeting the requirements of applicable federal laws, Executive orders, directives, policies, regulations, ... (Manual)
 
 Level: CAT II
 
@@ -2512,7 +2512,7 @@ After initial installation and configuration of the system, create a manifest re
 current baseline.
 bart create \> /var/adm/log/bartlogs/[baseline manifest filename]
 
-## 1.196 SOL-11.1-090020 The operating system must synchronize internal information system clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers or a time server designated for the appropriate DOD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Manual)
+## 1.196 SOL-11.1-090020 The operating system must synchronize internal information system clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers or a time ... (Manual)
 
 Level: CAT II
 
@@ -2564,7 +2564,7 @@ getent passwd
 Remove unnecessary accounts.
 userdel [username]
 
-## 1.199 SOL-11.1-090050 The operating system must conduct backups of user-level information contained in the operating system per organization-defined frequency to conduct backups consistent with recovery time and recovery point objectives. (Manual)
+## 1.199 SOL-11.1-090050 The operating system must conduct backups of user-level information contained in the operating system per organization-defined frequency to conduct backups consistent with recovery time and recovery ... (Manual)
 
 Level: CAT II
 
@@ -2572,7 +2572,7 @@ The operations staff shall install, configure, test, and verify operating system
 software.
 Additionally, all backup procedures must be documented.
 
-## 1.200 SOL-11.1-090060 The operating system must conduct backups of system-level information contained in the information system per organization-defined frequency to conduct backups that are consistent with recovery time and recovery point objectives. (Manual)
+## 1.200 SOL-11.1-090060 The operating system must conduct backups of system-level information contained in the information system per organization-defined frequency to conduct backups that are consistent with recovery time ... (Manual)
 
 Level: CAT II
 
@@ -2580,7 +2580,7 @@ The operations staff shall install, configure, test, and verify operating system
 software.
 Additionally, all backup procedures must be documented.
 
-## 1.201 SOL-11.1-090070 The operating system must conduct backups of operating system documentation including security-related documentation per organization-defined frequency to conduct backups that is consistent with recovery time and recovery point objectives. (Manual)
+## 1.201 SOL-11.1-090070 The operating system must conduct backups of operating system documentation including security-related documentation per organization-defined frequency to conduct backups that is consistent with ... (Manual)
 
 Level: CAT II
 
@@ -2614,7 +2614,7 @@ Level: CAT II
 
 The operator will ensure that anti-virus software is installed and operating.
 
-## 1.205 SOL-11.1-090130 The operating system must employ malicious code protection mechanisms at workstations, servers, or mobile computing devices on the network to detect and eradicate malicious code transported by electronic mail, electronic mail attachments, web accesses, removable media, or other common means. (Manual)
+## 1.205 SOL-11.1-090130 The operating system must employ malicious code protection mechanisms at workstations, servers, or mobile computing devices on the network to detect and eradicate malicious code transported by ... (Manual)
 
 Level: CAT II
 
@@ -2644,7 +2644,7 @@ For the /etc/group file, use instead groupadd, groupdel, or groupmod. For updati
 /etc/security/auth_attr, /etc/security/exec_attr, or /etc/security/prof_attr, the preferred
 command is profiles.
 
-## 1.208 SOL-11.1-090250 The operating system must verify the correct operation of security functions in accordance with organization-defined conditions and in accordance with organization-defined frequency (if periodic verification). (Manual)
+## 1.208 SOL-11.1-090250 The operating system must verify the correct operation of security functions in accordance with organization-defined conditions and in accordance with organization-defined frequency (if periodic ... (Manual)
 
 Level: CAT II
 

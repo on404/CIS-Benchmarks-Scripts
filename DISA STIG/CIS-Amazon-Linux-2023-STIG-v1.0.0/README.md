@@ -116,7 +116,7 @@ Each script holds only its own level.
 | 1.70 | AZLX-23-001310 Amazon Linux 2023, for PKI-based authentication, must validate certificates by constructing a certification path (which includes status information) to an accepted trust anchor. (Manual) | the benchmark gives no command |
 | 1.72 | AZLX-23-002000 Amazon Linux 2023 must display the Standard Mandatory DOD Notice and Consent Banner before granting local or remote access to the system. (Manual) | the benchmark gives no command |
 | 1.73 | AZLX-23-002005 Amazon Linux 2023 must display the Standard Mandatory DOD Notice and Consent Banner before granting local or remote access to the system via a SSH logon. (Automated) | the benchmark gives no command |
-| 1.74 | AZLX-23-002015 Amazon Linux 2023 must allocate audit record storage capacity to store at least one week's worth of audit records, when audit records are not immediately sent to a central audit record storage facility. (Manual) | the benchmark gives no command |
+| 1.74 | AZLX-23-002015 Amazon Linux 2023 must allocate audit record storage capacity to store at least one week's worth of audit records, when audit records are not immediately sent to a central audit record storage ... (Manual) | the benchmark gives no command |
 | 1.75 | AZLX-23-002020 Amazon Linux 2023 must use a separate file system for the system audit data path. (Automated) | the benchmark gives no command |
 | 1.76 | AZLX-23-002025 Amazon Linux 2023 must label all off-loaded audit logs before sending them to the central log server. (Automated) | the benchmark gives no command |
 | 1.77 | AZLX-23-002030 Amazon Linux 2023 must take appropriate action when the internal event queue is full. (Automated) | the benchmark gives no command |
@@ -149,7 +149,7 @@ Each script holds only its own level.
 | 1.159 | AZLX-23-002445 Amazon Linux 2023 must enable the SELinux targeted policy. (Automated) | the benchmark gives no command |
 | 1.160 | AZLX-23-002450 Amazon Linux 2023 must use a Linux Security Module configured to enforce limits on system services. (Automated) | the benchmark gives no command |
 | 1.161 | AZLX-23-002455 Amazon Linux 2023 must automatically lock an account when three unsuccessful logon attempts occur. (Automated) | the benchmark gives no command |
-| 1.165 | AZLX-23-002475 Amazon Linux 2023 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management Category Assurance List (PPSM CAL) and vulnerability assessments. (Manual) | the benchmark gives no command |
+| 1.165 | AZLX-23-002475 Amazon Linux 2023 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management Category Assurance ... (Manual) | the benchmark gives no command |
 | 1.166 | AZLX-23-002480 Amazon Linux 2023 must insure all interactive users have a primary group that exists. (Automated) | the benchmark gives no command |
 | 1.167 | AZLX-23-002485 Amazon Linux 2023 must ensure all interactive users have unique User IDs (UIDs). (Automated) | the benchmark gives no command |
 | 1.168 | AZLX-23-002489 Amazon Linux 2023 must ensure the password complexity module is enabled in the password-auth file. (Automated) | the benchmark gives no command |

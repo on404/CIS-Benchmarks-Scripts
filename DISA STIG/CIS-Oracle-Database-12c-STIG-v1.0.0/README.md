@@ -82,7 +82,7 @@ Each script holds only its own level.
 | 1.27 | O121-BP-024200 Use of the DBMS installation account must be logged. (Manual) | the benchmark gives no command |
 | 1.28 | O121-BP-024750 Oracle database products must be a version supported by the vendor. (Manual) | the benchmark gives no command |
 | 1.29 | O121-BP-025100 The DBMS data files, transaction logs and audit files must be stored in dedicated directories or disk partitions separate from software or other application files. (Manual) | the benchmark gives no command |
-| 1.30 | O121-BP-025101 The directory assigned to the AUDIT_FILE_DEST parameter must be protected from unauthorized access and must be stored in a dedicated directory or disk partition separate from software or other application files. (Manual) | the benchmark gives no command |
+| 1.30 | O121-BP-025101 The directory assigned to the AUDIT_FILE_DEST parameter must be protected from unauthorized access and must be stored in a dedicated directory or disk partition separate from software or other ... (Manual) | the benchmark gives no command |
 | 1.31 | O121-BP-025400 Access to DBMS software files and directories must not be granted to unauthorized users. (Manual) | the benchmark gives no command |
 | 1.32 | O121-BP-025500 Replication accounts must not be granted DBA privileges. (Manual) | the benchmark gives no command |
 | 1.33 | O121-BP-025600 Network access to the DBMS must be restricted to authorized personnel. (Manual) | the benchmark gives no command |
@@ -95,14 +95,14 @@ Each script holds only its own level.
 | 1.40 | O121-C1-004500 DBA OS accounts must be granted only those host system privileges necessary for the administration of the DBMS. (Manual) | the benchmark gives no command |
 | 1.42 | O121-C1-015000 DBMS default accounts must be assigned custom passwords. (Manual) | the benchmark gives no command |
 | 1.43 | O121-C1-015400 The DBMS, when using PKI-based authentication, must enforce authorized access to the corresponding private key. (Manual) | the benchmark gives no command |
-| 1.44 | O121-C1-019700 The DBMS must employ cryptographic mechanisms preventing the unauthorized disclosure of information during transmission unless the transmitted data is otherwise protected by alternative physical measures. (Manual) | the benchmark gives no command |
+| 1.44 | O121-C1-019700 The DBMS must employ cryptographic mechanisms preventing the unauthorized disclosure of information during transmission unless the transmitted data is otherwise protected by alternative physical ... (Manual) | the benchmark gives no command |
 | 1.45 | O121-C2-000100 The DBMS must limit the number of concurrent sessions for each system account to an organization-defined number of sessions. (Manual) | the benchmark gives no command |
 | 1.46 | O121-C2-001700 The DBMS must support the disabling of network protocols deemed by the organization to be nonsecure. (Manual) | the benchmark gives no command |
 | 1.47 | O121-C2-001800 The system must employ automated mechanisms for supporting Oracle user account management. (Manual) | the benchmark gives no command |
 | 1.48 | O121-C2-001900 The DBMS must provide a mechanism to automatically identify accounts designated as temporary or emergency accounts. (Manual) | the benchmark gives no command |
 | 1.49 | O121-C2-002000 The DBMS must provide a mechanism to automatically remove or disable temporary user accounts after 72 hours. (Manual) | the benchmark gives no command |
 | 1.50 | O121-C2-002700 The DBMS must enforce approved authorizations for logical access to the system in accordance with applicable policy. (Manual) | the benchmark gives no command |
-| 1.51 | O121-C2-003000 The DBMS must enforce Discretionary Access Control (DAC) policy allowing users to specify and control sharing by named individuals, groups of individuals, or by both, limiting propagation of access rights and including or excluding access to the granularity of a single user. (Manual) | the benchmark gives no command |
+| 1.51 | O121-C2-003000 The DBMS must enforce Discretionary Access Control (DAC) policy allowing users to specify and control sharing by named individuals, groups of individuals, or by both, limiting propagation of access ... (Manual) | the benchmark gives no command |
 | 1.52 | O121-C2-003600 A single database connection configuration file must not be used to configure all database clients. (Manual) | the benchmark gives no command |
 | 1.53 | O121-C2-003700 The DBMS must be protected from unauthorized access by developers. (Manual) | the benchmark gives no command |
 | 1.54 | O121-C2-003800 The DBMS must be protected from unauthorized access by developers on shared production/development host systems. (Manual) | the benchmark gives no command |
@@ -124,7 +124,7 @@ Each script holds only its own level.
 | 1.70 | O121-C2-007800 The DBMS must produce audit records containing sufficient information to establish the outcome (success or failure) of the events. (Manual) | the benchmark gives no command |
 | 1.71 | O121-C2-007900 The DBMS must produce audit records containing sufficient information to establish the identity of any user/subject or process associated with the event. (Manual) | the benchmark gives no command |
 | 1.72 | O121-C2-008000 The DBMS must include organization-defined additional, more detailed information in the audit records for audit events identified by type, location, or subject. (Manual) | the benchmark gives no command |
-| 1.73 | O121-C2-008200 The DBMS itself, or the logging or alerting mechanism the application utilizes, must provide a warning when allocated audit record storage volume reaches an organization-defined percentage of maximum audit record storage capacity. (Manual) | the benchmark gives no command |
+| 1.73 | O121-C2-008200 The DBMS itself, or the logging or alerting mechanism the application utilizes, must provide a warning when allocated audit record storage volume reaches an organization-defined percentage of maximum ... (Manual) | the benchmark gives no command |
 | 1.74 | O121-C2-008300 The system must provide a real-time alert when organization-defined audit failure events occur. (Manual) | the benchmark gives no command |
 | 1.75 | O121-C2-009300 The system must protect audit information from any type of unauthorized access. (Manual) | the benchmark gives no command |
 | 1.76 | O121-C2-009400 The system must protect audit information from unauthorized modification. (Manual) | the benchmark gives no command |
@@ -159,7 +159,7 @@ Each script holds only its own level.
 | 1.107 | O121-C2-015501 Oracle Database must map the PKI-authenticated identity to an associated user account. (Manual) | the benchmark gives no command |
 | 1.108 | O121-C2-015700 The DBMS must use NIST-validated FIPS 140-2 or 140-3 compliant cryptography for authentication mechanisms. (Manual) | the benchmark gives no command |
 | 1.109 | O121-C2-016500 The DBMS must terminate the network connection associated with a communications session at the end of the session or 15 minutes of inactivity. (Manual) | the benchmark gives no command |
-| 1.110 | O121-C2-016600 The DBMS must implement required cryptographic protections using cryptographic modules complying with applicable federal laws, Executive Orders, directives, policies, regulations, standards, and guidance. (Manual) | the benchmark gives no command |
+| 1.110 | O121-C2-016600 The DBMS must implement required cryptographic protections using cryptographic modules complying with applicable federal laws, Executive Orders, directives, policies, regulations, standards, and ... (Manual) | the benchmark gives no command |
 | 1.111 | O121-C2-016700 Database data files containing sensitive information must be encrypted. (Manual) | the benchmark gives no command |
 | 1.112 | O121-C2-017600 The DBMS must terminate user sessions upon user logoff or any other organization or policy-defined session termination events, such as idle time limit exceeded. (Manual) | the benchmark gives no command |
 | 1.114 | O121-C2-018300 The DBMS must take needed steps to protect data at rest and ensure confidentiality and integrity of application data. (Manual) | the benchmark gives no command |
@@ -169,7 +169,7 @@ Each script holds only its own level.
 | 1.118 | O121-C2-019100 The DBMS must protect against or limit the effects of organization-defined types of Denial of Service (DoS) attacks. (Manual) | the benchmark gives no command |
 | 1.119 | O121-C2-019500 The DBMS must check the validity of data inputs. (Manual) | the benchmark gives no command |
 | 1.120 | O121-C2-019600 The system must verify there have not been unauthorized changes to the DBMS software and information. (Manual) | the benchmark gives no command |
-| 1.121 | O121-C2-019900 The DBMS must only generate error messages that provide information necessary for corrective actions without revealing organization-defined sensitive or potentially harmful information in error logs and administrative messages that could be exploited. (Manual) | the benchmark gives no command |
+| 1.121 | O121-C2-019900 The DBMS must only generate error messages that provide information necessary for corrective actions without revealing organization-defined sensitive or potentially harmful information in error logs ... (Manual) | the benchmark gives no command |
 | 1.122 | O121-C2-020000 The DBMS must restrict error messages so only authorized personnel may view them. (Manual) | the benchmark gives no command |
 | 1.123 | O121-N1-015601 Applications must obscure feedback of authentication information during the authentication process to protect the information from possible exploitation/use by unauthorized individuals. (Manual) | the benchmark gives no command |
 | 1.124 | O121-N1-015602 When using command-line tools such as Oracle SQL*Plus, which can accept a plain-text password, users must use an alternative logon method that does not expose the password. (Manual) | the benchmark gives no command |
@@ -178,7 +178,7 @@ Each script holds only its own level.
 | 1.127 | O121-OS-010700 Database software, applications, and configuration files must be monitored to discover unauthorized changes. (Manual) | the benchmark gives no command |
 | 1.128 | O121-OS-010710 Logic modules within the database (to include packages, procedures, functions and triggers) must be monitored to discover unauthorized changes. (Manual) | the benchmark gives no command |
 | 1.129 | O121-OS-011200 The OS must limit privileges to change the DBMS software resident within software libraries (including privileged programs). (Manual) | the benchmark gives no command |
-| 1.130 | O121-P2-008100 Oracle Database must off-load audit data to a separate log management facility; this must be continuous and in near-real-time for systems with a network connection to the storage facility, and weekly or more often for stand-alone systems. (Manual) | the benchmark gives no command |
+| 1.130 | O121-P2-008100 Oracle Database must off-load audit data to a separate log management facility (Manual) | the benchmark gives no command |
 | 1.131 | O121-P2-010800 The DBMS software installation account must be restricted to authorized users. (Manual) | the benchmark gives no command |
 | 1.132 | O121-P2-010900 Database software directories, including DBMS configuration files, must be stored in dedicated directories, or DASD pools, separate from the host OS and other applications. (Manual) | the benchmark gives no command |
 | 1.133 | O121-P2-012800 The DBMS must uniquely identify and authenticate organizational users (or processes acting on behalf of organizational users). (Manual) | the benchmark gives no command |

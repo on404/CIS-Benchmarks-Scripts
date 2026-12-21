@@ -192,7 +192,7 @@ algorithms.
 switch(config)management ssh
 switch(config-mgmt-ssh)#fips restrictions
 
-## 1.10 ARST-ND-000490 The Arista network device must terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after 10 minutes of inactivity except to fulfill documented and validated mission requirements. (Manual)
+## 1.10 ARST-ND-000490 The Arista network device must terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after 10 minutes of ... (Manual)
 
 Level: CAT I
 

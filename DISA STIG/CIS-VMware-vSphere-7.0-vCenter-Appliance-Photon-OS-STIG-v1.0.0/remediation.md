@@ -1628,7 +1628,7 @@ At the command line, run the following command:
 # systemctl restart sshd.service
 ```
 
-## 1.112 PHTN-30-000240 The Photon operating system must implement NIST FIPS-validated cryptography for the following: to provision digital signatures, generate cryptographic hashes, and protect unclassified information requiring confidentiality and cryptographic protection in accordance with applicable federal laws, Executive Orders, directives, policies, regulations, and standards. (Manual)
+## 1.112 PHTN-30-000240 The Photon operating system must implement NIST FIPS-validated cryptography for the following (Manual)
 
 Level: CAT II
 

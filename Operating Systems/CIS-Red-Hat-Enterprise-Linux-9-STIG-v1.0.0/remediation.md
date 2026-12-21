@@ -1929,7 +1929,7 @@ FirewallBackend=nftables
 Establish rate-limiting rules based on organization-defined types of DoS attacks on
 impacted network interfaces.
 
-## 1.166 RHEL-09-251035 RHEL 9 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List (CAL) and vulnerability assessments. (Manual)
+## 1.166 RHEL-09-251035 RHEL 9 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List ... (Manual)
 
 Level: CAT II
 
@@ -2526,7 +2526,7 @@ The openssh-server package can be installed with the following command:
 $ sudo dnf install openssh-server
 ```
 
-## 1.204 RHEL-09-255015 All RHEL 9 networked systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for transmission. (Automated)
+## 1.204 RHEL-09-255015 All RHEL 9 networked systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for ... (Automated)
 
 Level: CAT II
 
@@ -2669,7 +2669,7 @@ Reinstall OpenSSH client package contents with the following command:
 $ sudo dnf -y reinstall openssh
 ```
 
-## 1.214 RHEL-09-255064 The RHEL 9 SSH client must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client connections. (Manual)
+## 1.214 RHEL-09-255064 The RHEL 9 SSH client must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client ... (Manual)
 
 Level: CAT II
 
@@ -2691,7 +2691,7 @@ Setting system policy to FIPS
 Note: Systemwide crypto policies are applied on application startup. It is recommended
 to restart the system for the change of policies to fully take place.
 
-## 1.215 RHEL-09-255065 The RHEL 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Manual)
+## 1.215 RHEL-09-255065 The RHEL 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server ... (Manual)
 
 Level: CAT II
 
@@ -2713,7 +2713,7 @@ Setting system policy to FIPS
 Note: Systemwide crypto policies are applied on application startup. It is recommended
 to restart the system for the change of policies to fully take place.
 
-## 1.216 RHEL-09-255070 The RHEL 9 SSH client must be configured to use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client connections. (Manual)
+## 1.216 RHEL-09-255070 The RHEL 9 SSH client must be configured to use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of ... (Manual)
 
 Level: CAT II
 
@@ -2734,7 +2734,7 @@ Setting system policy to FIPS
 Note: Systemwide crypto policies are applied on application startup. It is recommended
 to restart the system for the change of policies to fully take place.
 
-## 1.217 RHEL-09-255075 The RHEL 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Manual)
+## 1.217 RHEL-09-255075 The RHEL 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server ... (Manual)
 
 Level: CAT II
 
@@ -6443,7 +6443,7 @@ Setting system policy to FIPS
 Note: Systemwide crypto policies are applied on application startup. It is recommended
 to restart the system for the change of policies to fully take place.
 
-## 1.451 RHEL-09-672025 RHEL 9 must use mechanisms meeting the requirements of applicable federal laws, executive orders, directives, policies, regulations, standards, and guidance for authentication to a cryptographic module. (Manual)
+## 1.451 RHEL-09-672025 RHEL 9 must use mechanisms meeting the requirements of applicable federal laws, executive orders, directives, policies, regulations, standards, and guidance for authentication to a cryptographic ... (Manual)
 
 Level: CAT II
 

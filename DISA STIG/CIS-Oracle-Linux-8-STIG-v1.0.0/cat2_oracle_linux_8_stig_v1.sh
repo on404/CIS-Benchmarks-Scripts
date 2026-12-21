@@ -327,7 +327,7 @@ sudo /usr/sbin/aide --check
 :
 CIS_COMMANDS
 
-setting 1.57 all review 'OL08-00-010360 The OL 8 file integrity tool must notify the system administrator (SA) when changes to the baseline configuration or anomalies in the operation of any security functions are discovered within an organizationally defined frequency. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; a command was rejoined from several lines; it uses a value that you have to set first' <<'CIS_COMMANDS'
+setting 1.57 all review 'OL08-00-010360 The OL 8 file integrity tool must notify the system administrator (SA) when changes to the baseline configuration or anomalies in the operation of any security functions are discovered within an ... (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; a command was rejoined from several lines; it uses a value that you have to set first' <<'CIS_COMMANDS'
 set -e
 sudo more /etc/cron.d/aide
 #!/bin/bash
@@ -606,7 +606,7 @@ sudo systemctl restart sssd.service
 :
 CIS_COMMANDS
 
-setting 1.148 all review 'OL08-00-020022 OL 8 systems below version 8.2 must include root when automatically locking an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+setting 1.148 all review 'OL08-00-020022 OL 8 systems below version 8.2 must include root when automatically locking an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a ... (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
 set -e
 sudo systemctl restart sssd.service
 :

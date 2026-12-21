@@ -654,7 +654,7 @@
     {
       "Number": "1.60",
       "Level": "CAT II",
-      "Title": "OL07-00-010492 Oracle Linux operating systems version 7.2 or newer booted with United Extensible Firmware Interface (UEFI) must have a unique name for the grub superusers account when booting into single-user mode and maintenance. (Manual)",
+      "Title": "OL07-00-010492 Oracle Linux operating systems version 7.2 or newer booted with United Extensible Firmware Interface (UEFI) must have a unique name for the grub superusers account when booting into single-user mode ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Oracle Linux operating systems version 7.2 or newer booted with United Extensible\nFirmware Interface (UEFI) must have a unique name for the grub superusers account\nwhen booting into single-user mode and maintenance.\nGROUP ID: V-244556\nRULE ID: SV-244556r958472",
       "Rationale": "If the system does not require valid authentication before it boots into single-user or\nmaintenance mode, anyone who invokes single-user or maintenance mode is granted\nprivileged access to all files on the system. GRUB 2 is the default boot loader for Oracle\nLinux 7 and is designed to require a password to boot into single-user mode or make\nmodifications to the boot menu. The GRUB 2 superuser account is an account of last\nresort. Establishing a unique username for this account hardens the boot loader against\nbrute force attacks. Due to the nature of the superuser account database being distinct\nfrom the OS account database, this allows the use of a username that is not among\nthose within the OS account database. Examples of non-unique superusers names are\nroot, superuser, unlock, etc.",
@@ -786,7 +786,7 @@
     {
       "Number": "1.72",
       "Level": "CAT I",
-      "Title": "OL07-00-020050 The Oracle Linux operating system must prevent the installation of software, patches, service packs, device drivers, or operating system components from a repository without verification they have been digitally signed using a certificate that is issued by a Certificate Authority (CA) that is recognized and approved by the organization. (Manual)",
+      "Title": "OL07-00-020050 The Oracle Linux operating system must prevent the installation of software, patches, service packs, device drivers, or operating system components from a repository without verification they have ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Oracle Linux operating system must prevent the installation of software, patches,\nservice packs, device drivers, or operating system components from a repository\nwithout verification they have been digitally signed using a certificate that is issued by a\nCertificate Authority (CA) that is recognized and approved by the organization.\nGROUP ID: V-221710\nRULE ID: SV-221710r1015187",
       "Rationale": "Changes to any software components can have significant effects on the overall\nsecurity of the operating system. This requirement ensures the software has not been\ntampered with and that it has been provided by a trusted vendor.\nAccordingly, patches, service packs, device drivers, or operating system components\nmust be signed with a certificate recognized and approved by the organization.\nVerifying the authenticity of the software prior to installation validates the integrity of the\npatch or upgrade received from a vendor. This verifies the software has not been\ntampered with and that it has been provided by a trusted vendor. Self-signed certificates\nare disallowed by this requirement. The operating system should not have to verify the\nsoftware again. This requirement does not mandate DoD certificates for this purpose;\nhowever, the certificate used to verify the software must be from an approved CA.",
@@ -797,7 +797,7 @@
     {
       "Number": "1.73",
       "Level": "CAT I",
-      "Title": "OL07-00-020060 The Oracle Linux operating system must prevent the installation of software, patches, service packs, device drivers, or operating system components of local packages without verification they have been digitally signed using a certificate that is issued by a Certificate Authority (CA) that is recognized and approved by the organization. (Manual)",
+      "Title": "OL07-00-020060 The Oracle Linux operating system must prevent the installation of software, patches, service packs, device drivers, or operating system components of local packages without verification they have ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Oracle Linux operating system must prevent the installation of software, patches,\nservice packs, device drivers, or operating system components of local packages\nwithout verification they have been digitally signed using a certificate that is issued by a\nCertificate Authority (CA) that is recognized and approved by the organization.\nGROUP ID: V-221711\nRULE ID: SV-221711r1015188",
       "Rationale": "Changes to any software components can have significant effects on the overall\nsecurity of the operating system. This requirement ensures the software has not been\ntampered with and that it has been provided by a trusted vendor.\nAccordingly, patches, service packs, device drivers, or operating system components\nmust be signed with a certificate recognized and approved by the organization.\nVerifying the authenticity of the software prior to installation validates the integrity of the\npatch or upgrade received from a vendor. This verifies the software has not been\ntampered with and that it has been provided by a trusted vendor. Self-signed certificates\nare disallowed by this requirement. The operating system should not have to verify the\nsoftware again. This requirement does not mandate DoD certificates for this purpose;\nhowever, the certificate used to verify the software must be from an approved CA.",
@@ -1061,7 +1061,7 @@
     {
       "Number": "1.97",
       "Level": "CAT II",
-      "Title": "OL07-00-020670 The Oracle Linux operating system must be configured so that all files and directories contained in local interactive user home directories are group-owned by a group of which the home directory owner is a member. (Manual)",
+      "Title": "OL07-00-020670 The Oracle Linux operating system must be configured so that all files and directories contained in local interactive user home directories are group-owned by a group of which the home directory ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Oracle Linux operating system must be configured so that all files and directories\ncontained in local interactive user home directories are group-owned by a group of\nwhich the home directory owner is a member.\nGROUP ID: V-221733\nRULE ID: SV-221733r991589",
       "Rationale": "If a local interactive user's files are group-owned by a group of which the user is not a\nmember, unintended users may be able to access them.",
@@ -1325,7 +1325,7 @@
     {
       "Number": "1.121",
       "Level": "CAT I",
-      "Title": "OL07-00-021350 The Oracle Linux operating system must implement NIST FIPS-validated cryptography for the following: to provision digital signatures, to generate cryptographic hashes, and to protect data requiring data-at-rest protections in accordance with applicable federal laws, Executive Orders, directives, policies, regulations, and standards. (Manual)",
+      "Title": "OL07-00-021350 The Oracle Linux operating system must implement NIST FIPS-validated cryptography for the following (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Oracle Linux operating system must implement NIST FIPS-validated cryptography\nfor the following: to provision digital signatures, to generate cryptographic hashes, and\nto protect data requiring data-at-rest protections in accordance with applicable federal\nlaws, Executive Orders, directives, policies, regulations, and standards.\nGROUP ID: V-221758\nRULE ID: SV-221758r958408",
       "Rationale": "Use of weak or untested encryption algorithms undermines the purposes of using\nencryption to protect data. The operating system must implement cryptographic\nmodules that adhere to the higher standards approved by the federal government to\nensure they have been tested and validated.\nSatisfies: SRG-OS-000033-GPOS-00014, SRG-OS-000185-GPOS-00079, SRG-OS-\n000396-GPOS-00176, SRG-OS-000405-GPOS-00184, SRG-OS-000478-GPOS-00223",
@@ -1391,7 +1391,7 @@
     {
       "Number": "1.127",
       "Level": "CAT II",
-      "Title": "OL07-00-030000 The Oracle Linux operating system must be configured so that auditing is configured to produce records containing information to establish what type of events occurred, where the events occurred, the source of the events, and the outcome of the events. These audit records must also identify individual identities of group account users. (Manual)",
+      "Title": "OL07-00-030000 The Oracle Linux operating system must be configured so that auditing is configured to produce records containing information to establish what type of events occurred, where the events occurred, the ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Oracle Linux operating system must be configured so that auditing is configured to\nproduce records containing information to establish what type of events occurred, where\nthe events occurred, the source of the events, and the outcome of the events. These\naudit records must also identify individual identities of group account users.\nGROUP ID: V-221764\nRULE ID: SV-221764r1015189",
       "Rationale": "Without establishing what type of events occurred, it would be difficult to establish,\ncorrelate, and investigate the events leading up to an outage or attack.\nAudit record content that may be necessary to satisfy this requirement includes, for\nexample, time stamps, source and destination addresses, user/process identifiers,\nevent descriptions, success/fail indications, filenames involved, and access control or\nflow control rules invoked.\nAssociating event types with detected events in the operating system audit logs\nprovides a means of investigating an attack; recognizing resource utilization or capacity\nthresholds, or identifying an improperly configured operating system.\nSatisfies: SRG-OS-000038-GPOS-00016, SRG-OS-000039-GPOS-00017, SRG-OS-\n000042-GPOS-00021, SRG-OS-000254-GPOS-00095, SRG-OS-000365-GPOS-00152,\nSRG-OS-000255-GPOS-00096",
@@ -1402,7 +1402,7 @@
     {
       "Number": "1.128",
       "Level": "CAT II",
-      "Title": "OL07-00-030010 The Oracle Linux operating system must shut down upon audit processing failure, unless availability is an overriding concern. If availability is a concern, the system must alert the designated staff (System Administrator [SA] and Information System Security Officer [ISSO] at a minimum) in the event of an audit processing failure. (Manual)",
+      "Title": "OL07-00-030010 The Oracle Linux operating system must shut down upon audit processing failure, unless availability is an overriding concern (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Oracle Linux operating system must shut down upon audit processing failure,\nunless availability is an overriding concern. If availability is a concern, the system must\nalert the designated staff (System Administrator [SA] and Information System Security\nOfficer [ISSO] at a minimum) in the event of an audit processing failure.\nGROUP ID: V-221765\nRULE ID: SV-221765r958424",
       "Rationale": "It is critical for the appropriate personnel to be aware if a system is at risk of failing to\nprocess audit logs as required. Without this notification, the security personnel may be\nunaware of an impending failure of the audit capability, and system operation may be\nadversely affected.\nAudit processing failures include software/hardware errors, failures in the audit\ncapturing mechanisms, and audit storage capacity being reached or exceeded.\nThis requirement applies to each audit data storage repository (i.e., distinct information\nsystem component where audit records are stored), the centralized audit storage\ncapacity of organizations (i.e., all audit data storage repositories combined), or both.\nSatisfies: SRG-OS-000046-GPOS-00022, SRG-OS-000047-GPOS-00023",
@@ -1490,7 +1490,7 @@
     {
       "Number": "1.136",
       "Level": "CAT II",
-      "Title": "OL07-00-030330 The Oracle Linux operating system must initiate an action to notify the System Administrator (SA) and Information System Security Officer (ISSO), at a minimum, when allocated audit record storage volume reaches 75 percent of the repository maximum audit record storage capacity. (Manual)",
+      "Title": "OL07-00-030330 The Oracle Linux operating system must initiate an action to notify the System Administrator (SA) and Information System Security Officer (ISSO), at a minimum, when allocated audit record storage ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Oracle Linux operating system must initiate an action to notify the System\nAdministrator (SA) and Information System Security Officer (ISSO), at a minimum, when\nallocated audit record storage volume reaches 75 percent of the repository maximum\naudit record storage capacity.\nGROUP ID: V-221774\nRULE ID: SV-221774r971542",
       "Rationale": "If security personnel are not notified immediately when storage volume reaches 75\npercent utilization, they are unable to plan for audit record storage capacity expansion.",
@@ -1501,7 +1501,7 @@
     {
       "Number": "1.137",
       "Level": "CAT II",
-      "Title": "OL07-00-030340 The Oracle Linux operating system must immediately notify the System Administrator (SA) and Information System Security Officer (ISSO) (at a minimum) via email when the threshold for the repository maximum audit record storage capacity is reached. (Manual)",
+      "Title": "OL07-00-030340 The Oracle Linux operating system must immediately notify the System Administrator (SA) and Information System Security Officer (ISSO) (at a minimum) via email when the threshold for the repository ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Oracle Linux operating system must immediately notify the System Administrator\n(SA) and Information System Security Officer (ISSO) (at a minimum) via email when the\nthreshold for the repository maximum audit record storage capacity is reached.\nGROUP ID: V-221775\nRULE ID: SV-221775r971542",
       "Rationale": "If security personnel are not notified immediately when the threshold for the repository\nmaximum audit record storage capacity is reached, they are unable to expand the audit\nrecord storage capacity before records are lost.",
@@ -1512,7 +1512,7 @@
     {
       "Number": "1.138",
       "Level": "CAT II",
-      "Title": "OL07-00-030350 The Oracle Linux operating system must immediately notify the System Administrator (SA) and Information System Security Officer (ISSO) (at a minimum) when the threshold for the repository maximum audit record storage capacity is reached. (Manual)",
+      "Title": "OL07-00-030350 The Oracle Linux operating system must immediately notify the System Administrator (SA) and Information System Security Officer (ISSO) (at a minimum) when the threshold for the repository maximum ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Oracle Linux operating system must immediately notify the System Administrator\n(SA) and Information System Security Officer (ISSO) (at a minimum) when the threshold\nfor the repository maximum audit record storage capacity is reached.\nGROUP ID: V-221776\nRULE ID: SV-221776r971542",
       "Rationale": "If security personnel are not notified immediately when the threshold for the repository\nmaximum audit record storage capacity is reached, they are unable to expand the audit\nrecord storage capacity before records are lost.",
@@ -1996,7 +1996,7 @@
     {
       "Number": "1.182",
       "Level": "CAT II",
-      "Title": "OL07-00-040100 The Oracle Linux operating system must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management Component Local Service Assessment (PPSM CLSA) and vulnerability assessments. (Manual)",
+      "Title": "OL07-00-040100 The Oracle Linux operating system must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Oracle Linux operating system must be configured to prohibit or restrict the use of\nfunctions, ports, protocols, and/or services, as defined in the Ports, Protocols, and\nServices Management Component Local Service Assessment (PPSM CLSA) and\nvulnerability assessments.\nGROUP ID: V-221839\nRULE ID: SV-221839r958480",
       "Rationale": "In order to prevent unauthorized connection of devices, unauthorized transfer of\ninformation, or unauthorized tunneling (i.e., embedding of data types within data types),\norganizations must disable or restrict unused or unnecessary physical and logical\nports/protocols on information systems.\nOperating systems are capable of providing a wide variety of functions and services.\nSome of the functions and services provided by default may not be necessary to\nsupport essential organizational operations. Additionally, it is sometimes convenient to\nprovide multiple services from a single component (e.g., VPN and IPS); however, doing\nso increases risk over limiting the services provided by any one component.\nTo support the requirements and principles of least functionality, the operating system\nmust support the organizational requirements, providing only essential capabilities and\nlimiting the use of ports, protocols, and/or services to only those required, authorized,\nand approved to conduct official business or to address authorized quality of life issues.\nSatisfies: SRG-OS-000096-GPOS-00050, SRG-OS-000297-GPOS-00115",
@@ -2018,7 +2018,7 @@
     {
       "Number": "1.184",
       "Level": "CAT II",
-      "Title": "OL07-00-040160 The Oracle Linux operating system must be configured so that all network connections associated with a communication session are terminated at the end of the session or after 15 minutes of inactivity from the user at a command prompt, except to fulfill documented and validated mission requirements. (Manual)",
+      "Title": "OL07-00-040160 The Oracle Linux operating system must be configured so that all network connections associated with a communication session are terminated at the end of the session or after 15 minutes of inactivity ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Oracle Linux operating system must be configured so that all network connections\nassociated with a communication session are terminated at the end of the session or\nafter 15 minutes of inactivity from the user at a command prompt, except to fulfill\ndocumented and validated mission requirements.\nGROUP ID: V-221841\nRULE ID: SV-221841r1014784",
       "Rationale": "Terminating an idle session within a short time period reduces the window of\nopportunity for unauthorized personnel to take control of a management session\nenabled on the console or console port that has been left unattended. In addition,\nquickly terminating an idle session will also free up resources committed by the\nmanaged network element.\nTerminating network connections associated with communications sessions includes,\nfor example, de-allocating associated TCP/IP address/port pairs at the operating system\nlevel and de-allocating networking assignments at the application level if multiple\napplication sessions are using a single operating system-level network connection. This\ndoes not mean that the operating system terminates all sessions or network access; it\nonly ends the inactive session and releases the resources associated with that session.",
@@ -2095,7 +2095,7 @@
     {
       "Number": "1.191",
       "Level": "CAT II",
-      "Title": "OL07-00-040310 The Oracle Linux operating system must be configured so that all networked systems use SSH for confidentiality and integrity of transmitted and received information as well as information during preparation for transmission. (Manual)",
+      "Title": "OL07-00-040310 The Oracle Linux operating system must be configured so that all networked systems use SSH for confidentiality and integrity of transmitted and received information as well as information during ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Oracle Linux operating system must be configured so that all networked systems\nuse SSH for confidentiality and integrity of transmitted and received information as well\nas information during preparation for transmission.\nGROUP ID: V-221848\nRULE ID: SV-221848r958908",
       "Rationale": "Without protection of the transmitted information, confidentiality and integrity may be\ncompromised because unprotected communications can be intercepted and either read\nor altered.\nThis requirement applies to both internal and external networks and all types of\ninformation system components from which information can be transmitted (e.g.,\nservers, mobile devices, notebook computers, printers, copiers, scanners, and facsimile\nmachines). Communication paths outside the physical protection of a controlled\nboundary are exposed to the possibility of interception and modification.\nProtecting the confidentiality and integrity of organizational information can be\naccomplished by physical means (e.g., employing physical distribution systems) or by\nlogical means (e.g., employing cryptographic techniques). If physical means of\nprotection are employed, then logical means (cryptography) do not have to be\nemployed, and vice versa.\nSatisfies: SRG-OS-000423-GPOS-00187, SRG-OS-000424-GPOS-00188, SRG-OS-\n000425-GPOS-00189, SRG-OS-000426-GPOS-00190",
@@ -2282,7 +2282,7 @@
     {
       "Number": "1.208",
       "Level": "CAT II",
-      "Title": "OL07-00-040500 The Oracle Linux operating system must, for networked systems, synchronize clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers, a time server designated for the appropriate DoD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Manual)",
+      "Title": "OL07-00-040500 The Oracle Linux operating system must, for networked systems, synchronize clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers, a ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Oracle Linux operating system must, for networked systems, synchronize clocks\nwith a server that is synchronized to one of the redundant United States Naval\nObservatory (USNO) time servers, a time server designated for the appropriate DoD\nnetwork (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS).\nGROUP ID: V-221866\nRULE ID: SV-221866r1038944",
       "Rationale": "Inaccurate time stamps make it more difficult to correlate events and can lead to an\ninaccurate analysis. Determining the correct time a particular event occurred on a\nsystem is critical when conducting forensic analysis and investigating system events.\nSources outside the configured acceptable allowance (drift) may be inaccurate.\nSynchronizing internal information system clocks provides uniformity of time stamps for\ninformation systems with multiple system clocks and systems connected over a\nnetwork.\nOrganizations should consider endpoints that may not have regular access to the\nauthoritative time server (e.g., mobile, teleworking, and tactical endpoints).\nSatisfies: SRG-OS-000355-GPOS-00143, SRG-OS-000356-GPOS-00144",
@@ -2293,7 +2293,7 @@
     {
       "Number": "1.209",
       "Level": "CAT II",
-      "Title": "OL07-00-040510 The Oracle Linux operating system must protect against or limit the effects of Denial of Service (DoS) attacks by validating the operating system is implementing rate-limiting measures on impacted network interfaces. (Manual)",
+      "Title": "OL07-00-040510 The Oracle Linux operating system must protect against or limit the effects of Denial of Service (DoS) attacks by validating the operating system is implementing rate-limiting measures on impacted ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Oracle Linux operating system must protect against or limit the effects of Denial of\nService (DoS) attacks by validating the operating system is implementing rate-limiting\nmeasures on impacted network interfaces.\nGROUP ID: V-221867\nRULE ID: SV-221867r958902",
       "Rationale": "DoS is a condition when a resource is not available for legitimate users. When this\noccurs, the organization either cannot accomplish its mission or must operate at\ndegraded capacity.\nThis requirement addresses the configuration of the operating system to mitigate the\nimpact of DoS attacks that have occurred or are ongoing on system availability. For\neach system, known and potential DoS attacks must be identified and solutions for each\ntype implemented. A variety of technologies exists to limit or, in some cases, eliminate\nthe effects of DoS attacks (e.g., limiting processes or establishing memory partitions).\nEmploying increased capacity and bandwidth, combined with service redundancy, may\nreduce the susceptibility to some DoS attacks.",

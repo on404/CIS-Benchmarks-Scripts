@@ -83,7 +83,7 @@ Configure the syslog trigger.
 Triggers.
 3. Under "User Operations", check "Include user operations".
 
-## 1.7 FORE-NM-000060 Forescout must retain the Standard Mandatory DOD Notice and Consent Banner on the screen until the administrator acknowledges the usage conditions and takes explicit actions to log on for further access. (Manual)
+## 1.7 FORE-NM-000060 Forescout must retain the Standard Mandatory DOD Notice and Consent Banner on the screen until the administrator acknowledges the usage conditions and takes explicit actions to log on for further ... (Manual)
 
 Level: CAT III
 
@@ -235,7 +235,7 @@ Edit \>\> Permissions.
 privileges to make changes have the Least Privilege required permissions.
 5. Delete or disable unauthorized users.
 
-## 1.20 FORE-NM-000220 Forescout must prevent the installation of patches, service packs, plug-ins, or modules without verification the update has been digitally signed using a certificate that is recognized and approved by the organization. (Manual)
+## 1.20 FORE-NM-000220 Forescout must prevent the installation of patches, service packs, plug-ins, or modules without verification the update has been digitally signed using a certificate that is recognized and approved ... (Manual)
 
 Level: CAT III
 
@@ -531,7 +531,7 @@ be enabled, type "Yes" to accept.
 Note: Use of FIPS mode is not mandatory in DoD. However, it is the primary method for
 mitigation of this requirement and ensuring FIPS compliance.
 
-## 1.40 FORE-NM-000440 Forescout must terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after 10 minutes of inactivity except to fulfill documented and validated mission requirements. (Manual)
+## 1.40 FORE-NM-000440 Forescout must terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after 10 minutes of inactivity except to ... (Manual)
 
 Level: CAT I
 

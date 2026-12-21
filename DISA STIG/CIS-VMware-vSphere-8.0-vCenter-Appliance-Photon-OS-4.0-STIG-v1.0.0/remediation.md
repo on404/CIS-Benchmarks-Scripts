@@ -346,7 +346,7 @@ Navigate to and open:
 /etc/passwd
 Configure each user account that has a duplicate UID with a unique UID.
 
-## 1.27 PHTN-40-000059 The Photon operating system must use mechanisms meeting the requirements of applicable federal laws, Executive orders, directives, policies, regulations, standards, and guidance for authentication to a cryptographic module. (Manual)
+## 1.27 PHTN-40-000059 The Photon operating system must use mechanisms meeting the requirements of applicable federal laws, Executive orders, directives, policies, regulations, standards, and guidance for authentication to ... (Manual)
 
 Level: CAT II
 
@@ -624,7 +624,7 @@ Note: An "audit.STIG.rules" file is provided with this guidance for placement in
 Note: An older "audit.STIG.rules" may exist and may reference older "GEN" SRG IDs.
 This file can be removed and replaced as necessary with an updated one.
 
-## 1.51 PHTN-40-000182 The Photon operating system must implement NIST FIPS-validated cryptography for the following: to provision digital signatures, to generate cryptographic hashes, and to protect unclassified information requiring confidentiality and cryptographic protection in accordance with applicable federal laws, Executive Orders, directives, policies, regulations, and standards. (Manual)
+## 1.51 PHTN-40-000182 The Photon operating system must implement NIST FIPS-validated cryptography for the following (Manual)
 
 Level: CAT I
 
@@ -747,7 +747,7 @@ audit
 Note: On vCenter appliances, the equivalent file must be edited under
 "/etc/applmgmt/appliance", if one exists, for the changes to persist after a reboot.
 
-## 1.61 PHTN-40-000195 The Photon operating system must include root when automatically locking an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period. (Manual)
+## 1.61 PHTN-40-000195 The Photon operating system must include root when automatically locking an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a ... (Manual)
 
 Level: CAT II
 

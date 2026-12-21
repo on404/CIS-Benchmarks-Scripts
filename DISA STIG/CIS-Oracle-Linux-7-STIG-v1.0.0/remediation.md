@@ -1143,7 +1143,7 @@ Enter password:
 Confirm password:
 ```
 
-## 1.60 OL07-00-010492 Oracle Linux operating systems version 7.2 or newer booted with United Extensible Firmware Interface (UEFI) must have a unique name for the grub superusers account when booting into single-user mode and maintenance. (Manual)
+## 1.60 OL07-00-010492 Oracle Linux operating systems version 7.2 or newer booted with United Extensible Firmware Interface (UEFI) must have a unique name for the grub superusers account when booting into single-user mode ... (Manual)
 
 Level: CAT II
 
@@ -1386,7 +1386,7 @@ email at the completion of the analysis.
 Note: Per requirement OL07-00-020028, the "mailx" package must be installed on the
 system to enable email functionality.
 
-## 1.72 OL07-00-020050 The Oracle Linux operating system must prevent the installation of software, patches, service packs, device drivers, or operating system components from a repository without verification they have been digitally signed using a certificate that is issued by a Certificate Authority (CA) that is recognized and approved by the organization. (Manual)
+## 1.72 OL07-00-020050 The Oracle Linux operating system must prevent the installation of software, patches, service packs, device drivers, or operating system components from a repository without verification they have ... (Manual)
 
 Level: CAT I
 
@@ -1397,7 +1397,7 @@ prior to install by setting the following option in the "/etc/yum.conf" file:
 gpgcheck=1
 ```
 
-## 1.73 OL07-00-020060 The Oracle Linux operating system must prevent the installation of software, patches, service packs, device drivers, or operating system components of local packages without verification they have been digitally signed using a certificate that is issued by a Certificate Authority (CA) that is recognized and approved by the organization. (Manual)
+## 1.73 OL07-00-020060 The Oracle Linux operating system must prevent the installation of software, patches, service packs, device drivers, or operating system components of local packages without verification they have ... (Manual)
 
 Level: CAT I
 
@@ -1743,7 +1743,7 @@ Note: The example will be for the user smithj, who has a home directory of
 $ sudo chown smithj /home/smithj/<file or directory>
 ```
 
-## 1.97 OL07-00-020670 The Oracle Linux operating system must be configured so that all files and directories contained in local interactive user home directories are group-owned by a group of which the home directory owner is a member. (Manual)
+## 1.97 OL07-00-020670 The Oracle Linux operating system must be configured so that all files and directories contained in local interactive user home directories are group-owned by a group of which the home directory ... (Manual)
 
 Level: CAT II
 
@@ -2002,7 +2002,7 @@ OR
 Edit the "/etc/fstab" file and ensure the "/tmp" directory is defined in the fstab with a
 device and mount point.
 
-## 1.121 OL07-00-021350 The Oracle Linux operating system must implement NIST FIPS-validated cryptography for the following: to provision digital signatures, to generate cryptographic hashes, and to protect data requiring data-at-rest protections in accordance with applicable federal laws, Executive Orders, directives, policies, regulations, and standards. (Manual)
+## 1.121 OL07-00-021350 The Oracle Linux operating system must implement NIST FIPS-validated cryptography for the following (Manual)
 
 Level: CAT I
 
@@ -2131,7 +2131,7 @@ telnet-server package from the system with the following command:
 # yum remove telnet-server
 ```
 
-## 1.127 OL07-00-030000 The Oracle Linux operating system must be configured so that auditing is configured to produce records containing information to establish what type of events occurred, where the events occurred, the source of the events, and the outcome of the events. These audit records must also identify individual identities of group account users. (Manual)
+## 1.127 OL07-00-030000 The Oracle Linux operating system must be configured so that auditing is configured to produce records containing information to establish what type of events occurred, where the events occurred, the ... (Manual)
 
 Level: CAT II
 
@@ -2143,7 +2143,7 @@ Enable the auditd service with the following command:
 # systemctl start auditd.service
 ```
 
-## 1.128 OL07-00-030010 The Oracle Linux operating system must shut down upon audit processing failure, unless availability is an overriding concern. If availability is a concern, the system must alert the designated staff (System Administrator [SA] and Information System Security Officer [ISSO] at a minimum) in the event of an audit processing failure. (Manual)
+## 1.128 OL07-00-030010 The Oracle Linux operating system must shut down upon audit processing failure, unless availability is an overriding concern (Manual)
 
 Level: CAT II
 
@@ -2279,7 +2279,7 @@ set it to "syslog", "single", or "halt".
 network_failure_action = syslog
 ```
 
-## 1.136 OL07-00-030330 The Oracle Linux operating system must initiate an action to notify the System Administrator (SA) and Information System Security Officer (ISSO), at a minimum, when allocated audit record storage volume reaches 75 percent of the repository maximum audit record storage capacity. (Manual)
+## 1.136 OL07-00-030330 The Oracle Linux operating system must initiate an action to notify the System Administrator (SA) and Information System Security Officer (ISSO), at a minimum, when allocated audit record storage ... (Manual)
 
 Level: CAT II
 
@@ -2299,7 +2299,7 @@ Reload the auditd daemon to apply changes made to the "/etc/audit/auditd.conf" f
 $ sudo service auditd restart
 ```
 
-## 1.137 OL07-00-030340 The Oracle Linux operating system must immediately notify the System Administrator (SA) and Information System Security Officer (ISSO) (at a minimum) via email when the threshold for the repository maximum audit record storage capacity is reached. (Manual)
+## 1.137 OL07-00-030340 The Oracle Linux operating system must immediately notify the System Administrator (SA) and Information System Security Officer (ISSO) (at a minimum) via email when the threshold for the repository ... (Manual)
 
 Level: CAT II
 
@@ -2313,7 +2313,7 @@ to "email".
 space_left_action = email
 ```
 
-## 1.138 OL07-00-030350 The Oracle Linux operating system must immediately notify the System Administrator (SA) and Information System Security Officer (ISSO) (at a minimum) when the threshold for the repository maximum audit record storage capacity is reached. (Manual)
+## 1.138 OL07-00-030350 The Oracle Linux operating system must immediately notify the System Administrator (SA) and Information System Security Officer (ISSO) (at a minimum) when the threshold for the repository maximum ... (Manual)
 
 Level: CAT II
 
@@ -2955,7 +2955,7 @@ in /etc/security/limits.d/ :
 * hard maxlogins 10
 ```
 
-## 1.182 OL07-00-040100 The Oracle Linux operating system must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management Component Local Service Assessment (PPSM CLSA) and vulnerability assessments. (Manual)
+## 1.182 OL07-00-040100 The Oracle Linux operating system must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management ... (Manual)
 
 Level: CAT II
 
@@ -2977,7 +2977,7 @@ Ciphers aes256-ctr,aes192-ctr,aes128-ctr
 
 The SSH service must be restarted for changes to take effect.
 
-## 1.184 OL07-00-040160 The Oracle Linux operating system must be configured so that all network connections associated with a communication session are terminated at the end of the session or after 15 minutes of inactivity from the user at a command prompt, except to fulfill documented and validated mission requirements. (Manual)
+## 1.184 OL07-00-040160 The Oracle Linux operating system must be configured so that all network connections associated with a communication session are terminated at the end of the session or after 15 minutes of inactivity ... (Manual)
 
 Level: CAT II
 
@@ -3084,7 +3084,7 @@ Install SSH packages onto the host with the following commands:
 # yum install openssh-server.x86_64
 ```
 
-## 1.191 OL07-00-040310 The Oracle Linux operating system must be configured so that all networked systems use SSH for confidentiality and integrity of transmitted and received information as well as information during preparation for transmission. (Manual)
+## 1.191 OL07-00-040310 The Oracle Linux operating system must be configured so that all networked systems use SSH for confidentiality and integrity of transmitted and received information as well as information during ... (Manual)
 
 Level: CAT II
 
@@ -3333,7 +3333,7 @@ Compression no
 
 The SSH service must be restarted for changes to take effect.
 
-## 1.208 OL07-00-040500 The Oracle Linux operating system must, for networked systems, synchronize clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers, a time server designated for the appropriate DoD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Manual)
+## 1.208 OL07-00-040500 The Oracle Linux operating system must, for networked systems, synchronize clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers, a ... (Manual)
 
 Level: CAT II
 
@@ -3368,7 +3368,7 @@ If "chronyd" was not running, it must be started:
 # systemctl start chronyd.service
 ```
 
-## 1.209 OL07-00-040510 The Oracle Linux operating system must protect against or limit the effects of Denial of Service (DoS) attacks by validating the operating system is implementing rate-limiting measures on impacted network interfaces. (Manual)
+## 1.209 OL07-00-040510 The Oracle Linux operating system must protect against or limit the effects of Denial of Service (DoS) attacks by validating the operating system is implementing rate-limiting measures on impacted ... (Manual)
 
 Level: CAT II
 

@@ -2716,7 +2716,7 @@ Level: CAT II
 
 Define the CLOCKxx statement to include the ACCURACY parm set to "1000".
 
-## 1.157 TSS0-OS-000300 The IBM z/OS Policy Agent must contain a policy that protects against or limits the effects of denial-of-service (DoS) attacks by ensuring IBM z/OS is implementing rate-limiting measures on impacted network interfaces. (Manual)
+## 1.157 TSS0-OS-000300 The IBM z/OS Policy Agent must contain a policy that protects against or limits the effects of denial-of-service (DoS) attacks by ensuring IBM z/OS is implementing rate-limiting measures on impacted ... (Manual)
 
 Level: CAT II
 
@@ -2807,7 +2807,7 @@ Level: CAT II
 Develop a procedure to remove all software components after updated versions have
 been installed.
 
-## 1.167 TSS0-OS-000460 IBM z/OS system administrator must develop a procedure to shut down the information system, restart the information system, and/or notify the system administrator when anomalies in the operation of any security functions are discovered. (Manual)
+## 1.167 TSS0-OS-000460 IBM z/OS system administrator must develop a procedure to shut down the information system, restart the information system, and/or notify the system administrator when anomalies in the operation of ... (Manual)
 
 Level: CAT II
 

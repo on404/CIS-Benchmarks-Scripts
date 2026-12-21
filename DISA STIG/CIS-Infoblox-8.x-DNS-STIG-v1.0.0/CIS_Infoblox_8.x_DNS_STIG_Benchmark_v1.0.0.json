@@ -27,7 +27,7 @@
     {
       "Number": "1.3",
       "Level": "CAT II",
-      "Title": "IDNS-8X-200001 The Infoblox DNS service member must not reveal sensitive information to an attacker. This includes Host Information (HINFO), Responsible Person (RP), Location (LOC) resource, and sensitive text string resource (TXT) record data. (Manual)",
+      "Title": "IDNS-8X-200001 The Infoblox DNS service member must not reveal sensitive information to an attacker (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Infoblox DNS service member must not reveal sensitive information to an attacker.\nThis includes Host Information (HINFO), Responsible Person (RP), Location (LOC)\nresource, and sensitive text string resource (TXT) record data.\nGROUP ID: V-233857\nRULE ID: SV-233857r1082603",
       "Rationale": "There are several types of resource records (RRs) in the DNS that are meant to convey\ninformation to humans and applications about the network, hosts, or services. These\ninclude the Start of Authority (SOA), RP record, the HINFO record, the LOC record, and\nthe catch-all TXT record [RFC1035].\nAlthough these record types are meant to provide information to users in good faith,\nthey also allow attackers to gain knowledge about network hosts before attempting to\nexploit them. For example, an attacker may query for HINFO records, looking for hosts\nthat list an operating system or platform known to have exploits.\nTherefore, great care should be taken before including these record types in a zone. In\nfact, they are best left out altogether.\nSOA is mandatory for a zone but MNAME value can be changed to an arbitrary value to\nhide the name of the primary name server. MNAME has no bearing on glue records or\nthe functionality of an authoritative nameserver outside of dynamic update clients, which\nshould not be happening in an external zone.\nMore careful consideration should be taken with the TXT resource record type. A DNS\nadministrator will have to decide if the data contained in a TXT RR constitutes an\ninformation leak or is a necessary piece of information. For example, several\nauthenticated email technologies use TXT RRs to store email sender policy information,\nsuch as valid email senders for a domain. These judgments will have to be made on a\ncase-by-case basis.\nA DNS administrator should take care when including HINFO, RP, TXT, LOC, or other\nRR types that could divulge information that would be useful to an attacker or the\nexternal view of a zone if using split DNS.\nRRs such as HINFO and TXT provide information about software name and versions\n(e.g., for resources such as web servers and mail servers) that will enable the well-\nequipped attacker to exploit the known vulnerabilities in those software versions and\nlaunch attacks against those resources.",
@@ -159,7 +159,7 @@
     {
       "Number": "1.15",
       "Level": "CAT II",
-      "Title": "IDNS-8X-400011 In a split DNS configuration, where separate DNS service members are used between the external and internal networks, the external DNS service member must be configured to not be reachable from inside resolvers. (Manual)",
+      "Title": "IDNS-8X-400011 In a split DNS configuration, where separate DNS service members are used between the external and internal networks, the external DNS service member must be configured to not be reachable from ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "In a split DNS configuration, where separate DNS service members are used between\nthe external and internal networks, the external DNS service member must be\nconfigured to not be reachable from inside resolvers.\nGROUP ID: V-233869\nRULE ID: SV-233869r1082632",
       "Rationale": "Instead of having the same set of authoritative name servers serve different types of\nclients, an enterprise could have two different sets of authoritative name servers.\nOne set, called external name servers, can be located within a DMZ; these would be the\nonly name servers that are accessible to external clients and would serve resource\nrecords (RRs) pertaining to hosts with public services (web servers that serve external\nweb pages or provide B2C services, mail servers, etc.)\nThe other set, called internal name servers, is to be located within the firewall and\nshould be configured so it is not reachable from outside and hence provides naming\nservices exclusively to internal clients.",
@@ -170,7 +170,7 @@
     {
       "Number": "1.16",
       "Level": "CAT II",
-      "Title": "IDNS-8X-400012 In a split DNS configuration, where separate DNS service members are used between the external and internal networks, the internal DNS service member must be configured to not be reachable from outside resolvers. (Manual)",
+      "Title": "IDNS-8X-400012 In a split DNS configuration, where separate DNS service members are used between the external and internal networks, the internal DNS service member must be configured to not be reachable from ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "In a split DNS configuration, where separate DNS service members are used between\nthe external and internal networks, the internal DNS service member must be\nconfigured to not be reachable from outside resolvers.\nGROUP ID: V-233870\nRULE ID: SV-233870r1082635",
       "Rationale": "Instead of having the same set of authoritative name servers serve different types of\nclients, an enterprise could have two different sets of authoritative name servers.\nOne set, called external name servers, can be located within a DMZ; these would be the\nonly name servers accessible to external clients and would serve resource records\n(RRs) pertaining to hosts with public services (web servers that serve external web\npages or provide B2C services, mail servers, etc.)\nThe other set, called internal name servers, is to be located within the firewall and\nshould be configured so it is not reachable from outside and hence provides naming\nservices exclusively to internal clients.",
@@ -269,7 +269,7 @@
     {
       "Number": "1.25",
       "Level": "CAT I",
-      "Title": "IDNS-8X-400021 The private keys corresponding to both the Zone Signing Key (ZSK) and the Key Signing Key (KSK) must not be kept on the DNSSEC-aware primary authoritative DNS service member when the DNS service member does not support dynamic updates. (Manual)",
+      "Title": "IDNS-8X-400021 The private keys corresponding to both the Zone Signing Key (ZSK) and the Key Signing Key (KSK) must not be kept on the DNSSEC-aware primary authoritative DNS service member when the DNS service ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The private keys corresponding to both the Zone Signing Key (ZSK) and the Key\nSigning Key (KSK) must not be kept on the DNSSEC-aware primary authoritative DNS\nservice member when the DNS service member does not support dynamic updates.\nGROUP ID: V-233879\nRULE ID: SV-233879r1082653",
       "Rationale": "The private keys in the KSK and ZSK key pairs must be protected from unauthorized\naccess. If possible, the private keys should be stored offline (with respect to the\ninternet-facing, DNSSEC-aware name server) in a physically secure, non-network-\naccessible machine along with the zone file master copy.\nThis strategy is not feasible in situations in which the DNSSEC-aware name server has\nto support dynamic updates. To support dynamic update transactions, the DNSSEC-\naware name server (which usually is a primary authoritative name server) must have\nboth the zone file master copy and the private key corresponding to the zone-signing\nkey (ZSK-private) online to immediately update the signatures for the updated RRSets.\nThe private key corresponding to the key-signing key (KSK-private) can still be kept\noffline.",
@@ -357,7 +357,7 @@
     {
       "Number": "1.33",
       "Level": "CAT II",
-      "Title": "IDNS-8X-400029 The Infoblox system must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs. (Manual)",
+      "Title": "IDNS-8X-400029 The Infoblox system must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Infoblox system must be configured in accordance with the security configuration\nsettings based on DoD security configuration or implementation guidance, including\nSTIGs, NSA configuration guides, CTOs, and DTMs.\nGROUP ID: V-233887\nRULE ID: SV-233887r961863",
       "Rationale": "Configuration settings are the set of parameters that can be changed that affect the\nsecurity posture and/or functionality of the system. Security-related parameters are\nparameters impacting the security state of the application, including the parameters\nrequired to satisfy other security control requirements. Configuring the DNS server\nimplementation to follow organization-wide security implementation guides and security\nchecklists ensures compliance with federal standards and establishes a common\nsecurity baseline across DoD that reflects the most restrictive security posture\nconsistent with operational requirements.",
@@ -456,7 +456,7 @@
     {
       "Number": "1.42",
       "Level": "CAT II",
-      "Title": "IDNS-8X-400038 The Infoblox DNS service member implementation must follow procedures to promote a secondary DNS service member to the role of primary DNS service member in the event the current primary DNS service member permanently loses functionality. (Manual)",
+      "Title": "IDNS-8X-400038 The Infoblox DNS service member implementation must follow procedures to promote a secondary DNS service member to the role of primary DNS service member in the event the current primary DNS service ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Infoblox DNS service member implementation must follow procedures to promote a\nsecondary DNS service member to the role of primary DNS service member in the\nevent the current primary DNS service member permanently loses functionality.\nGROUP ID: V-233896\nRULE ID: SV-233896r1082677",
       "Rationale": "Failing to an unsecure condition negatively impacts application security and can lead to\nsystem compromise. Failure conditions include, for example, loss of communications\namong critical system components or between system components and operational\nfacilities. Fail-safe procedures include, for example, alerting operator personnel and\nproviding specific instructions on subsequent steps to take (e.g., do nothing, reestablish\nsystem settings, shut down processes, restart the system, or contact designated\norganizational personnel).\nIf a component such as DNSSEC signing capabilities were to fail, the DNS server must\nshut itself down to prevent continued execution without the necessary security\ncomponents in place. Transactions such as zone transfers would not be able to work\ncorrectly in this state.",
@@ -566,7 +566,7 @@
     {
       "Number": "1.52",
       "Level": "CAT I",
-      "Title": "IDNS-8X-700001 The Infoblox DNS service member must implement NIST FIPS-validated cryptography for provisioning digital signatures, generating cryptographic hashes, and protecting unclassified information requiring confidentiality. (Manual)",
+      "Title": "IDNS-8X-700001 The Infoblox DNS service member must implement NIST FIPS-validated cryptography for provisioning digital signatures, generating cryptographic hashes, and protecting unclassified information requiring ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Infoblox DNS service member must implement NIST FIPS-validated cryptography\nfor provisioning digital signatures, generating cryptographic hashes, and protecting\nunclassified information requiring confidentiality.\nGROUP ID: V-233906\nRULE ID: SV-233906r1082703",
       "Rationale": "Use of weak or untested encryption algorithms undermines the purposes of using\nencryption to protect data. The application must implement cryptographic modules\nadhering to the higher standards approved by the federal government since this\nprovides assurance they have been tested and validated.",
@@ -588,7 +588,7 @@
     {
       "Number": "1.54",
       "Level": "CAT II",
-      "Title": "IDNS-8X-700003 The Infoblox DNS service member must provide additional integrity artifacts along with the authoritative name resolution data the system returns in response to external name/address resolution queries. (Manual)",
+      "Title": "IDNS-8X-700003 The Infoblox DNS service member must provide additional integrity artifacts along with the authoritative name resolution data the system returns in response to external name/address resolution queries (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Infoblox DNS service member must provide additional integrity artifacts along with\nthe authoritative name resolution data the system returns in response to external\nname/address resolution queries.\nGROUP ID: V-233908\nRULE ID: SV-233908r1082705",
       "Rationale": "The major threat associated with DNS forged responses or failures is the integrity of the\nDNS data returned in the response. The principle of DNSSEC is to mitigate this threat\nby providing data origin authentication, establishing trust in the source. This requirement\nenables remote clients to obtain origin authentication and integrity verification\nassurances for the host/service name to network address resolution information\nobtained through the service.\nA DNS server is an example of an information system providing name/address\nresolution service. Digital signatures and cryptographic keys are examples of additional\nartifacts. DNS resource records are examples of authoritative data. Applications other\nthan the DNS to map between host/service names and network addresses must provide\nother means to ensure the authenticity and integrity of response data.\nIn the case of DNS, employ DNSSEC to provide an additional data origin and integrity\nartifacts along with the authoritative data the system returns in response to DNS\nname/address resolution queries.",
@@ -621,7 +621,7 @@
     {
       "Number": "1.57",
       "Level": "CAT II",
-      "Title": "IDNS-8X-700006 The Infoblox DNS service member implementation must enforce approved authorizations for controlling the flow of information between DNS service members and between DNS service members and DNS clients based on TSIG policies. (Manual)",
+      "Title": "IDNS-8X-700006 The Infoblox DNS service member implementation must enforce approved authorizations for controlling the flow of information between DNS service members and between DNS service members and DNS clients ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Infoblox DNS service member implementation must enforce approved\nauthorizations for controlling the flow of information between DNS service members and\nbetween DNS service members and DNS clients based on TSIG policies.\nGROUP ID: V-233911\nRULE ID: SV-233911r1082711",
       "Rationale": "A mechanism to detect and prevent unauthorized communication flow must be\nconfigured or provided as part of the system design. If information flow is not enforced\nbased on approved authorizations, the system may become compromised. Information\nflow control regulates where information is allowed to travel within a system and\nbetween interconnected systems. The flow of all application information must be\nmonitored and controlled so it does not introduce any unacceptable risk to the systems\nor data.\nApplication-specific examples of enforcement occurs in systems that employ rule sets or\nestablish configuration settings that restrict information system services or provide a\nmessage-filtering capability based on message content (e.g., implementing keyword\nsearches or using document characteristics).\nApplications providing information flow control must be able to enforce approved\nauthorizations for controlling the flow of information between interconnected systems in\naccordance with applicable policy.\nWithin the context of DNS, this is applicable in terms of controlling the flow of DNS\ninformation between systems, such as DNS zone transfers.",
@@ -654,7 +654,7 @@
     {
       "Number": "1.60",
       "Level": "CAT II",
-      "Title": "IDNS-8X-700012 Infoblox DNS service members must protect the authenticity of communications sessions for zone transfers when communicating with external DNS service members (i.e., DNS systems outside the Infoblox grid). (Manual)",
+      "Title": "IDNS-8X-700012 Infoblox DNS service members must protect the authenticity of communications sessions for zone transfers when communicating with external DNS service members (i.e., DNS systems outside the Infoblox ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Infoblox DNS service members must protect the authenticity of communications\nsessions for zone transfers when communicating with external DNS service members\n(i.e., DNS systems outside the Infoblox grid).\nGROUP ID: V-233917\nRULE ID: SV-233917r1082725",
       "Rationale": "DNS is a fundamental network service prone to various attacks, such as cache\npoisoning and man-in-the middle attacks.\nCommunication sessions between different DNS systems must employ protections such\nas DNSSEC or TSIG to validate the integrity of data being transmitted.",
@@ -687,7 +687,7 @@
     {
       "Number": "1.63",
       "Level": "CAT II",
-      "Title": "IDNS-8X-700015 In the event of a system failure, the Infoblox system must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission processes. (Manual)",
+      "Title": "IDNS-8X-700015 In the event of a system failure, the Infoblox system must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "In the event of a system failure, the Infoblox system must preserve any information\nnecessary to determine cause of failure and any information necessary to return to\noperations with least disruption to mission processes.\nGROUP ID: V-233920\nRULE ID: SV-233920r961125",
       "Rationale": "Failure to a known state can address safety or security in accordance with the\nmission/business needs of the organization.\nPreserving application state information helps to facilitate application restart and return\nto the operational mode of the organization with less disruption to mission-essential\nprocesses.",
@@ -731,7 +731,7 @@
     {
       "Number": "1.67",
       "Level": "CAT II",
-      "Title": "IDNS-8X-700019 The Infoblox DNS service member must implement cryptographic mechanisms to detect changes to information during transmission unless otherwise protected by alternative physical safeguards, such as, at a minimum, a Protected Distribution System (PDS). (Manual)",
+      "Title": "IDNS-8X-700019 The Infoblox DNS service member must implement cryptographic mechanisms to detect changes to information during transmission unless otherwise protected by alternative physical safeguards, such as, at ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Infoblox DNS service member must implement cryptographic mechanisms to detect\nchanges to information during transmission unless otherwise protected by alternative\nphysical safeguards, such as, at a minimum, a Protected Distribution System (PDS).\nGROUP ID: V-233924\nRULE ID: SV-233924r1082738",
       "Rationale": "Encrypting information for transmission protects it from unauthorized disclosure and\nmodification. Cryptographic mechanisms implemented to protect information integrity\ninclude, for example, cryptographic hash functions that have common application in\ndigital signatures, checksums, and message authentication codes.\nConfidentiality is not an objective of DNS, but integrity is. DNSSEC digitally signs DNS\ninformation to authenticate its source and ensure its integrity.\nDNSSEC is intended for third-party authenticity determination. Attempting to utilize\nDNSSEC internally was never an intended use case as it would require every consumer\nto have a third-party validating resolver installed along with a mechanism for periodic\ntrust anchor distribution/update. It is recommended for external zones only.",

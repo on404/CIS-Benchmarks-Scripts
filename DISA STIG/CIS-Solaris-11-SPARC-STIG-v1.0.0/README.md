@@ -51,7 +51,7 @@ Each script holds only its own level.
 | 1.4 | SOL-11.1-010080 The operating system must provide the capability to automatically process audit records for events of interest based upon selectable, event criteria. (Manual) | CIS marks it as Manual |
 | 1.5 | SOL-11.1-010100 The audit records must provide data for all auditable events defined at the organizational level for the organization-defined information system components. (Manual) | CIS marks it as Manual |
 | 1.6 | SOL-11.1-010120 The operating system must generate audit records for the selected list of auditable events as defined in DoD list of events. (Manual) | CIS marks it as Manual |
-| 1.7 | SOL-11.1-010130 The operating system must support the capability to compile audit records from multiple components within the system into a system-wide (logical or physical) audit trail that is time-correlated to within organization-defined level of tolerance. (Manual) | CIS marks it as Manual |
+| 1.7 | SOL-11.1-010130 The operating system must support the capability to compile audit records from multiple components within the system into a system-wide (logical or physical) audit trail that is time-correlated to ... (Manual) | CIS marks it as Manual |
 | 1.8 | SOL-11.1-010140 Audit records must include what type of events occurred. (Manual) | CIS marks it as Manual |
 | 1.9 | SOL-11.1-010150 Audit records must include when (date and time) the events occurred. (Manual) | CIS marks it as Manual |
 | 1.10 | SOL-11.1-010160 Audit records must include where the events occurred. (Manual) | CIS marks it as Manual |
@@ -104,7 +104,7 @@ Each script holds only its own level.
 | 1.62 | SOL-11.1-020510 All .Xauthority files must have mode 0600 or less permissive. (Manual) | CIS marks it as Manual |
 | 1.63 | SOL-11.1-020520 The .Xauthority files must not have extended ACLs. (Manual) | CIS marks it as Manual |
 | 1.66 | SOL-11.1-020550 The .Xauthority utility must only permit access to authorized hosts. (Manual) | CIS marks it as Manual; it has a placeholder to fill in |
-| 1.68 | SOL-11.1-030010 The graphical login service provides the capability of logging into the system using an X-Windows type interface from the console. If graphical login access for the console is required, the service must be in local-only mode. (Manual) | CIS marks it as Manual |
+| 1.68 | SOL-11.1-030010 The graphical login service provides the capability of logging into the system using an X-Windows type interface from the console (Manual) | CIS marks it as Manual |
 | 1.69 | SOL-11.1-030030 Generic Security Services (GSS) must be disabled. (Manual) | CIS marks it as Manual |
 | 1.70 | SOL-11.1-030040 Systems services that are not required must be disabled. (Manual) | CIS marks it as Manual; it has a placeholder to fill in |
 | 1.71 | SOL-11.1-030050 TCP Wrappers must be enabled and configured per site policy to only allow access by approved hosts and services. (Manual) | CIS marks it as Manual; it has alternatives or conditions |
@@ -174,7 +174,7 @@ Each script holds only its own level.
 | 1.137 | SOL-11.1-050430 The FTP service must display the DoD approved system use notification message or banner before granting access to the system. (Manual) | CIS marks it as Manual; part of it is file content or output, not a command; a command was rejoined from several lines; it has a placeholder to fill in |
 | 1.138 | SOL-11.1-050460 The operating system must terminate all sessions and network connections when nonlocal maintenance is completed. (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command; a mistake can block sign-in or start-up |
 | 1.139 | SOL-11.1-050470 The operating system must prevent internal users from sending out packets which attempt to manipulate or spoof invalid IP addresses. (Manual) | CIS marks it as Manual; it has a placeholder to fill in |
-| 1.141 | SOL-11.1-060010 The operating system must use mechanisms for authentication to a cryptographic module meeting the requirements of applicable federal laws, Executive orders, directives, policies, regulations, standards, and guidance for such authentication. (Manual) | CIS marks it as Manual |
+| 1.141 | SOL-11.1-060010 The operating system must use mechanisms for authentication to a cryptographic module meeting the requirements of applicable federal laws, Executive orders, directives, policies, regulations, ... (Manual) | CIS marks it as Manual |
 | 1.142 | SOL-11.1-060060 The operating system must employ FIPS-validate or NSA-approved cryptography to implement digital signatures. (Manual) | CIS marks it as Manual |
 | 1.143 | SOL-11.1-060070 The operating system must protect the integrity of transmitted information. (Manual) | CIS marks it as Manual |
 | 1.144 | SOL-11.1-060080 The operating system must employ cryptographic mechanisms to recognize changes to information during transmission unless otherwise protected by alternative physical measures. (Manual) | CIS marks it as Manual |
@@ -210,7 +210,7 @@ Each script holds only its own level.
 | 1.194 | SOL-11.1-080150 The operating system must implement transaction recovery for transaction-based systems. (Manual) | CIS marks it as Manual |
 | 1.195 | SOL-11.1-080160 SNMP communities, users, and passphrases must be changed from the default. (Manual) | CIS marks it as Manual; it has a placeholder to fill in; a file has to be edited |
 | 1.196 | SOL-11.1-090010 A file integrity baseline must be created, maintained, and reviewed at least weekly to determine if unauthorized changes have been made to important system files located in the root file system. (Manual) | CIS marks it as Manual; it has a placeholder to fill in |
-| 1.197 | SOL-11.1-090020 The operating system must synchronize internal information system clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers or a time server designated for the appropriate DOD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Manual) | CIS marks it as Manual; a file has to be edited |
+| 1.197 | SOL-11.1-090020 The operating system must synchronize internal information system clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers or a time ... (Manual) | CIS marks it as Manual; a file has to be edited |
 | 1.198 | SOL-11.1-090030 Direct logins must not be permitted to shared, default, application, or utility accounts. (Manual) | CIS marks it as Manual |
 | 1.199 | SOL-11.1-090040 The system must not have any unnecessary accounts. (Manual) | CIS marks it as Manual; it has a placeholder to fill in; it restarts the computer or removes data; a mistake can block sign-in or start-up |
 | 1.207 | SOL-11.1-090220 The operating system must back up audit records at least every seven days onto a different system or system component than the system or component being audited. (Manual) | CIS marks it as Manual |
@@ -226,7 +226,7 @@ Each script holds only its own level.
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
-| 1.24 | SOL-11.1-010350 The operating system must protect against an individual falsely denying having performed a particular action. In order to do so the system must be configured to send audit records to a remote audit server. (Manual) | the benchmark gives no command |
+| 1.24 | SOL-11.1-010350 The operating system must protect against an individual falsely denying having performed a particular action (Manual) | the benchmark gives no command |
 | 1.54 | SOL-11.1-020320 Run control scripts executable search paths must contain only authorized paths. (Manual) | the benchmark gives no command |
 | 1.55 | SOL-11.1-020330 Run control scripts library search paths must contain only authorized paths. (Manual) | the benchmark gives no command |
 | 1.56 | SOL-11.1-020340 Run control scripts lists of preloaded libraries must contain only authorized paths. (Manual) | the benchmark gives no command |
@@ -235,7 +235,7 @@ Each script holds only its own level.
 | 1.65 | SOL-11.1-020540 .Xauthority or X*.hosts (or equivalent) file(s) must be used to restrict access to the X server. (Manual) | the benchmark gives no command |
 | 1.67 | SOL-11.1-020560 X Window System connections that are not required must be disabled. (Manual) | the benchmark gives no command |
 | 1.113 | SOL-11.1-040460 The operating system must provide the capability for users to directly initiate session lock mechanisms. (Manual) | the benchmark gives no command |
-| 1.114 | SOL-11.1-040470 The operating system session lock mechanism, when activated on a device with a display screen, must place a publicly viewable pattern onto the associated display, hiding what was previously visible on the screen. (Manual) | the benchmark gives no command |
+| 1.114 | SOL-11.1-040470 The operating system session lock mechanism, when activated on a device with a display screen, must place a publicly viewable pattern onto the associated display, hiding what was previously visible ... (Manual) | the benchmark gives no command |
 | 1.140 | SOL-11.1-050480 Wireless network adapters must be disabled. (Manual) | the benchmark gives no command |
 | 1.145 | SOL-11.1-060090 The operating system must maintain the integrity of information during aggregation, packaging, and transformation in preparation for transmission. (Manual) | the benchmark gives no command |
 | 1.146 | SOL-11.1-060100 The operating system must protect the confidentiality of transmitted information. (Manual) | the benchmark gives no command |
@@ -257,15 +257,15 @@ Each script holds only its own level.
 | 1.177 | SOL-11.1-070220 The root account must be the only account with GID of 0. (Manual) | the benchmark gives no command |
 | 1.181 | SOL-11.1-080010 The operating system must be a supported release. (Manual) | the benchmark gives no command |
 | 1.187 | SOL-11.1-080060 The centralized process core dump data directory must be group-owned by root, bin, or sys. (Manual) | the benchmark gives no command |
-| 1.200 | SOL-11.1-090050 The operating system must conduct backups of user-level information contained in the operating system per organization-defined frequency to conduct backups consistent with recovery time and recovery point objectives. (Manual) | the benchmark gives no command |
-| 1.201 | SOL-11.1-090060 The operating system must conduct backups of system-level information contained in the information system per organization-defined frequency to conduct backups that are consistent with recovery time and recovery point objectives. (Manual) | the benchmark gives no command |
-| 1.202 | SOL-11.1-090070 The operating system must conduct backups of operating system documentation including security-related documentation per organization-defined frequency to conduct backups that is consistent with recovery time and recovery point objectives. (Manual) | the benchmark gives no command |
+| 1.200 | SOL-11.1-090050 The operating system must conduct backups of user-level information contained in the operating system per organization-defined frequency to conduct backups consistent with recovery time and recovery ... (Manual) | the benchmark gives no command |
+| 1.201 | SOL-11.1-090060 The operating system must conduct backups of system-level information contained in the information system per organization-defined frequency to conduct backups that are consistent with recovery time ... (Manual) | the benchmark gives no command |
+| 1.202 | SOL-11.1-090070 The operating system must conduct backups of operating system documentation including security-related documentation per organization-defined frequency to conduct backups that is consistent with ... (Manual) | the benchmark gives no command |
 | 1.203 | SOL-11.1-090100 The operating system must prevent the execution of prohibited mobile code. (Manual) | the benchmark gives no command |
 | 1.204 | SOL-11.1-090115 The operating system must employ PKI solutions at workstations, servers, or mobile computing devices on the network to create, manage, distribute, use, store, and revoke digital certificates. (Manual) | the benchmark gives no command |
 | 1.205 | SOL-11.1-090120 The operating system must prevent non-privileged users from circumventing malicious code protection capabilities. (Manual) | the benchmark gives no command |
-| 1.206 | SOL-11.1-090130 The operating system must employ malicious code protection mechanisms at workstations, servers, or mobile computing devices on the network to detect and eradicate malicious code transported by electronic mail, electronic mail attachments, web accesses, removable media, or other common means. (Manual) | the benchmark gives no command |
+| 1.206 | SOL-11.1-090130 The operating system must employ malicious code protection mechanisms at workstations, servers, or mobile computing devices on the network to detect and eradicate malicious code transported by ... (Manual) | the benchmark gives no command |
 | 1.208 | SOL-11.1-090240 All manual editing of system-relevant files shall be done using the pfedit command, which logs changes made to the files. (Manual) | the benchmark gives no command |
-| 1.209 | SOL-11.1-090250 The operating system must verify the correct operation of security functions in accordance with organization-defined conditions and in accordance with organization-defined frequency (if periodic verification). (Manual) | the benchmark gives no command |
+| 1.209 | SOL-11.1-090250 The operating system must verify the correct operation of security functions in accordance with organization-defined conditions and in accordance with organization-defined frequency (if periodic ... (Manual) | the benchmark gives no command |
 | 1.210 | SOL-11.1-090270 The operating system must identify potentially security-relevant error conditions. (Manual) | the benchmark gives no command |
 
 ## Acknowledgments

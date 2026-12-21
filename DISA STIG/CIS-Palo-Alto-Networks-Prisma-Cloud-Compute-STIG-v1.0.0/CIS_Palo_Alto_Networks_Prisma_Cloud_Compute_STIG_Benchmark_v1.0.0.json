@@ -5,7 +5,7 @@
     {
       "Number": "1.1",
       "Level": "CAT I",
-      "Title": "CNTR-PC-000020 Prisma Cloud Compute Console must use TLS 1.2 for user interface and API access. Communication TCP ports must adhere to the Ports, Protocols, and Services Management Category Assurance Levels (PSSM CAL). (Manual)",
+      "Title": "CNTR-PC-000020 Prisma Cloud Compute Console must use TLS 1.2 for user interface and API access (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "Prisma Cloud Compute Console must use TLS 1.2 for user interface and API access.\nCommunication TCP ports must adhere to the Ports, Protocols, and Services\nManagement Category Assurance Levels (PSSM CAL).\nGROUP ID: V-253522\nRULE ID: SV-253522r960759",
       "Rationale": "Communication to Prisma Cloud Compute Console's User Interface (UI) and API is\nprotected by TLS v1.2+ (HTTPS). By default, only HTTPS communication to the\nConsole's UI and API endpoints is enabled.\nPrisma Cloud Compute TCP port usage is configurable.\nDefault configuration: TCP 8081 Console user interface and API (HTTP) - disabled by\ndefault. TCP 8083 Console user interface and API TLS v1.2 (HTTPS) TCP 8084\nConsole-to-Defender communication via mutual TLS v1.2 WebSocket session.\nSatisfies: SRG-APP-000014-CTR-000040, SRG-APP-000142-CTR-000325, SRG-APP-\n000185-CTR-000490, SRG-APP-000645-CTR-001410",

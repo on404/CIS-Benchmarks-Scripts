@@ -100,7 +100,7 @@ Configure the Samsung Android devices to disable developer modes.
 On the management tool, in the device restrictions, set "Debugging Features" to
 "Disallow".
 
-## 1.11 KNOX-13-210120 Samsung Android must be configured to disable all Bluetooth profiles except for HSP (Headset Profile), HFP (Hands-Free Profile), SPP (Serial Port Profile), A2DP (Advanced Audio Distribution Profile), AVRCP (Audio/Video Remote Control Profile), and PBAP (Phone Book Access Profile). (Manual)
+## 1.11 KNOX-13-210120 Samsung Android must be configured to disable all Bluetooth profiles except for HSP (Headset Profile), HFP (Hands-Free Profile), SPP (Serial Port Profile), A2DP (Advanced Audio Distribution Profile), ... (Manual)
 
 Level: CAT III
 
@@ -180,7 +180,7 @@ extracting zip files at https://cyber.mil/pki-pke (for NIPRNet).
 On the management tool, in the Work profile policy management, install the DOD root
 and intermediate PKI certificates.
 
-## 1.18 KNOX-13-210190 Samsung Android's Work profile must be configured to enforce an application installation policy by specifying an application allowlist that restricts applications by the following characteristics: Names. (Manual)
+## 1.18 KNOX-13-210190 Samsung Android's Work profile must be configured to enforce an application installation policy by specifying an application allowlist that restricts applications by the following characteristics (Manual)
 
 Level: CAT II
 
@@ -192,7 +192,7 @@ On the management tool, in the app catalog for managed Google Play, add each AO-
 approved app to be available.
 Note: Managed Google Play is an allowed App Store.
 
-## 1.19 KNOX-13-210200 (Manual)
+## 1.19 KNOX-13-210200 Samsung Android's Work profile must be configured to not allow installation of applications with the following characteristics (Manual)
 
 Level: CAT II
 
@@ -242,7 +242,7 @@ Level: CAT II
 
 Implement "Disallow modify accounts" (see requirement KNOX-13-210230)
 
-## 1.24 KNOX-13-210250 Samsung Android's Work profile must be configured to disable exceptions to the access control policy that prevent application processes, and groups of application processes from accessing all data stored by other application processes, and groups of application processes. (Manual)
+## 1.24 KNOX-13-210250 Samsung Android's Work profile must be configured to disable exceptions to the access control policy that prevent application processes, and groups of application processes from accessing all data ... (Manual)
 
 Level: CAT II
 
@@ -261,7 +261,7 @@ DOD root and intermediate PKI certificates.
 On the management tool, in the Work profile restrictions, set "Configure credentials" to
 "Disallow".
 
-## 1.26 KNOX-13-210270 Samsung Android must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including DOD-approved commercial app repository, management tool server, or mobile application store. (Manual)
+## 1.26 KNOX-13-210270 Samsung Android must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including DOD-approved commercial app repository, ... (Manual)
 
 Level: CAT II
 

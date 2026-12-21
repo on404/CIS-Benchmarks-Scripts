@@ -250,7 +250,7 @@ Change the fields to the following settings:
 • Numeric characters = Checked
 Click "SAVE".
 
-## 1.12 DRAG-OT-001010 Dragos must use FIPS-validated encryption and hashing algorithms to protect the confidentiality and integrity of application configuration files and user-generated data stored or aggregated on the device. (Manual)
+## 1.12 DRAG-OT-001010 Dragos must use FIPS-validated encryption and hashing algorithms to protect the confidentiality and integrity of application configuration files and user-generated data stored or aggregated on the ... (Manual)
 
 Level: CAT II
 
@@ -365,7 +365,7 @@ Click "Change Certificate".
 Fill in the correct fields and either upload or insert the certificate.
 Click "Save & Apply".
 
-## 1.18 DRAG-OT-002120 The Dragos Platform must alert the information system security officer (ISSO), information system security manager (ISSM), and other individuals designated by the local organization when events are detected that indicate a compromise or potential for compromise. (Manual)
+## 1.18 DRAG-OT-002120 The Dragos Platform must alert the information system security officer (ISSO), information system security manager (ISSM), and other individuals designated by the local organization when events are ... (Manual)
 
 Level: CAT II
 
@@ -412,7 +412,7 @@ Action = "Send ()"
 
 o Click "SAVE".
 
-## 1.19 DRAG-OT-002480 Before establishing a network connection with a Network Time Protocol (NTP) server, Dragos Platform must authenticate using a bidirectional, cryptographically based authentication method that uses a FIPS-validated Advanced Encryption Standard (AES) cipher block algorithm to authenticate with the NTP server. (Manual)
+## 1.19 DRAG-OT-002480 Before establishing a network connection with a Network Time Protocol (NTP) server, Dragos Platform must authenticate using a bidirectional, cryptographically based authentication method that uses a ... (Manual)
 
 Level: CAT II
 

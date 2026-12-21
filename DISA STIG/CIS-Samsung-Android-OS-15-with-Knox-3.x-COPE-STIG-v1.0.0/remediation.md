@@ -59,7 +59,7 @@ for local wipe" to 10 attempts or fewer.
 A device password must be set for "max password failures for local wipe" to become
 active.
 
-## 1.7 KNOX-15-005400 Samsung Android must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including DOD-approved commercial app repository, management tool server, or mobile application store. (Manual)
+## 1.7 KNOX-15-005400 Samsung Android must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including DOD-approved commercial app repository, ... (Manual)
 
 Level: CAT II
 
@@ -74,7 +74,7 @@ globally" to "Disallow".
 Note: Google Play must not be disabled. Disabling Google Play will cause system
 instability and critical updates will not be received.
 
-## 1.8 KNOX-15-005500 Samsung Android's Work environment must be configured to enforce an application installation policy by specifying an application allowlist that restricts applications by the following characteristics: Names. (Manual)
+## 1.8 KNOX-15-005500 Samsung Android's Work environment must be configured to enforce an application installation policy by specifying an application allowlist that restricts applications by the following characteristics (Manual)
 
 Level: CAT II
 
@@ -90,7 +90,7 @@ On the management tool, in the app catalog for managed Google Play, add each AO-
 approved app to be available.
 Note: Managed Google Play is an allowed App Store.
 
-## 1.9 KNOX-15-005600 (Manual)
+## 1.9 KNOX-15-005600 Samsung Android's Work environment must be configured to not allow installation of applications with the following characteristics (Manual)
 
 Level: CAT II
 
@@ -197,7 +197,7 @@ Level: CAT II
 Ensure "USB file transfer" has been disallowed (refer to requirement KNOX-15-
 007200).
 
-## 1.18 KNOX-15-007400 Samsung Android must be configured to not allow backup of all applications, configuration data to remote systems. (This requirement applies to the Work Profile for COPE.) • Disable Data Sync Framework. (Manual)
+## 1.18 KNOX-15-007400 Samsung Android must be configured to not allow backup of all applications, configuration data to remote systems (Manual)
 
 Level: CAT II
 
@@ -219,7 +219,7 @@ set up the required setting:
 configuration options.
 4. Click the "Security" link and select "WPA2/WPA3-Personal" or "WPA3-Personal".
 
-## 1.20 KNOX-15-007900 Samsung Android's Work profile must be configured to disable exceptions to the access control policy that prevent application processes and groups of application processes from accessing all data stored by other application processes and groups of application processes. (Manual)
+## 1.20 KNOX-15-007900 Samsung Android's Work profile must be configured to disable exceptions to the access control policy that prevent application processes and groups of application processes from accessing all data ... (Manual)
 
 Level: CAT II
 
@@ -229,7 +229,7 @@ data stored by other application processes and groups of application processes.
 On the management tool, in the Work profile restrictions section, set "Cross profile
 copy/paste" to "Disallow".
 
-## 1.21 KNOX-15-008300 Samsung Android must be configured to disable all Bluetooth profiles except for HSP (Headset Profile), HFP (Hands-Free Profile), SPP (Serial Port Profile), A2DP (Advanced Audio Distribution Profile), AVRCP (Audio/Video Remote Control Profile), and PBAP (Phone Book Access Profile). (Manual)
+## 1.21 KNOX-15-008300 Samsung Android must be configured to disable all Bluetooth profiles except for HSP (Headset Profile), HFP (Hands-Free Profile), SPP (Serial Port Profile), A2DP (Advanced Audio Distribution Profile), ... (Manual)
 
 Level: CAT III
 

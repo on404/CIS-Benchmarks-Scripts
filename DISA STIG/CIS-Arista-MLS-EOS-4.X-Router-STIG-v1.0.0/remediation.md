@@ -179,7 +179,7 @@ ip access-list PIM_NEIGHBOR_SA_FILTER
    100 permit ip any any
 ```
 
-## 1.8 ARST-RT-000080 The Arista Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups. (Manual)
+## 1.8 ARST-RT-000080 The Arista Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only ... (Manual)
 
 Level: CAT III
 
@@ -370,7 +370,7 @@ Resetting the interface to the default-configuration:
 router(config)#default interface Ethernet 8
 ```
 
-## 1.16 ARST-RT-000160 The Arista perimeter router must be configured to protect an enclave connected to an alternate gateway by using an inbound filter that only permits packets with destination addresses within the sites address space. (Manual)
+## 1.16 ARST-RT-000160 The Arista perimeter router must be configured to protect an enclave connected to an alternate gateway by using an inbound filter that only permits packets with destination addresses within the sites ... (Manual)
 
 Level: CAT I
 
@@ -518,7 +518,7 @@ router rip
    no shutdown
 ```
 
-## 1.21 ARST-RT-000210 The multicast Rendezvous Point (RP) Arista router must be configured to filter Protocol Independent Multicast (PIM) Register and Join messages received from the Designated Router (DR) for any undesirable multicast groups and sources. (Manual)
+## 1.21 ARST-RT-000210 The multicast Rendezvous Point (RP) Arista router must be configured to filter Protocol Independent Multicast (PIM) Register and Join messages received from the Designated Router (DR) for any ... (Manual)
 
 Level: CAT III
 
@@ -636,7 +636,7 @@ router(config-router-bgp)#exit
 router(config)#write memory
 ```
 
-## 1.25 ARST-RT-000290 The MPLS router with RSVP-TE enabled must be configured with message pacing or refresh reduction to adjust maximum number of RSVP messages to an output queue based on the link speed and input queue size of adjacent core routers. (Manual)
+## 1.25 ARST-RT-000290 The MPLS router with RSVP-TE enabled must be configured with message pacing or refresh reduction to adjust maximum number of RSVP messages to an output queue based on the link speed and input queue ... (Manual)
 
 Level: CAT III
 
@@ -1162,7 +1162,7 @@ LEAF-1A(config-if-Et3)# ip access-group FILTER_INBOUND in
 LEAF-1A(config-if-Et3)# ip access-group FILTER_OUTBOUND out
 ```
 
-## 1.40 ARST-RT-000450 The Arista perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF). (Manual)
+## 1.40 ARST-RT-000450 The Arista perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling ... (Manual)
 
 Level: CAT I
 
@@ -1191,7 +1191,7 @@ router bgp NN
 neighbor 100.1.0.0  password 0 [password-string]
 ```
 
-## 1.42 ARST-RT-000480 The PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) information using a FIPS-approved message authentication code algorithm. (Manual)
+## 1.42 ARST-RT-000480 The PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit ... (Manual)
 
 Level: CAT II
 
@@ -1354,7 +1354,7 @@ router bgp NNN
  neighbor x.1.12.1 maximum-accepted-routes 10000
 ```
 
-## 1.51 ARST-RT-000580 The multicast Rendezvous Point (RP) Arista router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries. (Manual)
+## 1.51 ARST-RT-000580 The multicast Rendezvous Point (RP) Arista router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol ... (Manual)
 
 Level: CAT III
 
@@ -1381,7 +1381,7 @@ router msdp
   sa-limit 500
 ```
 
-## 1.52 ARST-RT-000590 The Arista multicast Designated Router (DR) must be configured to increase the shortest-path tree (SPT) threshold or set it to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed. (Manual)
+## 1.52 ARST-RT-000590 The Arista multicast Designated Router (DR) must be configured to increase the shortest-path tree (SPT) threshold or set it to infinity to minimalize source-group (S, G) state within the multicast ... (Manual)
 
 Level: CAT II
 
@@ -1534,7 +1534,7 @@ LEAF-1A(config-acl-FILTER_MANAGEMENT_SUBNET)#interface ethernet 3
 LEAF-1A(config-if-Et3)#ip access-group FILTER_MANAGEMENT_SUBNET out
 ```
 
-## 1.59 ARST-RT-000660 The Arista multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization. (Manual)
+## 1.59 ARST-RT-000660 The Arista multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join ... (Manual)
 
 Level: CAT III
 
@@ -1596,7 +1596,7 @@ LEAF-1A(config-acl-MSDP_FILTER)#interface ethernet 3
 LEAF-1A(config-if-Et3)# ip access-group MSDP_FILTER in
 ```
 
-## 1.61 ARST-RT-000670 The Arista multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization. (Manual)
+## 1.61 ARST-RT-000670 The Arista multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a ... (Manual)
 
 Level: CAT II
 
@@ -1698,7 +1698,7 @@ Configure the router to disable the TTL propagation in MPLS core network.
 router(config)#no mpls icmp ttl-exceeded tunneling
 ```
 
-## 1.66 ARST-RT-000730 The PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all MPLS L3VPNs. (Manual)
+## 1.66 ARST-RT-000730 The PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all MPLS ... (Manual)
 
 Level: CAT I
 

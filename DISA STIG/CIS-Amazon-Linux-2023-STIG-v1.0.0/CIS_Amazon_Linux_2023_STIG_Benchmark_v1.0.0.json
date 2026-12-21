@@ -533,7 +533,7 @@
     {
       "Number": "1.49",
       "Level": "CAT II",
-      "Title": "AZLX-23-001205 Amazon Linux 2023 server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Automated)",
+      "Title": "AZLX-23-001205 Amazon Linux 2023 server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server ... (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Amazon Linux 2023 server must be configured to use only DOD-approved encryption\nciphers employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect\nthe confidentiality of SSH server connections.\nGROUP ID: V-274042\nRULE ID: SV-274042r1120114",
       "Rationale": "Without cryptographic integrity protections, information can be altered by unauthorized\nusers without detection.\nRemote access (e.g., RDP) is access to DOD nonpublic information systems by an\nauthorized user (or an information system) communicating through an external,\nnonorganization-controlled network. Remote access methods include, for example, dial-\nup, broadband, and wireless.\nCryptographic mechanisms used for protecting the integrity of information include, for\nexample, signed hash functions using asymmetric cryptography enabling distribution of\nthe public key to verify the hash information while maintaining the confidentiality of the\nsecret key used to generate the hash.\nAmazon Server 2023 incorporates systemwide crypto policies by default. The SSH\nconfiguration file has no effect on the ciphers, MACs, or algorithms unless specifically\ndefined in the /etc/sysconfig/sshd file. The employed algorithms can be viewed in the\n/etc/crypto-policies/back-ends/opensshserver.config file.",
@@ -544,7 +544,7 @@
     {
       "Number": "1.50",
       "Level": "CAT II",
-      "Title": "AZLX-23-001210 Amazon Linux 2023 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Automated)",
+      "Title": "AZLX-23-001210 Amazon Linux 2023 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of ... (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Amazon Linux 2023 SSH server must be configured to use only Message\nAuthentication Codes (MACs) employing FIPS 140-2/140-3 validated cryptographic\nhash algorithms to protect the confidentiality of SSH server connections.\nGROUP ID: V-274043\nRULE ID: SV-274043r1120117",
       "Rationale": "Without cryptographic integrity protections, information can be altered by unauthorized\nusers without detection.\nRemote access (e.g., RDP) is access to DOD nonpublic information systems by an\nauthorized user (or an information system) communicating through an external,\nnonorganization-controlled network. Remote access methods include, for example, dial-\nup, broadband, and wireless.\nCryptographic mechanisms used for protecting the integrity of information include, for\nexample, signed hash functions using asymmetric cryptography enabling distribution of\nthe public key to verify the hash information while maintaining the confidentiality of the\nsecret key used to generate the hash.\nAmazon Linux 2023 incorporates systemwide crypto policies by default. The SSH\nconfiguration file has no effect on the ciphers, MACs, or algorithms unless specifically\ndefined in the /etc/sysconfig/sshd file. The employed algorithms can be viewed in the\n/etc/crypto-policies/back-ends/opensshserver.config file.",
@@ -808,7 +808,7 @@
     {
       "Number": "1.74",
       "Level": "CAT II",
-      "Title": "AZLX-23-002015 Amazon Linux 2023 must allocate audit record storage capacity to store at least one week's worth of audit records, when audit records are not immediately sent to a central audit record storage facility. (Manual)",
+      "Title": "AZLX-23-002015 Amazon Linux 2023 must allocate audit record storage capacity to store at least one week's worth of audit records, when audit records are not immediately sent to a central audit record storage ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Amazon Linux 2023 must allocate audit record storage capacity to store at least one\nweek's worth of audit records, when audit records are not immediately sent to a central\naudit record storage facility.\nGROUP ID: V-274067\nRULE ID: SV-274067r1120653",
       "Rationale": "To ensure operating systems have a sufficient storage capacity in which to write the\naudit logs, operating systems must be able to allocate audit record storage capacity.",
@@ -1809,7 +1809,7 @@
     {
       "Number": "1.165",
       "Level": "CAT II",
-      "Title": "AZLX-23-002475 Amazon Linux 2023 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management Category Assurance List (PPSM CAL) and vulnerability assessments. (Manual)",
+      "Title": "AZLX-23-002475 Amazon Linux 2023 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management Category Assurance ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Amazon Linux 2023 must be configured to prohibit or restrict the use of functions, ports,\nprotocols, and/or services, as defined in the Ports, Protocols, and Services\nManagement Category Assurance List (PPSM CAL) and vulnerability assessments.\nGROUP ID: V-274158\nRULE ID: SV-274158r1120727",
       "Rationale": "To prevent unauthorized connection of devices, unauthorized transfer of information, or\nunauthorized tunneling (i.e., embedding of data types within data types), organizations\nmust disable or restrict unused or unnecessary physical and logical ports/protocols on\ninformation systems.\nOperating systems are capable of providing a variety of functions and services. Some of\nthe functions and services provided by default may not be necessary to support\nessential organizational operations. Additionally, it is sometimes convenient to provide\nmultiple services from a single component (e.g., VPN and IPS); however, doing so\nincreases risk over limiting the services provided by any one component.\nTo support the requirements and principles of least functionality, Amazon Linux 2023\nmust support the organizational requirements, providing only essential capabilities and\nlimiting the use of ports, protocols, and/or services to only those required, authorized,\nand approved to conduct official business or to address authorized quality of life issues.\nSatisfies: SRG-OS-000096-GPOS-00050, SRG-OS-000297-GPOS-00115",

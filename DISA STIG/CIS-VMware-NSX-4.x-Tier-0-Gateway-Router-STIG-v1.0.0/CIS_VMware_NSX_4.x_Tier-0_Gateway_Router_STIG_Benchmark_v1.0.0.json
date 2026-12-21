@@ -45,7 +45,7 @@
     {
       "Number": "1.5",
       "Level": "CAT I",
-      "Title": "NT0R-4X-000051 The NSX Tier-0 Gateway router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field by enabling Unicast Reverse Path Forwarding (uRPF). (Manual)",
+      "Title": "NT0R-4X-000051 The NSX Tier-0 Gateway router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field by enabling Unicast Reverse Path ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The NSX Tier-0 Gateway router must be configured to restrict it from accepting\noutbound IP packets that contain an illegitimate address in the source address field by\nenabling Unicast Reverse Path Forwarding (uRPF).\nGROUP ID: V-265428\nRULE ID: SV-265428r994634",
       "Rationale": "A malicious platform can use a compromised host in an enclave to launch cyberattacks\non third parties. This is a common practice in \"botnets\", which are a collection of\ncompromised computers using malware to attack other computers or networks.\nDistributed denial-of-service (DDoS) attacks frequently leverage IP source address\nspoofing to send packets to multiple hosts that in turn will send return traffic to the hosts\nwith the IP addresses that were forged. This can generate significant amounts of traffic.\nTherefore, protection measures to counteract IP source address spoofing must be\ntaken. When uRPF is enabled in strict mode, the packet must be received on the\ninterface that the device would use to forward the return packet; thereby mitigating IP\nsource address spoofing.",

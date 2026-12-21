@@ -177,7 +177,7 @@ pfexec audit -s
 :
 CIS_COMMANDS
 
-setting 1.7 all review 'SOL-11.1-010130 The operating system must support the capability to compile audit records from multiple components within the system into a system-wide (logical or physical) audit trail that is time-correlated to within organization-defined level of tolerance. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+setting 1.7 all review 'SOL-11.1-010130 The operating system must support the capability to compile audit records from multiple components within the system into a system-wide (logical or physical) audit trail that is time-correlated to ... (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
 zonename
 
@@ -531,7 +531,7 @@ xauth remove <display name>
 :
 CIS_COMMANDS
 
-setting 1.68 all review 'SOL-11.1-030010 The graphical login service provides the capability of logging into the system using an X-Windows type interface from the console. If graphical login access for the console is required, the service must be in local-only mode. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+setting 1.68 all review 'SOL-11.1-030010 The graphical login service provides the capability of logging into the system using an X-Windows type interface from the console (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
 pfexec svccfg -s svc:/application/x11/x11-server setprop options/tcp_listen=false
 :
@@ -907,7 +907,7 @@ pfexec dladm set-linkprop -p protection=mac-nospoof,restricted,ip-nospoof,dhcp-n
 :
 CIS_COMMANDS
 
-setting 1.141 all review 'SOL-11.1-060010 The operating system must use mechanisms for authentication to a cryptographic module meeting the requirements of applicable federal laws, Executive orders, directives, policies, regulations, standards, and guidance for such authentication. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+setting 1.141 all review 'SOL-11.1-060010 The operating system must use mechanisms for authentication to a cryptographic module meeting the requirements of applicable federal laws, Executive orders, directives, policies, regulations, ... (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
 zonename
 
@@ -1119,7 +1119,7 @@ bart create > /var/adm/log/bartlogs/[baseline manifest filename]
 :
 CIS_COMMANDS
 
-setting 1.197 all review 'SOL-11.1-090020 The operating system must synchronize internal information system clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers or a time server designated for the appropriate DOD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Manual)' 'CIS marks it as Manual; a file has to be edited' <<'CIS_COMMANDS'
+setting 1.197 all review 'SOL-11.1-090020 The operating system must synchronize internal information system clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers or a time ... (Manual)' 'CIS marks it as Manual; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 zonename
 

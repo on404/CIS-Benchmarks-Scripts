@@ -508,7 +508,7 @@ SW1(config-if)#ip access-group FILTER_PERIMETER in
 SW1(config-if)#end
 ```
 
-## 1.22 CISC-RT-000310 The Cisco perimeter switch must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF). (Manual)
+## 1.22 CISC-RT-000310 The Cisco perimeter switch must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling ... (Manual)
 
 Level: CAT I
 
@@ -845,7 +845,7 @@ SW1(config-if)#ip access-group INGRESS_MANAGEMENT_ACL in
 SW1(config-if)#ip access-group EGRESS_MANAGEMENT_ACL out
 ```
 
-## 1.40 CISC-RT-000660 The Cisco PE switch providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) information using a FIPS-approved message authentication code algorithm. (Manual)
+## 1.40 CISC-RT-000660 The Cisco PE switch providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual ... (Manual)
 
 Level: CAT II
 
@@ -1091,7 +1091,7 @@ SW2(config-if)#ip multicast boundary MULTICAST_SCOPE
 SW2(config-if)#end
 ```
 
-## 1.50 CISC-RT-000860 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization. (Manual)
+## 1.50 CISC-RT-000860 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join ... (Manual)
 
 Level: CAT III
 
@@ -1114,7 +1114,7 @@ SW2(config)#int vlan3
 SW2(config-if)#ip igmp access-group IGMP_JOIN_FILTER
 ```
 
-## 1.51 CISC-RT-000870 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization. (Manual)
+## 1.51 CISC-RT-000870 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a ... (Manual)
 
 Level: CAT II
 
@@ -1137,7 +1137,7 @@ SW2(config)#int vlan3
 SW2(config-if)#ip igmp access-group IGMP_JOIN_FILTER
 ```
 
-## 1.52 CISC-RT-000880 The Cisco multicast Designated switch (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports. (Manual)
+## 1.52 CISC-RT-000880 The Cisco multicast Designated switch (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host ... (Manual)
 
 Level: CAT II
 
@@ -1149,7 +1149,7 @@ SW2(config)#int vlan3
 SW2(config-if)#ip igmp limit 2
 ```
 
-## 1.53 CISC-RT-000890 The Cisco multicast Designated switch (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed. (Automated)
+## 1.53 CISC-RT-000890 The Cisco multicast Designated switch (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any ... (Automated)
 
 Level: CAT II
 

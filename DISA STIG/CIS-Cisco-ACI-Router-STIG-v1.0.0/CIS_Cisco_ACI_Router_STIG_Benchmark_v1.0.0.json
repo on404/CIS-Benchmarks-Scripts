@@ -60,7 +60,7 @@
     {
       "Number": "1.6",
       "Level": "CAT III",
-      "Title": "CACI-RT-000006 The Cisco ACI Multicast Source Discovery Protocol (MSDP) must be configured to filter source-active (SA) multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups. (Manual)",
+      "Title": "CACI-RT-000006 The Cisco ACI Multicast Source Discovery Protocol (MSDP) must be configured to filter source-active (SA) multicast advertisements to external MSDP peers to avoid global visibility of local-only ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco ACI Multicast Source Discovery Protocol (MSDP) must be configured to filter\nsource-active (SA) multicast advertisements to external MSDP peers to avoid global\nvisibility of local-only multicast sources and groups.\nGROUP ID: V-272066\nRULE ID: SV-272066r1115725",
       "Rationale": "To avoid global visibility of local information, there are a number of source-group (S, G)\nstates in a PIM-SM domain that must not be leaked to another domain, such as\nmulticast sources with private address, administratively scoped multicast addresses,\nand the auto-RP groups (224.0.1.39 and 224.0.1.40).\nAllowing a multicast distribution tree, local to the core, to extend beyond its boundary\ncould enable local multicast traffic to leak into other autonomous systems and customer\nnetworks.",
@@ -137,7 +137,7 @@
     {
       "Number": "1.13",
       "Level": "CAT III",
-      "Title": "CACI-RT-000013 The Cisco ACI multicast rendezvous point (RP) must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the designated router (DR) for any undesirable multicast groups and sources. (Manual)",
+      "Title": "CACI-RT-000013 The Cisco ACI multicast rendezvous point (RP) must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the designated router (DR) for any undesirable ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco ACI multicast rendezvous point (RP) must be configured to filter Protocol\nIndependent Multicast (PIM) Register messages received from the designated router\n(DR) for any undesirable multicast groups and sources.\nGROUP ID: V-272073\nRULE ID: SV-272073r1114086",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. An attacker can flood a\nnetwork segment with multicast packets, over-using the available bandwidth and\nthereby creating a denial-of-service (DoS) condition. Hence, it is imperative that register\nmessages are accepted only for authorized multicast groups and sources.\nBy configuring route maps, the distribution of RP information that is distributed\nthroughout the network can be controlled. Specify the BSRs or mapping agents to be\nlistened to on each client router and the list of candidates to be advertised (listened to)\non each BSR and mapping agent to ensure that what is advertised is what is expected.",
@@ -148,7 +148,7 @@
     {
       "Number": "1.14",
       "Level": "CAT III",
-      "Title": "CACI-RT-000014 The multicast rendezvous point (RP) Cisco ACI must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the designated router (DR) for any undesirable multicast groups. (Manual)",
+      "Title": "CACI-RT-000014 The multicast rendezvous point (RP) Cisco ACI must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the designated router (DR) for any undesirable multicast ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The multicast rendezvous point (RP) Cisco ACI must be configured to filter Protocol\nIndependent Multicast (PIM) Join messages received from the designated router (DR)\nfor any undesirable multicast groups.\nGROUP ID: V-272074\nRULE ID: SV-272074r1114271",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. An attacker can flood a\nnetwork segment with multicast packets, over-using the available bandwidth and\nthereby creating a denial-of-service (DoS) condition. Hence, it is imperative that join\nmessages are only accepted for authorized multicast groups.\nIn a Cisco ACI fabric, the border leaf switches are responsible for handling external\nmulticast traffic and are where access control lists (ACLs) to filter PIM Join messages\nwould be applied.",
@@ -324,7 +324,7 @@
     {
       "Number": "1.30",
       "Level": "CAT III",
-      "Title": "CACI-RT-000030 The Cisco ACI multicast rendezvous point (RP) must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries. (Manual)",
+      "Title": "CACI-RT-000030 The Cisco ACI multicast rendezvous point (RP) must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco ACI multicast rendezvous point (RP) must be configured to limit the multicast\nforwarding cache so that its resources are not saturated by managing an overwhelming\nnumber of Protocol Independent Multicast (PIM) and Multicast Source Discovery\nProtocol (MSDP) source-active entries.\nGROUP ID: V-272090\nRULE ID: SV-272090r1114314",
       "Rationale": "MSDP peering between networks enables sharing of multicast source information.\nEnclaves with an existing multicast topology using PIM-SM can configure their RP\nrouters to peer with MSDP routers. As a first step of defense against a denial-of-service\n(DoS) attack, all RP routers must limit the multicast forwarding cache to ensure router\nresources are not saturated managing an overwhelming number of PIM and MSDP\nsource-active entries.",
@@ -346,7 +346,7 @@
     {
       "Number": "1.32",
       "Level": "CAT II",
-      "Title": "CACI-RT-000032 The Cisco ACI must be configured to limit the mroute states created by Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) reports on a Cisco APIC Bridge Domain (BD) or interface. (Manual)",
+      "Title": "CACI-RT-000032 The Cisco ACI must be configured to limit the mroute states created by Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) reports on a Cisco APIC Bridge Domain (BD) or ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco ACI must be configured to limit the mroute states created by Internet Group\nManagement Protocol (IGMP) and Multicast Listener Discovery (MLD) reports on a\nCisco APIC Bridge Domain (BD) or interface.\nGROUP ID: V-272092\nRULE ID: SV-272092r1114104",
       "Rationale": "Limiting mroute states helps prevent excessive multicast traffic flooding on the network\nby controlling the number of multicast groups a segment can join. By limiting multicast\nroutes, the APIC can better manage its internal resources and prevent potential\nperformance issues due to excessive multicast traffic. Depending on the ACI\nconfiguration, set a global IGMP state limit which would apply across all interfaces, or it\nmay be necessary to configure limits on individual interfaces.",
@@ -379,7 +379,7 @@
     {
       "Number": "1.35",
       "Level": "CAT III",
-      "Title": "CACI-RT-000035 The Cisco ACI multicast must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization. (Manual)",
+      "Title": "CACI-RT-000035 The Cisco ACI multicast must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco ACI multicast must be configured to filter the Internet Group Management\nProtocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow\nhosts to join only multicast groups that have been approved by the organization.\nGROUP ID: V-272095\nRULE ID: SV-272095r1115727",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. Large unicast flows\ntend to be fairly isolated (i.e., someone doing a file download here or there), whereas\nmulticast can have broader impact on bandwidth consumption, resulting in extreme\nnetwork congestion. Hence, it is imperative that there is multicast admission control to\nrestrict which multicast groups hosts are allowed to join via IGMP or MLD.",
@@ -390,7 +390,7 @@
     {
       "Number": "1.36",
       "Level": "CAT II",
-      "Title": "CACI-RT-000036 The Cisco ACI multicast must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization. (Manual)",
+      "Title": "CACI-RT-000036 The Cisco ACI multicast must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco ACI multicast must be configured to filter the Internet Group Management\nProtocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow\nhosts to join a multicast group only from sources that have been approved by the\norganization.\nGROUP ID: V-272096\nRULE ID: SV-272096r1114286",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. Large unicast flows\ntend to be fairly isolated (i.e., someone doing a file download here or there), whereas\nmulticast can have broader impact on bandwidth consumption, resulting in extreme\nnetwork congestion. Hence, it is imperative that there is multicast admission control to\nrestrict which multicast groups hosts are allowed to join via IGMP or MLD.",
@@ -489,7 +489,7 @@
     {
       "Number": "1.45",
       "Level": "CAT III",
-      "Title": "CACI-RT-000045 The MPLS Cisco ACI with Resource Reservation Protocol Traffic Engineering (RSVP-TE) enabled must be configured with message pacing or refresh reduction to adjust the maximum number of RSVP messages to an output queue based on the link speed and input queue size of adjacent core Cisco ACIs. (Manual)",
+      "Title": "CACI-RT-000045 The MPLS Cisco ACI with Resource Reservation Protocol Traffic Engineering (RSVP-TE) enabled must be configured with message pacing or refresh reduction to adjust the maximum number of RSVP messages ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The MPLS Cisco ACI with Resource Reservation Protocol Traffic Engineering (RSVP-\nTE) enabled must be configured with message pacing or refresh reduction to adjust the\nmaximum number of RSVP messages to an output queue based on the link speed and\ninput queue size of adjacent core Cisco ACIs.\nGROUP ID: V-272105\nRULE ID: SV-272105r1114299",
       "Rationale": "RSVP-TE can be used to perform constraint-based routing when building LSP tunnels\nwithin the network core that will support QoS and traffic engineering requirements.\nRSVP-TE is also used to enable MPLS Fast Reroute, a network restoration mechanism\nthat will reroute traffic onto a backup LSP in case of a node or link failure along the\nprimary path. When there is a disruption in the MPLS core, such as a link flap or router\nreboot, the result is a significant amount of RSVP signaling, such as \"PathErr\" and\n\"ResvErr\" messages that need to be sent for every LSP using that link.\nRSVP messages are sent out using either hop-by-hop or with the router alert bit set in\nthe IP header. This means that every router along the path must examine the packet to\ndetermine if additional processing is required for these RSVP messages. If there is\nenough signaling traffic in the network, it is possible for an interface to receive more\npackets for its input queue than it can hold, resulting in dropped RSVP messages and\nhence slower RSVP convergence. Increasing the size of the interface input queue can\nhelp prevent dropping packets; however, there is still the risk of having a burst of\nsignaling traffic that can fill the queue. Solutions to mitigate this risk are RSVP message\npacing or refresh reduction to control the rate at which RSVP messages are sent. RSVP\nrefresh reduction includes the following features: RSVP message bundling, RSVP\nMessage ID to reduce message processing overhead, reliable delivery of RSVP\nmessages using Message ID, and summary refresh to reduce the amount of information\ntransmitted every refresh interval.\nTo configure a rate-limit on RSVP bandwidth on a Cisco ACI interface, use the\ncommand \"ip rsvp bandwidth\" within the interface configuration mode, specifying the\ndesired bandwidth value in kilobits per second (kbps), which will act as the maximum\nreservable bandwidth for RSVP traffic on that interface. For more granular control,\nconsider creating a dedicated RSVP policy to further define how bandwidth is allocated\nbased on specific traffic characteristics. Optionally, specify a percentage of the interface\nbandwidth by using the \"percent\" keyword with the command.",

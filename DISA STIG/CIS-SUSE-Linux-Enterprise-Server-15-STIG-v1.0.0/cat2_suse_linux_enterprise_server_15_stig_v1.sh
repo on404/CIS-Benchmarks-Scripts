@@ -166,7 +166,7 @@ sudo systemctl restart sshd.service
 :
 CIS_COMMANDS
 
-setting 1.21 all review 'SLES-15-010220 The SUSE operating system must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List (CAL) and vulnerability assessments. (Manual)' 'CIS marks it as Manual; a firewall change can cut off remote access' <<'CIS_COMMANDS'
+setting 1.21 all review 'SLES-15-010220 The SUSE operating system must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services as defined in the Ports, Protocols, and Services Management (PPSM) ... (Manual)' 'CIS marks it as Manual; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
 sudo systemctl enable firewalld.service
 

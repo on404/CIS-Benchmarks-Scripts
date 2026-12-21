@@ -356,7 +356,7 @@ sudo dnf reinstall -y openssh-server
 :
 CIS_COMMANDS
 
-setting 1.49 all ready 'AZLX-23-001205 Amazon Linux 2023 server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Automated)' '' <<'CIS_COMMANDS'
+setting 1.49 all ready 'AZLX-23-001205 Amazon Linux 2023 server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server ... (Automated)' '' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 
@@ -364,7 +364,7 @@ sudo update-crypto-policies --set FIPS
 :
 CIS_COMMANDS
 
-setting 1.50 all ready 'AZLX-23-001210 Amazon Linux 2023 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Automated)' '' <<'CIS_COMMANDS'
+setting 1.50 all ready 'AZLX-23-001210 Amazon Linux 2023 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of ... (Automated)' '' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 

@@ -68,7 +68,7 @@ work product, related to personal representation or services by attorneys,
 psychotherapists, or clergy, and their assistants. Such communications and work
 product are private and confidential. See User Agreement for details."
 
-## 1.5 NMGR-4X-000014 The NSX Manager must retain the Standard Mandatory DOD Notice and Consent Banner on the screen until the administrator acknowledges the usage conditions and takes explicit actions to log on for further access. (Manual)
+## 1.5 NMGR-4X-000014 The NSX Manager must retain the Standard Mandatory DOD Notice and Consent Banner on the screen until the administrator acknowledges the usage conditions and takes explicit actions to log on for ... (Manual)
 
 Level: CAT II
 

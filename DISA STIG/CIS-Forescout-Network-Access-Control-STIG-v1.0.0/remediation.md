@@ -2,7 +2,7 @@
 
 Text between `<` and `>` is a placeholder to replace with your own value.
 
-## 1.1 FORE-NC-000010 Forescout must enforce approved access by employing admissions assessment filters that include, at a minimum, device attributes such as type, IP address, resource group, and/or mission conditions as defined in Forescout System Security Plan (SSP). This is required for compliance with C2C Step 4. (Manual)
+## 1.1 FORE-NC-000010 Forescout must enforce approved access by employing admissions assessment filters that include, at a minimum, device attributes such as type, IP address, resource group, and/or mission conditions as ... (Manual)
 
 Level: CAT I
 
@@ -16,7 +16,7 @@ policies per the SSP. Example only:
 then click "Next".
 6. Select "Finish, then click "Apply".
 
-## 1.2 FORE-NC-000020 Endpoint policy assessment must proceed after the endpoint attempting access has been identified using an approved identification method such as IP address. This is required for compliance with C2C Step 2. (Manual)
+## 1.2 FORE-NC-000020 Endpoint policy assessment must proceed after the endpoint attempting access has been identified using an approved identification method such as IP address (Manual)
 
 Level: CAT I
 
@@ -26,7 +26,7 @@ policies per the SSP.
 2. In accordance with the SSP, ensure that the endpoint compliance assessment
 policies have been configured and are functioning properly.
 
-## 1.3 FORE-NC-000030 For endpoints that require automated remediation, Forescout must be configured to logically separate endpoints from the trusted network traffic during remediation. This is required for compliance with C2C Step 4. (Manual)
+## 1.3 FORE-NC-000030 For endpoints that require automated remediation, Forescout must be configured to logically separate endpoints from the trusted network traffic during remediation (Manual)
 
 Level: CAT I
 
@@ -43,7 +43,7 @@ This collects a series of attributes for each endpoint that can then be used in 
 the unique identifier. However, by default the IP address is used, for example in the log
 records.
 
-## 1.4 FORE-NC-000040 If a device requesting access fails Forescout policy assessment, Forescout must communicate with other components and the switch to either terminate the session or isolate the device from the trusted network for remediation. This is required for compliance with C2C Step 3. (Manual)
+## 1.4 FORE-NC-000040 If a device requesting access fails Forescout policy assessment, Forescout must communicate with other components and the switch to either terminate the session or isolate the device from the trusted ... (Manual)
 
 Level: CAT I
 
@@ -75,7 +75,7 @@ Log on to the Forescout UI.
 3. In the Sub-Rules section, select a policy and click "Edit".
 4. From the Actions section, click Add \>\> Notify \>\> and select a notification method.
 
-## 1.6 FORE-NC-000060 Forescout must be configured so that all client machines are assessed by Forescout with exceptions that are allowed to bypass Forescout based on account or account type, as approved by the information system security manager (ISSM) and documented in the System Security Plan (SSP). This is required for compliance with C2C Step 1. (Manual)
+## 1.6 FORE-NC-000060 Forescout must be configured so that all client machines are assessed by Forescout with exceptions that are allowed to bypass Forescout based on account or account type, as approved by the ... (Manual)
 
 Level: CAT I
 
@@ -94,7 +94,7 @@ Create a policy that uses the exemption group.
 4. In the Policy screen, select the exceptions group created in the prior step, click
 "OK" several times, and then click "Apply".
 
-## 1.7 FORE-NC-000090 When devices fail the policy assessment, Forescout must create a record with sufficient detail suitable for forwarding to a remediation server for automated remediation or sending to the user for manual remediation. This is required for compliance with C2C Step 3. (Manual)
+## 1.7 FORE-NC-000090 When devices fail the policy assessment, Forescout must create a record with sufficient detail suitable for forwarding to a remediation server for automated remediation or sending to the user for ... (Manual)
 
 Level: CAT II
 
@@ -104,7 +104,7 @@ Log on to the Forescout UI.
 been configured to notify the user and/or network administrator of required
 action.
 
-## 1.8 FORE-NC-000100 Forescout must place client machines on a blacklist or terminate network communications on devices when critical security issues are found that put the network at risk. This is required for compliance with C2C Step 4. (Manual)
+## 1.8 FORE-NC-000100 Forescout must place client machines on a blacklist or terminate network communications on devices when critical security issues are found that put the network at risk (Manual)
 
 Level: CAT I
 
@@ -119,7 +119,7 @@ If Forescout does not place client machines on a blacklist or terminate network
 communications on devices when critical security issues are found that put the network
 at risk, this is a finding.
 
-## 1.9 FORE-NC-000110 Forescout must be configured so client machines do not communicate with other network devices in the DMZ or subnet except as needed to perform an access client assessment or to identify themselves. This is required for compliance with C2C Step 2. (Manual)
+## 1.9 FORE-NC-000110 Forescout must be configured so client machines do not communicate with other network devices in the DMZ or subnet except as needed to perform an access client assessment or to identify themselves (Manual)
 
 Level: CAT II
 
@@ -173,7 +173,7 @@ longer authorized.
 enabled on any devices that have not met or are removed from the authorized
 group.
 
-## 1.11 FORE-NC-000130 Forescout must enforce the revocation of endpoint access authorizations at the next compliance assessment interval based on changes to the compliance assessment security policy. This is required for compliance with C2C Step 4. (Manual)
+## 1.11 FORE-NC-000130 Forescout must enforce the revocation of endpoint access authorizations at the next compliance assessment interval based on changes to the compliance assessment security policy (Manual)
 
 Level: CAT II
 
@@ -218,7 +218,7 @@ Or
 Configure external module (e.g., Splunk) per instructions to send appliance logs from
 each Forescout appliance to the separate destination.
 
-## 1.14 FORE-NC-000170 Forescout must generate a critical alert to be sent to the Information System Security Officer (ISSO) and Systems Administrator (SA) (at a minimum) in the event of an audit processing failure. This is required for compliance with C2C Step 1. (Manual)
+## 1.14 FORE-NC-000170 Forescout must generate a critical alert to be sent to the Information System Security Officer (ISSO) and Systems Administrator (SA) (at a minimum) in the event of an audit processing failure (Manual)
 
 Level: CAT II
 
@@ -249,7 +249,7 @@ all IP addresses identified within the SSP.
 3. Configure IP addresses associated with the SSP and label within the IP
 Assignments list, and then select "Apply".
 
-## 1.16 FORE-NC-000190 Forescout must be configured to apply dynamic ACLs that restrict the use of ports when non-entity endpoints are connected using MAC Authentication Bypass (MAB). This is required for compliance with C2C Step 4. (Manual)
+## 1.16 FORE-NC-000190 Forescout must be configured to apply dynamic ACLs that restrict the use of ports when non-entity endpoints are connected using MAC Authentication Bypass (MAB) (Manual)
 
 Level: CAT II
 
@@ -266,7 +266,7 @@ policy also applies one of the following actions:
 7. -WLAN Role.
 8. -VLAN Change.
 
-## 1.17 FORE-NC-000210 Forescout must reveal error messages only to the Information System Security Officer (ISSO), Information System Security Manager (ISSM), and System Administrator (SA). This is required for compliance with C2C Step 1. (Manual)
+## 1.17 FORE-NC-000210 Forescout must reveal error messages only to the Information System Security Officer (ISSO), Information System Security Manager (ISSM), and System Administrator (SA) (Manual)
 
 Level: CAT II
 
@@ -309,7 +309,7 @@ the switch.
 2. Go to Tools \>\> Options \>\> Switch \>\> Permissions \>\> Advanced.
 3. Set the Maximum connected endpoints per port to one.
 
-## 1.20 FORE-NC-000260 For TLS connections, Forescout must automatically terminate the session when a client certificate is requested and the client does not have a suitable certificate. This is required for compliance with C2C Step 1. (Manual)
+## 1.20 FORE-NC-000260 For TLS connections, Forescout must automatically terminate the session when a client certificate is requested and the client does not have a suitable certificate (Manual)
 
 Level: CAT II
 
@@ -325,7 +325,7 @@ site's SSP, then click "Apply".
 6. In the Client-Server Connection, ensure the Minimum Supported TLS Version is
 set to TLS version 1.2.
 
-## 1.21 FORE-NC-000270 Forescout must use TLS 1.2, at a minimum, to protect the confidentiality of information passed between the endpoint agent and Forescout for the purposes of client posture assessment. This is required for compliance with C2C Step 1. (Manual)
+## 1.21 FORE-NC-000270 Forescout must use TLS 1.2, at a minimum, to protect the confidentiality of information passed between the endpoint agent and Forescout for the purposes of client posture assessment (Manual)
 
 Level: CAT II
 
@@ -340,7 +340,7 @@ site's SSP, then click "Apply".
 5. In the Client-Server Connection, ensure the Minimum Supported TLS Version is
 set to TLS version 1.2.
 
-## 1.22 FORE-NC-000290 Communications between Forescout endpoint agent and the switch must transmit access authorization information via a protected path using a cryptographic mechanism. This is required for compliance with C2C Step 1. (Manual)
+## 1.22 FORE-NC-000290 Communications between Forescout endpoint agent and the switch must transmit access authorization information via a protected path using a cryptographic mechanism (Manual)
 
 Level: CAT II
 
@@ -383,7 +383,7 @@ State".
 4. In the Actions box, click "Add" and select a block action in accordance with the
 SSP.
 
-## 1.25 FORE-NC-000460 Forescout must use a bidirectional authentication mechanism configured with a FIPS-validated Advanced Encryption Standard (AES) cipher block algorithm to authenticate with the endpoint device. This is required for compliance with C2C Step 1. (Manual)
+## 1.25 FORE-NC-000460 Forescout must use a bidirectional authentication mechanism configured with a FIPS-validated Advanced Encryption Standard (AES) cipher block algorithm to authenticate with the endpoint device (Manual)
 
 Level: CAT II
 

@@ -185,7 +185,7 @@ Configure PIM to just-in-time (JIT) access and employ the principle of least pri
 access.
 When assigning privileged roles to accounts, select the assignment type of "Eligible".
 
-## 1.10 ENTR-ID-003350 Microsoft Entra ID must, for password-based authentication, verify when users create or update passwords that the passwords are not found on the list of commonly used, expected, or compromised passwords. (Manual)
+## 1.10 ENTR-ID-003350 Microsoft Entra ID must, for password-based authentication, verify when users create or update passwords that the passwords are not found on the list of commonly used, expected, or compromised ... (Manual)
 
 Level: CAT II
 

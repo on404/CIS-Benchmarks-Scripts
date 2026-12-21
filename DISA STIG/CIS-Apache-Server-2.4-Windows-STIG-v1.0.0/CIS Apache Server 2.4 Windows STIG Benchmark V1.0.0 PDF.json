@@ -71,7 +71,7 @@
     {
       "Number": "1.7",
       "Level": "CAT II",
-      "Title": "AS24-W1-000130 An Apache web server, behind a load balancer or proxy server, must produce log records containing the client IP information as the source and destination and not the load balancer or proxy IP information with each event. (Manual)",
+      "Title": "AS24-W1-000130 An Apache web server, behind a load balancer or proxy server, must produce log records containing the client IP information as the source and destination and not the load balancer or proxy IP ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "An Apache web server, behind a load balancer or proxy server, must produce log\nrecords containing the client IP information as the source and destination and not the\nload balancer or proxy IP information with each event.\nGROUP ID: V-214312\nRULE ID: SV-214312r960900",
       "Rationale": "Apache web server logging capability is critical for accurate forensic analysis. Without\nsufficient and accurate information, a correct replay of the events cannot be determined.\nAscertaining the correct source, e.g., source IP, of the events is important during\nforensic analysis. Correctly determining the source will add information to the overall\nreconstruction of the logable event. By determining the source of the event correctly,\nanalysis of the enterprise can be undertaken to determine if the event compromised\nother assets within the enterprise.\nWithout sufficient information establishing the source of the logged event, investigation\ninto the cause of event is severely hindered. Log record content that may be necessary\nto satisfy the requirement of this control includes but is not limited to time stamps,\nsource and destination IP addresses, user/process identifiers, event descriptions,\napplication-specific events, success/fail indications, file names involved, access control,\nand flow control rules invoked.",
@@ -280,7 +280,7 @@
     {
       "Number": "1.26",
       "Level": "CAT II",
-      "Title": "AS24-W1-000470 Cookies exchanged between the Apache web server and client, such as session cookies, must have security settings that disallow cookie access outside the originating Apache web server and hosted application. (Manual)",
+      "Title": "AS24-W1-000470 Cookies exchanged between the Apache web server and client, such as session cookies, must have security settings that disallow cookie access outside the originating Apache web server and hosted ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Cookies exchanged between the Apache web server and client, such as session\ncookies, must have security settings that disallow cookie access outside the originating\nApache web server and hosted application.\nGROUP ID: V-214332\nRULE ID: SV-214332r1043180",
       "Rationale": "Cookies are used to exchange data between the web server and the client. Cookies,\nsuch as a session cookie, may contain session information and user credentials used to\nmaintain a persistent connection between the user and the hosted application since\nHTTP/HTTPS is a stateless protocol.\nWhen the cookie parameters are not set properly (i.e., domain and path parameters),\ncookies can be shared within hosted applications residing on the same web server or to\napplications hosted on different web servers residing on the same domain.",
@@ -478,7 +478,7 @@
     {
       "Number": "1.44",
       "Level": "CAT II",
-      "Title": "AS24-W1-000740 The Apache web server must use a logging mechanism that is configured to provide a warning to the Information System Security Officer (ISSO) and System Administrator (SA) when allocated record storage volume reaches 75 percent of maximum log record storage capacity. (Manual)",
+      "Title": "AS24-W1-000740 The Apache web server must use a logging mechanism that is configured to provide a warning to the Information System Security Officer (ISSO) and System Administrator (SA) when allocated record ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Apache web server must use a logging mechanism that is configured to provide a\nwarning to the Information System Security Officer (ISSO) and System Administrator\n(SA) when allocated record storage volume reaches 75 percent of maximum log record\nstorage capacity.\nGROUP ID: V-214350\nRULE ID: SV-214350r961398",
       "Rationale": "It is critical for the appropriate personnel to be aware if a system is at risk of failing to\nprocess logs as required. Log processing failures include software/hardware errors,\nfailures in the log capturing mechanisms, and log storage capacity being reached or\nexceeded.\nIf log capacity were to be exceeded, then events subsequently occurring would not be\nrecorded. Organizations must define a maximum allowable percentage of storage\ncapacity serving as an alarming threshold (e.g., web server has exceeded 75 percent of\nlog storage capacity allocated), at which time the Apache web server or the logging\nmechanism the web server uses will provide a warning to the ISSO and SA at a\nminimum.\nThis requirement can be met by configuring the Apache web server to use a dedicated\nlog tool that meets this requirement.",
@@ -566,7 +566,7 @@
     {
       "Number": "1.52",
       "Level": "CAT III",
-      "Title": "AS24-W1-000950 The Apache web server must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs. (Manual)",
+      "Title": "AS24-W1-000950 The Apache web server must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Apache web server must be configured in accordance with the security\nconfiguration settings based on DoD security configuration or implementation guidance,\nincluding STIGs, NSA configuration guides, CTOs, and DTMs.\nGROUP ID: V-214358\nRULE ID: SV-214358r961863",
       "Rationale": "Configuring the Apache web server to implement organization-wide security\nimplementation guides and security checklists guarantees compliance with federal\nstandards and establishes a common security baseline across the DoD that reflects the\nmost restrictive security posture consistent with operational requirements.\nConfiguration settings are the set of parameters that can be changed that affect the\nsecurity posture and/or functionality of the system. Security-related parameters are\nparameters impacting the security state of the Apache web server, including the\nparameters required to satisfy other security control requirements.",

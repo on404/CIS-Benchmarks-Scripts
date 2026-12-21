@@ -63,7 +63,7 @@ NOTE: Your log format may be using different variables based on your environment
 however, it should be verified to be producing the same end result of logged elements.
 External - General
 
-## 1.7 AS24-W1-000130 An Apache web server, behind a load balancer or proxy server, must produce log records containing the client IP information as the source and destination and not the load balancer or proxy IP information with each event. (Manual)
+## 1.7 AS24-W1-000130 An Apache web server, behind a load balancer or proxy server, must produce log records containing the client IP information as the source and destination and not the load balancer or proxy IP ... (Manual)
 
 Level: CAT II
 
@@ -296,7 +296,7 @@ Set the "SessionMaxAge" directive to a value of no more than "600".
 Add the directive if it does not exist.
 Restart the Apache service.
 
-## 1.26 AS24-W1-000470 Cookies exchanged between the Apache web server and client, such as session cookies, must have security settings that disallow cookie access outside the originating Apache web server and hosted application. (Manual)
+## 1.26 AS24-W1-000470 Cookies exchanged between the Apache web server and client, such as session cookies, must have security settings that disallow cookie access outside the originating Apache web server and hosted ... (Manual)
 
 Level: CAT II
 
@@ -459,7 +459,7 @@ Level: CAT II
 Work with the SIEM administrator to integrate with an organizations security
 infrastructure.
 
-## 1.44 AS24-W1-000740 The Apache web server must use a logging mechanism that is configured to provide a warning to the Information System Security Officer (ISSO) and System Administrator (SA) when allocated record storage volume reaches 75 percent of maximum log record storage capacity. (Manual)
+## 1.44 AS24-W1-000740 The Apache web server must use a logging mechanism that is configured to provide a warning to the Information System Security Officer (ISSO) and System Administrator (SA) when allocated record ... (Manual)
 
 Level: CAT II
 
@@ -536,7 +536,7 @@ Change passwords for any local accounts that are present and are used by Apache
 Web Server.
 Develop an internal process for changing passwords on a regular basis.
 
-## 1.52 AS24-W1-000950 The Apache web server must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs. (Manual)
+## 1.52 AS24-W1-000950 The Apache web server must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration ... (Manual)
 
 Level: CAT III
 

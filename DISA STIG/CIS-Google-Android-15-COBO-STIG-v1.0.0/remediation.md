@@ -90,7 +90,7 @@ COPE:
 3. Select "Personal Profile".
 4. Set "Max password failures for local wipe" to a number between 1 and 10.
 
-## 1.6 GOOG-15-006500 Google Android 15 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection: DOD-approved commercial app repository, MDM server, mobile application store]. (Manual)
+## 1.6 GOOG-15-006500 Google Android 15 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection (Manual)
 
 Level: CAT II
 
@@ -102,7 +102,7 @@ COBO and COPE:
 2. Toggle "Disallow install unknown sources" to "ON".
 3. Toggle "Disallow installs from unknown sources globally" to "ON".
 
-## 1.7 GOOG-15-006600 Google Android 15 must be configured to enforce an application installation policy by specifying an application allow list that restricts applications by the following characteristics: [selection: list of digital signatures, cryptographic hash values, names, application version]. (Manual)
+## 1.7 GOOG-15-006600 Google Android 15 must be configured to enforce an application installation policy by specifying an application allow list that restricts applications by the following characteristics (Manual)
 
 Level: CAT II
 
@@ -114,7 +114,7 @@ COBO and COPE:
 3. Push updated policy to the device.
 Note: Managed Google Play is an allowed App Store.
 
-## 1.8 GOOG-15-006700 (Manual)
+## 1.8 GOOG-15-006700 Google Android 15 allow list must be configured to not include applications with the following characteristics (Manual)
 
 Level: CAT II
 
@@ -146,7 +146,7 @@ Note: This restriction does not include Gemini Nano. Gemini Nano is a built-in c
 of Android 15 and processes device data on the device. See Section 2 "Artificial
 Intelligence Restrictions" of the STIG Supplemental document for more information.
 
-## 1.10 GOOG-15-006800 Google Android 15 must be configured to not display the following (work profile) notifications when the device is locked: [selection: a. email notifications b. calendar appointments c. contact associated with phone call notification d. text message notification e. other application-based notifications f. all notifications]. (Manual)
+## 1.10 GOOG-15-006800 Google Android 15 must be configured to not display the following (work profile) notifications when the device is locked (Manual)
 
 Level: CAT II
 
@@ -293,7 +293,7 @@ COBO and COPE:
 2. Open "Set user restrictions".
 3. Toggle "Disallow modify accounts" to "ON".
 
-## 1.20 GOOG-15-009400 Google Android 15 must be configured to disable all Bluetooth profiles except for HSP (Headset Profile), HFP (Hands-Free Profile), SPP (Serial Port Profile), A2DP (Advanced Audio Distribution Profile), AVRCP (Audio/Video Remote Control Profile), and PBAP (Phone Book Access Profile). (Manual)
+## 1.20 GOOG-15-009400 Google Android 15 must be configured to disable all Bluetooth profiles except for HSP (Headset Profile), HFP (Hands-Free Profile), SPP (Serial Port Profile), A2DP (Advanced Audio Distribution ... (Manual)
 
 Level: CAT III
 
@@ -377,7 +377,7 @@ COPE:
 1. Open "Set user restrictions on parent".
 2. Toggle "Disallow sharing admin configured Wi-Fi" to "ON".
 
-## 1.24 GOOG-15-009950 Google Android 15 must be configured to enforce a password for Wi-Fi and Bluetooth hotspot, if approved for use by the approving authority (AO). If not approved for use, Wi-Fi and Bluetooth hotspot must be disabled. (Manual)
+## 1.24 GOOG-15-009950 Google Android 15 must be configured to enforce a password for Wi-Fi and Bluetooth hotspot, if approved for use by the approving authority (AO) (Manual)
 
 Level: CAT II
 

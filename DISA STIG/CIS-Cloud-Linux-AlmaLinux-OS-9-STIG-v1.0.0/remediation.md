@@ -242,7 +242,7 @@ $ sudo update-crypto-policies --set FIPS
 
 Setting system policy to FIPS
 
-## 1.15 ALMA-09-003320 The AlmaLinux 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.
+## 1.15 ALMA-09-003320 The AlmaLinux 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server ...
 
 Level: CAT I
 
@@ -273,7 +273,7 @@ running the following commands:
 $ sudo dnf reinstall openssh-server
 ```
 
-## 1.17 ALMA-09-003540 The AlmaLinux OS 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.
+## 1.17 ALMA-09-003540 The AlmaLinux OS 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH ...
 
 Level: CAT I
 

@@ -69,7 +69,7 @@ Administrators - Full Control
 The default locations are:
 DNS Server %SystemRoot%\System32\Winevt\Logs\DNS Server.evtx
 
-## 1.6 WDNS-22-000007 The validity period for the Resource Record Signatures (RRSIGs) covering the Delegation Signer (DS) Resource Record (RR) for a zone's delegated children must be no less than two days and no more than one week. (Manual)
+## 1.6 WDNS-22-000007 The validity period for the Resource Record Signatures (RRSIGs) covering the Delegation Signer (DS) Resource Record (RR) for a zone's delegated children must be no less than two days and no more than ... (Manual)
 
 Level: CAT II
 
@@ -103,7 +103,7 @@ Click the "Forwarders" tab.
 If forwarders are not being used, click the "Advanced" tab.
 Select the "Disable recursion (also disables forwarders)" check box.
 
-## 1.9 WDNS-22-000010 Forwarders on an authoritative Windows DNS Server, if enabled for external resolution, must forward only to an internal, non-Active Directory (AD)-integrated DNS server or to the DOD Enterprise Recursive Services (ERS). (Manual)
+## 1.9 WDNS-22-000010 Forwarders on an authoritative Windows DNS Server, if enabled for external resolution, must forward only to an internal, non-Active Directory (AD)-integrated DNS server or to the DOD Enterprise ... (Manual)
 
 Level: CAT II
 
@@ -955,7 +955,7 @@ From the expanded list, right-click to select the zone (repeat for each hosted z
 point to DNSSEC, and then click "Sign the Zone" using either approved saved
 parameters or approved custom parameters.
 
-## 1.66 WDNS-22-000072 The Windows DNS Server must implement NIST FIPS-validated cryptography for provisioning digital signatures, generating cryptographic hashes, and protecting unclassified information requiring confidentiality. (Manual)
+## 1.66 WDNS-22-000072 The Windows DNS Server must implement NIST FIPS-validated cryptography for provisioning digital signatures, generating cryptographic hashes, and protecting unclassified information requiring ... (Manual)
 
 Level: CAT II
 
@@ -1051,7 +1051,7 @@ administrator if functionality of DNSSEC/TSIG has been removed or broken or, at 
 minimum, document and implement a procedure to review the diagnostic logs on a
 routine basis every day.
 
-## 1.75 WDNS-22-000081 The Windows DNS Server must be configured to notify the information system security officer (ISSO), information system security manager (ISSM), or DNS administrator when functionality of DNSSEC/TSIG has been removed or broken. (Manual)
+## 1.75 WDNS-22-000081 The Windows DNS Server must be configured to notify the information system security officer (ISSO), information system security manager (ISSM), or DNS administrator when functionality of DNSSEC/TSIG ... (Manual)
 
 Level: CAT II
 
@@ -1074,7 +1074,7 @@ Level: CAT II
 Configure the DNS system to use multifactor authentication for nonlocal access for
 maintenance and diagnostics.
 
-## 1.78 WDNS-22-000094 In the event of a system failure, the Windows DNS Server must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission processes. (Manual)
+## 1.78 WDNS-22-000094 In the event of a system failure, the Windows DNS Server must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least ... (Manual)
 
 Level: CAT II
 
@@ -1093,7 +1093,7 @@ Level: CAT II
 Configure the permissions of the account being used to run the DNS software to have
 the least privileges required to run the DNS software.
 
-## 1.80 WDNS-22-000107 The private keys corresponding to both the zone signing key (ZSK) and the key signing key (KSK) must not be kept on the DNSSEC-aware primary authoritative name server when the name server does not support dynamic updates. (Manual)
+## 1.80 WDNS-22-000107 The private keys corresponding to both the zone signing key (ZSK) and the key signing key (KSK) must not be kept on the DNSSEC-aware primary authoritative name server when the name server does not ... (Manual)
 
 Level: CAT II
 

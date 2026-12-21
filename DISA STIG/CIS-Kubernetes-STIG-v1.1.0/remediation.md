@@ -330,7 +330,7 @@ Set the value of "--audit-log-path" to a secure location for the audit logs to b
 Note: If the API server is running as a Pod, then the manifest will also need to be
 updated to mount the host system filesystem where the audit log file is to be written.
 
-## 1.27 CNTR-K8-000700 Kubernetes API Server must generate audit records that identify what type of event has occurred, identify the source of the event, contain the event results, identify any users, and identify any containers associated with the event. (Manual)
+## 1.27 CNTR-K8-000700 Kubernetes API Server must generate audit records that identify what type of event has occurred, identify the source of the event, contain the event results, identify any users, and identify any ... (Manual)
 
 Level: CAT II
 

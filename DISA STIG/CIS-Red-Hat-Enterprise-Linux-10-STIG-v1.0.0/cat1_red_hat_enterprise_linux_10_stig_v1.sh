@@ -165,7 +165,7 @@ sudo update-crypto-policies --set FIPS
 :
 CIS_COMMANDS
 
-setting 1.80 all review 'RHEL-10-300030 RHEL 10 must be configured so that Secure Shell (SSH) clients use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH client connections.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
+setting 1.80 all review 'RHEL-10-300030 RHEL 10 must be configured so that Secure Shell (SSH) clients use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of ...' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 
@@ -173,7 +173,7 @@ sudo update-crypto-policies --set FIPS
 :
 CIS_COMMANDS
 
-setting 1.81 all review 'RHEL-10-300040 RHEL 10 must be configured so that Secure Shell (SSH) servers use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
+setting 1.81 all review 'RHEL-10-300040 RHEL 10 must be configured so that Secure Shell (SSH) servers use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of ...' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 
@@ -181,7 +181,7 @@ sudo update-crypto-policies --set FIPS
 :
 CIS_COMMANDS
 
-setting 1.82 all review 'RHEL-10-300050 RHEL 10 must be configured so that Secure Shell (SSH) clients use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH client connections.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
+setting 1.82 all review 'RHEL-10-300050 RHEL 10 must be configured so that Secure Shell (SSH) clients use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the ...' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 
@@ -189,7 +189,7 @@ sudo update-crypto-policies --set FIPS
 :
 CIS_COMMANDS
 
-setting 1.83 all review 'RHEL-10-300060 RHEL 10 must be configured so that Secure Shell (SSH) servers use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
+setting 1.83 all review 'RHEL-10-300060 RHEL 10 must be configured so that Secure Shell (SSH) servers use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the ...' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 

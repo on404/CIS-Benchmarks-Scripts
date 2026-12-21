@@ -153,7 +153,7 @@ systemctl daemon-reload && systemctl restart kubelet
 :
 CIS_COMMANDS
 
-setting 1.27 all review 'CNTR-K8-000700 Kubernetes API Server must generate audit records that identify what type of event has occurred, identify the source of the event, contain the event results, identify any users, and identify any containers associated with the event. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; a file has to be edited' <<'CIS_COMMANDS'
+setting 1.27 all review 'CNTR-K8-000700 Kubernetes API Server must generate audit records that identify what type of event has occurred, identify the source of the event, contain the event results, identify any users, and identify any ... (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 # Log all requests at the RequestResponse level.
 apiVersion: audit.k8s.io/vX (Where X is the latest apiVersion)

@@ -72,7 +72,7 @@ set host any \<info | any\>
 [edit]
 set host change-log \<info | any\>
 
-## 1.7 JUSX-DM-000019 For local accounts, the Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when local accounts are created. (Manual)
+## 1.7 JUSX-DM-000019 For local accounts, the Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system ... (Manual)
 
 Level: CAT II
 
@@ -91,7 +91,7 @@ set system syslog users * change-log \<info | any\>
 set system syslog host \<IP-syslog-server\> any any
 set system syslog file account-actions change-log any any
 
-## 1.8 JUSX-DM-000020 The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account of last resort or root account) are modified. (Manual)
+## 1.8 JUSX-DM-000020 The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when ... (Manual)
 
 Level: CAT II
 
@@ -110,7 +110,7 @@ set system syslog users * change-log \<info | any\>
 set system syslog host \<IP-syslog-server\> any any
 set system syslog file account-actions change-log any any
 
-## 1.9 JUSX-DM-000021 The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when accounts are disabled. (Manual)
+## 1.9 JUSX-DM-000021 The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when ... (Manual)
 
 Level: CAT II
 
@@ -129,7 +129,7 @@ set system syslog users * change-log \<info | any\>
 set system syslog host \<IP-syslog-server\> any any
 set system syslog file account-actions change-log any any
 
-## 1.10 JUSX-DM-000022 The Juniper SRX Services Gateway must generate alerts to the management console and generate a log record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account of last resort or root account) are deleted. (Manual)
+## 1.10 JUSX-DM-000022 The Juniper SRX Services Gateway must generate alerts to the management console and generate a log record that can be forwarded to the ISSO and designated system administrators when the local ... (Manual)
 
 Level: CAT II
 
@@ -166,7 +166,7 @@ message, or other events monitoring system).
 [edit]
 set system syslog users * change-log \<info | any\>
 
-## 1.13 JUSX-DM-000025 The Juniper SRX Services Gateway must enforce the assigned privilege level for each administrator and authorizations for access to all commands by assigning a login class to all AAA-authenticated users. (Manual)
+## 1.13 JUSX-DM-000025 The Juniper SRX Services Gateway must enforce the assigned privilege level for each administrator and authorizations for access to all commands by assigning a login class to all AAA-authenticated ... (Manual)
 
 Level: CAT II
 
@@ -236,7 +236,7 @@ number of characters that can be displayed in the banner:
 set system login message "I've read & consent to terms in IS user agreem't\>\n\n"
 Note: Use \n to insert a line between paragraphs where needed.
 
-## 1.17 JUSX-DM-000039 The Juniper SRX Services Gateway must allow only the ISSM (or administrators/roles appointed by the ISSM) to select which auditable events are to be generated and forwarded to the syslog and/or local logs. (Manual)
+## 1.17 JUSX-DM-000039 The Juniper SRX Services Gateway must allow only the ISSM (or administrators/roles appointed by the ISSM) to select which auditable events are to be generated and forwarded to the syslog and/or local ... (Manual)
 
 Level: CAT III
 
@@ -397,7 +397,7 @@ set system syslog file account-actions change-log any any
 set file account-actions match “system login user”
 set system syslog console any any
 
-## 1.25 JUSX-DM-000056 For local log files, the Juniper SRX Services Gateway must allocate log storage capacity in accordance with organization-defined log record storage requirements so that the log files do not grow to a size that causes operational issues. (Manual)
+## 1.25 JUSX-DM-000056 For local log files, the Juniper SRX Services Gateway must allocate log storage capacity in accordance with organization-defined log record storage requirements so that the log files do not grow to a ... (Manual)
 
 Level: CAT II
 
@@ -640,7 +640,7 @@ set system syslog user * any emergency
 set system syslog user * daemon critical
 set system syslog user * daemon alert
 
-## 1.41 JUSX-DM-000108 The Juniper SRX Services Gateway must be configured to prohibit the use of unnecessary and/or nonsecure functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability assessments. (Manual)
+## 1.41 JUSX-DM-000108 The Juniper SRX Services Gateway must be configured to prohibit the use of unnecessary and/or nonsecure functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability ... (Manual)
 
 Level: CAT II
 
@@ -797,7 +797,7 @@ set system login user plain-text-password
 When prompted, enter the password for the root user.
 Retype new password to confirm
 
-## 1.51 JUSX-DM-000129 For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by setting the password change type to character sets. (Manual)
+## 1.51 JUSX-DM-000129 For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by setting the password ... (Manual)
 
 Level: CAT II
 
@@ -806,7 +806,7 @@ password change type to character sets
 [edit]
 set system login password change-type character-sets
 
-## 1.52 JUSX-DM-000130 For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one upper-case character be used. (Manual)
+## 1.52 JUSX-DM-000130 For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one ... (Manual)
 
 Level: CAT II
 
@@ -815,7 +815,7 @@ least one upper-case character be used.
 [edit]
 set system login password minimum-upper-cases 1
 
-## 1.53 JUSX-DM-000131 For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one lower-case character be used. (Manual)
+## 1.53 JUSX-DM-000131 For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one ... (Manual)
 
 Level: CAT II
 
@@ -824,7 +824,7 @@ least one lower-case character be used.
 [edit]
 set system login password minimum-lower-cases 1
 
-## 1.54 JUSX-DM-000132 For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one numeric character be used. (Manual)
+## 1.54 JUSX-DM-000132 For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one ... (Manual)
 
 Level: CAT II
 
@@ -833,7 +833,7 @@ least one numeric character be used.
 [edit]
 set system login password minimum -numerics to 1
 
-## 1.55 JUSX-DM-000133 For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one special character be used. (Manual)
+## 1.55 JUSX-DM-000133 For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one ... (Manual)
 
 Level: CAT II
 
@@ -842,7 +842,7 @@ least one special character be used.
 [edit]
 set system login password minimum-punctuations 1
 
-## 1.56 JUSX-DM-000136 For local accounts using password authentication (i.e., the root account and the account of last resort) the Juniper SRX Services Gateway must use the SHA1 or later protocol for password authentication. (Manual)
+## 1.56 JUSX-DM-000136 For local accounts using password authentication (i.e., the root account and the account of last resort) the Juniper SRX Services Gateway must use the SHA1 or later protocol for password ... (Manual)
 
 Level: CAT II
 
@@ -859,7 +859,7 @@ Configure snmp to use version 3 with SHA authentication.
 [edit]
 set snmp v3 usm local-engine user \<NAME\> authentication-sha
 
-## 1.58 JUSX-DM-000147 For nonlocal maintenance sessions using SSH, the Juniper SRX Services Gateway must securely configure SSHv2 Message Authentication Code (MAC) algorithms to protect the integrity of maintenance and diagnostic communications. (Manual)
+## 1.58 JUSX-DM-000147 For nonlocal maintenance sessions using SSH, the Juniper SRX Services Gateway must securely configure SSHv2 Message Authentication Code (MAC) algorithms to protect the integrity of maintenance and ... (Manual)
 
 Level: CAT II
 
@@ -871,7 +871,7 @@ set system services ssh macs hmac-sha2-256
 set system services ssh macs hmac-sha1
 set system services ssh macs hmac-sha1-96
 
-## 1.59 JUSX-DM-000149 For nonlocal maintenance sessions using SNMP, the Juniper SRX Services Gateway must securely configure SNMPv3 with privacy options to protect the confidentiality of maintenance and diagnostic communications for nonlocal maintenance sessions. (Manual)
+## 1.59 JUSX-DM-000149 For nonlocal maintenance sessions using SNMP, the Juniper SRX Services Gateway must securely configure SNMPv3 with privacy options to protect the confidentiality of maintenance and diagnostic ... (Manual)
 
 Level: CAT I
 
@@ -888,7 +888,7 @@ set snmp v3 vacm access group \<NAME-GROUP\> default-context-prefix security-
 model usm
 security-level privacy notify-view all
 
-## 1.60 JUSX-DM-000150 For nonlocal maintenance sessions using SSH, the Juniper SRX Services Gateway must securely configured SSHv2 with privacy options to protect the confidentiality of maintenance and diagnostic communications for nonlocal maintenance sessions. (Manual)
+## 1.60 JUSX-DM-000150 For nonlocal maintenance sessions using SSH, the Juniper SRX Services Gateway must securely configured SSHv2 with privacy options to protect the confidentiality of maintenance and diagnostic ... (Manual)
 
 Level: CAT II
 
@@ -955,7 +955,7 @@ Configure this setting by entering the following commands in configuration mode.
 set system services ssh client-alive-count-max
 set system services ssh client-alive-interval
 
-## 1.66 JUSX-DM-000162 The Juniper SRX Services Gateway must configure the control plane to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself by configuring applicable system options and internet-options. (Manual)
+## 1.66 JUSX-DM-000162 The Juniper SRX Services Gateway must configure the control plane to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself by configuring ... (Manual)
 
 Level: CAT II
 

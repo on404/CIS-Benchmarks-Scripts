@@ -476,7 +476,7 @@ set term BLOCK_BOGONS then syslog discard
 insert term BLOCK_BOGONS before term ALLOW_BGP
 ```
 
-## 1.24 JUNI-RT-000280 The Juniper perimeter router must be configured to protect an enclave connected to an alternate gateway by using an inbound filter that only permits packets with destination addresses within the sites address space. (Manual)
+## 1.24 JUNI-RT-000280 The Juniper perimeter router must be configured to protect an enclave connected to an alternate gateway by using an inbound filter that only permits packets with destination addresses within the ... (Manual)
 
 Level: CAT I
 
@@ -522,7 +522,7 @@ set term NOT_ISP_DEFAULT from protocol static route-filter 0.0.0.0/0 exact set t
 insert term set term NOT_ISP_DEFAULT before term EXPORT_STATIC
 ```
 
-## 1.27 JUNI-RT-000310 The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF). (Manual)
+## 1.27 JUNI-RT-000310 The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling ... (Manual)
 
 Level: CAT I
 
@@ -795,7 +795,7 @@ user@R1# set filter input IPV6-INGRESS-FILTER
 user@R1# commit
 ```
 
-## 1.42 JUNI-RT-000390 The Juniper out-of-band management (OOBM) gateway router must be configured to transport management traffic to the Network Operations Center (NOC) via dedicated circuit, MPLS/VPN service, or IPsec tunnel. (Manual)
+## 1.42 JUNI-RT-000390 The Juniper out-of-band management (OOBM) gateway router must be configured to transport management traffic to the Network Operations Center (NOC) via dedicated circuit, MPLS/VPN service, or IPsec ... (Manual)
 
 Level: CAT II
 
@@ -1343,7 +1343,7 @@ Configure the MPLS router to disable TTL propagation.
 set no-propagate-ttl
 ```
 
-## 1.65 JUNI-RT-000610 The Juniper PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all MPLS L3VPNs. (Manual)
+## 1.65 JUNI-RT-000610 The Juniper PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all ... (Manual)
 
 Level: CAT I
 
@@ -1383,7 +1383,7 @@ Configure the correct RD for each VRF.
 set routing-instances L3VPN_CUST1 route-distinguisher 33:33
 ```
 
-## 1.68 JUNI-RT-000640 The Juniper PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) information using a FIPS-approved message authentication code algorithm. (Manual)
+## 1.68 JUNI-RT-000640 The Juniper PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual ... (Manual)
 
 Level: CAT II
 
@@ -1405,7 +1405,7 @@ circuits with the appropriate VC ID. Configure the same VC ID on both ends of th
 [edit protocols l2circuit]
 set neighbor 8.8.8.8 interface em0 virtual-circuit-id 13
 
-## 1.70 JUNI-RT-000660 The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the routing instance with the globally unique VPLS ID assigned for each customer VLAN. (Manual)
+## 1.70 JUNI-RT-000660 The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the routing instance with the globally unique VPLS ID assigned for ... (Manual)
 
 Level: CAT I
 
@@ -1705,7 +1705,7 @@ set multicast scope ADMINL_SCOPE interface ge-1/0/1.0 prefix 239.0.0.0/8
 set multicast scope ADMINL_SCOPE interface ge-1/1/1.0 prefix 239.0.0.0/8
 ```
 
-## 1.83 JUNI-RT-000810 The Juniper multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries. (Manual)
+## 1.83 JUNI-RT-000810 The Juniper multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol ... (Manual)
 
 Level: CAT III
 
@@ -1716,7 +1716,7 @@ Configure the router to limit the multicast forwarding cache for source-active e
 set forwarding-cache threshold suppress 5000 reuse 4000
 ```
 
-## 1.84 JUNI-RT-000820 The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sources. (Manual)
+## 1.84 JUNI-RT-000820 The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable ... (Manual)
 
 Level: CAT III
 
@@ -1736,7 +1736,7 @@ set term ALLOW_OTHER then accept
 set rp-register-policy MULTICAST_REGISTER_POLICY
 ```
 
-## 1.85 JUNI-RT-000830 The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Juniper router (DR) for any undesirable multicast groups. (Manual)
+## 1.85 JUNI-RT-000830 The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Juniper router (DR) for any undesirable ... (Manual)
 
 Level: CAT III
 
@@ -1775,7 +1775,7 @@ each (S, G) entry.
 set register-limit maximum nnnnn
 ```
 
-## 1.87 JUNI-RT-000850 The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization. (Manual)
+## 1.87 JUNI-RT-000850 The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join ... (Manual)
 
 Level: CAT III
 
@@ -1800,7 +1800,7 @@ Apply the policy to all interfaces enabled for IGMP.
 set interface ge-1/0/1.0 group-policy MULTICAST_JOIN_POLICY
 ```
 
-## 1.88 JUNI-RT-000860 The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization. (Manual)
+## 1.88 JUNI-RT-000860 The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a ... (Manual)
 
 Level: CAT II
 
@@ -1823,7 +1823,7 @@ Apply the policy to all interfaces enabled for IGMP.
 set interface ge-1/0/1.0 group-policy MULTICAST_JOIN_POLICY
 ```
 
-## 1.89 JUNI-RT-000870 The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports. (Manual)
+## 1.89 JUNI-RT-000870 The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) ... (Manual)
 
 Level: CAT II
 
@@ -1835,7 +1835,7 @@ resulting from IGMP or MLD membership reports.
 set interface ge-1/0/1.0  group-limit nnn
 ```
 
-## 1.90 JUNI-RT-000880 The Juniper multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed. (Manual)
+## 1.90 JUNI-RT-000880 The Juniper multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where ... (Manual)
 
 Level: CAT II
 
@@ -1920,7 +1920,7 @@ Configure the source-active filter to be an import filter.
 set import SA_IMPORT
 ```
 
-## 1.94 JUNI-RT-000920 The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups. (Manual)
+## 1.94 JUNI-RT-000920 The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only ... (Manual)
 
 Level: CAT III
 

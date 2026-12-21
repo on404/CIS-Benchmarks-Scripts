@@ -781,7 +781,7 @@ sudo firewall-cmd --reload
 :
 CIS_COMMANDS
 
-setting 1.166 all review 'RHEL-09-251035 RHEL 9 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List (CAL) and vulnerability assessments. (Manual)' 'CIS marks it as Manual; a firewall change can cut off remote access' <<'CIS_COMMANDS'
+setting 1.166 all review 'RHEL-09-251035 RHEL 9 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List ... (Manual)' 'CIS marks it as Manual; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
 sudo firewall-cmd --reload
 :
@@ -973,7 +973,7 @@ sudo dnf install openssh-server
 :
 CIS_COMMANDS
 
-setting 1.204 all ready 'RHEL-09-255015 All RHEL 9 networked systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for transmission. (Automated)' '' <<'CIS_COMMANDS'
+setting 1.204 all ready 'RHEL-09-255015 All RHEL 9 networked systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for ... (Automated)' '' <<'CIS_COMMANDS'
 set -e
 systemctl enable --now sshd
 :
@@ -1015,7 +1015,7 @@ sudo dnf -y reinstall openssh
 :
 CIS_COMMANDS
 
-setting 1.214 all review 'RHEL-09-255064 The RHEL 9 SSH client must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client connections. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
+setting 1.214 all review 'RHEL-09-255064 The RHEL 9 SSH client must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client ... (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 
@@ -1024,7 +1024,7 @@ Setting system policy to FIPS
 :
 CIS_COMMANDS
 
-setting 1.215 all review 'RHEL-09-255065 The RHEL 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
+setting 1.215 all review 'RHEL-09-255065 The RHEL 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server ... (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 
@@ -1033,7 +1033,7 @@ Setting system policy to FIPS
 :
 CIS_COMMANDS
 
-setting 1.216 all review 'RHEL-09-255070 The RHEL 9 SSH client must be configured to use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client connections. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
+setting 1.216 all review 'RHEL-09-255070 The RHEL 9 SSH client must be configured to use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of ... (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 
@@ -1042,7 +1042,7 @@ Setting system policy to FIPS
 :
 CIS_COMMANDS
 
-setting 1.217 all review 'RHEL-09-255075 The RHEL 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
+setting 1.217 all review 'RHEL-09-255075 The RHEL 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server ... (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 
@@ -1974,7 +1974,7 @@ sudo service auditd restart
 :
 CIS_COMMANDS
 
-setting 1.451 all review 'RHEL-09-672025 RHEL 9 must use mechanisms meeting the requirements of applicable federal laws, executive orders, directives, policies, regulations, standards, and guidance for authentication to a cryptographic module. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+setting 1.451 all review 'RHEL-09-672025 RHEL 9 must use mechanisms meeting the requirements of applicable federal laws, executive orders, directives, policies, regulations, standards, and guidance for authentication to a cryptographic ... (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
 sudo ln -s /etc/crypto-policies/back-ends/krb5.config /usr/share/crypto-policies/FIPS/krb5.txt
 :

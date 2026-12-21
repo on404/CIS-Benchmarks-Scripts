@@ -90,7 +90,7 @@ COPE:
 3. Select "Personal Profile".
 4. Set "Max password failures for local wipe" to a number between 1 and 10.
 
-## 1.6 GOOG-14-006500 Google Android 14 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection: DOD-approved commercial app repository, MDM server, mobile application store]. (Manual)
+## 1.6 GOOG-14-006500 Google Android 14 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection (Manual)
 
 Level: CAT II
 
@@ -102,7 +102,7 @@ COBO and COPE:
 2. Toggle "Disallow install unknown sources" to "ON".
 3. Toggle "Disallow installs from unknown sources globally" to "ON".
 
-## 1.7 GOOG-14-006600 Google Android 14 must be configured to enforce an application installation policy by specifying an application allowlist that restricts applications by the following characteristics: [selection: list of digital signatures, cryptographic hash values, names, application version]. (Manual)
+## 1.7 GOOG-14-006600 Google Android 14 must be configured to enforce an application installation policy by specifying an application allowlist that restricts applications by the following characteristics (Manual)
 
 Level: CAT II
 
@@ -114,7 +114,7 @@ COBO and COPE:
 3. Push updated policy to the device.
 Note: Managed Google Play is an allowed App Store.
 
-## 1.8 GOOG-14-006700 (Manual)
+## 1.8 GOOG-14-006700 Google Android 14 allowlist must be configured to not include applications with the following characteristics (Manual)
 
 Level: CAT II
 
@@ -135,7 +135,7 @@ On the EMM console:
 2. Before selecting an app, review the app details and privacy policy to ensure the
 app does not include prohibited characteristics.
 
-## 1.9 GOOG-14-006800 Google Android 14 must be configured to not display the following (work profile) notifications when the device is locked: [selection: a. email notifications b. calendar appointments c. contact associated with phone call notification d. text message notification e. other application-based notifications f. all notifications]. (Manual)
+## 1.9 GOOG-14-006800 Google Android 14 must be configured to not display the following (work profile) notifications when the device is locked (Manual)
 
 Level: CAT II
 
@@ -255,7 +255,7 @@ Note: Since personal accounts cannot be added to the work profile (GOOG-14-00980
 this control only impacts personal profile accounts. Site can allow backup based on
 local policy.
 
-## 1.17 GOOG-14-008900 Google Android 14 must be configured to disable exceptions to the access control policy that prevent [selection: application processes, groups of application processes] from accessing [selection: all, private] data stored by other [selection: application processes, groups of application processes]. (Manual)
+## 1.17 GOOG-14-008900 Google Android 14 must be configured to disable exceptions to the access control policy that prevent [selection (Manual)
 
 Level: CAT II
 
@@ -270,7 +270,7 @@ COPE:
 2. Open "Set user restrictions".
 3. Toggle "Disallow cross profile copy/paste" to "ON".
 
-## 1.18 GOOG-14-009400 Google Android 14 must be configured to disable all Bluetooth profiles except for HSP (Headset Profile), HFP (Hands-Free Profile), SPP (Serial Port Profile), A2DP (Advanced Audio Distribution Profile), AVRCP (Audio/Video Remote Control Profile), and PBAP (Phone Book Access Profile). (Manual)
+## 1.18 GOOG-14-009400 Google Android 14 must be configured to disable all Bluetooth profiles except for HSP (Headset Profile), HFP (Hands-Free Profile), SPP (Serial Port Profile), A2DP (Advanced Audio Distribution ... (Manual)
 
 Level: CAT III
 

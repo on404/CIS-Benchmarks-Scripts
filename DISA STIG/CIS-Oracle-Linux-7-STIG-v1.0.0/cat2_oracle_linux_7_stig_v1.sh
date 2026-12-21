@@ -320,7 +320,7 @@ sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 :
 CIS_COMMANDS
 
-setting 1.60 all review 'OL07-00-010492 Oracle Linux operating systems version 7.2 or newer booted with United Extensible Firmware Interface (UEFI) must have a unique name for the grub superusers account when booting into single-user mode and maintenance. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+setting 1.60 all review 'OL07-00-010492 Oracle Linux operating systems version 7.2 or newer booted with United Extensible Firmware Interface (UEFI) must have a unique name for the grub superusers account when booting into single-user mode ... (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
 set -e
 sudo grub2-mkconfig -o /boot/efi/EFI/redhat/grub.cfg
 :
@@ -463,7 +463,7 @@ sudo chown smithj /home/smithj/<file or directory>
 :
 CIS_COMMANDS
 
-setting 1.97 all review 'OL07-00-020670 The Oracle Linux operating system must be configured so that all files and directories contained in local interactive user home directories are group-owned by a group of which the home directory owner is a member. (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it uses an example user name' <<'CIS_COMMANDS'
+setting 1.97 all review 'OL07-00-020670 The Oracle Linux operating system must be configured so that all files and directories contained in local interactive user home directories are group-owned by a group of which the home directory ... (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it uses an example user name' <<'CIS_COMMANDS'
 set -e
 chgrp users /home/smithj/<file>
 :
@@ -533,13 +533,13 @@ systemctl disable kdump.service
 :
 CIS_COMMANDS
 
-setting 1.127 all review 'OL07-00-030000 The Oracle Linux operating system must be configured so that auditing is configured to produce records containing information to establish what type of events occurred, where the events occurred, the source of the events, and the outcome of the events. These audit records must also identify individual identities of group account users. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+setting 1.127 all review 'OL07-00-030000 The Oracle Linux operating system must be configured so that auditing is configured to produce records containing information to establish what type of events occurred, where the events occurred, the ... (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
 systemctl start auditd.service
 :
 CIS_COMMANDS
 
-setting 1.128 all review 'OL07-00-030010 The Oracle Linux operating system must shut down upon audit processing failure, unless availability is an overriding concern. If availability is a concern, the system must alert the designated staff (System Administrator [SA] and Information System Security Officer [ISSO] at a minimum) in the event of an audit processing failure. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+setting 1.128 all review 'OL07-00-030010 The Oracle Linux operating system must shut down upon audit processing failure, unless availability is an overriding concern (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 auditctl -f 2
 
@@ -565,7 +565,7 @@ service auditd restart
 :
 CIS_COMMANDS
 
-setting 1.136 all review 'OL07-00-030330 The Oracle Linux operating system must initiate an action to notify the System Administrator (SA) and Information System Security Officer (ISSO), at a minimum, when allocated audit record storage volume reaches 75 percent of the repository maximum audit record storage capacity. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+setting 1.136 all review 'OL07-00-030330 The Oracle Linux operating system must initiate an action to notify the System Administrator (SA) and Information System Security Officer (ISSO), at a minimum, when allocated audit record storage ... (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
 set -e
 sudo service auditd restart
 :
@@ -583,7 +583,7 @@ systemctl restart auditd
 :
 CIS_COMMANDS
 
-setting 1.184 all review 'OL07-00-040160 The Oracle Linux operating system must be configured so that all network connections associated with a communication session are terminated at the end of the session or after 15 minutes of inactivity from the user at a command prompt, except to fulfill documented and validated mission requirements. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+setting 1.184 all review 'OL07-00-040160 The Oracle Linux operating system must be configured so that all network connections associated with a communication session are terminated at the end of the session or after 15 minutes of inactivity ... (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 #!/bin/bash
 declare -xr TMOUT=600
 CIS_COMMANDS
@@ -600,7 +600,7 @@ yum install openssh-server.x86_64
 :
 CIS_COMMANDS
 
-setting 1.191 all review 'OL07-00-040310 The Oracle Linux operating system must be configured so that all networked systems use SSH for confidentiality and integrity of transmitted and received information as well as information during preparation for transmission. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
+setting 1.191 all review 'OL07-00-040310 The Oracle Linux operating system must be configured so that all networked systems use SSH for confidentiality and integrity of transmitted and received information as well as information during ... (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
 systemctl enable sshd.service
 :
@@ -618,7 +618,7 @@ chmod 0640 /path/to/file/ssh_host*key
 :
 CIS_COMMANDS
 
-setting 1.208 all review 'OL07-00-040500 The Oracle Linux operating system must, for networked systems, synchronize clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers, a time server designated for the appropriate DoD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+setting 1.208 all review 'OL07-00-040500 The Oracle Linux operating system must, for networked systems, synchronize clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers, a ... (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 systemctl restart ntpd
 
@@ -630,7 +630,7 @@ systemctl start chronyd.service
 :
 CIS_COMMANDS
 
-setting 1.209 all review 'OL07-00-040510 The Oracle Linux operating system must protect against or limit the effects of Denial of Service (DoS) attacks by validating the operating system is implementing rate-limiting measures on impacted network interfaces. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
+setting 1.209 all review 'OL07-00-040510 The Oracle Linux operating system must protect against or limit the effects of Denial of Service (DoS) attacks by validating the operating system is implementing rate-limiting measures on impacted ... (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
 set -e
 sysctl --system
 :

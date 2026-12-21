@@ -2,7 +2,7 @@
 
 Text between `<` and `>` is a placeholder to replace with your own value.
 
-## 1.1 AIOS-18-001000 Apple iOS/iPadOS 18 must allow the administrator (MDM) to perform the following management function: enable/disable VPN protection across the device and [selection: on a per-app basis, on a per-group of applications processes basis]. (Manual)
+## 1.1 AIOS-18-001000 Apple iOS/iPadOS 18 must allow the administrator (MDM) to perform the following management function (Manual)
 
 Level: CAT III
 
@@ -91,7 +91,7 @@ Level: CAT I
 Install a configuration profile to enforce a passcode reuse prohibition of at least two
 generations (passcode history).
 
-## 1.14 AIOS-18-007000 Apple iOS/iPadOS 18 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection: DOD-approved commercial app repository, MDM server, mobile application store]. (Manual)
+## 1.14 AIOS-18-007000 Apple iOS/iPadOS 18 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection (Manual)
 
 Level: CAT II
 
@@ -103,7 +103,7 @@ Level: CAT II
 
 Install a configuration profile to disable Siri while the device is locked.
 
-## 1.16 AIOS-18-007400 (Manual)
+## 1.16 AIOS-18-007400 The Apple iOS/iPadOS 18 allow list must be configured to not include applications with the following characteristics (Manual)
 
 Level: CAT II
 

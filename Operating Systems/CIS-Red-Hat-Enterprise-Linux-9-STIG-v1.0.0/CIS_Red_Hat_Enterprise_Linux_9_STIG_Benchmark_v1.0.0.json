@@ -1835,7 +1835,7 @@
     {
       "Number": "1.166",
       "Level": "CAT II",
-      "Title": "RHEL-09-251035 RHEL 9 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List (CAL) and vulnerability assessments. (Manual)",
+      "Title": "RHEL-09-251035 RHEL 9 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "RHEL 9 must be configured to prohibit or restrict the use of functions, ports, protocols,\nand/or services, as defined in the Ports, Protocols, and Services Management (PPSM)\nCategory Assignments List (CAL) and vulnerability assessments.\nGROUP ID: V-257940\nRULE ID: SV-257940r958480",
       "Rationale": "To prevent unauthorized connection of devices, unauthorized transfer of information, or\nunauthorized tunneling (i.e., embedding of data types within data types), organizations\nmust disable or restrict unused or unnecessary ports, protocols, and services on\ninformation systems.",
@@ -2253,7 +2253,7 @@
     {
       "Number": "1.204",
       "Level": "CAT II",
-      "Title": "RHEL-09-255015 All RHEL 9 networked systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for transmission. (Automated)",
+      "Title": "RHEL-09-255015 All RHEL 9 networked systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for ... (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "All RHEL 9 networked systems must have and implement SSH to protect the\nconfidentiality and integrity of transmitted and received information, as well as\ninformation during preparation for transmission.\nGROUP ID: V-257979\nRULE ID: SV-257979r958908",
       "Rationale": "Without protection of the transmitted information, confidentiality and integrity may be\ncompromised because unprotected communications can be intercepted and either read\nor altered.\nThis requirement applies to both internal and external networks and all types of\ninformation system components from which information can be transmitted (e.g.,\nservers, mobile devices, notebook computers, printers, copiers, scanners, and facsimile\nmachines). Communication paths outside the physical protection of a controlled\nboundary are exposed to the possibility of interception and modification.\nProtecting the confidentiality and integrity of organizational information can be\naccomplished by physical means (e.g., employing physical distribution systems) or by\nlogical means (e.g., employing cryptographic techniques). If physical means of\nprotection are employed, then logical means (cryptography) do not have to be\nemployed, and vice versa.\nSatisfies: SRG-OS-000423-GPOS-00187, SRG-OS-000424-GPOS-00188, SRG-OS-\n000425-GPOS-00189, SRG-OS-000426-GPOS-00190",
@@ -2363,7 +2363,7 @@
     {
       "Number": "1.214",
       "Level": "CAT II",
-      "Title": "RHEL-09-255064 The RHEL 9 SSH client must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client connections. (Manual)",
+      "Title": "RHEL-09-255064 The RHEL 9 SSH client must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The RHEL 9 SSH client must be configured to use only DOD-approved encryption\nciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the\nconfidentiality of SSH client connections.\nGROUP ID: V-270177\nRULE ID: SV-270177r1051237",
       "Rationale": "Without cryptographic integrity protections, information can be altered by unauthorized\nusers without detection.\nRemote access (e.g., RDP) is access to DOD nonpublic information systems by an\nauthorized user (or an information system) communicating through an external,\nnonorganization-controlled network. Remote access methods include, for example, dial-\nup, broadband, and wireless.\nCryptographic mechanisms used for protecting the integrity of information include, for\nexample, signed hash functions using asymmetric cryptography, enabling distribution of\nthe public key to verify the hash information while maintaining the confidentiality of the\nsecret key used to generate the hash.\nRHEL 9 incorporates systemwide crypto policies by default. The SSH configuration file\nhas no effect on the ciphers, MACs, or algorithms unless specifically defined in the\n/etc/sysconfig/sshd file. The employed algorithms can be viewed in the /etc/crypto-\npolicies/back-ends/openssh.config file.",
@@ -2374,7 +2374,7 @@
     {
       "Number": "1.215",
       "Level": "CAT II",
-      "Title": "RHEL-09-255065 The RHEL 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Manual)",
+      "Title": "RHEL-09-255065 The RHEL 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The RHEL 9 SSH server must be configured to use only DOD-approved encryption\nciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the\nconfidentiality of SSH server connections.\nGROUP ID: V-257989\nRULE ID: SV-257989r1051240",
       "Rationale": "Without cryptographic integrity protections, information can be altered by unauthorized\nusers without detection.\nRemote access (e.g., RDP) is access to DOD nonpublic information systems by an\nauthorized user (or an information system) communicating through an external,\nnonorganization-controlled network. Remote access methods include, for example, dial-\nup, broadband, and wireless.\nCryptographic mechanisms used for protecting the integrity of information include, for\nexample, signed hash functions using asymmetric cryptography enabling distribution of\nthe public key to verify the hash information while maintaining the confidentiality of the\nsecret key used to generate the hash.\nRHEL 9 incorporates systemwide crypto policies by default. The SSH configuration file\nhas no effect on the ciphers, MACs, or algorithms unless specifically defined in the\n/etc/sysconfig/sshd file. The employed algorithms can be viewed in the /etc/crypto-\npolicies/back-ends/opensshserver.config file.",
@@ -2385,7 +2385,7 @@
     {
       "Number": "1.216",
       "Level": "CAT II",
-      "Title": "RHEL-09-255070 The RHEL 9 SSH client must be configured to use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client connections. (Manual)",
+      "Title": "RHEL-09-255070 The RHEL 9 SSH client must be configured to use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The RHEL 9 SSH client must be configured to use only DOD-approved Message\nAuthentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash\nalgorithms to protect the confidentiality of SSH client connections.\nGROUP ID: V-270178\nRULE ID: SV-270178r1051243",
       "Rationale": "Without cryptographic integrity protections, information can be altered by unauthorized\nusers without detection.\nRemote access (e.g., RDP) is access to DOD nonpublic information systems by an\nauthorized user (or an information system) communicating through an external,\nnonorganization-controlled network. Remote access methods include, for example, dial-\nup, broadband, and wireless.\nCryptographic mechanisms used for protecting the integrity of information include, for\nexample, signed hash functions using asymmetric cryptography, enabling distribution of\nthe public key to verify the hash information while maintaining the confidentiality of the\nsecret key used to generate the hash.\nRHEL 9 incorporates systemwide crypto policies by default. The SSH configuration file\nhas no effect on the ciphers, MACs, or algorithms unless specifically defined in the\n/etc/sysconfig/sshd file. The employed algorithms can be viewed in the /etc/crypto-\npolicies/back-ends/openssh.config file.",
@@ -2396,7 +2396,7 @@
     {
       "Number": "1.217",
       "Level": "CAT II",
-      "Title": "RHEL-09-255075 The RHEL 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Manual)",
+      "Title": "RHEL-09-255075 The RHEL 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The RHEL 9 SSH server must be configured to use only Message Authentication Codes\n(MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the\nconfidentiality of SSH server connections.\nGROUP ID: V-257991\nRULE ID: SV-257991r1051246",
       "Rationale": "Without cryptographic integrity protections, information can be altered by unauthorized\nusers without detection.\nRemote access (e.g., RDP) is access to DOD nonpublic information systems by an\nauthorized user (or an information system) communicating through an external,\nnonorganization-controlled network. Remote access methods include, for example, dial-\nup, broadband, and wireless.\nCryptographic mechanisms used for protecting the integrity of information include, for\nexample, signed hash functions using asymmetric cryptography enabling distribution of\nthe public key to verify the hash information while maintaining the confidentiality of the\nsecret key used to generate the hash.\nRHEL 9 incorporates systemwide crypto policies by default. The SSH configuration file\nhas no effect on the ciphers, MACs, or algorithms unless specifically defined in the\n/etc/sysconfig/sshd file. The employed algorithms can be viewed in the /etc/crypto-\npolicies/back-ends/opensshserver.config file.",
@@ -4970,7 +4970,7 @@
     {
       "Number": "1.451",
       "Level": "CAT II",
-      "Title": "RHEL-09-672025 RHEL 9 must use mechanisms meeting the requirements of applicable federal laws, executive orders, directives, policies, regulations, standards, and guidance for authentication to a cryptographic module. (Manual)",
+      "Title": "RHEL-09-672025 RHEL 9 must use mechanisms meeting the requirements of applicable federal laws, executive orders, directives, policies, regulations, standards, and guidance for authentication to a cryptographic ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "RHEL 9 must use mechanisms meeting the requirements of applicable federal laws,\nexecutive orders, directives, policies, regulations, standards, and guidance for\nauthentication to a cryptographic module.\nGROUP ID: V-258237 RULE ID: SV-258237r1051256",
       "Rationale": "Overriding the system crypto policy makes the behavior of Kerberos violate\nexpectations and makes system configuration more fragmented.",

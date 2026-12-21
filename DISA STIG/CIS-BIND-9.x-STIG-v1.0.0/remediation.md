@@ -69,7 +69,7 @@ Add the "print-category" sub statement to the "channel" statement.
 Configure the "print-category" sub statement to "yes".
 Restart the BIND 9.x process.
 
-## 1.8 BIND-9X-001110 A BIND 9.x server implementation must be configured to allow DNS administrators to audit all DNS server components based on selectable event criteria; and produce audit records within all DNS server components that contain information for failed security verification tests, information to establish the outcome and source of the events, any information necessary to determine cause of failure, and any information necessary to return to operations with least disruption to mission processes. (Manual)
+## 1.8 BIND-9X-001110 A BIND 9.x server implementation must be configured to allow DNS administrators to audit all DNS server components based on selectable event criteria (Manual)
 
 Level: CAT II
 
@@ -162,7 +162,7 @@ Edit the internal and external zone files.
 Configure the zone file to use RRs designated for internal or external use. The zone
 files should not share any RR.
 
-## 1.17 BIND-9X-001230 On a BIND 9.x server in a split DNS configuration, where separate name servers are used between the external and internal networks, the internal name server must be configured to not be reachable from outside resolvers. (Manual)
+## 1.17 BIND-9X-001230 On a BIND 9.x server in a split DNS configuration, where separate name servers are used between the external and internal networks, the internal name server must be configured to not be reachable ... (Manual)
 
 Level: CAT II
 
@@ -179,7 +179,7 @@ Remove any IP address that is assigned to an external host from the internal vie
 statement.
 Restart the BIND 9.x process.
 
-## 1.18 BIND-9X-001240 On a BIND 9.x server in a split DNS configuration, where separate name servers are used between the external and internal networks, the external name server must be configured to not be reachable from inside resolvers. (Manual)
+## 1.18 BIND-9X-001240 On a BIND 9.x server in a split DNS configuration, where separate name servers are used between the external and internal networks, the external name server must be configured to not be reachable ... (Manual)
 
 Level: CAT II
 
@@ -215,7 +215,7 @@ Level: CAT II
 Re-sign each zone that is missing NSEC records.
 Restart the BIND 9.x process.
 
-## 1.22 BIND-9X-001280 On the BIND 9.x server the private keys corresponding to both the zone signing key (ZSK) and the key signing key (KSK) must not be kept on the BIND 9.x DNSSEC-aware primary authoritative name server when the name server does not support dynamic updates. (Manual)
+## 1.22 BIND-9X-001280 On the BIND 9.x server the private keys corresponding to both the zone signing key (ZSK) and the key signing key (KSK) must not be kept on the BIND 9.x DNSSEC-aware primary authoritative name server ... (Manual)
 
 Level: CAT II
 
@@ -559,7 +559,7 @@ Add the following rules to the host firewall rule set:
 Note: If the system is not using an IPTables firewall, the appropriate firewall rules that
 limit traffic to ports 53/tcp and 53/udp should be configured on the active firewall.
 
-## 1.54 BIND-9X-001650 A BIND 9.x server implementation must maintain the integrity and confidentiality of DNS information while it is being prepared for transmission, in transmission, and in use and must perform integrity verification and data origin verification for all DNS information. (Manual)
+## 1.54 BIND-9X-001650 A BIND 9.x server implementation must maintain the integrity and confidentiality of DNS information while it is being prepared for transmission, in transmission, and in use and must perform integrity ... (Manual)
 
 Level: CAT I
 
@@ -567,7 +567,7 @@ Set the "dnssec-enable" option to "yes".
 Sign each zone file for which the name server is responsible.
 Configure each zone the name server is responsible for to use a DNSSEC signed zone.
 
-## 1.55 BIND-9X-001660 In the event of an error when validating the binding of other DNS servers' identity to the BIND 9.x information, when anomalies in the operation of the signed zone transfers are discovered, for the success and failure of start and stop of the name server service or daemon, and for the success and failure of all name server events, a BIND 9.x server implementation must generate a log entry. (Manual)
+## 1.55 BIND-9X-001660 In the event of an error when validating the binding of other DNS servers' identity to the BIND 9.x information, when anomalies in the operation of the signed zone transfers are discovered, for the ... (Manual)
 
 Level: CAT II
 
@@ -590,7 +590,7 @@ listen-on port 53 { <ip_address>; };
 Replace "\<ip_address\>" with the IP of the name server.
 Restart the BIND 9.x process.
 
-## 1.57 BIND-9X-001690 The BIND 9.x server implementation must uniquely identify and authenticate the other DNS server before responding to a server-to-server transaction, zone transfer and/or dynamic update request using cryptographically based bidirectional authentication to protect the integrity of the information in transit. (Manual)
+## 1.57 BIND-9X-001690 The BIND 9.x server implementation must uniquely identify and authenticate the other DNS server before responding to a server-to-server transaction, zone transfer and/or dynamic update request using ... (Manual)
 
 Level: CAT II
 
@@ -780,7 +780,7 @@ category null { null; };
 
 Restart the BIND 9.x process.
 
-## 1.71 BIND-9X-001950 A BIND 9.x server implementation must enforce approved authorizations for controlling the flow of information between authoritative name servers and specified secondary name servers based on DNSSEC policies. (Manual)
+## 1.71 BIND-9X-001950 A BIND 9.x server implementation must enforce approved authorizations for controlling the flow of information between authoritative name servers and specified secondary name servers based on DNSSEC ... (Manual)
 
 Level: CAT II
 
@@ -800,7 +800,7 @@ allow-transfer { none; };
 
 Restart the BIND 9.x process.
 
-## 1.72 BIND-9X-002010 The BIND 9.x server implementation must uniquely identify and authenticate the other DNS server before responding to a server-to-server transaction, zone transfer, and/or dynamic update request using cryptographically based bidirectional authentication to protect the integrity of the information in transit. (Manual)
+## 1.72 BIND-9X-002010 The BIND 9.x server implementation must uniquely identify and authenticate the other DNS server before responding to a server-to-server transaction, zone transfer, and/or dynamic update request using ... (Manual)
 
 Level: CAT I
 

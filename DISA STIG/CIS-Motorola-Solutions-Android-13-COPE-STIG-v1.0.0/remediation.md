@@ -91,7 +91,7 @@ COPE:
 3. Select "Personal Profile".
 4. Set "Max password failures for local wipe" to a number between 1 and 10.
 
-## 1.6 MOTS-13-006500 Motorola Solutions Android 13 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection: DOD-approved commercial app repository, MDM server, mobile application store]. (Manual)
+## 1.6 MOTS-13-006500 Motorola Solutions Android 13 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection (Manual)
 
 Level: CAT II
 
@@ -103,7 +103,7 @@ COBO and COPE:
 2. Toggle "Disallow install unknown sources" to "ON".
 3. Toggle "Disallow installs from unknown sources globally" to "ON".
 
-## 1.7 MOTS-13-006700 (Manual)
+## 1.7 MOTS-13-006700 Motorola Solutions Android 13 allowlist must be configured to not include applications with the following characteristics (Manual)
 
 Level: CAT II
 
@@ -124,7 +124,7 @@ On the EMM Console:
 2. Before selecting an app, review the app details and privacy policy to ensure the
 app does not include prohibited characteristics.
 
-## 1.8 MOTS-13-006600 Motorola Solutions Android 13 must be configured to enforce an application installation policy by specifying an application allowlist that restricts applications by the following characteristics: [selection: list of digital signatures, cryptographic hash values, names, application version]. (Manual)
+## 1.8 MOTS-13-006600 Motorola Solutions Android 13 must be configured to enforce an application installation policy by specifying an application allowlist that restricts applications by the following characteristics (Manual)
 
 Level: CAT II
 
@@ -136,7 +136,7 @@ COBO and COPE:
 3. Push updated policy to the device.
 Note: Managed Google Play is an allowed App Store.
 
-## 1.9 MOTS-13-006800 Motorola Solutions Android 13 must be configured to not display the following (work profile) notifications when the device is locked: [selection: a. email notifications b. calendar appointments c. contact associated with phone call notification d. text message notification e. other application-based notifications f. all notifications]. (Manual)
+## 1.9 MOTS-13-006800 Motorola Solutions Android 13 must be configured to not display the following (work profile) notifications when the device is locked (Manual)
 
 Level: CAT II
 
@@ -269,7 +269,7 @@ Note: Since personal accounts cannot be added to the work profile (MOTS-13-00980
 this control only impacts personal profile accounts. Site can allow backup based on
 local policy.
 
-## 1.18 MOTS-13-008900 Motorola Solutions Android 13 must be configured to disable exceptions to the access control policy that prevent [selection: application processes, groups of application processes] from accessing [selection: all, private] data stored by other [selection: application processes, groups of application processes]. (Manual)
+## 1.18 MOTS-13-008900 Motorola Solutions Android 13 must be configured to disable exceptions to the access control policy that prevent [selection (Manual)
 
 Level: CAT II
 
@@ -285,7 +285,7 @@ COPE:
 3. Toggle "Disallow cross profile copy/paste" to "ON".
 4. Toggle "Disallow sharing data into the profile" to "ON".
 
-## 1.19 MOTS-13-009400 Motorola Solutions Android 13 must be configured to disable Bluetooth or configured via User-Based Enforcement (UBE) to allow Bluetooth for only Headset Profile (HSP), Hands-Free Profile (HFP), and Serial Port Profile (SPP). (Manual)
+## 1.19 MOTS-13-009400 Motorola Solutions Android 13 must be configured to disable Bluetooth or configured via User-Based Enforcement (UBE) to allow Bluetooth for only Headset Profile (HSP), Hands-Free Profile (HFP), and ... (Manual)
 
 Level: CAT III
 

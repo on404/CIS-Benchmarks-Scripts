@@ -598,7 +598,7 @@ policies by running the following commands:
 $ sudo dnf reinstall -y openssh-server
 ```
 
-## 1.49 AZLX-23-001205 Amazon Linux 2023 server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Automated)
+## 1.49 AZLX-23-001205 Amazon Linux 2023 server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server ... (Automated)
 
 Level: CAT II
 
@@ -620,7 +620,7 @@ Setting system policy to FIPS
 Note: Systemwide crypto policies are applied on application startup. It is recommended
 to restart the system for the change of policies to fully take place.
 
-## 1.50 AZLX-23-001210 Amazon Linux 2023 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections. (Automated)
+## 1.50 AZLX-23-001210 Amazon Linux 2023 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-2/140-3 validated cryptographic hash algorithms to protect the confidentiality of ... (Automated)
 
 Level: CAT II
 
@@ -1020,7 +1020,7 @@ is provided by a third-party vendor).
 An example configuration line is:
 Banner /etc/issue
 
-## 1.74 AZLX-23-002015 Amazon Linux 2023 must allocate audit record storage capacity to store at least one week's worth of audit records, when audit records are not immediately sent to a central audit record storage facility. (Manual)
+## 1.74 AZLX-23-002015 Amazon Linux 2023 must allocate audit record storage capacity to store at least one week's worth of audit records, when audit records are not immediately sent to a central audit record storage ... (Manual)
 
 Level: CAT II
 
@@ -2209,7 +2209,7 @@ $ authselect enable-feature with-faillock
 Then edit the "/etc/security/faillock.conf" file as follows:
 unlock_time = 0
 
-## 1.165 AZLX-23-002475 Amazon Linux 2023 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management Category Assurance List (PPSM CAL) and vulnerability assessments. (Manual)
+## 1.165 AZLX-23-002475 Amazon Linux 2023 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management Category Assurance ... (Manual)
 
 Level: CAT II
 

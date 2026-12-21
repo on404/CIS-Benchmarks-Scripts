@@ -431,7 +431,7 @@ To remove a login from a linked server run the following:
 EXEC sp_droplinkedsrvlogin 'LoginName', NULL;
 ```
 
-## 1.26 SQLI-22-007600 SQL Server must be configured to prohibit or restrict the use of organization-defined protocols as defined in the Ports, Protocols, and Services Management (PPSM) Category Assurance List (CAL) and vulnerability assessments. (Manual)
+## 1.26 SQLI-22-007600 SQL Server must be configured to prohibit or restrict the use of organization-defined protocols as defined in the Ports, Protocols, and Services Management (PPSM) Category Assurance List (CAL) and ... (Manual)
 
 Level: CAT II
 
@@ -439,7 +439,7 @@ Navigate to SQL Server Configuration Manager \>\> SQL Server Network Configurati
 \>\> Protocols, then right-click on each listed protocol that is enabled but not authorized
 and select "Disable".
 
-## 1.27 SQLI-22-007700 SQL Server must be configured to prohibit or restrict the use of organization-defined ports, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assurance List (CAL) and vulnerability assessments. (Manual)
+## 1.27 SQLI-22-007700 SQL Server must be configured to prohibit or restrict the use of organization-defined ports, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assurance List (CAL) and ... (Manual)
 
 Level: CAT II
 
@@ -890,7 +890,7 @@ Check the system documentation for required SQL Server Audits. Remove any Audit
 filters that exclude or reduce required auditing. Update filters to ensure direct access is
 not excluded.
 
-## 1.59 SQLI-22-015900 The system SQL Server must off-load audit data to a separate log management facility; this must be continuous and in near real time for systems with a network connection to the storage facility and weekly or more often for stand-alone systems. (Manual)
+## 1.59 SQLI-22-015900 The system SQL Server must off-load audit data to a separate log management facility (Manual)
 
 Level: CAT II
 

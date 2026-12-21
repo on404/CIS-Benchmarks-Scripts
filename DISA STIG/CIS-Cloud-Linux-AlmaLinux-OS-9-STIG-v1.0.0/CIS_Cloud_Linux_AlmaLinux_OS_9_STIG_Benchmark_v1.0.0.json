@@ -159,7 +159,7 @@
     {
       "Number": "1.15",
       "Level": "CAT I",
-      "Title": "ALMA-09-003320 The AlmaLinux 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.",
+      "Title": "ALMA-09-003320 The AlmaLinux 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server ...",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The AlmaLinux 9 SSH server must be configured to use only DOD-approved encryption\nciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the\nconfidentiality of SSH server connections.\nGROUP ID: V-269116\nRULE ID: SV-269116r1184084",
       "Rationale": "Without cryptographic integrity protections, information can be altered by unauthorized\nusers without detection.\nRemote access (e.g., RDP) is access to DOD nonpublic information systems by an\nauthorized user (or an information system) communicating through an external,\nnonorganization-controlled network. Remote access methods include, for example, dial-\nup, broadband, and wireless.\nCryptographic mechanisms used for protecting the integrity of information include, for\nexample, signed hash functions using asymmetric cryptography enabling distribution of\nthe public key to verify the hash information while maintaining the confidentiality of the\nsecret key used to generate the hash.",
@@ -181,7 +181,7 @@
     {
       "Number": "1.17",
       "Level": "CAT I",
-      "Title": "ALMA-09-003540 The AlmaLinux OS 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.",
+      "Title": "ALMA-09-003540 The AlmaLinux OS 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH ...",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The AlmaLinux OS 9 SSH server must be configured to use only Message\nAuthentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash\nalgorithms to protect the confidentiality of SSH server connections.\nGROUP ID: V-269119\nRULE ID: SV-269119r1184085",
       "Rationale": "Without cryptographic integrity protections, information can be altered by unauthorized\nusers without detection.\nRemote access (e.g., RDP) is access to DOD nonpublic information systems by an\nauthorized user (or an information system) communicating through an external,\nnonorganization-controlled network. Remote access methods include, for example, dial-\nup, broadband, and wireless.\nCryptographic mechanisms used for protecting the integrity of information include, for\nexample, signed hash functions using asymmetric cryptography enabling distribution of\nthe public key to verify the hash information while maintaining the confidentiality of the\nsecret key used to generate the hash.\nAlmaLinux OS 9 incorporates systemwide crypto policies by default. The SSH\nconfiguration file has no effect on the ciphers, MACs, or algorithms employed on the\nserver. The employed algorithms can be viewed in the /etc/crypto-policies/back-\nends/opensshserver.config file.",

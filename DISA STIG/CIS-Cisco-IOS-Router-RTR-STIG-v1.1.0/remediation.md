@@ -518,7 +518,7 @@ R1(config-if)#ip access-group  FILTER_PERIMETER in
 R1(config-if)#end
 ```
 
-## 1.22 CISC-RT-000280 The Cisco perimeter router must be configured to protect an enclave connected to an alternate gateway by using an inbound filter that only permits packets with destination addresses within the sites address space. (Manual)
+## 1.22 CISC-RT-000280 The Cisco perimeter router must be configured to protect an enclave connected to an alternate gateway by using an inbound filter that only permits packets with destination addresses within the sites ... (Manual)
 
 Level: CAT I
 
@@ -588,7 +588,7 @@ R5(config)#router eigrp 1
 R5(config-router)#redistribute static route-map FILTER_ISP_STATIC
 ```
 
-## 1.25 CISC-RT-000310 The Cisco perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF). (Manual)
+## 1.25 CISC-RT-000310 The Cisco perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling ... (Manual)
 
 Level: CAT I
 
@@ -908,7 +908,7 @@ R1(config)#int g1/0
 R1(config-if)#ipv6 traffic-filter FILTER_IPV6
 ```
 
-## 1.42 CISC-RT-000400 The Cisco out-of-band management (OOBM) gateway router must be configured to transport management traffic to the Network Operations Center (NOC) via dedicated circuit, MPLS/VPN service, or IPsec tunnel. (Manual)
+## 1.42 CISC-RT-000400 The Cisco out-of-band management (OOBM) gateway router must be configured to transport management traffic to the Network Operations Center (NOC) via dedicated circuit, MPLS/VPN service, or IPsec ... (Manual)
 
 Level: CAT II
 
@@ -1443,7 +1443,7 @@ R5(config)#router isis
 R5(config-router)#mpls ldp sync
 ```
 
-## 1.63 CISC-RT-000610 The MPLS router with RSVP-TE enabled must be configured with message pacing to adjust maximum burst and maximum number of RSVP messages to an output queue based on the link speed and input queue size of adjacent core routers. (Manual)
+## 1.63 CISC-RT-000610 The MPLS router with RSVP-TE enabled must be configured with message pacing to adjust maximum burst and maximum number of RSVP messages to an output queue based on the link speed and input queue size ... (Manual)
 
 Level: CAT III
 
@@ -1464,7 +1464,7 @@ Configure the MPLS router to disable TTL propagation as shown in the example bel
 R5(config)#no mpls ip propagate-ttl
 ```
 
-## 1.65 CISC-RT-000630 The Cisco PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all MPLS L3VPNs. (Manual)
+## 1.65 CISC-RT-000630 The Cisco PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all ... (Manual)
 
 Level: CAT I
 
@@ -1496,7 +1496,7 @@ R5(config-vrf)#rd 13:13
 R5(config-vrf)#end
 ```
 
-## 1.68 CISC-RT-000660 The Cisco PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) information using a FIPS-approved message authentication code algorithm. (Manual)
+## 1.68 CISC-RT-000660 The Cisco PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual ... (Manual)
 
 Level: CAT II
 
@@ -1757,7 +1757,7 @@ R2(config-if)#ip multicast boundary MULTICAST_SCOPE
 R2(config-if)#end
 ```
 
-## 1.79 CISC-RT-000820 The Cisco multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries. (Manual)
+## 1.79 CISC-RT-000820 The Cisco multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol ... (Manual)
 
 Level: CAT III
 
@@ -1803,7 +1803,7 @@ R8(config-ext-nacl)#permit pim host x.1.28.2 host x.1.28.8
 R8(config-ext-nacl)#deny ip any any
 ```
 
-## 1.80 CISC-RT-000830 The Cisco multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sources. (Manual)
+## 1.80 CISC-RT-000830 The Cisco multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable ... (Manual)
 
 Level: CAT III
 
@@ -1823,7 +1823,7 @@ R2(config)#ip pim accept-register list PIM_REGISTER_FILTER
 R2(config)#end
 ```
 
-## 1.81 CISC-RT-000840 The Cisco multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Router (DR) for any undesirable multicast groups. (Manual)
+## 1.81 CISC-RT-000840 The Cisco multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Router (DR) for any undesirable multicast ... (Manual)
 
 Level: CAT III
 
@@ -1849,7 +1849,7 @@ Configure the RP to rate limit the number of multicast register messages.
 R2(config)#ip pim register-rate-limit nn
 ```
 
-## 1.83 CISC-RT-000860 The Cisco multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization. (Manual)
+## 1.83 CISC-RT-000860 The Cisco multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join ... (Manual)
 
 Level: CAT III
 
@@ -1872,7 +1872,7 @@ R3(config)#int g0/0
 R3(config-if)#ip igmp access-group IGMP_JOIN_FILTER
 ```
 
-## 1.84 CISC-RT-000870 The Cisco multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization. (Manual)
+## 1.84 CISC-RT-000870 The Cisco multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a ... (Manual)
 
 Level: CAT II
 
@@ -1894,7 +1894,7 @@ R3(config)#int g0/0
 R3(config-if)#ip igmp access-group IGMP_JOIN_FILTER
 ```
 
-## 1.85 CISC-RT-000880 The Cisco multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports. (Manual)
+## 1.85 CISC-RT-000880 The Cisco multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host ... (Manual)
 
 Level: CAT II
 
@@ -1906,7 +1906,7 @@ R3(config)#int g0/0
 R3(config-if)#ip igmp limit 2
 ```
 
-## 1.86 CISC-RT-000890 The Cisco multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed. (Automated)
+## 1.86 CISC-RT-000890 The Cisco multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any ... (Automated)
 
 Level: CAT II
 
@@ -1977,7 +1977,7 @@ R8(config-ext-nacl)#exit
 R8(config)#ip msdp sa-filter in x.1.28.2 list INBOUND_MSDP_SA_FILTER
 ```
 
-## 1.90 CISC-RT-000930 The Cisco Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups. (Manual)
+## 1.90 CISC-RT-000930 The Cisco Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only ... (Manual)
 
 Level: CAT III
 

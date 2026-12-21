@@ -1302,7 +1302,7 @@ Click Start \>\> Type "Local Security Policy" \>\> Press Enter \>\> Expand "Loca
 algorithms for encryption, hashing, and signing." \>\> Change the Setting option to
 Enabled \>\> Restart Windows
 
-## 1.78 SQL6-D0-015800 SQL Server must implement NIST FIPS 140-2 or 140-3 validated cryptographic modules to protect unclassified information requiring confidentiality and cryptographic protection, in accordance with the data owners requirements. (Manual)
+## 1.78 SQL6-D0-015800 SQL Server must implement NIST FIPS 140-2 or 140-3 validated cryptographic modules to protect unclassified information requiring confidentiality and cryptographic protection, in accordance with the ... (Manual)
 
 Level: CAT II
 
@@ -1313,7 +1313,7 @@ Click Start \>\> Type "Local Security Policy" \>\> Press Enter \>\> Expand "Loca
 algorithms for encryption, hashing, and signing." \>\> Change the Setting option to
 Enabled \>\> Restart Windows
 
-## 1.79 SQL6-D0-015900 The system SQL Server must off-load audit data to a separate log management facility; this must be continuous and in near real time for systems with a network connection to the storage facility and weekly or more often for stand-alone systems. (Manual)
+## 1.79 SQL6-D0-015900 The system SQL Server must off-load audit data to a separate log management facility (Manual)
 
 Level: CAT II
 

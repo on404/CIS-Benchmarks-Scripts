@@ -153,7 +153,7 @@ sudo dpkg -P --force-all ntp
 :
 CIS_COMMANDS
 
-setting 1.51 all review 'UBTU-22-252010 The operating system must, for networked systems, compare internal information system clocks at least every 24 hours with a server synchronized to one of the redundant United States Naval Observatory (USNO) time servers, or a time server designated for the appropriate DOD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+setting 1.51 all review 'UBTU-22-252010 The operating system must, for networked systems, compare internal information system clocks at least every 24 hours with a server synchronized to one of the redundant United States Naval Observatory ... (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 sudo systemctl restart chrony.service
 :
@@ -189,7 +189,7 @@ sudo systemctl restart auditd.service
 :
 CIS_COMMANDS
 
-setting 1.125 all review 'UBTU-22-653040 The operating system must immediately notify the system administrator (SA) and information system security officer (ISSO) when the audit record storage volume reaches 25 percent remaining of the allocated capacity. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+setting 1.125 all review 'UBTU-22-653040 The operating system must immediately notify the system administrator (SA) and information system security officer (ISSO) when the audit record storage volume reaches 25 percent remaining of the ... (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 sudo systemctl restart auditd.servic
 :

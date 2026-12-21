@@ -472,13 +472,13 @@ directory. Relocate any directories or reinstall other application software that
 shares the MariaDB software library directory.
 External - General
 
-## 1.23 MADB-10-002900 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to MariaDB, etc.) must be owned by database/MariaDB principals authorized for ownership. (Manual)
+## 1.23 MADB-10-002900 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to MariaDB, etc.) must be owned by database/MariaDB ... (Manual)
 
 Level: CAT II
 
 Assign ownership of authorized objects to authorized object owner accounts.
 
-## 1.24 MADB-10-003000 The role(s)/group(s) used to modify database structure (including but not necessarily limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to software external to the MariaDB, etc.) must be restricted to authorized users. (Manual)
+## 1.24 MADB-10-003000 The role(s)/group(s) used to modify database structure (including but not necessarily limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to ... (Manual)
 
 Level: CAT II
 
@@ -881,7 +881,7 @@ logs.
 log_bin=mariadb_bin
 ```
 
-## 1.44 MADB-10-005100 In the event of a system failure, MariaDB must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission processes. (Automated)
+## 1.44 MADB-10-005100 In the event of a system failure, MariaDB must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission ... (Automated)
 
 Level: CAT II
 
@@ -1468,7 +1468,7 @@ Revoke trust in any certificates not issued by a DoD-approved certificate author
 Configure MariaDB to accept only DoD and DoD-approved PKI end-entity certificates.
 External - General
 
-## 1.72 MADB-10-008600 MariaDB must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on organization-defined information system components. (Manual)
+## 1.72 MADB-10-008600 MariaDB must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on ... (Manual)
 
 Level: CAT I
 
@@ -2451,7 +2451,7 @@ MariaDB> INSERT INTO mysql.server_audit_filters (filtername, rule)
       ));
 ```
 
-## 1.106 MADB-10-012400 MariaDB must off-load audit data to a separate log management facility; this must be continuous and in near real time for systems with a network connection to the storage facility and weekly or more often for stand-alone systems. (Manual)
+## 1.106 MADB-10-012400 MariaDB must off-load audit data to a separate log management facility (Manual)
 
 Level: CAT II
 

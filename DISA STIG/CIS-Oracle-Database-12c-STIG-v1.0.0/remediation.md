@@ -366,7 +366,7 @@ file storage according to application to use dedicated disk directories.
 See Oracle Optimal Flexible Architecture:
 https://docs.oracle.com/database/121/LADBI/appendix_ofa.htm#LADBI7921
 
-## 1.30 O121-BP-025101 The directory assigned to the AUDIT_FILE_DEST parameter must be protected from unauthorized access and must be stored in a dedicated directory or disk partition separate from software or other application files. (Manual)
+## 1.30 O121-BP-025101 The directory assigned to the AUDIT_FILE_DEST parameter must be protected from unauthorized access and must be stored in a dedicated directory or disk partition separate from software or other ... (Manual)
 
 Level: CAT II
 
@@ -579,7 +579,7 @@ key.
 Configure the database to support Transport Layer Security (TLS) protocols and the
 Oracle Wallet to store authentication and signing credentials, including private keys.
 
-## 1.44 O121-C1-019700 The DBMS must employ cryptographic mechanisms preventing the unauthorized disclosure of information during transmission unless the transmitted data is otherwise protected by alternative physical measures. (Manual)
+## 1.44 O121-C1-019700 The DBMS must employ cryptographic mechanisms preventing the unauthorized disclosure of information during transmission unless the transmitted data is otherwise protected by alternative physical ... (Manual)
 
 Level: CAT I
 
@@ -811,7 +811,7 @@ For more information on the configuration of Database Vault, refer to the Databa
 Vault Administrator's Guide:
 https://docs.oracle.com/database/121/DVADM/toc.htm
 
-## 1.51 O121-C2-003000 The DBMS must enforce Discretionary Access Control (DAC) policy allowing users to specify and control sharing by named individuals, groups of individuals, or by both, limiting propagation of access rights and including or excluding access to the granularity of a single user. (Manual)
+## 1.51 O121-C2-003000 The DBMS must enforce Discretionary Access Control (DAC) policy allowing users to specify and control sharing by named individuals, groups of individuals, or by both, limiting propagation of access ... (Manual)
 
 Level: CAT II
 
@@ -1261,7 +1261,7 @@ http://docs.oracle.com/database/121/ARPLS/d_audit_mgmt.htm#ARPLS241
 Oracle Database Upgrade Guide:
 http://docs.oracle.com/database/121/UPGRD/afterup.htm#UPGRD52810
 
-## 1.73 O121-C2-008200 The DBMS itself, or the logging or alerting mechanism the application utilizes, must provide a warning when allocated audit record storage volume reaches an organization-defined percentage of maximum audit record storage capacity. (Manual)
+## 1.73 O121-C2-008200 The DBMS itself, or the logging or alerting mechanism the application utilizes, must provide a warning when allocated audit record storage volume reaches an organization-defined percentage of maximum ... (Manual)
 
 Level: CAT II
 
@@ -2256,7 +2256,7 @@ IDLE_TIME, which is expressed in minutes. Using PPPPPP as an example of a profil
 set the timeout to 15 minutes with:
 ALTER PROFILE PPPPPP LIMIT IDLE_TIME 15;
 
-## 1.110 O121-C2-016600 The DBMS must implement required cryptographic protections using cryptographic modules complying with applicable federal laws, Executive Orders, directives, policies, regulations, standards, and guidance. (Manual)
+## 1.110 O121-C2-016600 The DBMS must implement required cryptographic protections using cryptographic modules complying with applicable federal laws, Executive Orders, directives, policies, regulations, standards, and ... (Manual)
 
 Level: CAT I
 
@@ -2537,7 +2537,7 @@ integrity.
 (Using Oracle Configuration Manager with Enterprise Manager, configured to perform
 this verification, is one possible way of satisfying this requirement.)
 
-## 1.121 O121-C2-019900 The DBMS must only generate error messages that provide information necessary for corrective actions without revealing organization-defined sensitive or potentially harmful information in error logs and administrative messages that could be exploited. (Manual)
+## 1.121 O121-C2-019900 The DBMS must only generate error messages that provide information necessary for corrective actions without revealing organization-defined sensitive or potentially harmful information in error logs ... (Manual)
 
 Level: CAT II
 
@@ -2721,7 +2721,7 @@ Level: CAT II
 Restrict access to the DBMS software libraries to accounts that require access based
 on job function.
 
-## 1.130 O121-P2-008100 Oracle Database must off-load audit data to a separate log management facility; this must be continuous and in near-real-time for systems with a network connection to the storage facility, and weekly or more often for stand-alone systems. (Manual)
+## 1.130 O121-P2-008100 Oracle Database must off-load audit data to a separate log management facility (Manual)
 
 Level: CAT II
 

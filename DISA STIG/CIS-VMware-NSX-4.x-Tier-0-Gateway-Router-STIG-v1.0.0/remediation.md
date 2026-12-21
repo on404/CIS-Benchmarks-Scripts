@@ -47,7 +47,7 @@ Change the Authentication drop-down to MD5, enter a Key ID and Password, and the
 click "Save".
 Note: The MD5 password can have a maximum of 16 characters.
 
-## 1.5 NT0R-4X-000051 The NSX Tier-0 Gateway router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field by enabling Unicast Reverse Path Forwarding (uRPF). (Manual)
+## 1.5 NT0R-4X-000051 The NSX Tier-0 Gateway router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field by enabling Unicast Reverse Path ... (Manual)
 
 Level: CAT I
 

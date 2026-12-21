@@ -49,7 +49,7 @@
     {
       "Number": "1.5",
       "Level": "CAT II",
-      "Title": "WN10-00-000025 Windows 10 must employ automated mechanisms to determine the state of system components with regard to flaw remediation using the following frequency: Continuously, where ESS is used; 30 days, for any additional internal network scans not covered by ESS; and annually, for external scans by Computer Network Defense Service Provider (CNDSP). (Manual)",
+      "Title": "WN10-00-000025 Windows 10 must employ automated mechanisms to determine the state of system components with regard to flaw remediation using the following frequency (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Windows 10 must employ automated mechanisms to determine the state of system\ncomponents with regard to flaw remediation using the following frequency:\nContinuously, where ESS is used; 30 days, for any additional internal network scans not\ncovered by ESS; and annually, for external scans by Computer Network Defense\nService Provider (CNDSP).\nGROUP ID: V-220701\nRULE ID: SV-220701r1000076",
       "Rationale": "An approved tool for continuous network scanning must be installed and configured to\nrun.\nWithout the use of automated mechanisms to scan for security flaws on a continuous\nand/or periodic basis, the operating system or other system components may remain\nvulnerable to the exploits presented by undetected software flaws.\nTo support this requirement, the operating system may have an integrated solution\nincorporating continuous scanning using ESS and periodic scanning using other tools,\nas specified in the requirement.",
@@ -2700,7 +2700,7 @@
     {
       "Number": "1.246",
       "Level": "CAT II",
-      "Title": "WN10-UR-000070 The Deny access to this computer from the network user right on workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems. (Manual)",
+      "Title": "WN10-UR-000070 The Deny access to this computer from the network user right on workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Deny access to this computer from the network user right on workstations must be\nconfigured to prevent access from highly privileged domain accounts and local accounts\non domain systems and unauthenticated access on all systems.\nGROUP ID: V-220968\nRULE ID: SV-220968r958472",
       "Rationale": "Inappropriate granting of user rights can provide system, administrative, and other high-\nlevel capabilities.\nThe \"Deny access to this computer from the network\" right defines the accounts that are\nprevented from logging on from the network.\nIn an Active Directory Domain, denying logons to the Enterprise Admins and Domain\nAdmins groups on lower trust systems helps mitigate the risk of privilege escalation\nfrom credential theft attacks, which could lead to the compromise of an entire domain.\nLocal accounts on domain-joined systems must also be assigned this right to decrease\nthe risk of lateral movement resulting from credential theft attacks.\nThe Guests group must be assigned this right to prevent unauthenticated access.",
@@ -2744,7 +2744,7 @@
     {
       "Number": "1.250",
       "Level": "CAT II",
-      "Title": "WN10-UR-000090 The Deny log on through Remote Desktop Services user right on Windows 10 workstations must at a minimum be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems. (Manual)",
+      "Title": "WN10-UR-000090 The Deny log on through Remote Desktop Services user right on Windows 10 workstations must at a minimum be configured to prevent access from highly privileged domain accounts and local accounts on ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Deny log on through Remote Desktop Services user right on Windows 10\nworkstations must at a minimum be configured to prevent access from highly privileged\ndomain accounts and local accounts on domain systems and unauthenticated access\non all systems.\nGROUP ID: V-220972\nRULE ID: SV-220972r958472",
       "Rationale": "Inappropriate granting of user rights can provide system, administrative, and other high-\nlevel capabilities.\nThe \"Deny log on through Remote Desktop Services\" right defines the accounts that are\nprevented from logging on using Remote Desktop Services.\nIf Remote Desktop Services is not used by the organization, the Everyone group must\nbe assigned this right to prevent all access.\nIn an Active Directory Domain, denying logons to the Enterprise Admins and Domain\nAdmins groups on lower trust systems helps mitigate the risk of privilege escalation\nfrom credential theft attacks, which could lead to the compromise of an entire domain.\nLocal accounts on domain-joined systems must also be assigned this right to decrease\nthe risk of lateral movement resulting from credential theft attacks.\nThe Guests group must be assigned this right to prevent unauthenticated access.",

@@ -207,7 +207,7 @@ sudo systemctl restart sshd.service
 :
 CIS_COMMANDS
 
-setting 1.101 all review 'UBTU-24-600030 The operating system must implement NIST FIPS-validated cryptography to protect classified information and for the following: To provision digital signatures, to generate cryptographic hashes, and to protect unclassified information requiring confidentiality and cryptographic protection in accordance with applicable federal laws, Executive Orders, directives, policies, regulations, and standards. (Automated)' 'it has a placeholder to fill in' <<'CIS_COMMANDS'
+setting 1.101 all review 'UBTU-24-600030 The operating system must implement NIST FIPS-validated cryptography to protect classified information and for the following (Automated)' 'it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
 sudo pro attach <token>
 sudo pro enable fips-updates

@@ -139,7 +139,7 @@ Transfer ownership of database schemas to authorized database principals.
 ALTER AUTHORIZATION ON SCHEMA::[<Schema Name>] TO [<Principal Name>]
 ```
 
-## 1.9 SQL6-D0-001300 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to SQL Server, etc.) must be owned by database/DBMS principals authorized for ownership. (Manual)
+## 1.9 SQL6-D0-001300 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to SQL Server, etc.) must be owned by database/DBMS ... (Manual)
 
 Level: CAT II
 
@@ -159,7 +159,7 @@ Caution: This can break code. This Fix should be implemented in conjunction with
 corrections to such code. Test before deploying in production. Deploy during a
 scheduled maintenance window.
 
-## 1.10 SQL6-D0-001400 The role(s)/group(s) used to modify database structure (including but not necessarily limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to software external to SQL Server, etc.) must be restricted to authorized users. (Manual)
+## 1.10 SQL6-D0-001400 The role(s)/group(s) used to modify database structure (including but not necessarily limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to ... (Manual)
 
 Level: CAT II
 
@@ -408,7 +408,7 @@ ALTER DATABASE
 SET ENCRYPTION ON;
 ```
 
-## 1.27 SQL6-D0-003300 SQL Server must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on organization-defined information system components. (Manual)
+## 1.27 SQL6-D0-003300 SQL Server must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on ... (Manual)
 
 Level: CAT I
 

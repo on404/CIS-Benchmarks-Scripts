@@ -194,7 +194,7 @@ sudo apt-get install auditd
 :
 CIS_COMMANDS
 
-setting 1.14 all review 'UBTU-24-100410 The operating system must produce audit records and reports containing information to establish when, where, what type, the source, and the outcome for all DOD-defined auditable events and actions in near real time. (Automated)' 'part of it is file content or output, not a command' <<'CIS_COMMANDS'
+setting 1.14 all review 'UBTU-24-100410 The operating system must produce audit records and reports containing information to establish when, where, what type, the source, and the outcome for all DOD-defined auditable events and actions in ... (Automated)' 'part of it is file content or output, not a command' <<'CIS_COMMANDS'
 set -e
 systemctl is-enabled auditd.service
 enabled
@@ -245,7 +245,7 @@ sudo systemctl restart sshd.service
 :
 CIS_COMMANDS
 
-setting 1.25 all review 'UBTU-24-100830 The operating system must configure the SSH daemon to use Message Authentication Codes (MACs) employing FIPS 140-3-approved cryptographic hashes to prevent the unauthorized disclosure of information and/or detect changes to information during transmission. (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+setting 1.25 all review 'UBTU-24-100830 The operating system must configure the SSH daemon to use Message Authentication Codes (MACs) employing FIPS 140-3-approved cryptographic hashes to prevent the unauthorized disclosure of information ... (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 sudo systemctl reload sshd.service
 :
@@ -361,7 +361,7 @@ sudo augenrules --load
 :
 CIS_COMMANDS
 
-setting 1.46 all review 'UBTU-24-200580 The operating system must prevent all software from executing at higher privilege levels than users executing the software and the audit system must be configured to audit the execution of privileged functions. (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+setting 1.46 all review 'UBTU-24-200580 The operating system must prevent all software from executing at higher privilege levels than users executing the software and the audit system must be configured to audit the execution of privileged ... (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 sudo augenrules --load
 :

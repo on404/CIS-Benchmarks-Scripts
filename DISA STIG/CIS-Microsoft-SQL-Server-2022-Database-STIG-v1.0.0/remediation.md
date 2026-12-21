@@ -106,7 +106,7 @@ Transfer ownership of database schemas to authorized database principals.
 ALTER AUTHORIZATION ON SCHEMA::[<Schema Name>] TO [<Principal Name>]
 ```
 
-## 1.7 SQLD-22-001300 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to SQL Server, etc.) must be owned by database/DBMS principals authorized for ownership. (Manual)
+## 1.7 SQLD-22-001300 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to SQL Server, etc.) must be owned by database/DBMS ... (Manual)
 
 Level: CAT II
 
@@ -121,7 +121,7 @@ ALTER AUTHORIZATION ON OBJECT::test.table TO AuthorizedUser;
 
 https://docs.microsoft.com/en-us/sql/t-sql/statements/alter-authorization-transact-sql
 
-## 1.8 SQLD-22-001400 The role(s)/group(s) used to modify database structure (including but not limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to software external to SQL Server, etc.) must be restricted to authorized users. (Manual)
+## 1.8 SQLD-22-001400 The role(s)/group(s) used to modify database structure (including but not limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to software ... (Manual)
 
 Level: CAT II
 
@@ -349,7 +349,7 @@ ALTER DATABASE
 SET ENCRYPTION ON;
 ```
 
-## 1.22 SQLD-22-003300 SQL Server must implement cryptographic mechanisms to prevent unauthorized modification or disclosure of organization-defined information at rest (to include, at a minimum, PII and classified information) on organization-defined information system components. (Manual)
+## 1.22 SQLD-22-003300 SQL Server must implement cryptographic mechanisms to prevent unauthorized modification or disclosure of organization-defined information at rest (to include, at a minimum, PII and classified ... (Manual)
 
 Level: CAT I
 

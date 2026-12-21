@@ -2792,7 +2792,7 @@ system data sets are protected from unauthorized access across all systems that 
 access to the shared volume(s), protecting the data set(s) whether the data set(s) are
 used or not used on the systems that have the shared volume(s) available to them.
 
-## 1.150 RACF-OS-000360 The IBM z/OS Policy Agent must contain a policy that protects against or limits the effects of denial-of-service (DoS) attacks by ensuring the operating system is implementing rate-limiting measures on impacted network interfaces. (Manual)
+## 1.150 RACF-OS-000360 The IBM z/OS Policy Agent must contain a policy that protects against or limits the effects of denial-of-service (DoS) attacks by ensuring the operating system is implementing rate-limiting measures ... (Manual)
 
 Level: CAT II
 

@@ -247,7 +247,7 @@
     {
       "Number": "1.23",
       "Level": "CAT II",
-      "Title": "MADB-10-002900 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to MariaDB, etc.) must be owned by database/MariaDB principals authorized for ownership. (Manual)",
+      "Title": "MADB-10-002900 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to MariaDB, etc.) must be owned by database/MariaDB ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Database objects (including but not limited to tables, indexes, storage, stored\nprocedures, functions, triggers, links to software external to MariaDB, etc.) must be\nowned by database/MariaDB principals authorized for ownership.\nGROUP ID: V-253688\nRULE ID: SV-253688r960960",
       "Rationale": "Within the database, object ownership implies full privileges to the owned object,\nincluding the privilege to assign access to the owned objects to other subjects.\nDatabase functions and procedures can be coded using definers rights. This allows\nanyone who uses the object to perform the actions if they were the owner. If not\nproperly managed, this can lead to privileged actions being taken by unauthorized\nindividuals.\nConversely, if critical tables or other objects rely on unauthorized owner accounts, these\nobjects may be lost when an account is removed.",
@@ -258,7 +258,7 @@
     {
       "Number": "1.24",
       "Level": "CAT II",
-      "Title": "MADB-10-003000 The role(s)/group(s) used to modify database structure (including but not necessarily limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to software external to the MariaDB, etc.) must be restricted to authorized users. (Manual)",
+      "Title": "MADB-10-003000 The role(s)/group(s) used to modify database structure (including but not necessarily limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The role(s)/group(s) used to modify database structure (including but not necessarily\nlimited to tables, indexes, storage, etc.) and logic modules (stored procedures,\nfunctions, triggers, links to software external to the MariaDB, etc.) must be restricted to\nauthorized users.\nGROUP ID: V-253689\nRULE ID: SV-253689r960960",
       "Rationale": "If the MariaDB were to allow any user to make changes to database structure or logic,\nthen those changes might be implemented without undergoing the appropriate testing\nand approvals that are part of a robust change management process.\nAccordingly, only qualified and authorized individuals must be allowed to obtain access\nto information system components for purposes of initiating changes, including\nupgrades and modifications.\nUnmanaged changes that occur to the database software libraries or configuration can\nlead to unauthorized or compromised installations.",
@@ -478,7 +478,7 @@
     {
       "Number": "1.44",
       "Level": "CAT II",
-      "Title": "MADB-10-005100 In the event of a system failure, MariaDB must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission processes. (Automated)",
+      "Title": "MADB-10-005100 In the event of a system failure, MariaDB must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission ... (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "In the event of a system failure, MariaDB must preserve any information necessary to\ndetermine cause of failure and any information necessary to return to operations with\nleast disruption to mission processes.\nGROUP ID: V-253709\nRULE ID: SV-253709r961125",
       "Rationale": "Failure to a known state can address safety or security in accordance with the\nmission/business needs of the organization.\nFailure to a known secure state helps prevent a loss of confidentiality, integrity, or\navailability in the event of a failure of the information system or a component of the\nsystem.\nPreserving information system state information helps to facilitate system restart and\nreturn to the operational mode of the organization with less disruption of\nmission/business processes.\nSince it is usually not possible to test this capability in a production environment,\nsystems must either be validated in a testing environment or prior to installation. This\nrequirement is usually a function of the design of the IDPS component. Compliance can\nbe verified by acceptance/validation processes or vendor attestation.\nMariaDB is a fully functional ACID RDBMS with persistent storage, logs, rollback,\nrecovery, and backup procedures. InnoDB is the default storage engine for MariaDB\nand all uncommitted transactions are rolled back upon restart from a failure. The\nprocess is automatic and all incomplete transactions will be rolled back to a consistent\nstate to guarantee consistency. Users can also conduct a recovery to a point in time if\nneeded.",
@@ -786,7 +786,7 @@
     {
       "Number": "1.72",
       "Level": "CAT I",
-      "Title": "MADB-10-008600 MariaDB must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on organization-defined information system components. (Manual)",
+      "Title": "MADB-10-008600 MariaDB must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "MariaDB must implement cryptographic mechanisms to prevent unauthorized\nmodification of organization-defined information at rest (to include, at a minimum, PII\nand classified information) on organization-defined information system components.\nGROUP ID: V-253739\nRULE ID: SV-253739r1018554",
       "Rationale": "MariaDB’s handling of data requiring data at rest protections must employ cryptographic\nmechanisms to prevent unauthorized disclosure and modification of the information at\nrest. These cryptographic mechanisms may be native to the MariaDB or implemented\nvia additional software or operating system/file system settings, as appropriate to the\nsituation.\nSelection of a cryptographic mechanism is based on the need to protect the integrity of\norganizational information. The strength of the mechanism is commensurate with the\nsecurity category and/or classification of the information. Organizations have the\nflexibility to either encrypt all information on storage devices (i.e., full disk encryption) or\nencrypt specific data structures (e.g., files, records, or fields).\nThe decision whether and what to encrypt rests with the data owner and is also\ninfluenced by the physical measures taken to secure the equipment and media on\nwhich the information resides.",
@@ -1160,7 +1160,7 @@
     {
       "Number": "1.106",
       "Level": "CAT II",
-      "Title": "MADB-10-012400 MariaDB must off-load audit data to a separate log management facility; this must be continuous and in near real time for systems with a network connection to the storage facility and weekly or more often for stand-alone systems. (Manual)",
+      "Title": "MADB-10-012400 MariaDB must off-load audit data to a separate log management facility (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must off-load audit data to a separate log management facility; this must be\ncontinuous and in near real time for systems with a network connection to the storage\nfacility and weekly or more often for stand-alone systems.\nGROUP ID: V-253776\nRULE ID: SV-253776r961860",
       "Rationale": "Information stored in one location is vulnerable to accidental or incidental deletion or\nalteration.\nOff-loading is a common process in information systems with limited audit storage\ncapacity.\nMariaDB writes audit records to files in the file system, to other kinds of local repository,\nor directly to a centralized log management system. Whatever the method used, it must\nbe compatible with off-loading the records to the centralized system.",

@@ -2,7 +2,7 @@
 
 Text between `<` and `>` is a placeholder to replace with your own value.
 
-## 1.1 PANW-AG-000015 The Palo Alto Networks security platform, if used to provide intermediary services for remote access communications traffic (TLS or SSL decryption), must ensure inbound and outbound traffic is monitored for compliance with remote access security policies. (Manual)
+## 1.1 PANW-AG-000015 The Palo Alto Networks security platform, if used to provide intermediary services for remote access communications traffic (TLS or SSL decryption), must ensure inbound and outbound traffic is ... (Manual)
 
 Level: CAT II
 
@@ -51,7 +51,7 @@ of matches on the rule is required, select the "Log forwarding" profile, and sel
 10. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 11. Select "OK" when the confirmation dialog appears.
 
-## 1.2 PANW-AG-000016 The Palo Alto Networks security platform, if used as a TLS gateway/decryption point or VPN concentrator, must use encryption services that implement NIST FIPS-validated cryptography to protect the confidentiality of remote access sessions. (Manual)
+## 1.2 PANW-AG-000016 The Palo Alto Networks security platform, if used as a TLS gateway/decryption point or VPN concentrator, must use encryption services that implement NIST FIPS-validated cryptography to protect the ... (Manual)
 
 Level: CAT II
 
@@ -81,7 +81,7 @@ Select "Set FIPS Mode" (or fips-cc for later versions) from the menu; once the d
 has finished rebooting, it will be in FIPS mode.
 Note: This will remove all installed licenses and disable the serial port.
 
-## 1.3 PANW-AG-000017 The Palo Alto Networks security platform that stores secret or private keys must use FIPS-approved key management technology and processes in the production and control of private/secret cryptographic keys. (Manual)
+## 1.3 PANW-AG-000017 The Palo Alto Networks security platform that stores secret or private keys must use FIPS-approved key management technology and processes in the production and control of private/secret ... (Manual)
 
 Level: CAT II
 
@@ -445,7 +445,7 @@ one of these two fields.
 7. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 8. Select "OK" when the confirmation dialog appears.
 
-## 1.16 PANW-AG-000060 The Palo Alto Networks security platform must update malicious code protection mechanisms and signature definitions whenever new releases are available in accordance with organizational configuration management policy and procedures. (Manual)
+## 1.16 PANW-AG-000060 The Palo Alto Networks security platform must update malicious code protection mechanisms and signature definitions whenever new releases are available in accordance with organizational configuration ... (Manual)
 
 Level: CAT II
 
@@ -670,7 +670,7 @@ traffic.
 Commit changes by selecting "Commit" in the upper-right corner of the screen.
 Select "OK" when the confirmation dialog appears.
 
-## 1.24 PANW-AG-000079 The Palo Alto Networks security, if used as a TLS gateway/decryption point or VPN concentrator, must provide the capability to immediately disconnect or disable remote access to the information system. (Manual)
+## 1.24 PANW-AG-000079 The Palo Alto Networks security, if used as a TLS gateway/decryption point or VPN concentrator, must provide the capability to immediately disconnect or disable remote access to the information system (Manual)
 
 Level: CAT II
 
@@ -694,7 +694,7 @@ section, select the necessary Profiles.
 7. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 8. Select "OK" when the confirmation dialog appears.
 
-## 1.25 PANW-AG-000080 To protect against data mining, the Palo Alto Networks security platform must detect and prevent SQL and other code injection attacks launched against data storage objects, including, at a minimum, databases, database records, queries, and fields. (Manual)
+## 1.25 PANW-AG-000080 To protect against data mining, the Palo Alto Networks security platform must detect and prevent SQL and other code injection attacks launched against data storage objects, including, at a minimum, ... (Manual)
 
 Level: CAT II
 
@@ -732,7 +732,7 @@ Protection" field, select the configured Vulnerability Protection Profile.
 6. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 7. Select "OK" when the confirmation dialog appears.
 
-## 1.26 PANW-AG-000081 To protect against data mining, the Palo Alto Networks security platform must detect and prevent code injection attacks launched against application objects including, at a minimum, application URLs and application code. (Manual)
+## 1.26 PANW-AG-000081 To protect against data mining, the Palo Alto Networks security platform must detect and prevent code injection attacks launched against application objects including, at a minimum, application URLs ... (Manual)
 
 Level: CAT II
 
@@ -840,7 +840,7 @@ security profiles to the rule.
 5. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 6. Select "OK" when the confirmation dialog appears.
 
-## 1.28 PANW-AG-000101 The Palo Alto Networks security platform being used for TLS/SSL decryption using PKI-based user authentication must only accept end entity certificates issued by DoD PKI or DoD-approved PKI Certificate Authorities (CAs) for the establishment of protected sessions. (Manual)
+## 1.28 PANW-AG-000101 The Palo Alto Networks security platform being used for TLS/SSL decryption using PKI-based user authentication must only accept end entity certificates issued by DoD PKI or DoD-approved PKI ... (Manual)
 
 Level: CAT II
 
@@ -1295,7 +1295,7 @@ select the log forwarding profile from the drop-down list.
 10. Commit changes by selecting "Commit" in the upper-right corner of the screen.
 11. Select "OK" when the confirmation dialog appears.
 
-## 1.42 PANW-AG-000121 The Palo Alto Networks security platform must generate a log record that can be used to send an alert to, at a minimum, the information system security officer (ISSO) and information system security manager (ISSM) when denial-of-service (DoS) incidents are detected. (Manual)
+## 1.42 PANW-AG-000121 The Palo Alto Networks security platform must generate a log record that can be used to send an alert to, at a minimum, the information system security officer (ISSO) and information system security ... (Manual)
 
 Level: CAT II
 
@@ -1323,7 +1323,7 @@ profile.
 7. Select "OK" when the confirmation dialog appears.
 8.
 
-## 1.43 PANW-AG-000122 The Palo Alto Networks security platform must generate an alert to, at a minimum, the ISSO and ISSM when new active propagation of malware infecting DoD systems or malicious code adversely affecting the operations and/or security of DoD systems is detected. (Manual)
+## 1.43 PANW-AG-000122 The Palo Alto Networks security platform must generate an alert to, at a minimum, the ISSO and ISSM when new active propagation of malware infecting DoD systems or malicious code adversely affecting ... (Manual)
 
 Level: CAT II
 

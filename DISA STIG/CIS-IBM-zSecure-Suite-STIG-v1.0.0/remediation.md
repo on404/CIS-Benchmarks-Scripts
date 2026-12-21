@@ -143,7 +143,7 @@ rdef xfacilit C2R.** uacc(none) owner(zSecure owner)
 rdef xfacilit C2X.** uacc(none) owner(zSecure owner)
 ```
 
-## 1.7 ZSEC-00-000160 The IBM Security zSecure programs CKFCOLL and CKGRACF, and the APF-authorized version of program CKRCARLA, must be restricted to security administrators, security batch jobs performing External Security Manager (ESM) maintenance, auditors, and systems programmers, and must be audited. (Manual)
+## 1.7 ZSEC-00-000160 The IBM Security zSecure programs CKFCOLL and CKGRACF, and the APF-authorized version of program CKRCARLA, must be restricted to security administrators, security batch jobs performing External ... (Manual)
 
 Level: CAT II
 

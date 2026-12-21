@@ -2,7 +2,7 @@
 
 Text between `<` and `>` is a placeholder to replace with your own value.
 
-## 1.1 JUSX-AG-000019 For User Role Firewalls, the Juniper SRX Services Gateway Firewall must employ user attribute-based security policies to enforce approved authorizations for logical access to information and system resources. (Manual)
+## 1.1 JUSX-AG-000019 For User Role Firewalls, the Juniper SRX Services Gateway Firewall must employ user attribute-based security policies to enforce approved authorizations for logical access to information and system ... (Manual)
 
 Level: CAT II
 
@@ -153,7 +153,7 @@ Examples:
 delete system services dhcp
 set security zones security-zone interfaces host-inbound-traffic
 
-## 1.10 JUSX-AG-000087 The Juniper SRX Services Gateway Firewall must be configured to prohibit or restrict the use of unauthorized functions, ports, protocols, and/or services, as defined in the PPSM CAL, vulnerability assessments. (Manual)
+## 1.10 JUSX-AG-000087 The Juniper SRX Services Gateway Firewall must be configured to prohibit or restrict the use of unauthorized functions, ports, protocols, and/or services, as defined in the PPSM CAL, vulnerability ... (Manual)
 
 Level: CAT II
 
@@ -212,7 +212,7 @@ protocol tcp inactivity-timeout 900
 Note: When pre-defined applications are used in firewall policies, the timeout value
 must be set in the policy stanza.
 
-## 1.13 JUSX-AG-000121 The Juniper SRX Services Gateway Firewall must implement load balancing on the perimeter firewall, at a minimum, to limit the effects of known and unknown types of Denial of Service (DoS) attacks on the network. (Manual)
+## 1.13 JUSX-AG-000121 The Juniper SRX Services Gateway Firewall must implement load balancing on the perimeter firewall, at a minimum, to limit the effects of known and unknown types of Denial of Service (DoS) attacks on ... (Manual)
 
 Level: CAT II
 
@@ -268,7 +268,7 @@ profile name to the default zone named "untrust".
 set security zone security-zone \<ZONE NAME\> screen \<SCREEN PROFILE NAME\>
 Example: set security zones security-zone untrust screen untrust-screen
 
-## 1.15 JUSX-AG-000124 The Juniper SRX Services Gateway Firewall must block outbound traffic containing known and unknown DoS attacks to protect against the use of internal information systems to launch any Denial of Service (DoS) attacks against other networks or endpoints. (Manual)
+## 1.15 JUSX-AG-000124 The Juniper SRX Services Gateway Firewall must block outbound traffic containing known and unknown DoS attacks to protect against the use of internal information systems to launch any Denial of ... (Manual)
 
 Level: CAT II
 
@@ -382,7 +382,7 @@ set security policies from-zone trust to-zone untrust policy default-deny match
 destination-address any
 set security policies from-zone trust to-zone untrust policy default-deny then deny
 
-## 1.22 JUSX-AG-000146 The Juniper SRX Services Gateway Firewall must generate an alert to, at a minimum, the ISSO and ISSM when unusual/unauthorized activities or conditions are detected during continuous monitoring of communications traffic as it traverses inbound or outbound across internal security boundaries. (Manual)
+## 1.22 JUSX-AG-000146 The Juniper SRX Services Gateway Firewall must generate an alert to, at a minimum, the ISSO and ISSM when unusual/unauthorized activities or conditions are detected during continuous monitoring of ... (Manual)
 
 Level: CAT II
 

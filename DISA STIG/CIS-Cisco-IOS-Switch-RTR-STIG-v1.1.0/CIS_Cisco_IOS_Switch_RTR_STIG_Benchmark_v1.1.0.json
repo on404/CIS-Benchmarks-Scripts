@@ -236,7 +236,7 @@
     {
       "Number": "1.22",
       "Level": "CAT I",
-      "Title": "CISC-RT-000310 The Cisco perimeter switch must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF). (Manual)",
+      "Title": "CISC-RT-000310 The Cisco perimeter switch must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The Cisco perimeter switch must be configured to restrict it from accepting outbound IP\npackets that contain an illegitimate address in the source address field via egress filter\nor by enabling Unicast Reverse Path Forwarding (uRPF).\nGROUP ID: V-220471\nRULE ID: SV-220471r945858",
       "Rationale": "A compromised host in an enclave can be used by a malicious platform to launch\ncyberattacks on third parties. This is a common practice in \"botnets\", which are a\ncollection of compromised computers using malware to attack other computers or\nnetworks. DDoS attacks frequently leverage IP source address spoofing to send\npackets to multiple hosts that in turn will then send return traffic to the hosts with the IP\naddresses that were forged.\nThis can generate significant amounts of traffic. Therefore, protection measures to\ncounteract IP source address spoofing must be taken. When uRPF is enabled in strict\nmode, the packet must be received on the interface that the device would use to\nforward the return packet, thereby mitigating IP source address spoofing.",
@@ -434,7 +434,7 @@
     {
       "Number": "1.40",
       "Level": "CAT II",
-      "Title": "CISC-RT-000660 The Cisco PE switch providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) information using a FIPS-approved message authentication code algorithm. (Manual)",
+      "Title": "CISC-RT-000660 The Cisco PE switch providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco PE switch providing MPLS Layer 2 Virtual Private Network (L2VPN) services\nmust be configured to authenticate targeted Label Distribution Protocol (LDP) sessions\nused to exchange virtual circuit (VC) information using a FIPS-approved message\nauthentication code algorithm.\nGROUP ID: V-220454\nRULE ID: SV-220454r864159",
       "Rationale": "LDP provides the signaling required for setting up and tearing down pseudowires\n(virtual circuits used to transport Layer 2 frames) across an MPLS IP core network.\nUsing a targeted LDP session, each PE switch advertises a virtual circuit label mapping\nthat is used as part of the label stack imposed on the frames by the ingress PE switch\nduring packet forwarding. Authentication provides protection against spoofed TCP\nsegments that can be introduced into the LDP sessions.",
@@ -544,7 +544,7 @@
     {
       "Number": "1.50",
       "Level": "CAT III",
-      "Title": "CISC-RT-000860 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization. (Manual)",
+      "Title": "CISC-RT-000860 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The Cisco multicast Designated switch (DR) must be configured to filter the Internet\nGroup Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report\nmessages to allow hosts to join only multicast groups that have been approved by the\norganization.\nGROUP ID: V-220464\nRULE ID: SV-220464r864160",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. Large unicast flows\ntend to be fairly isolated (i.e., someone doing a file download here or there), whereas\nmulticast can have broader impact on bandwidth consumption, resulting in extreme\nnetwork congestion. Hence, it is imperative that there is multicast admission control to\nrestrict which multicast group's hosts are allowed to join via IGMP or MLD.",
@@ -555,7 +555,7 @@
     {
       "Number": "1.51",
       "Level": "CAT II",
-      "Title": "CISC-RT-000870 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization. (Manual)",
+      "Title": "CISC-RT-000870 The Cisco multicast Designated switch (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco multicast Designated switch (DR) must be configured to filter the Internet\nGroup Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report\nmessages to allow hosts to join a multicast group only from sources that have been\napproved by the organization.\nGROUP ID: V-220465\nRULE ID: SV-220465r864161",
       "Rationale": "Real-time multicast traffic can entail multiple large flows of data. Large unicast flows\ntend to be fairly isolated (i.e., someone doing a file download here or there), whereas\nmulticast can have broader impact on bandwidth consumption, resulting in extreme\nnetwork congestion. Hence, it is imperative that there is multicast admission control to\nrestrict which multicast groups hosts are allowed to join via IGMP or MLD.",
@@ -566,7 +566,7 @@
     {
       "Number": "1.52",
       "Level": "CAT II",
-      "Title": "CISC-RT-000880 The Cisco multicast Designated switch (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports. (Manual)",
+      "Title": "CISC-RT-000880 The Cisco multicast Designated switch (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco multicast Designated switch (DR) must be configured to limit the number of\nmroute states resulting from Internet Group Management Protocol (IGMP) and Multicast\nListener Discovery (MLD) Host Membership Reports.\nGROUP ID: V-220466\nRULE ID: SV-220466r856246",
       "Rationale": "The current multicast paradigm can let any host join any multicast group at any time by\nsending an IGMP or MLD membership report to the DR. In a Protocol Independent\nMulticast (PIM) Sparse Mode network, the DR will send a PIM Join message for the\ngroup to the RP.\nWithout any form of admission control, this can pose a security risk to the entire\nmulticast domain, specifically the multicast switches along the shared tree from the DR\nto the RP that must maintain the mroute state information for each group join request.\nHence, it is imperative that the DR is configured to limit the number of mroute state\ninformation that must be maintained to mitigate the risk of IGMP or MLD flooding.",
@@ -577,7 +577,7 @@
     {
       "Number": "1.53",
       "Level": "CAT II",
-      "Title": "CISC-RT-000890 The Cisco multicast Designated switch (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed. (Automated)",
+      "Title": "CISC-RT-000890 The Cisco multicast Designated switch (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any ... (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Cisco multicast Designated switch (DR) must be configured to set the shortest-path\ntree (SPT) threshold to infinity to minimalize source-group (S, G) state within the\nmulticast topology where Any Source Multicast (ASM) is deployed.\nGROUP ID: V-220467\nRULE ID: SV-220467r945856",
       "Rationale": "ASM can have many sources for the same groups (many-to-many). For many receivers,\nthe path via the RP may not be ideal compared with the shortest path from the source to\nthe receiver. By default, the last-hop switch will initiate a switch from the shared tree to\na source-specific SPT to obtain lower latencies. This is accomplished by the last-hop\nswitch sending an (S, G) Protocol Independent Multicast (PIM) Join toward S (the\nsource).\nWhen the last-hop switch begins to receive traffic for the group from the source via the\nSPT, it will send a PIM Prune message to the RP for the (S, G). The RP will then send a\nPrune message toward the source. The SPT switchover becomes a scaling issue for\nlarge multicast topologies that have many receivers and many sources for many groups\nbecause (S, G) entries require more memory than (*, G). Hence, it is imperative to\nminimize the amount of (S, G) state to be maintained by increasing the threshold that\ndetermines when the SPT switchover occurs.",

@@ -203,7 +203,7 @@
     {
       "Number": "1.19",
       "Level": "CAT II",
-      "Title": "VCSA-80-000110 The vCenter Server must manage excess capacity, bandwidth, or other redundancy to limit the effects of information flooding types of denial-of-service (DoS) attacks by enabling Network I/O Control (NIOC). (Manual)",
+      "Title": "VCSA-80-000110 The vCenter Server must manage excess capacity, bandwidth, or other redundancy to limit the effects of information flooding types of denial-of-service (DoS) attacks by enabling Network I/O Control ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The vCenter Server must manage excess capacity, bandwidth, or other redundancy to\nlimit the effects of information flooding types of denial-of-service (DoS) attacks by\nenabling Network I/O Control (NIOC).\nGROUP ID: V-258922\nRULE ID: SV-258922r961155",
       "Rationale": "DoS is a condition when a resource is not available for legitimate users. When this\noccurs, the organization either cannot accomplish its mission or must operate at\ndegraded capacity.\nManaging excess capacity ensures sufficient capacity is available to counter flooding\nattacks. Employing increased capacity and service redundancy may reduce the\nsusceptibility to some DoS attacks. Managing excess capacity may include, for\nexample, establishing selected usage priorities, quotas, or partitioning.",
@@ -214,7 +214,7 @@
     {
       "Number": "1.20",
       "Level": "CAT II",
-      "Title": "VCSA-80-000123 The vCenter Server must provide an immediate real-time alert to the system administrator (SA) and information system security officer (ISSO), at a minimum, on every Single Sign-On (SSO) account action. (Manual)",
+      "Title": "VCSA-80-000123 The vCenter Server must provide an immediate real-time alert to the system administrator (SA) and information system security officer (ISSO), at a minimum, on every Single Sign-On (SSO) account action (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The vCenter Server must provide an immediate real-time alert to the system\nadministrator (SA) and information system security officer (ISSO), at a minimum, on\nevery Single Sign-On (SSO) account action.\nGROUP ID: V-258923\nRULE ID: SV-258923r1015933",
       "Rationale": "Once an attacker establishes initial access to a system, they often attempt to create a\npersistent method of reestablishing access. One way to accomplish this is for the\nattacker to create a new account. They may also try to hijack an existing account by\nchanging a password or enabling a previously disabled account. Therefore, all actions\nperformed on accounts in the SSO domain much be alerted on in vCenter at a minimum\nand ideally on a Security Information and Event Management (SIEM) system as well.\nTo ensure the appropriate personnel are alerted about SSO account actions, create a\nnew vCenter alarm for the \"com.vmware.sso.PrincipalManagement\" event ID and\nconfigure the alert mechanisms appropriately.\nSatisfies: SRG-APP-000291, SRG-APP-000292, SRG-APP-000293, SRG-APP-000294,\nSRG-APP-000320",
@@ -247,7 +247,7 @@
     {
       "Number": "1.23",
       "Level": "CAT II",
-      "Title": "VCSA-80-000150 The vCenter server must provide an immediate real-time alert to the system administrator (SA) and information system security officer (ISSO), at a minimum, of all audit failure events requiring real-time alerts. (Manual)",
+      "Title": "VCSA-80-000150 The vCenter server must provide an immediate real-time alert to the system administrator (SA) and information system security officer (ISSO), at a minimum, of all audit failure events requiring ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The vCenter server must provide an immediate real-time alert to the system\nadministrator (SA) and information system security officer (ISSO), at a minimum, of all\naudit failure events requiring real-time alerts.\nGROUP ID: V-258926\nRULE ID: SV-258926r961401",
       "Rationale": "It is critical for the appropriate personnel to be aware if a system is at risk of failing to\nprocess audit logs as required. Without a real-time alert, security personnel may be\nunaware of an impending failure of the audit capability and system operation may be\nadversely affected.\nAlerts provide organizations with urgent messages. Real-time alerts provide these\nmessages immediately (i.e., the time from event detection to alert occurs in seconds or\nless).\nSatisfies: SRG-APP-000360, SRG-APP-000379, SRG-APP-000510",

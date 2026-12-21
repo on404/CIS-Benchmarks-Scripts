@@ -150,7 +150,7 @@ designated for the appropriate DOD network (NIPRNet/SIPRNet); USNO time servers;
 and/or the GPS. The secondary time source must be located in a different geographic
 region than the primary time source.
 
-## 1.9 CACI-ND-000009 The Cisco Application Policy Infrastructure Controller (APIC) must be configured to use at least two authentication servers for the purpose of authenticating users prior to granting administrative access. (Manual)
+## 1.9 CACI-ND-000009 The Cisco Application Policy Infrastructure Controller (APIC) must be configured to use at least two authentication servers for the purpose of authenticating users prior to granting administrative ... (Manual)
 
 Level: CAT I
 

@@ -129,7 +129,7 @@ setting() {
     cat "$WORK/output" >> "$LOG"
 }
 
-setting 1.4 all review 'OL08-00-010020 OL 8 must implement NIST FIPS-validated cryptography for the following: To provision digital signatures, to generate cryptographic hashes, and to protect data requiring data-at-rest protections in accordance with applicable federal laws, Executive Orders, directives, policies, regulations, and standards. (Manual)' 'CIS marks it as Manual; FIPS mode can stop software and remote connections from working' <<'CIS_COMMANDS'
+setting 1.4 all review 'OL08-00-010020 OL 8 must implement NIST FIPS-validated cryptography for the following (Manual)' 'CIS marks it as Manual; FIPS mode can stop software and remote connections from working' <<'CIS_COMMANDS'
 set -e
 sudo fips-mode-setup --enable
 :

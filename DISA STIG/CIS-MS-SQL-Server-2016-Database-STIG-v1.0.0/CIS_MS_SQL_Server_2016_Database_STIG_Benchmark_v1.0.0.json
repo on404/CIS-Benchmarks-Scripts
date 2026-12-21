@@ -93,7 +93,7 @@
     {
       "Number": "1.9",
       "Level": "CAT II",
-      "Title": "SQL6-D0-001300 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to SQL Server, etc.) must be owned by database/DBMS principals authorized for ownership. (Manual)",
+      "Title": "SQL6-D0-001300 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to SQL Server, etc.) must be owned by database/DBMS ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Database objects (including but not limited to tables, indexes, storage, stored\nprocedures, functions, triggers, links to software external to SQL Server, etc.) must be\nowned by database/DBMS principals authorized for ownership.\nGROUP ID: V-213908\nRULE ID: SV-213908r960960",
       "Rationale": "Within the database, object ownership implies full privileges to the owned object,\nincluding the privilege to assign access to the owned objects to other subjects.\nDatabase functions and procedures can be coded using definer's rights. This allows\nanyone who utilizes the object to perform the actions if they were the owner. If not\nproperly managed, this can lead to privileged actions being taken by unauthorized\nindividuals.\nConversely, if critical tables or other objects in SQL Server rely on unauthorized owner\naccounts, these objects may be lost when an account is removed.",
@@ -104,7 +104,7 @@
     {
       "Number": "1.10",
       "Level": "CAT II",
-      "Title": "SQL6-D0-001400 The role(s)/group(s) used to modify database structure (including but not necessarily limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to software external to SQL Server, etc.) must be restricted to authorized users. (Manual)",
+      "Title": "SQL6-D0-001400 The role(s)/group(s) used to modify database structure (including but not necessarily limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The role(s)/group(s) used to modify database structure (including but not necessarily\nlimited to tables, indexes, storage, etc.) and logic modules (stored procedures,\nfunctions, triggers, links to software external to SQL Server, etc.) must be restricted to\nauthorized users.\nGROUP ID: V-213909\nRULE ID: SV-213909r960960",
       "Rationale": "If SQL Server were to allow any user to make changes to database structure or logic,\nthen those changes might be implemented without undergoing the appropriate testing\nand approvals that are part of a robust change management process.\nAccordingly, only qualified and authorized individuals shall be allowed to obtain access\nto information system components for purposes of initiating changes, including\nupgrades and modifications.\nUnmanaged changes that occur to the database software libraries or configuration can\nlead to unauthorized or compromised installations.",
@@ -291,7 +291,7 @@
     {
       "Number": "1.27",
       "Level": "CAT I",
-      "Title": "SQL6-D0-003300 SQL Server must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on organization-defined information system components. (Manual)",
+      "Title": "SQL6-D0-003300 SQL Server must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "SQL Server must implement cryptographic mechanisms to prevent unauthorized\nmodification of organization-defined information at rest (to include, at a minimum, PII\nand classified information) on organization-defined information system components.\nGROUP ID: V-213926\nRULE ID: SV-213926r1018576",
       "Rationale": "DBMSs handling data requiring \"data at rest\" protections must employ cryptographic\nmechanisms to prevent unauthorized disclosure and modification of the information at\nrest. These cryptographic mechanisms may be native to SQL Server or implemented\nvia additional software or operating system/file system settings, as appropriate to the\nsituation.\nSelection of a cryptographic mechanism is based on the need to protect the integrity of\norganizational information. The strength of the mechanism is commensurate with the\nsecurity category and/or classification of the information. Organizations have the\nflexibility to either encrypt all information on storage devices (i.e., full disk encryption) or\nencrypt specific data structures (e.g., files, records, or fields).\nThe decision whether and what to encrypt rests with the data owner and is also\ninfluenced by the physical measures taken to secure the equipment and media on\nwhich the information resides.",

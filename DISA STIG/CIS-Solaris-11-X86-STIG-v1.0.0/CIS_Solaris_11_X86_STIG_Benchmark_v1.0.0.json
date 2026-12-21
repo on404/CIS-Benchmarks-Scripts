@@ -71,7 +71,7 @@
     {
       "Number": "1.7",
       "Level": "CAT II",
-      "Title": "SOL-11.1-010130 The operating system must support the capability to compile audit records from multiple components within the system into a system-wide (logical or physical) audit trail that is time-correlated to within organization-defined level of tolerance. (Manual)",
+      "Title": "SOL-11.1-010130 The operating system must support the capability to compile audit records from multiple components within the system into a system-wide (logical or physical) audit trail that is time-correlated to ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The operating system must support the capability to compile audit records from multiple\ncomponents within the system into a system-wide (logical or physical) audit trail that is\ntime-correlated to within organization-defined level of tolerance.\nGROUP ID: V-219990\nRULE ID: SV-219990r958442",
       "Rationale": "Without auditing, individual system accesses cannot be tracked, and malicious activity\ncannot be detected and traced back to an individual account.\nWithout accurate time stamps, source, user, and activity information, malicious activity\ncannot be accurately tracked.\nWithout an audit reduction and reporting capability, users find it difficult to identify\nspecific patterns of attack.",
@@ -258,7 +258,7 @@
     {
       "Number": "1.24",
       "Level": "CAT III",
-      "Title": "SOL-11.1-010350 The operating system must protect against an individual falsely denying having performed a particular action. In order to do so the system must be configured to send audit records to a remote audit server. (Manual)",
+      "Title": "SOL-11.1-010350 The operating system must protect against an individual falsely denying having performed a particular action (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "The operating system must protect against an individual falsely denying having\nperformed a particular action. In order to do so the system must be configured to send\naudit records to a remote audit server.\nGROUP ID: V-216034\nRULE ID: SV-216034r958440",
       "Rationale": "Keeping audit records on a remote system reduces the likelihood of audit records being\nchanged or corrupted. Duplicating and protecting the audit trail on a separate system\nreduces the likelihood of an individual being able to deny performing an action.\nSolaris has supported rsyslog since version 11.1 and the differences between syslog\nand rsyslog are numerous. Solaris 11.4 installs rsyslog by default, but previous versions\nrequire a manual installation. When establishing a rsyslog server to forward to, it is\nimportant to consider the network requirements for this action. Note the following\nconfiguration options: There are three ways to forward message: the traditional UDP\ntransport, which is extremely lossy but standard; the plain TCP based transport, which\nloses messages only during certain situations but is widely available; and the RELP\ntransport, which does not lose messages but is currently available only as part of the\nrsyslogd 3.15.0 and above. Examples of each configuration: UDP .\n@remotesystemname TCP . @@remotesystemname RELP .\n:omrelp:remotesystemname:2514 Please note that a port number was given as there is\nno standard port for RELP.",
@@ -742,7 +742,7 @@
     {
       "Number": "1.68",
       "Level": "CAT II",
-      "Title": "SOL-11.1-030010 The graphical login service provides the capability of logging into the system using an X-Windows type interface from the console. If graphical login access for the console is required, the service must be in local-only mode. (Manual)",
+      "Title": "SOL-11.1-030010 The graphical login service provides the capability of logging into the system using an X-Windows type interface from the console (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The graphical login service provides the capability of logging into the system using an\nX-Windows type interface from the console. If graphical login access for the console is\nrequired, the service must be in local-only mode.\nGROUP ID: V-216080\nRULE ID: SV-216080r959010",
       "Rationale": "Externally accessible graphical desktop software may open the system to remote\nattacks.",
@@ -1226,7 +1226,7 @@
     {
       "Number": "1.112",
       "Level": "CAT II",
-      "Title": "SOL-11.1-040470 The operating system session lock mechanism, when activated on a device with a display screen, must place a publicly viewable pattern onto the associated display, hiding what was previously visible on the screen. (Manual)",
+      "Title": "SOL-11.1-040470 The operating system session lock mechanism, when activated on a device with a display screen, must place a publicly viewable pattern onto the associated display, hiding what was previously visible ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The operating system session lock mechanism, when activated on a device with a\ndisplay screen, must place a publicly viewable pattern onto the associated display,\nhiding what was previously visible on the screen.\nGROUP ID: V-216127\nRULE ID: SV-216127r958404",
       "Rationale": "A session time-out lock is a temporary action taken when a user stops work and moves\naway from the immediate physical vicinity of the system but does not log out because of\nthe temporary nature of the absence.\nThe session lock will also include an obfuscation of the display screen to prevent other\nusers from reading what was previously displayed.",
@@ -1523,7 +1523,7 @@
     {
       "Number": "1.139",
       "Level": "CAT II",
-      "Title": "SOL-11.1-060010 The operating system must use mechanisms for authentication to a cryptographic module meeting the requirements of applicable federal laws, Executive orders, directives, policies, regulations, standards, and guidance for such authentication. (Manual)",
+      "Title": "SOL-11.1-060010 The operating system must use mechanisms for authentication to a cryptographic module meeting the requirements of applicable federal laws, Executive orders, directives, policies, regulations, ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The operating system must use mechanisms for authentication to a cryptographic\nmodule meeting the requirements of applicable federal laws, Executive orders,\ndirectives, policies, regulations, standards, and guidance for such authentication.\nGROUP ID: V-216165\nRULE ID: SV-216165r958358",
       "Rationale": "Encryption is only as good as the encryption modules utilized. Unapproved\ncryptographic module algorithms cannot be verified, and cannot be relied upon to\nprovide confidentiality or integrity, and DoD data may be compromised due to weak\nalgorithms.\nApplications utilizing encryption are required to use approved encryption modules\nmeeting the requirements of applicable federal laws, Executive orders, directives,\npolicies, regulations, standards, and guidance.\nFIPS 140-2 is the current standard for validating cryptographic modules, and NSA Type-\nX (where X=1, 2, 3, 4) products are NSA-certified hardware based encryption modules.\nSatisfies: SRG-OS-000120, SRG-OS-000169",
@@ -2150,7 +2150,7 @@
     {
       "Number": "1.196",
       "Level": "CAT II",
-      "Title": "SOL-11.1-090020 The operating system must synchronize internal information system clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers or a time server designated for the appropriate DOD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS). (Manual)",
+      "Title": "SOL-11.1-090020 The operating system must synchronize internal information system clocks with a server that is synchronized to one of the redundant United States Naval Observatory (USNO) time servers or a time ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The operating system must synchronize internal information system clocks with a server\nthat is synchronized to one of the redundant United States Naval Observatory (USNO)\ntime servers or a time server designated for the appropriate DOD network\n(NIPRNet/SIPRNet), and/or the Global Positioning System (GPS).\nGROUP ID: V-220014\nRULE ID: SV-220014r1016297",
       "Rationale": "To assure the accuracy of the system clock, it must be synchronized with an\nauthoritative time source within DOD. Many system functions, including time-based\nlogin and activity restrictions, automated reports, system logs, and audit records depend\non an accurate system clock. If there is no confidence in the correctness of the system\nclock, time-based functions may not operate as intended and records may be of\ndiminished value.",
@@ -2183,7 +2183,7 @@
     {
       "Number": "1.199",
       "Level": "CAT II",
-      "Title": "SOL-11.1-090050 The operating system must conduct backups of user-level information contained in the operating system per organization-defined frequency to conduct backups consistent with recovery time and recovery point objectives. (Manual)",
+      "Title": "SOL-11.1-090050 The operating system must conduct backups of user-level information contained in the operating system per organization-defined frequency to conduct backups consistent with recovery time and recovery ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The operating system must conduct backups of user-level information contained in the\noperating system per organization-defined frequency to conduct backups consistent\nwith recovery time and recovery point objectives.\nGROUP ID: V-216225\nRULE ID: SV-216225r959010",
       "Rationale": "Operating system backup is a critical step in maintaining data assurance and\navailability.\nUser-level information is data generated by information system and/or application users.\nBackups shall be consistent with organizational recovery time and recovery point\nobjectives.",
@@ -2194,7 +2194,7 @@
     {
       "Number": "1.200",
       "Level": "CAT II",
-      "Title": "SOL-11.1-090060 The operating system must conduct backups of system-level information contained in the information system per organization-defined frequency to conduct backups that are consistent with recovery time and recovery point objectives. (Manual)",
+      "Title": "SOL-11.1-090060 The operating system must conduct backups of system-level information contained in the information system per organization-defined frequency to conduct backups that are consistent with recovery time ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The operating system must conduct backups of system-level information contained in\nthe information system per organization-defined frequency to conduct backups that are\nconsistent with recovery time and recovery point objectives.\nGROUP ID: V-216226\nRULE ID: SV-216226r959010",
       "Rationale": "Operating system backup is a critical step in maintaining data assurance and\navailability.\nSystem-level information is data generated for/by the host (such as configuration\nsettings) and/or administrative users.\nBackups shall be consistent with organizational recovery time and recovery point\nobjectives.",
@@ -2205,7 +2205,7 @@
     {
       "Number": "1.201",
       "Level": "CAT II",
-      "Title": "SOL-11.1-090070 The operating system must conduct backups of operating system documentation including security-related documentation per organization-defined frequency to conduct backups that is consistent with recovery time and recovery point objectives. (Manual)",
+      "Title": "SOL-11.1-090070 The operating system must conduct backups of operating system documentation including security-related documentation per organization-defined frequency to conduct backups that is consistent with ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The operating system must conduct backups of operating system documentation\nincluding security-related documentation per organization-defined frequency to conduct\nbackups that is consistent with recovery time and recovery point objectives.\nGROUP ID: V-216227\nRULE ID: SV-216227r959010",
       "Rationale": "Operating system backup is a critical step in maintaining data assurance and\navailability.\nSystem documentation is data generated for/by the host (such as logs) and/or\nadministrative users.\nBackups shall be consistent with organizational recovery time and recovery point\nobjectives.",
@@ -2249,7 +2249,7 @@
     {
       "Number": "1.205",
       "Level": "CAT II",
-      "Title": "SOL-11.1-090130 The operating system must employ malicious code protection mechanisms at workstations, servers, or mobile computing devices on the network to detect and eradicate malicious code transported by electronic mail, electronic mail attachments, web accesses, removable media, or other common means. (Manual)",
+      "Title": "SOL-11.1-090130 The operating system must employ malicious code protection mechanisms at workstations, servers, or mobile computing devices on the network to detect and eradicate malicious code transported by ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The operating system must employ malicious code protection mechanisms at\nworkstations, servers, or mobile computing devices on the network to detect and\neradicate malicious code transported by electronic mail, electronic mail attachments,\nweb accesses, removable media, or other common means.\nGROUP ID: V-216231\nRULE ID: SV-216231r959010",
       "Rationale": "In order to minimize potential negative impact to the organization caused by malicious\ncode, it is imperative that malicious code is identified and eradicated prior to entering\nprotected enclaves via operating system entry and exit points.\nThe requirement states that AV and malware protection applications must be used at\nentry and exit points. For the operating system, this means an anti-virus application\nmust be installed on machines that are the entry and exit points.",
@@ -2282,7 +2282,7 @@
     {
       "Number": "1.208",
       "Level": "CAT II",
-      "Title": "SOL-11.1-090250 The operating system must verify the correct operation of security functions in accordance with organization-defined conditions and in accordance with organization-defined frequency (if periodic verification). (Manual)",
+      "Title": "SOL-11.1-090250 The operating system must verify the correct operation of security functions in accordance with organization-defined conditions and in accordance with organization-defined frequency (if periodic ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The operating system must verify the correct operation of security functions in\naccordance with organization-defined conditions and in accordance with organization-\ndefined frequency (if periodic verification).\nGROUP ID: V-220015\nRULE ID: SV-220015r958944",
       "Rationale": "Security functional testing involves testing the operating system for conformance to the\noperating system security function specifications, as well as for the underlying security\nmodel. The need to verify security functionality applies to all security functions. The\nconformance criteria state the conditions necessary for the operating system to exhibit\nthe desired security behavior or satisfy a security property. For example, successful\nlogin triggers an audit entry.",

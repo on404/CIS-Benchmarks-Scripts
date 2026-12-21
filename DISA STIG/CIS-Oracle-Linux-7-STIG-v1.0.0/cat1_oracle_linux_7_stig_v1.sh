@@ -198,7 +198,7 @@ touch /etc/dconf/db/local.d/00-disable-CAD
 :
 CIS_COMMANDS
 
-setting 1.121 all review 'OL07-00-021350 The Oracle Linux operating system must implement NIST FIPS-validated cryptography for the following: to provision digital signatures, to generate cryptographic hashes, and to protect data requiring data-at-rest protections in accordance with applicable federal laws, Executive Orders, directives, policies, regulations, and standards. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; it also needs file content or a setting that is not a command; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
+setting 1.121 all review 'OL07-00-021350 The Oracle Linux operating system must implement NIST FIPS-validated cryptography for the following (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; it also needs file content or a setting that is not a command; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
 set -e
 yum install dracut-fips
 

@@ -236,7 +236,7 @@ Click the green plus sign and enter a name for the role and select only the spec
 permissions required.
 Users can then be assigned to the newly created role.
 
-## 1.19 VCSA-70-000110 The vCenter Server must manage excess capacity, bandwidth, or other redundancy to limit the effects of information flooding types of denial-of-service (DoS) attacks by enabling Network I/O Control (NIOC). (Manual)
+## 1.19 VCSA-70-000110 The vCenter Server must manage excess capacity, bandwidth, or other redundancy to limit the effects of information flooding types of denial-of-service (DoS) attacks by enabling Network I/O Control ... (Manual)
 
 Level: CAT II
 
@@ -250,7 +250,7 @@ following command:
 (Get-VDSwitch "VDSwitch Name" | Get-
 View).EnableNetworkResourceManagement($true)
 
-## 1.20 VCSA-70-000123 The vCenter Server must provide an immediate real-time alert to the system administrator (SA) and information system security officer (ISSO), at a minimum, on every Single Sign-On (SSO) account action. (Manual)
+## 1.20 VCSA-70-000123 The vCenter Server must provide an immediate real-time alert to the system administrator (SA) and information system security officer (ISSO), at a minimum, on every Single Sign-On (SSO) account action (Manual)
 
 Level: CAT II
 

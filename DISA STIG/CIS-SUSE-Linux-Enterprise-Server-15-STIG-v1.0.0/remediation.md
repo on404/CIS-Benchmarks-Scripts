@@ -82,7 +82,7 @@ By using this IS (which includes any device attached to this IS), you consent to
 -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."
 ```
 
-## 1.6 SLES-15-010050 The SUSE operating system must display the Standard Mandatory DoD Notice and Consent Banner until users acknowledge the usage conditions and take explicit actions to log on for further access to the local graphical user interface (GUI). (Manual)
+## 1.6 SLES-15-010050 The SUSE operating system must display the Standard Mandatory DoD Notice and Consent Banner until users acknowledge the usage conditions and take explicit actions to log on for further access to the ... (Manual)
 
 Level: CAT II
 
@@ -398,7 +398,7 @@ sudo grub2-mkconfig --output=/tmp/grub2.cfg
 sudo mv /tmp/grub2.cfg /boot/efi/EFI/sles/grub.cfg
 ```
 
-## 1.21 SLES-15-010220 The SUSE operating system must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List (CAL) and vulnerability assessments. (Manual)
+## 1.21 SLES-15-010220 The SUSE operating system must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services as defined in the Ports, Protocols, and Services Management (PPSM) ... (Manual)
 
 Level: CAT II
 
@@ -1032,7 +1032,7 @@ SUSE operating system. Refer to section 9.1, "Crypto Officer Guidance", of the
 following document for installation guidance:
 http://csrc.nist.gov/groups/STM/cmvp/documents/140-1/140sp/140sp2435.pdf
 
-## 1.62 SLES-15-010530 All networked SUSE operating systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for transmission. (Manual)
+## 1.62 SLES-15-010530 All networked SUSE operating systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for ... (Manual)
 
 Level: CAT I
 
@@ -2795,7 +2795,7 @@ Edit or add the following line to match the text below:
 transport = krb5
 ```
 
-## 1.155 SLES-15-030660 The SUSE operating system must allocate audit record storage capacity to store at least one week of audit records when audit records are not immediately sent to a central audit record storage facility. (Manual)
+## 1.155 SLES-15-030660 The SUSE operating system must allocate audit record storage capacity to store at least one week of audit records when audit records are not immediately sent to a central audit record storage facility (Manual)
 
 Level: CAT II
 

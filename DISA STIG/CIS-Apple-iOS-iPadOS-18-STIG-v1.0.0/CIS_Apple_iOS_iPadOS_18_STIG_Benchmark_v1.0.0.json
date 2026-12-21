@@ -5,7 +5,7 @@
     {
       "Number": "1.1",
       "Level": "CAT III",
-      "Title": "AIOS-18-001000 Apple iOS/iPadOS 18 must allow the administrator (MDM) to perform the following management function: enable/disable VPN protection across the device and [selection: on a per-app basis, on a per-group of applications processes basis]. (Manual)",
+      "Title": "AIOS-18-001000 Apple iOS/iPadOS 18 must allow the administrator (MDM) to perform the following management function (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "Apple iOS/iPadOS 18 must allow the administrator (MDM) to perform the following\nmanagement function: enable/disable VPN protection across the device and [selection:\non a per-app basis, on a per-group of applications processes basis].\nGROUP ID: V-267937\nRULE ID: SV-267937r1120908",
       "Rationale": "The system administrator must have the capability to configure VPN access to meet\norganization-specific policies based on mission needs. Otherwise, a user could\ninadvertently or maliciously set up a VPN and connect to a network that poses\nunacceptable risk to DOD information systems. An adversary could exploit\nvulnerabilities created by the weaker configuration to compromise DOD sensitive\ninformation.\nSFRID: FMT_SMF.1.1 #3",
@@ -148,7 +148,7 @@
     {
       "Number": "1.14",
       "Level": "CAT II",
-      "Title": "AIOS-18-007000 Apple iOS/iPadOS 18 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection: DOD-approved commercial app repository, MDM server, mobile application store]. (Manual)",
+      "Title": "AIOS-18-007000 Apple iOS/iPadOS 18 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Apple iOS/iPadOS 18 must be configured to enforce an application installation policy by\nspecifying one or more authorized application repositories, including [selection: DOD-\napproved commercial app repository, MDM server, mobile application store].\nGROUP ID: V-267993\nRULE ID: SV-267993r1031173",
       "Rationale": "Forcing all applications to be installed from authorized application repositories can\nprevent unauthorized and malicious applications from being installed and executed on\nmobile devices. Allowing such installations and executions could cause a compromise\nof DOD data accessible by these unauthorized/malicious applications.\nSFRID: FMT_SMF.1.1 #8",
@@ -170,7 +170,7 @@
     {
       "Number": "1.16",
       "Level": "CAT II",
-      "Title": "AIOS-18-007400 (Manual)",
+      "Title": "AIOS-18-007400 The Apple iOS/iPadOS 18 allow list must be configured to not include applications with the following characteristics (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The Apple iOS/iPadOS 18 allow list must be configured to not include applications with\nthe following characteristics:\n• Backs up MD data to non-DOD cloud servers (including user and application\naccess to cloud backup services);\n• Transmits MD diagnostic data to non-DOD servers;\n• Allows synchronization of data or applications between devices associated with\nuser;\n• Allows unencrypted (or encrypted but not FIPS 140-3 validated) data sharing with\nother MDs or printers;\n• Backs up its own data to a remote system; and\n• Uses artificial intelligence (AI), which processes data in the cloud (off device).\nException: Apple Intelligence Private Cloud Compute (PCC).\nGROUP ID: V-267997\nRULE ID: SV-267997r1042532",
       "Rationale": "Requiring all authorized applications to be in an application allow list prevents the\nexecution of any applications (e.g., unauthorized, malicious) that are not part of the\nallow list. Failure to configure an application allow list properly could allow unauthorized\nand malicious applications to be downloaded, installed, and executed on the mobile\ndevice, causing a compromise of DOD data accessible by these applications.\nApplications with the listed characteristics have features that can cause the compromise\nof sensitive DOD data or have features with no known application in the DOD\nenvironment.\nApplication note: The application allow list, in addition to controlling the installation of\napplications on the MD, must control user access/execution of all core and preinstalled\napplications, or the MD must provide an alternate method of restricting user\naccess/execution to core and preinstalled applications.\nCore application: Any application integrated into the OS by the OS or MD vendors.\nPreinstalled application: Additional noncore applications included in the OS build by the\nOS vendor, MD vendor, or wireless carrier.\nSFRID: FMT_SMF.1.1 #8",

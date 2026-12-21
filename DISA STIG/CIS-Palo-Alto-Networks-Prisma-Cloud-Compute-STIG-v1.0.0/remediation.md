@@ -2,7 +2,7 @@
 
 Text between `<` and `>` is a placeholder to replace with your own value.
 
-## 1.1 CNTR-PC-000020 Prisma Cloud Compute Console must use TLS 1.2 for user interface and API access. Communication TCP ports must adhere to the Ports, Protocols, and Services Management Category Assurance Levels (PSSM CAL). (Manual)
+## 1.1 CNTR-PC-000020 Prisma Cloud Compute Console must use TLS 1.2 for user interface and API access (Manual)
 
 Level: CAT I
 

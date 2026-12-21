@@ -151,7 +151,7 @@ sudo update-crypto-policies --set FIPS
 :
 CIS_COMMANDS
 
-setting 1.15 all review 'ALMA-09-003320 The AlmaLinux 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
+setting 1.15 all review 'ALMA-09-003320 The AlmaLinux 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server ...' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 
@@ -159,7 +159,7 @@ sudo update-crypto-policies --set FIPS
 :
 CIS_COMMANDS
 
-setting 1.17 all review 'ALMA-09-003540 The AlmaLinux OS 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
+setting 1.17 all review 'ALMA-09-003540 The AlmaLinux OS 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH ...' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
 sudo dnf -y reinstall crypto-policies
 

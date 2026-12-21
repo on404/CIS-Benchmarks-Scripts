@@ -280,7 +280,7 @@
     {
       "Number": "1.26",
       "Level": "DC CAT II MS CAT II",
-      "Title": "WN16-00-000290 Protection methods such as TLS, encrypted VPNs, or IPsec must be implemented if the data owner has a strict requirement for ensuring data integrity and confidentiality is maintained at every step of the data transfer and handling process. (Manual)",
+      "Title": "WN16-00-000290 Protection methods such as TLS, encrypted VPNs, or IPsec must be implemented if the data owner has a strict requirement for ensuring data integrity and confidentiality is maintained at every step of ... (Manual)",
       "Profile Applicability": "•  DC SEVERITY: CAT II\n•  MS SEVERITY: CAT II",
       "Description": "Protection methods such as TLS, encrypted VPNs, or IPsec must be implemented if the\ndata owner has a strict requirement for ensuring data integrity and confidentiality is\nmaintained at every step of the data transfer and handling process.\nGROUP ID:V-224844\nRULE ID:SV-224844r958912",
       "Rationale": "Information can be either unintentionally or maliciously disclosed or modified during\npreparation for transmission, for example, during aggregation, at protocol transformation\npoints, and during packing/unpacking. These unauthorized disclosures or modifications\ncompromise the confidentiality or integrity of the information.\nEnsuring the confidentiality of transmitted information requires the operating system to\ntake measures in preparing information for transmission. This can be accomplished via\naccess control and encryption.\nUse of this requirement will be limited to situations where the data owner has a strict\nrequirement for ensuring data integrity and confidentiality is maintained at every step of\nthe data transfer and handling process. When transmitting data, operating systems\nneed to support transmission protection mechanisms such as TLS, encrypted VPNs, or\nIPsec.\nSatisfies: SRG-OS-000425-GPOS-00189, SRG-OS-000426-GPOS-00190",
@@ -313,7 +313,7 @@
     {
       "Number": "1.29",
       "Level": "DC CAT II MS CAT II",
-      "Title": "WN16-00-000320 Windows Server 2016 must employ automated mechanisms to determine the state of system components with regard to flaw remediation using the following frequency: continuously, where Endpoint Security Solution (ESS) is used; 30 days, for any additional internal network scans not covered by ESS; and annually, for external scans by Computer Network Defense Service Provider (CNDSP). (Manual)",
+      "Title": "WN16-00-000320 Windows Server 2016 must employ automated mechanisms to determine the state of system components with regard to flaw remediation using the following frequency (Manual)",
       "Profile Applicability": "•  DC SEVERITY: CAT II\n•  MS SEVERITY: CAT II",
       "Description": "Windows Server 2016 must employ automated mechanisms to determine the state of\nsystem components with regard to flaw remediation using the following frequency:\ncontinuously, where Endpoint Security Solution (ESS) is used; 30 days, for any\nadditional internal network scans not covered by ESS; and annually, for external scans\nby Computer Network Defense Service Provider (CNDSP).\nGROUP ID:V-224847\nRULE ID:SV-224847r982191",
       "Rationale": "Without the use of automated mechanisms to scan for security flaws on a continuous\nand/or periodic basis, the operating system or other system components may remain\nvulnerable to the exploits presented by undetected software flaws. The operating\nsystem may have an integrated solution incorporating continuous scanning using ESS\nand periodic scanning using other tools.",
@@ -1834,7 +1834,7 @@
     {
       "Number": "1.159",
       "Level": "DC CAT II",
-      "Title": "WN16-DC-000140 Separate, NSA-approved (Type 1) cryptography must be used to protect the directory data in transit for directory service implementations at a classified confidentiality level when replication data traverses a network cleared to a lower level than the data. (Manual)",
+      "Title": "WN16-DC-000140 Separate, NSA-approved (Type 1) cryptography must be used to protect the directory data in transit for directory service implementations at a classified confidentiality level when replication data ... (Manual)",
       "Profile Applicability": "•  DC SEVERITY: CAT II",
       "Description": "Separate, NSA-approved (Type 1) cryptography must be used to protect the directory\ndata in transit for directory service implementations at a classified confidentiality level\nwhen replication data traverses a network cleared to a lower level than the data.\nGROUP ID: V-224977\nRULE ID: SV-224977r987791",
       "Rationale": "Directory data that is not appropriately encrypted is subject to compromise.\nCommercial-grade encryption does not provide adequate protection when the\nclassification level of directory data in transit is higher than the level of the network.",
@@ -2014,7 +2014,7 @@
     {
       "Number": "1.175",
       "Level": "DC CAT II",
-      "Title": "WN16-DC-000310 Active Directory user accounts, including administrators, must be configured to require the use of a Common Access Card (CAC), Personal Identity Verification (PIV)-compliant hardware token, or Alternate Logon Token (ALT) for user authentication. (Manual)",
+      "Title": "WN16-DC-000310 Active Directory user accounts, including administrators, must be configured to require the use of a Common Access Card (CAC), Personal Identity Verification (PIV)-compliant hardware token, or ... (Manual)",
       "Profile Applicability": "•  DC SEVERITY: CAT II",
       "Description": "Active Directory user accounts, including administrators, must be configured to require\nthe use of a Common Access Card (CAC), Personal Identity Verification (PIV)-compliant\nhardware token, or Alternate Logon Token (ALT) for user authentication.\nGROUP ID: V-224994\nRULE ID: SV-224994r958484",
       "Rationale": "Smart cards such as the CAC support a two-factor authentication technique. This\nprovides a higher level of trust in the asserted identity than use of the username and\npassword for authentication.\nSatisfies: SRG-OS-000105-GPOS-00052, SRG-OS-000106-GPOS-00053, SRG-OS-\n000107-GPOS-00054, SRG-OS-000108-GPOS-00055, SRG-OS-000375-GPOS-00160",
@@ -2273,7 +2273,7 @@
     {
       "Number": "1.197",
       "Level": "MS CAT II",
-      "Title": "WN16-MS-000370 The \"Deny access to this computer from the network\" user right on member servers must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and from unauthenticated access on all systems. (Manual)",
+      "Title": "WN16-MS-000370 The \"Deny access to this computer from the network\" user right on member servers must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and ... (Manual)",
       "Profile Applicability": "•  MS SEVERITY: CAT II",
       "Description": "The \"Deny access to this computer from the network\" user right on member servers\nmust be configured to prevent access from highly privileged domain accounts and local\naccounts on domain systems and from unauthenticated access on all systems.\nGROUP ID: V-225015\nRULE ID: SV-225015r958472",
       "Rationale": "Inappropriate granting of user rights can provide system, administrative, and other high-\nlevel capabilities.\nThe \"Deny access to this computer from the network\" user right defines the accounts\nthat are prevented from logging on from the network.\nIn an Active Directory Domain, denying logons to the Enterprise Admins and Domain\nAdmins groups on lower-trust systems helps mitigate the risk of privilege escalation\nfrom credential theft attacks, which could lead to the compromise of an entire domain.\nLocal accounts on domain-joined systems must also be assigned this right to decrease\nthe risk of lateral movement resulting from credential theft attacks.\nThe Guests group must be assigned this right to prevent unauthenticated access.",
@@ -2285,7 +2285,7 @@
     {
       "Number": "1.198",
       "Level": "MS CAT II",
-      "Title": "WN16-MS-000380 The \"Deny log on as a batch job\" user right on member servers must be configured to prevent access from highly privileged domain accounts on domain systems and from unauthenticated access on all systems. (Automated)",
+      "Title": "WN16-MS-000380 The \"Deny log on as a batch job\" user right on member servers must be configured to prevent access from highly privileged domain accounts on domain systems and from unauthenticated access on all ... (Automated)",
       "Profile Applicability": "•  MS SEVERITY: CAT II",
       "Description": "The \"Deny log on as a batch job\" user right on member servers must be configured to\nprevent access from highly privileged domain accounts on domain systems and from\nunauthenticated access on all systems.\nGROUP ID: V-225016\nRULE ID: SV-225016r958472",
       "Rationale": "Inappropriate granting of user rights can provide system, administrative, and other high-\nlevel capabilities.\nThe \"Deny log on as a batch job\" user right defines accounts that are prevented from\nlogging on to the system as a batch job, such as Task Scheduler.\nIn an Active Directory Domain, denying logons to the Enterprise Admins and Domain\nAdmins groups on lower-trust systems helps mitigate the risk of privilege escalation\nfrom credential theft attacks, which could lead to the compromise of an entire domain.\nThe Guests group must be assigned to prevent unauthenticated access.",
@@ -2297,7 +2297,7 @@
     {
       "Number": "1.199",
       "Level": "MS CAT II",
-      "Title": "WN16-MS-000390 The \"Deny log on as a service\" user right on member servers must be configured to prevent access from highly privileged domain accounts on domain systems. No other groups or accounts must be assigned this right. (Automated)",
+      "Title": "WN16-MS-000390 The \"Deny log on as a service\" user right on member servers must be configured to prevent access from highly privileged domain accounts on domain systems (Automated)",
       "Profile Applicability": "•  MS SEVERITY: CAT II",
       "Description": "The \"Deny log on as a service\" user right on member servers must be configured to\nprevent access from highly privileged domain accounts on domain systems. No other\ngroups or accounts must be assigned this right.\nGROUP ID: V-225017\nRULE ID: SV-225017r958472",
       "Rationale": "Inappropriate granting of user rights can provide system, administrative, and other high-\nlevel capabilities.\nThe \"Deny log on as a service\" user right defines accounts that are denied logon as a\nservice.\nIn an Active Directory Domain, denying logons to the Enterprise Admins and Domain\nAdmins groups on lower-trust systems helps mitigate the risk of privilege escalation\nfrom credential theft attacks, which could lead to the compromise of an entire domain.\nIncorrect configurations could prevent services from starting and result in a denial of\nservice.",
@@ -2321,7 +2321,7 @@
     {
       "Number": "1.201",
       "Level": "MS CAT II",
-      "Title": "WN16-MS-000410 The \"Deny log on through Remote Desktop Services\" user right on member servers must be configured to prevent access from highly privileged domain accounts and all local accounts on domain systems and from unauthenticated access on all systems. (Automated)",
+      "Title": "WN16-MS-000410 The \"Deny log on through Remote Desktop Services\" user right on member servers must be configured to prevent access from highly privileged domain accounts and all local accounts on domain systems and ... (Automated)",
       "Profile Applicability": "•  MS SEVERITY: CAT II",
       "Description": "The \"Deny log on through Remote Desktop Services\" user right on member servers\nmust be configured to prevent access from highly privileged domain accounts and all\nlocal accounts on domain systems and from unauthenticated access on all systems.\nGROUP ID: V-225019\nRULE ID: SV-225019r958672",
       "Rationale": "Inappropriate granting of user rights can provide system, administrative, and other high-\nlevel capabilities.\nThe \"Deny log on through Remote Desktop Services\" user right defines the accounts\nthat are prevented from logging on using Remote Desktop Services.\nIn an Active Directory Domain, denying logons to the Enterprise Admins and Domain\nAdmins groups on lower-trust systems helps mitigate the risk of privilege escalation\nfrom credential theft attacks, which could lead to the compromise of an entire domain.\nLocal accounts on domain-joined systems must also be assigned this right to decrease\nthe risk of lateral movement resulting from credential theft attacks.\nThe Guests group must be assigned this right to prevent unauthenticated access.",

@@ -36,7 +36,7 @@ set of ACEs to limit client DDNS.
 "Properties" screen.
 10. Perform a service restart if necessary.
 
-## 1.3 IDNS-8X-200001 The Infoblox DNS service member must not reveal sensitive information to an attacker. This includes Host Information (HINFO), Responsible Person (RP), Location (LOC) resource, and sensitive text string resource (TXT) record data. (Manual)
+## 1.3 IDNS-8X-200001 The Infoblox DNS service member must not reveal sensitive information to an attacker (Manual)
 
 Level: CAT II
 
@@ -204,7 +204,7 @@ respective to their location.
 5. The perimeter firewall, or other routing device, must be configured to perform
 Network Address Translation to the true IP address of the destination.
 
-## 1.15 IDNS-8X-400011 In a split DNS configuration, where separate DNS service members are used between the external and internal networks, the external DNS service member must be configured to not be reachable from inside resolvers. (Manual)
+## 1.15 IDNS-8X-400011 In a split DNS configuration, where separate DNS service members are used between the external and internal networks, the external DNS service member must be configured to not be reachable from ... (Manual)
 
 Level: CAT II
 
@@ -221,7 +221,7 @@ internal clients.
 ACLs for External members should end with "Any" allow at the end after denying
 internal networks.
 
-## 1.16 IDNS-8X-400012 In a split DNS configuration, where separate DNS service members are used between the external and internal networks, the internal DNS service member must be configured to not be reachable from outside resolvers. (Manual)
+## 1.16 IDNS-8X-400012 In a split DNS configuration, where separate DNS service members are used between the external and internal networks, the internal DNS service member must be configured to not be reachable from ... (Manual)
 
 Level: CAT II
 
@@ -334,7 +334,7 @@ Grid default values that disable static source ports.
 "Properties" screen.
 8. Perform a service restart if necessary.
 
-## 1.25 IDNS-8X-400021 The private keys corresponding to both the Zone Signing Key (ZSK) and the Key Signing Key (KSK) must not be kept on the DNSSEC-aware primary authoritative DNS service member when the DNS service member does not support dynamic updates. (Manual)
+## 1.25 IDNS-8X-400021 The private keys corresponding to both the Zone Signing Key (ZSK) and the Key Signing Key (KSK) must not be kept on the DNSSEC-aware primary authoritative DNS service member when the DNS service ... (Manual)
 
 Level: CAT I
 
@@ -438,7 +438,7 @@ appropriate for each level.
 7. It may be necessary to clear the web browser cache for the banner to display or
 update on a session opened shortly after reconfiguration.
 
-## 1.33 IDNS-8X-400029 The Infoblox system must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs. (Manual)
+## 1.33 IDNS-8X-400029 The Infoblox system must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration ... (Manual)
 
 Level: CAT II
 
@@ -582,7 +582,7 @@ Manager \>\> System Properties if using a stand-alone configuration.
 6. Perform a service restart if necessary.
 7. Review the SYSLOG data on the remote SYSLOG server to validate operation.
 
-## 1.42 IDNS-8X-400038 The Infoblox DNS service member implementation must follow procedures to promote a secondary DNS service member to the role of primary DNS service member in the event the current primary DNS service member permanently loses functionality. (Manual)
+## 1.42 IDNS-8X-400038 The Infoblox DNS service member implementation must follow procedures to promote a secondary DNS service member to the role of primary DNS service member in the event the current primary DNS service ... (Manual)
 
 Level: CAT II
 
@@ -743,7 +743,7 @@ used last.
 "Properties" screen.
 7. Perform a service restart if necessary.
 
-## 1.52 IDNS-8X-700001 The Infoblox DNS service member must implement NIST FIPS-validated cryptography for provisioning digital signatures, generating cryptographic hashes, and protecting unclassified information requiring confidentiality. (Manual)
+## 1.52 IDNS-8X-700001 The Infoblox DNS service member must implement NIST FIPS-validated cryptography for provisioning digital signatures, generating cryptographic hashes, and protecting unclassified information requiring ... (Manual)
 
 Level: CAT I
 
@@ -767,7 +767,7 @@ Using the "DNSSEC" drop-down menu in the toolbar, select "Sign zones".
 3. Acknowledge the informational banner and the service restart banner if
 prompted.
 
-## 1.54 IDNS-8X-700003 The Infoblox DNS service member must provide additional integrity artifacts along with the authoritative name resolution data the system returns in response to external name/address resolution queries. (Manual)
+## 1.54 IDNS-8X-700003 The Infoblox DNS service member must provide additional integrity artifacts along with the authoritative name resolution data the system returns in response to external name/address resolution queries (Manual)
 
 Level: CAT II
 
@@ -805,7 +805,7 @@ the inception and expiration dates with the new value.
 7. When prompted, select "Roll Over".
 8. Perform a service restart if necessary.
 
-## 1.57 IDNS-8X-700006 The Infoblox DNS service member implementation must enforce approved authorizations for controlling the flow of information between DNS service members and between DNS service members and DNS clients based on TSIG policies. (Manual)
+## 1.57 IDNS-8X-700006 The Infoblox DNS service member implementation must enforce approved authorizations for controlling the flow of information between DNS service members and between DNS service members and DNS clients ... (Manual)
 
 Level: CAT II
 
@@ -859,7 +859,7 @@ sources:
 "Properties" screen.
 5. Perform a service restart if necessary.
 
-## 1.60 IDNS-8X-700012 Infoblox DNS service members must protect the authenticity of communications sessions for zone transfers when communicating with external DNS service members (i.e., DNS systems outside the Infoblox grid). (Manual)
+## 1.60 IDNS-8X-700012 Infoblox DNS service members must protect the authenticity of communications sessions for zone transfers when communicating with external DNS service members (i.e., DNS systems outside the Infoblox ... (Manual)
 
 Level: CAT II
 
@@ -913,7 +913,7 @@ Level: CAT II
 "Properties" screen.
 5. Perform a service restart if necessary.
 
-## 1.63 IDNS-8X-700015 In the event of a system failure, the Infoblox system must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission processes. (Manual)
+## 1.63 IDNS-8X-700015 In the event of a system failure, the Infoblox system must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption ... (Manual)
 
 Level: CAT II
 
@@ -969,7 +969,7 @@ Level: CAT II
 "Properties" screen.
 5. Perform a service restart if necessary.
 
-## 1.67 IDNS-8X-700019 The Infoblox DNS service member must implement cryptographic mechanisms to detect changes to information during transmission unless otherwise protected by alternative physical safeguards, such as, at a minimum, a Protected Distribution System (PDS). (Manual)
+## 1.67 IDNS-8X-700019 The Infoblox DNS service member must implement cryptographic mechanisms to detect changes to information during transmission unless otherwise protected by alternative physical safeguards, such as, at ... (Manual)
 
 Level: CAT II
 

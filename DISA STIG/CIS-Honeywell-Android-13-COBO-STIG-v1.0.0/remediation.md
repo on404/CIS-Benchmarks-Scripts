@@ -91,7 +91,7 @@ COPE:
 3. Select "Personal Profile".
 4. Set "Max password failures for local wipe" to a number between 1 and 10.
 
-## 1.6 HONW-13-006500 Honeywell Android 13 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection: DOD-approved commercial app repository, MDM server, mobile application store]. (Manual)
+## 1.6 HONW-13-006500 Honeywell Android 13 must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including [selection (Manual)
 
 Level: CAT II
 
@@ -103,7 +103,7 @@ COBO and COPE:
 2. Toggle "Disallow install unknown sources" to "ON".
 3. Toggle "Disallow installs from unknown sources globally" to "ON".
 
-## 1.7 HONW-13-006600 Honeywell Android 13 must be configured to enforce an application installation policy by specifying an application allowlist that restricts applications by the following characteristics: [selection: list of digital signatures, cryptographic hash values, names, application version]. (Manual)
+## 1.7 HONW-13-006600 Honeywell Android 13 must be configured to enforce an application installation policy by specifying an application allowlist that restricts applications by the following characteristics (Manual)
 
 Level: CAT II
 
@@ -115,7 +115,7 @@ COBO and COPE:
 3. Push updated policy to the device.
 Note: Managed Google Play is an allowed App Store.
 
-## 1.8 HONW-13-006700 (Manual)
+## 1.8 HONW-13-006700 Honeywell Android 13 allowlist must be configured to not include applications with the following characteristics (Manual)
 
 Level: CAT II
 
@@ -136,7 +136,7 @@ On the EMM console:
 2. Before selecting an app, review the app details and privacy policy to ensure the
 app does not include prohibited characteristics.
 
-## 1.9 HONW-13-006800 Honeywell Android 13 must be configured to not display the following (work profile) notifications when the device is locked: [selection: a. email notifications b. calendar appointments c. contact associated with phone call notification d. text message notification e. other application-based notifications f. all notifications]. (Manual)
+## 1.9 HONW-13-006800 Honeywell Android 13 must be configured to not display the following (work profile) notifications when the device is locked (Manual)
 
 Level: CAT II
 
@@ -286,7 +286,7 @@ COBO, COPE, and BYOAD:
 Note: This only applies to the work profile for BYOAD. A user can modify accounts in
 the personal profile.
 
-## 1.19 HONW-13-009400 Honeywell Android 13 must be configured to disable Bluetooth or configured via User-Based Enforcement (UBE) to allow Bluetooth for only Headset Profile (HSP), Hands-Free Profile (HFP), and Serial Port Profile (SPP). (Manual)
+## 1.19 HONW-13-009400 Honeywell Android 13 must be configured to disable Bluetooth or configured via User-Based Enforcement (UBE) to allow Bluetooth for only Headset Profile (HSP), Hands-Free Profile (HFP), and Serial ... (Manual)
 
 Level: CAT III
 

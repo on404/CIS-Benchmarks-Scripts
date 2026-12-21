@@ -370,7 +370,7 @@ sudo systemctl restart sshd.service
 :
 CIS_COMMANDS
 
-setting 1.64 all review 'UBTU-22-255055 The operating system must configure the SSH daemon to use Message Authentication Codes (MACs) employing FIPS 140-3-approved cryptographic hashes to prevent the unauthorized disclosure of information and/or detect changes to information during transmission. (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+setting 1.64 all review 'UBTU-22-255055 The operating system must configure the SSH daemon to use Message Authentication Codes (MACs) employing FIPS 140-3-approved cryptographic hashes to prevent the unauthorized disclosure of information ... (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 sudo systemctl reload sshd.service
 :
@@ -466,7 +466,7 @@ sudo systemctl enable apparmor.service --now
 :
 CIS_COMMANDS
 
-setting 1.102 all ready 'UBTU-22-612010 The operating system must implement multifactor authentication for remote access to privileged accounts in such a way that one of the factors is provided by a device separate from the system gaining access. (Automated)' '' <<'CIS_COMMANDS'
+setting 1.102 all ready 'UBTU-22-612010 The operating system must implement multifactor authentication for remote access to privileged accounts in such a way that one of the factors is provided by a device separate from the system gaining ... (Automated)' '' <<'CIS_COMMANDS'
 set -e
 sudo apt-get install libpam-pkcs11
 :
@@ -537,7 +537,7 @@ sudo apt-get install auditd
 :
 CIS_COMMANDS
 
-setting 1.120 all review 'UBTU-22-653015 The operating system must produce audit records and reports containing information to establish when, where, what type, the source, and the outcome for all DOD-defined auditable events and actions in near real time. (Automated)' 'part of it is file content or output, not a command' <<'CIS_COMMANDS'
+setting 1.120 all review 'UBTU-22-653015 The operating system must produce audit records and reports containing information to establish when, where, what type, the source, and the outcome for all DOD-defined auditable events and actions in ... (Automated)' 'part of it is file content or output, not a command' <<'CIS_COMMANDS'
 set -e
 systemctl is-enabled auditd.service
 enabled
@@ -860,7 +860,7 @@ sudo augenrules --load
 :
 CIS_COMMANDS
 
-setting 1.177 all review 'UBTU-22-654230 The operating system must prevent all software from executing at higher privilege levels than users executing the software and the audit system must be configured to audit the execution of privileged functions. (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
+setting 1.177 all review 'UBTU-22-654230 The operating system must prevent all software from executing at higher privilege levels than users executing the software and the audit system must be configured to audit the execution of privileged ... (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 sudo augenrules --load
 :

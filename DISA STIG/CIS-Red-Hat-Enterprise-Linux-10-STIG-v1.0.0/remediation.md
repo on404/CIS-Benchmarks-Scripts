@@ -176,7 +176,7 @@ command:
 $ sudo dnf -y remove tuned
 ```
 
-## 1.19 RHEL-10-200050 RHEL 10 must not have a Trivial File Transfer Protocol (TFTP) server package installed unless it is required by the mission, and if required, the TFTP daemon must be configured to operate in secure mode.
+## 1.19 RHEL-10-200050 RHEL 10 must not have a Trivial File Transfer Protocol (TFTP) server package installed unless it is required by the mission, and if required, the TFTP daemon must be configured to operate in secure ...
 
 Level: CAT II
 
@@ -981,7 +981,7 @@ Setting system policy to FIPS
 Note: Systemwide crypto-policies are applied on application startup. It is recommended
 to restart the system for the change of policies to fully take place.
 
-## 1.80 RHEL-10-300030 RHEL 10 must be configured so that Secure Shell (SSH) clients use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH client connections.
+## 1.80 RHEL-10-300030 RHEL 10 must be configured so that Secure Shell (SSH) clients use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of ...
 
 Level: CAT I
 
@@ -1003,7 +1003,7 @@ Setting system policy to FIPS
 Note: Systemwide crypto policies are applied on application startup. It is recommended
 to restart the system for the change of policies to fully take place.
 
-## 1.81 RHEL-10-300040 RHEL 10 must be configured so that Secure Shell (SSH) servers use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.
+## 1.81 RHEL-10-300040 RHEL 10 must be configured so that Secure Shell (SSH) servers use only DOD-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of ...
 
 Level: CAT I
 
@@ -1025,7 +1025,7 @@ Setting system policy to FIPS
 Note: Systemwide crypto policies are applied on application startup. It is recommended
 to restart the system for the change of policies to fully take place.
 
-## 1.82 RHEL-10-300050 RHEL 10 must be configured so that Secure Shell (SSH) clients use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH client connections.
+## 1.82 RHEL-10-300050 RHEL 10 must be configured so that Secure Shell (SSH) clients use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the ...
 
 Level: CAT I
 
@@ -1047,7 +1047,7 @@ Setting system policy to FIPS
 Note: Systemwide crypto policies are applied on application startup. It is recommended
 to restart the system for the change of policies to fully take place.
 
-## 1.83 RHEL-10-300060 RHEL 10 must be configured so that Secure Shell (SSH) servers use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.
+## 1.83 RHEL-10-300060 RHEL 10 must be configured so that Secure Shell (SSH) servers use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the ...
 
 Level: CAT I
 
@@ -3221,7 +3221,7 @@ $ sudo useradd -D -f 35
 
 A recommendation is 35 days, but a lower value is acceptable.
 
-## 1.245 RHEL-10-600170 RHEL 10 must be configured so that all local interactive user initialization file executable search path statements do not contain statements that will reference a working directory other than user home directories.
+## 1.245 RHEL-10-600170 RHEL 10 must be configured so that all local interactive user initialization file executable search path statements do not contain statements that will reference a working directory other than user ...
 
 Level: CAT II
 
@@ -5604,7 +5604,7 @@ or
 $ sudo firewall-cmd --permanent --add-service=service_name
 ```
 
-## 1.402 RHEL-10-800010 RHEL 10 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List (CAL) and vulnerability assessments.
+## 1.402 RHEL-10-800010 RHEL 10 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments ...
 
 Level: CAT II
 

@@ -155,7 +155,7 @@ sudo mv /tmp/grub2.cfg /boot/efi/EFI/sles/grub.cfg
 :
 CIS_COMMANDS
 
-setting 1.62 all review 'SLES-15-010530 All networked SUSE operating systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for transmission. (Manual)' 'CIS marks it as Manual; it can cut off remote access' <<'CIS_COMMANDS'
+setting 1.62 all review 'SLES-15-010530 All networked SUSE operating systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for ... (Manual)' 'CIS marks it as Manual; it can cut off remote access' <<'CIS_COMMANDS'
 set -e
 sudo zypper in openssh
 

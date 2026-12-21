@@ -93,7 +93,7 @@ Configure the Samsung Android devices to disable backup to remote systems (inclu
 commercial clouds).
 On the management tool, in the device restrictions, set "Backup service" to "Disable".
 
-## 1.10 KNOX-14-110120 Samsung Android must be configured to disable all Bluetooth profiles except for HSP (Headset Profile), HFP (Hands-Free Profile), SPP (Serial Port Profile), A2DP (Advanced Audio Distribution Profile), AVRCP (Audio/Video Remote Control Profile), and PBAP (Phone Book Access Profile). (Manual)
+## 1.10 KNOX-14-110120 Samsung Android must be configured to disable all Bluetooth profiles except for HSP (Headset Profile), HFP (Hands-Free Profile), SPP (Serial Port Profile), A2DP (Advanced Audio Distribution Profile), ... (Manual)
 
 Level: CAT III
 
@@ -195,7 +195,7 @@ On the management tool, in the app catalog for managed Google Play, add each AO-
 approved app to be available.
 Note: Managed Google Play is an allowed App Store.
 
-## 1.19 KNOX-14-110200 Samsung Android must be configured to not allow installation of applications with the following characteristics: • Back up MD data to non-DOD cloud servers (including user and application access to cloud backup services); • Transmit MD diagnostic data to non-DOD servers; • Voice assistant application if available when MD is locked; • Voice dialing application if available when MD is locked; • Allows synchronization of data or applications between devices associated with user; and • Allows unencrypted (or encrypted but not FIPS 140-2 validated) data sharing with other MDs or printers. (Manual)
+## 1.19 KNOX-14-110200 Samsung Android must be configured to not allow installation of applications with the following characteristics (Manual)
 
 Level: CAT II
 
@@ -255,7 +255,7 @@ External - General
 On the management tool, in the device restrictions, set "Configure credentials" to
 "Disallow".
 
-## 1.25 KNOX-14-110270 Samsung Android must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including DOD-approved commercial app repository, management tool server, or mobile application store. (Manual)
+## 1.25 KNOX-14-110270 Samsung Android must be configured to enforce an application installation policy by specifying one or more authorized application repositories, including DOD-approved commercial app repository, ... (Manual)
 
 Level: CAT II
 
