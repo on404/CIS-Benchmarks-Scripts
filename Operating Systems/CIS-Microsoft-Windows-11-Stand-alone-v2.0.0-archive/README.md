@@ -6,8 +6,8 @@ Working files for the CIS Microsoft Windows 11 Stand-alone Benchmark v2.0.0 (arc
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_Windows_11_Stand-alone_Benchmark_v2.0.0-ARCHIVE.xlsx` | All 502 recommendations with their audit and remediation details |
-| `CIS_Microsoft_Windows_11_Stand-alone_Benchmark_v2.0.0-ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_Microsoft_Windows_11_Stand-alone_Benchmark_v2.0.0_ARCHIVE.xlsx` | All 502 recommendations with their audit and remediation details |
+| `CIS_Microsoft_Windows_11_Stand-alone_Benchmark_v2.0.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

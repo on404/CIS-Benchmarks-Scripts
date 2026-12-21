@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Cisco IOS XR 7.x Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "1.1.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "TACACS+ (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Cisco IOS XR devices can use the TACACS+ protocol to communicate with a central\nAAA server. Using a central authentication store ensures that all administrative actions\nare tied to named users, making the tracking of changes much easier. It also makes\ntracking compromised accounts and malicious activities much easier.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.1.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "RADIUS (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Cisco IOS XR devices can use the RADIUS protocol to communicate with a central AAA\nserver. Using a central authentication store ensures that all administrative actions are\ntied to named users, making the tracking of changes much easier. It also makes\ntracking compromised accounts and malicious activities much easier.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "console authentication (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Authenticate management access to the network devices. Typically a central\nauthentication store combined with a fallback mechanism should be implemented to\nallow emergency access, in case the central authentication servers are not available.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "vty line authentication (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Authenticate management access to the network devices. Typically a central\nauthentication store combined with a fallback mechanism should be implemented to\nallow emergency access, in case the central authentication servers are not available.",
@@ -57,6 +62,7 @@
     {
       "Number": "1.1.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure Authorization (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Command authorization allows restricting specific users to specific command sets that\nthey can use on the device. Command authorization is a complex endeavor and is very\nrarely implemented. Usually, the TACACS+ protocol is used with a central AAA server.",
@@ -71,6 +77,7 @@
     {
       "Number": "1.1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "exec accounting (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The router reports user activity to the TACACS+ or RADIUS security server in the form\nof accounting records. Each accounting record contains accounting AV pairs and is\nstored on the security server.",
@@ -85,6 +92,7 @@
     {
       "Number": "1.1.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "command accounting (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The router reports user activity to the TACACS+ or RADIUS security server in the form\nof accounting records. Each accounting record contains accounting AV pairs and is\nstored on the security server.",
@@ -99,6 +107,7 @@
     {
       "Number": "1.1.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "network accounting (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The router reports user activity to the TACACS+ or RADIUS security server in the form\nof accounting records. Each accounting record contains accounting AV pairs and is\nstored on the security server.",
@@ -113,6 +122,7 @@
     {
       "Number": "1.1.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "system accounting (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The router reports user activity to the TACACS+ or RADIUS security server in the form\nof accounting records. Each accounting record contains accounting AV pairs and is\nstored on the security server.",
@@ -127,6 +137,7 @@
     {
       "Number": "1.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Local users, groups and tasks (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "To provide controlled access to the XR and System Admin configurations on the router,\nuser profiles are created with assigned privileges. The privileges are specified using\ncommand rules and data rules. The authentication, authorization, and accounting (aaa)\ncommands are used for the creation of users, groups, command rules, and data rules.\nThe aaa commands are also used for changing the disaster-recovery password.",
@@ -140,6 +151,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'hostname' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The hostname is used in prompts and default configuration filenames.",
@@ -153,6 +165,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'modulus' to greater than or equal to 2048 for 'crypto key generate rsa' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use this command to generate RSA key pairs for your Cisco device.\nRSA keys are generated in pairs--one public RSA key and one private RSA key.",
@@ -166,6 +179,7 @@
     {
       "Number": "1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'seconds' for 'ssh timeout' for 60 seconds or less (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The time interval that the router waits for the SSH client to respond before\ndisconnecting an uncompleted login attempt.",
@@ -180,6 +194,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable CDP (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable Cisco Discovery Protocol (CDP) service at device level.",
@@ -193,6 +208,7 @@
     {
       "Number": "1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable TCP and UDP small servers (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "TCP and UDP small servers are servers (daemons, in Unix parlance) that run in the\nrouter which are useful for diagnostics.",
@@ -206,6 +222,7 @@
     {
       "Number": "1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable logging (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable logging of system messages.",
@@ -219,6 +236,7 @@
     {
       "Number": "1.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'buffer size' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable system message logging to a local buffer.",
@@ -232,6 +250,7 @@
     {
       "Number": "1.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'logging console critical' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify logging to device console is enabled and limited to a rational severity level to\navoid impacting system performance and management.",
@@ -246,6 +265,7 @@
     {
       "Number": "1.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set IP address for 'logging host' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Log system messages and debug output to a remote host.",
@@ -259,6 +279,7 @@
     {
       "Number": "1.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'logging trap informational' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Limit messages logged to the syslog servers based on severity level informational.",
@@ -272,6 +293,7 @@
     {
       "Number": "1.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set logging timestamps (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure the system to apply a time stamp to debugging messages or system logging\nmessages",
@@ -285,6 +307,7 @@
     {
       "Number": "1.4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'logging source interface' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specify the source IPv4 or IPv6 address of system logging packets",
@@ -298,6 +321,7 @@
     {
       "Number": "1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Unset 'private' for 'snmp-server community' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "An SNMP community string permits read-only access to all objects.",
@@ -310,6 +334,7 @@
     {
       "Number": "1.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Unset 'public' for 'snmp-server community' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "An SNMP community string permits read-only access to all objects.",
@@ -322,6 +347,7 @@
     {
       "Number": "1.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do not set 'RW' for any 'snmp-server community' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies read-write access. Authorized management stations can both retrieve and\nmodify MIB objects.",
@@ -334,6 +360,7 @@
     {
       "Number": "1.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the ACL for each 'snmp-server community' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature specifies a list of IP addresses that are allowed to use the community string\nto gain access to the SNMP agent.",
@@ -347,6 +374,7 @@
     {
       "Number": "1.5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'snmp-server host' when using SNMP (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "SNMP notifications can be sent as traps to authorized management systems.",
@@ -360,6 +388,7 @@
     {
       "Number": "1.5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'snmp-server enable traps snmp' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "SNMP notifications can be sent as traps to authorized management systems.",
@@ -373,6 +402,7 @@
     {
       "Number": "1.5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'priv' for each 'snmp-server group' using SNMPv3 (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specifies authentication of a packet with encryption when using SNMPv3",
@@ -386,6 +416,7 @@
     {
       "Number": "1.5.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Require 'aes 128' as minimum for 'snmp-server user' when using SNMPv3 (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specify the use of a minimum of 128-bit AES algorithm for encryption when using\nSNMPv3.",
@@ -399,6 +430,7 @@
     {
       "Number": "1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Telnet Access (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Telnet is a clear-text administrative protocol. As such, both the credentials used to\nestablish the session and all commands and data within the session are readable in\nclear-text, so can be intercepted or modified by an attacker",
@@ -411,6 +443,7 @@
     {
       "Number": "1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict VTY Access (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "VTY access can be restricted via access-lists to limit from which the source addresses a\nmanagement session to the device can be established.",
@@ -423,6 +456,7 @@
     {
       "Number": "1.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Exec Timeout for Console Sessions is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify device is configured to automatically disconnect console sessions after a defined\nmaximum session time, set in minutes.\nNote there are 3 different timeout values:\n• absolute-timeout: terminate the connection after the specified time has elapsed,\nregardless of whether the connection is being used at the time of termination.\n• exec-timeout: If no user input is detected during the interval, the EXEC facility\nreturns the terminal to the idle state and disconnects the incoming session\n• session-timeout: Traditionally the VTY can be used for other features than EXEC\n(CLI), e.g. terminal server, PAD, async lines etc. The session-timeout applies to\nany sessions running to/through the router on VTY. Use the session-timeout\ncommand to set the interval that the Cisco IOS XR software waits for traffic\nbefore closing the connection to a remote device and returning the terminal to an\nidle state.\nFor management access we need to configure the exec-timeout.",
@@ -436,6 +470,7 @@
     {
       "Number": "1.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Pre-authentication Banner (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A pre-authentication banner is displayed when a terminal connects, before a login\noccurs. This banner is useful for sending messages that affect all users (such as\nimpending system shutdowns). This banner can also be used to notify unauthorized\nusers of any penalties to accessing the device, or any logging that may be configured.",
@@ -449,6 +484,7 @@
     {
       "Number": "1.7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Post-authentication Banner (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A post-authentication banner is displayed to the user after a successful login. It can also\nserve as a legal notice to authorized users of the equipment to notify them of any\nlogging that may be configured.\nThis banner is not appropriate to notify unauthorized users of any penalties to accessing\nthe device, because after successful login corresponding laws might have already been\nviolated.\nA post-authentication banner can often also hold asset-specific information, such as:\n• The primary technical contacts for the equipment\n• Location or environment information - for instance the street address or rack\nnumber or production / test / lab environment\n• The purchase date\n• The asset tag information for the device\n• Any upstream circuit numbers\n• Carrier or ISP support phone numbers\n• Any other asset-specific information that may be important to the organization",
@@ -462,6 +498,7 @@
     {
       "Number": "1.8.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable AES Password Encryption (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "You can enable strong, reversible 128-bit Advanced Encryption Standard (AES)\npassword encryption, also known as type-6 encryption. To start using type-6 encryption,\nyou must enable the AES password encryption feature and configure a master\nencryption key, which is used to encrypt and decrypt passwords. After you enable AES\npassword encryption and configure a master key, all existing and newly created clear-\ntext passwords for supported applications are stored in type-6 encrypted format",
@@ -475,6 +512,7 @@
     {
       "Number": "1.8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set username secret for all local users (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A root-system user with a normal password will not be authenticated because the\nnormal password is two-way encrypted and poses a security risk because the password\ninformation is stored in the flash disk, which can be easily decrypted. Secrets are one-\nway encrypted and cannot be easily reverted without brute-forcing.\nIf both secret and password are configured for a user, then secret takes precedence,\nand password security policy does not have any effect on authentication or change of\npassword for such users.",
@@ -488,6 +526,7 @@
     {
       "Number": "1.8.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure a Password Policy (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Because passwords are stored only in revertible type 7 format, please consider not\napplying this recommendation and using secrets instead.\nThis only applies if you absolutely need to configure \"password\" instead of \"secret\" for\nlocal users.\nCisco IOS XR Software introduces advanced AAA password strengthening policy and\nsecurity mechanism to store, retrieve and provide rules or policy to specify user\npasswords. This password policy is applicable only for local users, and not for remote\nusers whose profile information are stored in a third party AAA server.",
@@ -501,6 +540,7 @@
     {
       "Number": "1.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Management plane protection (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Management Plane Protection (MPP) feature provides the capability to restrict the\ninterfaces on which network management packets are allowed to enter a device. The\nMPP feature allows a network operator to designate one or more router interfaces as\nmanagement interfaces.\nThe MPP protection feature, as well as all the management protocols under MPP, are\ndisabled by default. When you configure an interface as either out-of-band or inband, it\nautomatically enables MPP. Consequently, this enablement extends to all the protocols\nunder MPP. If MPP is disabled and a protocol is activated, all interfaces can pass traffic.\nWhen MPP is enabled with an activated protocol, the only default management\ninterfaces allowing management traffic are the route processor (RP) and standby route\nprocessor (SRP) Ethernet interfaces. You must manually configure any other interface\nfor which you want to enable MPP as a management interface.",
@@ -514,6 +554,7 @@
     {
       "Number": "2.1.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Authentication (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configure the EIGRP address family.",
@@ -527,6 +568,7 @@
     {
       "Number": "2.1.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Authentication (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable Open Shortest Path First (OSPF) Message Digest 5 (MD5) authentication.",
@@ -540,6 +582,7 @@
     {
       "Number": "2.1.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Authentication (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable message digest5 (MD5) authentication on a TCP connection between two BGP\npeers",
@@ -554,6 +597,7 @@
     {
       "Number": "2.1.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Authentication (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable authentication for ISIS packets and to specify the set of keys that can be used\non an interface.",
@@ -567,6 +611,7 @@
     {
       "Number": "2.1.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Authentication (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable authentication for Routing Information Protocol (RIP) Version 2 packets and to\nspecify the set of keys that can be used.",
@@ -580,6 +625,7 @@
     {
       "Number": "2.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Key chains (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Keychain management is a common method of authentication to configure shared\nsecrets on all entities that exchange secrets such as keys, before establishing trust with\neach other. Routing protocols and network management applications on Cisco IOS XR\nsoftware often use authentication to enhance security while communicating with peers.",
@@ -593,6 +639,7 @@
     {
       "Number": "2.2.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'ntp authenticate' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable NTP authentication.",
@@ -606,6 +653,7 @@
     {
       "Number": "2.2.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'ntp authentication-key' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Define an authentication key for Network Time Protocol (NTP).",
@@ -619,6 +667,7 @@
     {
       "Number": "2.2.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set the 'ntp trusted-key' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure you authenticate the identity of a system to which Network Time Protocol (NTP)\nwill synchronize",
@@ -632,6 +681,7 @@
     {
       "Number": "2.2.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'key' for each 'ntp server' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specifies the authentication key for NTP.",
@@ -644,6 +694,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'ip address' for 'ntp server' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use this command if you want to allow the system to synchronize the system software\nclock with the specified NTP server.",
@@ -657,6 +708,7 @@
     {
       "Number": "2.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Authentication (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "You can ensure that VRRP messages received from VRRP routers that comprise a\nvirtual router are authenticated by configuring a simple text password.",
@@ -670,6 +722,7 @@
     {
       "Number": "2.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Authentication (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable authentication for HSRP packets and to specify the set of keys that can be used\non an interface.",
@@ -683,6 +736,7 @@
     {
       "Number": "3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "URPF (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable Unicast reverse path forwarding to prevent IP speeofing attacks.",

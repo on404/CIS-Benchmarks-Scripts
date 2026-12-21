@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Talos Linux Benchmark v2.0.0",
   "document_version": "2.0.0",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Install Talos with SecureBoot enabled (Automated)",
       "Profile Applicability": "• Level 2 - Server",
       "Description": "Secure Boot is a standard that ensures systems boot only to a trusted operating\nsystem.\nTalos supports booting UEFI systems in SecureBoot mode. When combined with TPM-\nbased disk encryption, this provides a complete Trusted Boot experience where the\nentire boot chain is cryptographically verified. This means the disk will only unlock if\nSecureBoot remains enabled with the same key set when using the default PCR 7\nbinding.\nNote: SecureBoot is not supported on x86 platforms in legacy BIOS mode. Since Talos\nv1.10, systemd-boot is the default bootloader for UEFI systems, replacing GRUB for\nnew installations.\nThe implementation uses systemd-boot as a boot menu implementation, while the Talos\nkernel, initramfs and cmdline arguments are combined into the Unified Kernel Image\n(UKI) format. UEFI firmware loads the systemd-boot bootloader, which then loads the\nUKI image. Both systemd-boot and Talos UKI image are signed with the key, which is\nenrolled into the UEFI firmware.\nAs Talos Linux is fully contained in the UKI image, the full operating system is verified\nand booted by the UEFI firmware. When combined with disk encryption, this provides a\nTrusted Boot implementation.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Encrypt System Disks with KMS or TPM methods (Automated)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "It is possible to enable encryption for the STATE and EPHEMERAL partitions of the\nsystem disks at the OS level. The STATE partition contains the most sensitive node\ndata: secrets and cluster certificates. The EPHEMERAL partition may contain sensitive\nworkload data. Data is encrypted using LUKS2, which is provided by the Linux kernel\nmodules and cryptsetup utility.\nTalos Linux supports four encryption methods, which can be combined together for a\nsingle partition:\n• static - encrypt with the static passphrase (weakest protection, for STATE\npartition encryption it means that the passphrase will be stored in the META\npartition, which is not encrypted, and thus can be trivially bypassed).\n• nodeID - encrypt with the key derived from the node UUID (this protects against\ndata being leaked or recovered from a drive that has been physically removed\nfrom a Talos Linux node, but does not protect the data from access in the same\nsystem).\n• kms - encrypt using a key sealed with a network KMS (strong, but requires\nnetwork access to decrypt the data).\n• tpm – encrypt with the key derived from the hardware TPM (strong, when used\nwith Secure Boot).\nIt is recommended to use KMS or TPM methods if available.",
@@ -30,6 +33,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure updated software is installed (Manual)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "Periodically, software updates are released for included software either due to security\nflaws or to include additional functionality or bug fixes.",
@@ -42,6 +46,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NTP is configured (Automated)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "The Talos Linux daemon machined implements the Network Time Protocol (NTP).\nNTP is designed to synchronize system clocks across a variety of systems and use a\nsource that is highly accurate.",
@@ -54,6 +59,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure control plane scheduling is disabled (Automated)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "Control plane scheduling allows workloads to run on control plane nodes.",
@@ -67,6 +73,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Pod Security Standards policy is restricted (Automated)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "Kubernetes Pod Security Standards define different isolation levels for Pods. These\nstandards let you define how you want to restrict the behavior of pods in a clear,\nconsistent fashion.",
@@ -79,6 +86,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RBAC is enabled (Automated)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "RBAC allows granular control over permissions for users.",
@@ -91,6 +99,7 @@
     {
       "Number": "5.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure packet redirect sending is disabled (Automated)",
       "Profile Applicability": "• Level 2 - Server",
       "Description": "ICMP Redirects are used to send routing information to other hosts. As a host itself\ndoes not act as a router (in a host only configuration), there is no need to send\nredirects.",
@@ -103,6 +112,7 @@
     {
       "Number": "5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure source routed packets are not accepted (Automated)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "In networking, source routing allows a sender to partially or fully specify the route\npackets take through a network. In contrast, non-source routed packets travel a path\ndetermined by routers in the network. In some cases, systems may not be routable or\nreachable from some locations (e.g. private addresses vs. Internet routable), and so\nsource routed packets would need to be used.",
@@ -114,6 +124,7 @@
     {
       "Number": "5.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure ICMP redirects are not accepted (Automated)",
       "Profile Applicability": "• Level 2 - Server",
       "Description": "ICMP redirect messages are packets that convey routing information and tell your host\n(acting as a router) to send packets via an alternate path. It is a way of allowing an\noutside routing device to update your system routing tables. By setting\naccept_redirects to 0, the system will not accept any ICMP redirect messages, and\ntherefore, won't allow outsiders to update the system's routing tables.",
@@ -126,6 +137,7 @@
     {
       "Number": "5.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure secure ICMP redirects are not accepted (Automated)",
       "Profile Applicability": "• Level 2 - Server",
       "Description": "Secure ICMP redirects are the same as ICMP redirects, except they come from\ngateways listed on the default gateway list. It is assumed that these gateways are\nknown to your system, and that they are likely to be secure.",
@@ -138,6 +150,7 @@
     {
       "Number": "5.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure suspicious (martian) packets are logged (Automated)",
       "Profile Applicability": "• Level 2 - Server",
       "Description": "When enabled, this feature logs packets with un-routable source addresses (so called\n\"martian packets\") to the kernel log.",
@@ -151,6 +164,7 @@
     {
       "Number": "5.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure broadcast ICMP requests are ignored (Automated)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "Setting net.ipv4.icmp_echo_ignore_broadcasts to 1 will cause the system to\nignore all ICMP echo and timestamp requests to broadcast and multicast addresses.",
@@ -164,6 +178,7 @@
     {
       "Number": "5.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure bogus ICMP responses are ignored (Automated)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "Setting icmp_ignore_bogus_error_responses to 1 prevents the kernel from\nlogging bogus responses (RFC-1122 non-compliant) from broadcast reframes, keeping\nfile systems from filling up with useless log messages.",
@@ -176,6 +191,7 @@
     {
       "Number": "5.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TCP SYN Cookies is enabled (Automated)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "When tcp_syncookies is set, the kernel will handle TCP SYN packets normally until\nthe half-open connection queue is full, at which time, the SYN cookie functionality kicks\nin. SYN cookies work by not using the SYN queue at all. Instead, the kernel simply\nreplies to the SYN with a SYN|ACK, but will include a specially crafted TCP sequence\nnumber that encodes the source and destination IP address and port number and the\ntime the packet was sent. A legitimate connection would send the ACK packet of the\nthree way handshake with the specially crafted sequence number. This allows the\nsystem to verify that it has received a valid response to a SYN cookie and allow the\nconnection, even though there is no corresponding SYN in the queue.",
@@ -188,6 +204,7 @@
     {
       "Number": "5.2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable Reverse Path Filtering if there are only symmetrical routes (Automated)",
       "Profile Applicability": "• Level 2 - Server",
       "Description": "Setting net.ipv4.conf.all.rp_filter and\nnet.ipv4.conf.default.rp_filter to 1 forces the Linux kernel to utilize reverse\npath filtering on a received packet to determine if the packet was valid. Essentially, with\nreverse path filtering, if the return packet does not go out the same interface that the\ncorresponding source packet came from, the packet is dropped (and logged if\nlog_martians is set).",
@@ -201,6 +218,7 @@
     {
       "Number": "5.3.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Apply an appropriate control plane firewall policy (Manual)",
       "Profile Applicability": "• Level 2 - Server",
       "Description": "A default deny all policy on connections to control plane nodes ensures that any\nunconfigured network usage will be rejected.",
@@ -214,6 +232,7 @@
     {
       "Number": "5.3.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Apply an appropriate worker node firewall policy (Manual)",
       "Profile Applicability": "• Level 2 - Server",
       "Description": "A default \"deny all\" policy on connections to worker nodes ensures that any\nunconfigured network usage will be rejected.",
@@ -227,6 +246,7 @@
     {
       "Number": "5.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable KubeSpan where network level encryption is required (Manual)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "KubeSpan securely and transparently establishes full encryption between all members\nof a cluster – even if they are running on completely different networks and behind\nfirewalls. All cluster members will find each other, and automatically update reachability\ninformation.\nKubeSpan operates outside of Kubernetes. It works with any CNI, and even if\nKubernetes is not ready or broken.\nKubeSpan provides full WireGuard-based encryption for all traffic with the Kubernetes\ncluster, automatically.\nKubeSpan uses UDP port 51820 to carry all KubeSpan encrypted traffic. Thus best\npractice is to ensure that one end of all possible node-node communication paths allows\nUDP port 51820, inbound.\nKubeSpan adds no value in a single node cluster.",
@@ -240,6 +260,7 @@
     {
       "Number": "6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure kernel logging is configured to send logs to a remote service (Automated)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "Ensures that kernel logs are pushed to a remote endpoint, for better forensic correlation\nand to protect against local loss.",
@@ -252,6 +273,7 @@
     {
       "Number": "6.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure service logging is configured (Automated)",
       "Profile Applicability": "• Level 1 - Server",
       "Description": "Service logging ensures that service logs are pushed to a remote endpoint.",

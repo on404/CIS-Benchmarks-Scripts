@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Exchange Server 2019 Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable sender ID agent' is configured (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "The Sender ID agent is an antispam agent enabled on Exchange servers that perform\nthe Edge Transport server role. Sender ID tries to verify that every e-mail message\noriginates from the Internet domain from which it claims to have been sent. Sender ID\nchecks the address of the server that sends the message against a registered list of\nservers that the domain owner has authorized to send e-mail.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure sender filtering' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "Sender filtering compares a list of blocked senders that's maintained by the Exchange\nadministrator.\nNote: For more information on how to create the list for blocked senders, please visit:\nUse the Exchange Management Shell to configure blocked senders and domains for\nsender filtering\nNote #2: Sender filtering is enabled (by default) on a system performing the Edge\nTransport server role.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Sender reputation' is configured (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "Sender reputation filters all messages from all receive connectors on that system and\nonly messages from external sources are filtered. External sources are defined as non-\nauthenticated sources, which are considered anonymous internet sources.\nThis recommendation configures several parameters:\n• Enabled parameter enables or disables sender reputation on the Exchange\nserver.\n• SenderBlockingEnabled parameter specifies whether sender reputation\nblocks senders whose sending system fails an open proxy test.\n• OpenProxyDetectionEnabled parameter specifies whether sender reputation\ntries to determine whether the sender's address is an open proxy by connecting\nto the originating IP address.\n• SrlBlockThreshold specifies the SRL rating that must be met or exceeded for\nsender reputation to block a sender.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ‘Blank sender field’ is configured (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "When the Sender Filter Agent takes on messages from blocked senders or domains,\nthe Action parameter is what is used when deciding what to do with these messages.",
@@ -57,6 +62,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ‘Spam quarantine mailbox exists’ is set to ‘<SmtpAddress>’ (Manual)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "This parameter is used to specify an SMTP address to be used as a spam quarantine\nmailbox.\nNote: All messages that are equal to or greater than the value set in the\nSCLQuarantineEnabled parameter are sent to the SMTP address set in the\nQuarantineMailbox parameter.",
@@ -70,6 +76,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SCL Quarantine' is 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "Spam Confidence Level (SCL) is a rating assigned to incoming email messages by the\nContent Filter agent in Exchange Server. It is a measure of the likelihood that an email\nis spam based on various content analysis techniques and spam detection algorithms.\nThe SCL value ranges from 0 to 9, with 9 being the highest level of confidence that the\nemail is spam.\nEnsure SCLQuarantineEnabled is set to True",
@@ -83,6 +90,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ‘Nonexistent recipients’ is set to ‘True’ (Manual)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "This parameter is used to decide if messages whose recipient doesn't exist in the\norganization are blocked. When this parameter is set to $true, the Recipient Filter\nAgent blocks these messages.\nNote: The Set-RecipientFilterConfig cmdlet must be enabled",
@@ -96,6 +104,7 @@
     {
       "Number": "1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Attachment Filtering Agent' is configured (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "The attachment filtering on Edge Transport servers restricts attachments that users\nreceive in email messages. Attachment filtering is performed by the Attachment Filtering\nagent, which is available only on Edge Transport servers, and is unchanged from\nExchange Server 2010.\nEnsure the Attachment Filtering Agent is Enabled, and the extension filtering\nlist is configured to the desired state.",
@@ -109,6 +118,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Maximum receive size: Connector level' is set to '25' (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "This setting limits the size of a message a user can receive. Receive size includes the\nheader This includes the message header, the message body, and any attachments.\nFor internal message flow, Exchange Server uses the custom X-MS-Exchange-\nOrganization-OriginalSize message header to record the original message size\nof the message as it enters the Exchange Server organization. Whenever the message\nis checked against the specified message size limits, the lower value of the current\nmessage size or the original message size header is used. The size of the message\ncan change because of content conversion, encoding, and agent processing.",
@@ -122,6 +132,7 @@
     {
       "Number": "1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Transport Pickup Directory Path' is not set (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "The Pickup directory is used by the Transport service on Mailbox servers and Edge\nTransport servers to insert message files directly into the transport pipeline. When\nproperly formatted email message files are copied to the Pickup directory, they are\nsubmitted for delivery automatically. It is a legacy feature that can be used by\nadministrators for mail flow testing, or by applications that must create and submit their\nown messages.\nEnsure PickupDirectoryPath is set to $null",
@@ -135,6 +146,7 @@
     {
       "Number": "1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ‘Exchange recipient filter’ is set to ‘True’ (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "This policy setting specifies whether the Recipient Filter agent is enabled on the system.\nThe recipient filter uses a recipient block list to identify messages that aren't allowed to\nenter the organization. The recipient filter also uses the local recipient directory to reject\nmessages sent to invalid recipients.",
@@ -148,6 +160,7 @@
     {
       "Number": "1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ‘Internet-facing receive connectors’ is set to ‘Tls, BasicAuth, BasicAuthRequireTLS’ (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security",
       "Description": "This policy setting configures the advertised and accepted authentication mechanisms\nfor the receive connector.\nThe primary function of receive connectors in the transport service is to accept\nauthenticated and encrypted Simple Mail Transfer Protocol (SMTP) connections from\nother transport services on the local Mailbox server or remote Mailbox servers in the\norganization.\nNote: Some available values have dependencies and exclusions:\n• None is not compatible with other values.\n• BasicAuthRequireTLS requires BasicAuth and Tls.\n• ExternalAuthoritative can only be combined with Tls.\n• Tls is required when RequireTLS parameter is $true.\n• ExternalAuthoritative, requires PermissionGroups parameter to be\nExchangeServers.",
@@ -161,6 +174,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Mailbox quotas: Issue warning at' is set to '<value>' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting can automatically warn mailbox users that their mailbox is\napproaching its storage limit. It's suggested that this warning be set up when 90% of the\nmailbox size has been reached. For example, if the mailbox size is 100GB, set the\nwarning to 90GB or 94,371,840 KB.\nA value between 0 and 2,147,483,647 KB (2.1 terabytes) can be set depending on the\nuser's mailbox size.",
@@ -174,6 +188,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Retain deleted items for the specified number of days' is set to '14' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting specifies how long deleted messages are retained before they are\npermanently removed from the database.",
@@ -187,6 +202,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Mailbox quotas: Prohibit send and receive at' is set to '<value>' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting can automatically prevent users from sending and receiving e-mail\nmessages after their mailbox size reaches the specified limit. It's suggested that this\nwarning be set up when 98% of the mailbox size has been reached. For example, if the\nmailbox size is 100 GB, set the warning to 98 GB or 102,760,448 KB.\nA value between 0 and 2,147,483,647 KB (2.1 terabytes) can be set depending on the\nuser's mailbox size.",
@@ -200,6 +216,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Mailbox quotas: Prohibit send at' is set to '<value>' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting can automatically prevent users from sending new e-mail messages\nafter their mailboxes reach a specified limit. It's suggested that this warning be set up\nwhen 95% of the mailbox size has been reached. For example, if the mailbox size is\n100 GB, set the warning to 95 GB or 99,614,720 KB.\nA value between 0 and 2,147,483,647 KB (2.1 terabytes) can be set depending on the\nuser's mailbox size.",
@@ -213,6 +230,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Keep deleted mailboxes for the specified number of days' is set to '30' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting specifies how long deleted mailboxes are retained before they are\npermanently removed from the database.",
@@ -226,6 +244,7 @@
     {
       "Number": "2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not permanently delete items until the database has been backed up' is set to 'True' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting can prohibit items from being permanently deleted until the database\nhas been backed up.",
@@ -239,6 +258,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Transport Pickup Directory Path' is not set (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "The Pickup directory is used by the Transport service on Mailbox servers and Edge\nTransport servers to insert message files directly into the transport pipeline. When\nproperly formatted email message files are copied to the Pickup directory, they are\nsubmitted for delivery automatically. It is a legacy feature that can be used by\nadministrators for mail flow testing, or by applications that must create and submit their\nown messages.\nEnsure PickupDirectoryPath is set to $null",
@@ -252,6 +272,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Maximum send size: Organization level' is set to '25' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting limits the size of a message a user can send. Send size includes the\nheader, the message body, and any attachments.\nFor internal message flow, Exchange Server uses the custom X-MS-Exchange-\nOrganization-OriginalSize message header to record the original message size\nof the message as it enters the Exchange Server organization. Whenever the message\nis checked against the specified message size limits, the lower value of the current\nmessage size or the original message size header is used. The size of the message\ncan change because of content conversion, encoding, and agent processing.",
@@ -265,6 +286,7 @@
     {
       "Number": "2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Maximum receive size: Organization level' is set to '25' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting can limit the size of messages received by the user. The message\nsize includes the header, body, and any attachments for the email.\nFor internal message flow, Exchange Server uses the custom X-MS-Exchange-\nOrganization-OriginalSize message header to record the original message size\nof the message as it enters the Exchange Server organization. Whenever the message\nis checked against the specified message size limits, either the lower value of the\ncurrent message size or the original message size header is used. The size of the\nmessage can change because of content conversion, encoding, and agent processing.",
@@ -278,6 +300,7 @@
     {
       "Number": "2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Maximum send size: Connector level' is set to '25' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting can limit the size of messages that are be sent by the user at the\nconnector level. The message size includes the header, body, and any attachments for\nthe email.\nFor internal message flow, Exchange Server uses the custom X-MS-Exchange-\nOrganization-OriginalSize message header to record the original message size\nof the message as it enters the Exchange Server organization. Whenever the message\nis checked against the specified message size limits, the lower value of the current\nmessage size or the original message size header is used. The size of the message\ncan change because of content conversion, encoding, and agent processing.",
@@ -291,6 +314,7 @@
     {
       "Number": "2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Maximum receive size: Connector level' is set to '25' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This setting limits the size of a message a user can receive. Receive size includes the\nheader This includes the message header, the message body, and any attachments.\nFor internal message flow, Exchange Server uses the custom X-MS-Exchange-\nOrganization-OriginalSize message header to record the original message size\nof the message as it enters the Exchange Server organization. Whenever the message\nis checked against the specified message size limits, the lower value of the current\nmessage size or the original message size header is used. The size of the message\ncan change because of content conversion, encoding, and agent processing.",
@@ -304,6 +328,7 @@
     {
       "Number": "2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ‘Send connector timeout’ is set to '10' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This parameter controls the number of idle minutes before the connection to the Send\nconnector is dropped, even if data is being actively transmitted.\nNote: The ConnectionTimeout parameter must be higher than the\nConnectionInactivityTimeout parameter.",
@@ -317,6 +342,7 @@
     {
       "Number": "2.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ‘Receive connector timeout’ is set to '5' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This parameter controls the number of idle minutes before the connection to the\nReceive connector is dropped, even if data is being actively transmitted.\nNote: The ConnectionTimeout parameter must be higher than the\nConnectionInactivityTimeout parameter.",
@@ -330,6 +356,7 @@
     {
       "Number": "2.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'External send connector authentication: DNS routing' is set to 'True' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting determines if DNS is used to route outbound mail via the send\nconnector.",
@@ -343,6 +370,7 @@
     {
       "Number": "2.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'External send connector authentication: IgnoreStartTLS' is set to 'False' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting specifies whether to ignore the StartTLS option offered by a remote\nsending server. StartTLS is a protocol command used to inform the email server that\nthe email client wants to upgrade from an insecure connection to a secure one using\nTLS or SSL.",
@@ -356,6 +384,7 @@
     {
       "Number": "2.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'External send connector authentication: Domain security' is set to 'True' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This setting is part of the process to enable mutual Transport Layer Security (TLS)\nauthentication for the domains serviced by this send connector. If this parameter is\nenabled, the Send connector will attempt to establish a mutual Transport Layer Security\n(TLS) connection with remote servers when sending mail.",
@@ -369,6 +398,7 @@
     {
       "Number": "2.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enable non-delivery reports to remote domains' is set to 'False' (Automated)",
       "Profile Applicability": "• Level 2 - Mailbox Services Security",
       "Description": "This policy setting is used to determine if the server sends non-delivery reports (also\nknown as NDRs or bounce messages) to remote domains.",
@@ -382,6 +412,7 @@
     {
       "Number": "2.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enable OOF messages to remote domains' is set to 'None' (Automated)",
       "Profile Applicability": "• Level 2 - Mailbox Services Security",
       "Description": "This policy setting is used to determine if the server automatically forwards out-of-office\nmessages to remote domains.",
@@ -395,6 +426,7 @@
     {
       "Number": "2.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable automatic replies to remote domains' is set to 'False' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting is used to determine if the server automatically replies to remote\ndomains. The AutoReplyEnabled parameter specifies whether to allow messages\nthat are automatic replies from client email programs in an organization (for example,\nautomatic reply messages that are generated by rules in Outlook).",
@@ -408,6 +440,7 @@
     {
       "Number": "2.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable automatic forwards to remote domains' is set to 'False' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting is used to determine if the server can send automatic forwards to\nremote domains.",
@@ -421,6 +454,7 @@
     {
       "Number": "2.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable S/MIME for OWA' is set to 'True' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting is used to control whether users are allowed to download the\nSecure/Multipurpose Internet Mail Extensions (S/MIME) control to read and create\nsigned and encrypted messages.",
@@ -434,6 +468,7 @@
     {
       "Number": "2.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Require client MAPI encryption' is set to 'True' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting specifies whether encryption is required for Remote Procedure call\n(RPC) client connections.\nNote: This recommendation only applies if RPC over HTTP is enabled in the\norganization. In Exchange 2019 MAPI over HTTP is enabled by default.",
@@ -447,6 +482,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'POP3' Windows services are 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "Post Office Protocol 3 (POP3) is an email protocol for receiving email messages from a\nserver and transferring to a client device. On Exchange Server 2019 with the Mailbox\nrole installed, it is set to manual startup by default.",
@@ -460,6 +496,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'IMAP4' Windows services are 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "Internet Message Access Protocol version 4 (IMAP4) is an email protocol for sending\nand receiving email between a client and server. Unlike POP3 it can synchronize email\nand folders between the client and server. On Exchange Server 2019 with the Mailbox\nrole installed, it is set to manual startup by default.",
@@ -473,6 +510,7 @@
     {
       "Number": "2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Receive connector’ is set to ‘TLS’ (Manual)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting configures the advertised and accepted authentication mechanisms\nfor the receive connector.\nThe primary function of receive connectors in the front-end transport service is to accept\nanonymous and authenticated Simple Mail Transfer Protocol (SMTP) connections in the\nExchange environment.\nNote: Some available values have dependencies and exclusions:\n• None is not compatible with other values.\n• BasicAuthRequireTLS requires BasicAuth and Tls.\n• ExternalAuthoritative can only be combined with Tls.\n• Tls is required when RequireTLS parameter is $true.\n• ExternalAuthoritative, requires PermissionGroups parameter to be\nExchangeServers.",
@@ -486,6 +524,7 @@
     {
       "Number": "2.4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure ‘Send Exchange Customer Experience reports’ is set to ‘False’ (Automated)",
       "Profile Applicability": "• Level 2 - Mailbox Services Security",
       "Description": "This parameter specifies whether the Exchange server is enrolled in the Windows\nCustomer Experience Improvement Program (CEIP). This is a voluntary program that\ncollects information on users and their computers in order to help Microsoft improve\nfeatures and solve common issues.",
@@ -498,6 +537,7 @@
     {
       "Number": "2.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SMTP automated banner response’ is set to ‘220 SMTP Server Ready’ (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "This policy setting specifies a custom SMTP 220 banner which is displayed to remote\nmessaging servers that connect to the receive connector.",
@@ -511,6 +551,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow simple passwords' is set to 'False' (Automated)",
       "Profile Applicability": "• Level 1 - MDM Services Security",
       "Description": "This policy setting configures the use of strong passwords to unlock mobile devices\nbefore they can connect via ActiveSync to an Exchange server.",
@@ -525,6 +566,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow unmanaged devices' is set to 'False' (Automated)",
       "Profile Applicability": "• Level 1 - MDM Services Security",
       "Description": "This policy setting determines whether Exchange will allow devices that do not accept\nsecurity policy updates from the Exchange server to use ActiveSync.",
@@ -538,6 +580,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enforce password history' is set to '4' or greater (Automated)",
       "Profile Applicability": "• Level 1 - MDM Services Security",
       "Description": "This policy setting configures the device password history.",
@@ -550,6 +593,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum password length' is set to '4' or more (Automated)",
       "Profile Applicability": "• Level 1 - MDM Services Security",
       "Description": "This policy setting is used to specify a minimum password length for the device.",
@@ -563,6 +607,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Number of attempts allowed' is set to '10' (Automated)",
       "Profile Applicability": "• Level 1 - MDM Services Security",
       "Description": "This policy setting is used to restrict the number of failed logon attempts a user can\nmake before an account is locked out.",
@@ -576,6 +621,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Password expiration' is set to '365' or less (Automated)",
       "Profile Applicability": "• Level 1 - MDM Services Security",
       "Description": "This policy setting is used to specify how long before a password expires.",
@@ -589,6 +635,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Refresh interval' is set to '1' (Automated)",
       "Profile Applicability": "• Level 1 - MDM Services Security",
       "Description": "This policy setting specifies how often in hours, that policy settings are refreshed.",
@@ -602,6 +649,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Require alphanumeric password' is set to 'True' (Automated)",
       "Profile Applicability": "• Level 1 - MDM Services Security",
       "Description": "This policy setting ensures passwords meet the basic requirements for strong\npasswords.",
@@ -615,6 +663,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Require encryption on device' is set to 'True' (Automated)",
       "Profile Applicability": "• Level 1 - MDM Services Security",
       "Description": "This policy setting specifies whether encryption is required on the mobile device before\nit is allowed to connect to the Exchange environment.",
@@ -628,6 +677,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Require password' is set to 'True' (Automated)",
       "Profile Applicability": "• Level 1 - MDM Services Security",
       "Description": "This policy setting determines if a password is required for the device.",
@@ -641,6 +691,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Time without user input before password must be re-entered' is set to '15' (Automated)",
       "Profile Applicability": "• Level 1 - MDM Services Security",
       "Description": "This policy setting prompts users for a password after the device has been inactive for a\nspecified period of time.",
@@ -654,6 +705,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Receive connector: Configure protocol logging' is set to 'Verbose' (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security\n• Level 1 - Mailbox Services Security",
       "Description": "A protocol log is a record of the SMTP activity between messaging servers as part of\nmessage delivery. This SMTP activity occurs on Send connectors and Receive\nconnectors that are configured with the transport service on Mailbox servers and Edge\nTransport servers.",
@@ -667,6 +719,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn on administrator audit logging' is set to '<values>' (Automated)",
       "Profile Applicability": "• Level 1 - Mailbox Services Security",
       "Description": "Administrator audit logging is used to provide a log of the settings that are changed by\nadministrators anywhere in the system.\nThis recommendation incorporates the following parameters into one setting:\n• AdminAuditLogEnabled\n• AdminAuditLogCmdlets\n• AdminAuditLogParameters\n• AdminAuditLogExcludedCmdlets\n• AdminAuditLogAgeLimit\n• LogLevel\nNote: Changes to the audit log configuration may take up to 60 minutes to be applied\non computers that have the Exchange Management Shell open at the time a\nconfiguration change is made. For changes to apply immediately, close and reopen the\nExchange Management Shell on each computer.",
@@ -680,6 +733,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn on connectivity logging' is set to 'True' (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security\n• Level 1 - Mailbox Services Security",
       "Description": "A connectivity log is a record of the SMTP connection activity of the outbound message\ndelivery queues to the destination Mailbox server, smart host, or domain. Connectivity\nlogging can be configured with the transport service on Mailbox servers and Edge\nTransport servers.",
@@ -693,6 +747,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Send connector: Configure protocol logging' is set to 'Verbose' (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security\n• Level 1 - Mailbox Services Security",
       "Description": "A protocol log is a record of the SMTP activity between messaging servers as part of\nmessage delivery. This SMTP activity occurs on Send connectors and Receive\nconnectors that are configured with the transport service on Mailbox servers and Edge\nTransport servers.",
@@ -706,6 +761,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Message tracking logging' is set to 'True' (Automated)",
       "Profile Applicability": "• Level 1 - Edge Services Security\n• Level 1 - Mailbox Services Security",
       "Description": "A message tracking log provides a detailed log of all message activity as messages are\ntransferred to and from a computer running Exchange. The message tracking log can\nbe configured with the transport service on Mailbox servers and Edge Transport\nservers.",

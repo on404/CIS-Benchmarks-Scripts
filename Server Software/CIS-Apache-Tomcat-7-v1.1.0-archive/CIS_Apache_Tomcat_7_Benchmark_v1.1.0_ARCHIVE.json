@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Apache Tomcat 7 Benchmark v1.1.0 (archived)",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Remove extraneous files and directories (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "The installation may provide example applications, documentation, and other directories\nwhich may not serve a production use.",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable Unused Connectors (Not Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "The default installation of Tomcat includes connectors with default settings. These are\ntraditionally set up for convenience. It is best to remove these connectors and enable only\nwhat is needed.",
@@ -28,6 +31,7 @@
     {
       "Number": "2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Alter the Advertised server.info String (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "The server.info attribute contains the name of the application service. This value is\npresented to Tomcat clients when clients connect to the tomcat server.",
@@ -41,6 +45,7 @@
     {
       "Number": "2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Alter the Advertised server.number String (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "The server.number attribute represents the specific version of Tomcat that is executing.\nThis value is presented to Tomcat clients when connect.",
@@ -52,6 +57,7 @@
     {
       "Number": "2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Alter the Advertised server.built Date (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "The server.built date represents the date which Tomcat was compiled and packaged. This\nvalue is presented to Tomcat clients when clients connect to the server.",
@@ -63,6 +69,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable X-Powered-By HTTP Header and Rename the Server Value for all Connectors (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "The xpoweredBy setting determines if Apache Tomcat will advertise its presence via the\nXPowered-By HTTP header. It is recommended that this value be set to false. The server\nattribute overrides the default value that is sent down in the HTTP header further masking\nApache Tomcat.",
@@ -75,6 +82,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable client facing Stack Traces (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "When a runtime error occurs during request processing, Apache Tomcat will display\ndebugging information to the requestor. It is recommended that such debug information be\nwithheld from the requestor.",
@@ -87,6 +95,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Turn off TRACE (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The HTTP TRACE verb provides debugging and diagnostics information for a given\nrequest.",
@@ -99,6 +108,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set a nondeterministic Shutdown command value (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Tomcat listens on TCP port 8005 to accept shutdown requests. By connecting to this port\nand sending the SHUTDOWN command, all applications within Tomcat are halted. The\nshutdown port is not exposed to the network as it is bound to the loopback interface. It is\nrecommended that a nondeterministic value be set for the shutdown attribute in\n$CATALINA_HOME/conf/server.xml.",
@@ -111,6 +121,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable the Shutdown port (Not Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "Tomcat listens on TCP port 8005 to accept shutdown requests. By connecting to this port\nand sending the SHUTDOWN command, all applications within Tomcat are halted. The\nshutdown port is not exposed to the network as it is bound to the loopback interface. If this\nfunctionality is not used, it is recommended that the Shutdown port be disabled.",
@@ -123,6 +134,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to $CATALINA_HOME (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "$CATALINA_HOME is the environment variable which holds the path to the root Tomcat\ndirectory. It is important to protect access to this in order to protect the Tomcat binaries\nand libraries from unauthorized modification. It is recommended that the ownership of\n$CATALINA_HOME be tomcat_admin:tomcat. It is also recommended that the permission\non $CATALINA_HOME prevent read, write, and execute for the world (o-rwx) and prevent\nwrite access to the group (g-w).",
@@ -133,6 +145,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to $CATALINA_BASE (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "$CATALINA_BASE is the environment variable that specifies the base directory which most\nrelative paths are resolved. $CATALINA_BASE is usually used when there is multiple\ninstances of Tomcat running. It is important to protect access to this in order to protect the\nTomcat-related binaries and libraries from unauthorized modification. It is recommended\nthat the ownership of $CATALINA_BASE be tomcat_admin:tomcat. It is also recommended\nthat the permission on $CATALINA_BASE prevent read, write, and execute for the world (o-\nrwx) and prevent write access to the group (g-w).",
@@ -143,6 +156,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat configuration directory (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Tomcat $CATALINA_HOME/conf/ directory contains Tomcat configuration files. It is\nrecommended that the ownership of this directory be tomcat_admin:tomcat. It is also\nrecommended that the permissions on this directory prevent read, write, and execute for\nthe world (o-rwx) and prevent write access to the group (g-w).",
@@ -154,6 +168,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat logs directory (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Tomcat $CATALINA_HOME/logs/ directory contains Tomcat logs. It is recommended\nthat the ownership of this directory be tomcat_admin:tomcat. It is also recommended that\nthe permissions on this directory prevent read, write, and execute for the world (o-rwx).",
@@ -165,6 +180,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat temp directory (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Tomcat $CATALINA_HOME/temp/ directory is used by Tomcat to persist temporary\ninformation to disk. It is recommended that the ownership of this directory be\ntomcat_admin:tomcat. It is also recommended that the permissions on this directory\nprevent read, write, and execute for the world (o-rwx).",
@@ -176,6 +192,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat binaries directory (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Tomcat $CATALINA_HOME/bin/ directory contains executes that are part of the\nTomcat run-time. It is recommended that the ownership of this directory be\ntomcat_admin:tomcat. It is also recommended that the permission on this directory\nprevent read, write, and execute for the world (o-rwx) and prevent write access to the\ngroup (g-w).",
@@ -187,6 +204,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat web application directory (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Tomcat $CATALINA_HOME/webapps directory contains web applications that are\ndeployed through Tomcat. It is recommended that the ownership of this directory be\ntomcat_admin:tomcat. It is also recommended that the permission on\n$CATALINA_HOME/webapps prevent read, write, and execute for the world (o-rwx) and\nprevent write access to the group (g-w).",
@@ -198,6 +216,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat catalina.policy (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The catalina.policy file is used to configure security policies for Tomcat. It is recommended\nthat access to this file has the proper permissions to properly protect from unauthorized\nchanges.",
@@ -209,6 +228,7 @@
     {
       "Number": "4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat catalina.properties (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "catalina.properties is a Java properties files that contains settings for Tomcat including\nclass loader information, security package lists, and performance properties. It is\nrecommended that access to this file has the proper permissions to properly protect from\nunauthorized changes.",
@@ -220,6 +240,7 @@
     {
       "Number": "4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat context.xml (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The context.xml file is loaded by all web applications and sets certain configuration options.\nIt is recommended that access to this file has the proper permissions to properly protect\nfrom unauthorized changes.",
@@ -231,6 +252,7 @@
     {
       "Number": "4.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat logging.properties (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "logging.properties is a Tomcat files which specifies the logging configuration. It is\nrecommended that access to this file has the proper permissions to properly protect from\nunauthorized changes.",
@@ -242,6 +264,7 @@
     {
       "Number": "4.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat server.xml (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "server.xml contains Tomcat servlet definitions and configurations. It is recommended that\naccess to this file has the proper permissions to properly protect from unauthorized\nchanges.",
@@ -253,6 +276,7 @@
     {
       "Number": "4.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat tomcat-users.xml (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "tomcat-users.xml contains authentication information for Tomcat applications. It is\nrecommended that access to this file has the proper permissions to properly protect from\nunauthorized changes.",
@@ -264,6 +288,7 @@
     {
       "Number": "4.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to Tomcat web.xml (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "web.xml is a Tomcat configuration file that stores application configuration settings. It is\nrecommended that access to this file has the proper permissions to properly protect from\nunauthorized changes.",
@@ -275,6 +300,7 @@
     {
       "Number": "5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Use secure Realms (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "A realm is a database of usernames and passwords used to identify valid users of web\napplications. Review the Realms configuration to ensure Tomcat is not configured to use\nJDBCRealm, UserDatabaseRealm or JAASRealm. Specifically, Tomcat should not utilize\nMemoryRealm.",
@@ -286,6 +312,7 @@
     {
       "Number": "5.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Use LockOut Realms (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "A LockOut realm wraps around standard realms adding the ability to lock a user out after\nmultiple failed logins.",
@@ -297,6 +324,7 @@
     {
       "Number": "6.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Setup Client-cert Authentication (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "Client-cert authentication requires that each client connecting to the server has a certificate\nused to authenticate. This is generally regarded as strong authentication than a password\nas it requires the client to have the cert and not just know a password.",
@@ -309,6 +337,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSLEnabled is set to True for Sensitive Connectors (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SSLEnabled setting determines if SSL is enabled for a specific Connector. It is\nrecommended that SSL be utilized for any Connector that sends or receives sensitive\ninformation, such as authentication credentials or personal information.",
@@ -321,6 +350,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure scheme is set accurately (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The scheme attribute is used to indicate to callers of request.getScheme() which scheme is\nin use by the Connector. Ensure the scheme attribute is set to http for Connectors operating\nover HTTP. Ensure the scheme attribute is set to https for Connectors operating of HTTPS.",
@@ -333,6 +363,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure secure is set to true only for SSL-enabled Connectors (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The secure attribute is used to convey Connector security status to applications operating\nover the Connector. This is typically achieved by calling request.isSecure(). Ensure the\nsecure attribute is only set to true for Connectors operating with the SSLEnabled attribute\nset to true.",
@@ -345,6 +376,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSL Protocol is set to TLS for Secure Connectors (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The sslProtocol setting determines which protocol Tomcat will use to protect traffic. It is\nrecommended that sslProtocol attribute be set to TLS.",
@@ -357,6 +389,7 @@
     {
       "Number": "7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Application specific logging (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, java.util.logging does not provide the capabilities to configure per-web\napplication settings, only per VM. In order to overcome this limitation Tomcat implements\nJULI as a wrapper for java.util.logging. JULI provides additional configuration functionality\nso you can set each web application with different logging specifications.",
@@ -368,6 +401,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Specify file handler in logging.properties files (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Handlers specify where log messages are sent. Console handlers send log messages to the\nJava console and File handlers specify logging to a file.",
@@ -380,6 +414,7 @@
     {
       "Number": "7.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure className is set correctly in context.xml (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure the className attribute is set to AccessLogValve. The className attribute\ndetermines the access log valve to be used for logging.",
@@ -392,6 +427,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure directory in context.xml is a secure location (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The directory attribute tells Tomcat where to store logs. It is recommended that the\nlocation pointed to by the directory attribute be secured.",
@@ -403,6 +439,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure pattern in context.xml is correct (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The pattern setting informs Tomcat what information should be logged. At a minimum,\nenough information to uniquely identify a request, what was requested, where the\nrequested originated from, and when the request occurred should be logged. The following\nwill log the request date and time (%t), the requested URL (%U), the remote IP address\n(%a), the local IP address (%A), the request method (%m), the local port (%p), query\nstring, if present, (%q), and the HTTP status code of the response (%s).\npattern=\"%t %U %a %A %m %p %q %s”",
@@ -415,6 +452,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure directory in logging.properties is a secure location (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The directory attribute tells Tomcat where to store logs. The directory value should be a\nsecure location with restricted access.",
@@ -426,6 +464,7 @@
     {
       "Number": "7.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure log file size limit (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, the logging.properties file will have no defined limit for the log file size. This is a\npotential denial of service attack as it would be possible to fill a drive or partition\ncontaining the log files.",
@@ -437,6 +476,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict runtime access to sensitive packages (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "package.access grants or revokes access to listed packages during runtime. It is\nrecommended that application access to certain packages be restricted.",
@@ -448,6 +488,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Starting Tomcat with Security Manager (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure application to run in a sandbox using the Security Manager. The Security\nManager restricts what classes Tomcat can access thus protecting your server from\nmistakes, Trojans, and malicious code.",
@@ -460,6 +501,7 @@
     {
       "Number": "9.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disabling auto deployment of applications (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "Tomcat allows auto deployment of applications while Tomcat is running. It is\nrecommended that this capability be disabled.",
@@ -472,6 +514,7 @@
     {
       "Number": "9.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable deploy on startup of applications (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "Tomcat allows auto deployment of applications. It is recommended that this capability be\ndisabled.",
@@ -484,6 +527,7 @@
     {
       "Number": "10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Web content directory is on a separate partition from the Tomcat system files (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Store web content on a separate partition from Tomcat system files.",
@@ -495,6 +539,7 @@
     {
       "Number": "10.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Restrict access to the web administration (Not Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "Limit access to the web administration application to only those with a required needed.",
@@ -507,6 +552,7 @@
     {
       "Number": "10.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Restrict manager application (Not Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "Limit access to the manager application to only those with a required needed.",
@@ -519,6 +565,7 @@
     {
       "Number": "10.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Force SSL when accessing the manager application (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use the transport-guarantee attribute to ensure SSL protection when accessing the\nmanager application.",
@@ -531,6 +578,7 @@
     {
       "Number": "10.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Rename the manager application (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "The manager application allows administrators to manage Tomcat remotely via a web\ninterface. The manager application should be renamed to make it harder for attackers or\nautomated scripts to locate.",
@@ -543,6 +591,7 @@
     {
       "Number": "10.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable strict servlet Compliance (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The STRICT_SERVLET_COMPLIANCE influences Tomcat’s behavior in several subtle ways.\nSee the References below for the complete list. It is recommended that\nSTRICT_SERVLET_COMPLIANCE be set to true.",
@@ -555,6 +604,7 @@
     {
       "Number": "10.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Turn off session facade recycling (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The RECYCLE_FACADES can specify if a new façade will be created for each request. If a\nnew façade is not created there is a potential for information leakage from other sessions.",
@@ -568,6 +618,7 @@
     {
       "Number": "10.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Do not allow additional path delimiters (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "Being able to specify different path-delimiters on Tomcat creates the possibility that an\nattacker can access applications that were previously blocked a proxy like mod_proxy",
@@ -580,6 +631,7 @@
     {
       "Number": "10.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Do not allow custom header status messages (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "Being able to specify custom status messages opens up the possibility for additional\nheaders to be injected. If custom header status messages are required, make sure it is only\nin US-ASCII and does not include any user-supplied data.",
@@ -592,6 +644,7 @@
     {
       "Number": "10.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure connectionTimeout (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "The connectionTimeout setting allows Tomcat to close idle sockets after a specific amount\nof time to save system resources.",
@@ -604,6 +657,7 @@
     {
       "Number": "10.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure maxHttpHeaderSize (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "The maxHttpHeaderSize limits the size of the request and response headers defined in\nbytes. If not specified, the default is 8192 bytes.",
@@ -616,6 +670,7 @@
     {
       "Number": "10.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Force SSL for all applications (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "Use the transport-guarantee attribute to ensure SSL protection when accessing all\napplications. This can be overridden to be disabled on a per application basis in the\napplication configuration.",
@@ -628,6 +683,7 @@
     {
       "Number": "10.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do not allow symbolic linking (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Symbolic links allows one application to include the libraries from another. This allows for\nre-use of code but also allows for potential security issues when applications include\nlibraries from other applications they should not have access to.",
@@ -640,6 +696,7 @@
     {
       "Number": "10.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do not run applications as privileged (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Setting the privileged attribute for an application changes the class loader to the Server\nclass loader instead of the Shared class loader.",
@@ -652,6 +709,7 @@
     {
       "Number": "10.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do not allow cross context requests (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Setting crossContext to true allows for an application to call ServletConext.getContext to\nreturn a dispatcher for another application.",
@@ -664,6 +722,7 @@
     {
       "Number": "10.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Do not resolve hosts on logging valves (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "Setting enableLookups to true on Connector requires a DNS look-up before logging the\ninformation. This adds additional resources when logging.",
@@ -676,6 +735,7 @@
     {
       "Number": "10.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable memory leak listener (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The JRE Memory Leak Prevention Listener provides work-arounds for known places where\nthe Java Runtime environment uses the context class loader to load a singleton as this will\ncause a memory leak if a web application class loader happens to be the context class\nloader at the time. The work-around is to initialise these singletons when this listener\nstarts as Tomcat's common class loader is the context class loader at that time. It also\nprovides work-arounds for known issues that can result in locked JAR files.",
@@ -688,6 +748,7 @@
     {
       "Number": "10.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Setting Security Lifecycle Listener (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Security Lifecycle Listener performs a number of security checks when Tomcat starts\nand prevents Tomcat from starting if they fail.",
@@ -700,6 +761,7 @@
     {
       "Number": "10.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "use the logEffectiveWebXml and metadata-complete settings for deploying applications in production (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Both Fragments and annotations give rise to security concerns. web.xml contains a\nmetadata-complete attribute in the web-app element whose binary value defines whether\nother sources of metadata should be considered when deploying this web application, this\nincludes annotations on class files (@WebServlet, but also @WebListener, @WebFilter, …),\nweb-fragment.xml as well as classes located in WEB-INF/classes. In addition, Tomcat 7\ncould allow you to log the effective web.xml, when an application starts, and the effective\nweb.xml is the result of taking the main web.xml for your application merging in all the\nfragments applying all the annotations. By logging that you are able to review it, and see if\nthat is in fact what you actually want.",

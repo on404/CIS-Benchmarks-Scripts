@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Forescout Network Access Control STIG Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "FORE-NC-000010 Forescout must enforce approved access by employing admissions assessment filters that include, at a minimum, device attributes such as type, IP address, resource group, and/or mission conditions as ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "Forescout must enforce approved access by employing admissions assessment filters\nthat include, at a minimum, device attributes such as type, IP address, resource group,\nand/or mission conditions as defined in Forescout System Security Plan (SSP). This is\nrequired for compliance with C2C Step 4.\nGROUP ID: V-233309\nRULE ID: SV-233309r811367",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "FORE-NC-000020 Endpoint policy assessment must proceed after the endpoint attempting access has been identified using an approved identification method such as IP address (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "Endpoint policy assessment must proceed after the endpoint attempting access has\nbeen identified using an approved identification method such as IP address. This is\nrequired for compliance with C2C Step 2.\nGROUP ID: V-233310\nRULE ID: SV-233310r811369",
@@ -27,6 +30,7 @@
     {
       "Number": "1.3",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "FORE-NC-000030 For endpoints that require automated remediation, Forescout must be configured to logically separate endpoints from the trusted network traffic during remediation (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "For endpoints that require automated remediation, Forescout must be configured to\nlogically separate endpoints from the trusted network traffic during remediation. This is\nrequired for compliance with C2C Step 4.\nGROUP ID: V-233311\nRULE ID: SV-233311r1018659",
@@ -38,6 +42,7 @@
     {
       "Number": "1.4",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "FORE-NC-000040 If a device requesting access fails Forescout policy assessment, Forescout must communicate with other components and the switch to either terminate the session or isolate the device from the trusted ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "If a device requesting access fails Forescout policy assessment, Forescout must\ncommunicate with other components and the switch to either terminate the session or\nisolate the device from the trusted network for remediation. This is required for\ncompliance with C2C Step 3.\nGROUP ID: V-233312\nRULE ID: SV-233312r1113801",
@@ -49,6 +54,7 @@
     {
       "Number": "1.5",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000050 Forescout must be configured to notify the user before proceeding with remediation of the user's endpoint device when automated remediation is used. This is required for compliance with C2C Step 3. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must be configured to notify the user before proceeding with remediation of\nthe user's endpoint device when automated remediation is used. This is required for\ncompliance with C2C Step 3.\nGROUP ID: V-233313\nRULE ID: SV-233313r1113802",
@@ -60,6 +66,7 @@
     {
       "Number": "1.6",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "FORE-NC-000060 Forescout must be configured so that all client machines are assessed by Forescout with exceptions that are allowed to bypass Forescout based on account or account type, as approved by the ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "Forescout must be configured so that all client machines are assessed by Forescout\nwith exceptions that are allowed to bypass Forescout based on account or account\ntype, as approved by the information system security manager (ISSM) and documented\nin the System Security Plan (SSP). This is required for compliance with C2C Step 1.\nGROUP ID: V-233314\nRULE ID: SV-233314r919219",
@@ -71,6 +78,7 @@
     {
       "Number": "1.7",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000090 When devices fail the policy assessment, Forescout must create a record with sufficient detail suitable for forwarding to a remediation server for automated remediation or sending to the user for ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "When devices fail the policy assessment, Forescout must create a record with sufficient\ndetail suitable for forwarding to a remediation server for automated remediation or\nsending to the user for manual remediation. This is required for compliance with C2C\nStep 3.\nGROUP ID: V-233317\nRULE ID: SV-233317r811383",
@@ -82,6 +90,7 @@
     {
       "Number": "1.8",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "FORE-NC-000100 Forescout must place client machines on a blacklist or terminate network communications on devices when critical security issues are found that put the network at risk (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "Forescout must place client machines on a blacklist or terminate network\ncommunications on devices when critical security issues are found that put the network\nat risk. This is required for compliance with C2C Step 4.\nGROUP ID: V-233318\nRULE ID: SV-233318r811385",
@@ -93,6 +102,7 @@
     {
       "Number": "1.9",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000110 Forescout must be configured so client machines do not communicate with other network devices in the DMZ or subnet except as needed to perform an access client assessment or to identify themselves (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must be configured so client machines do not communicate with other\nnetwork devices in the DMZ or subnet except as needed to perform an access client\nassessment or to identify themselves. This is required for compliance with C2C Step 2.\nGROUP ID: V-233319\nRULE ID: SV-233319r1111892",
@@ -104,6 +114,7 @@
     {
       "Number": "1.10",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000120 Forescout must enforce the revocation of endpoint access authorizations when devices are removed from an authorization group. This is required for compliance with C2C Step 4. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must enforce the revocation of endpoint access authorizations when devices\nare removed from an authorization group. This is required for compliance with C2C Step\n4.\nGROUP ID: V-233320\nRULE ID: SV-233320r1001246",
@@ -115,6 +126,7 @@
     {
       "Number": "1.11",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000130 Forescout must enforce the revocation of endpoint access authorizations at the next compliance assessment interval based on changes to the compliance assessment security policy (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must enforce the revocation of endpoint access authorizations at the next\ncompliance assessment interval based on changes to the compliance assessment\nsecurity policy. This is required for compliance with C2C Step 4.\nGROUP ID: V-233321\nRULE ID: SV-233321r1001247",
@@ -126,6 +138,7 @@
     {
       "Number": "1.12",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000140 Forescout must deny or restrict access for endpoints that fail critical endpoint security checks. This is required for compliance with C2C Step 4. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must deny or restrict access for endpoints that fail critical endpoint security\nchecks. This is required for compliance with C2C Step 4.\nGROUP ID: V-233322\nRULE ID: SV-233322r1001248",
@@ -137,6 +150,7 @@
     {
       "Number": "1.13",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000160 Forescout must off-load log records onto a different system. This is required for compliance with C2C Step 1. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must off-load log records onto a different system. This is required for\ncompliance with C2C Step 1.\nGROUP ID: V-233324\nRULE ID: SV-233324r1113796",
@@ -148,6 +162,7 @@
     {
       "Number": "1.14",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000170 Forescout must generate a critical alert to be sent to the Information System Security Officer (ISSO) and Systems Administrator (SA) (at a minimum) in the event of an audit processing failure (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must generate a critical alert to be sent to the Information System Security\nOfficer (ISSO) and Systems Administrator (SA) (at a minimum) in the event of an audit\nprocessing failure. This is required for compliance with C2C Step 1.\nGROUP ID: V-233325\nRULE ID: SV-233325r1113798",
@@ -159,6 +174,7 @@
     {
       "Number": "1.15",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000180 Forescout must authenticate all endpoint devices before establishing a connection and proceeding with posture assessment. This is required for compliance with C2C Step 4. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must authenticate all endpoint devices before establishing a connection and\nproceeding with posture assessment. This is required for compliance with C2C Step 4.\nGROUP ID: V-233326\nRULE ID: SV-233326r856512",
@@ -170,6 +186,7 @@
     {
       "Number": "1.16",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000190 Forescout must be configured to apply dynamic ACLs that restrict the use of ports when non-entity endpoints are connected using MAC Authentication Bypass (MAB) (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must be configured to apply dynamic ACLs that restrict the use of ports when\nnon-entity endpoints are connected using MAC Authentication Bypass (MAB). This is\nrequired for compliance with C2C Step 4.\nGROUP ID: V-233327\nRULE ID: SV-233327r1113800",
@@ -181,6 +198,7 @@
     {
       "Number": "1.17",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000210 Forescout must reveal error messages only to the Information System Security Officer (ISSO), Information System Security Manager (ISSM), and System Administrator (SA) (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must reveal error messages only to the Information System Security Officer\n(ISSO), Information System Security Manager (ISSM), and System Administrator (SA).\nThis is required for compliance with C2C Step 1.\nGROUP ID: V-233328\nRULE ID: SV-233328r811406",
@@ -192,6 +210,7 @@
     {
       "Number": "1.18",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000230 Forescout must configure TCP for the syslog protocol to allow for detection by the central event server if communications is lost. This is required for compliance with C2C Step 1. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must configure TCP for the syslog protocol to allow for detection by the\ncentral event server if communications is lost. This is required for compliance with C2C\nStep 1.\nGROUP ID: V-233329\nRULE ID: SV-233329r811408",
@@ -203,6 +222,7 @@
     {
       "Number": "1.19",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000240 Forescout switch module must only allow a maximum of one registered MAC address per access port. This is required for compliance with C2C Step 4. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout switch module must only allow a maximum of one registered MAC address\nper access port. This is required for compliance with C2C Step 4.\nGROUP ID: V-233330\nRULE ID: SV-233330r1113804",
@@ -214,6 +234,7 @@
     {
       "Number": "1.20",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000260 For TLS connections, Forescout must automatically terminate the session when a client certificate is requested and the client does not have a suitable certificate (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "For TLS connections, Forescout must automatically terminate the session when a client\ncertificate is requested and the client does not have a suitable certificate. This is\nrequired for compliance with C2C Step 1.\nGROUP ID: V-233331\nRULE ID: SV-233331r856515",
@@ -225,6 +246,7 @@
     {
       "Number": "1.21",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000270 Forescout must use TLS 1.2, at a minimum, to protect the confidentiality of information passed between the endpoint agent and Forescout for the purposes of client posture assessment (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must use TLS 1.2, at a minimum, to protect the confidentiality of information\npassed between the endpoint agent and Forescout for the purposes of client posture\nassessment. This is required for compliance with C2C Step 1.\nGROUP ID: V-233332\nRULE ID: SV-233332r811414",
@@ -236,6 +258,7 @@
     {
       "Number": "1.22",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000290 Communications between Forescout endpoint agent and the switch must transmit access authorization information via a protected path using a cryptographic mechanism (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Communications between Forescout endpoint agent and the switch must transmit\naccess authorization information via a protected path using a cryptographic mechanism.\nThis is required for compliance with C2C Step 1.\nGROUP ID: V-233334\nRULE ID: SV-233334r1001245",
@@ -247,6 +270,7 @@
     {
       "Number": "1.23",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000440 Forescout must perform continuous detection and tracking of endpoint devices attached to the network. This is required for compliance with C2C Step 1. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must perform continuous detection and tracking of endpoint devices attached\nto the network. This is required for compliance with C2C Step 1.\nGROUP ID: V-233337\nRULE ID: SV-233337r811425",
@@ -258,6 +282,7 @@
     {
       "Number": "1.24",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000450 Forescout must deny network connection for endpoints that cannot be authenticated using an approved method. This is required for compliance with C2C Step 4. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must deny network connection for endpoints that cannot be authenticated\nusing an approved method. This is required for compliance with C2C Step 4.\nGROUP ID: V-233338\nRULE ID: SV-233338r811427",
@@ -269,6 +294,7 @@
     {
       "Number": "1.25",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "FORE-NC-000460 Forescout must use a bidirectional authentication mechanism configured with a FIPS-validated Advanced Encryption Standard (AES) cipher block algorithm to authenticate with the endpoint device (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Forescout must use a bidirectional authentication mechanism configured with a FIPS-\nvalidated Advanced Encryption Standard (AES) cipher block algorithm to authenticate\nwith the endpoint device. This is required for compliance with C2C Step 1.\nGROUP ID: V-233339\nRULE ID: SV-233339r971529",
@@ -280,6 +306,7 @@
     {
       "Number": "1.26",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "FORE-NC-000470 When connecting with endpoints, Forescout must be configured to use FIPS 140-2/3 validated algorithms for encryption processes and communications. This is required for compliance with C2C Step 1. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "When connecting with endpoints, Forescout must be configured to use FIPS 140-2/3\nvalidated algorithms for encryption processes and communications. This is required for\ncompliance with C2C Step 1.\nGROUP ID: V-233340\nRULE ID: SV-233340r1018668",

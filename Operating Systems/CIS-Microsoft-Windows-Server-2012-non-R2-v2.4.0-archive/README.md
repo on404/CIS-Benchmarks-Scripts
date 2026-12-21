@@ -6,8 +6,8 @@ Working files for the CIS Microsoft Windows Server 2012 (non-R2) Benchmark v2.4.
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_Windows_Server_2012_(non-R2)_Benchmark_v2.4.0_ARCHIVE.xlsx` | All 354 recommendations with their audit and remediation details |
-| `CIS_Microsoft_Windows_Server_2012_(non-R2)_Benchmark_v2.4.0_ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_Microsoft_Windows_Server_2012_non-R2_Benchmark_v2.4.0_ARCHIVE.xlsx` | All 354 recommendations with their audit and remediation details |
+| `CIS_Microsoft_Windows_Server_2012_non-R2_Benchmark_v2.4.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

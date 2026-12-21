@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Dynamics 365 Power Platform Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'User access to environments is controlled with Security Groups' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "If the organization has multiple Microsoft Dataverse environments, security groups can\nbe used to control which licensed users can be a member of a particular environment.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'User sessions are terminated upon time limit exceeded and user logoff' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Dynamics 365 platform can be configured with a user session expiration time and\ninactivity timeout.\nThe recommended state for this setting is: 120 minutes.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Administrative accounts are separate, unassigned, and cloud-only' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Administrative accounts are special privileged accounts that could have varying levels\nof access to data, users, and settings.\nEach system administrator should utilize two (2) separate accounts, an administrator\naccount to perform administrative tasks and a separate account for daily activities such\nas checking email. Users should only sign in with system administrator account to\nperform administrative tasks in the environment.",
@@ -45,6 +49,7 @@
     {
       "Number": "1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Multifactor authentication for all users' is 'Enabled' (Manual)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Enable multifactor authentication (MFA) for all users in the Microsoft 365 tenant. MFA is\nan authentication method which requires the user to provide two (or more) pieces of\ninformation to gain access to the system or application.\nThere are several options for MFA within the Microsoft 365 tenant.\n• Authentication code received via text message to a registered mobile phone\nnumber.\n• Mobile authentication application like Microsoft Authenticator.",
@@ -58,6 +63,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Creation of new trial, production, and sandbox environments' is restricted to 'Administrators' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "An environment is a space to store, manage, and share organizational data, apps, and\nflows. It also serves as a container to separate apps that may have different roles,\nsecurity requirements, or target audiences. Power Apps automatically creates a single\ndefault environment for each tenant, which is shared by all users in that tenant.\nFor managing environments centrally and to prevent environment sprawl, it is\nsuggested to limit the ability of environment creation to specific users.",
@@ -71,6 +77,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Security roles provide access to the minimum amount of business data required' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Users should only have access to data that they really require access to. Make use of\nthe predefined security roles whenever possible and assure the minimum privileges\nrequired for the roles and for the users to perform their activities.",
@@ -83,6 +90,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set blocked file extensions' is configured to match the enterprise block list (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting prevents the upload or download of certain attachment types that are\nconsidered dangerous.",
@@ -96,6 +104,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Access to the environment is restricted by location' (Manual)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Location condition in Azure AD Conditional Access, controls access to cloud apps\nbased on the network location of a user. The location condition is commonly used to\nblock access from countries/regions where organizations know traffic should not come\nfrom.\nRestrict access to users by location to reduce unauthorized access.",
@@ -109,6 +118,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Cross-tenant isolation is enabled for Power Platform Apps and Flows' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Microsoft Power Platform has a rich ecosystem of connectors based on Azure Active\nDirectory (Azure AD) that allow authorized Azure AD users to build compelling apps and\nflows establishing connections to the business data available through these data stores.\nTenant isolation makes it easy for administrators to ensure that these connectors can\nbe harnessed in a safe and secure way within the tenant while minimizing the risk of\ndata exfiltration outside the tenant. Tenant isolation allows admins to effectively govern\nthe movement of tenant data from Azure AD authorized data sources to and from their\ntenant.\nWith tenant isolation On, all tenants are restricted. Inbound (connections to the tenant\nfrom external tenants) and outbound (connections from the tenant to external tenants)\ncross-tenant connections are blocked by Power Platform even if the user presents valid\ncredentials to the Azure AD-secured data source. Rules can be used to add exceptions.\nNote: Power Platform tenant isolation is different from Azure AD-wide tenant restriction.\nIt doesn't impact Azure AD-based access outside of Power Platform. Power Platform\ntenant isolation only works for connectors using Azure AD-based authentication such as\nOffice 365 Outlook or SharePoint.",
@@ -122,6 +132,7 @@
     {
       "Number": "3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Environments with Critical Data are Encrypted with Customer Managed Keys' (Manual)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "All environments of Microsoft Dataverse use SQL Server Transparent Data Encryption\n(TDE) to perform real-time encryption of data when written to disk, also known as\nencryption at rest.\nBy default, Microsoft stores and manages the database encryption key for\nenvironments. The manage keys feature in the Microsoft Power Platform admin center\ngives administrators the ability to self-manage the database encryption key that is\nassociated with the Dataverse tenant.\nEnable sensitive data encryption at rest using Customer Managed Keys rather than\nMicrosoft Managed keys.\nNote: This feature is only available in tenants with 1,000 or more users. An exception to\nthis recommendation will be needed for those tenants that have under 1,000 users.",
@@ -134,6 +145,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Extract customer data privileges from Microsoft Dynamics 365 is controlled' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensure that privileges related to customer data extraction are well tailored for the\nbusiness needs considering the minimum privileges required.",
@@ -146,6 +158,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Dynamics 365 restricts incoming email actions for public queue mailboxes' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Microsoft Dynamics 365 can be used in Outlook to track email messages, contacts,\ntasks, and appointments. When an email message, contact, task, or appointment record\nis tracked, a copy of that record is saved as an activity in Dynamics 365 for Customer\nEngagement and synchronized with the Outlook record.\nThis can be viewed and edited in Dynamics 365 for Outlook or Customer Engagement.\nIf Outlook is synced to a mobile device, the mobile device will also have access to these\nrecords.\nOptions to automatically track email messages:\nEmail messages from Dynamics 365 apps Leads, Contacts, and\nAccounts: Tracks email messages only if they originate from someone with a\nDynamics 365 for Customer Engagement lead, contact, or account record.\nThe recommended state for this setting is: Email messages from Dynamics 365\napps Leads, Contacts, and Accounts",
@@ -159,6 +172,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DLP policies are enabled and restrict the connectors usage' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Power Platform data loss prevention policies (DLP) act as guardrails to help prevent\nusers from unintentionally exposing organizational data. These data loss prevention\npolicies enforce rules for which connectors can be used together in apps and flows. The\npolicies can be scoped to one environment, many environments, or tenant-wide",
@@ -172,6 +186,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'System Administrator security role changes are reviewed periodically' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Security roles define how different users access different types of records. To control\naccess to data, security roles can be modified to create new security roles or change\nwhich security roles are assigned to each user. Each user can have multiple security\nroles and are cumulative meaning having more than one security role gives a user\nevery privilege available in every role.",
@@ -185,6 +200,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Environment Activity logging is Enabled' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Activity logging track changes to organizational data and maintain a log of those\nchanges.",
@@ -198,6 +214,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'App creation notification is enabled in the environment' (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "App creation alerting can be used to inform admins and stakeholders about specific\nevents, or provide a summary of activity in the environment.",

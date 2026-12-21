@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS SingleStore 8 Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Perform a binary signature check on the SingleStore packages (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The first step in deploying your cluster is to download and install the SingleStore Tools\non one of the hosts in your cluster. This host will be designated as the main deployment\nhost for deploying SingleStore across your other hosts and setting up your cluster.\nThese tools perform all major cluster operations including downloading the latest\nversion of SingleStore onto your hosts, assigning and configuring nodes in your cluster,\nand other management operations.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the appropriate SingleStore software version/patches are installed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SingleStore installation version, along with the patch level, should be the most\nrecent that is compatible with the organization's operational needs. Regularly review the\nlatest release notes, maintenance release changelogs\n(https://support.singlestore.com/hc/en-us/sections/360011370892-\nANNOUNCEMENTS), and security bulletins\n(https://www.singlestore.com/security/bulletins/) to keep up with the latest security\nupdates.",
@@ -29,6 +32,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure secure root password (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "When SingleStore is installed, the root user is created on each SingleStore node. You\nare required to set a password when running sdb-admin create-node, but this can be\nset to a blank password for testing purposes. As a best practice, you should set a\nsecure password for the root user.",
@@ -41,6 +45,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure user authentication (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure user authentication according to your organization’s needs and technology.\nSingleStore supports multiple authentication methods.\n• Password\n• JWT\n• Kerberos\n• Connection links\n• PAM\n• PAM-based authentication using Active Directory\n• SAML 2.0\nFor specific instructions on each type of configuration, please refer to the referenced\nlinks to our documentation.",
@@ -53,6 +58,7 @@
     {
       "Number": "2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Generate TLS Certificates for SingleStore node authentication (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "To enable SingleStore node authentication over TLS you must generate certificates and\nkeys (or use existing ones, but sharing keys across different services is not\nrecommended in general).",
@@ -65,6 +71,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure secure client and intra-cluster connections (Automated) (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "This section describes how to enable secure connections between clients and the\nSingleStore cluster, as well as between nodes within the SingleStore cluster. This\nrequires configuring the ssl_cert, ssl_key, and ssl_ca settings on all SingleStore\nnodes.",
@@ -77,6 +84,7 @@
     {
       "Number": "2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable Wire Encryption and Kerberos on HDFS Pipelines (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "If using SingleStoreDB with HDFS (Hadoop Distributed File System) pipelines, enable\nadvanced HDFS pipeline features that leverage Kerberos authentication and wire\nencryption.",
@@ -89,6 +97,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure least privilege for database accounts (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "SingleStore provides a set of recommended roles to be used as a starting point for its\nRBAC functionality.\nThe Database Administrator role is responsible for creating and removing databases\nand has the ability to restore backups. It cannot execute backups, nor can it read any of\nthe data within the database.\nThe Cluster Administrator role has a minimal set of privileges required to run a\nSingleStore cluster.",
@@ -101,6 +110,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that role-based access control is enabled and configured appropriately (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Role-based access control (RBAC) is a method of regulating access to resources based\non the roles of individual users within an enterprise. A user is granted one or more roles\nthat determine the user’s access to database resources and operations. Outside of role\nassignments, the user has no access to the system. SingleStore can use RBAC to\ngovern access to SingleStore systems. The Compliance Officer role must be configured\nto manage role and schema authorizations, and the Security Officer role must be\nconfigured to manage users and groups.",
@@ -113,6 +123,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SingleStore is run using a non-privileged, dedicated service account (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SingleStore service should not be run using a privileged account such as 'root'\nbecause this unnecessarily exposes the operating system to high risk.",
@@ -125,6 +136,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that each role for each SingleStore database is needed and grants only the necessary privileges (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Reviewing all roles periodically and eliminating unneeded roles as well as unneeded\nprivileges from necessary roles helps minimize the privileges that each user has.",
@@ -136,6 +148,7 @@
     {
       "Number": "3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Review Superuser/Admin Roles (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Roles provide several advantages that make it easier to manage privileges in a\ndatabase system. Security administrators can control access to their databases in a\nway that mirrors the structure of their organizations (they can create roles in the\ndatabase that map directly to the job functions in their organizations). The assignment\nof privileges is simplified. Instead of granting the same set of privileges to each\nindividual user in a particular job function, the administrator can grant this set of\nprivileges to a role representing that job function and then grant that role to each user in\nthat job function.",
@@ -148,6 +161,7 @@
     {
       "Number": "3.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Delete Unnecessary Default Users (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "If upgrading from SingleStoreDB 5.8 or earlier to 6.0 and then gradually to 8.1, 8.5, or\n8.7, drop unnecessary default users.",
@@ -160,6 +174,7 @@
     {
       "Number": "3.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Synchronize Permissions Across Your Cluster (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable permissions synchronization across the cluster to keep non-root user accounts,\nroles, and groups in check automatically and to avoid potential divergent configurations\nthat may create security gaps.",
@@ -172,6 +187,7 @@
     {
       "Number": "3.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Implement Row-Level Security (RLS) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "For sensitive workloads or data you would like to see restricted to certain users or roles\nbased on a need-to-know basis, it is recommended to enable RLS (Row-Level\nSecurity). It’s possible to create tables with RLS enabled or alter existing tables to\nincorporate RLS.\nRLS works for read-only, you cannot restrict write access on a table using this\nconfiguration. RLS restricts the results of a query returned for each user based on their\npermissions but does not guarantee security against side-channel attacks. For example,\na malicious user with access to an RLS view may connive another user with a different\nset of permissions on a table to extract information. A carefully designed query can\ntrigger exceptions on non-permitted data, timing dependence, EXPLAIN command\noptions, etc. For example, using a query with \"1/(total_value - 200000)\" on a\nTenders table may result in a “divide by zero” error, thereby indicating there is at\nleast one tender with this value.",
@@ -184,6 +200,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure legacy TLS protocols are disabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Only modern TLS protocols should be enabled in SingleStore for all client connections\nand upstream connections. Removing legacy TLS and SSL protocols (SSL 3.0, TLS 1.0\nand 1.1), and enabling emerging and stable TLS protocols (TLS 1.2, and TLS 1.3),\nensures users are able to take advantage of strong security capabilities and protects\nthem from insecure legacy protocols.",
@@ -196,6 +213,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Encryption of Data in Transit TLS (Transport Encryption) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use TLS to protect all incoming and outgoing connections between the SingleStore\nserver and client connections. TLS ensures that SingleStore traffic is only readable by\nthe intended client.",
@@ -208,6 +226,7 @@
     {
       "Number": "4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Federal Information Processing Standard (FIPS) is enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Federal Information Processing Standards (FIPS) developed by the National\nInstitute of Standards and Technology (NIST) is a set of standards relating to the\nsecurity of data and other information technology resources. These standards help\nprotect the confidentiality, integrity and authenticity of information. The FIPS protocol\nestablishes security standards to protect against unauthorized access to data via\ncyberattacks and other threats.",
@@ -220,6 +239,7 @@
     {
       "Number": "4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Encryption of Data at Rest (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Encryption of data at rest must be enabled to ensure compliance with security and\nprivacy standards including HIPAA, PCI-DSS, and FERPA.\nEncryption at rest, when used in conjunction with transport encryption and good security\npolicies that protect relevant accounts, passwords, and encryption keys.",
@@ -232,6 +252,7 @@
     {
       "Number": "4.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure Encryption Mode (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "You can use the aes_default_encryption_mode variable to control the supported key\nsize. It takes a value in aes-keylen-mode format, where keylen is the key length in\nbits and mode is the encryption mode. The value is not case-sensitive. Permitted\nkeylen values are 128 and 256. Permitted mode values are ECB, GCM, and CBC.",
@@ -244,6 +265,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that system activity is audited (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "SingleStore logs all database activities and writes the generated logs to an external\nlocation. SingleStore provides multiple logging levels, and each level provides limited or\nexhaustive information about user actions and database responses.",
@@ -256,6 +278,7 @@
     {
       "Number": "5.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that audit filters are configured properly (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "SingleStore supports auditing of various operations.\nThere are 11 logging levels that can be specified by the auditlog_level variable in a\nnode’s memsql.cnf file. These levels can be organized into three categories, each with\nincreasing verbosity:\n• Logging is disabled:\no OFF\n• Log only valid statements and queries:\no LOGINS-ONLY\no ADMIN-ONLY\no WRITES-ONLY\no ALL-QUERIES\no ALL-QUERIES-PLAINTEXT\no ALL-RESULTS\n• Log valid and invalid statements and queries:\no ADMIN-ONLY-INCLUDING-PARSE-FAILS\no WRITES-ONLY-INCLUDING-PARSE-FAILS\no ALL-QUERIES-INCLUDING-PARSE-FAILS\no ALL-QUERIES-PLAINTEXT-INCLUDING-PARSE-FAILS\no ALL-RESULTS-INCLUDING-PARSE-FAILS",
@@ -268,6 +291,7 @@
     {
       "Number": "5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that log entries are preserved (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "SingleStore allows a log retention period to be configured. Configuring a retention\nperiod will enable purging of audit log records.",
@@ -280,6 +304,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SingleStore uses a non-default port (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Changing the default port used by SingleStore makes it harder for attackers to find the\ndatabase and target it.",
@@ -293,6 +318,7 @@
     {
       "Number": "6.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that operating system resource limits are set for SingleStore (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Most Linux operating systems provide ways to control the usage of system resources\nsuch as threads, files and network at an individual user or process level.",
@@ -305,6 +331,7 @@
     {
       "Number": "6.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure Host-Based Security (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Restrict network access to where SingleStoreDB will be/is installed via firewall or\nnetwork policies (e.g. if using Amazon EC2 for running the cluster, security groups can\nbe configured to allow inbound network access only from allowed IP address ranges).\nYou can also set the bind-address variable to restrict the range of IP addresses which\nare allowed to connect to SingleStore. For example, if you set it to 127.0.0.1, you will\nonly be able to connect to SingleStore locally. See bind_address in the referenced\ndocumentation for Non-Sync Variables List.",
@@ -317,6 +344,7 @@
     {
       "Number": "6.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable the Data API (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "SingleStore provides the Data API to execute SQL statements against your database\nover an HTTP connection. The Data API can be used to integrate SingleStore with\nserverless architecture, develop custom applications, and build seamless integrations\nwith applications.",
@@ -329,6 +357,7 @@
     {
       "Number": "6.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable Code Engine (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Code Engine feature in SingleStore supports creating functions (UDFs and TVFs)\nusing code compiled to WebAssembly (Wasm). The Code Engine uses the wasmtime\nruntime to compile and run WebAssembly code.",
@@ -341,6 +370,7 @@
     {
       "Number": "6.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure Dedicated Admin Connections (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "To log in to a dedicated admin connection, you should first log in to the machine where\nthe master aggregator is running. If a master aggregator is not running, then log into a\nchild aggregator.",
@@ -353,6 +383,7 @@
     {
       "Number": "6.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure hiding license-related variables (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Hides license-related variables from SHOW commands. This variable can sync to all\nnodes, including aggregator and leaf nodes.",
@@ -365,6 +396,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure appropriate key file permissions are set (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "In the Shared Cluster, the certificate or keyfile is utilized for authentication.\nImplementing proper file permissions on the certificate or keyfile will prevent\nunauthorized access.",
@@ -377,6 +409,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure appropriate data dir permissions are set. (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SingleStore data directory needs to be protected with the appropriate file\npermissions and ownership. This directory contains snapshots, logs, and columnstore\nsegments. You can only set the datadir variable while the node is offline. The changes\nto this variable will take effect on the next start of the node.",
@@ -389,6 +422,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure appropriate FILE READ and FILE WRITE privileges for users. (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The secure_file_priv global variable controls where users with the FILE READ and\nFILE WRITE privilege can read or save files. It should be set on all nodes to a directory\nthat is not used by SingleStore or other software.",

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Google Workspace Foundations Benchmark v1.4.1",
   "document_version": "1.4.1",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that between two and four global admins are designated (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Having more than one Super Admin account is needed primarily so that a single point of\nfailure can be avoided. Also, for larger organizations, having multiple Super Admins can\nbe useful for workload balancing purposes.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure super admin accounts are used only for super admin activities (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Super admin accounts have access to all features in the Google Admin console and\nAdmin API and can manage every aspect of your organization's account. Super admins\nalso have full access to all users' calendars and event details.\nIt is recommended to give each super administrator two accounts. One for their super\nadmin account and a second account for daily activities. Users should only sign in to a\nsuper admin account to perform super admin tasks, such as setting up 2-Step\nVerification (2SV), managing billing and user licenses, or helping another admin recover\ntheir account. Super administrators should use a separate, non-admin account for day-\nto-day activities.\nSuper admins should sign in as needed to do specific tasks and then sign out. Leaving\nsuper admin accounts sign-in can increase exposure to phishing attacks.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure directory data access is externally restricted (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configure Google Workspace's external directory sharing to prevent unrestricted\ndirectory data access.",
@@ -44,6 +48,7 @@
     {
       "Number": "3.1.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure external sharing options for primary calendars are configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Control how much calendar information users in your organization can share externally.",
@@ -57,6 +62,7 @@
     {
       "Number": "3.1.1.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure internal sharing options for primary calendars are configured (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "Control how much calendar information users in your organization can share internally.",
@@ -70,6 +76,7 @@
     {
       "Number": "3.1.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure external invitation warnings for Google Calendar are configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configure Google Calendar to warn users when inviting guest outside your domain.",
@@ -83,6 +90,7 @@
     {
       "Number": "3.1.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure external sharing options for secondary calendars are configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Control how much calendar information users in your organization can share externally.",
@@ -96,6 +104,7 @@
     {
       "Number": "3.1.1.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure internal sharing options for secondary calendars are configured (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "Control how much calendar information users in your organization can share internally.",
@@ -109,6 +118,7 @@
     {
       "Number": "3.1.1.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure calendar web offline is disabled (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "Limit who is allowed offline calendar access.",
@@ -122,6 +132,7 @@
     {
       "Number": "3.1.2.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure users are warned when they share a file outside their domain (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Warn the user when they try and share a file and/or shared drive externally.",
@@ -135,6 +146,7 @@
     {
       "Number": "3.1.2.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure users cannot publish files to the web or make visible to the world as public or unlisted (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "You should control the publishing of documents to the web or making them visable to\nthe world as public or unlisted.",
@@ -148,6 +160,7 @@
     {
       "Number": "3.1.2.1.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure document sharing is being controlled by domain with allowlists (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "You should control sharing of documents to external domains by either blocking\ndomains or only allowing sharing with specific named domains.",
@@ -161,6 +174,7 @@
     {
       "Number": "3.1.2.1.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure users are warned when they share a file with users in an allowlisted domain (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "Warn the user when they try and share a file and/or shared drive with users in an\nallowlisted domain.",
@@ -174,6 +188,7 @@
     {
       "Number": "3.1.2.1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access Checker is configured to limit file access (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "When a user shares a file via a Google product other than Docs or Drive (e.g. by\npasting a link in Gmail), Google can check that the recipients have access. If not, when\npossible, Google will ask the user to pick how they want to share the file.",
@@ -187,6 +202,7 @@
     {
       "Number": "3.1.2.1.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only users inside your organization can distribute content externally (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "You should control who is allowed to distribute organizational content to shared drives\nowned by another organization.",
@@ -200,6 +216,7 @@
     {
       "Number": "3.1.2.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Audit users ability to create new shared drives (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Organizations should determine if all users should have the ability to create new shared\ndrives.",
@@ -214,6 +231,7 @@
     {
       "Number": "3.1.2.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure manager access members cannot modify shared drive settings (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Only administrators should be able to modify shared drive settings.",
@@ -227,6 +245,7 @@
     {
       "Number": "3.1.2.1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure shared drive file access is restricted to members only (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Shared drive file access should be restricted to that shared drive's members",
@@ -240,6 +259,7 @@
     {
       "Number": "3.1.2.1.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Download, print, and copy is enabled for' is not set to 'Everyone (Managers, content managers, contributors, commenters and viewers)' (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "limit what viewers/commenters on a shared document can do with it.",
@@ -253,6 +273,7 @@
     {
       "Number": "3.1.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure offline access to documents is disabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Prevent documents from being locally accessible on an unconnected device.",
@@ -266,6 +287,7 @@
     {
       "Number": "3.1.2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure desktop access to Drive is disabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Prevent documents from being locally accessible on an unconnected device.",
@@ -279,6 +301,7 @@
     {
       "Number": "3.1.3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure users cannot delegate access to their mailbox (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Mail delegation allows the delegate to read, send, and delete messages on their behalf.\nFor example, a manager can delegate Gmail access to another person in their\norganization, such as an administrative assistant.",
@@ -292,6 +315,7 @@
     {
       "Number": "3.1.3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure offline access to Gmail is disabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Disables the user's ability to utilize various Gmail functions (read, write, search, delete,\nand label email messages) while not connected to the internet.",
@@ -305,6 +329,7 @@
     {
       "Number": "3.1.3.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that DKIM is enabled for all mail enabled domains (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "DKIM adds an encrypted signature to the header of all outgoing messages. Email\nservers that get signed messages use DKIM to decrypt the message header, and verify\nthe message was not changed after it was sent.",
@@ -318,6 +343,7 @@
     {
       "Number": "3.1.3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SPF record is configured for all mail enabled domains (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "For all the email domains configured in Google Workspace, a corresponding Sender\nPolicy Framework (SPF) record should be created.\nNOTE: There are a number of ways SPF can be configured, this document presents a\nmost basic method. For more information on setting up SPF for Google Workspace\nplease refer to the Google documentation.\nHow SPF protects against spoofing and spam\nDefine your SPF record—Basic setup",
@@ -331,6 +357,7 @@
     {
       "Number": "3.1.3.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the DMARC record is configured for all mail enabled domains (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "For all email domains configured in Google Workspace, a corresponding Domain-Based\nMessage Authentication, Reporting and Conformance (DMARC) record should be\ncreated.\nNOTE: There are a number of ways DMARC can be configured, this document presents\na most basic method. For more information on setting up DMARC for Google\nWorkspace please refer to the Google documentation.\nHelp prevent spoofing and spam with DMARC\nTutorial: Recommended DMARC rollout",
@@ -344,6 +371,7 @@
     {
       "Number": "3.1.3.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable quarantine admin notifications for Gmail (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Quarantines can help prevent spam, minimize data loss, and protect confidential\ninformation. They can also help moderate message attachments so users don’t send,\nopen, or click something they shouldn’t.",
@@ -357,6 +385,7 @@
     {
       "Number": "3.1.3.4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure protection against encrypted attachments from untrusted senders is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "As a Google Workspace administrator, you can protect incoming mail against phishing\nand harmful software (malware). You can also choose what action to take based on the\ntype of threat detected.",
@@ -370,6 +399,7 @@
     {
       "Number": "3.1.3.4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure protection against attachments with scripts from untrusted senders is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "As a Google Workspace administrator, you can protect incoming mail against phishing\nand harmful software (malware). You can also choose what action to take based on the\ntype of threat detected.",
@@ -383,6 +413,7 @@
     {
       "Number": "3.1.3.4.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure protection against anomalous attachment types in emails is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "As a Google Workspace administrator, you can protect incoming mail against phishing\nand harmful software (malware). You can also choose what action to take based on the\ntype of threat detected.",
@@ -396,6 +427,7 @@
     {
       "Number": "3.1.3.4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure link identification behind shortened URLs is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Identify links behind short URLs, and display a warning when you click links to untrusted\ndomains.",
@@ -409,6 +441,7 @@
     {
       "Number": "3.1.3.4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure scan linked images for malicious content is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Scan linked images for malicious content, and display a warning when you click links to\nuntrusted domains.",
@@ -422,6 +455,7 @@
     {
       "Number": "3.1.3.4.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure warning prompt is shown for any click on links to untrusted domains (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Display a warning when you click links to untrusted domains.",
@@ -435,6 +469,7 @@
     {
       "Number": "3.1.3.4.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure protection against domain spoofing based on similar domain names is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Moves domain spoofing emails to spam folder.",
@@ -448,6 +483,7 @@
     {
       "Number": "3.1.3.4.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure protection against spoofing of employee names is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Moves employee spoofing emails to spam folder.",
@@ -461,6 +497,7 @@
     {
       "Number": "3.1.3.4.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure protection against inbound emails spoofing your domain is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Moves inbound emails spoofing your domain to spam folder.",
@@ -474,6 +511,7 @@
     {
       "Number": "3.1.3.4.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure protection against any unauthenticated emails is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Displays a warning when any message is not authenticated (SPF or DKIM).",
@@ -487,6 +525,7 @@
     {
       "Number": "3.1.3.4.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure groups are protected from inbound emails spoofing your domain (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "If a group receives an email that is spoofing your domain it is sent to the spam folder.",
@@ -500,6 +539,7 @@
     {
       "Number": "3.1.3.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure POP and IMAP access is disabled for all users (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "POP and IMAP may allow users to access Gmail using legacy or unapproved email\nclients that do not support modern authentication mechanisms, such as multifactor\nauthentication.",
@@ -513,6 +553,7 @@
     {
       "Number": "3.1.3.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure automatic forwarding options are disabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "You should disable automatic forwarding to prevent users from auto-forwarding mail.",
@@ -526,6 +567,7 @@
     {
       "Number": "3.1.3.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure per-user outbound gateways is disabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "A per-user outbound gateway is a mail server, other than the Google Workspace mail\nservers, that delivers outgoing mail for a user in your domain.",
@@ -539,6 +581,7 @@
     {
       "Number": "3.1.3.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure external recipient warnings are enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Gmail adds an image or colored border to external addresses.",
@@ -552,6 +595,7 @@
     {
       "Number": "3.1.3.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure enhanced pre-delivery message scanning is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Enables improved detection of suspicious content prior to delivery.",
@@ -565,6 +609,7 @@
     {
       "Number": "3.1.3.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure spam filters are not bypased for internal senders (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "You can configure your advanced Gmail settings to bypass, or not bypass, spam filters\nfor messages received from internal senders.",
@@ -578,6 +623,7 @@
     {
       "Number": "3.1.3.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure comprehensive mail storage is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Comprehensive mail storage ensures messages sent by other core services appear in\nusers' sent folders and are therefore accessible to Vault.",
@@ -591,6 +637,7 @@
     {
       "Number": "3.1.3.7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Send email over a secure TLS connection' Is Enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "The default is that Gmail always tries to send messages over a secure TLS connection.\nIf the receiving server doesn't use TLS, Gmail still sends messages with TLS but the\nconnection isn't secure.\nThis setting allows the option to require a CA-signed certificate, verify the hostname\nassociated with the certificate, and test the TLS connection.\nA padlock image will appear next to the recipient address if the message will be sent\nwith TLS. The padlock shows only for accounts with a Google Workspace subscription\nthat supports S/MIME encryption.\nGoogle Workspace supports TLS versions 1.0, 1.1, 1.2, and 1.3.",
@@ -603,6 +650,7 @@
     {
       "Number": "3.1.4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure external filesharing in Google Chat and Hangouts is disabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Control how files are shared externally in Google Chat and Hangouts.",
@@ -616,6 +664,7 @@
     {
       "Number": "3.1.4.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure internal filesharing in Google Chat and Hangouts is disabled (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "Control how files are shared internally in Google Chat and Hangouts.",
@@ -629,6 +678,7 @@
     {
       "Number": "3.1.4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Google Chat externally is restricted to allowed domains (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Control how users chat with people outside of your organization. If you allow your users\nto chat externally, you can also allow them to create and join spaces with people outside\nyour organization.",
@@ -642,6 +692,7 @@
     {
       "Number": "3.1.4.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure external spaces in Google Chat and Hangouts are restricted (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Control whether users can create or join spaces within your organization that include\nexternal people outside of your organization.",
@@ -655,6 +706,7 @@
     {
       "Number": "3.1.4.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure allow users to install Chat apps is disabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Control the use of Chat apps in spaces or direct messages to connect to services in\nGoogle Chat and look up information, schedule meetings, or complete tasks. Apps are\naccounts created by Google, users in your organization, or third parties.",
@@ -668,6 +720,7 @@
     {
       "Number": "3.1.4.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure allow users to add and use incoming webhooks is disabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Allow users to configure incoming webhooks and developers to call incoming webhooks\nto post content. Incoming webhooks let you send asynchronous messages into Google\nChat from applications that aren't Chat apps.",
@@ -681,6 +734,7 @@
     {
       "Number": "3.1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure accessing groups from outside this organization is set to private (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Choose whether people outside your organization can access your groups. Group\nowners can further restrict access as needed.",
@@ -694,6 +748,7 @@
     {
       "Number": "3.1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure creating groups is restricted (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Control who is allowed to create Groups in your organization and if they can have\nexternal members.",
@@ -707,6 +762,7 @@
     {
       "Number": "3.1.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default for permission to view conversations is restricted (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "By default, only allow group members to view group conversations.",
@@ -720,6 +776,7 @@
     {
       "Number": "3.1.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure service status for Google Sites is set to off (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "By default turn off Google Sites for all users.",
@@ -733,6 +790,7 @@
     {
       "Number": "3.1.8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to external Google Groups is OFF for Everyone (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Control whether users in your organization can access external groups from their\nGoogle Workspace account. External groups are created outside your organization and\nmight include a public community group or a group for a club a user belongs to.\nControl access to external groups by turning on or off the Google Groups additional\nservice — a legacy service in your Admin console that does only one thing: It allows or\nblocks users from accessing external groups from their Google Workspace account.\nNOTE: This service has no effect on your organization's internal groups.",
@@ -746,6 +804,7 @@
     {
       "Number": "3.1.9.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure users access to Google Workspace Marketplace apps is restricted (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Restrict what Google Marketplace apps a user can install.",
@@ -759,6 +818,7 @@
     {
       "Number": "4.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 2-Step Verification (Multi-Factor Authentication) is enforced for all users in administrative roles (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Enforce 2-Step Verification (Multi-Factor Authentication) for all users assigned\nadministrative roles. These include roles such as:\nHelp Desk Admin\nGroups Admin\nSuper Admin\nServices Admin\nUser Management Admin\nMobile Admin\nAndroid Admin\nCustom Admin Roles",
@@ -772,6 +832,7 @@
     {
       "Number": "4.1.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure hardware security keys are used for all users in administrative roles and other high-value accounts (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "A hardware security key connects to a user's device using USB (A & C), Lightning, NFC,\nor Bluetooth connection. Also, many Android phones and Apple iPhones have built-in\nsecurity keys accessible via Bluetooth and that can be assigned to a Google Workspace\naccount.\nThe purpose of a physical security key is to provide an additional security layer to high\nvalue accounts; in the event of a compromise of a user's credentials (username and\npassword) without the associated security key, the authentication process cannot be\nsuccessfully completed.",
@@ -785,6 +846,7 @@
     {
       "Number": "4.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 2-Step Verification (Multi-Factor Authentication) is enforced for all users (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Enforce 2-Step Verification (Multi-Factor Authentication) for all users.",
@@ -798,6 +860,7 @@
     {
       "Number": "4.1.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Super Admin account recovery is disabled (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "This option allows Super Admin users to recover access to their accounts if their\npassword has been forgotten.\nThe option is not available if either Single Sign On or Password Sync is in use.",
@@ -811,6 +874,7 @@
     {
       "Number": "4.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure User account recovery is enabled (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "This option allows non-Super Admin users to recover access to their accounts if their\npassword has been forgotten.\nThe option is not available if either Single Sign On or Password Sync is in use.",
@@ -824,6 +888,7 @@
     {
       "Number": "4.1.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Advanced Protection Program is configured (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "Enable Google's Advanced Protection Platform for all users and prevent the use of\nsecurity codes where applicable.",
@@ -837,6 +902,7 @@
     {
       "Number": "4.1.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure login challenges are enforced (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "Configure Google Workspace to verify a user's identity post-sso.",
@@ -851,6 +917,7 @@
     {
       "Number": "4.1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure password policy is configured for enhanced security (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configure Google Workspace Password Policy with a more secure length and is\nenforced upon next sign-in to protect against the use of common password attacks.",
@@ -864,6 +931,7 @@
     {
       "Number": "4.2.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure application access to Google services is restricted (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "Prevent unrestricted application access to Google services.",
@@ -877,6 +945,7 @@
     {
       "Number": "4.2.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Review third-party applications periodically (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "Weekly review connected applications for potential malicious or unintended access or\nconnections.",
@@ -890,6 +959,7 @@
     {
       "Number": "4.2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure internal apps can access Google Workspace APIs (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Enable access to Google Workspace APIs for customer-owned / developed\napplications.",
@@ -903,6 +973,7 @@
     {
       "Number": "4.2.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Review domain-wide delegation for applications periodically (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "Weekly review domain-wide delegations for applications for potentially malicious or\nunintended access or connections.",
@@ -916,6 +987,7 @@
     {
       "Number": "4.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure blocking access from unapproved geographic locations (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Restrict access to selected Google applications by geographic location.\nNote: This setting will not be displayed if your organization is using a third-party SSO, ie\nMS365.",
@@ -929,6 +1001,7 @@
     {
       "Number": "4.2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DLP policies for Google Drive are configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Enabling Data Loss Prevention (DLP) policies for Google Drive allows organizations to\ncontrol the content that users can share in Google Drive files outside the organization.",
@@ -942,6 +1015,7 @@
     {
       "Number": "4.2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Google session control is configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configure Google Workspace's session control to strengthen session expiration.",
@@ -955,6 +1029,7 @@
     {
       "Number": "4.2.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Google Cloud session control is configured (Manual)",
       "Profile Applicability": "Enterprise Level 2",
       "Description": "Configure Google cloud session control to strengthen session expiration.",
@@ -968,6 +1043,7 @@
     {
       "Number": "4.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Dashboard is reviewed regularly for anomalies (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "As an administrator, you can use the security dashboard to see an overview of different\nsecurity reports. By default, each security report panel displays data from the last 7\ndays. You can customize the dashboard to view data from Today, Yesterday, This week,\nLast week, This month, Last month, or Days ago (up to 180 days).\nCharts/reports available (Minimum, but could be many more depending on account\ntype):\nDLP incidents\nTop policy incidents\nFailed device password attempts\nCompromised device events\nSuspicious device activities\nOAuth scope grants by product (beta customers only)\nOAuth grant activity\nOAuth grants to new apps\nUser login attempts – Challenge method\nUser login attempts – Failed\nUser login attempts – Suspicious\nDetails on what each of these charts/reports mean can be found here. This report\nshould be reviewed weekly.\nNOTE: The availability of each individual report on the security dashboard depends on\nyour Google Workspace edition. See Google documentation for more details.\nNOTE: In larger organizations reviewing this entire report weekly may not be possible.\nAt a minimum, all Administrator and Super Administrator users should be reviewed,\nsince they are a higher risk. These can be filtered from the overall user list.",
@@ -981,6 +1057,7 @@
     {
       "Number": "4.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Security health is reviewed regularly for anomalies (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "As an administrator, the security health page enables you to monitor the configuration of\nyour Admin console settings from one location. For example, you can check the status\nof settings like automatic email forwarding, device encryption, Drive sharing settings,\nand much more.\nSettings reported (Minimum, but could be many more depending on account type):\nBlocking of compromised mobile devices\nMobile management\nMobile password requirements\nDevice encryption\nMobile inactivity reports\nAuto account wipe\nApplication verification\nInstallation of mobile applications from unknown sources\nExternal media storage\nTwo-step verification for users\nTwo-step verification for admins\nSecurity key enforcement for admins\nDetails on what each of these report entries mean can be found here. This report\nshould be reviewed weekly.\nNOTE: The availability of each individual report on the security dashboard depends on\nyour Google Workspace edition. See Google documentation for more details.",
@@ -994,6 +1071,7 @@
     {
       "Number": "5.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the App Usage Report is reviewed regularly for anomalies (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "As an administrator, you can use Apps usage reports to get an in-depth understanding\nof how your users use Google Workspace apps.\nFields Available:\nUser\nGmail storage used (MB)\nDrive storage used (MB)\nPhotos storage used (MB)\nTotal storage used (MB)\nStorage used (%)\nClassroom - last used time\nClasses created\nPosts created\nTotal emails\nEmails sent\nEmails received\nGmail (IMAP) - last used time\nGmail (POP) - last used time\nGmail (Web) - last used time\nFiles edited\nFiles viewed\nDrive - last active time\nFiles added\nOther types added\nGoogle Docs added\nGoogle Sheets added\nGoogle Slides added\nGoogle Forms added\nGoogle Drawings added\nPosts\n+1s\n+1s received\nComments\nComments received\nReshares\nReshares received\nSearch queries\nSearch queries from web\nSearch queries from Android\nSearch queries from iOS\nDetails on what each of these fields mean can be found here. This report should be\nreviewed weekly.\nNOTE: In larger organizations reviewing this entire report weekly may not be possible.\nAt a minimum, all Administrator and Super Administrator users should be reviewed,\nsince they are a higher risk. These can be filtered from the overall user list.",
@@ -1007,6 +1085,7 @@
     {
       "Number": "5.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Security Report is reviewed regularly for anomalies (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "As your organization's administrator, you can monitor your users' exposure to data\ncompromise by reviewing the security report.\nFields Available:\nUser\nExternal apps\n2-Step verification enrollment\n2-Step verification enforcement\nPassword length compliance\nPassword strength\nUser account status\nAdmin status\nSecurity keys enrolled\nLess secure apps access\nGmail (IMAP) - last used time\nGmail (POP) - last used time\nGmail (Web) - last used time\nExternal shares\nInternal shares\nPublic\nAnyone with link\nOutside domain\nAnyone in domain shares\nAnyone in domain with link shares\nWithin domain shares\nPrivate shares\nDetails on what each of these fields mean can be found here. This report should be\nreviewed weekly.\nNOTE: In larger organizations reviewing this entire report weekly may not be possible.\nAt a minimum, all Administrator and Super Administrator users should be reviewed,\nsince they are a higher risk. These can be filtered from the overall user list.",
@@ -1020,6 +1099,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure User's password changed is configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configuring and enabling the setting that an alert will be generated when a user's\npassword has changed.",
@@ -1033,6 +1113,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Government-backed attacks is configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configuring and enabling the setting that an alert will be generated when Google\nbelieves your users are being targeted by a government-backed attack.",
@@ -1046,6 +1127,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure User suspended due to suspicious activity is configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configuring and enabling the setting that an alert will be generated when Google\nsuspended a user's account due to a potential compromise detected.",
@@ -1059,6 +1141,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure User granted Admin privilege is configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configuring and enabling the setting that an alert will be generated when a user has\nbeen granted an admin privilege.",
@@ -1072,6 +1155,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Suspicious programmatic login is configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configuring and enabling the setting that an alert will be generated when Google\ndetects suspicious login attempts from applications or computer programs.",
@@ -1085,6 +1169,7 @@
     {
       "Number": "6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Suspicious login is configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configuring and enabling the setting that an alert will be generated when Google\ndetects a sign-in attempt that doesn't match a user's normal behavior, such as a sign-in\nfrom an unusual location.",
@@ -1098,6 +1183,7 @@
     {
       "Number": "6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Leaked password is configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configuring and enabling the setting that an alert will be generated when Google\ndetects compromised credentials requiring a reset of a user's password.",
@@ -1111,6 +1197,7 @@
     {
       "Number": "6.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Gmail potential employee spoofing is configured (Manual)",
       "Profile Applicability": "Enterprise Level 1",
       "Description": "Configuring and enabling the setting that an alert will be generated when Google\ndetects incoming messages are received where a sender’s name is in your Google\nWorkspace directory, but the mail is not from your company’s domains or domain\naliases.",

@@ -6,8 +6,8 @@ Working files for the CIS Juniper OS Benchmark v2.1.0.
 
 | File | What it is |
 | --- | --- |
-| `CIS_Juniper_OS_Benchmark_v2.1.0 PDF.xlsx` | All 178 recommendations with their audit and remediation details |
-| `CIS_Juniper_OS_Benchmark_v2.1.0 PDF.json` | The same recommendations as JSON |
+| `CIS_Juniper_OS_Benchmark_v2.1.0.xlsx` | All 178 recommendations with their audit and remediation details |
+| `CIS_Juniper_OS_Benchmark_v2.1.0.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

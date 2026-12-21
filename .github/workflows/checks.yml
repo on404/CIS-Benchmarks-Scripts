@@ -1,0 +1,39 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repo:
+    name: Folders, JSON and script settings
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the repo
+        run: python3 tools/check_repo.py
+      - name: Check every JSON file against the schema
+        run: |
+          pip install --quiet jsonschema
+          python3 tools/cis_json.py validate --strict
+
+  powershell:
+    name: PowerShell syntax
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse every .ps1
+        shell: pwsh
+        run: ./tools/check_powershell.ps1
+
+  ubuntu:
+    name: Run a script on Ubuntu 24.04
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: List, check, apply twice, undo
+        run: bash tools/test_ubuntu.sh

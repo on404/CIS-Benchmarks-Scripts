@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS IBM AIX 7 Benchmark v1.2.0",
   "document_version": "1.2.0",
   "recommendations": [
     {
       "Number": "1.3.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSH client and server packages are installed on AIX 7.2",
       "Profile Applicability": "•  Level 1",
       "Description": "SSH client and server packages can be automatically installed as part of the base\nsystem to provide secure network login capabilities.\nOn AIX 7.3 these packages are automatically installed on all systems, but on AIX 7.2\nare an option.",
@@ -15,6 +17,7 @@
     {
       "Number": "1.3.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Secure by Default is selected during the installation",
       "Profile Applicability": "•  Level 1",
       "Description": "Secure By Default (SbD) is the concept of installing a minimal set of software in a\nsecure configuration.\nThe AIX Secure by Default (SbD) installation option installs a lighter version of the TCP\nclient and server filesets, that excludes vulnerable commands and files. The\nbos.net.tcp.client and bos.net.tcp.server filesets are part of the SbD\ninstallation and contain all commands and files except for any applications that allow for\nthe transmission of passwords over the network in clear text format such as telnet and\nftp. In addition, applications that might be used, such as rsh, rcp, and sendmail, are\nexcluded from the SbD filesets.\nThe final automated process of the SbD install is to impose the AIX Security Expert\nhigh-level security configuration settings. You can do this by running the aixpert\ncommand from /etc/firstboot script: /usr/sbin/aixpert -f\n/etc/security/aixpert/core/SbD.xml -p\n2>/etc/security/aixpert/log/firstboot.log\nThe differences between an SbD-installed system and a regular installation with an AIX\nSecurity Expert High Level Security configuration is best illustrated by examining the\ntelnet command. In both cases, the telnet command is disabled. In an SbD installation,\nthe telnet binary or application is never even installed on the system.",
@@ -26,6 +29,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure system configuration is documented and verified regularly",
       "Profile Applicability": "•  Level 1",
       "Description": "Maintain a listing of the system configuration showing assets configured into the\nsystem.",
@@ -37,6 +41,7 @@
     {
       "Number": "2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Trusted Execution Path is enabled",
       "Profile Applicability": "•  Level 2",
       "Description": "The recommendation is to activate TE to enhance system integrity by specifying\nauthorized locations for applications to hamper attacks from unauthorized locations\nusing Trojan horse style tactics.",
@@ -51,6 +56,7 @@
     {
       "Number": "2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Trusted Execution (TE) policies are locked",
       "Profile Applicability": "•  Level 2",
       "Description": "Set trusted execution policy LOCK_KERN_POLICIES to enabled. All of the other policies\nwill then be locked and cannot be changed without disabling the LOCK_KERN_POLICIES\npolicy and then restarting the system.",
@@ -62,6 +68,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Unauthorized Applications are reported",
       "Profile Applicability": "•  Level 1",
       "Description": "At Level 1, utilize Trusted Execution (TE) to log execution of applications not yet\nallowlisted. This can be used to update the allowlist (TSD -\n/etc/security/tsd/tsd.dat) so that, at Profile Level 2, non-listed applications are\nactually prevented from executing.",
@@ -74,6 +81,7 @@
     {
       "Number": "2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Allowlist violations are enabled",
       "Profile Applicability": "•  Level 2",
       "Description": "This takes allowlist aka whitelisting to the next level - where all software, libraries and\nscripts that are not in the trusted signature database (TSD) in\n/etc/security/tsd/tsd.dat are blocked.",
@@ -86,6 +94,7 @@
     {
       "Number": "2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure regular scans for unauthorized applications",
       "Profile Applicability": "•  Level 2",
       "Description": "This recommendation is find and report (audit) software on the system that has not\nbeen included in the TE (trusted execution) TSD (trusted signature database).",
@@ -96,6 +105,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unused symbolic links are removed",
       "Profile Applicability": "•  Level 1",
       "Description": "This recommendation finds and removes symbolic links whose targets are missing.\nSymbolic Links that do not have a valid target are a risk to system integrity.\nThe recommendation is to scan frequently (weekly or daily) for symbolic links without a\nvalid target object and remove them.",
@@ -107,6 +117,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default user umask is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The user file-creation mode mask (umask) is used to determine the file permission for\nnewly created directories and files. In AIX, the default permissions for any newly created\ndirectory is 0755 (rwxr-xr-x), and for any newly created file it is 0644 (rw-r--r--). The\numask modifies the default AIX permissions by restricting (masking) these permissions.\nThe umask is not simply subtracted, but is processed bitwise. Bits set in the umask are\ncleared in the resulting file mode.",
@@ -118,6 +129,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure world writable directories have the SVTX bit set",
       "Profile Applicability": "•  Level 1",
       "Description": "The system is audited for world writable directories.",
@@ -130,6 +142,7 @@
     {
       "Number": "3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure there are no system 'default group' writable files (objects)",
       "Profile Applicability": "•  Level 2",
       "Description": "The system is audited for group writable files that belong to one of the default AIX\ngroups.",
@@ -142,6 +155,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure world writable files are secured",
       "Profile Applicability": "•  Level 1",
       "Description": "The system is audited for world writable files.",
@@ -154,6 +168,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure there are no group staff writable files",
       "Profile Applicability": "•  Level 1",
       "Description": "The system is audited for group staff writable files.",
@@ -166,6 +181,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no files or directories without an owner and a group exist",
       "Profile Applicability": "•  Level 1",
       "Description": "Administrators may delete users or groups from the system and neglect to remove all\nfiles and/or directories owned by those users or groups.",
@@ -178,6 +194,7 @@
     {
       "Number": "4.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on root user smit.log is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The smit.log file int the HOME directory of root maintains a history of all smit\ncommands run as root.",
@@ -189,6 +206,7 @@
     {
       "Number": "4.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /etc/group is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/group file contains a list of the groups defined within the system.",
@@ -200,6 +218,7 @@
     {
       "Number": "4.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /etc/inetd.conf is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommended permissions and ownership for /etc/inetd.conf are applied.",
@@ -211,6 +230,7 @@
     {
       "Number": "4.1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /etc/motd is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/motd file contains the message of the day, shown after successful initial\nlogin.",
@@ -222,6 +242,7 @@
     {
       "Number": "4.1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /etc/passwd is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/passwd file contains a list of the users defined within the system.",
@@ -233,6 +254,7 @@
     {
       "Number": "4.1.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure /etc/mail/submit.cf access is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "From 7.2.4, sendmail is updated to version 8.15.2, there is a new configuration file\n/etc/mail/submit.cf. Ensure the permission is changed to -rw-r----- (0640).",
@@ -246,6 +268,7 @@
     {
       "Number": "4.1.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to /etc/ssh/ssh_banner is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The contents of the /etc/ssh/ssh_banner file are displayed to users prior to login for\nconnections via SSH.",
@@ -256,6 +279,7 @@
     {
       "Number": "4.1.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /etc/ssh/ssh_config is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/ssh/ssh_config file defines SSH client behavior.",
@@ -268,6 +292,7 @@
     {
       "Number": "4.1.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /etc/ssh/sshd_config is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/ssh/sshd_config file defines SSH server behavior.",
@@ -280,6 +305,7 @@
     {
       "Number": "4.1.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/adm/cron/at.allow is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /var/adm/cron/at.allow file contains a list of users who can schedule jobs via\nthe at command.",
@@ -291,6 +317,7 @@
     {
       "Number": "4.1.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/adm/cron/cron.allow is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /var/adm/cron/cron.allow file contains a list of users who can schedule jobs via\nthe cron command.",
@@ -302,6 +329,7 @@
     {
       "Number": "4.1.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/adm/cron/log is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /var/adm/cron/log file contains a log of all cron jobs run on the system.",
@@ -313,6 +341,7 @@
     {
       "Number": "4.1.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/ct/RMstart.log is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /var/ct/RMstart.log is the logfile used by RMC and can contain sensitive data\nthat must be secured.",
@@ -324,6 +353,7 @@
     {
       "Number": "4.1.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/tmp/dpid2.log is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /var/tmp/dpid2.log is the logfile used by dpid2 daemon, and contains SNMP\ninformation.",
@@ -335,6 +365,7 @@
     {
       "Number": "4.1.1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/tmp/hostmibd.log is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /var/tmp/hostmibd.log is the logfile used by hostmibd daemon, and contains\nnetwork and machine related information.",
@@ -346,6 +377,7 @@
     {
       "Number": "4.1.1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/tmp/snmpd.log is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /var/tmp/snmpd.log is the logfile used by snmpd daemon, and contains network\nand machine related information.",
@@ -357,6 +389,7 @@
     {
       "Number": "4.1.1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access is configured for commands referenced by crontab entries",
       "Profile Applicability": "•  Level 1",
       "Description": "This script checks the permissions of all the root crontab entries, to ensure that they\nare owned and writable by the root user only.",
@@ -369,6 +402,7 @@
     {
       "Number": "4.1.1.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure local interactive user dot files access is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "USER configuration files in their respective HOME directory e.g. $HOME/.profile,\nshould only be accessible to the owner aka UID of the file.",
@@ -380,6 +414,7 @@
     {
       "Number": "4.1.1.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SUID and SGID files are reviewed",
       "Profile Applicability": "•  Level 1",
       "Description": "The system is audited for both suid and sgid files and programs.",
@@ -392,6 +427,7 @@
     {
       "Number": "4.1.1.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/tmp/snmpdv3.log is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "/var/tmp/snmpdv3.log is the logfile used by snmpd daemon for SNMPv3 connections,\nand contains network and machine related information.",
@@ -403,6 +439,7 @@
     {
       "Number": "4.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure local user Home directories exists",
       "Profile Applicability": "•  Level 1",
       "Description": "All accounts must have a trusted started point - a HOME directory.",
@@ -414,6 +451,7 @@
     {
       "Number": "4.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure HOME directories are owned by root or the UID specified in /etc/passwd",
       "Profile Applicability": "•  Level 1",
       "Description": "All user home directories must have a suitable owner UID.\nThe recommendation is to lock accounts when the HOME directory is not owned by the\nuser or by root.\nThis recommendation may be overruled by a site-specific policy statement.\nWhen the account is the owner - the security policy must specify that (some) accounts\nmay have DAC authorization to modify HOME directory contents. Security policy may\nalso specify a special UID used to own HOME directories to prevent accounts from\nmodifying the layout and/or content of the HOME directory.",
@@ -424,6 +462,7 @@
     {
       "Number": "4.1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Home directory write access is restricted to owner",
       "Profile Applicability": "•  Level 1",
       "Description": "Home directories must be writeable only by the owner. This recommendation audits (or\nremoves) any write permission given via traditional file mode permissions (using chmod).\nNeither should a home directory have any permissions managed (whether permit or\ndeny) via ACL's.",
@@ -437,6 +476,7 @@
     {
       "Number": "4.1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /audit and /etc/security/audit is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "This recommendation verifies the access control settings for the default locations of\nAUDIT configuration and output files.",
@@ -448,6 +488,7 @@
     {
       "Number": "4.1.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to /etc/security is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/security directory contains multiple files and directories used to keep the\ntargeted AIX system secure. Most subsystems are owned by root:security (UID:GID).\nHowever, additional systems such as AUDIT and AIXPERT have their own permissions\n(and recommendations).\nTraditionally, /etc/security has been identified as USER administration - including\nthe shadow password file. But there is much more under /etc/security. Normal\ninstallations also have configuration files for security subsystems including: aixpert,\ntsd, ice, ldap, rbac, audit, ipsec, fpm, and trusted computing (tscd).\nWhile these subsystems may not be enabled - their configuration files need to be\nsecured to ensure no unauthorized access.",
@@ -459,6 +500,7 @@
     {
       "Number": "4.1.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/adm/ras is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /var/adm/ras directory contains log files which contain sensitive information such\nas login times and IP addresses.",
@@ -470,6 +512,7 @@
     {
       "Number": "4.1.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/adm/sa is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /var/adm/sa directory holds the performance data produced by the sar utility.",
@@ -481,6 +524,7 @@
     {
       "Number": "4.1.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/spool/cron/crontabs is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /var/spool/cron/crontabs directory contains all of the crontabs for the users\non the system.",
@@ -493,6 +537,7 @@
     {
       "Number": "4.1.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access on /var/spool/cron/atjobs is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /var/spool/cron/atjobs directory contains scripts submitted by authorized users\nusing the command at.",
@@ -505,6 +550,7 @@
     {
       "Number": "4.1.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all directories in root PATH access are configured",
       "Profile Applicability": "•  Level 1",
       "Description": "To secure the root users executable PATH, all directories must not be group and world\nwritable.",
@@ -516,6 +562,7 @@
     {
       "Number": "4.1.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root user has a dedicated home directory",
       "Profile Applicability": "•  Level 1",
       "Description": "The root user must have a dedicated home directory and not use / as their home\ndirectory.",
@@ -526,6 +573,7 @@
     {
       "Number": "4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NIS client is not installed",
       "Profile Applicability": "•  Level 1",
       "Description": "The Network Information Service (NIS), formerly known as Yellow Pages, is a client-\nserver directory service protocol used to distribute system configuration files. The NIS\nclient was used to bind a machine to an NIS server and receive the distributed\nconfiguration files.",
@@ -538,6 +586,7 @@
     {
       "Number": "4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NIS server services are not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "A Network Information Service (NIS) server is a host that provides configuration\ninformation to other hosts on a network. NIS servers store tables of information about\nusers, groups, and more. They also maintain a set of maps and run the ypserv daemon,\nwhich processes requests from clients for information in those maps.",
@@ -550,6 +599,7 @@
     {
       "Number": "4.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure legacy NIS markers are removed",
       "Profile Applicability": "•  Level 1",
       "Description": "If NIS has been de-installed in the environment, or has historically been used, ensure\nthe + markers are removed from/etc/passwd and /etc/group.",
@@ -562,6 +612,7 @@
     {
       "Number": "4.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure all entries in /etc/hosts.equiv are removed",
       "Profile Applicability": "•  Level 2",
       "Description": "This process removes all entries from the /etc/hosts.equiv file.",
@@ -573,6 +624,7 @@
     {
       "Number": "4.2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that host based authentication files are not present",
       "Profile Applicability": "•  Level 2",
       "Description": "This recommendation removes all instances of .rhosts, .shosts and .netrc files\nfrom the system.",
@@ -584,6 +636,7 @@
     {
       "Number": "4.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure legacy remote daemon support is not available",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that software that supports passwordless and/or clear-text password\nconnections is disabled. Examples include daemons such as: rlogind, rshd and\ntalkd.",
@@ -596,6 +649,7 @@
     {
       "Number": "4.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure snmpd is not installed",
       "Profile Applicability": "•  Level 1",
       "Description": "Simple Network Management Protocol (SNMP) is a widely used protocol for monitoring\nthe health and welfare of network equipment, computer equipment and devices like\nUPSs.\nbos.net.tcp.snmpd is a suite of applications used to implement SNMPv1 (RFC 1157),\nSNMPv2 (RFCs 1901-1908), and SNMPv3 (RFCs 3411-3418) using both IPv4 and\nIPv6.\nSNMP server is used to listen for SNMP commands from an SNMP management\nsystem, execute the commands or collect the information and then send results back to\nthe requesting system.",
@@ -608,6 +662,7 @@
     {
       "Number": "4.3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure writesrv service is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is to disable writesrv. This allows users to chat using the system\nwrite facility on a terminal.",
@@ -619,6 +674,7 @@
     {
       "Number": "4.3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure dt service is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry executes the CDE startup script which starts the AIX Common Desktop\nEnvironment.",
@@ -630,6 +686,7 @@
     {
       "Number": "4.3.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure piobe service is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The piobe daemon is the I/O back end for the printing process, handling the job\nscheduling and spooling.",
@@ -642,6 +699,7 @@
     {
       "Number": "4.3.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure qdaemon service is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This is the printing scheduling daemon that manages the submission of print jobs to\npiobe.",
@@ -654,6 +712,7 @@
     {
       "Number": "4.3.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rcnfs service is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The rcnfs entry starts the NFS, NIS and automount daemons during system boot.\nAdditionally, it automounts filesystems with the attribute vfs = nfs.",
@@ -666,6 +725,7 @@
     {
       "Number": "4.3.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure snapp is not installed",
       "Profile Applicability": "•  Level 1",
       "Description": "snapp provides a perl-based interface to do the initial network configuration of an IBM\nRISC System/6000, from a Palm Pilot, via RS232C.",
@@ -676,6 +736,7 @@
     {
       "Number": "4.3.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NIM master is not installed",
       "Profile Applicability": "•  Level 1",
       "Description": "The NIM master provides services to support network based installation, patching and\nautomation against managed AIX client systems.",
@@ -688,6 +749,7 @@
     {
       "Number": "4.3.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure inetd daemon is disabled when no additional services are required",
       "Profile Applicability": "•  Level 1",
       "Description": "When none of the services run and managed by inetd are required then disable the\ninetd daemon itself.\nThis is the preferred state.",
@@ -701,6 +763,7 @@
     {
       "Number": "4.3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure dhcp client services are not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The dhcpcd and dhcpcd6 daemons receive address and configuration information from\nthe DHCP server for IPv4 and IPv6 respectively.",
@@ -713,6 +776,7 @@
     {
       "Number": "4.3.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure dhcp relay services are not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The dhcprd daemon listens for broadcast packets, receives them, and forwards them to\nthe appropriate DHCP or BOOTP server.",
@@ -725,6 +789,7 @@
     {
       "Number": "4.3.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure dhcp server services are not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The dhcpsd deamon is the DHCP server that serves addresses and configuration\ninformation to DHCP clients in the network.",
@@ -737,6 +802,7 @@
     {
       "Number": "4.3.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure gated is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The gated daemon provides gateway routing functions for protocols such as RIP,\nOSPF and BGP.",
@@ -749,6 +815,7 @@
     {
       "Number": "4.3.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure hostmibd is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The hostmibd daemon is a dpi2 sub-agent which manages a number of MIB variables\nwhich may be required if the server runs SNMP.\nThe specific MIB variables which are managed by hostmibd are defined by RFC 2790.\nDetails relating to these MIBS can be found in:\nhttps://www.ibm.com/docs/en/aix/7.2?topic=h-hostmibd-daemon",
@@ -761,6 +828,7 @@
     {
       "Number": "4.3.2.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure multicast routing is not in use",
       "Profile Applicability": "•  Level 2",
       "Description": "The mrouted daemon is an implementation of the multicast routing protocol.",
@@ -773,6 +841,7 @@
     {
       "Number": "4.3.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure dns server services are not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The named daemon is the server for the DNS protocol and controls domain name\nresolution for its clients.",
@@ -785,6 +854,7 @@
     {
       "Number": "4.3.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure portmap is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "If all RPC services are disabled, disable the portmap daemon itself.\nThe portmap daemon is required for the RPC service. It converts the RPC program\nnumbers into Internet port numbers. The daemon may be disabled if the server is not:\n1. An NFS server\n2. A NIS (YP) or NIS+ server\n3. Running the CDE GUI\n4. Running a third-party software application that relies on RPC support",
@@ -797,6 +867,7 @@
     {
       "Number": "4.3.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure routed is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The routed daemon manages the network routing tables in the kernel.",
@@ -809,6 +880,7 @@
     {
       "Number": "4.3.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rwhod is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The rwhod daemon is the remote WHO service, which collects and broadcasts status\ninformation to peer servers on the same network.",
@@ -822,6 +894,7 @@
     {
       "Number": "4.3.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sendmail is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The sendmail daemon means that the system can operate as a mail server.",
@@ -834,6 +907,7 @@
     {
       "Number": "4.3.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure timed is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The timed daemon implements the legacy UNIX time service.",
@@ -846,6 +920,7 @@
     {
       "Number": "4.3.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure autoconf6 is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts autoconf6 on system startup. This is to automatically configure IPv6\ninterfaces at boot time.",
@@ -857,6 +932,7 @@
     {
       "Number": "4.3.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ndpd-host is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts ndpd-host on system startup. This is the Neighbor Discovery Protocol\n(NDP) daemon.\nThe ndpd-host command handles the default route, which includes the default router,\nthe default interface, and the default interface address. However, the ndpd-host\ncommand does not overwrite the static default routes that are set on the host. When the\ndaemon is stopped, the daemon cleans up the prefix addresses and the routes that are\ncreated during its lifetime.",
@@ -869,6 +945,7 @@
     {
       "Number": "4.3.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ndpd-router is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts ndpd-router on system startup. This manages the Neighbor\nDiscovery Protocol (NDP) for non kernel activities.\nIt receives Router Solicitations and sends Router Advertisements. It can also exchange\nrouting information using the RIPng protocol.",
@@ -881,6 +958,7 @@
     {
       "Number": "4.3.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure bootps daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the command /usr/sbin/bootpd when required. This service is used\nto provide boot partition data for a network boot. It uses the same UDP port as DHCP\nserver dhcpsd.\nThe recommendation is to disable this service UNLESS you are operating a NIM server.\nWhen using NIM bootps as a service is accepted, but the preference would be to\nconfigure a DHCP server with the equivalent information.",
@@ -892,6 +970,7 @@
     {
       "Number": "4.3.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure chargen daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the chargen service when required. This service is used to test the\nintegrity of TCP/IP packets arriving at the destination.",
@@ -903,6 +982,7 @@
     {
       "Number": "4.3.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure comsat daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the comsat service.\nThe comsat daemon receives messages on a datagram port associated with the biff\nservice specification.\nThe recommendation is to leave this service disabled.",
@@ -914,6 +994,7 @@
     {
       "Number": "4.3.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure daytime daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The service should be disabled as it can leave the system vulnerable to DoS ping\nattacks.\nThis entry starts the daytime service when required. This provides the current date and\ntime to other servers on a network.",
@@ -925,6 +1006,7 @@
     {
       "Number": "4.3.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure discard daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the discard service when required. This service is used as a\ndebugging tool by setting up a listening socket which ignores the data it receives.",
@@ -936,6 +1018,7 @@
     {
       "Number": "4.3.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure echo daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the echo service when required. This service sends back data\nreceived by it on a specified port.",
@@ -947,6 +1030,7 @@
     {
       "Number": "4.3.4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure exec daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is that rexecd is disabled. This service can be performed securely\nusing OpenSSH.\nThis entry starts the rexecd daemon when required. This daemon executes a\ncommand from a remote system once the connection has been authenticated.",
@@ -958,6 +1042,7 @@
     {
       "Number": "4.3.4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure finger daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the fingerd daemon.",
@@ -969,6 +1054,7 @@
     {
       "Number": "4.3.4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ftpd daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the ftpd daemon when required. This service is used for transferring\nfiles from/to a remote machine.\nThe recommendation is that ftp is disabled and sftp is used as a replacement file and\ndirectory copying mechanism.",
@@ -980,6 +1066,7 @@
     {
       "Number": "4.3.4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure imap2 daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the imap2 service when required.",
@@ -991,6 +1078,7 @@
     {
       "Number": "4.3.4.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure instsrv daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the instsrv service when required. This service should be disabled.",
@@ -1002,6 +1090,7 @@
     {
       "Number": "4.3.4.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure klogin daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the klogin service when required. This is a kerberized login service,\nwhich provides a higher degree of security over traditional rlogin and telnet.",
@@ -1013,6 +1102,7 @@
     {
       "Number": "4.3.4.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure kshell daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the kshell service when required. This is a kerberized remote shell\nservice, which provides a higher degree of security over traditional rsh.",
@@ -1024,6 +1114,7 @@
     {
       "Number": "4.3.4.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure netstat daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry executes the command netstat -f inet. This service is displays active IP\nconnections on a server.\nThe recommendation is to leave this disabled.",
@@ -1035,6 +1126,7 @@
     {
       "Number": "4.3.4.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ntalk daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the talkd daemon when required. This service establishes a two-way\ncommunication link between two users, either locally or remotely.",
@@ -1046,6 +1138,7 @@
     {
       "Number": "4.3.4.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure pcnfsd daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the pcnfsd daemon when required. This service is an authentication\nand printing program, which uses NFS to provide file transfer services.",
@@ -1057,6 +1150,7 @@
     {
       "Number": "4.3.4.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure pop3 daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the pop3 service when required.",
@@ -1068,6 +1162,7 @@
     {
       "Number": "4.3.4.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rexd daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the rxed service when required.\nThis service should be disabled if it is not required.",
@@ -1079,6 +1174,7 @@
     {
       "Number": "4.3.4.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rlogin daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the rlogin daemon when required. This service authenticates remote\nuser logins.",
@@ -1090,6 +1186,7 @@
     {
       "Number": "4.3.4.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rquotad daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the rquotad service when required. This allows NFS clients to enforce\ndisk quotas on locally mounted filesystems.",
@@ -1101,6 +1198,7 @@
     {
       "Number": "4.3.4.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rstatd daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the rstatd daemon. This service is used to provide kernel statistics\nand other monitorable parameters such as CPU usage, system uptime, network usage\netc.\nThis service should be disabled if not explicitly required by performance monitoring\nsoftware to collect statistics.",
@@ -1112,6 +1210,7 @@
     {
       "Number": "4.3.4.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rsync daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The rsync daemon can be used to synchronize files between systems over network\nlinks.",
@@ -1123,6 +1222,7 @@
     {
       "Number": "4.3.4.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rusersd daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the rsusersd daemon when required. This service provides a list of\ncurrent users active on a system.",
@@ -1134,6 +1234,7 @@
     {
       "Number": "4.3.4.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rwalld daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the rwalld daemon when required. This service allows remote users\nto broadcast system wide messages.",
@@ -1145,6 +1246,7 @@
     {
       "Number": "4.3.4.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure shell daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the rshd daemon when required. This daemon executes a command\nfrom a remote system.",
@@ -1156,6 +1258,7 @@
     {
       "Number": "4.3.4.26",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sprayd daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the sprayd daemon when required. This service is used as a tool to\ngenerate UDP packets for testing and diagnosing network problems.",
@@ -1167,6 +1270,7 @@
     {
       "Number": "4.3.4.27",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure talk daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the talkd daemon when required. This service establishes a two-way\ncommunication link between two users, either locally or remotely.",
@@ -1178,6 +1282,7 @@
     {
       "Number": "4.3.4.28",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure telnetd daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is that telnet is disabled and OpenSSH is used as a replacement\nmechanism.\nThis entry starts the telnetd daemon when required. This provides a protocol for\ncommand line access from a remote machine.",
@@ -1190,6 +1295,7 @@
     {
       "Number": "4.3.4.29",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure tftpd daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the tftp service when required.",
@@ -1201,6 +1307,7 @@
     {
       "Number": "4.3.4.30",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure time daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the time service when required. This service can be used to\nsynchronize system clocks.",
@@ -1212,6 +1319,7 @@
     {
       "Number": "4.3.4.31",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure uucp daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the uucp service when required. This service facilitates file copying\nbetween networked servers.",
@@ -1223,6 +1331,7 @@
     {
       "Number": "4.3.4.32",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure xmquery daemon is not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the xmquery daemon when required.",
@@ -1234,6 +1343,7 @@
     {
       "Number": "4.4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NFS client mounts are disabled in /etc/filesystems",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable automated mount of remote NFS shares.",
@@ -1247,6 +1357,7 @@
     {
       "Number": "4.4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NFS server services are not in use",
       "Profile Applicability": "•  Level 1",
       "Description": "De-install NFS server if the server does not act as an NFS server to remote clients. An\nexpected exception is a system configured as a NIM server.",
@@ -1259,6 +1370,7 @@
     {
       "Number": "4.4.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NFS client mounts include nosuid and nodev options",
       "Profile Applicability": "•  Level 1",
       "Description": "When using NFS shares ensure that suid/sgid program execution and/or access to\nsystem devices via permissions set on any mounted NFS filesystem are disabled.",
@@ -1270,6 +1382,7 @@
     {
       "Number": "4.4.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure localhost aliases do not exist in /etc/exports",
       "Profile Applicability": "•  Level 1",
       "Description": "Remove any reference to localhost or localhost aliases from /etc/exports.",
@@ -1281,6 +1394,7 @@
     {
       "Number": "4.4.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure NFS exports use allow lists",
       "Profile Applicability": "•  Level 2",
       "Description": "Only allow explicitly defined host access to NFS exported filesystems and directories.",
@@ -1293,6 +1407,7 @@
     {
       "Number": "4.4.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access by root over nfs is disabled or blocked",
       "Profile Applicability": "•  Level 1",
       "Description": "For each NFS export, ensure that the anon aka root_squash option is set to -2 or -1.",
@@ -1304,6 +1419,7 @@
     {
       "Number": "4.4.1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure secure RPC authentication is enabled",
       "Profile Applicability": "•  Level 2",
       "Description": "To enhance server-client authentication ensure that the secure option is selected for\nevery export.",
@@ -1315,6 +1431,7 @@
     {
       "Number": "4.4.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure File System Level encryption is enabled",
       "Profile Applicability": "•  Level 2",
       "Description": "When there is a requirement for file based encryption for unauthorized users for both\nlive systems and encryption at rest the preferred mechanism is EFS - encrypted file\nsystems.",
@@ -1329,6 +1446,7 @@
     {
       "Number": "4.4.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only / permits device files.",
       "Profile Applicability": "•  Level 1",
       "Description": "The filesystem mount option nodev ensures that special device files are not recognized\nas device files. This recommendation audits all rootvg filesystems to ensure that only\nthe root filesystem '/' allows the use of device special files.",
@@ -1341,6 +1459,7 @@
     {
       "Number": "4.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sockthresh is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The sockthresh parameter value determines what percentage of the total memory\nallocated to networking, set via thewall, can be used for sockets.",
@@ -1352,6 +1471,7 @@
     {
       "Number": "4.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure bcastping is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The bcastping parameter determines whether the system responds to ICMP echo\npackets sent to the broadcast address.",
@@ -1363,6 +1483,7 @@
     {
       "Number": "4.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure clean_partial_conns is enabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The clean_partial_conns parameter determines whether or not the system is open to\nSYN attacks. This parameter, when enabled, clears down connections in the SYN\nRECEIVED state after a set period of time. This attempts to stop DoS attacks when a\nhacker may flood a system with SYN flag set packets.",
@@ -1374,6 +1495,7 @@
     {
       "Number": "4.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure directed_broadcast is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The directed_broadcast parameter determines whether or not the system allows a\ndirected broadcast to a network gateway.",
@@ -1385,6 +1507,7 @@
     {
       "Number": "4.5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure icmpaddressmask is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The icmpaddressmask parameter determines whether the system responds to an ICMP\naddress mask ping.",
@@ -1396,6 +1519,7 @@
     {
       "Number": "4.5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ipforwarding is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The ipforwarding parameter determines whether or not the system forwards TCP/IP\npackets.",
@@ -1407,6 +1531,7 @@
     {
       "Number": "4.5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ip6forwarding is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The ip6forwarding parameter determines whether or not the system forwards IPv6\nTCP/IP packets.",
@@ -1418,6 +1543,7 @@
     {
       "Number": "4.5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ipignoreredirects is enabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The ipignoreredirects parameter determines whether or not the system will process\nIP redirects.",
@@ -1429,6 +1555,7 @@
     {
       "Number": "4.5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ipsendredirects is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The ipsendredirects parameter determines whether or not the system forwards re-\ndirected TCP/IP packets.",
@@ -1440,6 +1567,7 @@
     {
       "Number": "4.5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ipsrcrouteforward is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The ipsrcrouteforward parameter determines whether or not the system forwards\nIPV4 source-routed packets.",
@@ -1451,6 +1579,7 @@
     {
       "Number": "4.5.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ipsrcrouterecv is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The ipsrcrouterecv parameter determines whether the system accepts source routed\npackets.",
@@ -1462,6 +1591,7 @@
     {
       "Number": "4.5.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ipsrcroutesend is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The ipsrcroutesend parameter determines whether or not the system can send\nsource-routed packets.",
@@ -1473,6 +1603,7 @@
     {
       "Number": "4.5.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ip6srcrouteforward is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The ip6srcrouteforward parameter determines whether or not the system forwards\nIPV6 source-routed packets.",
@@ -1484,6 +1615,7 @@
     {
       "Number": "4.5.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure nfs_use_reserved_ports is enabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The portcheck and nfs_use_reserved_ports parameters force the NFS server\nprocess on the local system to ignore NFS client requests that do not originate from the\nprivileged ports range (ports less than 1024).",
@@ -1495,6 +1627,7 @@
     {
       "Number": "4.5.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure nonlocsrcroute is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The nonlocsrcroute parameter determines whether the system allows source routed\npackets to be addressed to hosts outside of the LAN.",
@@ -1506,6 +1639,7 @@
     {
       "Number": "4.5.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure tcp_pmtu_discover is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The tcp_pmtu_discover parameter controls whether TCP MTU discovery is enabled.",
@@ -1517,6 +1651,7 @@
     {
       "Number": "4.5.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure tcp_tcpsecure is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The tcp_tcpsecure parameter value determines if the system is protected from three\nspecific TCP vulnerabilities: The values are ORed together. If all three values are to be\nset the value to set is: 1|2|4 (or 7).\n• Fake SYN - This is used to terminate an established connection. A\ntcp_tcpsecure bit-value of 1 protects the system from this vulnerability.\n• Fake RST - As above, this is used to terminate an established connection. A\ntcp_tcpsecure bit-value of 2 protects the system from this vulnerability.\n• Fake data - A hacker may inject fake data into an established connection. A\ntcp_tcpsecure bit-value of 4 protects the system from this vulnerability.",
@@ -1528,6 +1663,7 @@
     {
       "Number": "4.5.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure udp_pmtu_discover is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The udp_pmtu_discover parameter controls whether MTU discovery is enabled.",
@@ -1539,6 +1675,7 @@
     {
       "Number": "4.5.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure icmptimestamp is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The icmptimestamp parameter determines whether the system responds to an ICMP\ntimestamp request.",
@@ -1551,6 +1688,7 @@
     {
       "Number": "4.6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CDE is not installed",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is to de-install CDE aka X11.Dt from the system, assuming that it\nis not required and is already installed.",
@@ -1563,6 +1701,7 @@
     {
       "Number": "4.6.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the cmsd service is not available",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the cmsd service when required. This is a calendar and appointment\nservice.",
@@ -1574,6 +1713,7 @@
     {
       "Number": "4.6.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure dtlogin service is not available",
       "Profile Applicability": "•  Level 1",
       "Description": "Do not start CDE automatically on system boot.",
@@ -1585,6 +1725,7 @@
     {
       "Number": "4.6.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure dtspc is not available",
       "Profile Applicability": "•  Level 1",
       "Description": "This entry starts the dtspc service when required. This service is used in response to a\nCDE client request.",
@@ -1596,6 +1737,7 @@
     {
       "Number": "4.6.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CDE daemons have sgid and suid mode disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "CDE buffer overflow vulnerabilities may be exploited by a local user to obtain root\nprivilege via suid/sgid programs owned by root:bin or root:sys.",
@@ -1607,6 +1749,7 @@
     {
       "Number": "4.6.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CDE remote GUI login is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The XDMCP service allows remote systems to start local X login sessions.",
@@ -1619,6 +1762,7 @@
     {
       "Number": "4.6.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CDE screensaver lock is enabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The timeout of keyboard and mouse inactivity before a password protected screensaver\nis invoked by the CDE session manager should be explicitly configured.",
@@ -1631,6 +1775,7 @@
     {
       "Number": "4.6.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CDE login screen hostname is masked",
       "Profile Applicability": "•  Level 1",
       "Description": "The Dtlogin*greeting.labelString parameter is the message displayed in the first\ndialogue box on the CDE login screen. This is where the username is entered.\nThe Dtlogin*greeting.persLabelString is the message displayed in the second\ndialogue box on the CDE login screen. This is where the password is entered.",
@@ -1643,6 +1788,7 @@
     {
       "Number": "4.6.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to /etc/dt/config/Xconfig is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/dt/config/Xconfig file is used to customize CDE DT login attributes.\nEnsure this file is owned by root:bin and permissions prevent group and other from\nwriting to the file.",
@@ -1654,6 +1800,7 @@
     {
       "Number": "4.6.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the file /etc/dt/config/Xservers is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/dt/config/Xservers contains entries to start the Xserver on the local\ndisplay. Ensure this file is owned by root:bin and prevents group and other from\nwriting to it.",
@@ -1665,6 +1812,7 @@
     {
       "Number": "4.6.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to Xresources is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/dt/config/*/Xresources file contains appearance and behavior resources\nfor the Dtlogin login screen.",
@@ -1676,6 +1824,7 @@
     {
       "Number": "4.6.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root access to ftpd is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "This change adds the root user to the /etc/ftpusers file, which disables ftp for root.",
@@ -1687,6 +1836,7 @@
     {
       "Number": "4.6.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ftpd login banner is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Set an ftpd login banner which displays the acceptable usage policy.",
@@ -1698,6 +1848,7 @@
     {
       "Number": "4.6.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ftpd umask is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The umask of the ftpd service should be set to at least 027 in order to prevent the FTP\ndaemon process from creating world-accessable, group-writeable files by default.",
@@ -1709,6 +1860,7 @@
     {
       "Number": "4.6.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure latest version of openssh is installed",
       "Profile Applicability": "•  Level 1",
       "Description": "OpenSSH is the expected program for remote command line access. It provides\nencrypted protocols such as SSH and SCP/SFTP.",
@@ -1720,6 +1872,7 @@
     {
       "Number": "4.6.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure /etc/shosts.equiv and /etc/rhosts.equiv are removed",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is to remove both the /etc/shosts.equiv and\n/etc/rhosts.equiv file. This is a consequence of the recommendation to not use\nHostbasedAuthentification.",
@@ -1733,6 +1886,7 @@
     {
       "Number": "4.6.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sftp-server arguments are configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The sftp-server is started by the sshd server after authentication has been completed\nsuccessfully. The process runs with the euid of the authenticated user. The sftp-\nserver does not inherit the logging levels from sshd and they must be configured\nmanually.\nSFTP provides several logging levels with varying amounts of verbosity. The DEBUG\noptions are specifically not recommended other than strictly for debugging SSH\ncommunications. These levels provide so much data that it is difficult to identify\nimportant security information, and may violate the privacy of users.",
@@ -1744,6 +1898,7 @@
     {
       "Number": "4.6.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd access is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "There are several options available to limit which users and group can access the\nsystem via SSH. It is recommended that at least one of the following options be\nleveraged:\n• AllowUsers:\no The AllowUsers variable gives the system administrator the option of\nallowing specific users to ssh into the system. The list consists of space\nseparated user names. Numeric user IDs are not recognized with this\nvariable. If a system administrator wants to restrict user access further by\nonly allowing the allowed users to log in from a particular host, the entry\ncan be specified in the form of user@host.\n• AllowGroups:\no The AllowGroups variable gives the system administrator the option of\nallowing specific groups of users to ssh into the system. The list consists\nof space separated group names. Numeric group IDs are not recognized\nwith this variable.\n• DenyUsers:\no The DenyUsers variable gives the system administrator the option of\ndenying specific users to ssh into the system. The list consists of space\nseparated user names. Numeric user IDs are not recognized with this\nvariable. If a system administrator wants to restrict user access further by\nspecifically denying a user's access from a particular host, the entry can\nbe specified in the form of user@host.\n• DenyGroups:\no The DenyGroups variable gives the system administrator the option of\ndenying specific groups of users to ssh into the system. The list consists\nof space separated group names. Numeric group IDs are not recognized\nwith this variable.",
@@ -1756,6 +1911,7 @@
     {
       "Number": "4.6.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd Banner is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The Banner parameter specifies a file whose contents must be sent to the remote user\nbefore authentication is permitted. By default, no banner is displayed.",
@@ -1768,6 +1924,7 @@
     {
       "Number": "4.6.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd Ciphers are configured",
       "Profile Applicability": "•  Level 1",
       "Description": "This variable limits the ciphers that SSH can use during communication.\nNotes:\n• Some organizations may have stricter requirements for approved ciphers.\n• Ensure that ciphers used are in compliance with site policy.\n• The only \"strong\" ciphers currently FIPS 140 compliant are:\no aes256-gcm@openssh.com\no aes128-gcm@openssh.com\no aes256-ctr\no aes192-ctr\no aes128-ctr",
@@ -1779,6 +1936,7 @@
     {
       "Number": "4.6.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd HostbasedAuthentication is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The HostbasedAuthentication parameter specifies if authentication is allowed\nthrough trusted hosts via the user of .rhosts, or /etc/hosts.equiv, along with\nsuccessful public key client host authentication.",
@@ -1791,6 +1949,7 @@
     {
       "Number": "4.6.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd IgnoreRhosts is enabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The IgnoreRhosts parameter specifies that .rhosts and .shosts files will not be used\nin RhostsRSAAuthentication or HostbasedAuthentication.",
@@ -1804,6 +1963,7 @@
     {
       "Number": "4.6.3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd KexAlgorithms is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Key exchange is any method in cryptography by which cryptographic keys are\nexchanged between two parties, allowing use of a cryptographic algorithm. If the sender\nand receiver wish to exchange encrypted messages, each must be equipped to encrypt\nmessages to be sent and decrypt messages received\nNotes:\n• Kex algorithms have a higher preference the earlier they appear in the list\n• Some organizations may have stricter requirements for approved Key exchange\nalgorithms\n• Ensure that Key exchange algorithms used are in compliance with site policy\n• The only Key Exchange Algorithms currently FIPS 140-2 approved are:\n- ecdh-sha2-nistp256 - ecdh-sha2-nistp384 - ecdh-sha2-nistp521 - diffie-hellman-\ngroup-exchange-sha256 - diffie-hellman-group16-sha512 - diffie-hellman-\ngroup18-sha512 - diffie-hellman-group14-sha256\n• The Key Exchange algorithms supported by OpenSSH 8.2 are:\ncurve25519-sha256\ncurve25519-sha256@libssh.org\ndiffie-hellman-group1-sha1\ndiffie-hellman-group14-sha1\ndiffie-hellman-group14-sha256\ndiffie-hellman-group16-sha512\ndiffie-hellman-group18-sha512\ndiffie-hellman-group-exchange-sha1\ndiffie-hellman-group-exchange-sha256\necdh-sha2-nistp256\necdh-sha2-nistp384\necdh-sha2-nistp521\nsntrup4591761x25519-sha512@tinyssh.org",
@@ -1818,6 +1978,7 @@
     {
       "Number": "4.6.3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd LogLevel is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "SSH provides several logging levels with varying amounts of verbosity. The DEBUG\noptions are specifically not recommended other than strictly for debugging SSH\ncommunications. These levels provide so much data that it is difficult to identify\nimportant security information, and may violate the privacy of users.",
@@ -1830,6 +1991,7 @@
     {
       "Number": "4.6.3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd MACs are configured",
       "Profile Applicability": "•  Level 1",
       "Description": "This variable limits the types of MAC algorithms that SSH can use during\ncommunication.\nNotes:\n• Some organizations may have stricter requirements for approved MACs.\n• Ensure that MACs used are in compliance with site policy.\n• The only \"strong\" MACs currently FIPS 140 approved are:\no HMAC-SHA1\no HMAC-SHA2-256\no HMAC-SHA2-384\no HMAC-SHA2-512",
@@ -1842,6 +2004,7 @@
     {
       "Number": "4.6.3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd MaxAuthTries is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The MaxAuthTries parameter specifies the maximum number of authentication\nattempts permitted per connection. When the login failure count reaches half the\nnumber, error messages will be written to the syslog file detailing the login failure.",
@@ -1852,6 +2015,7 @@
     {
       "Number": "4.6.3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd PermitEmptyPasswords is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is to edit the /etc/ssh/sshd_config file to ensure that the SSH\ndaemon does not authenticate users with a null password.",
@@ -1864,6 +2028,7 @@
     {
       "Number": "4.6.3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd PermitRootLogin is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "This recommendation disables direct root login via SSH using a password. To be\nabsolutely certain direct login is disabled the recommendation requires this variable is\nset rather than rely on a default that might change after an update to SSH.\nThe recommendation requires an edit of the file /etc/ssh/sshd_config file to disable\ndirect root login.",
@@ -1877,6 +2042,7 @@
     {
       "Number": "4.6.3.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure sshd PermitRootLogin is disabled",
       "Profile Applicability": "•  Level 2",
       "Description": "The PermitRootLogin parameter specifies if the root user can log in using SSH. The\ncurrent default is prohibit-password.",
@@ -1890,6 +2056,7 @@
     {
       "Number": "4.6.3.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd PermitUserEnvironment is disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "The PermitUserEnvironment option allows users to present environment options to\nthe SSH daemon.",
@@ -1901,6 +2068,7 @@
     {
       "Number": "4.6.3.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd ReKeyLimit is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "This variable specifies the maximum amount of data that may be transmitted before the\nsession key is renegotiated, optionally followed by a maximum amount of time that may\npass before the session key is renegotiated.",
@@ -1913,6 +2081,7 @@
     {
       "Number": "4.6.3.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Note: To clarify, the two settings described below are only meant for idle connections\nfrom a protocol perspective and are not meant to check if the user is active or not. An\nidle user does not mean an idle connection. SSH does not and never had, intentionally,\nthe capability to drop idle users. In SSH versions before 8.2p1 there was a bug that\ncaused these values to behave in such a manner that they were abused to disconnect\nidle users. This bug has been resolved in 8.2p1 and thus it can no longer be abused\ndisconnect idle users.\nThe two options ClientAliveInterval and ClientAliveCountMax control the timeout\nof SSH sessions. Taken directly from man 5 sshd_config:\n• ClientAliveInterval Sets a timeout interval in seconds after which if no data\nhas been received from the client, sshd(8) will send a message through the\nencrypted channel to request a response from the client. The default is 0,\nindicating that these messages will not be sent to the client.\n• ClientAliveCountMax Sets the number of client alive messages which may be\nsent without sshd(8) receiving any messages back from the client. If this\nthreshold is reached while client alive messages are being sent, sshd will\ndisconnect the client, terminating the session. It is important to note that the use\nof client alive messages is very different from TCPKeepAlive. The client alive\nmessages are sent through the encrypted channel and therefore will not be\nspoofable. The TCP keepalive option en‐abled by TCPKeepAlive is spoofable.\nThe client alive mechanism is valuable when the client or server depend on\nknowing when a connection has become unresponsive.\nThe default value is 3. If ClientAliveInterval is set to 15, and ClientAliveCountMax\nis left at the default, unresponsive SSH clients will be disconnected after\napproximately 45 seconds. Setting a zero ClientAliveCountMax disables\nconnection termination.",
@@ -1925,6 +2094,7 @@
     {
       "Number": "4.6.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sendmail version information is hidden",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is to change both the default sendmail greeting and HELP output\nto not display the sendmail version.",
@@ -1937,6 +2107,7 @@
     {
       "Number": "4.6.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sendmail PrivacyOptions is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is to ensure that PrivacyOptions includes at least three settings:\n• authwarnings (a default)\n• novrfy\n• noexpn",
@@ -1948,6 +2119,7 @@
     {
       "Number": "4.6.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to /etc/mail/sendmail.cf is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The access controls for /etc/mail/sendmail.cf are applied.",
@@ -1959,6 +2131,7 @@
     {
       "Number": "4.6.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to /var/spool/clientmqueue is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommended DAC (discretionary access control) settings for the\n/var/spool/clientmqueue directory are applied.",
@@ -1970,6 +2143,7 @@
     {
       "Number": "4.6.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to /var/spool/mqueue is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommended DAC (discretionary access control) settings for the\n/var/spool/mqueue directory are applied.",
@@ -1981,6 +2155,7 @@
     {
       "Number": "4.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure herald is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The contents of the herald are displayed to users prior to login for local terminals.",
@@ -1992,6 +2167,7 @@
     {
       "Number": "4.7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure logindelay is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the number of seconds delay between each failed login attempt. This works as\na multiplier, so if the parameter is set to 10, after the first failed login it would delay for\n10 seconds, after the second failed login 20 seconds etc.",
@@ -2003,6 +2179,7 @@
     {
       "Number": "4.7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure loginretries is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the number of attempts a user has to login to the system before their account is\ndisabled.",
@@ -2015,6 +2192,7 @@
     {
       "Number": "4.7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure logintimeout is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the number of seconds during which the password must be typed at login.",
@@ -2026,6 +2204,7 @@
     {
       "Number": "4.7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TMOUT is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "TMOUT and TIMEOUT are environmental setting that activate the timeout of a shell. The\nvalue is in seconds.\n• TMOUT=n - Sets the shell timeout to n seconds. A setting of TMOUT=0, or unset\nTMOUT disables the automatic session timeout.\n• readonly TMOUT- Both export and lock TMOUT environmental variable to it's\npresent value, preventing unwanted modification during run-time.",
@@ -2038,6 +2217,7 @@
     {
       "Number": "4.7.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Unattended terminal session timeout is 900 seconds (or less) - readonly",
       "Profile Applicability": "•  Level 2",
       "Description": "TMOUT and TIMEOUT are environmental setting that activate the timeout of a shell. The\nvalue is in seconds.\n• TMOUT=n - Sets the shell timeout to n seconds. A setting of TMOUT=0, or unset\nTMOUT disables the automatic session timeout.\n• readonly TMOUT- Both export and lock TMOUT environmental variable to it's\npresent value, preventing unwanted modification during run-time.",
@@ -2051,6 +2231,7 @@
     {
       "Number": "4.8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root access is controlled",
       "Profile Applicability": "•  Level 1",
       "Description": "Restricts access to root via su to members of a specific group. Direct login via console\nand/or remote login via telnet is blocked.",
@@ -2063,6 +2244,7 @@
     {
       "Number": "4.8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root user default shell is ksh",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that the shell for the root user is set to /usr/bin/ksh",
@@ -2074,6 +2256,7 @@
     {
       "Number": "4.8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure core dumps are disabled",
       "Profile Applicability": "•  Level 1",
       "Description": "This change disables core dumps in the default user stanza of /etc/security/limits\nand also ensures the fullcore kernel parameter is set to false.",
@@ -2085,6 +2268,7 @@
     {
       "Number": "4.8.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default path does not include current working directory",
       "Profile Applicability": "•  Level 1",
       "Description": "This change removes any \".\" or \"::\" entries from /etc/environment. If a \".\" or \"::\" is\npresent the current working directory is included in the default search path.",
@@ -2096,6 +2280,7 @@
     {
       "Number": "4.8.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root user path does not include current working directory",
       "Profile Applicability": "•  Level 1",
       "Description": "This change removes any \".\" or \"::\" entries from the root PATH. If a \".\" or \"::\" is present\nthe current working directory is included in the search path.",
@@ -2107,6 +2292,7 @@
     {
       "Number": "4.8.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure motd is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Create a /etc/motd file which displays, post initial logon, a statutory warning message.",
@@ -2118,6 +2304,7 @@
     {
       "Number": "4.9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Address space layout randomization is enabled",
       "Profile Applicability": "•  Level 1",
       "Description": "Address space layout randomization (ASLR) is an exploit mitigation technique which\nrandomly arranges the address space of key data areas of a process.",
@@ -2130,6 +2317,7 @@
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all local user accounts have a hashed password",
       "Profile Applicability": "•  Level 1",
       "Description": "All (unlocked) accounts on the server must have a password.\nFor this recommendation we look at the so-called files registery - as we cannot reliably\nreview the entries kept in a centralized authentication system such as LDAP or\nKerberos.",
@@ -2142,6 +2330,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure usernames and UIDs are unique",
       "Profile Applicability": "•  Level 1",
       "Description": "All users should have a unique UID. In particular the only user on the system to have a\nUID of 0 should be the root user. Likewise, usernames need to be verified as unique.",
@@ -2154,6 +2343,7 @@
     {
       "Number": "5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure group names and GIDs are unique",
       "Profile Applicability": "•  Level 1",
       "Description": "All groups should have a unique GID on the system.",
@@ -2165,6 +2355,7 @@
     {
       "Number": "5.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an Inventory of Administrator accounts is established and maintained",
       "Profile Applicability": "•  Level 1",
       "Description": "AIX defines Administrator accounts with the with the attribute admin. When true the\naccount is Administrator and when false the account is considered User.",
@@ -2176,6 +2367,7 @@
     {
       "Number": "5.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an Inventory of user accounts is established and maintained",
       "Profile Applicability": "•  Level 1",
       "Description": "AIX defines Administrator accounts with the with the attribute admin. When true the\naccount is Administrator and when false the account is considered User.",
@@ -2187,6 +2379,7 @@
     {
       "Number": "5.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all local user accounts have valid stanzas in /etc/security/passwd",
       "Profile Applicability": "•  Level 1",
       "Description": "AIX uses two files to store information about local user accounts, the traditional\n/etc/passwd and also /etc/security/passwd. This latter file stores hashed\npasswords and metadata about the user account such as the last password change and\nwhether the account is permitted to login.",
@@ -2198,6 +2391,7 @@
     {
       "Number": "5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure histsize is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the number of previous passwords that a user may not reuse.",
@@ -2210,6 +2404,7 @@
     {
       "Number": "5.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure minimum password age is configured",
       "Profile Applicability": "•  Level 2",
       "Description": "The minimum password age determines the number of weeks that you must use a\npassword before you can change it.",
@@ -2223,6 +2418,7 @@
     {
       "Number": "5.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure password history expiry is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The history expiry determines the number of weeks that a user will not be able to reuse\na password.",
@@ -2234,6 +2430,7 @@
     {
       "Number": "5.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure passwords are controlled by password attributes",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure passwords are required to pass password attribute controls.",
@@ -2245,6 +2442,7 @@
     {
       "Number": "5.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure maxexpired is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the number of weeks after maxage, that a password can be reset by the user.",
@@ -2256,6 +2454,7 @@
     {
       "Number": "5.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure password expiration is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The maximum password age attribute (maxage) determines the maximum number of\nweeks that you can use a password before you must change it.",
@@ -2268,6 +2467,7 @@
     {
       "Number": "5.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure pwd_algorithm is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the loadable password algorithm used when storing user passwords.",
@@ -2281,6 +2481,7 @@
     {
       "Number": "5.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a strong password hashing algorithm is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is to change the default password hash algorithm to ssha512 (see\nrecommendation \"Ensure pwd_algorithm is configured\"). However, changing the default\nalgorithm away from crypt is not enough. The user must supply a new password\nbefore a new hashed version of the password is stored in the shadow password file\n/etc/security/password.",
@@ -2292,6 +2493,7 @@
     {
       "Number": "5.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minimum password length is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The minimum password length setting determines the lowers number of characters that\nmake up a password for a user account. There are many different theories about how to\ndetermine the best password length for an organization, but perhaps \"passphrase\" is a\nbetter term than \"password\".\nThe minlen option sets the minimum acceptable size for the new password.",
@@ -2304,6 +2506,7 @@
     {
       "Number": "5.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure number of characters changed in new password is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "The mindiff option sets the number of characters in a password that must not be\npresent in the old password.",
@@ -2315,6 +2518,7 @@
     {
       "Number": "5.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minalpha is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the minimum number of alphabetic characters in a password.",
@@ -2326,6 +2530,7 @@
     {
       "Number": "5.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minother is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the number of characters within a password which must be non-alphabetic.",
@@ -2337,6 +2542,7 @@
     {
       "Number": "5.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure password maximum repeated characters is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "maxrepeats defines the maximum number of times a character may appear in a\npassword.",
@@ -2349,6 +2555,7 @@
     {
       "Number": "5.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure mindigit is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the minimum number of digits in a password.",
@@ -2360,6 +2567,7 @@
     {
       "Number": "5.2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minloweralpha is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the minimum number of lower case alphabetic characters in a password.",
@@ -2371,6 +2579,7 @@
     {
       "Number": "5.2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minupperalpha is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the minimum number of upper case alphabetic characters in a password.",
@@ -2382,6 +2591,7 @@
     {
       "Number": "5.2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minspecialchar is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the minimum number of special characters in a password.",
@@ -2393,6 +2603,7 @@
     {
       "Number": "5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure user adm is secured",
       "Profile Applicability": "•  Level 1",
       "Description": "This change locks and disables login access for the adm user account.",
@@ -2404,6 +2615,7 @@
     {
       "Number": "5.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure user bin is secured",
       "Profile Applicability": "•  Level 1",
       "Description": "This change locks and disables login access for the bin user account.",
@@ -2415,6 +2627,7 @@
     {
       "Number": "5.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure user daemon is secured",
       "Profile Applicability": "•  Level 1",
       "Description": "This change locks and disables login access for the daemon user account.",
@@ -2426,6 +2639,7 @@
     {
       "Number": "5.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure user guest is secured",
       "Profile Applicability": "•  Level 1",
       "Description": "This change locks and disables login access for the guest user account.",
@@ -2438,6 +2652,7 @@
     {
       "Number": "5.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure user lpd is secured",
       "Profile Applicability": "•  Level 1",
       "Description": "This change locks and disables login access for the lpd user account.",
@@ -2449,6 +2664,7 @@
     {
       "Number": "5.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure user nobody is secured",
       "Profile Applicability": "•  Level 1",
       "Description": "This change locks and disables login access for the nobody user account.",
@@ -2460,6 +2676,7 @@
     {
       "Number": "5.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure user nuucp is secured",
       "Profile Applicability": "•  Level 1",
       "Description": "This change locks and disables login access for the nuucp user account.",
@@ -2471,6 +2688,7 @@
     {
       "Number": "5.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure user sys is secured",
       "Profile Applicability": "•  Level 1",
       "Description": "This change locks and disables login access for the sys user account.",
@@ -2482,6 +2700,7 @@
     {
       "Number": "5.3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure user uucp is secured",
       "Profile Applicability": "•  Level 1",
       "Description": "This change locks and disables login access for the uucp user account.",
@@ -2493,6 +2712,7 @@
     {
       "Number": "5.3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure System Accounts cannot access system using ftp.",
       "Profile Applicability": "•  Level 1",
       "Description": "If ftp is active on the system, the file /etc/ftpusers is a deny list used by ftp daemon\ncontaining a list of users who are not allowed to access the system via ftp.",
@@ -2505,6 +2725,7 @@
     {
       "Number": "6.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure sudo is installed",
       "Profile Applicability": "•  Level 2",
       "Description": "The recommendation is to install and configure sudo, to reflect the privileged command\naccess requirements of all users of the system.",
@@ -2517,6 +2738,7 @@
     {
       "Number": "6.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure sudo logging is active",
       "Profile Applicability": "•  Level 2",
       "Description": "All commands executed via sudo should be logged to either syslog (default) or a\ndedicated log file\nNote: visudo edits the sudoers file in a safe fashion, analogous to vipw(8). visudo locks\nthe sudoers file against multiple simultaneous edits, provides basic sanity checks, and\nchecks or parse errors. If the sudoers file is currently being edited you will receive a\nmessage to try again later.",
@@ -2529,6 +2751,7 @@
     {
       "Number": "6.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure sudo commands use pty",
       "Profile Applicability": "•  Level 2",
       "Description": "sudo can be configured to run only from a pseudo terminal (pseudo-pty)",
@@ -2541,6 +2764,7 @@
     {
       "Number": "6.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure at is restricted to authorized users",
       "Profile Applicability": "•  Level 1",
       "Description": "at allows fairly complex time specifications, extending the POSIX.2 standard. It accepts\ntimes of the form HH:MM to run a job at a specific time of day. (If that time is already\npast, the next day is assumed.) You may also specify midnight, noon, or teatime (4pm)\nand you can have a time-of-day suffixed with AM or PM for running in the morning or\nthe evening. You can also say what day the job will be run, by giving a date in the form\nmonth-name day with an optional year, or giving a date of the form MMDD[CC]YY,\nMM/DD/[CC]YY, DD.MM.[CC]YY or [CC]YY-MM-DD. The specification of a date must\nfollow the specification of the time of day. You can also give times like now + count\ntime-units, where the time-units can be minutes, hours, days, or weeks and you can tell\nat to run the job today by suffixing the time with today and to run the job tomorrow by\nsuffixing the time with tomorrow.\nThe /var/adm/cron/at.allow and /var/adm/cron/at.deny files determine which\nuser can submit commands for later execution via at or batch. The format of the files is\na list of usernames, one on each line. Whitespace is not permitted. If the file\n/var/adm/cron/at.allow exists, only usernames mentioned in it are allowed to use\nat. If /var/adm/cron/at.allow does not exist, /var/adm/cron/at.deny is checked,\nevery username not mentioned in it is then allowed to use at. An empty\n/var/adm/cron/at.deny means that every user may use at.",
@@ -2553,6 +2777,7 @@
     {
       "Number": "6.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to crontab is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "crontab is the program used to install, deinstall, list or execute the tables used to drive\nthe cron daemon. Each user can have their own crontab, and though files are created,\nthey are not intended to be edited directly.\nIf the /var/adm/cron/cron.allow file exists, then you must be listed (one user per\nline) therein in order to be allowed to use this command. If the\n/var/adm/cron/cron.allow file does not exist but the /var/adm/cron/cron.deny\nfile does exist, then you must not be listed in the /var/adm/cron/cron.deny file in\norder to use this command.\nIf neither of these files exists, then depending on site-dependent configuration\nparameters, only the super user will be allowed to use this command, or all users will be\nable to use this command.\nIf both files exist then /var/adm/cron/cron.allow takes precedence. Which means\nthat /var/adm/cron/cron.deny is not considered and your user must be listed in\n/var/adm/cron/cron.allow in order to be able to use the crontab.",
@@ -2566,6 +2791,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Fix Level Recommendation Tool Vulnerability Checker Script (FLRTVC) is regularly checked",
       "Profile Applicability": "•  Level 1",
       "Description": "The Fix Level Recommendation Tool Vulnerability Checker Script (FLRTVC) is a ksh\nscript which uses data from the IBM website to compare the installed filesets and\ninterim fixes on the system against known vulnerabilities and HIPER (High Impact\nPERvasive) issues.",
@@ -2578,6 +2804,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure system firmware updates are installed",
       "Profile Applicability": "•  Level 1",
       "Description": "Security vulnerabilities and functional improvements are regularly addressed through\nfirmware updates to the system and adapter firmware.",
@@ -2590,6 +2817,7 @@
     {
       "Number": "8.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure /audit filesystem has been created and configured",
       "Profile Applicability": "•  Level 2",
       "Description": "This recommendation provides guidance for preparing an AIX system to operate with\nAUDIT active.",
@@ -2603,6 +2831,7 @@
     {
       "Number": "8.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Audit bin(ary) audit event collection is configured",
       "Profile Applicability": "•  Level 2",
       "Description": "This recommendation configures AIX auditing in bin mode.",
@@ -2615,6 +2844,7 @@
     {
       "Number": "8.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure modification to TE system is audited",
       "Profile Applicability": "•  Level 1",
       "Description": "At Level 1, Trusted Execution (TE) should be actively monitoring for applications not yet\nallowlisted. The recommendation for this is in section two.\nAdditionally, the AIX AUDIT system needs to be configured for modifications to the TE\nsubsystem.",
@@ -2625,6 +2855,7 @@
     {
       "Number": "8.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure syslog local logging is configured",
       "Profile Applicability": "•  Level 1",
       "Description": "This recommendation implements a local syslog configuration.",
@@ -2638,6 +2869,7 @@
     {
       "Number": "8.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure syslog is configured to send logs to a remote log host",
       "Profile Applicability": "•  Level 2",
       "Description": "This recommendation implements a remote syslog configuration.",
@@ -2650,6 +2882,7 @@
     {
       "Number": "8.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure syslog is not configured to receive logs from a remote client",
       "Profile Applicability": "•  Level 1",
       "Description": "This recommendation prevents the local syslogd daemon from accepting messages\nfrom other hosts on the network. Only central syslog servers, should accept remote\nsyslog messages.",

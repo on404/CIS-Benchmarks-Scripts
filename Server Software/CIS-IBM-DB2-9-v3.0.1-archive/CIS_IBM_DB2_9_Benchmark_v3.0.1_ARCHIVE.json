@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS IBM DB2 9 Benchmark v3.0.1 (archived)",
   "document_version": "3.0.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Install the latest fix packs (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "Periodically, IBM releases fix packs to enhance features and resolve defects, including\nsecurity defects. It is recommended that the DB2 instance remain current with all fix packs.",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use IP address rather than hostname (Scored)",
       "Profile Applicability": "• Level 1 - Windows Host OS\n• Level 1 - Linux Host OS",
       "Description": "Use an IP address rather than a hostname to connect to the host of the DB2 instance.",
@@ -26,6 +29,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Leverage the least privilege principle (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The DB2 database instance will execute under the context of a given security principle. It is\nrecommended that this service have the least privileges possible. Furthermore, it is\nadvisable to have the DB2 service executed using the DB2 instance owner and monitor\nsuch accounts for unauthorized access to the sensitive data.",
@@ -36,6 +40,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use non-default account names (Scored)",
       "Profile Applicability": "• Level 1 - Windows Host OS\n• Level 1 - Linux Host OS",
       "Description": "The DB2 service is installed with default accounts with well-known names such as\ndb2admin, db2inst1, dasusr1, or db2fenc1. It is recommended that the use of these account\nnames be avoided. The default accounts may be renamed and then used.",
@@ -46,6 +51,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the DB2 Runtime Library (Scored)",
       "Profile Applicability": "• Level 1 - Windows Host OS\n• Level 1 - Linux Host OS",
       "Description": "A DB2 software installation will place all executables under the default <DB2PATH>\\sqllib\ndirectory. This directory needs to be secured so it grants only the necessary access to\nauthorized users and administrators.",
@@ -57,6 +63,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the database container directory (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "A DB2 database container is the physical storage of the data.",
@@ -67,6 +74,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set umask value for DB2 admin user .profile file (Scored)",
       "Profile Applicability": "• Level 1 - Linux Host OS",
       "Description": "The DB2 Admin .profile file in Linux sets the environment variables and the settings for\nthe user.",
@@ -77,6 +85,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Enable audit buffer (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "DB2 can be configured to use an audit buffer. It is recommended that the audit buffer size\nbe set to at least 1000.",
@@ -89,6 +98,7 @@
     {
       "Number": "3.1.2",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Encrypt user data across the network (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "DB2 supports a number of authentication mechanisms. It is recommended that the\nDATA_ENCRYPT authentication mechanism be used.",
@@ -101,6 +111,7 @@
     {
       "Number": "3.1.3",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Require explicit authorization for cataloging (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "DB2 can be configured to allow users that do not possess the SYSADM authority to catalog\nand uncatalog databases and nodes. It is recommended that the catalog_noauth parameter\nbe set to NO.",
@@ -113,6 +124,7 @@
     {
       "Number": "3.1.4",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Disable data links support (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "Datalinks enables the database to support the Data Links Manager to manage\nunstructured data, such as images, large files, and other unstructured files on the host. It is\nrecommended that data links support be disabled.",
@@ -124,6 +136,7 @@
     {
       "Number": "3.1.5",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Secure default database location (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The dftdbpath parameter contains the default file path used to create DB2 databases. It is\nrecommended that this parameter is set to a directory owned by the DB2 Administrator.",
@@ -134,6 +147,7 @@
     {
       "Number": "3.1.6",
       "Level": "L1 RDBMS , L2 RDBMS , L1 Windows Host OS , L1 Linux Host OS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS", "L1 Windows Host OS", "L1 Linux Host OS"],
       "Title": "Secure permissions for default database file path (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS\n• Level 1 - Windows Host OS\n• Level 1 - Linux Host OS",
       "Description": "The dftdbpath parameter contains the default file path used to create DB2 databases. It is\nrecommended that the permissions for this directory be set to full access for DB2\nadministrators and read and execute access only for all other accounts. It is also\nrecommended that this directory be owned by the DB2 Administrator.",
@@ -145,6 +159,7 @@
     {
       "Number": "3.1.7",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Set diagnostic logging to capture errors and warnings (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The diaglevel parameter specifies the type of diagnostic errors that will be recorded in\nthe db2diag.log file. It is recommended that the diaglevel parameter be set to at least 3.",
@@ -157,6 +172,7 @@
     {
       "Number": "3.1.8",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Secure all diagnostic logs (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The diagpath parameter specifies the location of the diagnostic files for the DB2 instance.\nThe directory at this location should be secured so that users have read and execute\nprivileges only (no write privileges). All DB2 administrators should have full access to the\ndirectory.",
@@ -169,6 +185,7 @@
     {
       "Number": "3.1.9",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Require instance name for discovery requests (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The discover parameter determines what kind of discovery requests, if any, the DB2\nserver will fulfill. It is recommended that the DB2 server only fulfill requests from clients\nthat know the given instance name (discover parameter value of known).",
@@ -182,6 +199,7 @@
     {
       "Number": "3.1.10",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Disable instance discoverability (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The discover_inst parameter specifies whether the instance can be discovered in the\nnetwork. It is recommended that instances not be discoverable.",
@@ -194,6 +212,7 @@
     {
       "Number": "3.1.11",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Authenticate federated users at the instance level (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The fed_noauth parameter determines whether federated authentication will be bypassed\nat the instance. It is recommended that this parameter be set to no.",
@@ -206,6 +225,7 @@
     {
       "Number": "3.1.12",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Enable instance health monitoring (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The health_mon parameter allows you to specify whether you want to monitor the health\nof the instance, the databases, and the corresponding database objects. It is recommended\nthat the health_mon parameter be set to on.",
@@ -218,6 +238,7 @@
     {
       "Number": "3.1.13",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Retain fenced model processes (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The keepfenced parameter indicates whether or not external user-defined functions or\nstored procedures will reuse a DB2 process after each subsequent call. It is recommended\nthat this parameter be set to NO.",
@@ -230,6 +251,7 @@
     {
       "Number": "3.1.14",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Set maximum connection limits (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The max_connections parameter indicates the maximum number of client connections\nallowed per database partition. It is recommended that this parameter be set equal to the\nmax_coordagents parameter. The max_coordagents parameter equals the maximum\nnumber of agents needed to perform connections to the database or attachments to the\ninstance.\nNOTE: Ensure that dependent parameters, such as maxappls, are set less than the\nmax_coordagents parameter. This would ensure that the lock limit is not reached, which\nwould result in lock escalation issues.",
@@ -242,6 +264,7 @@
     {
       "Number": "3.1.15",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Set administrative notification level (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The notifylevel parameter specifies the type of administration notification messages that\nare written to the administration notification log. It is recommended that this parameter be\nset greater than or equal to 3. A setting of 3, which includes settings 1 and 2, will log all fatal\nerrors, failing services, system integrity, as well as system health.",
@@ -254,6 +277,7 @@
     {
       "Number": "3.1.16",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Enable server-based authentication (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The srvcon_auth parameter specifies how and where authentication is to take for\nincoming connections to the server. It is recommended that this parameter is not set to\nCLIENT.",
@@ -267,6 +291,7 @@
     {
       "Number": "3.1.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Reserve the desired port number or name for incoming connection requests (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The svcename parameter reserves the port number (or name, on Linux hosts) for listening\nto incoming communications from a Data Server Runtime Client. Both the database server\nport number or name and the TCP/IP service name must be defined on the database client.",
@@ -278,6 +303,7 @@
     {
       "Number": "3.1.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Reserve the desired port number or name for incoming SSL connections (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The ssl_svcename configuration parameter defines the name or number of the port the\ndatabase server listens for incoming communications from remote client nodes using the\nSSL protocol. The ssl_svcename and svcename port numbers cannot be the same.\nOn Linux operating systems, the ssl_svcename file is located in: /etc/services",
@@ -290,6 +316,7 @@
     {
       "Number": "3.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set failed archive retry delay (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The archretrydelay parameter specifies the number of seconds the DB2 service will wait\nbefore it reattempts to archive log files after a failure. It is recommended that this\nparameter be set anywhere in the range of 10-30. You do not want the delay to be so short\nthat the database ends up in a denial of service scenario, but you don't want the delay to be\ntoo long if an outside attack happens at the same time.",
@@ -301,6 +328,7 @@
     {
       "Number": "3.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set the database instance to auto-restart after abnormal termination (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The autorestart parameter specifies if the database instance should restart after an\nabnormal termination. It is recommended that this parameter be set to ON.",
@@ -312,6 +340,7 @@
     {
       "Number": "3.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable database discovery (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The discover_db parameter specifies if the database will respond to a discovery request\nfrom a client. It is recommended that this parameter be set to DISABLE.",
@@ -323,6 +352,7 @@
     {
       "Number": "3.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure permissions for the primary archive log location (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The logarchmeth1 parameter specifies the type of media and the location used as the\nprimary destination of archived logs. It is recommended that the directory used for the\narchived logs be set to full access for DB2 administrator accounts and read and execute for\nall other accounts.",
@@ -334,6 +364,7 @@
     {
       "Number": "3.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure permissions for the secondary archive log location (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The logarchmeth2 parameter specifies the type of media and the location used as the\nsecondary destination for archived logs. It is recommended that the directory used for the\narchived log be set to full access for DB2 administrator accounts and read and execute only\nfor all other accounts.",
@@ -345,6 +376,7 @@
     {
       "Number": "3.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure permissions for the tertiary archive log location (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The failarchpath parameter specifies the type of media and the location used as the\ntertiary destination for archived logs. It is recommended that the directory used for the\narchived logs be set to full access for DB2 administrator accounts and read and execute\nonly for all other accounts.",
@@ -356,6 +388,7 @@
     {
       "Number": "3.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure permissions for the log mirror location (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The mirrorlogpath parameter specifies the type of media and the location used to store\nthe mirror copy of the logs. It is recommended that the directory used for the mirror copy\nof the logs be set to full access for DB2 administrator accounts and read and execute only\nfor all other accounts.",
@@ -367,6 +400,7 @@
     {
       "Number": "3.2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Establish retention set size for backups (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The num_db_backups parameter specifies the number of backups to retain for a database\nbefore marking the oldest backup as deleted. It is recommended that this parameter be set\nto at least 12.",
@@ -378,6 +412,7 @@
     {
       "Number": "3.2.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set archive log failover retry limit (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The numarchretry parameter determines how many times a database will try to archive\nthe log file to the primary or the secondary archive destination before trying the failover\ndirectory. It is recommended that this parameter be set to 5.",
@@ -389,6 +424,7 @@
     {
       "Number": "3.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Establish DAS administrative group (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The dasadm_group parameter defines the group name with DAS Administration (DASADM)\nauthority for the DAS. It is recommended that the dasadm_group group contains authorized\nusers only.",
@@ -400,6 +436,7 @@
     {
       "Number": "3.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set a generic system name (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The db2system parameter specifies the DB2 system name that is used by users and\ndatabase administrators to identify the DB2 server. It is recommended that this parameter\nbe set to a value that does not represent sensitive aspects of the system.",
@@ -411,6 +448,7 @@
     {
       "Number": "3.3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable DAS discoverability (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The discover parameter specifies the discovery mode for the DB2 Administration Server.\nIt is recommended that this parameter be set to DISABLE.",
@@ -422,6 +460,7 @@
     {
       "Number": "3.3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Prevent execution of expired tasks (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The exec_exp_task parameter controls whether the DB2 Scheduler will initialize past tasks\nthat were scheduled but not yet executed. It is recommended that this parameter be set to\nNO.",
@@ -433,6 +472,7 @@
     {
       "Number": "3.3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Secure the JDK 32-bit runtime library (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The jdk_path parameter specifies the 32-bit Software Developer's Kit (SDK) for Java\ndirectory for the DB2 Administration Server. It is recommended that the location pointed\nto by this parameter contain a current version of the JDK and be secured.",
@@ -444,6 +484,7 @@
     {
       "Number": "3.3.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Secure the JDK 64-bit runtime library (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The jdk_64_path parameter specifies the 64-bit Software Developer's Kit (SDK) for Java\ndirectory for the DB2 Administration Server. It is recommended that the location pointed\nto by this parameter contain a current version of the JDK and be secured.",
@@ -455,6 +496,7 @@
     {
       "Number": "3.3.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable unused task scheduler (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The sched_enable parameter specifies whether the DB2 Task Center utility is allowed to\nschedule and execute tasks at the administration server. It is recommended that this\nparameter be set to OFF when the Task Scheduler is not in use.",
@@ -466,6 +508,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enforce label-based access controls implementation (Not Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "Ensure that the database has the label-based access controls (LBAC) component\nimplemented to protect sensitive data. It is recommended that the policies and the\ncomponents are properly enforced at the column and/or row level.",
@@ -476,6 +519,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review security rule exemptions (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "LBAC rule exemptions provide very powerful access. Do not grant them without careful\nconsideration. It is recommended that all security rule exemptions are reviewed against\nusers and their required access.",
@@ -486,6 +530,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review security label components (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "A security label component represents any criteria that you use to decide if a user should\nhave access to a given set of data. It is recommended that all security label components are\nreviewed.",
@@ -496,6 +541,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review security label policies (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "A security policy defines the criteria in an organization based on the label components,\nrules, and rule exemptions. It is recommended that all policies are reviewed.",
@@ -506,6 +552,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review security labels (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "A security label defines the criteria of access to the protected data. It is recommended that\nall security labels are reviewed.",
@@ -516,6 +563,7 @@
     {
       "Number": "5.1",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Enable backup redundancy (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "Backup redundancy ensures that multiple instances of database backups exist.",
@@ -526,6 +574,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Protect backups (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "Backups of your database should be stored securely in a location with full access for\nadministrators, read and execute access for group, and no access for users.",
@@ -536,6 +585,7 @@
     {
       "Number": "5.3",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Enable automatic database maintenance (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "Enable automatic database maintenance on your DB2 instance. It is recommended that the\nDB2 Automatic Maintenance tool be used to ensure that the instance is performing\noptimally.",
@@ -547,6 +597,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Schedule Runstat and Reorg (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "runstat and reorg are two DB2 utilities that maintain the database data. It is\nrecommended that these utilities be executed when possible.",
@@ -557,6 +608,7 @@
     {
       "Number": "6.1",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.AUDITPOLICIES (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.AUDITPOLICIES view contains all audit policies for a database. It is\nrecommended that the PUBLIC role be restricted from accessing this view.",
@@ -567,6 +619,7 @@
     {
       "Number": "6.2",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.AUDITUSE (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.AUDITUSE view contains database audit policy for all non-database objects,\nsuch as authority, groups, roles, and users. It is recommended that the PUBLIC role be\nrestricted from accessing this view.",
@@ -577,6 +630,7 @@
     {
       "Number": "6.3",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.DBAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.DBAUTH view contains information on authorities granted to users or groups of\nusers. It is recommended that the PUBLIC role be restricted from accessing this view.",
@@ -587,6 +641,7 @@
     {
       "Number": "6.4",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.COLAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.COLAUTH view contains the column privileges granted to the user or groups of\nusers. It is recommended that the PUBLIC role be restricted from accessing this view.",
@@ -597,6 +652,7 @@
     {
       "Number": "6.5",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.EVENTS (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.EVENTSview contains all events that the database is currently monitoring. It is\nrecommended that the PUBLIC role be restricted from accessing this view.",
@@ -607,6 +663,7 @@
     {
       "Number": "6.6",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.EVENTTABLES (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.EVENTTABLES view contains the name of the destination table that will receive\nthe monitoring events. It is recommended that the PUBLIC role be restricted from accessing\nthis view.",
@@ -617,6 +674,7 @@
     {
       "Number": "6.7",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.ROUTINES (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.ROUTINES view contains all user-defined routines, functions, and stored\nprocedures in the database. It is recommended that the PUBLIC role be restricted from\naccessing this view.",
@@ -627,6 +685,7 @@
     {
       "Number": "6.8",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.INDEXAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.INDEXAUTH view contains a list of users or groups that have CONTROL access on\nan index. It is recommended that the PUBLIC role be restricted from accessing this view.",
@@ -637,6 +696,7 @@
     {
       "Number": "6.9",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.PACKAGEAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.PACKAGEAUTH view contains a list of users or groups that has EXECUTE privilege\non a package. It is recommended that the PUBLIC role be restricted from accessing this\nview.",
@@ -647,6 +707,7 @@
     {
       "Number": "6.10",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.PACKAGES (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.PACKAGES view contains all packages created in the database instance. It is\nrecommended that the PUBLIC role be restricted from accessing this view.",
@@ -657,6 +718,7 @@
     {
       "Number": "6.11",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.PASSTHRUAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.PASSTHRUAUTH view contains the names of user or group that have pass-\nthrough authorization to query the data source. It is recommended that the PUBLIC role be\nrestricted from accessing this view.",
@@ -667,6 +729,7 @@
     {
       "Number": "6.12",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.SECURITYLABELACCESS (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.SECURITYLABELACCESS view contains all accounts in the database that have a\nsecurity label privilege. It is recommended that the PUBLIC role be restricted from\naccessing this view.",
@@ -677,6 +740,7 @@
     {
       "Number": "6.13",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.SECURITYLABELCOMPONENTELEMENTS (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.SECURITYLABELCOMPONENTELEMENTS view contains the element value for a\nsecurity label component. It is recommended that the PUBLIC role be restricted from\naccessing this view.",
@@ -687,6 +751,7 @@
     {
       "Number": "6.14",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.SECURITYLABELCOMPONENTS (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.SECURITYLABELCOMPONENTS view contains the components of a security label. It\nis recommended that the PUBLIC role be restricted from accessing this view.",
@@ -697,6 +762,7 @@
     {
       "Number": "6.15",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.SECURITYLABELS (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.SECURITYLABELS view contains all security labels within the database. It is\nrecommended that the PUBLIC role be restricted from accessing this view.",
@@ -707,6 +773,7 @@
     {
       "Number": "6.16",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.SECURITYPOLICIES (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.SECURITYPOLICIES view contains all database security policies. It is\nrecommended that the PUBLIC role be restricted from accessing this view.",
@@ -717,6 +784,7 @@
     {
       "Number": "6.17",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.SECURITYPOLICYCOMPONENTRULES (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.SECURITYPOLICYCOMPONENTRULES view contains the access rights for a security\nlabel component. It is recommended that the PUBLIC role be restricted from accessing this\nview.",
@@ -727,6 +795,7 @@
     {
       "Number": "6.18",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.SECURITYPOLICYEXEMPTIONS (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.SECURITYPOLICYEXEMPTIONS contains the exemption on a security policy that\nwas granted to a database account. It is recommended that the PUBLIC role be restricted\nfrom accessing this view.",
@@ -737,6 +806,7 @@
     {
       "Number": "6.19",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.SURROGATEAUTHIDS (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.SURROGATEAUTHIDS contains all accounts that have been granted\nSETSESSIONUSER privilege on a user or to PUBLIC. It is recommended that the PUBLIC role be\nrestricted from accessing this view.",
@@ -747,6 +817,7 @@
     {
       "Number": "6.20",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.ROLEAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.ROLEAUTH contains information on all roles and their respective grantees. It is\nrecommended that the PUBLIC role be restricted from accessing this view.",
@@ -757,6 +828,7 @@
     {
       "Number": "6.21",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.ROLES (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.ROLES contains all roles available in the database. It is recommended that the\nPUBLIC role be restricted from accessing this view.",
@@ -767,6 +839,7 @@
     {
       "Number": "6.22",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.ROUTINEAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.ROUTINEAUTH contains a list of all users that have EXECUTE privilege on a\nroutine (function, method, or procedure). It is recommended that the PUBLIC role be\nrestricted from accessing this view.",
@@ -777,6 +850,7 @@
     {
       "Number": "6.23",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.SCHEMAAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.SCHEMAAUTH contains a list of all users that have one or more privileges or\naccess to a particular schema. It is recommended that the PUBLIC role be restricted from\naccessing this view.",
@@ -787,6 +861,7 @@
     {
       "Number": "6.24",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.SCHEMATA (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.SCHEMATA contains all schema names in the database. It is recommended that\nthe PUBLIC role be restricted from accessing this view.",
@@ -797,6 +872,7 @@
     {
       "Number": "6.25",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.SEQUENCEAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.SEQUENCEAUTH contains users and/or groups that have access to one or more\nprivileges on a sequence. It is recommended that the PUBLIC role be restricted from\naccessing this view.",
@@ -807,6 +883,7 @@
     {
       "Number": "6.26",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.STATEMENTS (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.STATEMENTS contains all SQL statements of a compiled package. It is\nrecommended that the PUBLIC role be restricted from accessing this view.",
@@ -817,6 +894,7 @@
     {
       "Number": "6.27",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.PROCEDURES (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.PROCEDURES contains all stored procedures in the database. It is recommended\nthat the PUBLIC role be restricted from accessing this view.",
@@ -827,6 +905,7 @@
     {
       "Number": "6.28",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.TABAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.TABAUTH contains users or groups that have been granted one or more\nprivileges on a table or view. It is recommended that the PUBLIC role be restricted from\naccessing this view.",
@@ -837,6 +916,7 @@
     {
       "Number": "6.29",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.TBSPACEAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.TBSPACEAUTH contains users or groups that has been granted the USE privilege\non a particular table space in the database. It is recommended that the PUBLIC role be\nrestricted from accessing this view.",
@@ -847,6 +927,7 @@
     {
       "Number": "6.30",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to Tablespaces (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "A tablespace is where the data is physically stored. It is recommended that tablespace\nusage be restricted to authorized users.",
@@ -857,6 +938,7 @@
     {
       "Number": "6.31",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.MODULEAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.MODULEAUTH view contains all granted privileges on a module for users, groups,\nor roles and is read only.",
@@ -868,6 +950,7 @@
     {
       "Number": "6.32",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.VARIABLEAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.VARIABLEAUTH view contains the granted privileges on a global variable for\nusers, groups, or roles and is read only.",
@@ -879,6 +962,7 @@
     {
       "Number": "6.33",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.WORKLOADAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.WORKLOADAUTH catalog represents the users, groups, or roles that have been\ngranted the USAGE privilege on a workload.",
@@ -890,6 +974,7 @@
     {
       "Number": "6.34",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSCAT.XSROBJECTAUTH (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSCAT.XSROBJECTAUTH view contains granted USAGE privileges on a particular XSR\nobject for users, groups, or roles and is read only.",
@@ -901,6 +986,7 @@
     {
       "Number": "6.35",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSIBMADM.OBJECTOWNERS (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSIBMADM.OBJECTOWNERS administrative view shows the complete object ownership\ninformation for each authorization ID for USER owning a system catalog defined object from\nthe connected database.",
@@ -912,6 +998,7 @@
     {
       "Number": "6.36",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Restrict Access to SYSIBMADM.PRIVILEGES (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "The SYSIBMADM.PRIVILEGES administrative view displays all explicit privileges for all\nauthorization IDs in the currently connected databases' system catalogs. PRIVILEGES\nschema is SYSIBMADM.",
@@ -923,6 +1010,7 @@
     {
       "Number": "7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Establish an administrator group (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The sysadm_group parameter defines the system administrator group with SYSADM\nauthority for the DB2 instance. Accounts with this authority possess the highest level of\nauthority within the database manager (i.e., stopping/starting services, backup/recovery,\nand maintenance) and control all database objects (i.e., data, system objects, and\nprivileges). It is recommended that the sysadm_group group contains authorized users\nonly.",
@@ -935,6 +1023,7 @@
     {
       "Number": "7.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Establish a system control group (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The sysctrl_group parameter defines the system administrator group with system control\n(SYSCTRL) authority. It is recommended that the sysctrl_group group contains authorized\nusers only.",
@@ -947,6 +1036,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Establish a system maintenance group (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The sysmaint_group parameter defines the system administrator group that possesses the\nsystem maintenance (SYSMAINT) authority. It is recommended that the sysmaint_group\ngroup contains authorized users only.",
@@ -959,6 +1049,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Establish a system monitoring group (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The sysmon_group parameter defines the operating system groups with system monitor\n(SYSMON) authority. It is recommended that the sysmon_group group contains authorized\nusers only.",
@@ -971,6 +1062,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the security administrator role (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The SECADM (security administrator) role grants the authority to create, alter (where\napplicable), and drop roles, trusted contexts, audit policies, security label components,\nsecurity policies, and security labels. It is also the authority required to grant and revoke\nroles, security labels and exemptions, and the SETSESSIONUSER privilege. SECADM authority\nhas no inherent privilege to access data stored in tables. It is recommended that the SECADM\nrole be granted to authorized users only.",
@@ -982,6 +1074,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the database administration role (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The DBADM (database administration) role grants the authority to a user to perform\nadministrative tasks on a specific database. It is recommended that the dbadm role be\ngranted to authorized users only.",
@@ -993,6 +1086,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the create table role (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The CREATETAB (create table) role grants the authority to a user to create tables within a\nspecific database. It is recommended that the createtab role be granted to authorized\nusers only.",
@@ -1004,6 +1098,7 @@
     {
       "Number": "7.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the bind application role (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The BINDADD (bind application) role grants the authority to a user to create packages on a\nspecific database. It is recommended that the bindadd role be granted to authorized users\nonly.",
@@ -1015,6 +1110,7 @@
     {
       "Number": "7.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the connect role (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The CONNECT role grants the authority to a user to connect to a specific database. It is\nrecommended that the CONNECT role be granted to authorized users only.",
@@ -1026,6 +1122,7 @@
     {
       "Number": "7.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the NOFENCE role (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The NOFENCE role grants the authority to a user to create user-defined functions or\nprocedures that are not fenced in the memory block of the database. It is recommended\nthat the NOFENCE role be granted to authorized users only.",
@@ -1037,6 +1134,7 @@
     {
       "Number": "7.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the implicit schema role (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The IMPLSCHEMA (implicit schema) role grants the authority to a user to create objects\nwithout specifying a schema that already exists. It is recommended that the IMPLSCHEMA\nrole be granted to authorized users only.",
@@ -1048,6 +1146,7 @@
     {
       "Number": "7.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the load role (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The LOAD role grants the authority to a user to load data into tables. It is recommended that\nthe LOAD role be granted to authorized users only.",
@@ -1059,6 +1158,7 @@
     {
       "Number": "7.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the external routine role (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The EXTERNALROUTINE role grants the authority to a user to create user-defined functions\nand procedures in a specific database. It is recommended that the EXTERNALROUTINE role be\ngranted to authorized users only.",
@@ -1070,6 +1170,7 @@
     {
       "Number": "7.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the QUIESCECONNECT role (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The QUIESCECONNECT role grants the authority to a user to access a database even in the\nquiesced state. It is recommended that the QUIESCECONNECT role be granted to authorized\nusers only.",
@@ -1081,6 +1182,7 @@
     {
       "Number": "7.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the SQLADM authority (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The SQLADM authority is required to monitor, tune, and alter SQL statements.",
@@ -1092,6 +1194,7 @@
     {
       "Number": "7.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the DATAACCESS authority (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The DATAACCESS authority grants the authority to access data. It allows the grantee to\nleverage DML level commands, i.e., SELECT, INSERT, UPDATE, DELETE, LOAD, and EXECUTE any\npackage or routine.",
@@ -1103,6 +1206,7 @@
     {
       "Number": "7.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the ACCESSCTRL authority (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The ACCESSCTRL authority is the authority required to grant and revoke privileges on\nobjects within a specific database. Some of these privileges include BINDADD, CONNECT,\nCREATETAB, CREATE\\_EXTERNAL\\_ROUTINE, LOAD, and QUIESCE\\_CONNECT. It has no inherent\nprivilege to access data stored in tables, except the catalog tables and views.",
@@ -1114,6 +1218,7 @@
     {
       "Number": "7.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the WLMADM authority (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The WLMADM authority manages workload objects for a database. Holders of DBADM authority\nimplicitly also hold WLMADM authority.",
@@ -1125,6 +1230,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to starting and stopping DB2 instances (Not Scored)",
       "Profile Applicability": "• Level 1 - Windows Host OS\n• Level 1 - Linux Host OS",
       "Description": "The DB2 instance manages the database environment and sets the configuration\nparameters. It is recommended that only administrators are allowed to start and stop the\nDB2 instance.",
@@ -1135,6 +1241,7 @@
     {
       "Number": "8.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Restrict access to starting and stopping the DB2 administration server (Not Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The DB2 administration server responds to remote requests from administration tools and\nclient utilities. It is recommended that only administrators are allowed to start and stop the\nDB2 administration server.",
@@ -1145,6 +1252,7 @@
     {
       "Number": "8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove unused schemas (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "A schema is a logical grouping of database objects. It is recommended that unused schemas\nbe removed from the database.",
@@ -1155,6 +1263,7 @@
     {
       "Number": "8.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review system tablespaces for user data (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "System tablespaces store all system object data within that database. It is recommended\nthat system tablespaces are used to store system data only and not user data.",
@@ -1165,6 +1274,7 @@
     {
       "Number": "8.5",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Remove default databases (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "A DB2 Instance may come installed with default databases. It is recommended that the\nSAMPLE database be removed.",
@@ -1175,6 +1285,7 @@
     {
       "Number": "8.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable SSL communication with LDAP server (Scored)",
       "Profile Applicability": "• Level 1 - Windows Host OS\n• Level 1 - Linux Host OS",
       "Description": "The communication layer between a DB2 instance and the LDAP server should be\nencrypted. It is recommended that the ENABLE_SSL parameter in the IBMLDAPSecurity.ini\nfile be set to TRUE.",
@@ -1185,6 +1296,7 @@
     {
       "Number": "8.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the permissions of the IBMLDAPSecurity.ini file (Scored)",
       "Profile Applicability": "• Level 1 - Windows Host OS\n• Level 1 - Linux Host OS",
       "Description": "The IBMLDAPSecurity.ini file contains the IBM LDAP security plug-in configurations.",
@@ -1196,6 +1308,7 @@
     {
       "Number": "8.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the permissions of the SSLconfig.ini file (Scored)",
       "Profile Applicability": "• Level 1 - Windows Host OS\n• Level 1 - Linux Host OS",
       "Description": "The SSLconfig.ini file contains the SSL configuration parameters for the DB2 instance,\nincluding the password for KeyStore.",
@@ -1207,6 +1320,7 @@
     {
       "Number": "9.1",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Review the roles (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "Roles provide several advantages that make it easier to manage privileges in a database\nsystem. Security administrators can control access to their databases in a way that mirrors\nthe structure of their organizations (they can create roles in the database that map directly\nto the job functions in their organizations). The assignment of privileges is simplified.\nInstead of granting the same set of privileges to each individual user in a particular job\nfunction, the administrator can grant this set of privileges to a role representing that job\nfunction and then grant that role to each user in that job function.",
@@ -1218,6 +1332,7 @@
     {
       "Number": "9.2",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Review the role members (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "Having roles that have been granted specific privileges, then assigning users to the roles, is\nusually considered the best way to grant application access. Because granting privileges to\nindividual users can be more difficult to track and maintain against unauthorized access,\nusers should be assigned to organization-defined database roles according to the needs of\nthe business. As users leave the organization or change responsibilities within the\norganization, the appropriate roles for them change as well, so role membership needs to\nbe reviewed and verified periodically.",
@@ -1229,6 +1344,7 @@
     {
       "Number": "9.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Review nested roles (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "The user-defined roles in DB2 can be nested in the same fashion as Windows security\ngroups--a nested group has both its directly assigned permissions as well as the assigned\ngroup permissions. By nesting roles the database administrator is saving time by only\nhaving to assign a group of users versus assigning them individually. Nesting roles properly\ncan often ease the application of the security model if it's kept fairly shallow, and if the\nroles are logically named. If these are all true, then nesting of roles is a good idea.",
@@ -1239,6 +1355,7 @@
     {
       "Number": "9.4",
       "Level": "L1 RDBMS , L2 RDBMS",
+      "Levels": ["L1 RDBMS", "L2 RDBMS"],
       "Title": "Review roles granted to PUBLIC (Scored)",
       "Profile Applicability": "• Level 1 - RDBMS\n• Level 2 - RDBMS",
       "Description": "Granting to PUBLIC increases the risk of unauthorized entry into the database. Because\nPUBLIC is accessible by any database user, it is important to understand the exposure it has\non all database objects. It would make sense to grant role membership to PUBLIC if all users\nrequired all the privileges granted through that role.",
@@ -1250,6 +1367,7 @@
     {
       "Number": "9.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Review role grantees with the WITH ADMIN OPTION clause (Scored)",
       "Profile Applicability": "• Level 2 - RDBMS",
       "Description": "Using the WITH ADMIN OPTION clause of the GRANT (Role) SQL statement, the security\nadministrator can delegate the management and control of membership in a role to\nsomeone else.",
@@ -1260,6 +1378,7 @@
     {
       "Number": "10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to the DB2 Control Center (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The DB2 Control Center is a management tool that manages all registered DB2 instances\nand databases. It is recommended that access to the Control Center utility be granted to\nauthorized users only.",
@@ -1270,6 +1389,7 @@
     {
       "Number": "10.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to the DB2 Configuration Assistant utility (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The DB2 Configuration Assistant is a management tool that manages all connectivity setup\nto the DB2 instances and databases. It is recommended that access to the Configuration\nAssistant utility be granted to authorized users only.",
@@ -1280,6 +1400,7 @@
     {
       "Number": "10.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to the DB2 Health Monitor utility (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The DB2 Health Monitor is a management tool that manages information about the\ndatabase manager, database, tablespace and table space containers. It is recommended that\naccess to the DB2 Health Monitor utility be granted to authorized users only.",
@@ -1290,6 +1411,7 @@
     {
       "Number": "10.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to the DB2 Activity Monitor utility (Not Scored)",
       "Profile Applicability": "• Level 1 - RDBMS",
       "Description": "The DB2 Activity Monitor is a management tool that monitors all application performance\nand concurrency, resource consumption, and SQL statement usage of a database. It is\nrecommended that access to the DB2 Activity Monitor utility be granted to authorized\nusers only.",

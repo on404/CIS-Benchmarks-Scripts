@@ -6,8 +6,8 @@ Working files for the CIS Microsoft Internet Explorer 10 Benchmark v1.0.0 (archi
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_Internet_Explorer_10_Benchmark _v1.0.0_ARCHIVE.xlsx` | All 150 recommendations with their audit and remediation details |
-| `CIS_Microsoft_Internet_Explorer_10_Benchmark _v1.0.0_ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_Microsoft_Internet_Explorer_10_Benchmark_v1.0.0_ARCHIVE.xlsx` | All 150 recommendations with their audit and remediation details |
+| `CIS_Microsoft_Internet_Explorer_10_Benchmark_v1.0.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

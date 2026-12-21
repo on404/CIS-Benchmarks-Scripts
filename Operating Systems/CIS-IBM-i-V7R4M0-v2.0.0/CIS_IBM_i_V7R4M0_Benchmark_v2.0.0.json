@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS IBM i V7R4M0 Benchmark v2.0.0",
   "document_version": "2.0.0",
   "recommendations": [
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "User Profile (*USRPRF) Access Controls (*PUBLIC authority) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Resource security is an important aspect of your system security and defines which\nusers are allowed to use objects on the system and what operations they are allowed to\nperform on those objects. User profiles are a specific type of resource that exists as a\n*USRPRF object type in the system library QSYS and in many ways is similar to the\nUNIX/Linux etc/passwd or Active Directory SAM files. *USRPRF resource objects\nshould be secured and should grant only the *USRPRF resource authority to itself, the\nowner should be QSECOFR and the *PUBLIC should have an authority of *EXCLUDE.\nGranting resource authorities to *USRPRF objects in system library QSYS creates a\nvulnerability that allows an ad-hoc swap with the *USRPRF resource without requiring a\npassword or credentials by those authorized and will inherit privileges and authorities\nthat may elevate the scope of the original user's access resulting in an exploitable\nvulnerability.\n*PUBLIC authority to all user profiles should be *EXCLUDE, and where necessary,\napplication profile swaps should be programmatically performed securely using the IBM\ni swap APIs similar to how UNIX setUID and setGID bits function. By design as shipped,\nthe IBM i provides only the following three *USRPRF objects with a *PUBLIC authority\ngreater than *EXCLUDE to allow printing and database functions:\nQDBSHR QDBSHRDO QTMPLPD",
@@ -17,6 +19,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "User Profile (*USRPRF) Access Controls (Private authority) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Resource security is an important aspect of your system security and defines which\nusers are allowed to use objects on the system and what operations they are allowed to\nperform on those objects. User profiles are a specific type of resource that exists as a\n*USRPRF object type in the system library QSYS and in many ways is similar to the\nUNIX/Linux etc/passwd or Active Directory SAM files. *USRPRF resource objects\nshould be secured and should grant only the *USRPRF resource authority to itself, the\nowner should be QSECOFR, the *PUBLIC should have an authority of *EXCLUDE and\nno other private should exist. The one exception is that group profiles shall grant a User\nDefined (USER DEF) authority to all group members and no other private authorities\nshall exist other than the group members.\nGranting resource authorities to *USRPRF objects in system library QSYS creates a\nvulnerability that allows an ad-hoc swap with the *USRPRF resource without requiring a\npassword or credentials by those authorized and will inherit privileges and authorities\nthat may elevate the scope of the original user's access resulting in an exploitable\nvulnerability.\nNo private authorities should exist, and where necessary, application profile swaps\nshould be programmatically performed securely using the IBM i swap APIs similar to\nhow UNIX setUID and setGID bits function.\nAll Private authorities to all user profiles other than the owner’s and the profile itself\nshould be removed.",
@@ -29,6 +32,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "User Profile (*USRPRF) Object Ownership (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Resource security is an important aspect of your system security and defines which\nusers are allowed to use objects on the system and what operations they are allowed to\nperform on those objects. User profiles are a specific type of resource that exists as a\n*USRPRF object type in the system library QSYS and in many ways is similar to the\nUNIX/Linux etc/passwd or Active Directory SAM files. *USRPRF resource objects\nshould be secured and should grant only the *USRPRF resource authority to itself, the\nowner should be QSECOFR and the *PUBLIC should have an authority of *EXCLUDE.\nGranting resource authorities to *USRPRF objects in system library QSYS creates a\nvulnerability that allows an ad-hoc swap with the *USRPRF resource without requiring a\npassword or credentials by those authorized and will inherit privileges and authorities\nthat may elevate the scope of the original user's access resulting in an exploitable\nvulnerability.\nQSECOFR should be the owner of all profiles and new profile ownership can be\nautomated through an exit program registered to the QIBM_QSY_CRT_PROFILE exit\npoint. This follows the same security design of UNIX/Linux where the etc/passwd file is\nowned by root and the Active Directory SAM file is owned by the system profile.\nAll IBM Supplied Profiles shall be owned by QSYS with the following exceptions:\n• QFAXMSF shall be owned by QAUTPROF\n• QRDARS400xx shall be owned by QRDARS400\n• QTIVOLI, QTIVROOT and QTIVUSER shall be owned by QTIVOLI\nNon-IBM (user created) profiles shall be owned by QSECOFR.",
@@ -41,6 +45,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Administrative Special Authorities (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Special authority is used to specify the types of actions a user can perform on system\nresources. A system administrator can be given one or more special authorities directly\nor through a group. System administrators should be granted administrative special\nauthorities commensurate with their job roles.\nSeparation of duties addresses the potential for abuse of authorized privileges and\nhelps to reduce the risk of malevolent activity without collusion. Separation of duties\nincludes dividing mission or business functions and support functions among different\nindividuals or roles, conducting system support functions with different individuals, and\nensuring that security personnel who administer access control functions do not also\nadminister audit functions. Because separation of duty violations can span systems and\napplication domains, organizations consider the entirety of systems and system\ncomponents when developing policy on separation of duties.\nEmploy the principle of least privilege, allowing only authorized accesses for users (or\nprocesses acting on behalf of users) that are necessary to accomplish assigned\norganizational tasks.",
@@ -54,6 +59,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "User Profile Action Auditing (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This subcategory reports when a user account or service uses a sensitive privilege. A\nsensitive privilege includes the following user rights:\n• Act as part of the operating system or access system and other sensitive objects\n• Back up objects, files and directories\n• Restore objects, files and directories\n• Take ownership of files or other objects\n• Create, change and delete user profiles\n• Change priority or end and control system and other user’s jobs and spooled files.\n• Start System Service Tools, debug programs and perform or alter service functions\n• Trace communications and jobs\n• Change, view and control system and resource auditing\n• Change how the system and communications are configured\nActions of administrative special authorities allow auditors to monitor actions taken by\nadministrators.",
@@ -66,6 +72,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Default Passwords (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A profile has a default password when the profile's password matches the user profile\nname. A change was made in 7.5 so that the default for the password on CRTUSRPRF\nis *NONE. When you create new user profiles, consider assigning a unique, non-trivial\npassword instead of using a default password. Additionally, shared accounts or a\ncommon account shared by many different individuals provides an attack vector\nbecause actions taken by these shared profiles cannot be attributed to a unique account\nas described in NIST Special Publication 800-53.",
@@ -78,6 +85,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Inactive Profiles (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Remove/disable inactive user profiles within 90 days.",
@@ -90,6 +98,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "User Profile With Non-Expiring Passwords (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "User Profiles with non-expiring passwords are never required to change their password.",
@@ -102,6 +111,7 @@
     {
       "Number": "4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "User Profiles With Command Line Access (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "User Profiles with command line access can run commands they are authorized to from\na command line.",
@@ -114,6 +124,7 @@
     {
       "Number": "4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "IBM Supplied User Profiles (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This section contains information about the IBM-supplied user profiles that are shipped\nwith the system and Licensed Program Products. These profiles are used as object\nowners for various system functions. Some system functions also run under specific\nIBM-supplied user profiles.",
@@ -127,6 +138,7 @@
     {
       "Number": "4.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Group Profiles With Passwords (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Group profiles should not have a password as they are usually not associated with a\nunique account.",
@@ -137,6 +149,7 @@
     {
       "Number": "4.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Implement Multi-factor authentication (MFA) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Multi-factor authentication (MFA) is a layered approach to securing physical and logical\naccess where a system requires a user to present a combination of two or more\ndifferent authenticators to verify a user’s identity for login. MFA increases security\nbecause even if one authenticator becomes compromised, unauthorized users will be\nunable to meet the second authentication requirement and will not be able to access the\ntargeted physical space or computer system. MFA requires users to present two or\nmore authentication factors at login to verify their identity before they are granted\naccess using some combination of the following:\n• Something you know: like a password or Personal Identification Number (PIN)\n• Something you have: like a smart card, mobile token, or hardware token\n• Some form of biometric factor (e.g., fingerprint, palm print, or voice recognition)",
@@ -148,6 +161,7 @@
     {
       "Number": "5.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Allow Restoration of Security-Sensitive Objects (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines if the system will allow authorized users to restore system-state objects or\nprograms that adopt authority to the system.\nSystem administrators must use this privileged access to restore objects frequently as a\npart of their routine IBM-supplied PTF O/S maintenance as well as related to back-up\nand recovery processes for applications. The restore privileges will be limited to System\nadministrator and security personnel based on special authorities.",
@@ -160,6 +174,7 @@
     {
       "Number": "5.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Attention Program (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines what program is executed when the user presses the Attention key.\n(Note:*ASSIST is interpreted by the system to use the QSYS/QEZMAIN program, which\nis displayed if you view the setting using the PRTSYSSECA command.)",
@@ -171,6 +186,7 @@
     {
       "Number": "5.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Auditing Control (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Serves as the on/off switch for security auditing. *AUDLVL activates event auditing at\nthe system or user level. *OBJAUD activates object auditing. *NOQTEMP prevents\nextraneous auditing entries for objects in library QTEMP.",
@@ -182,6 +198,7 @@
     {
       "Number": "5.1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Auditing End Action (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines the action the system should take if it is unable to continue auditing (e.g. the\naudit record is full).",
@@ -193,6 +210,7 @@
     {
       "Number": "5.1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Auditing Force Level (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines how many auditing journal entries records are cached in memory before\nthey are physically written to disk from memory.",
@@ -204,6 +222,7 @@
     {
       "Number": "5.1.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Auditing Level (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines the level of auditing on the system. At a minimum the following settings\nmust be set;\n• *AUTFAIL – Authority failures.\n• *CREATE – Objects are created\n• *DELETE – Objects are deleted\n• *OBJMGT – Object management tasks.\n• *PGMFAIL - Program failures, i.e. a blocked instruction, validation value failure,\ndomain violation\n• *SAVRST – Save and restore operations,\n• *SECURITY - Security events.\n• *SERVICE – Use of service tools,\n• *SYSMGT – System management tasks",
@@ -215,6 +234,7 @@
     {
       "Number": "5.1.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Security Auditing Level Extensions (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Allows additional space to specify more than sixteen audit values.\nYou can specify more than one value for the QAUDLVL2 system value, unless you\nspecify *NONE. For the QAUDLVL2 system value to take effect, the QAUDCTL system\nvalue must include *AUDLVL and the QAUDLVL system value must include *AUDLVL2.",
@@ -226,6 +246,7 @@
     {
       "Number": "5.1.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Automatic Device Configuration (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies whether locally attached devices are configured automatically.",
@@ -238,6 +259,7 @@
     {
       "Number": "5.1.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Automatic Remote Controller Configuration (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines whether automatic remote workstation controller configuration is enabled.",
@@ -250,6 +272,7 @@
     {
       "Number": "5.1.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Automatic Virtual Device Creation (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines whether automatic device creation is allowed, and if so, how many devices\ncan be configured automatically. Specify a value 1 through 32500 for this system value\nthat is both sufficient to support the needs of the business and not too large to represent\na denial of service exposure, since it represents a finite limit. Setting the value to\n*NOMAX is a security risk, as an infinite number of virtual devices may lead to a denial\nof service if disk capacity is reached.",
@@ -261,6 +284,7 @@
     {
       "Number": "5.1.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Create Authority (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies the default public authority.",
@@ -273,6 +297,7 @@
     {
       "Number": "5.1.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Disconnect-Job Interval (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies the interval in minutes that a job can be disconnected before the system ends\nthe job.",
@@ -284,6 +309,7 @@
     {
       "Number": "5.1.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Display User Sign-on Information (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies whether the sign-on information display appears when a user signs on.\nPromotes logon monitoring.",
@@ -295,6 +321,7 @@
     {
       "Number": "5.1.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Force Conversion On Restore (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines under what conditions objects will be forced to convert when they are being\nrestored to the system. When an object is translated it is recompiled using a trusted\ntranslator guaranteed not to circumvent the integrity of the system. (See also\nQALWOBJRST & QVFYOBJRST, 2.1.1.1 and 2.1.1.49)",
@@ -306,6 +333,7 @@
     {
       "Number": "5.1.1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Inactivity Time-out Interval (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines the interval in minutes that a workstation can be inactive before the system\nsends a message to a message queue or ends the job. All users must use a password\nprotected screen saver that locks the PC after 15 minutes of inactivity to comply with\nPayment Card Industry Data Security Standards.",
@@ -317,6 +345,7 @@
     {
       "Number": "5.1.1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Inactivity Message Queue (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies either the action to be taken when the inactivity time-out interval is reached or\nthe name of the message queue that will receive messages about the workstation. The\ncurrent system standard ends the job after the inactivity time-out interval is reached.",
@@ -328,6 +357,7 @@
     {
       "Number": "5.1.1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Limit Device Sessions (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies if users can have concurrent device sessions.",
@@ -339,6 +369,7 @@
     {
       "Number": "5.1.1.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Limit Security Officer Access to Workstations (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Limits users with *ALLOBJ or *SERVICE special authority to authorized devices.",
@@ -350,6 +381,7 @@
     {
       "Number": "5.1.1.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Maximum Sign-on Action (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines the action the system takes when a user reaches the maximum number of\nsign-on attempts.\nDisables the user profile when the maximum sign-on limit is reached.",
@@ -361,6 +393,7 @@
     {
       "Number": "5.1.1.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Maximum Sign-on Attempts (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines the maximum number of invalid sign-on attempts a user is allowed.",
@@ -372,6 +405,7 @@
     {
       "Number": "5.1.1.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Block Password Change (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies the time period during which a password is blocked from being changed\nfollowing the prior successful password change operation. This system value does not\nrestrict password changes made by the Change User Profile (CHGUSRPRF) command.",
@@ -383,6 +417,7 @@
     {
       "Number": "5.1.1.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Password Expiration Interval (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines the maximum number of days a password is valid from 1 to 366 or\n*NOMAX. Note that service accounts may have their PWDEXPITV set to *NOMAX on\nthe user profile whereas standard user profiles should be set to *SYSVAL.",
@@ -394,6 +429,7 @@
     {
       "Number": "5.1.1.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Password Expiration Warning (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Controls the number of days prior to a password expiring to begin displaying password\nexpiration warning messages on the Sign-on Information display.",
@@ -405,6 +441,7 @@
     {
       "Number": "5.1.1.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Password Level (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines the length of password that is supported as well as removing weak and\ndeprecated NTLM passwords for Windows 95/98/ME clients from the system. User\npasswords with a length of 1-10 characters are supported and excludes the use of\ndecryptable password hashes (NTLM) for older 16 bit clients.\nNote that NTLM or Lan Manager authentication uses a method of hashing a user's\npassword into 14 (7+7) characters and the hash is calculated into the two halves\nseparately, making it easily decryptable. NTLM was replaced by NTLMv2 in the late\n1990s and has since been deprecated.",
@@ -416,6 +453,7 @@
     {
       "Number": "5.1.1.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Required Difference in Passwords (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines the number of renewed, unique passwords that have to\nbe associated with a user account before you can reuse an old password. To maintain\nthe effectiveness of this policy setting, use the Block Password Change\n(QPWDCHGBLK) setting to prevent users from repeatedly changing their password.\nThe recommended state for this setting is: 24 or more password(s).",
@@ -427,6 +465,7 @@
     {
       "Number": "5.1.1.26",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Password Rules (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies the rules used to check whether a password is formed correctly.",
@@ -438,6 +477,7 @@
     {
       "Number": "5.1.1.27",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Retain Server Security (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines if the system will allow the storage of decryptable passwords to support\nconnections to other systems from programs that must use an unencrypted password.",
@@ -449,6 +489,7 @@
     {
       "Number": "5.1.1.28",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Remote IPL (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines if an operator is allowed to IPL the machine remotely.",
@@ -460,6 +501,7 @@
     {
       "Number": "5.1.1.29",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Remote Sign-on Value (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determine whether and how automatic sign-on from a remote system is allowed.",
@@ -471,6 +513,7 @@
     {
       "Number": "5.1.1.30",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Remote Service Attribute (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines if the remote system service ability is enabled.",
@@ -482,6 +525,7 @@
     {
       "Number": "5.1.1.31",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Scan File System (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies the integrated file system in which objects will be scanned when exit programs\nare registered with any of the integrated file system scan-related exit points.",
@@ -493,6 +537,7 @@
     {
       "Number": "5.1.1.32",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Scan File System Control (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Controls the integrated file system scanning on the system when exit programs are\nregistered with any of the integrated file system scan-related exit points.",
@@ -504,6 +549,7 @@
     {
       "Number": "5.1.1.33",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set System Security Level (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines the level of security features supported. Level 40 is the recommend level of\nsecurity for non-DoD production systems. In addition to password authentication and\nprivileged access controls, level 40 can effectively safeguard data, programs, and other\nproduction objects and prevent unintentional data loss or modification. Level 50 can add\nconsiderable overhead depending on how the application is written and would need to\nbe tested for performance impact before being implemented.",
@@ -515,6 +561,7 @@
     {
       "Number": "5.1.1.34",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Shared Memory Control (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Controls whether or not users are allowed to use shared memory APIs or mapped\nmemory objects that have write capability to modify shared memory. While enabling this\nsystem value introduces the possibility of an integrity issue if not used correctly, the\nprobability is low given the system's other security controls — specifically, restricting the\nability to create, restore, or use shared memory APIs.",
@@ -526,6 +573,7 @@
     {
       "Number": "5.1.1.35",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Secure Sockets Layer Cipher Specification List (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies the list of cipher suites that are supported by System. The values are read-\nonly unless the QSSLCSLCTL (cipher control) system value is set to *USRDFN.",
@@ -538,6 +586,7 @@
     {
       "Number": "5.1.1.36",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Secure Sockets Layer Cipher Control (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies whether or not the QSSLCSL (cipher specification list) system value is\ncontrolled by the system or by the user.",
@@ -549,6 +598,7 @@
     {
       "Number": "5.1.1.37",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Secure Socket Layer Security Protocols (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies the SSL protocol versions supported by System SSL.",
@@ -560,6 +610,7 @@
     {
       "Number": "5.1.1.38",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set System Library List (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The system library list (QSYSLIBL) system value is used as the first part of the library\nlist associated with a job.\nThe libraries in the system part of the library list of a job are searched before any other\nlibraries in the library list of a job. The list can contain as many as 15 names. You\ncannot delete or rename a library specified as part of the system library list, because\nlibraries in this library list are locked.\nYou can change the system library list (QSYSLIBL). If you change QSYSLIBL, the\nchange takes place immediately for new jobs entering the system. The change does not\naffect running jobs, unless the application in the job accesses the system library list\ndirectly.",
@@ -571,6 +622,7 @@
     {
       "Number": "5.1.1.39",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Use Adopted Authority (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Controls those users allowed to create or change programs that use adopted authority\nfrom other programs that call it. If an authorization list is specified, *PUBLIC(EXCLUDE)\nshould be used. Specific access granted for those users that are allowed to create or\nchange programs that adopt authority should be limited to system administrator\npersonnel and change control personnel responsible for disaster recovery and program\nchange control respectively.",
@@ -582,6 +634,7 @@
     {
       "Number": "5.1.1.40",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Verify Object On Restore (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Determines when signatures will be verified and if the object will be restored without a\nvalid signature. (See also QALWOBJRST & QFRCCVNRST, 2.1.1.1 and 2.1.1.16) Use\nthis value for normal operations, when you expect some of the objects you restore to be\nunsigned, but you want to ensure that all signed objects have signatures that are valid.\nCommands and programs you have created or purchased before digital signatures were\navailable will be unsigned. This value allows those commands and programs to be\nrestored. This is the default value.",
@@ -594,6 +647,7 @@
     {
       "Number": "5.1.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Allow Restoration of Security-Sensitive Objects (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Does not allow objects with security-sensitive attributes to be restored.",
@@ -606,6 +660,7 @@
     {
       "Number": "5.1.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Allow User Domain Objects in These Libraries (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "This specifies the names of the libraries that can contain the *USRSPC (user space),\n*USRIDX (user index), and *USRQ (user queue) type objects. In our environment many\nvendor applications are making use of USRxx objects in numerous and changing\nlibraries. This increases the complexity of restricting this system value to specific\nlibraries without creating a threat to legitimate operations.\nIn addition, the value of *ALL is generally acceptable for any system that does not need\nto comply with DoD C2 level security specifications. In addition, the probability of\ndamaging events is low if object authority and application behavior is controlled\nappropriately. This is the shipped value.",
@@ -619,6 +674,7 @@
     {
       "Number": "5.1.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Auditing Control (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Serves as the on/off switch for security auditing. *AUDLVL activates event auditing at\nthe system or user level. *OBJAUD activates object auditing. *NOQTEMP prevents\nextraneous auditing entries for objects in library QTEMP.",
@@ -630,6 +686,7 @@
     {
       "Number": "5.1.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Auditing End Action (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines the action the system should take if it is unable to continue auditing (e.g. the\naudit record is full).",
@@ -641,6 +698,7 @@
     {
       "Number": "5.1.2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Auditing Force Level (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines how many auditing journal entries records are cached in memory before\nthey are physically written to disk from memory.",
@@ -653,6 +711,7 @@
     {
       "Number": "5.1.2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Automatic Virtual Device Creation (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines whether automatic device creation is allowed and if so, how many devices\ncan be configured automatically. 32500 is the maximum numerical value that can be set\nfor this system value and is both sufficient to support the needs of the business and not\ntoo large to represent a denial of service exposure since it represents a finite limit.",
@@ -665,6 +724,7 @@
     {
       "Number": "5.1.2.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Create Authority (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specifies the default public authority.\nSets *EXCLUDE as the default public authority for new objects created in libraries that\ndo not have a CRTAUT value specified.",
@@ -677,6 +737,7 @@
     {
       "Number": "5.1.2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Create Object Audit Level (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines the default object auditing level for new objects.\nAn audit record is written for any security relevant action that affects the read or change\nof all newly created objects.",
@@ -688,6 +749,7 @@
     {
       "Number": "5.1.2.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Disconnect-Job Interval (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specifies the interval in minutes that a job can be disconnected before the system ends\nthe job.",
@@ -699,6 +761,7 @@
     {
       "Number": "5.1.2.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Force Conversion On Restore (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines under what conditions objects will be forced to convert when they are being\nrestored to the system. When an object is translated it is recompiled using a trusted\ntranslator guaranteed not to circumvent the integrity of the system. (See also\nQALWOBJRST & QVFYOBJRST, 2.1.2.1 and 2.1.2.31)\nAll objects will be converted.",
@@ -710,6 +773,7 @@
     {
       "Number": "5.1.2.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Inactivity Time-out Interval (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines the interval in minutes that a workstation can be inactive before the system\nsends a message to a message queue or ends the job. All users must use a password\nprotected screen saver that locks the PC after 15 minutes of inactivity to comply with\nPayment Card Industry Data Security Standards.",
@@ -721,6 +785,7 @@
     {
       "Number": "5.1.2.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Inactivity Message Queue (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specifies either the action to be taken when the inactivity time-out interval is reached or\nthe name of the message queue that will receive messages about the workstation. The\ncurrent system standard ends the job after the inactivity time-out interval is reached.",
@@ -732,6 +797,7 @@
     {
       "Number": "5.1.2.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Limit Device Sessions (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specifies if users can have concurrent device sessions.",
@@ -743,6 +809,7 @@
     {
       "Number": "5.1.2.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Limit Security Officer Access to Workstations (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Limits users with *ALLOBJ or *SERVICE special authority to authorized devices.",
@@ -755,6 +822,7 @@
     {
       "Number": "5.1.2.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Maximum Sign-on Action (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines the action the system takes when a user reaches the maximum number of\nsign-on attempts.\nDisables the user profile and device when the maximum sign-on limit is reached.",
@@ -766,6 +834,7 @@
     {
       "Number": "5.1.2.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Maximum Sign-on Attempts (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines the maximum number of invalid sign-on attempts a user is allowed.",
@@ -777,6 +846,7 @@
     {
       "Number": "5.1.2.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Block Password Change (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specifies the time period during which a password is blocked from being changed\nfollowing the prior successful password change operation. This system value does not\nrestrict password changes made by the Change User Profile (CHGUSRPRF) command.",
@@ -788,6 +858,7 @@
     {
       "Number": "5.1.2.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Password Expiration Interval (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines the maximum number of days a password is valid from 1 to 366 or\n*NOMAX. Note that service accounts may have their PWDEXPITV set to *NOMAX on\nthe user profile whereas standard user profiles should be set to *SYSVAL.\nNumerous studies had found that excessive password expiration requirements do more\nharm than good, because these requirements make users select predictable\npasswords, composed of sequential words and numbers that are closely related to each\nother. Instead, longer passphrases that do not expire frequently promote better\ncomposition, strength, and create better secrets that are harder to crack.\nImmediate password changes should be based on key events including, but not limited\nto:\n• Indication of compromise\n• Change of user roles\n• When a user leaves the organization\nNOTE: Longer password expiry intervals should only be implemented in\nconjunction with a longer password/passphrase minimum length of 14\ncharacters. See (L2) Set Password Level (QPWDLVL) and (L2) Set Password\nRules (QPWDRULES) for additional information.",
@@ -799,6 +870,7 @@
     {
       "Number": "5.1.2.19",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Password Level (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines the length of password that is supported as well as removing weak and\ndeprecated NTLM passwords for Windows 95/98/ME clients from the system. User\npasswords with a length of 1-128 characters are supported and exclude the use of\ndecryptable password hashes (NTLM) for older 16 bit clients.\nFor systems running at QPWDLVL 3, the OS uses a Password-based Key Derivation\nFunction 2 (PBKDF2) with HMAC SHA512 (SHA-2 512 bit) encryption for the scheme.\nNote that NTLM or Lan Manager authentication uses a method of hashing a user's\npassword into 14 (7+7) characters and the hash is calculated into the two halves\nseparately, making it easily decryptable. NTLM was replaced by NTLMv2 in the late\n1990s and has since been deprecated.",
@@ -812,6 +884,7 @@
     {
       "Number": "5.1.2.20",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Required Difference in Passwords (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specifies a code that determines how many of the most recent prior passwords are not\nallowed.",
@@ -823,6 +896,7 @@
     {
       "Number": "5.1.2.21",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Password Rules (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specifies the rules used to check whether a password is formed correctly.",
@@ -834,6 +908,7 @@
     {
       "Number": "5.1.2.22",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Password Validation Program (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "This provides the ability for a user-written program to do additional validation on\npasswords.",
@@ -846,6 +921,7 @@
     {
       "Number": "5.1.2.23",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Retain Server Security (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines if the system will allow the storage of decryptable passwords to support\nconnections to other systems from programs that must use an unencrypted password.",
@@ -858,6 +934,7 @@
     {
       "Number": "5.1.2.24",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Remote Sign-on Value (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determine whether and how automatic sign-on from a remote system is allowed.",
@@ -869,6 +946,7 @@
     {
       "Number": "5.1.2.25",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set System Security Level (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines the level of security features supported. Level 40 is the recommend level of\nsecurity for non-DoD production systems. In addition to password authentication and\nprivileged access controls, level 40 can effectively safeguard data, programs, and other\nproduction objects and prevent unintentional data loss or modification. Level 50 can add\nconsiderable overhead depending on how the application is written and would need to\nbe tested for performance impact before being implemented.",
@@ -880,6 +958,7 @@
     {
       "Number": "5.1.2.26",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Shared Memory Control (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Share Memory Control (QSHRMEMCTL) system value defines which users are\nallowed to use shared memory or mapped memory that has write capability.",
@@ -891,6 +970,7 @@
     {
       "Number": "5.1.2.27",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set Verify Object On Restore (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Determines when signatures will be verified and if the object will be restored without a\nvalid signature. (See also QALWOBJRST & QFRCCVNRST, 2.1.2.1 and 2.1.2.10)",
@@ -903,6 +983,7 @@
     {
       "Number": "5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Network Attribute JOBACN (Network Job Action) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The JOBACN network attribute determines how the system processes incoming\nrequests to run jobs.\nThe values for JOBACN are:\n• *FILE: The input stream is filed in the queue of network files for the recipient. An\nauthorized user may then view, delete, receive, or submit the job stream.\n• *SEARCH: The table of network job entries is searched to determine the action\nto take for the input job stream.\n• *REJECT: The input job stream is rejected by the system. This allows the target\nto secure itself from input streams received through the network.\nThe JOBACN value should be set to *REJECT to secure your system from job streams\nreceived through the network.",
@@ -915,6 +996,7 @@
     {
       "Number": "5.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "DDM Remote Configuration List (SNA) Attributes (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Secure Location (SECURELOC) defines how security information is handled for\nprogram start requests received from remote system. Setting SECURELOC to a value\nof *NO specifies that the local system is not a secure system.\nAll DDM Remote Configuration List entries shall specify *VFYENCPWD for the Secure\nLocation (SECURELOC) parameter. *VFYENCPWD requires the same user ID and\npassword on each source and target system.",
@@ -927,6 +1009,7 @@
     {
       "Number": "5.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "DDM TCP/IP Attributes (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The default setting for the DDM server has a default security of *USRIDPWD which\nallows clear-text password. Allowing the use of clear-text passwords permits credentials\nto be intercepted over the network by sniffers, packet monitoring and communication\ntrace tools which could easily lead to unauthorized access to system resources. A\nsetting lower than *USRIDPWD including values of *YES, *VLDONLY or *USRID does\nnot require a password on a DDM Connection request allowing un-authenticated access\nto system resources possibly with elevated privileges.\nAdditionally, to encrypt sensitive data in transit, ensure that all *IP Type Relational Data\nBase Directory Entries specify Secure Connection (SECCNN) *SSL. See the following\nlink for additional information:\nhttps://www.ibm.com/support/pages/ddm-drda-ssl-connectivity",
@@ -939,6 +1022,7 @@
     {
       "Number": "5.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "DDM TCP/IP Attributes (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The default setting for the DDM server has a default security of *USRIDPWD which\nallows clear-text password. Allowing the use of clear-text passwords permits credentials\nto be intercepted over the network by sniffers, packet monitoring, and communication\ntrace tools which could easily lead to unauthorized access to system resources. A\nsetting lower than *USRIDPWD including values of *YES, *VLDONLY or *USRID does\nnot require a password on a DDM Connection request allowing un-authenticated access\nto system resources possibly with elevated privileges.\nAdditionally, to encrypt sensitive data in transit, ensure that all *IP Type Relational Data\nBase Directory Entries specify Secure Connection (SECCNN) *SSL. See the following\nlink for additional information:\nhttps://www.ibm.com/support/pages/ddm-drda-ssl-connectivity",
@@ -951,6 +1035,7 @@
     {
       "Number": "5.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "NFS Shares (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Network File System (NFS) provides the user with access to data and objects that\nare stored on a remote NFS server.\nIn addition, any file system mounted locally through the Network File System will have\nthe features, characteristics, limitations, and dependencies of the directory or file\nsystem it was mounted from on the remote server. Operations on mounted file systems\nare not performed locally. Requests flow through the connection to the server and must\nobey the requirements and restrictions of the type of file system on the server.",
@@ -962,6 +1047,7 @@
     {
       "Number": "5.2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "NFS Shares (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Disable NFS completely or force NFSv4 with Kerberos.\nNFS in general with AUTH_SYS security is not considered a secure protocol. If NFS is\nused in a L2 environment, NFSv4 should be the only protocol version allowed and\nRPCSEC_GSS authentication with Kerberos should be required.",
@@ -973,6 +1059,7 @@
     {
       "Number": "5.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Exit Points (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The IBM i provides several host servers and related objects that are common for the\nIBM® i Access family. For each Host server, IBM provides one or more exit points to\ncontrol the activity of the host server.\nThe registration facility (WRKREGINF) shows information about IBM® i exit points and\ntheir associated exit programs.\nExit points provide an additional layer of network defense but are not a replacement for\nobject and resource security covered in Chapter 5 of the IBM i Security Reference and\nIBM i online documentation.\nSome shipped services such as SSH, SFTP and others, user defined and 3rd party\nports and services do not have protocol specific host server exit points. Network\nsecurity for these ports and services can be controlled with Socket Server Exit Points\nand/or IP Packet Filtering.",
@@ -985,6 +1072,7 @@
     {
       "Number": "5.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Function Usage (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "You need to set up security for every person who will be authorized to use your system.\nUser security setup involves installing application libraries and setting up user groups\nand profiles.\nSeveral tasks are necessary to set up user security on your system by using the\ncommand line interface. Setting up Function Usage security is one of the steps involved\nin setting up user security.\nThe Work with Function Usage (WRKFCNUSG) command shows a list of function\nidentifiers and allows you to change or display specified functions that determine\nwhether a user can use the function if they or one of their groups do not have a specific\nusage setting.\nThe system administrator specifies who is allowed or denied access to a function.\nYou should allow only authorized users access to network and required functions and\nlimit administrators in accordance with the Principle of Least Privilege (PoLP).",
@@ -996,6 +1084,7 @@
     {
       "Number": "5.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Intrusion Detection (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The intrusion detection and prevention system (IDS) notifies you of attempts to hack\ninto, disrupt, or deny service to the system. IDS also monitors for potential extrusions,\nwhere your system might be used as the source of the attack. These potential intrusions\nand extrusions are logged as intrusion monitor audit records in the security audit journal\nand displayed as intrusion events in the Intrusion Detection System graphical user\ninterface (GUI). You can configure IDS to prevent intrusions and extrusions from\noccurring.",
@@ -1007,6 +1096,7 @@
     {
       "Number": "5.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Telnet Protocol (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict Telnet to SSL only to prevent sniffing of clear text passwords.",
@@ -1019,6 +1109,7 @@
     {
       "Number": "5.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "FTP Protocol (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict FTP to SSL only to prevent sniffing of clear text passwords.",
@@ -1031,6 +1122,7 @@
     {
       "Number": "5.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "SMTP Mail Relay (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Simple Mail Transfer Protocol (SMTP) is the protocol that allows the operating system\nto send and receive e-mail. SMTP on the IBM i operating system supports the\ndistribution of notes, messages, and ASCII text documents.\nAn SMTP relay is a process of transferring an email from one server to another which if\nimproperly configured can allow unauthenticated relay of email commonly used in Spam\nand Malware delivery.",
@@ -1043,6 +1135,7 @@
     {
       "Number": "5.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "SNMP Access (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "SNMPv3 allows SNMP access based on the configuration of SNMPv3 users. These\nusers are not the same as an IBM i user profile. The authentication and privacy\nprotocols used by SNMPv3 provide enhanced security over SNMPv1.",
@@ -1055,6 +1148,7 @@
     {
       "Number": "5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "IBM i NetServer Guest Profile (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines whether a Guest account is configured. The Guest\naccount allows unauthenticated network users to gain access to the system.\nThe recommended state for this setting is: *NONE.",
@@ -1066,6 +1160,7 @@
     {
       "Number": "5.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "IBM i NetServer LANMAN Password Hash (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy specifies how clients will authenticate and prevents the use of insecure\nLANMAN password authentication. Because attackers can crack weak passwords, the\nstronger the password hash is, the more difficult the password is to crack.",
@@ -1078,6 +1173,7 @@
     {
       "Number": "5.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "IBM i SMB Signing (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "SMB signing (also known as security signatures) is a security mechanism in the SMB\nprotocol. This setting requires clients connecting to the IBM i NetServer to sign requests\nfor more secure communications.",
@@ -1091,6 +1187,7 @@
     {
       "Number": "5.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "IBM i SMBv2 Server (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This setting configures the server-side processing of the Server Message Block version\n2 (SMBv2) protocol.",
@@ -1103,6 +1200,7 @@
     {
       "Number": "5.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "IBM i NetServer Shares (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting defines the network file shares available to authenticated users.",
@@ -1115,6 +1213,7 @@
     {
       "Number": "5.3.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "NetServer Browse Interval (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Browse Announcements specify whether the server should announce its presence to\nthe network.",
@@ -1126,6 +1225,7 @@
     {
       "Number": "5.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Malware Defenses (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Integrated File System (IFS) is a part of the IBM i operating system. It supports\nstream input/output and storage management similar to personal computer and UNIX\noperating systems. An infected file that is copied, moved, or saved from a PC to the IFS\nand then redistributed to another PC can transmit a virus to the new PC. Likewise, if a\nnetwork drive is mapped to the IFS, a virus running on a PC (and which is capable of\ndamaging files on a network drive) can damage any file stored on the IFS.",
@@ -1137,6 +1237,7 @@
     {
       "Number": "5.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configuring SSH – server protocol 2 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is to edit the\n/QOpenSys/QIBM/UserData/SC1/OpenSSH/etc/sshd_config file and allow the SSH2\nprotocol only. This is the SSH server configuration file.",
@@ -1147,6 +1248,7 @@
     {
       "Number": "5.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configuring SSH – banner configuration (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is to edit the\n/QOpenSys/QIBM/UserData/SC1/OpenSSH/etc/sshd_config file and configure a path to\na login herald message.",
@@ -1157,6 +1259,7 @@
     {
       "Number": "5.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configuring SSH – disallow host based authentication (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is to edit the\n/QOpenSys/QIBM/UserData/SC1/OpenSSH/etc/sshd_config file to ensure that host-\nbased authentication is disallowed.",
@@ -1167,6 +1270,7 @@
     {
       "Number": "5.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configuring SSH – set privilege separation (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The recommendation is to edit the\n/QOpenSys/QIBM/UserData/SC1/OpenSSH/etc/sshd_config file to ensure that privilege\nseparation is enabled. Note, that as of OpenSSH 7.5 this configuration directive has\nbeen deprecated.",
@@ -1177,6 +1281,7 @@
     {
       "Number": "5.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configuring SSH – set MaxAuthTries to 4 or Less (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The MaxAuthTries parameter specifies the maximum number of authentication attempts\npermitted per connection. When the login failure count reaches half the number, error\nmessages will be written to the syslog file detailing the login failure.",
@@ -1187,6 +1292,7 @@
     {
       "Number": "5.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configuring SSH – set Idle Timeout Interval for User Login Profile Applicability: (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The two options ClientAliveInterval and ClientAliveCountMax control the timeout of ssh\nsessions. When the ClientAliveInterval variable is set, ssh sessions that have no activity\nfor the specified length of time are terminated. When the ClientAliveCountMax variable\nis set, sshd will send client alive messages at every ClientAliveInterval interval. When\nthe number of consecutive client alive messages are sent with no response from the\nclient, the ssh session is terminated. For example, if the ClientAliveInterval is set to 15\nseconds and the ClientAliveCountMax is set to 3, the client ssh session will be\nterminated after 45 seconds of idle time.",
@@ -1197,6 +1303,7 @@
     {
       "Number": "5.4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configuring SSH – restrict Cipher list (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This variable limits the types of ciphers that SSH can use during communication.",
@@ -1207,6 +1314,7 @@
     {
       "Number": "5.4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configuring SSH – Limit Access Via SSH (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "There are several options available to limit which users and group can access the\nsystem via SSH. It is recommended that at least one of the following options be\nleveraged:\nAllowUsers\nThe AllowUsers variable gives the system administrator the option of allowing specific\nusers to ssh into the system. The list consists of comma separated user names.\nNumeric userIDs are not recognized with this variable. If a system administrator wants\nto restrict user access further by only allowing the allowed users to log in from a\nparticular host, the entry can be specified in the form of user@host.\nAllowGroups\nThe AllowGroups variable gives the system administrator the option of allowing specific\ngroups of users to ssh into the system. The list consists of comma separated group\nnames. Numeric groupIDs are not recognized with this variable.\nDenyUsers\nThe DenyUsers variable gives the system administrator the option of denying specific\nusers to ssh into the system. The list consists of comma separated user names.\nNumeric userIDs are not recognized with this variable. If a system administrator wants\nto restrict user access further by specifically denying a user's access from a particular\nhost, the entry can be specified in the form of user@host.\nDenyGroups\nThe DenyGroups variable gives the system administrator the option of denying specific\ngroups of users to ssh into the system. The list consists of comma separated group\nnames. Numeric groupIDs are not recognized with this variable.",
@@ -1217,6 +1325,7 @@
     {
       "Number": "5.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "IBM i Patch Management (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This settings describes the IBM i patch management process.",
@@ -1230,6 +1339,7 @@
     {
       "Number": "5.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "System Service Tools Password Expiration Interval (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Numerous studies had found that excessive password expiration requirements do more\nharm than good, because these requirements make users select predictable\npasswords, composed of sequential words and numbers that are closely related to each\nother. Instead, longer passphrases that do not expire frequently promote better\ncomposition, strength, and create better secrets that are harder to crack.\nImmediate password changes should be based on key events including, but not limited\nto:\n• Indication of compromise\n• Change of user roles\n• When a user leaves the organization\nNOTE: Longer password expiry intervals should only be implemented in conjunction\nwith a longer password/passphrase minimum length of 14 characters.",
@@ -1241,6 +1351,7 @@
     {
       "Number": "5.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "System Service Tools Changing the maximum failed sign-on attempts (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines the number of failed logon attempts before the account is\nlocked.\nThe recommended state for this setting is: 5",
@@ -1252,6 +1363,7 @@
     {
       "Number": "5.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "System Service Tools Changing the duplicate password control (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines the duplicate password control.\nThe recommended state for this setting is: 18",
@@ -1263,6 +1375,7 @@
     {
       "Number": "5.6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "System Service Tools Password Level (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines the password level for System Service Tools.\nThe recommended state for this setting is: PWLVL 2",
@@ -1274,6 +1387,7 @@
     {
       "Number": "5.6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "System Service Tools Allow New Digital Certificates (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines if new certificates can be added to the local system's\n*SIGNATUREVERIFICATION certificate store and also allows passwords for digital\ncertificate stores to be reset by any user with *ALLOBJ and *SECADM.\nThe recommended state for this setting is: 0",
@@ -1284,6 +1398,7 @@
     {
       "Number": "5.6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "System Service Tools IDs and Privileges (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines the functional privileges of System Service Tool Users.",
@@ -1295,6 +1410,7 @@
     {
       "Number": "5.6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "System Service Tools locking security-related system values (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines if users are prevented from changing security-related\nsystem values during normal operations.\nThe recommended state for this setting is: 0",
@@ -1306,6 +1422,7 @@
     {
       "Number": "5.6.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "System Service Tools Password Rules (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies the rules used to check whether a password is formed correctly.",
@@ -1316,6 +1433,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "QSECOFR Profile Shall Be *DISABLED (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The QSECOFR profile shall be *DISABLED to prevent interactive use. You can always\nsign on with the QSECOFR profile at the console, even if the status of QSECOFR is\n*DISABLED.",
@@ -1327,6 +1445,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "QSECOFR Shall Not be Configured as a Group Profile (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "QSECOFR shall not be a group profile as this would allow group members to inherit\nroot privileges from the shipped IBM QSECOFR profile.",

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Exchange Server 2013 Benchmark v1.1.0 (archived)",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Maximum send size - connector level' to '10240' (Manual)",
       "Profile Applicability": "•  Level 1 - Edge Services Security",
       "Description": "This setting limits the total size of messages at the connector level. This includes the\nmessage header, the message body, and any attachments. For internal message flow,\nExchange Server uses the custom X-MS-Exchange-Organization-OriginalSize\nmessage header to record the original message size of the message as it enters the\nExchange Server organization. Whenever the message is checked against the specified\nmessage size limits, the lower value of the current message size or the original\nmessage size header is used. The size of the message can change because of content\nconversion, encoding, and agent processing.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Maximum receive size - organization level' to '10240' (Manual)",
       "Profile Applicability": "•  Level 1 - Hub Services Security",
       "Description": "This limit includes the message header, the message body, and any attachments. For\ninternal message flow, Exchange Server uses the custom X-MS-Exchange-\nOrganization-OriginalSize message header to record the original message size of the\nmessage as it enters the Exchange Server organization. Whenever the message is\nchecked against the specified message size limits, either the lower value of the current\nmessage size or the original message size header is used. The size of the message\ncan change because of content conversion, encoding, and agent processing.",
@@ -29,6 +32,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Enable Sender ID agent' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - Edge Services Security",
       "Description": "The Sender ID agent is an antispam agent enabled on Exchange servers that perform\nthe Edge Transport server role. Sender ID tries to verify that every e-mail message\noriginates from the Internet domain from which it claims to have been sent. Sender ID\nchecks the address of the server that sends the message against a registered list of\nservers that the domain owner has authorized to send e-mail.",
@@ -41,6 +45,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'External send connector authentication: DNS Routing' to 'True' (Manual)",
       "Profile Applicability": "•  Level 1 - Edge Services Security",
       "Description": "Select this option to use DNS to route outbound mail. If enabled the connector will use\nDNS to resolve the IP address of the remote SMTP server.",
@@ -53,6 +58,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Configure Sender Filtering' to 'Enabled' (Automated)",
       "Profile Applicability": "•  Level 1 - Hub Services Security",
       "Description": "By default, sender filtering is enabled on a computer performing the Edge Transport\nserver role for inbound messages from the Internet that are not authenticated. These\nmessages are handled as external messages. You can disable the Sender Filter agent\nin individual computer configurations by using the Exchange admin center or the\nExchange Management Shell. When you enable the Sender Filter agent on a computer\nrunning Exchange, it filters all messages from all Receive connectors on that computer.\nOnly messages from external sources are filtered. External sources are defined as non-\nauthenticated sources. These are considered anonymous Internet sources.",
@@ -65,6 +71,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Enable Sender reputation' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - Edge Services Security",
       "Description": "When sender reputation is enabled on a computer, sender reputation filters all\nmessages from all Receive connectors on that computer. Only messages from external\nsources are filtered. External sources are defined as non-authenticated sources, which\nare considered anonymous Internet sources.",
@@ -77,6 +84,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Maximum number of recipients - organization level' to '5000' (Automated)",
       "Profile Applicability": "•  Level 1 - Hub Services Security",
       "Description": "You can use this setting to control the total number of message recipients. When a\nmessage is first composed, the recipients exist in the To:, Cc:, and Bcc: header fields.\nWhen the message is submitted for delivery, the message recipients are converted into\nRCPT TO: entries in the message envelope. A distribution group is counted as a single\nrecipient during message submission.",
@@ -90,6 +98,7 @@
     {
       "Number": "1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'External send connector authentication: Ignore Start TLS' to 'False' (Automated)",
       "Profile Applicability": "•  Level 1 - Edge Services Security",
       "Description": "If this setting is enabled then you will not be able to configure mutual authentication\nTLS, referred to as \"External send connector authentication: Domain Security\" in this\nbaseline.",
@@ -102,6 +111,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Configure login authentication for POP3' to 'SecureLogin' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "POP3 transmits all data, including user credentials and potentially sensitive messages,\nin plaintext. Using this setting to enable TLS ensures that POP3 network traffic is\nencrypted, and it allows the client to verify the server's address.",
@@ -114,6 +124,7 @@
     {
       "Number": "1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set receive connector 'Configure Protocol logging' to 'Verbose' (Automated)",
       "Profile Applicability": "•  Level 1 - Edge Services Security",
       "Description": "A protocol log is a record of the SMTP activity between messaging servers as part of\nmessage delivery. This SMTP activity occurs on Send connectors and Receive\nconnectors that are configured on Hub Transport servers and Edge Transport servers.\nBy default, protocol logging is disabled.",
@@ -126,6 +137,7 @@
     {
       "Number": "1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set send connector 'Configure Protocol logging' to 'Verbose' (Automated)",
       "Profile Applicability": "•  Level 1 - Edge Services Security",
       "Description": "A protocol log is a record of the SMTP activity between messaging servers as part of\nmessage delivery. This SMTP activity occurs on Send connectors and Receive\nconnectors that are configured on Hub Transport servers and Edge Transport servers.\nBy default, protocol logging is disabled.",
@@ -138,6 +150,7 @@
     {
       "Number": "1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'External send connector authentication: Domain Security' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - Edge Services Security",
       "Description": "It is preferable to use Exchange Authentication or IPsec for external send connectors.\nHowever, if you must use Basic authentication to enable Domain Security, using\n(Mutual Auth TLS) for external send connectors helps to protect credentials and e-mail\nsent to other organizations.\nIf enabled, the Send connector will attempt to establish a mutual Transport Layer\nSecurity (TLS) connection with remote servers when sending mail. There are additional\nconfiguration steps required before you can start using TLS. For more information about\nhow to configure mutual TLS, see Using Domain Security: Configuring Mutual TLS.",
@@ -151,6 +164,7 @@
     {
       "Number": "1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Message tracking logging - Transport' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - Hub Services Security",
       "Description": "A message tracking log provides a detailed log of all message activity as messages are\ntransferred to and from a computer running Exchange. Message tracking is available on\nHub Transport servers, Edge Transport servers, and Mailbox servers. By default,\nmessage tracking is enabled.",
@@ -164,6 +178,7 @@
     {
       "Number": "1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Message tracking logging - Mailbox' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - Mailbox Services Security",
       "Description": "A message tracking log provides a detailed log of all message activity as messages are\ntransferred to and from a computer running Exchange. Message tracking is available on\nHub Transport servers, Edge Transport servers, and Mailbox servers. By default,\nmessage tracking is enabled.",
@@ -176,6 +191,7 @@
     {
       "Number": "1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Configure login authentication for IMAP4' to 'SecureLogin' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "IMAP4 transmits all data, including user credentials and potentially sensitive messages,\nin plaintext. Using this setting to enable SSL ensures that IMAP4 network traffic is\nencrypted, and it allows the client to verify the server's address.",
@@ -188,6 +204,7 @@
     {
       "Number": "1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Turn on Connectivity logging' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - Edge Services Security",
       "Description": "A connectivity log is a record of the SMTP connection activity of the outbound message\ndelivery queues to the destination Mailbox server, smart host, or domain. Connectivity\nlogging is available on Hub Transport servers and Edge Transport servers. By default,\nconnectivity logging is disabled.",
@@ -200,6 +217,7 @@
     {
       "Number": "1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Maximum send size - organization level' to '10240' (Automated)",
       "Profile Applicability": "•  Level 1 - Hub Services Security",
       "Description": "This limit includes the message header, the message body, and any attachments. For\ninternal message flow, Exchange Server uses the custom X-MS-Exchange-\nOrganization-OriginalSize message header to record the original message size of the\nmessage as it enters the Exchange Server organization. Whenever the message is\nchecked against the specified message size limits, the lower value of the current\nmessage size or the original message size header is used. The size of the message\ncan change because of content conversion, encoding, and agent processing.",
@@ -212,6 +230,7 @@
     {
       "Number": "1.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Maximum receive size - connector level' to '10240' (Automated)",
       "Profile Applicability": "•  Level 1 - Hub Services Security",
       "Description": "You can use this setting to limit the total size of messages at the connector level. This\nincludes the message header, the message body, and any attachments. For internal\nmessage flow, Exchange Server uses the custom X-MS-Exchange-Organization-\nOriginalSize message header to record the original message size of the message as it\nenters the Exchange Server organization. Whenever the message is checked against\nthe specified message size limits, the lower value of the current message size or the\noriginal message size header is used. The size of the message can change because of\ncontent conversion, encoding, and agent processing.",
@@ -224,6 +243,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Mailbox quotas: Issue warning at' to '1991680' (Manual)",
       "Profile Applicability": "•  Level 1 - Mailbox Services Security",
       "Description": "You can configure this setting to automatically warn mailbox users that their mailbox is\napproaching its storage limit. To specify the storage limit, select the check box for this\ncapability, and then specify in kilobytes (KB) how much content users can store in their\nmailboxes before a warning e-mail message is sent to them. You can enter a value\nbetween 0 and 2,147,483,647 KB (2.1 terabytes).",
@@ -236,6 +256,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Mailbox quotas: Prohibit send and receive at' to '2411520' (Manual)",
       "Profile Applicability": "•  Level 1 - Mailbox Services Security",
       "Description": "Configure this setting to prevent users from sending and receiving e-mail messages\nafter their mailbox size reaches the specified limit. To specify this limit, select the check\nbox, and then type the size of the mailbox in kilobytes (KB) at which you want to prohibit\nthe sending and receiving of e-mail messages and notify the user. You can enter a\nvalue between 0 and 2,147,483,647 KB (2.1 terabytes).",
@@ -248,6 +269,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Mailbox quotas: Prohibit send at' to '2097152' (Manual)",
       "Profile Applicability": "•  Level 1 - Mailbox Services Security",
       "Description": "You can configure this setting to prevent users from sending new e-mail messages after\ntheir mailboxes reach a specified limit. To specify this limit, select the check box for this\ncapability, and then type the size of the mailbox in kilobytes (KB) at which you want to\nprohibit the sending and receiving of e-mail messages and notify the user. You can\nenter a value between 0 and 2,147,483,647 KB (2.1 terabytes).",
@@ -260,6 +282,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Keep deleted mailboxes for the specified number of days' to '30' (Automated)",
       "Profile Applicability": "•  Level 1 - Mailbox Services Security",
       "Description": "You can use this setting to specify how long deleted mailboxes are retained before they\nare permanently removed from the database. Defining a reasonable retention period\nfacilitates recovering accidentally deleted mailboxes while controlling the volume of\nstorage that retained mailboxes require.",
@@ -272,6 +295,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Do not permanently delete items until the database has been backed up' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - Mailbox Services Security",
       "Description": "This setting allows you to ensure that items are not permanently deleted until the\ndatabase has been backed up.",
@@ -284,6 +308,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Allow simple passwords' to 'False' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "You can configure this setting to require strong passwords to unlock mobile devices\nbefore they can connect via ActiveSync to an Exchange server.",
@@ -297,6 +322,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Enforce Password History' to '4' or greater (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "Retaining the password history ensures that old passwords will not be reused within a\nreasonable timeframe.",
@@ -309,6 +335,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Password Expiration' to '90' or less (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "You can configure this setting to specify how long before passwords expire and users\nmust change them.",
@@ -321,6 +348,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Minimum password length' to '4' or greater (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "You can configure this setting to specify a minimum password length for device\npasswords. Long passwords can provide increased security. However, long passwords\ncan decrease device usability.",
@@ -333,6 +361,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Configure startup mode' to 'TLS' (Automated)",
       "Profile Applicability": "•  Level 1 - UM Services Security",
       "Description": "Use this setting to start the UM Server in secure mode. This forces all dial plans to use\nTLS.",
@@ -345,6 +374,7 @@
     {
       "Number": "2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Refresh interval' to '1' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "You can configure this setting to specify how often in hours that policy settings should\nbe refreshed. Refreshing the policy settings sends a fresh copy of the policy down to\ndevices.",
@@ -357,6 +387,7 @@
     {
       "Number": "2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Configure dial plan security' to 'Secured' (Automated)",
       "Profile Applicability": "•  Level 1 - UM Services Security",
       "Description": "Use this setting to protect individual dial plans if the UM Server cannot be started in TLS\nMode. To use this setting, the UM Server must be started in DUAL Mode.",
@@ -369,6 +400,7 @@
     {
       "Number": "2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Allow access to voicemail without requiring a PIN' to 'False' (Automated)",
       "Profile Applicability": "•  Level 1 - UM Services Security",
       "Description": "Use this setting to ensure PIN access to mailbox data via voice is required.",
@@ -381,6 +413,7 @@
     {
       "Number": "2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Retain deleted items for the specified number of days' to '14' (Automated)",
       "Profile Applicability": "•  Level 1 - Mailbox Services Security",
       "Description": "You can use this setting to specify how long deleted messages are retained before they\nare permanently removed from the database. Defining a reasonable retention period\nfacilitates recovering accidentally deleted messages while controlling the volume of\nstorage that retained messages require.",
@@ -393,6 +426,7 @@
     {
       "Number": "2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Allow unmanaged devices' to 'False' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "This setting determines whether Exchange allow devices that do not accept security\npolicy updates from the Exchange server to use ActiveSync.",
@@ -405,6 +439,7 @@
     {
       "Number": "2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Require encryption on device' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "You can use this setting to require device encryption. Configuring this setting to require\ndevice encryption increases security by encrypting all information on the storage cards\nfor the device.",
@@ -417,6 +452,7 @@
     {
       "Number": "2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Time without user input before password must be re- entered' to '15' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "You can configure this setting to prompt the user for a password after the user's device\nhas been inactive for a specified period of time. For example, if you configure the time\nperiod for this setting to 15 minutes, the user must enter the device password every\ntime it has been idle for 15 minutes. If the device has been idle less than 15 minutes,\nthe user is not required to re-enter the password.",
@@ -429,6 +465,7 @@
     {
       "Number": "2.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Require alphanumeric password' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "Requiring users to include non-numeric characters in their passwords increases the\nstrength of password security in your organization.",
@@ -441,6 +478,7 @@
     {
       "Number": "2.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Require client MAPI encryption' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "Certificates can reside in the certificate store on a mobile device or on a smart card. A\ncertificate authentication method uses the Extensible Authentication Protocol (EAP) and\nthe Transport Layer Security (TLS) protocol. During EAP-TLS certificate authentication,\nthe client and the server prove their identities to each other. For example, an Exchange\nActiveSync client presents its user certificate to the Client Access server, and the Client\nAccess server presents its computer certificate to the mobile device to provide mutual\nauthentication.",
@@ -453,6 +491,7 @@
     {
       "Number": "2.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Number of attempts allowed' to '10' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "Use this setting to restrict the number of failed logon attempts a user can make.",
@@ -465,6 +504,7 @@
     {
       "Number": "2.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Require password' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "Passwords should be necessary to unlock mobile devices because they will help secure\nsensitive information stored on the devices in the event of loss or theft.",
@@ -477,6 +517,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set cmdlets 'Turn on Administrator Audit Logging' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - UM Services Security",
       "Description": "Administrator audit logging is used to provide a log of the settings that are changed by\nadministrators anywhere in the system. By default this setting is turned on to ensure\ndiscovery of configuration related security breaches.",
@@ -489,6 +530,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Require Client Certificates' to 'Required' (Manual)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "Certificates can reside in the certificate store on a mobile device or on a smart card. A\ncertificate authentication method uses the Extensible Authentication Protocol (EAP) and\nthe Transport Layer Security (TLS) protocol. During EAP-TLS certificate authentication,\nthe client and the server prove their identities to each other. For example, an Exchange\nActiveSync client presents its user certificate to the Client Access server, and the Client\nAccess server presents its computer certificate to the mobile device to provide mutual\nauthentication.",
@@ -502,6 +544,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Turn on script execution' to 'RemoteSigned' (Automated)",
       "Profile Applicability": "•  Level 1 - Hub Services Security",
       "Description": "Use this setting to configure the script execution policy that controls what script types\nusers can run.",
@@ -514,6 +557,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Turn on Administrator Audit Logging' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "Administrator audit logging is used to provide a log of the settings that are changed by\nadministrators anywhere in the system. By default this setting is turned on to ensure\ndiscovery of configuration related security breaches.",
@@ -526,6 +570,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Enable automatic replies to remote domains' to 'False' (Automated)",
       "Profile Applicability": "•  Level 1 - Hub Services Security",
       "Description": "You can use this setting to determine if the server automatically replies to remote\ndomains.",
@@ -538,6 +583,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Allow basic authentication' to 'False' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "Use this setting to determine whether you want to allow clients to use basic\nauthentication.",
@@ -550,6 +596,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Enable non-delivery reports to remote domains' to 'False' (Automated)",
       "Profile Applicability": "•  Level 1 - Hub Services Security",
       "Description": "You can use this setting to determines if the server automatically sends delivery reports\nto remote domains.",
@@ -562,6 +609,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Enable OOF messages to remote domains' to 'None' (Automated)",
       "Profile Applicability": "•  Level 1 - Hub Services Security",
       "Description": "You can use this setting to determine if the server automatically forwards out-of-office\nmessages to remote domains.",
@@ -574,6 +622,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Enable automatic forwards to remote domains' to 'False' (Automated)",
       "Profile Applicability": "•  Level 1 - Hub Services Security",
       "Description": "You can use this setting to determine if the server sends automatic forwards to remote\ndomains.",
@@ -586,6 +635,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Enable S/MIME for OWA 2010' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - CAS Services Security",
       "Description": "You can enable this setting to allow users to download the S/MIME control to read and\ncreate signed and encrypted messages.",
@@ -598,6 +648,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set mailbox 'Turn on Administrator Audit Logging' to 'True' (Automated)",
       "Profile Applicability": "•  Level 1 - UM Services Security",
       "Description": "Administrator audit logging is used to provide a log of the settings that are changed by\nadministrators anywhere in the system. By default this setting is turned on to ensure\ndiscovery of configuration related security breaches.",

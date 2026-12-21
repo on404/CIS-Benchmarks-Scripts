@@ -11,6 +11,7 @@ Working files for the CIS Microsoft Windows Server 2016 Benchmark v4.0.1.
 | `l1_windows_server_2016_v4.ps1` | PowerShell script with 245 recommendations |
 | `l2_windows_server_2016_v4.ps1` | PowerShell script with 66 recommendations |
 | `ng_windows_server_2016_v4.ps1` | PowerShell script with 6 recommendations |
+| `remediation.md` | Remediation steps for every recommendation, also those the scripts leave out |
 
 ## Recommendations by level
 
@@ -39,6 +40,8 @@ Test on a virtual machine or take a backup first. Some settings can block remote
 ```powershell
 .\l1_windows_server_2016_v4.ps1 -WhatIf   # preview
 .\l1_windows_server_2016_v4.ps1
+.\l1_windows_server_2016_v4.ps1 -Audit   # compare with the benchmark, write a CSV report, change nothing
+.\l1_windows_server_2016_v4.ps1 -Undo .\l1_windows_server_2016_v4-backup-DATE.json   # put back the old values
 ```
 
 Each script holds only its own level, so for Level 2 run the Level 1 script as well.

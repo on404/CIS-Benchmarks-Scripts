@@ -6,8 +6,8 @@ Working files for the CIS Mozilla Firefox 102 ESR Benchmark v1.0.0 (archived).
 
 | File | What it is |
 | --- | --- |
-| `CIS_Mozilla_Firefox_102_ESR_Benchmark_v1.0.0.ARCHIVE.xlsx` | All 52 recommendations with their audit and remediation details |
-| `CIS_Mozilla_Firefox_102_ESR_Benchmark_v1.0.0.ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_Mozilla_Firefox_102_ESR_Benchmark_v1.0.0_ARCHIVE.xlsx` | All 52 recommendations with their audit and remediation details |
+| `CIS_Mozilla_Firefox_102_ESR_Benchmark_v1.0.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

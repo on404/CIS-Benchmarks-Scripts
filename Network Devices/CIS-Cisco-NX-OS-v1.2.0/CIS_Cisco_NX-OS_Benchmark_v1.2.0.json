@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Cisco NX-OS Benchmark v1.2.0",
   "document_version": "1.2.0",
   "recommendations": [
     {
       "Number": "1.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure AAA Authentication - TACACS if applicable (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "TACACS+ is an authentication protocol that Cisco NX-OS devices can use for\nauthentication of management users against a remote AAA server. These management\nusers can access the Cisco NX-OS device through any protocol and use this back-end\nauthentication. Using a central authentication store (such as Active Directory) ensures\nthat all administrative actions are tied to named users, making the tracking of changes\nmuch easier. It also makes tracking compromised accounts and malicious activities\nmuch easier.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure AAA Authentication - Local SSH keys (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Using the client's public key to authenticate their SSH sessions circumvents the need\nfor using passwords for an administrative login to the switch.",
@@ -30,6 +33,7 @@
     {
       "Number": "1.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure AAA Authentication - RADIUS if applicable (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "RADIUS is an authentication protocol that Cisco NX-OS devices can use for\nauthentication of management users against a remote AAA server. These management\nusers can access the Cisco NX-OS device through any protocol and use this back-end\nauthentication. Using a central authentication store (such as Active Directory) ensures\nthat all administrative actions are tied to named users, making the tracking of changes\nmuch easier. It also makes tracking compromised accounts and malicious activities\nmuch easier.",
@@ -43,6 +47,7 @@
     {
       "Number": "1.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "vty line authentication (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Authenticate management access to the network devices. Typically a central\nauthentication store combined with a fallback mechanism should be implemented to\nallow emergency access, in case the central authentication servers are not available.",
@@ -56,6 +61,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict Access to VTY Sessions (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict Management Access to trusted management stations and VLANs.",
@@ -68,6 +74,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure IP Blocking on Failed Logins (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "After a configured number of failed logins in a set window, offending IP addresses\nshould be blocked from login for a configured amount of time.",
@@ -81,6 +88,7 @@
     {
       "Number": "1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Limit SSH Login Attempts to 3 or less (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "After a configured number of failed password attempts, an SSH session terminate. The\ndefault configuration for this is 3 failed attempts. CIS recommends using the default\nconfiguration for this setting.",
@@ -94,6 +102,7 @@
     {
       "Number": "1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Exec Timeout for Console Sessions is set for less than 10 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify device is configured to automatically disconnect console sessions after a defined\nmaximum session time, set in minutes.",
@@ -105,6 +114,7 @@
     {
       "Number": "1.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Exec Timeout for Remote Administrative Sessions (VTY) is set to less than 10 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This value sets the maximum time of an administrative session that is attached via a\nVTY line - in most installations this means the maximum time and SSH session can\nhave. This value is set in minutes.",
@@ -116,6 +126,7 @@
     {
       "Number": "1.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the Maximum Number of VTY Sessions (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sets the maximum number of remote administrative sessions, which in most\nenvironments means the maximum number of SSH sessions.",
@@ -128,6 +139,7 @@
     {
       "Number": "1.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable the Telnet Feature (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Telnet is a clear-text administrative protocol. As such, both the credentials used to\nestablish the session and all commands and data within the session are readable in\nclear-text, so can be intercepted or modified by an attacker",
@@ -139,6 +151,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Pre-authentication Banner (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A pre-authentication banner is displayed when a terminal connects, before a login\noccurs. This banner is useful for sending messages that affect all users (such as\nimpending system shutdowns). This banner can also be used to notify unauthorized\nusers of any penalties to accessing the device, or any logging that may be configured.",
@@ -152,6 +165,7 @@
     {
       "Number": "1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Post-authentication Banner (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A post-authentication banner is displayed to the user after a successful login. It can also\nserve as a legal notice to authorized users of the equipment to notify them of any\nlogging that may be configured.\nThis banner is not appropriate to notify unauthorized users of any penalties to accessing\nthe device, because after successful login corresponding laws might have already been\nviolated.\nA post-authentication banner can often also hold asset-specific information, such as:\n• The primary technical contacts for the equipment\n• Location or environment information - for instance the street address or rack\nnumber or production / test / lab environment\n• The purchase date\n• The asset tag information for the device\n• Any upstream circuit numbers\n• Carrier or ISP support phone numbers\n• Any other asset-specific information that may be important to the organization",
@@ -165,6 +179,7 @@
     {
       "Number": "1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Password Complexity Requirements for Local Credentials (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "While configuring a back-end authentication store is the recommended configuration, at\nleast one local administrative account must be configured. For this reason, ensuring a\nminimum bar for password strength for all local administrative accounts is important.\nEnabling this setting enforces passwords that conform to the following rules:\n• At least eight characters long\n• Does not contain many consecutive characters (such as \"abcd\")\n• Does not contain many repeating characters (such as \"aaabbb\")\n• Does not contain dictionary words\n• Does not contain proper names\n• Contains both uppercase and lowercase characters\n• Contains numbers",
@@ -178,6 +193,7 @@
     {
       "Number": "1.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure Password Encryption (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "You can enable strong, reversible 128-bit Advanced Encryption Standard (AES)\npassword encryption, also known as type-6 encryption. To start using type-6 encryption,\nyou must enable the AES password encryption feature and configure a master\nencryption key, which is used to encrypt and decrypt passwords. After you enable AES\npassword encryption and configure a master key, all existing and newly created clear-\ntext passwords for supported applications (currently RADIUS and TACACS+) are stored\nin type-6 encrypted format, unless you disable type-6 password encryption. You can\nalso configure Cisco NX-OS to convert all existing weakly encrypted passwords to type-\n6 encrypted passwords.",
@@ -190,6 +206,7 @@
     {
       "Number": "1.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set password lifetime, warning time and grace time for local credentials (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "NX-OS has commands to adjust the permitted lifetime of passphrases for local\ncredentials, as well as the \"warning time\" before expiry and the \"grace time\" after expiry.\nIf local credentials are in use, it is recommended that these be set to a value\nappropriate to the organization. Note that these timers cannot be set for the \"admin\"\ncredential.",
@@ -202,6 +219,7 @@
     {
       "Number": "1.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set password length for local credentials (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Password length should be set to some value that makes compromising any captured\nhashed difficult. This generally means that the maximum value of 127 should never be\nchanged, and that the minimum value, which defaults to 8, should always be increased.\nTypical values for minimum passphrase length of administrative users are generally 20\ncharacters or longer (values of 30 or 32 are often seen).\nA specific value is not recommended, since then a savvy attacker may start their attack\nwith \"only passwords of the exact length recommended in the CIS benchmark\", which\nwould reduce their attack time.",
@@ -214,6 +232,7 @@
     {
       "Number": "1.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Syslog Logging is configured (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Logging should be configured such that: Logging level is set to a level sufficient for the\ntarget device Logs should be sent off the device to a syslog or trap server or servers\nLogs should be sourced from a consistent interface to ensure easy attribution of logs to\nthe correct device Logging levels should be explicitly set to a level appropriate to the\ndevice.",
@@ -226,6 +245,7 @@
     {
       "Number": "1.5.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Log all Successful and Failed Administrative Logins (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default failed logins are logged, but successful logins are not logged. This makes\nany configuration changes or successful malicious activity difficult to correctly attribute.",
@@ -239,6 +259,7 @@
     {
       "Number": "1.5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure Netflow on Strategic Ports (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Netflow allows for detailed logging of transit traffic. For a Layer 3 Netflow configuration,\nthis outlines several values identified as \"keys\": source and destination ports and\nprotocols, source and destination IP addresses as well as traffic volumes in any\ncombination. Sometimes QOS values (TOS bits only) is also used as a key. Each\ncombination of Protocol, source port, destination port, source IP, destination IP is called\na \"tuple\". The possible keys in a Layer 2 Tuple include source mac address, destination\nmac address, ethertype and vlan.\nIn most cases logging to this level is not recommended for all ports of an NX-OS device,\nwith 10G or faster ports there is just too much data to log and process in a meaningful\nway, even with sampling (which is required).\nHowever, for strategic ports (for instance, something facing a WAN link or traffic\nconstrained server) this can be a good tool for troubleshooting. This sort of logging does\ntake a fair amount of host resources, so if there is an upstream firewall or router, that\ndevice is often better suited to be a Netflow initiator, but if for instance the upstream\ndevice is owned by a carrier or a client, or is a host that needs this sort of telemetry,\nmost NX-OS devices are certainly capable of providing Netflow telemetry.\nOn many NX-OS platforms only inbound Netflow is supported.",
@@ -251,6 +272,7 @@
     {
       "Number": "1.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Logging Timestamps (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Timestamps are incredibly important since they drive a number of important activities in\nour product. Most importantly, we use timestamps to filter data in your search results.",
@@ -262,6 +284,7 @@
     {
       "Number": "1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure at least 2 external NTP Servers (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Accurate time is a critical piece of security infrastructure. Without accurate time on all\ninfrastructure, it is complex or even impossible to correlate events from multiple sources\nto get an accurate view of a security incident or technical issue. Using multiple sources\ngives redundancy in time sources. In most infrastructures, for efficiency only a small\nsubset of devices (often a redundant pair of routers or switches) will use redundant\nexternal time sources. All other infrastructure will then synchronize time from them. This\nalso means that any perimeter firewalls can be configured to limit NTP requests to the\npublic internet to just those sources and destinations. The exception would of course be\nif the organization has an on-premise, internal atomic or GPS based network time\nsource. Even in those situations an tiered NTP infrastructure is generally recommended\non the internal network.",
@@ -274,6 +297,7 @@
     {
       "Number": "1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure a Time Zone (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Timezones are a source of contention in larger corporations. On one hand, if\ninfrastructure is configured with time consistent with the local timezone, then it is simpler\nto co-relate end-user symptoms and logs on end-user equipment with logs from network\nequipment. On the other hand, in organizations that span multiple time zones,\nconfiguring local time can make it easy to mis-match log entries from gear in different\ntime zones.\nIn some organizations, the solution is to post both local and UTC time in all log entries.\nIn other organizations, all gear is configured for one timezone (either UTC or \"head\noffice time\").\nThe important thing is to have a standard for time zone, and to configure it consistently\nacross all hosts and infrastructure equipment.",
@@ -286,6 +310,7 @@
     {
       "Number": "1.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "If a Local Time Zone is used, Configure Daylight Savings (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "If local time zones are configured on network infrastructure, it is important to also\nconfigure the time \"shift\" that occurs as a result of Daylight Savings Time.",
@@ -298,6 +323,7 @@
     {
       "Number": "1.6.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure NTP Authentication (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, NTP is a clear text, unauthenticated protocol. However, it can be configured\nto authenticate time sources. NTP authentication is an upstream protocol only -\nauthenticated clients have assurance that they are receiving correct time, that the ntp\npackets have not been tampered with.",
@@ -309,6 +335,7 @@
     {
       "Number": "1.7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable Power on Auto Provisioning (POAP) (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "PowerOn Auto Provisioning (POAP) allows the switch to be auto-provisioned at the time\nof power-on. This can be extremely useful in a tightly controlled environment, with a\nsolid \"network as code\" mindset and dev-ops procedures in place for network\noperations.",
@@ -322,6 +349,7 @@
     {
       "Number": "1.7.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable iPXE (Pre-boot eXecution Environment) (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "iPXE allows a NX-OS device to boot from the network, usually using HTTP.",
@@ -334,6 +362,7 @@
     {
       "Number": "1.7.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set SSH Key Modulus Length (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "SSH sessions are encrypted using a key unique to the host (in this case the NX-OS\nswitch). It is recommended that this key be 2048 bytes long or longer.",
@@ -346,6 +375,7 @@
     {
       "Number": "1.8.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable FIPS Mode (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "FIPS mode in NX-OS refers to the Federal Information Processing Standards (FIPS)\n140-2 compliance mode. FIPS 140-2 is a U.S. government standard that specifies\nsecurity requirements for cryptographic modules. When FIPS mode is enabled on NX-\nOS devices, it ensures that the cryptographic functions and processes adhere to these\nstringent security standards.",
@@ -359,6 +389,7 @@
     {
       "Number": "1.9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure SNMPv3 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Simple Network Management Protocol (SNMP) is an application-layer protocol that\nprovides a message format for communication between SNMP managers and agents.\nSNMP provides a standardized framework and a common language used for the\nmonitoring and management of devices in a network. SNMPv3 provides secure access\nto devices by a combination of authenticating and encrypting frames over the network.",
@@ -372,6 +403,7 @@
     {
       "Number": "1.9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure SNMP Traps (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "SNMP relies on an architecture which consists of a manager and an agent. SNMP\nManagers can be any machine on the network that is running SNMP to collect and\nprocess information from the devices on either the LAN or WAN.",
@@ -383,6 +415,7 @@
     {
       "Number": "1.9.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure source interface for SNMP Traps (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The administrator can configure SNMP to the interfaces source IP address for\nnotifications",
@@ -394,6 +427,7 @@
     {
       "Number": "1.9.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Read Write privileges are not configured for SNMP (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "SNMP RW (Read-Write) access allows stations with Management access to both read\nand write SNMP MIB objects.",
@@ -406,6 +440,7 @@
     {
       "Number": "1.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Use Dedicated \"mgmt\" Interface and VRF for Administrative Functions (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Vendors provisioning dedicated management interfaces is a widespread practice, and\ngives some significant security advantages when implementing:\n• SSH access\n• SNMP polling\n• Syslog logging\n• SNMP traps\n• NTP requests\nThis practice facilitates implementation of segmented, access controlled Management\nVLANs or VRFs, which acts as a significant deterrent to attackers. It provides\nmanagement access outside of the regular data plane operations. Also, if there is a\nrouting or switching issue that might interfere with in-band access, the management\ninterface is very often not affected by this and is still acceptable.",
@@ -418,6 +453,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Control Plane Policing (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Control Plane Policing is used to create a set of policies governing specific traffic.\nNormally this limits the volume and type of traffic that can be directed to the IP\naddresses on the device, as this traffic normally must be handled in process mode by\nthe switch CPU. For instance, limiting the volume of ICMP traffic that can be sent to a\ndevice IP will both limit the CPU impact of that traffic and also limit the bandwidth that\nthis traffic can take. With 10GB and faster interfaces available, both of these\nconsiderations are important.",
@@ -431,6 +467,7 @@
     {
       "Number": "3.1.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure EIGRP Authentication on all EIGRP Routing Devices (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "You can configure authentication between neighbors for EIGRP",
@@ -444,6 +481,7 @@
     {
       "Number": "3.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure EIGRP Passive interfaces for interfaces that do not have peers (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "EIGRP both listens on and advertises on all interfaces that have IPs in subnets that are\ndefined as \"networks\" in the EIGRP configuration.\nEnsure that interfaces that do not \"face\" an EIGRP peer are set to passive.",
@@ -456,6 +494,7 @@
     {
       "Number": "3.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure EIGRP log-adjacency-changes (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Logging changes to the EIGRP peering relationships is recommended. This setting is\nenabled by default.",
@@ -468,6 +507,7 @@
     {
       "Number": "3.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure BGP to Log Neighbor Changes (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Logging changes to the BGP peering relationships is recommended. Any logged\nchanges will in the best case indicate a service issue due to standard operational issues\n(connectivity issues and so on) or in the worst case, could indicate malicious activity\nattempting to subvert the peering relationship and/or the routing table.",
@@ -480,6 +520,7 @@
     {
       "Number": "3.1.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "If Possible, Limit the BGP Routes Accepted from Peers (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Once a BGP relationship is established, the BGP process will accept routes from any\nconnected peers and consider those routes to be valid. For this reason, especially in\nISP or other carrier situations, it is important that only routes that are valid for any\nparticular peer are accepted for that peer.",
@@ -493,6 +534,7 @@
     {
       "Number": "3.1.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure BGP Authentication (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "BGP is a usually configured as a point-to-point / unicast protocol. Configuring\nauthentication as part of the neighbor configuration adds an additional layer of security\nto the conversation.",
@@ -506,6 +548,7 @@
     {
       "Number": "3.1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Interfaces with no Peers to Passive-Interface (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "By default, OSPF will advertise via multicast to solicit peers, and will listen for neighbor /\npeer advertisements on all OSPF configured interfaces.",
@@ -518,6 +561,7 @@
     {
       "Number": "3.1.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Authenticate OSPF peers with MD5 authentication keys (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "If OSPF is configured, peers can be authenticated using keys. This is not configured by\ndefault. If configured, MD5 hashes are recommended as the authentication mechanism.\nMD5 is the best option for multi-vendor support, and is also the best cryptographic\noption available in the OSPF standard.",
@@ -530,6 +574,7 @@
     {
       "Number": "3.1.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Log OSPF Adjacency Changes (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Logging changes to the BGP peering relationships is recommended.",
@@ -542,6 +587,7 @@
     {
       "Number": "3.1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "If VLAN interfaces have IP addreses, configure anti spoofing / ingress filtering protections (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "If VLAN interfaces have IP addresses, it is important that anti-spoofing protections are\nin place, to prevent an attacker from spoofing an address that is illegal on that inbound\ninterface.",
@@ -554,6 +600,7 @@
     {
       "Number": "3.1.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Create and use a single Loopback Address for Routing Protocol Peering (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The use of a loopback interface is recommended for use in all routing protocols. This\nrecommendation describes the configuration of the loopback interface. Routing protocol\nspecific configurations are described under the respective routing protocols.",
@@ -566,6 +613,7 @@
     {
       "Number": "3.1.4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Use Unicast Routing Protocols Only (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Unicast routing protocols describe the destination routing peers by IP address. Multicast\nand Broadcast based routing protocols will discover routing neighbors dynamically.\nBecause of this discovery process, a malicious actor can much more easily establish a\npeering relationship and hijack the routing protocol.",
@@ -577,6 +625,7 @@
     {
       "Number": "3.1.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure HSRP protections (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "HSRP is a valuable redundancy protocol, but like many protocols discussed in this\ndocument can be attacked and compromised. HSRP Authentication is recommended to\nprotect against such attacks.",
@@ -590,6 +639,7 @@
     {
       "Number": "3.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure RA Guard (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The IPv6 RA Guard feature provides support for allowing the network administrator to\nblock or reject unwanted or rogue RA guard messages that arrive at the network device\nplatform. RAs are used by devices to announce themselves on the link. The IPv6 RA\nGuard feature analyzes these RAs and filters out RAs that are sent by unauthorized\ndevices. In host mode, all RA and router redirect messages are disallowed on the port.\nThe RA guard feature compares configuration information on the Layer 2 (L2) device\nwith the information found in the received RA frame. Once the L2 device has validated\nthe content of the RA frame and router redirect frame against the configuration, it\nforwards the RA to its unicast or multicast destination. If the RA frame content is not\nvalidated, the RA is dropped.",
@@ -602,6 +652,7 @@
     {
       "Number": "3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable ICMP Redirects on all Layer 3 Interfaces (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A redirect packet basically informs the host that there is a better way to get to the\ndestination host or network. This route is then cached on the (victim) host.\nFor instance, if the default gateway of a host is the NX-OS switch, and the victim host\nsends a packet to an internet or WAN IP, the NX-OS switch will inform the host that the\nfirewall or WAN router will be a better path. If at some future time, if that firewall or WAN\nrouter should fail and trigger a routing change, the route to that failed device will persist\nin the victim host.\nThis scenario is only in play if the NX-OS device is the gateway for the victim host, and\nthe Firewall or WAN router (or other next hop device) is also on the same subnet as the\nvictim host. Also, if the next hop device handles its own failover (for instance, using\nHSRP), there is no routing change, so the \"redirect\" issue will not be a problem.\nThis situation is generally a problem only if the path to the destination is handled by a\n\"next hop\" mechanism, for instance by a routing protocol or a local route-map, and a\nbackup path exists. In this situation, the route to the target will fail, the route will change\nto the backup path, and the victim will cache the old route for minutes or hours after the\nfailure.",
@@ -614,6 +665,7 @@
     {
       "Number": "3.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Proxy ARP on all Layer 3 Interfaces (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Proxy ARP is the technique in which one host, usually a router, answers ARP requests\nintended for another machine on a different network segment (vlan or subnet). By faking\nits identity, the router accepts responsibility for routing packets to the real destination.",
@@ -625,6 +677,7 @@
     {
       "Number": "3.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable IP Directed Broadcasts on all Layer 3 Interfaces (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "An IP directed broadcast is an IP packet whose destination address is a valid broadcast\naddress for an IP subnet, but which originates from a node that is not itself a part of that\ndestination subnet.",
@@ -636,6 +689,7 @@
     {
       "Number": "3.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable IP Source-Routing (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A malicious actor can influence the path that their traffic should take using source-\nrouting. Disabling this on the NX-OS platform disables this feature for all transit traffic.",
@@ -648,6 +702,7 @@
     {
       "Number": "3.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure DHCP Trust (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "You can configure whether DHCP snooping trusts traffic sources. An untrusted source\nmay initiate traffic attacks or other hostile actions. To prevent such attacks, DHCP\nsnooping filters messages from untrusted sources.\nIn an enterprise network, a trusted source is a device that is under your administrative\ncontrol. These devices include the switches, routers, and servers in the network. Any\ndevice beyond the firewall or outside the network is an untrusted source. Generally,\nhost ports are treated as untrusted sources.",
@@ -661,6 +716,7 @@
     {
       "Number": "3.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure Storm Control (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Traffic storm control (also called traffic suppression) allows you to monitor the levels of\nthe incoming broadcast, multicast, and unicast traffic over a 3.9-millisecond interval.\nDuring this interval, the traffic level, which is a percentage of the total available\nbandwidth of the port, is compared with the traffic storm control level that you\nconfigured. When the ingress traffic reaches the traffic storm control level that is\nconfigured on the port, traffic storm control drops the traffic until the interval ends.",
@@ -674,6 +730,7 @@
     {
       "Number": "3.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure LLDP (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "LLDP is a discovery protocol that transmits information about the capabilities and\ncurrent status of a device and its interfaces. LLDP devices use the protocol to solicit\ninformation only from other LLDP devices. You can use LLDP to discover and view\ninformation about many devices that are directly attached to the switch.\nIn many situations LLDP is required for normal operation (for instance for auto-\nprovisioning, or for network configuration of VOIP handsets or Wireless Access Points).\nLLDP advertises potentially sensitive information, including the current version of NX-\nOS. For this reason it is recommended that LLDP be disabled or restricted to receive-\nonly on any link that links to equipment not owned by your organization.\nIn more sensitive environments, in particular in carrier or cloud services environments\n(where the majority of the endpoints are customer controlled hosts), it is recommended\nto disable LLDP entirely.",
@@ -686,6 +743,7 @@
     {
       "Number": "3.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure CDP (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Cisco Discovery Protocol (CDP) is a media-independent and protocol-independent\nprotocol that runs on all Cisco-manufactured equipment including routers, bridges,\naccess and communication servers, and switches. You can use CDP to discover and\nview information about all the Cisco devices that are directly attached to the device.\nEach device that you configure for CDP sends periodic advertisements to a multicast\naddress. Each device advertises at least one address at which it can receive SNMP\nmessages. The advertisements also contain hold-time information, which indicates the\nlength of time that a receiving device should hold CDP information before removing it.\nYou can configure the advertisement or refresh timer and the hold timer.\nCDP advertises potentially sensitive information, including the current version of NX-\nOS. For this reason it is recommended that CDP be disabled on any link that links to\nequipment not owned by your organization. In more sensitive environments, in particular\nin carrier or cloud services environments (where the majority of the endpoints are\ncustomer controlled hosts), it is recommended to disable CDP entirely",
@@ -698,6 +756,7 @@
     {
       "Number": "3.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Basic Fiber Channel Configuration (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Fibre Channel over Ethernet (FCoE) encapsulation allows a physical Ethernet cable to\ncarry standard Fibre Channel traffic within Ethernet frames. In Cisco Nexus devices, an\nFCoE-capable physical Ethernet interface can carry traffic for one virtual Fibre Channel\n(vFC) interface. If FCoE functionality is not required, this functionality should be\ndisabled. Note also that this is a licensed feature, so is not available without a\npurchased license.",
@@ -709,6 +768,7 @@
     {
       "Number": "3.5.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure FCoE Zoning (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Cisco uses a construction called a \"VSAN\" (analagous to a VLAN) which is used to\nrestrict access between hosts and SAN resources. In restrictive cases, a typical VSAN\nwill include two entries for the two host FCoE interfaces, and two entries for the SAN\nController interfaces (usually an FCoE SAN will have at least two). In the most\nrestrictive case, the FCOE infrastructure will be split into two fabrics, and zones can\nhold as few as 2 entries (one for the host and one for the SAN controller on that fabric).",
@@ -721,6 +781,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Local Configuration Backup Schedule (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Using the job scheduler function allows the user to automate backups. This ensures that\nregular backups are created.",
@@ -733,6 +794,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure a Remote Backup Schedule (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "NX-OS can be configured to initiate remote backups using scheduled jobs. This\nrecommendation can also be satisfied (and likely satisfied better) using a host based\nbackup tool, using SSH or SCP.",
@@ -744,6 +806,7 @@
     {
       "Number": "4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure Alerts on all Configuration Changes (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "This is not easily implemented directly on the switch. Changes should ideally be backed\nup remotely, and a \"diff\" process to highlight any changes in successive configurations\nis a good process to implement.",

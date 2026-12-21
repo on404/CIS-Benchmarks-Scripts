@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS AWS End User Compute Services Benchmark v1.2.0",
   "document_version": "1.2.0",
   "recommendations": [
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Administration of WorkSpaces is defined using IAM (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To allow users to administer Amazon WorkSpaces, IAM policies must be created and\nattached with the required permissions to an IAM Principal used for administration of\nAmazon WorkSpaces. An IAM Principal may be a IAM Role or an IAM User, or an IAM\nUser Group with Users within the User Group.\nAWS has an AWS Managed Policy, AmazonWorkSpacesAdmin that grants permissions\nto administer Amazon WorkSpaces. A custom managed policy or inline policy may be\nused to grant WorkSpaces permissions to the IAM Principal",
@@ -18,6 +20,7 @@
     {
       "Number": "2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure MFA is enabled for WorkSpaces users (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Multi-Factor Authentication (MFA) adds an extra layer of authentication assurance\nbeyond traditional username and password. With MFA enabled, when a user signs in to\nAmazon WorkSpaces, they will be prompted for their user name and password as well\nas for an authentication code from their physical or virtual MFA token. It is\nrecommended that MFA be enabled for all accounts that utilize WorkSpaces.",
@@ -31,6 +34,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure WorkSpace volumes are encrypted. (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Encrypt WorkSpaces root volume (C:drive for Windows and root for Amazon Linux) and\nuser volume (D:drive for Windows and /home for Amazon Linux).",
@@ -44,6 +48,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure WorkSpaces are deployed in their own virtual private cloud (VPC) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Amazon WorkSpaces VPC should be created with two private subnets for your\nWorkSpaces and a NAT gateway in a public subnet.",
@@ -57,6 +62,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure WorkSpaces traffic is controlled and routed through a NAT Gateway. (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A network address translation (NAT) gateway enables instances in a private subnet to\nconnect to the internet or other AWS services, but prevents the internet from initiating a\ndirect connection with those instances.",
@@ -70,6 +76,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Web Access to Workspaces is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "WorkSpaces access should be restricted to trusted operating systems and clients",
@@ -82,6 +89,7 @@
     {
       "Number": "2.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure access is limited to trusted devices (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "WorkSpaces access should be restricted to trusted devices with valid certificates.",
@@ -95,6 +103,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the default IP access control group is disassociated. (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The default IP Access Control group allows all traffic. Once you create and attach an IP\nAccess Control Group the default is disassociated.",
@@ -108,6 +117,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CloudWatch is set up for WorkSpaces (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Set up and utilize Amazon CloudWatch Events for successful logins to WorkSpaces.",
@@ -120,6 +130,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that patches and updates are performed on the operating system for Workstations (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "In order for Windows updates to occur auto-stop WorkSpaces must be utilized and the\ndefault for maintenance mode must be set to enabled.",
@@ -132,6 +143,7 @@
     {
       "Number": "2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure your WorkSpaces image has the appropriate CIS Operating System Benchmark applied (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Utilize the CIS Benchmark to secure the Operating system image that you are utilizing\nfor your WorkSpaces.",
@@ -144,6 +156,7 @@
     {
       "Number": "2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict WorkSpaces Bundle options to organization approved versions (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Limit the existing WorkSpaces bundles that can be utilized and provisioned within your\nAWS account.",
@@ -156,6 +169,7 @@
     {
       "Number": "2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Workspaces images are not older than 90 days. (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "WorkSpaces images should not have a creation time stamp over 90 days.",
@@ -167,6 +181,7 @@
     {
       "Number": "2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure WorkSpaces that are not being utilized are removed. (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Identify and remove any WorkSpace instances available within your AWS account that\nare not being utilized.",
@@ -179,6 +194,7 @@
     {
       "Number": "2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure primary interface ports for Workspaces are not open to all inbound traffic. (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that the inbound traffic of the primary network interface for all WorkSpaces is not\nopen to all connections 0.0.0.0\\00.",
@@ -191,6 +207,7 @@
     {
       "Number": "2.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure FIPS Endpoint encryption is enabled for WorkSpaces. (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "To meet a high level of security and comply with different compliance standards, you\nmust use Federal Information Processing Standards (FIPS) endpoint encryption at the\ndirectory level with WorkSpaces.",
@@ -203,6 +220,7 @@
     {
       "Number": "2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure WorkSpaces API requests flow through a VPC Endpoint (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "For any WorkSpaces API requests setup the connection through an interface endpoint\nin your VPC.",
@@ -216,6 +234,7 @@
     {
       "Number": "2.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Radius server is using the recommended security protocol (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The authentication protocol between the Microsoft AD DCs and the RADIUS server\nsupported are PAP, CHAP, MS-CHAPv1, and MS-CHAPv2.",
@@ -228,6 +247,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure User Access Logging is enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "User Access Logging can record the following user events:\n• Session Start - when a WorkSpaces Web sessions begins.\n• Session End - when a WorkSpaces Web session ends.\n• URL Navigation - when a user loads a URL.\nUser Access logging can be setup to record user events.",
@@ -240,6 +260,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Administrators of WorkDocs is defined using IAM (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "To allow users to administer Amazon WorkDocs resources, you must create an IAM\npolicy that explicitly grants them the correct permissions. This policy should then be\nattached to the group or role defined for this administration.",
@@ -252,6 +273,7 @@
     {
       "Number": "4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure MFA is enabled for WorkDoc users (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Multi-Factor Authentication (MFA) adds an extra layer of authentication assurance\nbeyond traditional username and password. With MFA enabled, when a user signs in to\nAmazon WorkDocs, they will be prompted for their user name and password as well as\nfor an authentication code from their MFA token.",
@@ -265,6 +287,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Workdocs access is limited to a range of allowable IP addresses (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Access to WorkDocs can be limited to an allowed range of IP addresses.",
@@ -278,6 +301,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Utilize site wide activity feed for monitoring. (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Admins can view and export the activity feed for an entire WorkDocs site.",
@@ -291,6 +315,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure new users can only be invited from allowed domains. (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Users that are allowed access to shared files or folders in WorkDocs should be limited\nto specific domains.",
@@ -303,6 +328,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only specific users are allowed to invite external users (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The organization should only allow administrators the ability to invite external users to\nthe WorkDocs site.",
@@ -315,6 +341,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure publicly shareable links is not allowed in WorkDocs (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The organization should not allow publicly shareable links for WorkDocs.",
@@ -327,6 +354,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure any user that has not accessed WorkDocs in 30 days is set to inactive. (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "User accounts that are not actively using the WorkDocs service should be set to\ninactive after a period of 30 days.",
@@ -340,6 +368,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AppStream is utilizing its own virtual private cloud (VPC) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "AppStream 2.0 should be configured using a VPC with Private subnets and a NAT\nGateway.",
@@ -352,6 +381,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a VPC Endpoint is set for AppStream (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "When you select Using a VPC endpoint, this allows users to only stream from this\nAppStream 2.0 stack when they have network access to the VPC.",
@@ -364,6 +394,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure maximum session duration is no longer than 10 hours (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "When creating a fleet for AppStream 2.0 configure the Maximum session duration in\nminutes to be no greater than 600.",
@@ -376,6 +407,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure session disconnect timeout is set to 5 minutes or less (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disconnect timeout in minutes, is the amount of of time that a streaming session\nremains active after users disconnect.",
@@ -388,6 +420,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure session Idle disconnect timeout is set to 10 minutes or less (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Idle disconnect timeout in minutes is the amount of time that users can be inactive\nbefore they are disconnected from their streaming session and the Disconnect timeout\nin minutes time begins.",
@@ -400,6 +433,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure internet access is granted and managed through your VPC (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Default Internet Access from your fleet streaming instances should remain unchecked.",
@@ -412,6 +446,7 @@
     {
       "Number": "5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Operating system updates are applied to your base image every 30 days. (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To ensure that your fleet instances have the latest Windows updates installed, we\nrecommend that you install Windows updates on your image builder, create a new\nimage, and then update your fleet with the new image once a month.",

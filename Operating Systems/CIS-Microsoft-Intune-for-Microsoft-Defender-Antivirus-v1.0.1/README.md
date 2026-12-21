@@ -9,6 +9,7 @@ Working files for the CIS Microsoft Intune for Microsoft Defender Antivirus Benc
 | `CIS_Microsoft_Intune_for_Microsoft_Defender_Antivirus_Benchmark_v1.0.1.xlsx` | All 55 recommendations with their audit and remediation details |
 | `CIS_Microsoft_Intune_for_Microsoft_Defender_Antivirus_Benchmark_v1.0.1.json` | The same recommendations as JSON |
 | `l1_intune_for_microsoft_defender_antivirus_v1.ps1` | PowerShell script with 1 recommendations |
+| `remediation.md` | Remediation steps for every recommendation, also those the scripts leave out |
 
 ## Recommendations by level
 
@@ -36,6 +37,8 @@ Test on a virtual machine or take a backup first. Some settings can block remote
 ```powershell
 .\l1_intune_for_microsoft_defender_antivirus_v1.ps1 -WhatIf   # preview
 .\l1_intune_for_microsoft_defender_antivirus_v1.ps1
+.\l1_intune_for_microsoft_defender_antivirus_v1.ps1 -Audit   # compare with the benchmark, write a CSV report, change nothing
+.\l1_intune_for_microsoft_defender_antivirus_v1.ps1 -Undo .\l1_intune_for_microsoft_defender_antivirus_v1-backup-DATE.json   # put back the old values
 ```
 
 Each script holds only its own level, so for Level 2 run the Level 1 script as well.

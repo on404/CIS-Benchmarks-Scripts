@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS MariaDB 10.6 Benchmark v1.1.1",
   "document_version": "1.1.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Place Databases on Non-System Partitions (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "It is generally accepted that host operating systems should include different filesystem\npartitions for different purposes. One set of filesystems is typically called system\npartitions, and these are generally reserved for host system/application operation. The\nother set of filesystems is typically called \"non-system partitions\", and such locations\nare generally reserved for storing data.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use Dedicated Least Privileged Account for MariaDB Daemon/Service (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "As with any service installed on a host, it can be provided with its own user context.\nProviding a dedicated user to the service provides the ability to precisely constrain the\nservice within the larger host context.",
@@ -30,6 +33,7 @@
     {
       "Number": "1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable MariaDB Command History (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS on Linux",
       "Description": "On Unix, the mysql client writes a record of executed statements to a history file. By\ndefault, this file is named .mysql_history and is created in your home directory. To\nspecify a different file, set the value of the MYSQL_HISTFILE environment variable.\nThe .mysql_history file should be protected with a restrictive access mode because\nsensitive information might be written to it, such as the text of SQL statements that\ncontain passwords.",
@@ -42,6 +46,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify That the MYSQL_PWD Environment Variable is Not in Use (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "MariaDB can read a default database password from an environment variable called\nMYSQL_PWD. Avoiding use of this environment variable can better safeguard the\nconfidentiality of MariaDB credentials.",
@@ -54,6 +59,7 @@
     {
       "Number": "1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Interactive Login is Disabled (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS on Linux",
       "Description": "When created, the MariaDB user may have interactive access to the operating system,\nwhich means that the MariaDB user could login to the host as any other user would.",
@@ -66,6 +72,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify That 'MYSQL_PWD' is Not Set in Users' Profiles (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "MariaDB can read a default database password from an environment variable called\nMYSQL_PWD.",
@@ -78,6 +85,7 @@
     {
       "Number": "1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure MariaDB is Run Under a Sandbox Environment (Manual)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS on Linux\nLevel 2 - MariaDB RDBMS",
       "Description": "Use of the chroot() system call at startup, Systemd with settings to achieve isolation, or\ndocker will put MariaDB in a Sandbox environment.",
@@ -90,6 +98,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Backup Policy in Place (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "A backup policy should be in place.",
@@ -101,6 +110,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify Backups are Good (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "Backups should be validated on a regular basis.",
@@ -112,6 +122,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure Backup Credentials (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "A database user with the least amount of privileges required to perform backup is\nneeded. The credentials for this user should be protected. The password, certificate,\nand any other credentials should be protected.",
@@ -123,6 +134,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "The Backups Should be Properly Secured (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The backup files will contain all data in the databases. Filesystem permissions and/or\nencryption should be used to prevent unauthorized users from gaining access to the\nbackups.",
@@ -134,6 +146,7 @@
     {
       "Number": "2.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Point-in-Time Recovery (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS on Linux\nLevel 2 - MariaDB RDBMS",
       "Description": "With binlogs it is possible to implement point-in-time recovery. This makes it possible to\nrestore the changes between the last full backup and the point-in-time.\nEnabling binlogs is not sufficient. The binlogs need to be backed up to separate media.\nThe restore procedure should be created and tested. The data in the binlog files may\ncontain sensitive information which needs be stored in the proper location with\nrestrictive permissions and may require encryption.",
@@ -147,6 +160,7 @@
     {
       "Number": "2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disaster Recovery (DR) Plan (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "A disaster recovery plan should be created.\nMariaDB Galera Cluster (group replication), MariaDB Replication (asynchronous\nreplication) or both may be used.\nA replica in a different data center and offsite backups may be used. There should be\ninformation regarding the Recovery Time Objective (RTO), i.e., how long recovery will\ntake, and if the recovery site has the same capacity. Additionally, delayed replicas can\nbe a valuable part of a DR plan. Network (default) and at rest encryption should be used\nto protect data.",
@@ -158,6 +172,7 @@
     {
       "Number": "2.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Backup of Configuration and Related Files (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "It is important to include configuration, log, key, certificates, and customized files in\nbackups.",
@@ -169,6 +184,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Dedicate the Machine Running MariaDB (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "It is recommended that MariaDB Server software be installed on a dedicated server.\nThis architectural consideration affords flexibility in that the database server can be\nplaced on a separate zone allowing access only from particular hosts and over\nparticular protocols.",
@@ -181,6 +197,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do Not Specify Passwords in the Command Line (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "When a command is executed on the command line, for example mariadb -u admin\n-p password, the password may be visible in the user's shell/command history or in\nthe process list.",
@@ -193,6 +210,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do Not Reuse Usernames (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "Database user accounts should not be reused for multiple applications or users.",
@@ -204,6 +222,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Non-Default, Unique Cryptographic Material is in Use (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "The cryptographic material used by MariaDB, such as digital certificates and encryption\nkeys, should be used only for MariaDB and only for one instance. Default cryptographic\nmaterial should not be used since it is not unique to the instance.",
@@ -215,6 +234,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'password_lifetime' is Less Than or Equal to '365' (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "Password expiration provides users with a unique time bounded password lifetime.",
@@ -228,6 +248,7 @@
     {
       "Number": "2.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Lock Out Accounts if Not Currently in Use (Manual)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS\nLevel 2 - MariaDB RDBMS on Linux",
       "Description": "If users with accounts will not be using their account for some time, to reduce the risk of\nattacks or inappropriate account usage or if suspicions exist that an account might be\nunder attack, disabling the account will secure it and once it's ready to resume use it\ncan easily be re-enabled.",
@@ -241,6 +262,7 @@
     {
       "Number": "2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Socket Peer-Credential Authentication is Used Appropriately (Manual)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS on Linux\nLevel 2 - MariaDB RDBMS",
       "Description": "The server-side unix_socket authentication plugin authenticates clients that connect\nto the MariaDB server from the local host through the Unix socket file. Users\nauthenticated using unix_socket need not specify a password when connecting to\nthe server. However, users authenticated by the unix_socket plugin are restricted\nfrom connecting remotely; they can only connect from the local host through the Unix\nsocket file. This method is only suitable in situations where the server administrator OS\naccount access is restricted.",
@@ -255,6 +277,7 @@
     {
       "Number": "2.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure MariaDB is Bound to an IP Address (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS\nLevel 2 - MariaDB RDBMS on Linux",
       "Description": "By default, the MariaDB server accepts TCP/IP connections from MariaDB user\naccounts on all server host IPv6 and IPv4 interfaces. You can make this configuration\nmore restrictive by setting the bind_address configuration option to a specific IPv4 or\nIPv6 address so that the server only accepts TCP/IP connections on that address.",
@@ -267,6 +290,7 @@
     {
       "Number": "2.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Limit Accepted Transport Layer Security (TLS) Versions (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS\nLevel 2 - MariaDB RDBMS on Linux",
       "Description": "MariaDB supports multiple versions of TLS. The higher the version the stronger the\nsecurity and/or better the performance.",
@@ -280,6 +304,7 @@
     {
       "Number": "2.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Require Client-Side Certificates (X.509) (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS\nLevel 2 - MariaDB RDBMS on Linux",
       "Description": "Client-side certificates may be used as proof of identity.",
@@ -292,6 +317,7 @@
     {
       "Number": "2.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Only Approved Ciphers are Used (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS on Linux\nLevel 2 - MariaDB RDBMS",
       "Description": "MariaDB supports multiple encryption ciphers. Ciphers can vary in strength, speed and\noverhead.",
@@ -306,6 +332,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'datadir' Has Appropriate Permissions (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "The data directory is the location of the MariaDB databases.",
@@ -317,6 +344,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_bin_basename' Files Have Appropriate Permissions (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "MariaDB can operate using a variety of log files, each used for different purposes.\nThese are the binary log (which can be encrypted), error log, slow query log, relay log,\ngeneral log, and in the enterprise edition, the audit log (which can be encrypted).\nBecause these are files on the host operating system, they are subject to the\npermissions and ownership structure provided by the host and may be accessible by\nusers other than the MariaDB user. Additionally, using secure key management and at\nrest MariaDB encryption can further protect data from OS users.",
@@ -329,6 +357,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_error' Has Appropriate Permissions (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "MariaDB can operate using a variety of log files, each used for different purposes.\nThese are the binary log (which can be encrypted), error log, slow query log, relay log,\ngeneral log, and in the enterprise edition, the audit log (which can be encrypted).\nBecause these are files on the host operating system, they are subject to the\npermissions and ownership structure provided by the host and may be accessible by\nusers other than the MariaDB user. Additionally, using secure key management and at\nrest MariaDB encryption can further protect data from OS users.\nMuch of the information about the state of MariaDB exists in MariaDB, the MariaDB\nperformance_schema or informations_schema. In cases where the information\nyou need is within a running MariaDB, use these methods as they are more secure as\nthey do not require OS login and access.",
@@ -341,6 +370,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'slow_query_log' Has Appropriate Permissions (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "MariaDB can operate using a variety of log files, each used for different purposes.\nThese are the binary log (which can be encrypted), error log, slow query log, relay log,\ngeneral log, and in the enterprise edition, the audit log (which can be encrypted).\nBecause these are files on the host operating system, they are subject to the\npermissions and ownership structure provided by the host and may be accessible by\nusers other than the MariaDB user. Additionally, using secure key management and at\nrest MariaDB encryption can further protect data from OS users.\nMuch of the information about the state of MariaDB exists in MariaDB, the MariaDB\nperformance_schema or informations_schema. If you can get the information you\nneed from within MariaDB that is more secure as it does not require OS access. If you\nare not going to use log files it is best to first disable (don’t enable) and remove any\nprior logs.",
@@ -354,6 +384,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'relay_log_basename' Files Have Appropriate Permissions (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "MariaDB can operate using a variety of log files, each used for different purposes.\nThese are the binary log (which can be encrypted), error log, slow query log, relay log\n(which can be encrypted), general log, and in the enterprise edition, the audit log (which\ncan be encrypted). Because these are files on the host operating system, they are\nsubject to the permissions and ownership structure provided by the host and may be\naccessible by users other than the MariaDB user. Additionally, using secure key\nmanagement and at rest MariaDB encryption can further protect data from OS users.",
@@ -367,6 +398,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'general_log_file' Has Appropriate Permissions (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "MariaDB can operate using a variety of log files, each used for different purposes.\nThese are the binary log (which can be encrypted), error log, slow query log, relay log\n(which can be encrypted), general log, and in the enterprise edition, the audit log (which\ncan be encrypted). Because these are files on the host operating system, they are\nsubject to the permissions and ownership structure provided by the host and may be\naccessible by users other than the MariaDB user. Additionally, using secure key\nmanagement and at rest MariaDB encryption can further protect data from OS users.\nMuch of the information about the state of MariaDB exists in MariaDB, the MariaDB\nperformance_schema or informations_schema. If you can get the information you\nneed from within MySQL that is more secure as it does not require OS access. If you\nare not going to use log files it is best to first disable (don’t enable) and remove any\nprior logs.",
@@ -380,6 +412,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSL Key Files Have Appropriate Permissions (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "When configured to use SSL/TLS, MariaDB relies on Secure Sockets Layer (SSL) key\nfiles, which are stored on the host's filesystem. These SSL key files are subject to the\nhost's permissions and ownership structure.\nMariaDB provides ways to create the SSL certificate, SSL key files and RSA key-pair\nfiles required to support encrypted connections using SSL and secure password\nexchange using RSA over unencrypted connections, if those files are missing the server\nwill attempt to autogenerate these files at startup if compiled with OpenSSL.",
@@ -393,6 +426,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Plugin Directory Has Appropriate Permissions (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "The plugin directory is the location of the MariaDB plugins. Plugins are storage engines\nor user defined functions (UDFs).",
@@ -405,6 +439,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'server_audit_file_path' Has Appropriate Permissions (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "MariaDB can operate using a variety of log files, each used for different purposes.\nThese are the binary log, error log, slow query log, relay log, audit log and general log.\nBecause these are files on the host operating system, they are subject to the\npermissions and ownership structure provided by the host and may be accessible by\nusers other than the mysql user.",
@@ -417,6 +452,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure File Key Management Encryption Plugin files have appropriate permissions (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "Certain Key Management Encryption plugins must store sensitive information in files for\nlater retrieval. Such files should have proper permissions.",
@@ -428,6 +464,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Latest Security Patches are Applied (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "Periodically, updates to MariaDB server are released to resolve bugs, mitigate\nvulnerabilities, and provide new features. It is recommended that MariaDB installations\nare up to date with the latest security updates.",
@@ -440,6 +477,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Example or Test Databases are Not Installed on Production Servers (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The default MariaDB installation does not contain any example or test databases.\nHowever, it is a good idea to review for common example databases and ensure they\nhave been removed from production systems.",
@@ -452,6 +490,7 @@
     {
       "Number": "4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'allow-suspicious-udfs' is Set to 'OFF' (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS on Linux",
       "Description": "This option prevents attaching arbitrary shared library functions as user-defined\nfunctions by checking for at least one corresponding method named _init, _deinit,\n_reset, _clear, or _add.",
@@ -465,6 +504,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Harden Usage for 'local_infile' on MariaDB Clients (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The local_infile parameter dictates whether files located on the MariaDB client's\ncomputer can be loaded or selected via LOAD DATA INFILE or SELECT\nlocal_file.",
@@ -478,6 +518,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure mariadb is Not Started With 'skip-grant-tables' (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "This option causes mariadbd to start without using the privilege system.",
@@ -490,6 +531,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Symbolic Links are Disabled (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The symbolic-links and skip-symbolic-links options for MariaDB determine\nwhether symbolic link support is available. When use of symbolic links is enabled, they\nhave different effects depending on the host platform. When symbolic links are disabled,\nthen symbolic links stored in files or entries in tables are not used by the database.",
@@ -501,6 +543,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'secure_file_priv' is Configured Correctly (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The secure_file_priv option restricts to paths used by LOAD DATA INFILE or\nSELECT local_file. It is recommended that this option be set to a file system\nlocation that contains only resources expected to be loaded by MariaDB. Even better, if\ndata import/export using LOAD DATA INFILE or SELECT local_file is not used,\nthe functionality should be disabled entirely by setting --secure-file-priv to NULL.",
@@ -514,6 +557,7 @@
     {
       "Number": "4.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'sql_mode' Contains 'STRICT_ALL_TABLES' (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS\nLevel 2 - MariaDB RDBMS on Linux",
       "Description": "When data changing statements are made (i.e., INSERT, UPDATE), MariaDB can\nhandle invalid or missing values differently depending on whether strict SQL mode is\nenabled. When strict SQL mode is enabled, data may not be truncated or otherwise\n\"adjusted\" to make the data changing statement work.",
@@ -528,6 +572,7 @@
     {
       "Number": "4.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable data-at-rest encryption in MariaDB (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS\nLevel 2 - MariaDB RDBMS on Linux",
       "Description": "Data-at-rest encryption protects the privacy of your information, prevents data breaches\nand helps meet regulatory requirements.",
@@ -540,6 +585,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Only Administrative Users Have Full Database Access (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS\nLevel 1 - MariaDB RDBMS on Linux",
       "Description": "The mysql.user, mysql.db, and other mysql tables ending in _priv list a variety of\nprivileges that can be granted (or denied) to MariaDB users. Some of the privileges of\nconcern include: Select_priv, Insert_priv, Update_priv, Delete_priv,\nDrop_priv, and so on. Typically, these privileges should not be available to every\nMySQL user and often are reserved for administrative use only. The\ninformation_schema.user_privileges provides a consolidated view of all user\nprivileges.",
@@ -552,6 +598,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'FILE' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS\nLevel 1 - MariaDB RDBMS on Linux",
       "Description": "The FILE privilege is used to allow or disallow a user from reading and writing files on\nthe server host. Any user with the FILE right granted has the ability to:\nRead files from the local file system that are readable by the MariaDB server (this\nincludes world-readable files).\nWrite files to the local file system where the MariaDB server has write access.",
@@ -564,6 +611,7 @@
     {
       "Number": "5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'PROCESS' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS\nLevel 2 - MariaDB RDBMS on Linux",
       "Description": "The PROCESS privilege found in the mysql.user table determines whether a given\nuser can see statement execution information for all sessions.",
@@ -576,6 +624,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SUPER' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The SUPER privilege is a powerful and far-reaching privilege and should not be granted\nlightly. In MariaDB, SUPER is deprecated and will be removed in a future version of\nMariaDB.\nThe SUPER privilege shown in the INFORMATION_SCHEMA.USER_PRIVILEGES table\ngoverns the use of a variety of MariaDB features. These features include, CHANGE\nMASTER TO, KILL, mysqladmin kill option, PURGE BINARY LOGS, SET GLOBAL,\nmysqladmin debug option, logging control, and more.\nIn MariaDB, SUPER is deprecated and will be removed in a future version of MariaDB.\nMigrating Accounts from SUPER to Dynamic Privileges is recommended.",
@@ -588,6 +637,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SHUTDOWN' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The SHUTDOWN privilege simply enables use of the shutdown option to the\nmysqladmin command, which allows a user with the SHUTDOWN privilege the ability to\nshut down the MariaDB server.",
@@ -599,6 +649,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CREATE USER' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The CREATE USER privilege governs the right of a given user to add or remove users,\nchange existing users' names, or revoke existing users' privileges.",
@@ -611,6 +662,7 @@
     {
       "Number": "5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'GRANT OPTION' is Not Granted to Non- Administrative Users (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The GRANT OPTION privilege exists in different contexts (mysql.user, mysql.db) for\nthe purpose of governing the ability of a privileged user to manipulate the privileges of\nother users.",
@@ -622,6 +674,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'REPLICATION SLAVE' is Not Granted to Non- Administrative Users (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The REPLICATION SLAVE privilege governs whether a given user (in the context of the\nsource server) can request updates that have been made on the source server.",
@@ -633,6 +686,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DML/DDL Grants are Limited to Specific Databases and Users (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "DML/DDL includes the set of privileges used to modify or create data structures. This\nincludes INSERT, SELECT, UPDATE, DELETE, DROP, CREATE, and ALTER privileges.",
@@ -644,6 +698,7 @@
     {
       "Number": "5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Securely Define Stored Procedures and Functions DEFINER and INVOKER (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "Stored procedure and stored function declarations include a definition of permissions\nwhich can be used to escalate permissions. It's important to inspect these settings to\nensure they do not unnecessarily escalate privileges.",
@@ -655,6 +710,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_error' is configured correctly (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The error log contains information about events such as mariadbd starting and\nstopping, when a table needs to be checked or repaired, and, depending on the host\noperating system, stack traces when mariadbd fails.",
@@ -667,6 +723,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Log Files are Stored on a Non-System Partition (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "MariaDB log files can be set in the MariaDB configuration to exist anywhere on the\nfilesystem. It is common practice to ensure that the system filesystem is left uncluttered\nby application logs. System filesystems include the root (/), /var, or /usr.",
@@ -678,6 +735,7 @@
     {
       "Number": "6.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'log_warnings' is Set to '2' (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS\nLevel 2 - MariaDB RDBMS on Linux",
       "Description": "The log_warnings system variable, set to 2 by default, specifies the verbosity of\nevents sent to the MariaDB error log. A value of 2 enables logging of error and warning\nmessages, a value of 3 also includes informational logging, a value of 1 logs only\nerrors.",
@@ -690,6 +748,7 @@
     {
       "Number": "6.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Audit Logging Is Enabled (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS on Linux\nLevel 2 - MariaDB RDBMS",
       "Description": "Enabling audit logging is an important consideration for a production environment, and\nMariaDB plugin exist to help with this. Enable audit logging for\nConnect events\nQuery and Table events (optional)",
@@ -701,6 +760,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Audit Plugin Can't be Unloaded (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "Set server_audit to FORCE_PLUS_PERMANENT",
@@ -713,6 +773,7 @@
     {
       "Number": "6.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Binary and Relay Logs are Encrypted (Automated)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS on Linux\nLevel 2 - MariaDB RDBMS",
       "Description": "The encrypt_binlog system variable may be used to configure encryption of the\nbinary and relay logs. This may be configured to ON even if binary logging is not enabled\nin order to encrypt relay log files.",
@@ -726,6 +787,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable use of the mysql_old_password plugin (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The mysql_old_password plugin uses a cracked password routine with several\nflaws. It is present but not used by default in MariaDB. Steps should be taken to ensure\nthat passwords will not be created with this plugin and that clients will not be able to\nauthenticate to the MariaDB server using this plugin.\nThe old_passwords system variable controls whether MariaDB server uses the\nmysql_old_password plugin (instead of the stronger mysql_native_password\nplugin) when creating passwords. The secure_auth system variable, when enabled,\nwill block client connections that utilize the mysql_old_password plugin.",
@@ -738,6 +800,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Passwords are Not Stored in the Global Configuration (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS on Linux",
       "Description": "The [client] section of the MariaDB configuration file allows setting a user and\npassword to be used. Verify the password option is not used in the global\nconfiguration file (mariadb.cnf).",
@@ -751,6 +814,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure strong authentication is utilized for all accounts (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The mysql_native_password and mysql_old_password plugins utilize weak\ncryptography and/or weak password routines.\nIn particular, the mysql_old_password plugin utilizes cracked password routines and\nis subject to Pass-the-Hash attacks. The mysql_native_password plugin relies on\nthe Secure Hash Algorithm 1 (SHA-1) algorithm. The National Institute of Standards and\nTechnology (NIST) recommends against use of SHA-1.\nAdditionally, these plugins allow users to set blank passwords, which allow\nauthentication without providing a password.\nAll users should be using alternative, stronger plugins or be configured with invalid\npasswords. See Default Value section and References for more details on specific\naccount configurations.",
@@ -764,6 +828,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Complexity Policies are in Place (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "Passwords should be configured with a minimum length of 14 characters and should be\nchecked against dictionaries of common, known, and expected passwords.",
@@ -777,6 +842,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No Users Have Wildcard Hostnames (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "MariaDB can make use of host wildcards when granting permissions to users on\nspecific databases. For example, you may grant a given privilege to '<user>'@'%'.",
@@ -788,6 +854,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No Anonymous Accounts Exist (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "Anonymous accounts are users with empty usernames (''). Anonymous accounts have\nno passwords, so anyone can use them to connect to the MariaDB server.",
@@ -800,6 +867,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'require_secure_transport' is Set to 'ON' and 'have_ssl' is Set to 'YES' (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "All network traffic must use SSL/TLS when traveling over untrusted networks.",
@@ -813,6 +881,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ssl_type' is Set to 'ANY', 'X509', or 'SPECIFIED' for All Remote Users (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "All network traffic must use SSL/TLS when traveling over untrusted networks.\nSSL/TLS should be enforced on a per-user basis for users which enter the system\nthrough the network.",
@@ -826,6 +895,7 @@
     {
       "Number": "8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Maximum Connection Limits for Server and per User (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "Limiting concurrent connections to a MariaDB server can be used to reduce risk of\nDenial of Service (DoS) attacks performed by exhausting connection resources.",
@@ -839,6 +909,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Replication Traffic is Secured (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The replication traffic between servers should be secured. Security measures should\ninclude ensuring the confidentiality and integrity of the traffic and performing mutual\nauthentication between the servers before performing replication.",
@@ -853,6 +924,7 @@
     {
       "Number": "9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'MASTER_SSL_VERIFY_SERVER_CERT' is enabled (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "On the MariaDB REPLICA, the setting MASTER_SSL_VERIFY_SERVER_CERT indicates\nwhether the REPLICA should perform server certificate verification of the PRIMARY's\ncertificate.",
@@ -867,6 +939,7 @@
     {
       "Number": "9.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'super_priv' is Not Set to 'Y' for Replication Users (Automated)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "The SUPER privilege found in the mysql.user table governs the use of a variety of\nMariaDB features. These features include, CHANGE MASTER TO, KILL, mysqladmin\nkill option, PURGE BINARY LOGS, SET GLOBAL, mysqladmin debug option,\nlogging control, and more.",
@@ -879,6 +952,7 @@
     {
       "Number": "9.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure only approved ciphers are used for Replication (Manual)",
       "Profile Applicability": "Level 2 - MariaDB RDBMS on Linux\nLevel 2 - MariaDB RDBMS",
       "Description": "MariaDB supports multiple encryption ciphers that can be used for TLS connections\nduring replication. Ciphers can vary in strength, speed and overhead.",
@@ -893,6 +967,7 @@
     {
       "Number": "9.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure mutual TLS is enabled (Manual)",
       "Profile Applicability": "Level 1 - MariaDB RDBMS",
       "Description": "Mutual TLS (a.k.a. Two-Way TLS) enhances TLS by requiring that both parties\nauthenticate each other when establishing a connection. Mutual TLS adds a\nrequirement (over TLS) that the client provide its certificate so the server can\nauthenticate the client.",

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS MariaDB Enterprise 10.x STIG Benchmark v1.1.0",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "CAT III",
+      "Levels": ["CAT III"],
       "Title": "MADB-10-000100 MariaDB must limit the number of concurrent sessions to an organization-defined number per user for all accounts and/or account types. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT III",
       "Description": "MariaDB must limit the number of concurrent sessions to an organization-defined\nnumber per user for all accounts and/or account types.\nGROUP ID: V-253666\nRULE ID: SV-253666r960735",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-000200 MariaDB must integrate with an organization-level authentication/access mechanism providing account management and automation for all users, groups, roles, and any other principals. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "MariaDB must integrate with an organization-level authentication/access mechanism\nproviding account management and automation for all users, groups, roles, and any\nother principals.\nGROUP ID: V-253667\nRULE ID: SV-253667r1136896",
@@ -27,6 +30,7 @@
     {
       "Number": "1.3",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-000300 MariaDB must enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "MariaDB must enforce approved authorizations for logical access to information and\nsystem resources in accordance with applicable access control policies.\nGROUP ID: V-253668\nRULE ID: SV-253668r1137654",
@@ -38,6 +42,7 @@
     {
       "Number": "1.4",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-000400 MariaDB must protect against a user falsely repudiating having performed organization-defined actions. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must protect against a user falsely repudiating having performed organization-\ndefined actions.\nGROUP ID: V-253669\nRULE ID: SV-253669r960864",
@@ -49,6 +54,7 @@
     {
       "Number": "1.5",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-000500 MariaDB must provide audit record generation capability for DoD-defined auditable events within all DBMS/database components. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must provide audit record generation capability for DoD-defined auditable\nevents within all DBMS/database components.\nGROUP ID: V-253670\nRULE ID: SV-253670r960879",
@@ -60,6 +66,7 @@
     {
       "Number": "1.6",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-000600 MariaDB must allow only the ISSM (or individuals or roles appointed by the ISSM) to select which auditable events are to be audited. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must allow only the ISSM (or individuals or roles appointed by the ISSM) to\nselect which auditable events are to be audited.\nGROUP ID: V-253671\nRULE ID: SV-253671r960882",
@@ -71,6 +78,7 @@
     {
       "Number": "1.7",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-000700 MariaDB must be able to generate audit records when privileges/permissions are retrieved. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must be able to generate audit records when privileges/permissions are\nretrieved.\nGROUP ID: V-253672\nRULE ID: SV-253672r960885",
@@ -82,6 +90,7 @@
     {
       "Number": "1.8",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-000800 MariaDB must be able to generate audit records when unsuccessful attempts to retrieve privileges/permissions occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must be able to generate audit records when unsuccessful attempts to retrieve\nprivileges/permissions occur.\nGROUP ID: V-253673\nRULE ID: SV-253673r960885",
@@ -93,6 +102,7 @@
     {
       "Number": "1.9",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-000900 MariaDB must initiate session auditing upon startup. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must initiate session auditing upon startup.\nGROUP ID: V-253674\nRULE ID: SV-253674r960888",
@@ -104,6 +114,7 @@
     {
       "Number": "1.10",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-001000 MariaDB must produce audit records containing sufficient information to establish what type of events occurred. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must produce audit records containing sufficient information to establish what\ntype of events occurred.\nGROUP ID: V-253675\nRULE ID: SV-253675r960891",
@@ -115,6 +126,7 @@
     {
       "Number": "1.11",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-001600 MariaDB must include additional, more detailed, organization-defined information in the audit records for audit events identified by type, location, or subject. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must include additional, more detailed, organization-defined information in the\naudit records for audit events identified by type, location, or subject.\nGROUP ID: V-253676\nRULE ID: SV-253676r960909",
@@ -126,6 +138,7 @@
     {
       "Number": "1.12",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-001700 MariaDB must by default shut down upon audit failure, to include the unavailability of space for more audit log records; or must be configurable to shut down upon audit failure. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must by default shut down upon audit failure, to include the unavailability of\nspace for more audit log records; or must be configurable to shut down upon audit\nfailure.\nGROUP ID: V-253677\nRULE ID: SV-253677r1043188",
@@ -137,6 +150,7 @@
     {
       "Number": "1.13",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-001800 MariaDB must be configurable to overwrite audit log records, oldest first (First-In-First-Out - FIFO), in the event of unavailability of space for more audit log records. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must be configurable to overwrite audit log records, oldest first (First-In-First-\nOut - FIFO), in the event of unavailability of space for more audit log records.\nGROUP ID: V-253678\nRULE ID: SV-253678r1043188",
@@ -148,6 +162,7 @@
     {
       "Number": "1.14",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-002000 The audit information produced by MariaDB must be protected from unauthorized read access. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The audit information produced by MariaDB must be protected from unauthorized read\naccess.\nGROUP ID: V-253679\nRULE ID: SV-253679r960930",
@@ -159,6 +174,7 @@
     {
       "Number": "1.15",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-002100 The audit information produced by MariaDB must be protected from unauthorized modification. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The audit information produced by MariaDB must be protected from unauthorized\nmodification.\nGROUP ID: V-253680\nRULE ID: SV-253680r960933",
@@ -170,6 +186,7 @@
     {
       "Number": "1.16",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-002200 The audit information produced by MariaDB must be protected from unauthorized deletion. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The audit information produced by MariaDB must be protected from unauthorized\ndeletion.\nGROUP ID: V-253681\nRULE ID: SV-253681r960936",
@@ -181,6 +198,7 @@
     {
       "Number": "1.17",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-002300 MariaDB must protect its audit features from unauthorized access. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must protect its audit features from unauthorized access.\nGROUP ID: V-253682\nRULE ID: SV-253682r960939",
@@ -192,6 +210,7 @@
     {
       "Number": "1.18",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-002400 MariaDB must protect its audit configuration from unauthorized modification. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must protect its audit configuration from unauthorized modification.\nGROUP ID: V-253683\nRULE ID: SV-253683r960942",
@@ -203,6 +222,7 @@
     {
       "Number": "1.19",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-002500 MariaDB must protect its audit features from unauthorized removal. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must protect its audit features from unauthorized removal.\nGROUP ID: V-253684\nRULE ID: SV-253684r960945",
@@ -214,6 +234,7 @@
     {
       "Number": "1.20",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-002600 MariaDB must limit privileges to change software modules, to include stored procedures, functions and triggers, and links to software external to the DBMS. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must limit privileges to change software modules, to include stored\nprocedures, functions and triggers, and links to software external to the DBMS.\nGROUP ID: V-253685\nRULE ID: SV-253685r960960",
@@ -225,6 +246,7 @@
     {
       "Number": "1.21",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-002700 The MariaDB software installation account must be restricted to authorized users. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The MariaDB software installation account must be restricted to authorized users.\nGROUP ID: V-253686\nRULE ID: SV-253686r960960",
@@ -236,6 +258,7 @@
     {
       "Number": "1.22",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-002800 Database software, including MariaDB configuration files, must be stored in dedicated directories, separate from the host OS and other applications. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Database software, including MariaDB configuration files, must be stored in dedicated\ndirectories, separate from the host OS and other applications.\nGROUP ID: V-253687\nRULE ID: SV-253687r960960",
@@ -247,6 +270,7 @@
     {
       "Number": "1.23",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-002900 Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to MariaDB, etc.) must be owned by database/MariaDB ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Database objects (including but not limited to tables, indexes, storage, stored\nprocedures, functions, triggers, links to software external to MariaDB, etc.) must be\nowned by database/MariaDB principals authorized for ownership.\nGROUP ID: V-253688\nRULE ID: SV-253688r960960",
@@ -258,6 +282,7 @@
     {
       "Number": "1.24",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-003000 The role(s)/group(s) used to modify database structure (including but not necessarily limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The role(s)/group(s) used to modify database structure (including but not necessarily\nlimited to tables, indexes, storage, etc.) and logic modules (stored procedures,\nfunctions, triggers, links to software external to the MariaDB, etc.) must be restricted to\nauthorized users.\nGROUP ID: V-253689\nRULE ID: SV-253689r960960",
@@ -269,6 +294,7 @@
     {
       "Number": "1.25",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-003100 Default demonstration and sample databases, database objects, and applications must be removed. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Default demonstration and sample databases, database objects, and applications must\nbe removed.\nGROUP ID: V-253690\nRULE ID: SV-253690r960963",
@@ -280,6 +306,7 @@
     {
       "Number": "1.26",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-003200 Unused database components, DBMS software, and database objects must be removed. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Unused database components, DBMS software, and database objects must be\nremoved.\nGROUP ID: V-253691\nRULE ID: SV-253691r960963",
@@ -291,6 +318,7 @@
     {
       "Number": "1.27",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-003400 Access to external executables must be disabled or restricted. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Access to external executables must be disabled or restricted.\nGROUP ID: V-253692\nRULE ID: SV-253692r960963",
@@ -302,6 +330,7 @@
     {
       "Number": "1.28",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-003500 MariaDB must be configured to prohibit or restrict the use of organization-defined functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability assessments. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must be configured to prohibit or restrict the use of organization-defined\nfunctions, ports, protocols, and/or services, as defined in the PPSM CAL and\nvulnerability assessments.\nGROUP ID: V-253693\nRULE ID: SV-253693r1043177",
@@ -313,6 +342,7 @@
     {
       "Number": "1.29",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-003600 MariaDB must uniquely identify and authenticate organizational users (or processes acting on behalf of organizational users). (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must uniquely identify and authenticate organizational users (or processes\nacting on behalf of organizational users).\nGROUP ID: V-253694\nRULE ID: SV-253694r1051115",
@@ -324,6 +354,7 @@
     {
       "Number": "1.30",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-003700 If MariaDB authentication, using passwords, is employed, then MariaDB must enforce the DOD standards for password complexity. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "If MariaDB authentication, using passwords, is employed, then MariaDB must enforce\nthe DOD standards for password complexity.\nGROUP ID: V-253695\nRULE ID: SV-253695r1018598",
@@ -335,6 +366,7 @@
     {
       "Number": "1.31",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-003750 If MariaDB authentication using passwords is employed, MariaDB must enforce the DOD standards for password lifetime. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "If MariaDB authentication using passwords is employed, MariaDB must enforce the\nDOD standards for password lifetime.\nGROUP ID: V-253696\nRULE ID: SV-253696r1018599",
@@ -346,6 +378,7 @@
     {
       "Number": "1.32",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-003800 If passwords are used for authentication, MariaDB must store only hashed, salted representations of passwords. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "If passwords are used for authentication, MariaDB must store only hashed, salted\nrepresentations of passwords.\nGROUP ID: V-253697\nRULE ID: SV-253697r1018600",
@@ -357,6 +390,7 @@
     {
       "Number": "1.33",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-003900 If passwords are used for authentication, MariaDB must transmit only encrypted representations of passwords. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "If passwords are used for authentication, MariaDB must transmit only encrypted\nrepresentations of passwords.\nGROUP ID: V-253698\nRULE ID: SV-253698r961029",
@@ -368,6 +402,7 @@
     {
       "Number": "1.34",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-004000 MariaDB, when utilizing PKI-based authentication, must validate certificates by performing RFC 5280-compliant certification path validation. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB, when utilizing PKI-based authentication, must validate certificates by\nperforming RFC 5280-compliant certification path validation.\nGROUP ID: V-253699\nRULE ID: SV-253699r961038",
@@ -379,6 +414,7 @@
     {
       "Number": "1.35",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-004100 MariaDB must enforce authorized access to all PKI private keys stored/used by the DBMS. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "MariaDB must enforce authorized access to all PKI private keys stored/used by the\nDBMS.\nGROUP ID: V-253700\nRULE ID: SV-253700r961041",
@@ -390,6 +426,7 @@
     {
       "Number": "1.36",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-004200 MariaDB must map PKI ID to an associated user account. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must map PKI ID to an associated user account.\nGROUP ID: V-253701\nRULE ID: SV-253701r961044",
@@ -401,6 +438,7 @@
     {
       "Number": "1.37",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-004300 MariaDB must obscure feedback of authentication information during the authentication process to protect the information from possible exploitation/use by unauthorized individuals. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "MariaDB must obscure feedback of authentication information during the authentication\nprocess to protect the information from possible exploitation/use by unauthorized\nindividuals.\nGROUP ID: V-253702\nRULE ID: SV-253702r961047",
@@ -412,6 +450,7 @@
     {
       "Number": "1.38",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-004400 MariaDB must use NIST FIPS 140-2/140-3 validated cryptographic modules for cryptographic operations. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "MariaDB must use NIST FIPS 140-2/140-3 validated cryptographic modules for\ncryptographic operations.\nGROUP ID: V-253703\nRULE ID: SV-253703r1136902",
@@ -423,6 +462,7 @@
     {
       "Number": "1.39",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-004500 The MariaDB must uniquely identify and authenticate nonorganizational users (or processes acting on behalf of nonorganizational users). (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The MariaDB must uniquely identify and authenticate nonorganizational users (or\nprocesses acting on behalf of nonorganizational users).\nGROUP ID: V-253704\nRULE ID: SV-253704r961053",
@@ -434,6 +474,7 @@
     {
       "Number": "1.40",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-004600 MariaDB must separate user functionality (including user interface services) from database management functionality. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must separate user functionality (including user interface services) from\ndatabase management functionality.\nGROUP ID: V-253705\nRULE ID: SV-253705r1137655",
@@ -445,6 +486,7 @@
     {
       "Number": "1.41",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-004700 MariaDB must invalidate session identifiers upon user logout or other session termination. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must invalidate session identifiers upon user logout or other session\ntermination.\nGROUP ID: V-253706\nRULE ID: SV-253706r1043179",
@@ -456,6 +498,7 @@
     {
       "Number": "1.42",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-004900 MariaDB must maintain the authenticity of communications sessions by guarding against man-in-the-middle attacks that guess at Session ID values. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must maintain the authenticity of communications sessions by guarding\nagainst man-in-the-middle attacks that guess at Session ID values.\nGROUP ID: V-253707\nRULE ID: SV-253707r1043181",
@@ -467,6 +510,7 @@
     {
       "Number": "1.43",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-005000 MariaDB must fail to a secure state if system initialization fails, shutdown fails, or aborts fail. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must fail to a secure state if system initialization fails, shutdown fails, or aborts\nfail.\nGROUP ID: V-253708\nRULE ID: SV-253708r961122",
@@ -478,6 +522,7 @@
     {
       "Number": "1.44",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-005100 In the event of a system failure, MariaDB must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission ... (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "In the event of a system failure, MariaDB must preserve any information necessary to\ndetermine cause of failure and any information necessary to return to operations with\nleast disruption to mission processes.\nGROUP ID: V-253709\nRULE ID: SV-253709r961125",
@@ -489,6 +534,7 @@
     {
       "Number": "1.45",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-005200 MariaDB must protect the confidentiality and integrity of all information at rest. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "MariaDB must protect the confidentiality and integrity of all information at rest.\nGROUP ID: V-253710\nRULE ID: SV-253710r961128",
@@ -500,6 +546,7 @@
     {
       "Number": "1.46",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-005400 Database contents must be protected from unauthorized and unintended information transfer by enforcement of a data-transfer policy. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Database contents must be protected from unauthorized and unintended information\ntransfer by enforcement of a data-transfer policy.\nGROUP ID: V-253711\nRULE ID: SV-253711r1137656",
@@ -511,6 +558,7 @@
     {
       "Number": "1.47",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-005500 MariaDB must prevent unauthorized and unintended information transfer via shared system resources. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must prevent unauthorized and unintended information transfer via shared\nsystem resources.\nGROUP ID: V-253712\nRULE ID: SV-253712r1137657",
@@ -522,6 +570,7 @@
     {
       "Number": "1.48",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-005600 Access to database files must be limited to relevant processes and to authorized, administrative users. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Access to database files must be limited to relevant processes and to authorized,\nadministrative users.\nGROUP ID: V-253713\nRULE ID: SV-253713r1137658",
@@ -533,6 +582,7 @@
     {
       "Number": "1.49",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-005700 MariaDB must check the validity of all data inputs except those specifically identified by the organization. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must check the validity of all data inputs except those specifically identified by\nthe organization.\nGROUP ID: V-253714\nRULE ID: SV-253714r961158",
@@ -544,6 +594,7 @@
     {
       "Number": "1.50",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-005800 MariaDB and associated applications must reserve the use of dynamic code execution for situations that require it. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB and associated applications must reserve the use of dynamic code execution\nfor situations that require it.\nGROUP ID: V-253715\nRULE ID: SV-253715r961158",
@@ -555,6 +606,7 @@
     {
       "Number": "1.51",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-005900 MariaDB and associated applications, when making use of dynamic code execution, must scan input data for invalid values that may indicate a code injection attack. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB and associated applications, when making use of dynamic code execution,\nmust scan input data for invalid values that may indicate a code injection attack.\nGROUP ID: V-253716\nRULE ID: SV-253716r961158",
@@ -566,6 +618,7 @@
     {
       "Number": "1.52",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-006200 MariaDB must automatically terminate a user's session after organization-defined conditions or trigger events requiring session disconnect. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must automatically terminate a user's session after organization-defined\nconditions or trigger events requiring session disconnect.\nGROUP ID: V-253717\nRULE ID: SV-253717r1043182",
@@ -577,6 +630,7 @@
     {
       "Number": "1.53",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-006300 MariaDB must provide logout functionality to allow the user to manually terminate a session initiated by that user. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must provide logout functionality to allow the user to manually terminate a\nsession initiated by that user.\nGROUP ID: V-253718\nRULE ID: SV-253718r961224",
@@ -588,6 +642,7 @@
     {
       "Number": "1.54",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-006400 MariaDB must associate organization-defined types of security labels having organization-defined security label values with information in storage. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must associate organization-defined types of security labels having\norganization-defined security label values with information in storage.\nGROUP ID: V-253719\nRULE ID: SV-253719r1138540",
@@ -599,6 +654,7 @@
     {
       "Number": "1.55",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-006500 MariaDB must associate organization-defined types of security labels having organization-defined security label values with information in process. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must associate organization-defined types of security labels having\norganization-defined security label values with information in process.\nGROUP ID: V-253720\nRULE ID: SV-253720r1138541",
@@ -610,6 +666,7 @@
     {
       "Number": "1.56",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-006600 MariaDB must associate organization-defined types of security labels having organization-defined security label values with information in transmission. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must associate organization-defined types of security labels having\norganization-defined security label values with information in transmission.\nGROUP ID: V-253721\nRULE ID: SV-253721r1138542",
@@ -621,6 +678,7 @@
     {
       "Number": "1.57",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-006700 MariaDB must enforce discretionary access control policies, as defined by the data owner, over defined subjects, and objects. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must enforce discretionary access control policies, as defined by the data\nowner, over defined subjects, and objects.\nGROUP ID: V-253722\nRULE ID: SV-253722r961317",
@@ -632,6 +690,7 @@
     {
       "Number": "1.58",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-006800 MariaDB must prevent nonprivileged users from executing privileged functions, to include disabling, circumventing, or altering implemented security safeguards/countermeasures. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must prevent nonprivileged users from executing privileged functions, to\ninclude disabling, circumventing, or altering implemented security\nsafeguards/countermeasures.\nGROUP ID: V-253723\nRULE ID: SV-253723r961353",
@@ -643,6 +702,7 @@
     {
       "Number": "1.59",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-006900 Execution of software modules (to include stored procedures, functions, and triggers) with elevated privileges must be restricted to necessary cases only. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Execution of software modules (to include stored procedures, functions, and triggers)\nwith elevated privileges must be restricted to necessary cases only.\nGROUP ID: V-253724\nRULE ID: SV-253724r961359",
@@ -654,6 +714,7 @@
     {
       "Number": "1.60",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-007300 MariaDB must allocate audit record storage capacity in accordance with organization-defined audit record storage requirements. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must allocate audit record storage capacity in accordance with organization-\ndefined audit record storage requirements.\nGROUP ID: V-253727\nRULE ID: SV-253727r961392",
@@ -665,6 +726,7 @@
     {
       "Number": "1.61",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-007400 MariaDB must provide a warning to appropriate support staff when allocated audit record storage volume reaches 75 percent of maximum audit record storage capacity. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must provide a warning to appropriate support staff when allocated audit\nrecord storage volume reaches 75 percent of maximum audit record storage capacity.\nGROUP ID: V-253728\nRULE ID: SV-253728r961398",
@@ -676,6 +738,7 @@
     {
       "Number": "1.62",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-007500 MariaDB must provide an immediate real-time alert to appropriate support staff of all audit failure events requiring real-time alerts. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must provide an immediate real-time alert to appropriate support staff of all\naudit failure events requiring real-time alerts.\nGROUP ID: V-253729\nRULE ID: SV-253729r961401",
@@ -687,6 +750,7 @@
     {
       "Number": "1.63",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-007600 MariaDB must record time stamps, in audit records and application data, that can be mapped to Coordinated Universal Time (UTC, formerly GMT). (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must record time stamps, in audit records and application data, that can be\nmapped to Coordinated Universal Time (UTC, formerly GMT).\nGROUP ID: V-253730\nRULE ID: SV-253730r961443",
@@ -698,6 +762,7 @@
     {
       "Number": "1.64",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-007800 MariaDB must prohibit user installation of logic modules (stored procedures, functions, triggers, views, etc.) without explicit privileged status. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must prohibit user installation of logic modules (stored procedures, functions,\ntriggers, views, etc.) without explicit privileged status.\nGROUP ID: V-253731\nRULE ID: SV-253731r1018601",
@@ -709,6 +774,7 @@
     {
       "Number": "1.65",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-007900 MariaDB must enforce access restrictions associated with changes to the configuration of MariaDB or database(s). (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must enforce access restrictions associated with changes to the configuration\nof MariaDB or database(s).\nGROUP ID: V-253732\nRULE ID: SV-253732r961461",
@@ -720,6 +786,7 @@
     {
       "Number": "1.66",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-008000 MariaDB must produce audit records of its enforcement of access restrictions associated with changes to the configuration of the DBMS or database(s). (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must produce audit records of its enforcement of access restrictions\nassociated with changes to the configuration of the DBMS or database(s).\nGROUP ID: V-253733\nRULE ID: SV-253733r1018602",
@@ -731,6 +798,7 @@
     {
       "Number": "1.67",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-008100 MariaDB must disable network functions, ports, protocols, and services deemed by the organization to be nonsecure, in accord with the Ports, Protocols, and Services Management (PPSM) guidance. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must disable network functions, ports, protocols, and services deemed by the\norganization to be nonsecure, in accord with the Ports, Protocols, and Services\nManagement (PPSM) guidance.\nGROUP ID: V-253734\nRULE ID: SV-253734r961470",
@@ -742,6 +810,7 @@
     {
       "Number": "1.68",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-008200 MariaDB must require users to reauthenticate when organization-defined circumstances or situations require reauthentication. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must require users to reauthenticate when organization-defined circumstances\nor situations require reauthentication.\nGROUP ID: V-253735\nRULE ID: SV-253735r1050788",
@@ -753,6 +822,7 @@
     {
       "Number": "1.69",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-008300 MariaDB must prohibit the use of cached authenticators after an organization-defined time period. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must prohibit the use of cached authenticators after an organization-defined\ntime period.\nGROUP ID: V-253736\nRULE ID: SV-253736r961521",
@@ -764,6 +834,7 @@
     {
       "Number": "1.70",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-008400 MariaDB must use NSA-approved cryptography to protect classified information in accordance with the data owner's requirements. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "MariaDB must use NSA-approved cryptography to protect classified information in\naccordance with the data owner's requirements.\nGROUP ID: V-253737\nRULE ID: SV-253737r1117186",
@@ -775,6 +846,7 @@
     {
       "Number": "1.71",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-008500 MariaDB must only accept end entity certificates issued by DoD PKI or DoD-approved PKI Certification Authorities (CAs) for the establishment of all encrypted sessions. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must only accept end entity certificates issued by DoD PKI or DoD-approved\nPKI Certification Authorities (CAs) for the establishment of all encrypted sessions.\nGROUP ID: V-253738\nRULE ID: SV-253738r1193220",
@@ -786,6 +858,7 @@
     {
       "Number": "1.72",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-008600 MariaDB must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "MariaDB must implement cryptographic mechanisms to prevent unauthorized\nmodification of organization-defined information at rest (to include, at a minimum, PII\nand classified information) on organization-defined information system components.\nGROUP ID: V-253739\nRULE ID: SV-253739r1018554",
@@ -797,6 +870,7 @@
     {
       "Number": "1.73",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-008700 MariaDB must implement cryptographic mechanisms preventing the unauthorized disclosure of organization-defined information at rest on organization-defined information system components. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "MariaDB must implement cryptographic mechanisms preventing the unauthorized\ndisclosure of organization-defined information at rest on organization-defined\ninformation system components.\nGROUP ID: V-253740\nRULE ID: SV-253740r1018555",
@@ -808,6 +882,7 @@
     {
       "Number": "1.74",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-008900 MariaDB must maintain the confidentiality and integrity of information during preparation for transmission. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must maintain the confidentiality and integrity of information during preparation\nfor transmission.\nGROUP ID: V-253741\nRULE ID: SV-253741r961638",
@@ -819,6 +894,7 @@
     {
       "Number": "1.75",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-009000 MariaDB must maintain the confidentiality and integrity of information during reception. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must maintain the confidentiality and integrity of information during reception.\nGROUP ID: V-253742\nRULE ID: SV-253742r961641",
@@ -830,6 +906,7 @@
     {
       "Number": "1.76",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-009100 When invalid inputs are received, MariaDB must behave in a predictable and documented manner that reflects organizational and system objectives. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "When invalid inputs are received, MariaDB must behave in a predictable and\ndocumented manner that reflects organizational and system objectives.\nGROUP ID: V-253743\nRULE ID: SV-253743r961656",
@@ -841,6 +918,7 @@
     {
       "Number": "1.77",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-009200 When updates are applied to the MariaDB software, any software components that have been replaced or made unnecessary must be removed. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "When updates are applied to the MariaDB software, any software components that\nhave been replaced or made unnecessary must be removed.\nGROUP ID: V-253744\nRULE ID: SV-253744r961677",
@@ -852,6 +930,7 @@
     {
       "Number": "1.78",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-009300 Security-relevant software updates to MariaDB must be installed within the time period directed by an authoritative source (e.g., IAVM, CTOs, DTMs, and STIGs). (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Security-relevant software updates to MariaDB must be installed within the time period\ndirected by an authoritative source (e.g., IAVM, CTOs, DTMs, and STIGs).\nGROUP ID: V-253745\nRULE ID: SV-253745r1137667",
@@ -863,6 +942,7 @@
     {
       "Number": "1.79",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-009400 MariaDB must be able to generate audit records when security objects are accessed. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must be able to generate audit records when security objects are accessed.\nGROUP ID: V-253746\nRULE ID: SV-253746r961791",
@@ -874,6 +954,7 @@
     {
       "Number": "1.80",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-009500 MariaDB must generate audit records when unsuccessful attempts to access security objects occur. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful attempts to access security\nobjects occur.\nGROUP ID: V-253747\nRULE ID: SV-253747r961791",
@@ -885,6 +966,7 @@
     {
       "Number": "1.81",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-009600 MariaDB must generate audit records when categories of information (e.g., classification levels/security levels) are accessed. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when categories of information (e.g.,\nclassification levels/security levels) are accessed.\nGROUP ID: V-253748\nRULE ID: SV-253748r961797",
@@ -896,6 +978,7 @@
     {
       "Number": "1.82",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-009700 MariaDB must generate audit records when unsuccessful attempts to access categories of information (e.g., classification levels/security levels) occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful attempts to access categories\nof information (e.g., classification levels/security levels) occur.\nGROUP ID: V-253749\nRULE ID: SV-253749r961797",
@@ -907,6 +990,7 @@
     {
       "Number": "1.83",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-009800 MariaDB must generate audit records when privileges/permissions are added. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when privileges/permissions are added.\nGROUP ID: V-253750\nRULE ID: SV-253750r961800",
@@ -918,6 +1002,7 @@
     {
       "Number": "1.84",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-009900 MariaDB must generate audit records when unsuccessful attempts to add privileges/permissions occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful attempts to add\nprivileges/permissions occur.\nGROUP ID: V-253751\nRULE ID: SV-253751r961800",
@@ -929,6 +1014,7 @@
     {
       "Number": "1.85",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-010000 MariaDB must generate audit records when privileges/permissions are modified. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when privileges/permissions are modified.\nGROUP ID: V-253752\nRULE ID: SV-253752r961800",
@@ -940,6 +1026,7 @@
     {
       "Number": "1.86",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-010100 MariaDB must generate audit records when unsuccessful attempts to modify privileges/permissions occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful attempts to modify\nprivileges/permissions occur.\nGROUP ID: V-253753\nRULE ID: SV-253753r961800",
@@ -951,6 +1038,7 @@
     {
       "Number": "1.87",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-010200 MariaDB must generate audit records when security objects are modified. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when security objects are modified.\nGROUP ID: V-253754\nRULE ID: SV-253754r961803",
@@ -962,6 +1050,7 @@
     {
       "Number": "1.88",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-010300 MariaDB must generate audit records when unsuccessful attempts to modify security objects occur. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful attempts to modify security\nobjects occur.\nGROUP ID: V-253755\nRULE ID: SV-253755r961803",
@@ -973,6 +1062,7 @@
     {
       "Number": "1.89",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-010400 MariaDB must generate audit records when categories of information (e.g., classification levels/security levels) are modified. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when categories of information (e.g.,\nclassification levels/security levels) are modified.\nGROUP ID: V-253756\nRULE ID: SV-253756r961809",
@@ -984,6 +1074,7 @@
     {
       "Number": "1.90",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-010500 MariaDB must generate audit records when unsuccessful attempts to modify categories of information (e.g., classification levels/security levels) occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful attempts to modify categories\nof information (e.g., classification levels/security levels) occur.\nGROUP ID: V-253757\nRULE ID: SV-253757r961809",
@@ -995,6 +1086,7 @@
     {
       "Number": "1.91",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-010600 MariaDB must generate audit records when privileges/permissions are deleted. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when privileges/permissions are deleted.\nGROUP ID: V-253758\nRULE ID: SV-253758r961812",
@@ -1006,6 +1098,7 @@
     {
       "Number": "1.92",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-010700 MariaDB must generate audit records when unsuccessful attempts to delete privileges/permissions occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful attempts to delete\nprivileges/permissions occur.\nGROUP ID: V-253759\nRULE ID: SV-253759r961812",
@@ -1017,6 +1110,7 @@
     {
       "Number": "1.93",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-010800 MariaDB must generate audit records when security objects are deleted. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when security objects are deleted.\nGROUP ID: V-253760\nRULE ID: SV-253760r961818",
@@ -1028,6 +1122,7 @@
     {
       "Number": "1.94",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-010900 MariaDB must generate audit records when unsuccessful attempts to delete security objects occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful attempts to delete security\nobjects occur.\nGROUP ID: V-253761\nRULE ID: SV-253761r961818",
@@ -1039,6 +1134,7 @@
     {
       "Number": "1.95",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-011000 MariaDB must generate audit records when categories of information (e.g., classification levels/security levels) are deleted. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when categories of information (e.g.,\nclassification levels/security levels) are deleted.\nGROUP ID: V-253762\nRULE ID: SV-253762r961821",
@@ -1050,6 +1146,7 @@
     {
       "Number": "1.96",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-011100 MariaDB must generate audit records when unsuccessful attempts to delete categories of information (e.g., classification levels/security levels) occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful attempts to delete categories\nof information (e.g., classification levels/security levels) occur.\nGROUP ID: V-253763\nRULE ID: SV-253763r961821",
@@ -1061,6 +1158,7 @@
     {
       "Number": "1.97",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-011200 MariaDB must generate audit records when successful logons or connections occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when successful logons or connections occur.\nGROUP ID: V-253764\nRULE ID: SV-253764r961824",
@@ -1072,6 +1170,7 @@
     {
       "Number": "1.98",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-011300 MariaDB must generate audit records when unsuccessful logons or connection attempts occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful logons or connection attempts\noccur.\nGROUP ID: V-253765\nRULE ID: SV-253765r961824",
@@ -1083,6 +1182,7 @@
     {
       "Number": "1.99",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-011400 MariaDB must generate audit records for all privileged activities or other system-level access. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records for all privileged activities or other system-level\naccess.\nGROUP ID: V-253766\nRULE ID: SV-253766r961827",
@@ -1094,6 +1194,7 @@
     {
       "Number": "1.100",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-011500 MariaDB must generate audit records when unsuccessful attempts to execute privileged activities or other system-level access occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful attempts to execute privileged\nactivities or other system-level access occur.\nGROUP ID: V-253767\nRULE ID: SV-253767r961827",
@@ -1105,6 +1206,7 @@
     {
       "Number": "1.101",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-011600 MariaDB must generate audit records showing starting and ending time for user access to the database(s). (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records showing starting and ending time for user access\nto the database(s).\nGROUP ID: V-253768\nRULE ID: SV-253768r961830",
@@ -1116,6 +1218,7 @@
     {
       "Number": "1.102",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-011700 MariaDB must generate audit records when concurrent logons/connections by the same user from different workstations occur. (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when concurrent logons/connections by the same\nuser from different workstations occur.\nGROUP ID: V-253769\nRULE ID: SV-253769r961833",
@@ -1127,6 +1230,7 @@
     {
       "Number": "1.103",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-011800 MariaDB must be able to generate audit records when successful accesses to objects occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must be able to generate audit records when successful accesses to objects\noccur.\nGROUP ID: V-253770\nRULE ID: SV-253770r961836",
@@ -1138,6 +1242,7 @@
     {
       "Number": "1.104",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-011900 MariaDB must generate audit records when unsuccessful accesses to objects occur. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records when unsuccessful accesses to objects occur.\nGROUP ID: V-253771\nRULE ID: SV-253771r961836",
@@ -1149,6 +1254,7 @@
     {
       "Number": "1.105",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-012000 MariaDB must generate audit records for all direct access to the database(s). (Automated)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must generate audit records for all direct access to the database(s).\nGROUP ID: V-253772\nRULE ID: SV-253772r961839",
@@ -1160,6 +1266,7 @@
     {
       "Number": "1.106",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "MADB-10-012400 MariaDB must off-load audit data to a separate log management facility (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "MariaDB must off-load audit data to a separate log management facility; this must be\ncontinuous and in near real time for systems with a network connection to the storage\nfacility and weekly or more often for stand-alone systems.\nGROUP ID: V-253776\nRULE ID: SV-253776r961860",
@@ -1171,6 +1278,7 @@
     {
       "Number": "1.107",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "MADB-10-012600 MariaDB products must be an enterprise version supported by the vendor. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "MariaDB products must be an enterprise version supported by the vendor.\nGROUP ID: V-265882\nRULE ID: SV-265882r1193305",

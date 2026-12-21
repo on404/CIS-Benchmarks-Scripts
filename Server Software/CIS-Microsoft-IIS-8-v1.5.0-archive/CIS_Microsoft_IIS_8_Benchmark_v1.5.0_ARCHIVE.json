@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft IIS 8 Benchmark v1.5.0 (archived)",
   "document_version": "1.5.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure web content is on non-system partition (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "Web resources published through IIS are mapped, via Virtual Directories, to physical\nlocations on disk.  It is recommended to map all Virtual Directories to a non-system disk\nvolume.",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'host headers' are on all sites (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "Host headers provide the ability to host multiple websites on the same IP address and port.\nIt is recommended that host headers be configured for all sites.",
@@ -27,6 +30,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'directory browsing' is set to disabled (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "Directory browsing allows the contents of a directory to be displayed upon request from a\nweb client. If directory browsing is enabled for a directory in Internet Information Services,\nusers receive a page that lists the contents of the directory when the following two\nconditions are met:\n1. No specific file is requested in the URL\n2. The Default Documents feature is disabled in IIS, or if it is enabled, IIS is unable to\nlocate a file in the directory that matches a name specified in the IIS default\ndocument list\nIt is recommended that directory browsing be disabled.",
@@ -38,6 +42,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'application pool identity' is configured for all application pools (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "Application Pool Identities are the actual users/authorities that will run the worker\nprocess - w3wp.exe. Assigning the correct user authority will help ensure that applications\ncan function properly, while not giving overly permissive permissions on the system. These\nidentities can further be used in ACLs to protect system content. It is recommended that\neach Application Pool run under a unique identity.\nIIS has additional built-in least privilege identities intended for use by Application Pools. It\nis recommended that the default Application Pool Identity be changed to a least privilege\nprinciple other than Network Service. Furthermore, it is recommended that all application\npool identities be assigned a unique least privilege principal.\nTo achieve isolation in IIS, application pools can be run as separate identities. IIS can be\nconfigured to automatically use the application pool identity if no anonymous user account\nis configured for a Web site.  This can greatly reduce the number of accounts needed for\nWeb sites and make management of the accounts easier. It is recommended the Application\nPool Identity be set as the Anonymous User Identity.\nThe name of the Application Pool account corresponds to the name of the Application Pool.\nApplication Pool Identities were introduced in Windows Server 2008 SP2. It is\nrecommended that Application Pools be set to run as ApplicationPoolIdentity unless\nthere is an underlying reason that the application pool needs to run as a specified end user\naccount. One example where this is needed is for web farms using Kerberos authentication.",
@@ -49,6 +54,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'unique application pools' is set for sites (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "IIS introduced a new security feature called Application Pool Identities that allows\nApplication Pools to be run under unique accounts without the need to create and manage\nlocal or domain accounts. It is recommended that all Sites run under unique, dedicated\nApplication Pools.",
@@ -60,6 +66,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'application pool identity' is configured for anonymous user identity (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "To achieve isolation in IIS, application pools can be run as separate identities. IIS can be\nconfigured to automatically use the application pool identity if no anonymous user account\nis configured for a Web site. This can greatly reduce the number of accounts needed for\nWeb sites and make management of the accounts easier. It is recommended the Application\nPool Identity be set as the Anonymous User Identity.",
@@ -71,6 +78,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'global authorization rule' is set to restrict access (Not Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "IIS introduced URL Authorization, which allows the addition of Authorization rules to the\nactual URL, instead of the underlying file system resource, as a way to protect it.\nAuthorization rules can be configured at the server, web site, folder (including Virtual\nDirectories), or file level. The native URL Authorization module applies to all requests,\nwhether they are .NET managed or other types of files (e.g. static files or ASP files). It is\nrecommended that URL Authorization be configured to only grant access to the necessary\nsecurity principals.",
@@ -82,6 +90,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to sensitive site features is restricted to authenticated principals only (Not Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "IIS supports both challenge-based and login redirection-based authentication methods.\nChallenge-based authentication methods, such as Integrated Windows Authentication,\nrequire a client to respond correctly to a server-initiated challenge. A login redirection-\nbased authentication method such as Forms Authentication relies on redirection to a login\npage to determine the identity of the principal. Challenge-based authentication and login\nredirection-based authentication methods cannot be used in conjunction with one another.\nPublic servers/sites are typically configured to use Anonymous Authentication. This\nmethod typically works, provided the content or services is intended for use by the public.\nWhen sites, applications, or specific content containers are not intended for anonymous\npublic use, an appropriate authentication mechanism should be utilized. Authentication\nwill help confirm the identity of clients who request access to sites, application, and\ncontent. IIS provides the following authentication modules by default:\n• Anonymous Authentication - allows anonymous users to access sites, applications,\nand/or content\n• Integrated Windows Authentication - authenticates users using the NTLM or\nKerberos protocols; Kerberos v5 requires a connection to Active Directory\n• ASP.NET Impersonation - allows ASP.NET applications to run under a security\ncontext different from the default security context for an application\n• Forms Authentication - enables a user to login to the configured space with a valid\nuser name and password which is then validated against a database or other\ncredentials store\n• Basic authentication - requires a valid user name and password to access content\n• Client Certificate Mapping Authentication - allows automatic authentication of users\nwho log on with client certificates that have been configured; requires SSL\n• Digest Authentication - uses Windows domain controller to authenticate users who\nrequest access\nNote that none of the challenge-based authentication modules can be used at the same time\nForms Authentication is enabled for certain applications/content. Forms Authentication\ndoes not rely on IIS authentication, so anonymous access for the ASP.NET application can\nbe configured if Forms Authentication will be used.\nIt is recommended that sites containing sensitive information, confidential data, or non-\npublic web services be configured with a credentials-based authentication mechanism.",
@@ -93,6 +102,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'forms authentication' require SSL (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "Forms-based authentication can pass credentials across the network in clear text. It is\ntherefore imperative that the traffic between client and server be encrypted using SSL,\nespecially in cases where the site is publicly accessible. It is recommended that\ncommunications with any portion of a site using Forms Authentication be encrypted using\nSSL.",
@@ -104,6 +114,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'forms authentication' is set to use cookies (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "Forms Authentication can be configured to maintain the site visitor's session identifier in\neither a URI or cookie. It is recommended that Forms Authentication be set to use cookies.",
@@ -115,6 +126,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'cookie protection mode' is configured for forms authentication (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "The cookie protection mode defines the protection Forms Authentication cookies will be\ngiven within a configured application. The four cookie protection modes that can be\ndefined are:\n• Encryption and validation - Specifies that the application use both data validation\nand encryption to help protect the cookie; this option uses the configured data\nvalidation algorithm (based on the machine key) and triple-DES (3DES) for\nencryption, if available and if the key is long enough (48 bytes or more)\n• None - Specifies that both encryption and validation are disabled for sites that are\nusing cookies only for personalization and have weaker security requirements\n• Encryption - Specifies that the cookie is encrypted by using Triple-DES or DES, but\ndata validation is not performed on the cookie; cookies used in this manner might\nbe subject to plain text attacks\n• Validation - Specifies that a validation scheme verifies that the contents of an\nencrypted cookie have not been changed in transit\nIt is recommended that cookie protection mode always encrypt and validate Forms\nAuthentication cookies.",
@@ -126,6 +138,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure transport layer security for 'basic authentication' is configured (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "Basic Authentication can pass credentials across the network in clear text. It is therefore\nimperative that the traffic between client and server be encrypted, especially in cases\nwhere the site is publicly accessible and is recommended that TLS be configured and\nrequired for any Site or Application using Basic Authentication.",
@@ -137,6 +150,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'passwordFormat' is not set to clear (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "The <credentials> element of the <authentication> element allows optional definitions\nof name and password for IIS Manager User accounts within the configuration file. Forms\nbased authentication also uses these elements to define the users.  IIS Manager Users can\nuse the administration interface to connect to sites and applications in which they've been\ngranted authorization. Note that the <credentials> element only applies when the default\nprovider, ConfigurationAuthenticationProvider, is configured as the authentication\nprovider.  It is recommended that passwordFormat be set to a value other than Clear, such\nas SHA1.",
@@ -148,6 +162,7 @@
     {
       "Number": "2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'credentials' are not stored in configuration files (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "The <credentials> element of the <authentication> element allows optional definitions\nof name and password for IIS Manager User accounts within the configuration file. Forms\nbased authentication also uses these elements to define the users.  IIS Manager Users can\nuse the administration interface to connect to sites and applications in which they've been\ngranted authorization. Note that the <credentials> element only applies when the default\nprovider, ConfigurationAuthenticationProvider, is configured as the authentication\nprovider. It is recommended to avoid storing passwords in the configuration file even\nin form of hash.",
@@ -159,6 +174,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'deployment method retail' is set (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "The <deployment retail> switch is intended for use by production IIS servers.  This\nswitch is used to help applications run with the best possible performance and least\npossible security information leakages by disabling the application's ability to generate\ntrace output on a page, disabling the ability to display detailed error messages to end users,\nand disabling the debug switch.  Often times, switches and options that are developer-\nfocused, such as failed request tracing and debugging, are enabled during active\ndevelopment.  It is recommended that the deployment method on any production server be\nset to retail.",
@@ -170,6 +186,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'debug' is turned off (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "Developers often enable the debug mode during active ASP.NET development so that they\ndo not have to continually clear their browsers cache every time they make a change to a\nresource handler.  The problem would arise from this being left \"on\" or set to\n\"true\".  Compilation debug output is displayed to the end user, allowing malicious persons\nto obtain detailed information about applications.\nThis is a defense in depth recommendation due to the <deployment retail=\"true\" /> in\nthe machine.config configuration file overriding any debug settings.  It is recommended\nthat debugging still be turned off.",
@@ -181,6 +198,7 @@
     {
       "Number": "3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure custom error messages are not off (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "When an ASP.NET application fails and causes an HTTP/1.x 500 Internal Server Error, or a\nfeature configuration (such as Request Filtering) prevents a page from being displayed, an\nerror message will be generated.  Administrators can choose whether or not the\napplication should display a friendly message to the client, detailed error message to the\nclient, or detailed error message to localhost only.  The <customErrors> tag in the\nweb.config has three modes:\n• On:  Specifies that custom errors are enabled.  If no defaultRedirect attribute is\nspecified, users see a generic error.  The custom errors are shown to the remote\nclients and to the local host\n• Off:  Specifies that custom errors are disabled.  The detailed ASP.NET errors are\nshown to the remote clients and to the local host\n• RemoteOnly:  Specifies that custom errors are shown only to the remote clients, and\nthat ASP.NET errors are shown to the local host.  This is the default value\nThis is a defense in depth recommendation due to the <deployment retail=\"true\" /> in\nthe machine.config file overriding any settings for customErrors to be turned Off.  It is\nrecommended that customErrors still be turned to On or RemoteOnly.",
@@ -192,6 +210,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IIS HTTP detailed errors are hidden from displaying remotely (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "A Web site's error pages are often set to show detailed error information for\ntroubleshooting purposes during testing or initial deployment.  To prevent unauthorized\nusers from viewing this privileged information, detailed error pages must not be seen by\nremote users.  This setting can be modified in the errorMode attribute setting for a Web\nsite's error pages.  By default, the errorMode attribute is set in the Web.config file for the\nWeb site or application and is located in the <httpErrors> element of the\n<system.webServer> section.  It is recommended that custom errors be prevented from\ndisplaying remotely.",
@@ -203,6 +222,7 @@
     {
       "Number": "3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure ASP.NET stack tracing is not enabled (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "The trace element configures the ASP.NET code tracing service that controls how trace\nresults are gathered, stored, and displayed.  When tracing is enabled, each page request\ngenerates trace messages that can be appended to the page output or stored in an\napplication trace log.\nThis is a defense in depth recommendation due to the <deployment retail=\"true\" /> in\nthe machine.config file overriding any settings for ASP.NET stack tracing that are left\non.  It is recommended that ASP.NET stack tracing still be turned off.",
@@ -215,6 +235,7 @@
     {
       "Number": "3.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'httpcookie' mode is configured for session state (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "A session cookie associates session information with client information for that session,\nwhich can be the duration of a user's connection to a site.  The cookie is passed in a HTTP\nheader together with all requests between the client and server.\nSession information can also be stored in the URL.  However, storing session information in\nthis manner has security implications that can open attack vectors such as session\nhijacking.  An effective method used to prevent session hijacking attacks is to force web\napplications to use cookies to store the session token.  This is accomplished by setting the\ncookieless attribute of the sessionState node to UseCookies or False which will in\nturn keep session state data out of URI.  It is recommended that session state be configured\nto UseCookies.",
@@ -226,6 +247,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'cookies' are set with HttpOnly attribute (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "The httpOnlyCookies attribute of the httpCookies node determines if IIS will set the\nHttpOnly flag on HTTP cookies it sets.  The HttpOnly flag indicates to the user agent that\nthe cookie must not be accessible by client-side script (i.e document.cookie).  It is\nrecommended that the httpOnlyCookies attribute be set to true.",
@@ -237,6 +259,7 @@
     {
       "Number": "3.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'MachineKey validation method - .Net 3.5' is configured (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "The machineKey element of the ASP.NET web.config specifies the algorithm and keys that\nASP.NET will use for encryption.  The Machine Key feature can be managed to specify\nhashing and encryption settings for application services such as view state, Forms\nauthentication, membership and roles, and anonymous identification.\nThe following validation methods are available:\n• Advanced Encryption Standard (AES) is relatively easy to implement and requires\nlittle memory.  AES has a key size of 128, 192, or 256 bits.  This method uses the\nsame private key to encrypt and decrypt data, whereas a public-key method must\nuse a pair of keys\n• Message Digest 5 (MD5) is used for digital signing of applications.  This method\nproduces a 128-bit message digest, which is a compressed form of the original data\n• Secure Hash Algorithm (SHA1) is considered more secure than MD5 because it\nproduces a 160-bit message digest\n• Triple Data Encryption Standard (TripleDES) is a minor variation of Data Encryption\nStandard (DES).  It is three times slower than regular DES but can be more secure\nbecause it has a key size of 192 bits.  If performance is not a primary consideration,\nconsider using TripleDES\nIt is recommended that AES or SHA1 methods be configured for use at the global level.",
@@ -248,6 +271,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'MachineKey validation method - .Net 4.5' is configured (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "The machineKey element of the ASP.NET web.config specifies the algorithm and keys that\nASP.NET will use for encryption.  The Machine Key feature can be managed to specify\nhashing and encryption settings for application services such as view state, Forms\nauthentication, membership and roles, and anonymous identification.\nThe following validation methods are available:\n• Advanced Encryption Standard (AES) is relatively easy to implement and requires\nlittle memory.  AES has a key size of 128, 192, or 256 bits.  This method uses the\nsame private key to encrypt and decrypt data, whereas a public-key method must\nuse a pair of keys\n• Message Digest 5 (MD5) is used for digital signing of applications.  This method\nproduces a 128-bit message digest, which is a compressed form of the original data\n• Secure Hash Algorithm (SHA1) is considered more secure than MD5 because it\nproduces a 160-bit message digest\n• Triple Data Encryption Standard (TripleDES) is a minor variation of Data Encryption\nStandard (DES).  It is three times slower than regular DES but can be more secure\nbecause it has a key size of 192 bits.  If performance is not a primary consideration,\nconsider using TripleDES\n• Secure Hash Algorithm (SHA-2) is a family of two similar hash functions, with\ndifferent block sizes known as SHA-256 and SHA-512. They differ in the word size;\nSHAS-256 used 32-bit words and SHA-512 uses 64-bit words.\nIt is recommended that SHA-2 methods be configured for use at the global level.",
@@ -259,6 +283,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure global .NET trust level is configured (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "This only applies to .Net 2.0. Future versions have stopped supporting this feature.\nAn application's trust level determines the permissions that are granted by the ASP.NET\ncode access security (CAS) policy. CAS defines two trust categories: full trust and partial\ntrust.  An application that has full trust permissions may access all resource types on a\nserver and perform privileged operations, while applications that run with partial trust\nhave varying levels of operating permissions and access to resources.\nThe possible values for the Level property of the TrustSection class are:\n• Full: Specifies unrestricted permissions and grants the ASP.NET application\npermissions to access any resource that is subject to operating system security; all\nprivileged operations are supported\n• High: specifies a high level of code access security which limits the application from\ndoing the following:\no Call unmanaged code\no Call serviced components\no Write to the event log\no Access Microsoft Windows Message Queuing queues\no Access ODBC, OLD DB, or Oracle data sources\n• Medium: specifies a medium level of code access security, which means that in\naddition to the restrictions for High, the ASP.NET application cannot do any of the\nfollowing things:\no Access files outside the application directory\no Access the registry\n• Low: specifies a low level of code access security, which means that in addition to\nthe restrictions for Medium, the application is prevented from performing any of the\nfollowing actions:\no Write to the file system\no Call the System.Security.CodeAccessPermission.Assert method to expand\npermissions to resources\no Minimal: specifies a minimal level of code access security, which means that\nthe application has only execute permission\nIt is recommended that the global .NET Trust Level be set to Medium or lower.",
@@ -270,6 +295,7 @@
     {
       "Number": "3.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'encryption providers' are locked down (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "By default, whenever a property is encrypted, IIS uses the defaultProvider for encryption\ndefined in machine.config.  The IIS local system process (WAS) runs under the context of\nLOCALSYSTEM and needs access to the application pool passwords.  However, by default the\nIIS_IUSRS security group is granted read access.  It is recommended that the IIS_IUSRS\ngroup have access to the iisWasKey revoked.",
@@ -281,6 +307,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'maxAllowedContentLength' is configured (Not Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "The maxAllowedContentLength Request Filter is the maximum size of the http request,\nmeasured in bytes, which can be sent from a client to the server.  Configuring this value\nenables the total request size to be restricted to a configured value.  It is recommended that\nthe overall size of requests be restricted to a maximum value appropriate for the server,\nsite, or application.",
@@ -292,6 +319,7 @@
     {
       "Number": "4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'maxURL request filter' is configured (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "The maxURL attribute of the <requestLimits> property is the maximum length (in Bytes) in\nwhich a requested URL can be (excluding query string) in order for IIS to\naccept.  Configuring this Request Filter enables administrators to restrict the length of the\nrequests that the server will accept.  It is recommended that a limit be put on the length of\nURL.",
@@ -303,6 +331,7 @@
     {
       "Number": "4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'MaxQueryString request filter' is configured (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "The MaxQueryString Request Filter describes the upper limit on the length of the query\nstring that the configured IIS server will allow for websites or applications.  It is\nrecommended that values always be established to limit the amount of data will can be\naccepted in the query string.",
@@ -314,6 +343,7 @@
     {
       "Number": "4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure non-ASCII characters in URLs are not allowed (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "This feature is used to allow or reject all requests to IIS that contain non-ASCII\ncharacters.  When using this feature, Request Filtering will deny the request if high-bit\ncharacters are present in the URL.  The UrlScan equivalent is AllowHighBitCharacters.  It\nis recommended that requests containing non-ASCII characters be rejected, where possible.",
@@ -325,6 +355,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Double-Encoded requests will be rejected (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "This Request Filter feature prevents attacks that rely on double-encoded requests and\napplies if an attacker submits a double-encoded request to IIS.  When the double-encoded\nrequests filter is enabled, IIS will go through a two iteration process of normalizing the\nrequest.  If the first normalization differs from the second, the request is rejected and the\nerror code is logged as a 404.11.  The double-encoded requests filter was the\nVerifyNormalization option in UrlScan.  It is recommended that double-encoded requests\nbe rejected.",
@@ -336,6 +367,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTP Trace Method' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "The HTTP TRACE method returns the contents of client HTTP requests in the entity-body\nof the TRACE response.  Attackers could leverage this behavior to access sensitive\ninformation, such as authentication data or cookies, contained in the HTTP headers of the\nrequest.  One such way to mitigate this is by using the <verbs> element of the\n<requestFiltering> collection. The <verbs> element replaces the [AllowVerbs] and\n[DenyVerbs] features in UrlScan.  It is recommended the HTTP TRACE method be denied.",
@@ -347,6 +379,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Unlisted File Extensions are not allowed (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "The FileExtensions Request Filter allows administrators to define specific extensions\ntheir web server(s) will allow and disallow.  The property allowUnlisted will cover all\nother file extensions not explicitly allowed or denied.  Often times, extensions such as\n.config, .bat, .exe, to name a few, should never be served.  The AllowExtensions and\nDenyExtensions options are the UrlScan equivalents.  It is recommended that all\nextensions be unallowed at the most global level possible, with only those necessary being\nallowed.",
@@ -358,6 +391,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Handler is not granted Write and Script/Execute (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "Handler mappings can be configured to give permissions to Read, Write, Script, or Execute\ndepending on what the use is for - reading static content, uploading files, executing scripts,\netc.  It is recommended to grant a handler either Execute/Script or Write permissions,\nbut not both.",
@@ -369,6 +403,7 @@
     {
       "Number": "4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'notListedIsapisAllowed' is set to false (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "The notListedIsapisAllowed attribute is a server-level setting that is located in the\nApplicationHost.config file in the <isapiCgiRestriction> element of the\n<system.webServer> section under <security>.  This element ensures that malicious users\ncannot copy unauthorized ISAPI binaries to the Web server and then run them.  It is\nrecommended that notListedIsapisAllowed be set to false.",
@@ -380,6 +415,7 @@
     {
       "Number": "4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'notListedCgisAllowed' is set to false (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "The notListedCgisAllowed attribute is a server-level setting that is located in the\nApplicationHost.config file in the <isapiCgiRestriction> element of the\n<system.webServer> section under <security>.  This element ensures that malicious users\ncannot copy unauthorized CGI binaries to the Web server and then run them.  It is\nrecommended that notListedCgisAllowed be set to false.",
@@ -391,6 +427,7 @@
     {
       "Number": "4.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Dynamic IP Address Restrictions' is enabled (Not Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "IIS Dynamic IP Address Restrictions capability can be used to thwart DDos attacks. This is\ncomplimentary to the IP Addresses and Domain names Restrictions lists that can be\nmanually maintained within IIS. In contrast, Dynamic IP address filtering allows\nadministrators to configure the server to block access for IPs that exceed the specified\nrequest threshold. The default action Deny action for restrictions is to return a Forbidden\nresponse to the client.",
@@ -403,6 +440,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Default IIS web log location is moved (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "IIS will log relatively detailed information on every request.  These logs are usually the first\nitem looked at in a security response, and can be the most valuable.  Malicious users are\naware of this, and will often try to remove evidence of their activities.  It is therefore\nrecommended that the default location for IIS log files be changed to a restricted, non-\nsystem drive.",
@@ -414,6 +452,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Advanced IIS logging is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "IIS Advanced Logging is a module which provides flexibility in logging requests and client\ndata.  It provides controls that allow businesses to specify what fields are important, easily\nadd additional fields, and provide policies pertaining to log file rollover and Request\nFiltering.  HTTP request/response headers, server variables, and client-side fields can be\neasily logged with minor configuration in the IIS management console.  It is recommended\nthat Advanced Logging be enabled, and the fields which could be of value to the type of\nbusiness or application in the event of a security incident, be identified and logged.",
@@ -425,6 +464,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ETW Logging' is enabled (Not Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.5",
       "Description": "IIS introduces a new logging method. Administrators can now send logging information to\nEvent Tracing for Windows (ETW)",
@@ -436,6 +476,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure FTP requests are encrypted (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "The new FTP Publishing Service for IIS supports adding an SSL certificate to an FTP site.\nUsing an SSL certificate with an FTP site is also known as FTP-S or FTP over Secure Socket\nLayers (SSL). FTP-S is an RFC standard (RFC 4217) where an SSL certificate is added to an\nFTP site and thereby making it possible to perform secure file transfers.",
@@ -447,6 +488,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure FTP Logon attempt restrictions is enabled (Not Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "IIS introduced a built-in network security feature to automatically block brute force FTP\nattacks. This can be used to mitigate a malicious client from attempting a brute-force attack\non a discovered account, such as the local administrator account.",
@@ -459,6 +501,7 @@
     {
       "Number": "7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure HSTS Header is set (Not Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "HTTP Strict Transport Security (HSTS) allows a site to inform the user agent to\ncommunicate with the site only over HTTPS. This header takes two parameters: max-age,\n\"specifies the number of seconds, after the reception of the STS header field, during which\nthe user agent regards the host (from whom the message was received) as a Known HSTS\nHost [speaks only HTTPS]\"; and includeSubDomains. includeSubDomains is an optional\ndirective that defines how this policy is applied to subdomains. If includeSubDomains is\nincluded in the header, it provides the following definition: this HSTS Policy also applies to\nany hosts whose domain names are subdomains of the Known HSTS Host's domain name.",
@@ -470,6 +513,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSLv2 is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "This protocol is not considered cryptographically secure. Disabling it is recommended. This\nprotocol is disabled by default if the registry key is not present. A reboot is required for\nthese changes to be reflected.",
@@ -482,6 +526,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSLv3 is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "This protocol is not considered cryptographically secure. Disabling it is recommended.",
@@ -494,6 +539,7 @@
     {
       "Number": "7.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure TLS 1.0 is disabled (Not Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "The PCI Data Security Standard 3.1 recommends disabling \"early TLS\" along with SSL:\nSSL and early TLS are not considered strong cryptography and cannot be used as a security\ncontrol after June 30, 2016.",
@@ -505,6 +551,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TLS 1.1 is enabled (Not Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "Enabling TLS 1.1 is required for backward compatibility.",
@@ -516,6 +563,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TLS 1.2 is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "TLS 1.2 is the most recent and mature protocol for protecting the confidentiality and\nintegrity of HTTP traffic. Enabling TLS 1.2 is recommended. This protocol is enabled by\ndefault if the registry key is not present. As with any registry changes, a reboot is required\nfor changes to take effect.",
@@ -527,6 +575,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NULL Cipher Suites is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "The NULL cipher does not provide data confidentiality or integrity. It is recommended that\nthe NULL cipher be disabled.",
@@ -538,6 +587,7 @@
     {
       "Number": "7.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DES Cipher Suites is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "DES is a weak symmetric-key cipher. It is recommended that it be disabled.",
@@ -549,6 +599,7 @@
     {
       "Number": "7.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RC2 Cipher Suites is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "RC2 is a weak symmetric-key block cipher. It is recommended that it be disabled.",
@@ -560,6 +611,7 @@
     {
       "Number": "7.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RC4 Cipher Suites is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "RC4 is a stream cipher that has known practical attacks. It is recommended that RC4 be\ndisabled. The only RC4 cipher enabled by default on Server 2012 and 2012 R2 is RC4\n128/128.",
@@ -571,6 +623,7 @@
     {
       "Number": "7.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Triple DES Cipher Suite is configured (Not Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "Enabling Triple DES Cipher Suites may be required for client compatibility. Enable or\ndisable this cipher suite accordingly.",
@@ -582,6 +635,7 @@
     {
       "Number": "7.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AES 128/128 Cipher Suite is configured (Not Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "Enabling AES 128/128 may be required for client compatibility. Enable or disable this\ncipher suite accordingly.",
@@ -593,6 +647,7 @@
     {
       "Number": "7.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AES 256/256 Cipher Suite is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - IIS 8.0\n•  Level 1 - IIS 8.5",
       "Description": "AES 256/256 is the most recent and mature cipher suite for protecting the confidentiality\nand integrity of HTTP traffic. Enabling AES 256/256 is recommended. This is enabled by\ndefault on Server 2012 and 2012 R2.",
@@ -604,6 +659,7 @@
     {
       "Number": "7.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure TLS Cipher Suite ordering is configured (Scored)",
       "Profile Applicability": "•  Level 2 - IIS 8.0\n•  Level 2 - IIS 8.5",
       "Description": "Cipher suites are a named combination of authentication, encryption, message\nauthentication code, and key exchange algorithms used for the security settings of a\nnetwork connection using TLS protocol. Clients send a cipher list and a list of ciphers that it\nsupports in order of preference to a server. The server then replies with the cipher suite\nthat it selects from the client cipher suite list.",

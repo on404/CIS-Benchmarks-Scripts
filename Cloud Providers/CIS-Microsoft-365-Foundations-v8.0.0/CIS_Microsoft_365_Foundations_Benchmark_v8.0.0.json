@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft 365 Foundations Benchmark v8.0.0",
   "document_version": "8.0.0",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Administrative accounts are cloud-only (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Administrative accounts are special privileged accounts that could have varying levels\nof access to data, users, and settings. Regular user accounts should never be utilized\nfor administrative tasks and care should be taken, in the case of a hybrid environment,\nto keep administrative accounts separate from on-prem accounts. Administrative\naccounts should not have applications assigned so that they have no access to\npotentially vulnerable services (EX. email, Teams, SharePoint, etc.) and only access to\nperform tasks as needed for administrative purposes.\nEnsure administrative accounts are not On-premises sync enabled.",
@@ -19,6 +21,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure two emergency access accounts have been defined (Manual)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Emergency access or \"break glass\" accounts are limited for emergency scenarios\nwhere normal administrative accounts are unavailable. They are not assigned to a\nspecific user and will have a combination of physical and technical controls to prevent\nthem from being accessed outside a true emergency. These emergencies could be due\nto several things, including:\n• Technical failures of a cellular provider or Microsoft related service such as MFA.\n• The last remaining Global Administrator account is inaccessible.\nEnsure two Emergency Access accounts have been defined.\nNote: Microsoft provides several recommendations for these accounts and how to\nconfigure them. For more information on this, please refer to the references section.\nThe CIS Benchmark outlines the more critical things to consider.",
@@ -33,6 +36,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that between two and four global admins are designated (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Between two and four global administrators should be designated in the tenant. Ideally,\nthese accounts will not have licenses assigned to them which supports additional\ncontrols found in this benchmark.",
@@ -46,6 +50,7 @@
     {
       "Number": "1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure administrative accounts use licenses with a reduced application footprint (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Administrative accounts are special privileged accounts that could have varying levels\nof access to data, users, and settings. A license can enable an account to gain access\nto a variety of different applications, depending on the license assigned.\nThe recommended state is to not license a privileged account or use licenses without\nassociated applications such as Microsoft Entra ID P1 or Microsoft Entra\nID P2.",
@@ -60,6 +65,7 @@
     {
       "Number": "1.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that only organizationally managed/approved public groups exist (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Microsoft 365 Groups is the foundational membership service that drives all teamwork\nacross Microsoft 365. With Microsoft 365 Groups, you can give a group of people\naccess to a collection of shared resources. When a new group is created in the\nAdministration panel, the default privacy value of the group is \"Public\". (In this case,\n‘public’ means accessible to the identities within the organization without requiring group\nowner authorization to join.)\nThe recommended state is Microsoft 365 Groups are set to Private in the\nAdministration panel.\nNote: Although there are several different group types, this recommendation concerns\nMicrosoft 365 Groups specifically.",
@@ -74,6 +80,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sign-in to shared mailboxes is blocked (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Shared mailboxes are used when multiple people need access to the same mailbox,\nsuch as a company information or support email address, reception desk, or other\nfunction that might be shared by multiple people.\nUsers with permissions to the group mailbox can send as or send on behalf of the\nmailbox email address if the administrator has given that user permissions to do that.\nThis is particularly useful for help and support mailboxes because users can send\nemails from \"Contoso Support\" or \"Building A Reception Desk.\"\nShared mailboxes are created with a corresponding user account using a system\ngenerated password that is unknown at the time of creation.\nThe recommended state is Sign in blocked for Shared mailboxes.",
@@ -88,6 +95,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'Password expiration policy' is set to 'Set passwords to never expire (recommended)' (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Microsoft cloud-only accounts have a pre-defined password policy that cannot be\nchanged. The only items that can change are the number of days until a password\nexpires and whether or not passwords expire at all.",
@@ -102,6 +110,7 @@
     {
       "Number": "1.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Idle session timeout' is set to '3 hours (or less)' for unmanaged devices (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Idle session timeout allows the configuration of a setting which will timeout inactive\nusers after a pre-determined amount of time. When a user reaches the set idle timeout\nsession, they'll get a notification that they're about to be signed out. They must choose\nto stay signed in or they'll be automatically signed out of all Microsoft 365 web apps.\nCombined with a Conditional Access rule this will only impact unmanaged devices.\nA managed device is considered a device managed by Intune MDM or joined to a\ndomain (Entra ID or Hybrid joined).\nThe following Microsoft 365 web apps are supported.\n• Outlook Web App\n• OneDrive\n• SharePoint\n• Microsoft Fabric\n• Microsoft365.com and other start pages\n• Microsoft 365 web apps (Word, Excel, PowerPoint)\n• Microsoft 365 Admin Center\n• M365 Defender Portal\n• Microsoft Purview Compliance Portal\nThe recommended setting is 3 hours (or less) for unmanaged devices.\nNote: Idle session timeout doesn't affect Microsoft 365 desktop and mobile apps.",
@@ -116,6 +125,7 @@
     {
       "Number": "1.3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'External sharing' of calendars is not available (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "External calendar sharing allows an administrator to enable the ability for users to share\ncalendars with anyone outside of the organization. Outside users will be sent a URL that\ncan be used to view the calendar.",
@@ -130,6 +140,7 @@
     {
       "Number": "1.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'User owned apps and services' is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "By default, users can install add-ins in their Microsoft Word, Excel, and PowerPoint\napplications, allowing data access within the application.\nDo not allow users to install add-ins in Word, Excel, or PowerPoint.",
@@ -144,6 +155,7 @@
     {
       "Number": "1.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure internal phishing protection for Forms is enabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Microsoft Forms can be used for phishing attacks by asking personal or sensitive\ninformation and collecting the results. Microsoft 365 has built-in protection that will\nproactively scan for phishing attempt in forms such personal information request.",
@@ -158,6 +170,7 @@
     {
       "Number": "1.3.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the customer lockbox feature is enabled (Automated)",
       "Profile Applicability": "• E5 Level 2",
       "Description": "Customer Lockbox is a security feature that provides an additional layer of control and\ntransparency to customer data in Microsoft 365. It offers an approval process for\nMicrosoft support personnel to access organization data and creates an audited trail to\nmeet compliance requirements.",
@@ -172,6 +185,7 @@
     {
       "Number": "1.3.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'third-party storage services' are restricted in 'Microsoft 365 on the web' (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Third-party storage can be enabled for users in Microsoft 365, allowing them to store\nand share documents using services such as Dropbox, alongside OneDrive and team\nsites.\nEnsure Microsoft 365 on the web third-party storage services are restricted.",
@@ -186,6 +200,7 @@
     {
       "Number": "1.3.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Sways cannot be shared with people outside of your organization (Manual)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Sway is a Microsoft 365 app that lets organizations create interactive, web-based\npresentations using images, text, videos and other media. Its design engine simplifies\nthe process, allowing for quick customization. Presentations can then be shared via a\nlink.\nThis setting controls user Sway sharing capability, both within and outside of the\norganization. By default, Sway is enabled for everyone in the organization.",
@@ -200,6 +215,7 @@
     {
       "Number": "1.3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure shared bookings pages are restricted to select users (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Shared Bookings allows you to invite your team members and create booking pages\nand let your customers book time with you and your team. It contains various settings to\ndefine services, manage staff members, configure schedules and availability, business\nhours and customize how appointments are scheduled. These pages can be\ncustomized to fit the diverse needs of your organization. It is an extension of Person\nBookings.\nThe recommended state is to restrict the OwaMailboxPolicy-Default policy or\ndisable at the organization level.",
@@ -214,6 +230,7 @@
     {
       "Number": "2.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Safe Links for Office Applications is Enabled (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Enabling Safe Links policy for Office applications allows URL's that exist inside of Office\ndocuments and email applications opened by Office, Office Online and Office mobile to\nbe processed against Defender for Office time-of-click verification and rewritten if\nrequired.\nNote: Defender for Office 365 includes three preset security policies: Built-in protection,\nStandard, and Strict. Microsoft sets the Safe Links settings in each preset, and they\ncan't be changed. The Standard and Strict presets meet this recommendation when\nthey are turned on and assigned broadly. The Built-in protection preset does not meet it.\nA custom Safe Links policy also meets this recommendation when it is turned on,\nassigned broadly, and configured as described below.",
@@ -228,6 +245,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Common Attachment Types Filter is enabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "The Common Attachment Types Filter is a setting within Exchange Online Protection's\nanti-malware policy that blocks inbound and outbound email messages containing\nattachments of specified file types. When enabled, messages with attachments\nmatching the blocked extensions are quarantined before delivery. Microsoft maintains a\ndefault set of file types considered high risk; organizations may also add custom\nextensions to the list.\nThe recommended state is Enable the common attachments filter set to On,\non the default anti-malware policy, with the default list of blocked file types.",
@@ -242,6 +260,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure notifications for internal users sending malware is Enabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Exchange Online Protection (EOP) is Microsoft's cloud-based filtering service that\nprotects organizations against spam, malware, and other email threats. EOP is included\nin all Microsoft 365 organizations with Exchange Online mailboxes.\nEOP uses flexible anti-malware policies for malware protection settings. These policies\ncan be set to notify Admins of malicious activity.",
@@ -256,6 +275,7 @@
     {
       "Number": "2.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Safe Attachments policy is enabled (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "The Safe Attachments policy helps protect users from malware in email attachments by\nscanning attachments for viruses, malware, and other malicious content. When an email\nattachment is received by a user, Safe Attachments will scan the attachment in a secure\nenvironment and provide a verdict on whether the attachment is safe or not.",
@@ -270,6 +290,7 @@
     {
       "Number": "2.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Safe Attachments for SharePoint, OneDrive, and Microsoft Teams is Enabled (Automated)",
       "Profile Applicability": "• E5 Level 2",
       "Description": "Safe Attachments for SharePoint, OneDrive, and Microsoft Teams scans these services\nfor malicious files.",
@@ -283,6 +304,7 @@
     {
       "Number": "2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Exchange Online Spam Policies are set to notify administrators (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "In Microsoft 365 organizations with mailboxes in Exchange Online or standalone\nExchange Online Protection (EOP) organizations without Exchange Online mailboxes,\nemail messages are automatically protected against spam (junk email) by EOP.\nConfigure Exchange Online Spam Policies to copy emails and notify someone when a\nsender in the organization has been blocked for sending spam emails.",
@@ -297,6 +319,7 @@
     {
       "Number": "2.1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that an anti-phishing policy has been created (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "By default, Office 365 includes built-in features that help protect users from phishing\nattacks. Set up anti-phishing polices to increase this protection, for example by refining\nsettings to better detect and prevent impersonation and spoofing attacks. The default\npolicy applies to all users within the organization and is a single view to fine-tune anti-\nphishing protection. Custom policies can be created and configured for specific users,\ngroups or domains within the organization and will take precedence over the default\npolicy for the scoped users.",
@@ -311,6 +334,7 @@
     {
       "Number": "2.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SPF records are published for all Exchange Domains (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "For each domain that is configured in Exchange, a corresponding Sender Policy\nFramework (SPF) record should be created.",
@@ -324,6 +348,7 @@
     {
       "Number": "2.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that DKIM is enabled for all Exchange Online Domains (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "DKIM is one of the trio of Authentication methods (SPF, DKIM and DMARC) that help\nprevent attackers from sending messages that look like they come from your domain.\nDKIM lets an organization add a digital signature to outbound email messages in the\nmessage header. When DKIM is configured, the organization authorizes it's domain to\nassociate, or sign, it's name to an email message using cryptographic authentication.\nEmail systems that get email from this domain can use a digital signature to help verify\nwhether incoming email is legitimate.\nUse of DKIM in addition to SPF and DMARC to help prevent malicious actors using\nspoofing techniques from sending messages that look like they are coming from your\ndomain.",
@@ -338,6 +363,7 @@
     {
       "Number": "2.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DMARC records for all Exchange Online domains are published (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "DMARC, or Domain-based Message Authentication, Reporting, and Conformance,\nassists recipient mail systems in determining the appropriate action to take when\nmessages from a domain fail to meet SPF or DKIM authentication criteria.",
@@ -351,6 +377,7 @@
     {
       "Number": "2.1.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure comprehensive attachment filtering is applied (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "The Common Attachment Types Filter lets a user block known and custom malicious\nfile types from being attached to emails. The policy provided by Microsoft covers 53\nextensions, and an additional custom list of extensions can be defined.\nThe list of 187 extensions provided in this recommendation is comprehensive but not\nexhaustive.",
@@ -365,6 +392,7 @@
     {
       "Number": "2.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the connection filter IP allow list is not used (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "In Microsoft 365 organizations with Exchange Online mailboxes or standalone\nExchange Online Protection (EOP) organizations without Exchange Online mailboxes,\nconnection filtering and the default connection filter policy identify good or bad source\nemail servers by IP addresses. The key components of the default connection filter\npolicy are IP Allow List, IP Block List and Safe list.\nThe recommended state is IP Allow List empty or undefined.",
@@ -379,6 +407,7 @@
     {
       "Number": "2.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the connection filter safe list is off (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "In Microsoft 365 organizations with Exchange Online mailboxes or standalone\nExchange Online Protection (EOP) organizations without Exchange Online mailboxes,\nconnection filtering and the default connection filter policy identify good or bad source\nemail servers by IP addresses. The key components of the default connection filter\npolicy are IP Allow List, IP Block List and Safe list.\nThe safe list is a pre-configured allow list that is dynamically updated by Microsoft.\nThe recommended safe list state is: Off or False",
@@ -393,6 +422,7 @@
     {
       "Number": "2.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure inbound anti-spam policies do not contain allowed domains (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Anti-spam protection is a feature of Exchange Online that utilizes policies to help to\nreduce the amount of junk email, bulk and phishing emails a mailbox receives. These\npolicies contain lists to allow or block specific senders or domains.\n• The allowed senders list\n• The allowed domains list\n• The blocked senders list\n• The blocked domains list\nThe recommended state is: Do not define any Allowed domains\nNote: This recommendation applies to every inbound anti-spam policy: the default\npolicy, custom policies, and the policies created by the Standard and Strict preset\nsecurity policies. Microsoft sets the allowed domains list in the Standard and Strict\npresets to empty, and it can't be changed, so preset policies always meet this\nrecommendation.",
@@ -407,6 +437,7 @@
     {
       "Number": "2.1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure outbound anti-spam message limits are in place (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "The default outbound anti-spam policy in Microsoft Defender automatically applies to all\nusers and is designed to detect and limit suspicious email-sending behavior. The policy\nenforces limits based on both volume and spam detection. If a user sends too many\nemails too quickly or if a high percentage of their messages are flagged as spam, their\nability to send email can be temporarily restricted. This helps prevent abuse from\ncompromised accounts or inadvertent spam campaigns.\nWhen these limits are exceeded, Microsoft routes the messages through a high-risk\ndelivery pool to protect its IP reputation and notifies administrators through built-in alert\npolicies.\nThe recommended state is:\n• External: Restrict sending to external recipients (per hour) -\n500\n• Internal: Restrict sending to internal recipients (per hour) -\n1000\n• Daily: Maximum recipient limit per day - 1000\n• Action: Over limit action - Restrict the user from sending mail",
@@ -421,6 +452,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure emergency access account activity is monitored (Manual)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "Organizations should monitor sign-in and audit log activity from the emergency\naccounts and trigger notifications to other administrators. When you monitor the activity\nfor emergency access accounts, you can verify these accounts are only used for testing\nor actual emergencies. You can use Azure Monitor, Microsoft Sentinel, Defender for\nCloud Apps or other tools to monitor the sign-in logs and trigger email and SMS alerts to\nyour administrators whenever emergency access accounts sign in.\nThis recommendation uses Defender for Cloud Apps Policies to alert on emergency\naccess account activity.\nThe recommended state is to monitor Activity type Log on on break-glass or\nemergency access accounts.",
@@ -435,6 +467,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Priority account protection is enabled and configured (Automated)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "Identify priority accounts to utilize Microsoft 365's advanced custom security features.\nThis is an essential tool to bolster protection for users who are frequently targeted due\nto their critical positions, such as executives, leaders, managers, or others who have\naccess to sensitive, confidential, financial, or high-priority information.\nOnce these accounts are identified, several services and features can be enabled,\nincluding threat policies, enhanced sign-in protection through conditional access\npolicies, and alert policies, enabling faster response times for incident response teams.",
@@ -448,6 +481,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Priority accounts have 'Strict protection' presets applied (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Preset security policies have been established by Microsoft, utilizing observations and\nexperiences within datacenters to strike a balance between the exclusion of malicious\ncontent from users and limiting unwarranted disruptions. These policies can apply to all,\nor select users and encompass recommendations for addressing spam, malware, and\nphishing threats. The policy parameters are pre-determined and non-adjustable.\nStrict protection has the most aggressive protection of the 3 presets.\n• EOP: Anti-spam, Anti-malware and Anti-phishing\n• Defender: Spoof protection, Impersonation protection and Advanced phishing\n• Defender: Safe Links and Safe Attachments\nNOTE: The preset security polices cannot target Priority account TAGS currently,\ngroups should be used instead.",
@@ -462,6 +496,7 @@
     {
       "Number": "2.4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Microsoft Defender for Cloud Apps is enabled and configured (Manual)",
       "Profile Applicability": "• E5 Level 2",
       "Description": "Microsoft Defender for Cloud Apps is a Cloud Access Security Broker (CASB). It\nprovides visibility into suspicious activity in Microsoft 365, enabling investigation into\npotential security issues and facilitating the implementation of remediation measures if\nnecessary.\nSome risk detection methods provided by Entra Identity Protection also require\nMicrosoft Defender for Cloud Apps:\n• Suspicious manipulation of inbox rules\n• Suspicious inbox forwarding\n• New country detection\n• Impossible travel detection\n• Activity from anonymous IP addresses\n• Mass access to sensitive files",
@@ -475,6 +510,7 @@
     {
       "Number": "2.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Zero-hour auto purge for Microsoft Teams is on (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Zero-hour auto purge (ZAP) is a protection feature that retroactively detects and\nneutralizes malware and high confidence phishing. When ZAP for Teams protection\nblocks a message, the message is blocked for everyone in the chat. The initial block\nhappens right after delivery, but ZAP occurs up to 48 hours after delivery.",
@@ -489,6 +525,7 @@
     {
       "Number": "2.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'AIR' remediation is enabled (Manual)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "Automated Investigation and Response (AIR) investigates alerts and correlates related\nsignals into investigations. When AIR identifies malicious email messages, it groups\nthem into clusters based on shared characteristics like common malicious file, URL, or\nsending attributes and produces remediation actions for each cluster.\nThis setting controls whether AIR-identified malicious message clusters are remediated\nautomatically, without requiring SecOps approval. Administrators can enable automatic\nremediation for one or more cluster types:\n• Similar files: Clusters sharing a similar malicious file\n• Similar URLs: Clusters sharing a similar malicious URL\n• Multiple similar attributes: Clusters grouped by multiple shared attributes such\nas sender IP address, sender domain, or message subject\nWhen enabled, the configured remediation action is applied immediately upon cluster\nidentification.\nThe recommended state is to automatically remediate message clusters.",
@@ -503,6 +540,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Microsoft 365 audit log search is Enabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "When audit log search is enabled in the Microsoft Purview compliance portal, user and\nadmin activity within the organization is recorded in the audit log and retained for 180\ndays by default. However, some organizations may prefer to use a third-party security\ninformation and event management (SIEM) application to access their auditing data. In\nthis scenario, a global admin can choose to turn off audit log search in Microsoft 365.",
@@ -516,6 +554,7 @@
     {
       "Number": "3.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DLP policies are enabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Data Loss Prevention (DLP) policies allow Exchange Online and SharePoint Online\ncontent to be scanned for specific types of data like social security numbers, credit card\nnumbers, or passwords.",
@@ -529,6 +568,7 @@
     {
       "Number": "3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DLP policies are enabled for Microsoft Teams (Automated)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "The default Teams Data Loss Prevention (DLP) policy rule in Microsoft 365 is a\npreconfigured rule that is automatically applied to all Teams conversations and\nchannels. The default rule helps prevent accidental sharing of sensitive information by\ndetecting and blocking certain types of content that are deemed sensitive or\ninappropriate by the organization.\nBy default, the rule includes a check for the sensitive info type Credit Card Number\nwhich is pre-defined by Microsoft.",
@@ -543,6 +583,7 @@
     {
       "Number": "3.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DLP policies are published for Copilot users (Automated)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "Microsoft Purview Data Loss Prevention (DLP) policies can be scoped to Microsoft 365\nCopilot and Copilot Chat interactions. When active, these policies can restrict Copilot\nfrom processing or surfacing content that matches configured sensitive information\ntypes. Organizations must define the sensitive data categories relevant to their\nenvironment and configure at least one DLP policy that covers Copilot interactions in\nenforcement mode.\nThe recommended state is to configure at least one DLP policy that includes\nMicrosoft 365 Copilot and Copilot Chat - All accounts as a location\nwith rules specific to the organization's needs.",
@@ -557,6 +598,7 @@
     {
       "Number": "3.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Information Protection sensitivity label policies are published (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Sensitivity labels enable organizations to classify and label content across Microsoft 365\nbased on its sensitivity and business impact. These labels can be applied manually by\nusers or automatically based on the content. When applied, labels can automatically\nencrypt content, provide \"Confidential\" watermarks, restrict access, and offer various\ndata protection features.\nLabels can be scoped to data assets and containers:\n• Files & other data assets in Microsoft 365, Fabric, Azure, AWS and other\nplatforms\n• Email messages sent from all versions of Outlook\n• Meeting calendar events and schedules in Outlook and Teams\n• Teams, Microsoft 365 Groups and SharePoint sites",
@@ -571,6 +613,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure devices without a compliance policy are marked 'not compliant' (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Compliance policies are sets of rules and conditions that are used to evaluate the\nconfiguration of managed devices. These policies can help secure organizational data\nand resources from devices that don't meet those configuration requirements. Managed\ndevices must satisfy the conditions you set in your policies to be considered compliant\nby Intune. When combined with conditional access, this allows more control over how\nnon-compliant devices are treated.\nThe recommended state is Mark devices with no compliance policy\nassigned as as Not compliant",
@@ -585,6 +628,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure device enrollment for personally owned devices is blocked by default (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Device enrollment restrictions let you restrict devices from enrolling in Intune based on\ncertain device attributes such as device limit, device platform, OS Version, manufacturer\nor device ownership (Personally owned devices).\nThe recommended state is to Block personally owned devices from enrollment.",
@@ -599,6 +643,7 @@
     {
       "Number": "5.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Per-user MFA' is disabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Legacy per-user Multi-Factor Authentication (MFA) can be configured to require\nindividual users to provide multiple authentication factors, such as passwords and\nadditional verification codes, to access their accounts. It was introduced in earlier\nversions of Office 365, prior to the more comprehensive implementation of Conditional\nAccess (CA).",
@@ -613,6 +658,7 @@
     {
       "Number": "5.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure users cannot register applications (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting controls whether standard users can register applications in the Microsoft\nEntra ID directory. When enabled, any user can create app registrations, which function\nas identity objects for applications.",
@@ -627,6 +673,7 @@
     {
       "Number": "5.1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Restrict non-admin users from creating tenants' is set to 'Yes' (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Non-privileged users can create tenants in the Microsoft Entra ID and Microsoft Entra\nadministration portal under \"Manage tenant\". The creation of a tenant is recorded in the\nAudit log as category \"DirectoryManagement\" and activity \"Create Company\". By\ndefault, the user who creates a Microsoft Entra tenant is automatically assigned the\nGlobal Administrator role. The newly created tenant doesn't inherit any settings or\nconfigurations.",
@@ -641,6 +688,7 @@
     {
       "Number": "5.1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to the Entra admin center is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting restricts non-administrators from loading a set of frequently visited pages in\nthe Microsoft Entra admin center and Azure portal, including home, tenant overview,\nand the users list.\nWhat does it not do?\n• It does not block programmatic access to Microsoft Entra data via PowerShell,\nMicrosoft Graph API, or other tools like Visual Studio.\n• It does not apply to users with an administrative role, including custom roles.\n• It does not prevent all access to the admin center. Many areas are still reachable\nthrough alternate paths.",
@@ -655,6 +703,7 @@
     {
       "Number": "5.1.2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the option to remain signed in is hidden (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "The option for the user to Stay signed in, or the Keep me signed in option, will\nprompt a user after a successful login. When the user selects this option, a persistent\nrefresh token is created. The refresh token lasts for 90 days by default and does not\nprompt for sign-in or multifactor.",
@@ -669,6 +718,7 @@
     {
       "Number": "5.1.2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'LinkedIn account connections' is disabled (Manual)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "LinkedIn account connections allow users to connect their Microsoft work or school\naccount with LinkedIn. After a user connects their accounts, information and highlights\nfrom LinkedIn are available in some Microsoft apps and services.",
@@ -683,6 +733,7 @@
     {
       "Number": "5.1.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure self-service sign-up for email-based subscriptions is disabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Self-service sign-up allows users to sign up for free Microsoft cloud services using their\norganizational email address, without action from an administrator. When a user signs\nup, Microsoft validates the email domain and assigns the user a free self-service\nsubscription for that service. Examples include Microsoft Fabric (Free), Power Apps,\nPower Automate, and Microsoft Copilot Studio.\nThe AllowedToSignUpEmailBasedSubscriptions property of the Microsoft Entra\nauthorization policy controls this capability for the entire tenant. When it's set to False,\nno user can perform self-service sign-up.\nThe recommended state is AllowedToSignUpEmailBasedSubscriptions set to\nFalse.",
@@ -697,6 +748,7 @@
     {
       "Number": "5.1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure users cannot create security groups (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting allows users in the organization to create new security groups and add\nmembers to these groups in the Azure portal, API, or PowerShell. These new groups\nalso show up in the Access Panel for all other users. If the policy setting on the group\nallows it, other users can create requests to join these groups.\nThe recommended state is Users can create security groups in Azure\nportals, API or PowerShell set to No.",
@@ -711,6 +763,7 @@
     {
       "Number": "5.1.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Restrict user ability to access groups features in My Groups' is set to 'Yes' (Manual)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "This setting restricts standard users from accessing the My Groups web interface in the\nMy Account portal (https://myaccount.microsoft.com/groups). When set to\nYes, this web interface access is removed for standard users.\nThe recommended state is Yes.",
@@ -725,6 +778,7 @@
     {
       "Number": "5.1.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Owners can manage group membership requests in My Groups' is set to 'No' (Manual)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Microsoft Entra ID provides self-service group management features that enable users\nto create and manage their own security groups or Microsoft 365 groups. The owner of\nthe group can approve or deny membership requests and delegate control of group\nmembership. Self-service group management features aren't available for mail-enabled\nsecurity groups or distribution lists.\nThe recommended state is No.",
@@ -739,6 +793,7 @@
     {
       "Number": "5.1.3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Users can create Microsoft 365 groups in Azure portals, API or PowerShell' is set to 'No' (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "All users within a Microsoft Entra organization are permitted to create new Microsoft 365\ngroups and add members to those groups through the Azure portal, API, or PowerShell.\nNewly created groups also appear in the Access Panel for all other users. When the\napplicable group policy settings allow it, users can submit requests to join these groups.\nThe recommended state is No.",
@@ -753,6 +808,7 @@
     {
       "Number": "5.1.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the ability to join devices to Entra is restricted (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "This setting enables you to select the users who can register their devices as Microsoft\nEntra joined devices.\nThe recommended state is Selected or None.\nNote: This setting is applicable only to Microsoft Entra join on Windows 10 or newer.\nThis setting doesn't apply to Microsoft Entra hybrid joined devices, Microsoft Entra\njoined VMs in Azure, or Microsoft Entra joined devices that use Windows Autopilot self-\ndeployment mode because these methods work in a userless context.",
@@ -767,6 +823,7 @@
     {
       "Number": "5.1.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the maximum number of devices per user is limited (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting defines the maximum number of Microsoft Entra joined or registered\ndevices that a user can have in Microsoft Entra ID. Once this limit is reached, no\nadditional devices can be added until existing ones are removed. Values above 100 are\nautomatically capped at 100.\nThe recommended state is 10 or less.",
@@ -781,6 +838,7 @@
     {
       "Number": "5.1.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the GA role is not added as a local administrator during Entra join (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting controls whether the Global Administrator role is automatically added to the\nlocal administrators group on a device during the Microsoft Entra join process.\nThe recommended state is No.",
@@ -795,6 +853,7 @@
     {
       "Number": "5.1.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure local administrator assignment is limited during Entra join (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting determines if the Microsoft Entra user registering their device as Microsoft\nEntra join will be added to the local administrators group. This setting applies only once\nduring the actual registration of the device as Microsoft Entra join.\nThe recommended state is Selected or None.",
@@ -809,6 +868,7 @@
     {
       "Number": "5.1.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Local Administrator Password Solution is enabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Local Administrator Password Solution (LAPS) is the management of local account\npasswords on Windows devices. LAPS provides a solution to securely manage and\nretrieve the built-in local admin password. With cloud version of LAPS, customers can\nenable storing and rotation of local admin passwords for both Microsoft Entra and\nMicrosoft Entra hybrid join devices\nThe recommended state is Yes.",
@@ -823,6 +883,7 @@
     {
       "Number": "5.1.4.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure users are restricted from recovering BitLocker keys (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "This setting determines if users can self-service recover their BitLocker key(s). 'Yes'\nrestricts non-admin users from being able to see the BitLocker key(s) for their owned\ndevices if there are any. 'No' allows all users to recover their BitLocker key(s).\nThe recommended state is Yes.",
@@ -837,6 +898,7 @@
     {
       "Number": "5.1.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure user consent to apps accessing company data on their behalf is not allowed (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Control when end users and group owners are allowed to grant consent to applications\nand agent identities, and when they will be required to request administrator review and\napproval. Allowing users to grant apps and agent identities access to data helps them\nacquire useful applications and be productive but can represent a risk in some\nsituations if it's not monitored and controlled carefully.",
@@ -851,6 +913,7 @@
     {
       "Number": "5.1.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the admin consent workflow is enabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "The admin consent workflow gives admins a secure way to grant access to applications\nthat require admin approval. When a user tries to access an application but is unable to\nprovide consent, they can send a request for admin approval. The request is sent via\nemail to admins who have been designated as reviewers. A reviewer takes action on\nthe request, and the user is notified of the action.",
@@ -865,6 +928,7 @@
     {
       "Number": "5.1.5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure password addition is blocked for applications (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "In Microsoft Entra ID, applications and service principals can authenticate using either\ncertificate credentials or password credentials (also referred to as client secrets). This\nsetting enforces a tenant-wide restriction that prevents new password credentials from\nbeing added to any application registration or service principal. The policy is\nimplemented through the default app management policy and applies to all applications\nunless scoped exceptions are configured.\nThe setting does not revoke or invalidate existing password credentials; credentials\ncreated before the policy was enabled remain valid until they expire or are explicitly\nremoved.\nThe recommended state is Block password addition set to On.",
@@ -879,6 +943,7 @@
     {
       "Number": "5.1.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure password lifetime for applications does not exceed 180 days (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "In Microsoft Entra ID, applications and service principals can authenticate using\npassword credentials (also referred to as client secrets). This setting enforces a tenant-\nwide maximum lifetime for new password credentials added to any application\nregistration or service principal. When enabled, any client secret created must have an\nexpiration date that falls within the configured maximum, which for this recommendation\nis 180 days or less. The policy is implemented through the default app management\npolicy and applies to all applications unless scoped exceptions are configured.\nThe setting does not retroactively shorten or invalidate existing password credentials;\nsecrets created before the policy was enabled remain valid until they expire or are\nexplicitly removed.\nThe recommended state is Restrict max password lifetime set to On: 180\ndays or less.",
@@ -893,6 +958,7 @@
     {
       "Number": "5.1.5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure new application passwords are system-generated (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "In Microsoft Entra ID, applications and service principals can authenticate using\npassword credentials (also referred to as client secrets). By default, when adding a new\npassword credential, the caller may supply a custom password value or allow the\nsystem to generate one. This setting enforces a tenant-wide restriction that blocks the\nuse of custom password values, requiring all new password credentials to be system-\ngenerated. The policy is implemented through the default app management policy and\napplies to all applications unless scoped exceptions are configured.\nThe setting does not affect existing password credentials; credentials created before the\npolicy was enabled remain valid until they expire or are explicitly removed.\nThe recommended state is Block custom passwords set to On.",
@@ -907,6 +973,7 @@
     {
       "Number": "5.1.5.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure maximum certificate lifetime for applications does not exceed 180 days (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "In Microsoft Entra ID, applications and service principals can authenticate using\ncertificate credentials. This setting enforces a tenant-wide maximum lifetime for new\ncertificate credentials added to any application registration or service principal. When\nenabled, any certificate uploaded must have a validity period that falls within the\nconfigured maximum, which for this recommendation is 180 days or less. The policy is\nimplemented through the default app management policy and applies to all applications\nunless scoped exceptions are configured.\nThe setting does not retroactively shorten or invalidate existing certificate credentials;\ncertificates uploaded before the policy was enabled remain valid until they expire or are\nexplicitly removed.\nThe recommended state is Restrict maximum certificate lifetime set to On:\n180 days or less.",
@@ -921,6 +988,7 @@
     {
       "Number": "5.1.5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure workload identities are not permanently assigned privileged roles (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Workload identities, such as the service principals of applications, managed identities,\nand agent identities, can be assigned Microsoft Entra roles directly or through\nmembership in a role-assignable group. When the workload signs in with its own\ncredentials, it receives the permissions of the role.\nMicrosoft Entra ID labels a role as privileged, through the isPrivileged property of\nthe role definition, when it can be used to manage directory resources, modify\ncredentials or authentication and authorization policies, or access restricted data.\nService administrator roles such as Exchange Administrator don't carry the label and\naren't covered by this recommendation.\nThe recommended state is that no workload identity holds a permanent active\nassignment to a privileged role, and no workload identity is a member of a group\nassigned a privileged role. A direct assignment with an end time, made through\nPrivileged Identity Management (PIM), is permitted for workloads that require a\nprivileged role.",
@@ -935,6 +1003,7 @@
     {
       "Number": "5.1.5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Microsoft-owned service principals don't have credentials configured (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Every application in a Microsoft Entra tenant is represented by a service principal.\nMicrosoft-owned service principals, such as Office 365 Exchange Online, Office 365\nSharePoint Online, and Microsoft Graph, are those whose\nappOwnerOrganizationId is the Microsoft Services tenant ID, f8cdef31-a31e-\n4b4a-93e4-5f571e91255a.\nA tenant administrator can add credentials to these service principals.\nThe recommended state is that no Microsoft-owned service principal has any\npasswordCredentials or keyCredentials, with one exception. The Office 365\nSharePoint Online service principal (00000003-0000-0ff1-ce00-000000000000)\nmay have the Security Token Service (STS) signing certificate of each SharePoint\nServer farm in an active hybrid configuration.",
@@ -949,6 +1018,7 @@
     {
       "Number": "5.1.5.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure user assignment is required for Microsoft administrative and developer applications (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Each application that users sign in to through Microsoft Entra ID is represented in the\ntenant by a service principal, shown in the Microsoft Entra admin center as an\nenterprise application. The appRoleAssignmentRequired property of an enterprise\napplication controls who can obtain tokens for it. When it is set to False, which is the\ndefault, every user in the tenant can sign in to the application. When it is set to True,\nonly users and groups assigned to the application can sign in.\nThis recommendation applies to the Microsoft first-party administrative and developer\napplications listed in the Additional Information section. Most first-party applications\ndon't have a service principal in the tenant, and without one the property can't be set.\nThe recommended state is that a service principal exists for each application in scope\nand appRoleAssignmentRequired is set to True. Disabling sign-in for an\napplication is also compliant.",
@@ -963,6 +1033,7 @@
     {
       "Number": "5.1.6.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that collaboration invitations are sent to allowed domains only (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "B2B collaboration is a feature within Microsoft Entra External ID that allows for guest\ninvitations to an organization.\nEnsure users can only send invitations to specified domains.\nNote: This list works independently from OneDrive for Business and SharePoint Online\nallow/block lists. To restrict individual file sharing in SharePoint Online, set up an allow\nor blocklist for OneDrive for Business and SharePoint Online. For instance, in\nSharePoint or OneDrive users can still share with external users from prohibited\ndomains by using Anyone links if they haven't been disabled.",
@@ -977,6 +1048,7 @@
     {
       "Number": "5.1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that guest user access is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Microsoft Entra ID, part of Microsoft Entra, allows you to restrict what external guest\nusers can see in their organization in Microsoft Entra ID. Guest users are set to a limited\npermission level by default in Microsoft Entra ID, while the default for member users is\nthe full set of user permissions.\nThese directory level permissions are enforced across Microsoft Entra services\nincluding Microsoft Graph, PowerShell v2, the Azure portal, and My Apps portal.\nMicrosoft 365 services leveraging Microsoft 365 groups for collaboration scenarios are\nalso affected, specifically Outlook, Microsoft Teams, and SharePoint. They do not\noverride the SharePoint or Microsoft Teams guest settings.\nThe recommended state is at least Guest users have limited access to\nproperties and memberships of directory objects or more restrictive.",
@@ -991,6 +1063,7 @@
     {
       "Number": "5.1.6.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure guest user invitations are limited (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "By default, all users in the organization, including B2B collaboration guest users, can\ninvite external users to B2B collaboration. The ability to send invitations can be limited\nby turning it on or off for everyone, or by restricting invitations to certain roles.\nThe recommended state is Only users assigned to specific admin roles\ncan invite guest users or No one in the organization can invite\nguest users including admins (most restrictive).",
@@ -1005,6 +1078,7 @@
     {
       "Number": "5.1.6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default cross-tenant access settings block outbound B2B direct connect (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Cross-tenant access settings in Microsoft Entra External ID control how users\ncollaborate with other Microsoft Entra organizations. B2B direct connect lets users join\nMicrosoft Teams shared channels in another organization with their home account,\nwithout a guest account. Outbound settings control whether the organization's users can\ndo this.\nThe recommended state is to block outbound B2B direct connect for all users and all\nexternal applications in the default settings. Organizational settings, which allow specific\npartner organizations, aren't evaluated.",
@@ -1019,6 +1093,7 @@
     {
       "Number": "5.1.6.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure default cross-tenant access settings limit outbound B2B collaboration (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Cross-tenant access settings in Microsoft Entra External ID control how users\ncollaborate with other Microsoft Entra organizations. B2B collaboration lets users be\ninvited to an external organization as guests and sign in to its applications. Outbound\nsettings control whether the organization's users can do this. Microsoft Rights\nManagement Services is the application users sign in to when they open email or\ndocuments that another organization encrypted with Microsoft Purview.\nThe recommended state is to limit outbound B2B collaboration in the default settings in\none of the following ways:\n• Block access for all users and all external applications.\n• Allow access only to the Microsoft Rights Management Services application, and\nblock all other external applications.",
@@ -1033,6 +1108,7 @@
     {
       "Number": "5.1.8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that password hash sync is enabled for hybrid deployments (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Password Hash Synchronization is one of the sign-in methods used to enable hybrid\nidentity authentication. With this method, Microsoft Entra Connect synchronizes a\ncryptographically derived representation of a user’s on-premises Active Directory\npassword to Microsoft Entra ID.\nThe original NT password hash (MD4) is never transmitted to Entra ID. Instead, Entra\nConnect computes a SHA-256 hash of the original MD4 hash and synchronizes that\nvalue. Because only this secondary hash is stored in the cloud, the credential material\nin Entra ID cannot be reused for on-premises pass-the-hash attacks, even if\ncompromised.\nNote: The audit and remediation procedures described in this recommendation are\napplicable only to Microsoft 365 tenants operating in a hybrid identity configuration\nusing Microsoft Entra Connect. They do not apply to federated or cloud-only\ndeployments.",
@@ -1047,6 +1123,7 @@
     {
       "Number": "5.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'MFA Strength' is required for all users (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Enable multifactor authentication for all users in the Microsoft 365 tenant. Users will be\nprompted to authenticate with a second factor upon logging in to Microsoft 365 services.\nThe second factor is most commonly a text message to a registered mobile phone\nnumber where they type in an authorization code, or with a mobile application like\nMicrosoft Authenticator.\nNote: Since 2024, Microsoft has been rolling out mandatory multifactor authentication.",
@@ -1061,6 +1138,7 @@
     {
       "Number": "5.2.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Phishing-resistant MFA strength' is required for all users (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Authentication strength is a Conditional Access control that specifies which\ncombinations of authentication methods can be used to access a resource. Microsoft\nprovides three built-in authentication strengths: Multifactor authentication,\nPasswordless MFA, and Phishing-resistant MFA. The Phishing-resistant\nMFA strength allows only the following methods:\n• Passkey (FIDO2)\n• Windows Hello for Business or platform credential\n• Certificate-based authentication (multifactor)\nThis recommendation requires a Conditional Access policy that applies the Phishing-\nresistant MFA strength to all users and all resources. Without it, users can satisfy\nmultifactor authentication with methods such as text message, voice call, software\nOATH tokens, or Microsoft Authenticator push notifications.",
@@ -1075,6 +1153,7 @@
     {
       "Number": "5.2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure legacy authentication is blocked (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Entra ID supports the most widely used authentication and authorization protocols\nincluding legacy authentication. This authentication pattern includes basic\nauthentication, a widely used industry-standard method for collecting username and\npassword information.\nThe following messaging protocols support legacy authentication:\n• Authenticated SMTP - Used to send authenticated email messages.\n• Autodiscover - Used by Outlook and EAS clients to find and connect to mailboxes\nin Exchange Online.\n• Exchange ActiveSync (EAS) - Used to connect to mailboxes in Exchange Online.\n• Exchange Online PowerShell - Used to connect to Exchange Online with remote\nPowerShell. If you block Basic authentication for Exchange Online PowerShell,\nyou need to use the Exchange Online PowerShell Module to connect. For\ninstructions, see Connect to Exchange Online PowerShell using multifactor\nauthentication.\n• Exchange Web Services (EWS) - A programming interface that's used by\nOutlook, Outlook for Mac, and third-party apps.\n• IMAP4 - Used by IMAP email clients.\n• MAPI over HTTP (MAPI/HTTP) - Primary mailbox access protocol used by\nOutlook 2010 SP2 and later.\n• Offline Address Book (OAB) - A copy of address list collections that are\ndownloaded and used by Outlook.\n• Outlook Anywhere (RPC over HTTP) - Legacy mailbox access protocol\nsupported by all current Outlook versions.\n• POP3 - Used by POP email clients.\n• Reporting Web Services - Used to retrieve report data in Exchange Online.\n• Universal Outlook - Used by the Mail and Calendar app for Windows 10.\n• Other clients - Other protocols identified as utilizing legacy authentication.",
@@ -1089,6 +1168,7 @@
     {
       "Number": "5.2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Sign-in frequency is enabled and browser sessions are not persistent for Administrative users (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Sign-in frequency is a Conditional Access session control that sets the maximum\ntime since a user's last full authentication before Microsoft Entra ID requires the user to\nsign in again. Persistent browser session is a session control that determines\nwhether a user's browser session survives the browser being closed.\nThis recommendation requires a Conditional Access policy that sets Sign-in\nfrequency to 4 hours or less and Persistent browser session to Never\npersistent for every user who holds a Microsoft Entra role, whether the role is built-in\nor custom. Conditional Access can target built-in roles assigned at the tenant scope\ndirectly. It does not enforce policies for custom roles, or for roles assigned at an\nadministrative unit or object scope, so users who hold those roles must be included in\nthe policy through a group.\nNote: These session controls can be added to the policy created for Ensure 'Phishing-\nresistant MFA strength' is required for Administrators if that policy has no resource\nexclusions and the combined policy meets the audit criteria of both recommendations.\nOtherwise, create a separate policy.",
@@ -1103,6 +1183,7 @@
     {
       "Number": "5.2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Phishing-resistant MFA strength' is required for Administrators (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Authentication strength is a Conditional Access control that specifies which\ncombinations of authentication methods can be used to access a resource. The built-in\nPhishing-resistant MFA strength allows only the following methods:\n• Passkey (FIDO2)\n• Windows Hello for Business or platform credential\n• Certificate-based authentication (multifactor)\nThis recommendation requires a Conditional Access policy that applies the Phishing-\nresistant MFA strength to every user who holds a Microsoft Entra role, whether the\nrole is built-in or custom.\nConditional Access can target built-in roles assigned at the tenant scope directly. It does\nnot enforce policies for custom roles or for roles assigned at an administrative unit\nscope. Users who hold those roles must be included in the policy through a group.",
@@ -1117,6 +1198,7 @@
     {
       "Number": "5.2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Require risk remediation' is enforced for high risk users (Automated)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "Microsoft Entra ID Protection user risk policies detect the probability that a user account\nhas been compromised.\nNote: While Identity Protection also provides two risk policies with limited conditions,\nMicrosoft highly recommends setting up risk-based policies in Conditional Access as\nopposed to the \"legacy method\" for the following benefits:\n• Enhanced diagnostic data\n• Report-only mode integration\n• Graph API support\n• Use more Conditional Access attributes like sign-in frequency in the policy",
@@ -1131,6 +1213,7 @@
     {
       "Number": "5.2.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Identity Protection sign-in risk policies (Automated)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "Microsoft Entra ID Protection sign-in risk detects risks in real-time and offline. A risky\nsign-in is an indicator for a sign-in attempt that might not have been performed by the\nlegitimate owner of a user account.\nNote: While Identity Protection also provides two risk policies with limited conditions,\nMicrosoft highly recommends setting up risk-based policies in Conditional Access as\nopposed to the \"legacy method\" for the following benefits:\n• Enhanced diagnostic data\n• Report-only mode integration\n• Graph API support\n• Use more Conditional Access attributes like sign-in frequency in the policy",
@@ -1145,6 +1228,7 @@
     {
       "Number": "5.2.2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'sign-in risk' is blocked for medium and high risk (Automated)",
       "Profile Applicability": "• E5 Level 2",
       "Description": "Microsoft Entra ID Protection sign-in risk detects risks in real-time and offline. A risky\nsign-in is an indicator for a sign-in attempt that might not have been performed by the\nlegitimate owner of a user account.\nNote: While Identity Protection also provides two risk policies with limited conditions,\nMicrosoft highly recommends setting up risk-based policies in Conditional Access as\nopposed to the \"legacy method\" for the following benefits:\n• Enhanced diagnostic data\n• Report-only mode integration\n• Graph API support\n• Use more Conditional Access attributes like sign-in frequency in the policy",
@@ -1159,6 +1243,7 @@
     {
       "Number": "5.2.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a managed device is required for authentication (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Conditional Access (CA) can be configured to enforce access based on the device's\ncompliance status or whether it is Entra hybrid joined. Collectively this allows CA to\nclassify devices as managed or unmanaged, providing more granular control over\nauthentication policies.\nWhen using Require device to be marked as compliant, the device must\npass checks configured in compliance policies defined within Microsoft Intune. Before\nthese checks can be applied, the device must first be enrolled in Intune MDM.\nBy selecting Require Microsoft Entra hybrid joined device this means the\ndevice must first be synchronized from an on-premises Active Directory to qualify for\nauthentication. When configured to the recommended state below only one condition\nneeds to be met for the user to authenticate from the device. This functions as an \"OR\"\noperator.\nThe recommended state for authentication is:\n• Require device to be marked as compliant\n• Require Microsoft Entra hybrid joined device (optional for hybrid\nenvironments)\n• Require one of the selected controls",
@@ -1173,6 +1258,7 @@
     {
       "Number": "5.2.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a managed device is required to register security information (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Conditional Access (CA) can be configured to enforce access based on the device's\ncompliance status or whether it is Entra hybrid joined. Collectively, this allows CA to\nclassify devices as managed or unmanaged, providing more granular control over\nwhether a user can register security information from a device.\nWhen using Require device to be marked as compliant, the device must\npass checks configured in compliance policies defined within Microsoft Intune. Before\nthese checks can be applied, the device must first be enrolled in Intune MDM.\nBy selecting Require Microsoft Entra hybrid joined device this means the\ndevice must first be synchronized from an on-premises Active Directory to qualify. When\nconfigured to the recommended state below only one condition needs to be met for the\nuser to authenticate from the device. This functions as an \"OR\" operator.\nThe recommended state for registering security information is:\n• Require device to be marked as compliant\n• Require Microsoft Entra hybrid joined device (optional for hybrid\nenvironments)\n• Require one of the selected controls",
@@ -1187,6 +1273,7 @@
     {
       "Number": "5.2.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sign-in frequency for Intune Enrollment is set to 'Every time' (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Sign-in frequency defines the time period before a user is asked to sign in again when\nattempting to access a resource. The Microsoft Entra ID default configuration for user\nsign-in frequency is a rolling window of 90 days.\nThe recommended state is a Sign-in frequency of Every time for Microsoft\nIntune Enrollment\nNote: Microsoft accounts for a five-minute clock skew when 'every time' is selected in a\nconditional access policy, ensuring that users are not prompted more frequently than\nonce every five minutes.",
@@ -1201,6 +1288,7 @@
     {
       "Number": "5.2.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the device code sign-in flow is blocked (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "The Microsoft identity platform supports the device authorization grant, which allows\nusers to sign in to input-constrained devices such as a smart TV, IoT device, or a\nprinter. To enable this flow, the device has the user visit a webpage in a browser on\nanother device to sign in. Once the user signs in, the device is able to get access\ntokens and refresh tokens as needed.\nThe recommended state is to Block access for Device code flow in Conditional\nAccess.",
@@ -1215,6 +1303,7 @@
     {
       "Number": "5.2.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that periodic reauthentication is required for all users (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Sign-in frequency defines the time period before a user is asked to sign in again when\nattempting to access a resource. The Microsoft Entra ID default configuration for user\nsign-in frequency is a rolling window of 90 days.\nThe recommended state for all users is to enforce periodic reauthentication for\n7 days or less.",
@@ -1229,6 +1318,7 @@
     {
       "Number": "5.2.2.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure trusted 'named locations' are defined (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Microsoft Entra ID Conditional Access allows an organization to configure Named\nlocations and configure whether those locations are trusted or untrusted. These settings\nprovide organizations the means to specify Geographical locations for use in conditional\naccess policies, or define actual IP addresses and IP ranges and whether or not those\nIP addresses and/or ranges are trusted by the organization.\nThe recommended state is to define at least one trusted, IP range named location.",
@@ -1243,6 +1333,7 @@
     {
       "Number": "5.2.2.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure exclusionary geographic access controls are utilized (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Conditional Access Policies can be used to block access from geographic locations that\nare deemed out-of-scope for your organization or application. The scope and variables\nfor this policy should be carefully examined and defined.\nThe recommended state is to configure at least one policy to block access from\nuntrusted locations.",
@@ -1257,6 +1348,7 @@
     {
       "Number": "5.2.2.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Token Protection is enforced for session tokens (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Token Protection is a Conditional Access session control that attempts to reduce token\nreplay attacks by ensuring only device bound sign-in session tokens, like Primary\nRefresh Tokens (PRTs), are accepted by Microsoft Entra ID when applications request\naccess to protected resources.\nWhen a user registers a supported device with Microsoft Entra, a PRT is issued and\ncryptographically bound to that device. This binding ensures that even if a threat actor\nsteals the token, it can't be used from another device. With Token Protection enforced,\nMicrosoft Entra validates that only these bound sign-in session tokens are used by\nsupported applications.\nThe recommended state is to enforce Token Protection for Office 365 Exchange\nOnline, Office 365 SharePoint Online and Microsoft Teams Services.",
@@ -1271,6 +1363,7 @@
     {
       "Number": "5.2.2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure authentication transfer is blocked (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Authentication transfer is a flow that lets users seamlessly transfer authenticated state\nfrom one device to another. For example, users might see a QR code in the desktop\nversion of Outlook that, when scanned on their mobile device, transfers their\nauthenticated state to the mobile device.\nThe recommended state is to block Authentication transfer.",
@@ -1285,6 +1378,7 @@
     {
       "Number": "5.2.2.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that periodic reauthentication is required for guest users (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Sign-in frequency defines the time period before a user is asked to sign in again when\nattempting to access a resource. The Microsoft Entra ID default configuration for user\nsign-in frequency is a rolling window of 90 days. Guest users, such as B2B collaboration\nusers invited from partner organizations, are subject to the same default unless a\nConditional Access policy sets a shorter interval.\nThe recommended state is a Conditional Access policy that applies to guest users and\nenforces Periodic reauthentication of 24 hours or less. This is a shorter\ninterval than the one required for all users by Ensure that periodic reauthentication is\nrequired for all users.",
@@ -1299,6 +1393,7 @@
     {
       "Number": "5.2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Microsoft Authenticator is configured to protect against MFA fatigue (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Microsoft provides supporting settings to enhance the configuration of the Microsoft\nAuthenticator application. These settings provide users with additional information and\ncontext when they receive MFA passwordless and push requests, including the\ngeographic location of the request, the requesting application, and a requirement for\nnumber matching.\nThe recommended state is Enabled for the following:\n• Show application name in push and passwordless notifications\n• Show geographic location in push and passwordless\nnotifications\nNote: On February 27, 2023 Microsoft started enforcing number matching tenant-wide\nfor all users using Microsoft Authenticator.",
@@ -1313,6 +1408,7 @@
     {
       "Number": "5.2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure custom banned passwords lists are used (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "With Entra Password Protection, default global banned password lists are automatically\napplied to all users in an Entra ID tenant. To support business and security needs,\ncustom banned password lists can be defined. When users change or reset their\npasswords, these banned password lists are checked to enforce the use of strong\npasswords.\nA custom banned password list should include some of the following examples:\n• Brand names\n• Product names\n• Locations, such as company headquarters\n• Company-specific internal terms\n• Abbreviations that have specific company meaning",
@@ -1327,6 +1423,7 @@
     {
       "Number": "5.2.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure password protection is enabled for on-prem Active Directory (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Microsoft Entra Password Protection provides a global and custom banned password\nlist. A password change request fails if there's a match in these banned password list.\nTo protect on-premises Active Directory Domain Services (AD DS) environment, install\nand configure Entra Password Protection.\nNote: This recommendation applies to Hybrid deployments only and will have no impact\nunless working with on-premises Active Directory.",
@@ -1341,6 +1438,7 @@
     {
       "Number": "5.2.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all member users are 'MFA capable' (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Microsoft defines Multifactor authentication capable as being registered and enabled for\na strong authentication method. The method must also be allowed by the authentication\nmethods policy.\nEnsure all member users are MFA capable.",
@@ -1354,6 +1452,7 @@
     {
       "Number": "5.2.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure weak authentication methods are disabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Authentication methods support a wide variety of scenarios for signing in to Microsoft\n365 resources. Some of these methods are inherently more secure than others but\nrequire more investment in time to get users enrolled and operational.\nSMS and Voice Call rely on telephony carrier communication methods to deliver the\nauthenticating factor.\nThe recommended state is to Disable these methods:\n• SMS\n• Voice Call",
@@ -1368,6 +1467,7 @@
     {
       "Number": "5.2.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure system-preferred multifactor authentication is enabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "System-preferred multifactor authentication (MFA) prompts users to sign in by using the\nmost secure method they registered.\nThe user is prompted to sign-in with the most secure method according to the below\norder. The order of authentication methods is dynamic. It's updated by Microsoft as the\nsecurity landscape changes, and as better authentication methods emerge.\n1. Temporary Access Pass\n2. Passkey (FIDO2)\n3. Microsoft Authenticator notifications\n4. External authentication methods\n5. Time-based one-time password (TOTP)\n6. Telephony\n7. Certificate-based authentication\nThe recommended state is Enabled.",
@@ -1382,6 +1482,7 @@
     {
       "Number": "5.2.3.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the email OTP authentication method is disabled (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Authentication methods support a wide variety of scenarios for signing in to Microsoft\n365 resources. Some of these methods are inherently more secure than others but\nrequire more investment in time to get users enrolled and operational.\nThe email one-time passcode feature is a way to authenticate B2B collaboration users\nwhen they can't be authenticated through other means, such as Microsoft Entra ID,\nMicrosoft account (MSA), or social identity providers. When a B2B guest user tries to\nredeem your invitation or sign in to your shared resources, they can request a\ntemporary passcode, which is sent to their email address. Then they enter this\npasscode to continue signing in.\nThe recommended state is to Disable email OTP.",
@@ -1396,6 +1497,7 @@
     {
       "Number": "5.2.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Account 'Lockout threshold' is '10' or less (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "The account lockout threshold determines how many failed login attempts are permitted\nprior to placing the account in a locked-out state and initiating a variable lockout\nduration.\nThe recommended Lockout threshold is 10 or less.",
@@ -1410,6 +1512,7 @@
     {
       "Number": "5.2.3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Account 'Lockout duration in seconds' is at least 60 seconds (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "The account lockout duration value determines how long an account retains the status\nof lockout, and therefore how long before a user can continue to attempt to login after\npassing the lockout threshold.\nThe recommended state is Lockout duration in seconds is at least 60.",
@@ -1424,6 +1527,7 @@
     {
       "Number": "5.2.3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Microsoft Authenticator on companion applications is disabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Microsoft Entra ID includes a feature called Authenticator Lite, which embeds a subset\nof Microsoft Authenticator functionality into companion applications such as Outlook\nmobile. When enabled, users can satisfy MFA requirements using push notifications or\ntime-based one-time passcodes (TOTP) directly from the companion application without\ninstalling the standalone Microsoft Authenticator app.\nThe recommended state is Microsoft Authenticator on companion\napplications set to Disabled.",
@@ -1438,6 +1542,7 @@
     {
       "Number": "5.2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure self-service password reset is not enabled for all users (Manual)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Self-service password reset (SSPR) lets users reset their own Entra ID passwords after\nproving their identity with registered authentication methods.\nThe recommended state is None. Selected is also acceptable for organizations that\nneed SSPR for a limited set of users while they move to passwordless authentication.",
@@ -1452,6 +1557,7 @@
     {
       "Number": "5.2.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 2 methods are required for password reset when available (Manual)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Ensures that two forms of identification are provided before allowing a password reset\nwhen users have two SSPR methods available to them.\nOnly Microsoft Authenticator, software OATH tokens, hardware OATH tokens, Email\nOTP, SMS, and Voice call can be used for SSPR, and Microsoft Authenticator and\nOATH tokens count as a single method. Passwordless methods such as passkeys,\nWindows Hello for Business, certificate-based authentication, and Temporary Access\nPass can't be used for SSPR. With SMS and Voice call disabled (Ensure weak\nauthentication methods are disabled) and Email OTP disabled (Ensure the email OTP\nauthentication method is disabled), users have only one SSPR method available, and\ntwo can't be met.\nThe recommended state is:\n• If Email OTP, SMS, or Voice call is enabled: Number of methods\nrequired to reset set to 2.\n• If all three are disabled: Number of methods required to reset set to 1.",
@@ -1466,6 +1572,7 @@
     {
       "Number": "5.2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSPR registration and authentication re- confirmation are required (Manual)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "The Require users to register when signing in? setting controls whether\nusers are prompted to register their self-service password reset (SSPR) authentication\nmethods at their next sign-in. When set to Yes, users who have not yet registered are\nprompted to do so upon signing in.\nThe Number of days before users are asked to re-confirm their\nauthentication information setting designates the period of time before\nregistered users are prompted to re-confirm their existing authentication information is\nstill valid, up to a maximum of 730 days. If set to 0 days, registered users will never be\nprompted to re-confirm their authentication information.\nBoth settings apply only to users in scope for SSPR. If Self service password\nreset enabled is set to None, they have no effect and this recommendation is met.",
@@ -1480,6 +1587,7 @@
     {
       "Number": "5.2.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that users are notified on password resets (Manual)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting determines whether or not users receive an email to their primary and\nalternate email addresses notifying them when their own password has been reset via\nthe Self-Service Password Reset portal.\nThe recommended state is Notify users on password resets? is set to Yes.\nThis setting applies only to users in scope for SSPR. If Self service password\nreset enabled is set to None, it has no effect and this recommendation is met.",
@@ -1494,6 +1602,7 @@
     {
       "Number": "5.2.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all admins are notified when other admins reset their password (Manual)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting determines whether or not all global administrators receive an email to their\nprimary email address when other administrators reset their own passwords via the\nSelf-Service Password Reset Portal.\nThe recommended state is Notify all admins when other admins reset\ntheir password? is set to Yes.",
@@ -1508,6 +1617,7 @@
     {
       "Number": "5.2.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure self-service password reset is disabled for administrators (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "The allowedToUseSSPR property of the Microsoft Entra tenant authorization policy\ndetermines whether users who hold the administrator roles listed in Microsoft's\nadministrator reset policy can use self-service password reset (SSPR). This setting is\nseparate from the SSPR policy for users and applies regardless of which users are in\nscope of that policy. Administrators who are allowed to use SSPR are subject to a\nMicrosoft-defined reset policy that requires two authentication methods in most tenants,\ncan't be changed, and doesn't depend on the Authentication methods policy.\nBy default, administrator accounts are enabled for SSPR.\nThe recommended state is allowedToUseSSPR is set to false.",
@@ -1522,6 +1632,7 @@
     {
       "Number": "5.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure privileged role assignments are activated and not assigned (Automated)",
       "Profile Applicability": "• E5 Level 2",
       "Description": "Microsoft Entra Privileged Identity Management (PIM) provides just-in-time (JIT)\nactivation workflows for privileged Entra ID and Microsoft 365 roles, enabling time-\nbound access with approval and justification requirements. Rather than holding\npermanent role assignments, users are made eligible for a role and must explicitly\nactivate it when needed. PIM supports requiring multi-factor authentication at activation,\nmandatory justification, approval workflows, and configurable activation durations.",
@@ -1536,6 +1647,7 @@
     {
       "Number": "5.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Access reviews' for guest users are configured (Automated)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "Access reviews enable administrators to establish an efficient automated process for\nreviewing group memberships, access to enterprise applications, and role assignments.\nThese reviews can be scheduled to recur regularly, with flexible options for delegating\nthe task of reviewing membership to different members of the organization. When\nconfigured for guest users, access reviews can automatically remove access if no\nreviewer responds within the review period, enforcing a fail-closed posture for external\nidentities.",
@@ -1550,6 +1662,7 @@
     {
       "Number": "5.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Access reviews' for privileged roles are configured (Automated)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "Access reviews in Microsoft Entra Privileged Identity Management (PIM) enable\nadministrators to periodically validate whether users still require their privileged role\nassignments. These reviews can be scheduled to recur on a regular cadence and can\nbe delegated to reviewers other than the role holders themselves, such as security\nauditors.",
@@ -1564,6 +1677,7 @@
     {
       "Number": "5.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure approval is required for Global Administrator role activation (Automated)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "Microsoft Entra Privileged Identity Management can be used to audit roles, allow just in\ntime activation of roles and allow for periodic role attestation. Requiring approval before\nactivation allows one of the selected approvers to first review and then approve the\nactivation prior to PIM granted the role. The approver doesn't have to be a group\nmember or owner.\nThe recommended state is Require approval to activate for the Global\nAdministrator role.",
@@ -1578,6 +1692,7 @@
     {
       "Number": "5.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure approval is required for Privileged Role Administrator activation (Automated)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "Microsoft Entra Privileged Identity Management can be used to audit roles, allow just in\ntime activation of roles and allow for periodic role attestation. Requiring approval before\nactivation allows one of the selected approvers to first review and then approve the\nactivation prior to PIM granted the role. The approver doesn't have to be a group\nmember or owner.\nThe recommended state is Require approval to activate for the Privileged\nRole Administrator role.",
@@ -1592,6 +1707,7 @@
     {
       "Number": "6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'AuditDisabled' organizationally is set to 'False' (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "The value False indicates that mailbox auditing on by default is turned on for the\norganization. Mailbox auditing on by default in the organization overrides the mailbox\nauditing settings on individual mailboxes. For example, if mailbox auditing is turned off\nfor a mailbox (the AuditEnabled property on the mailbox is False), the default mailbox\nactions are still audited for the mailbox, because mailbox auditing on by default is turned\non for the organization.\nTurning off mailbox auditing on by default ($true) has the following results:\n• Mailbox auditing is turned off for your organization.\n• From the time you turn off mailbox auditing on by default, no mailbox actions are\naudited, even if mailbox auditing is enabled on a mailbox (the AuditEnabled\nproperty on the mailbox is True).\n• Mailbox auditing isn't turned on for new mailboxes and setting the AuditEnabled\nproperty on a new or existing mailbox to True is ignored.\n• Any mailbox audit bypass association settings (configured by using the Set-\nMailboxAuditBypassAssociation cmdlet) are ignored.\n• Existing mailbox audit records are retained until the audit log age limit for the\nrecord expires.\nThe recommended state for this setting is False at the organization level. This will\nenable auditing and enforce the default.",
@@ -1606,6 +1722,7 @@
     {
       "Number": "6.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure mailbox audit actions are configured (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Mailbox audit logging is turned on by default in all organizations. This effort started in\nJanuary 2019, and means that certain actions performed by mailbox owners, delegates,\nand admins are automatically logged. The corresponding mailbox audit records are\navailable for admins to search in the mailbox audit log.\nMailboxes and shared mailboxes have actions assigned to them individually in order to\naudit the data the organization determines valuable at the mailbox level.\nThe recommended state per mailbox is AuditEnabled to True including all default\naudit actions with additional actions outlined below in the audit and remediation\nsections.",
@@ -1620,6 +1737,7 @@
     {
       "Number": "6.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'AuditBypassEnabled' is not enabled on mailboxes (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "When configuring a user or computer account to bypass mailbox audit logging, the\nsystem will not record any access, or actions performed by the said user or computer\naccount on any mailbox. Administratively this was introduced to reduce the volume of\nentries in the mailbox audit logs on trusted user or computer accounts.\nEnsure AuditBypassEnabled is not enabled on accounts without a written exception.",
@@ -1634,6 +1752,7 @@
     {
       "Number": "6.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all forms of mail forwarding are blocked and/or disabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Exchange Online offers several methods of managing the flow of email messages.\nThese are Remote domain, Transport Rules, and Anti-spam outbound policies. These\nmethods work together to provide comprehensive coverage for potential automatic\nforwarding channels:\n• Outlook forwarding using inbox rules.\n• Outlook forwarding configured using OOF rule.\n• OWA forwarding setting (ForwardingSmtpAddress).\n• Forwarding set by the admin using EAC (ForwardingAddress).\n• Forwarding using Power Automate / Flow.\nEnsure a Transport rule and Anti-spam outbound policy are used to block\nmail forwarding.\nNOTE: Any exclusions should be implemented based on organizational policy.",
@@ -1647,6 +1766,7 @@
     {
       "Number": "6.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure mail transport rules do not whitelist specific domains (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Mail flow rules (transport rules) in Exchange Online can be configured to set the spam\nconfidence level (SCL) of a message to -1, which bypasses spam and phishing filtering.\nWhen a rule applies this action to messages based on the sender's domain, all mail\nfrom that domain is treated as trusted and skips anti-malware and anti-phishing\nevaluation regardless of message content.",
@@ -1661,6 +1781,7 @@
     {
       "Number": "6.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure email from external senders is identified (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "External callouts provide a native experience to identify emails from senders outside the\norganization. This is achieved by presenting a new tag on emails called \"External\" (the\nstring is localized based on the client language setting) and exposing related user\ninterface at the top of the message reading view to see and verify the real sender's\nemail address.\nThe recommended state is ExternalInOutlook set to Enabled True",
@@ -1675,6 +1796,7 @@
     {
       "Number": "6.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure users installing Outlook add-ins is not allowed (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Role assignment policies in Exchange Online control whether users can install and\nmanage add-ins for Outlook. Three management roles govern this capability: My\nCustom Apps allows users to sideload custom add-ins, My Marketplace Apps\nallows users to install add-ins from the marketplace, and My ReadWriteMailbox\nApps allows users to install add-ins that request read/write mailbox permissions. When\nthese roles are assigned to a user's role assignment policy, users can self-install add-\nins in both Outlook desktop and Outlook on the web, granting those add-ins access to\nmailbox data.\nThis recommendation applies to the default role assignment policy, which is\nautomatically assigned to new mailboxes unless a custom policy is specified.",
@@ -1689,6 +1811,7 @@
     {
       "Number": "6.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the ability to add personal email accounts and calendars is disabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Outlook on the web (OWA) mailbox policies include two settings that control personal\naccount integration in Outlook. PersonalAccountsEnabled controls whether users\ncan add personal email accounts (e.g., Outlook.com, Gmail, Yahoo) in the new Outlook\nfor Windows. PersonalAccountCalendarsEnabled controls whether users can\nconnect personal Outlook.com or Google calendars in Outlook on the web. Neither\nsetting applies to classic Outlook for Windows, Outlook for Mac, or Outlook mobile\napps.\nThe recommended state for the default OWA Mailbox Policy is:\n• PersonalAccountsEnabled is set to False\n• PersonalAccountCalendarsEnabled is set to False",
@@ -1703,6 +1826,7 @@
     {
       "Number": "6.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure modern authentication for Exchange Online is enabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Modern authentication in Microsoft 365 enables authentication features like multifactor\nauthentication (MFA) using smart cards, certificate-based authentication (CBA), and\nthird-party SAML identity providers. When you enable modern authentication in\nExchange Online, Outlook 2016 and Outlook 2013 use modern authentication to log in\nto Microsoft 365 mailboxes. When you disable modern authentication in Exchange\nOnline, Outlook 2016 and Outlook 2013 use basic authentication to log in to Microsoft\n365 mailboxes.\nWhen users initially configure certain email clients, like Outlook 2013 and Outlook 2016,\nthey may be required to authenticate using enhanced authentication mechanisms, such\nas multifactor authentication. Other Outlook clients that are available in Microsoft 365\n(for example, Outlook Mobile and Outlook for Mac 2016) always use modern\nauthentication to log in to Microsoft 365 mailboxes.",
@@ -1717,6 +1841,7 @@
     {
       "Number": "6.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MailTips are enabled for end users (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "MailTips are informative messages displayed to users while they're composing a\nmessage. While a new message is open and being composed, Exchange analyzes the\nmessage (including recipients). If a potential problem is detected, the user is notified\nwith a MailTip prior to sending the message. Using the information in the MailTip, the\nuser can adjust the message to avoid undesirable situations or non-delivery reports\n(also known as NDRs or bounce messages).",
@@ -1731,6 +1856,7 @@
     {
       "Number": "6.5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure additional storage providers are restricted in Outlook on the web (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "This setting allows users to open certain external files while working in Outlook on the\nweb. If allowed, keep in mind that Microsoft doesn't control the use terms or privacy\npolicies of those third-party services.\nEnsure AdditionalStorageProvidersAvailable is restricted on the default OWA\npolicy.",
@@ -1745,6 +1871,7 @@
     {
       "Number": "6.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SMTP AUTH is disabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting enables or disables authenticated client SMTP submission (SMTP AUTH)\nat an organization level in Exchange Online.\nThe recommended state is Turn off SMTP AUTH protocol for your\norganization (checked).",
@@ -1759,6 +1886,7 @@
     {
       "Number": "6.5.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Direct Send submissions are rejected (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Direct Send is a method used to send emails directly to an Exchange Online customer’s\nhosted mailboxes from on-premises devices, applications, or third-party cloud services\nusing the customer’s own accepted domain. This method does not require any form of\nauthentication because, by its nature, it mimics incoming anonymous emails from the\ninternet, apart from the sender domain.\nThe recommended state is to configure RejectDirectSend to True.",
@@ -1773,6 +1901,7 @@
     {
       "Number": "7.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure modern authentication for SharePoint applications is required (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Modern authentication in Microsoft 365 enables authentication features like multifactor\nauthentication (MFA) using smart cards, certificate-based authentication (CBA), and\nthird-party SAML identity providers.",
@@ -1787,6 +1916,7 @@
     {
       "Number": "7.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure external content sharing is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "The external sharing settings govern sharing for the organization overall. Each site has\nits own sharing setting that can be set independently, though it must be at the same or\nmore restrictive setting as the organization.\nThe new and existing guests option requires people who have received invitations to\nsign in with their work or school account (if their organization uses Microsoft 365) or a\nMicrosoft account, or to provide a code to verify their identity. Users can share with\nguests already in your organization's directory, and they can send invitations to people\nwho will be added to the directory if they sign in.\nThe recommended state is New and existing guests or less permissive.",
@@ -1801,6 +1931,7 @@
     {
       "Number": "7.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure OneDrive content sharing is restricted (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "This setting governs the global permissiveness of OneDrive content sharing in the\norganization.\nOneDrive content sharing can be restricted independent of SharePoint but can never be\nmore permissive than the level established with SharePoint.\nThe recommended state is Only people in your organization.",
@@ -1815,6 +1946,7 @@
     {
       "Number": "7.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that SharePoint guest users cannot share items they don't own (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "SharePoint gives users the ability to share files, folders, and site collections. Internal\nusers can share with external collaborators, and with the right permissions could share\nto other external parties.",
@@ -1829,6 +1961,7 @@
     {
       "Number": "7.2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure SharePoint external sharing is restricted (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "The external sharing features of SharePoint and OneDrive let users in the organization\nshare content with people outside the organization (such as partners, vendors, clients,\nor customers). It can also be used to share between licensed users on multiple\nMicrosoft 365 subscriptions if your organization has more than one subscription.\nThe recommended state is Limit external sharing by domain > Allow only\nspecific domains",
@@ -1843,6 +1976,7 @@
     {
       "Number": "7.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure link sharing is restricted in SharePoint and OneDrive (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting sets the default link type that a user will see when sharing content in\nOneDrive or SharePoint. It does not restrict or exclude any other options.\nThe recommended state is Specific people (only the people the user\nspecifies) or Only people in your organization.",
@@ -1857,6 +1991,7 @@
     {
       "Number": "7.2.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure external sharing is restricted by security group (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "External sharing of content can be restricted to specific security groups. This setting is\nglobal, applies to sharing in both SharePoint and OneDrive and cannot be set at the site\nlevel in SharePoint.",
@@ -1871,6 +2006,7 @@
     {
       "Number": "7.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure guest access to a site or OneDrive will expire automatically (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This policy setting configures the expiration time for each guest that is invited to the\nSharePoint site or with whom users share individual files and folders with.\nExpiration can be a number 30 to 730.\nThe recommended state is 30.",
@@ -1885,6 +2021,7 @@
     {
       "Number": "7.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure reauthentication with verification code is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting configures if guests who use a verification code to access the site or links\nare required to reauthenticate after a set number of days.\nThe recommended state is 15 or less.",
@@ -1899,6 +2036,7 @@
     {
       "Number": "7.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SharePoint default sharing link permission is set (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting configures the permission that is selected by default for sharing link from a\nSharePoint site.\nThe recommended state is View.",
@@ -1913,6 +2051,7 @@
     {
       "Number": "7.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Office 365 SharePoint infected files are disallowed for download (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "By default, SharePoint online allows files that Defender for Office 365 has detected as\ninfected to be downloaded.",
@@ -1927,6 +2066,7 @@
     {
       "Number": "8.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure external file sharing in Teams is enabled for only approved cloud storage services (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Microsoft Teams enables collaboration via file sharing. This file sharing is conducted\nwithin Teams, using SharePoint Online, by default; however, third-party cloud services\nare allowed as well.\nNote: Skype for business is deprecated as of July 31, 2021 although these settings may\nstill be valid for a period of time. See the link in the references section for more\ninformation.",
@@ -1941,6 +2081,7 @@
     {
       "Number": "8.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure email into Teams channels is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting controls whether Teams channels are allowed to receive emails sent to\ntheir unique email addresses. When enabled, emails sent to a channel's address will be\ndelivered and appear in the channel's conversation thread; when disabled, the channel\nwill reject incoming emails, preventing them from being posted.\nThe recommended state is one of the following:\n• Users can send emails to a channel email address is Off.\n• Users can send emails to a channel email address is On, and\nAccept channel email from these SMTP domains contains at least one\ndomain.",
@@ -1955,6 +2096,7 @@
     {
       "Number": "8.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure external domains are restricted in the Teams admin center (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "This policy controls whether external domains are allowed, blocked or permitted based\non an allowlist or denylist. When external domains are allowed, users in your\norganization can chat, add users to meetings, and use audio video conferencing with\nusers in external organizations.\nThe recommended state is Off on the Global (Org-wide default) policy.",
@@ -1969,6 +2111,7 @@
     {
       "Number": "8.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure communication with unmanaged Teams users is disabled (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This policy setting controls chats and meetings initiated through the external access\nchannel with unmanaged Teams users (those not managed by an organization, such as\nMicrosoft Teams (free)). This does not govern anonymous meeting join via shared link,\nwhich is controlled separately.\nThe recommended state is: People in my org can chat and have meetings\nwith external users who have unmanaged Microsoft accounts set to\nOff.",
@@ -1983,6 +2126,7 @@
     {
       "Number": "8.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure external Teams users cannot initiate conversations (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting prevents external users who are not managed by an organization from\ninitiating contact with users in the protected organization.\nThe recommended state is to uncheck People in my org can chat and have\nmeetings with external users who have unmanaged Microsoft\naccounts.\nNote: Disabling this setting is used as an additional stop gap for the parent setting\nwhich disables communication with unmanaged Teams users entirely. If an organization\nchooses to have an exception to Ensure communication with unmanaged Teams\nusers is disabled they can do so while also disabling the ability for the same group of\nusers to initiate contact. Disabling communication entirely will also disable the ability for\nunmanaged users to initiate contact.",
@@ -1997,6 +2141,7 @@
     {
       "Number": "8.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the organization cannot communicate with accounts in trial Teams tenants (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting controls the organization's external access with Teams \"trial-only\" tenants.\nThese are tenants that don't have any purchased seats.\nWhen set to Blocked, users from these trial-only tenants aren't able to search and\ncontact your users via chats, Teams calls, and meetings (using the users' authenticated\nidentities) and your users aren't able to reach users in these trial-only tenants. Users\nfrom the trial-only tenant are also removed from existing chats.\nThe recommended state for People in my organization can communicate\nwith accounts in trial Teams tenant is Off.",
@@ -2011,6 +2156,7 @@
     {
       "Number": "8.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure app permission policies are configured (Manual)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This policy setting controls which class of apps are available for users to install.",
@@ -2025,6 +2171,7 @@
     {
       "Number": "8.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure anonymous users can't join a meeting (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Anonymous users are users whose identity can't be verified. They may be logged in to\nan organization without a mutual trust relationship or they may not have an account\n(guest or user). Anonymous participants appear with \"(Unverified)\" appended to their\nname in meetings.\nThese users could include:\n• Users who aren't logged in to Teams with a work or school account.\n• Users from non-trusted organizations (as configured in external access) and from\norganizations that you trust but which don't trust your organization. When defining\ntrusted organizations for external meetings and chat, ensure both organizations\nallow each other's domains. Meeting organizers and participants should have\nuser policies that allow external access. These settings prevent attendees from\nbeing considered anonymous due to external access settings. For details, see IT\nAdmins - Manage external meetings and chat with people and organizations\nusing Microsoft identities\nThe recommended state is Anonymous users can join a meeting\nunverified set to Off.",
@@ -2039,6 +2186,7 @@
     {
       "Number": "8.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure anonymous users and dial-in callers can't start a meeting (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This policy setting controls if an anonymous participant can start a Microsoft Teams\nmeeting without someone in attendance. Anonymous users and dial-in callers must wait\nin the lobby until the meeting is started by someone in the organization or an external\nuser from a trusted organization.\nAnonymous participants are classified as:\n• Participants who are not logged in to Teams with a work or school account.\n• Participants from non-trusted organizations (as configured in external access).\n• Participants from organizations where there is not mutual trust.\nNote: This setting only applies when Who can bypass the lobby is set to\nEveryone. If the anonymous users can join a meeting organization-level\nsetting or meeting policy is Off, this setting only applies to dial-in callers.",
@@ -2053,6 +2201,7 @@
     {
       "Number": "8.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only people in my org can bypass the lobby (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This policy setting controls who can join a meeting directly and who must wait in the\nlobby until they're admitted by an organizer, co-organizer, or presenter of the meeting.\nThe recommended state is People who were invited, People in my org or\nOnly organizers and co-organizers.",
@@ -2067,6 +2216,7 @@
     {
       "Number": "8.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure users dialing in can't bypass the lobby (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This policy setting controls if users who dial in by phone can join the meeting directly or\nmust wait in the lobby. Admittance to the meeting from the lobby is authorized by the\nmeeting organizer, co-organizer, or presenter of the meeting.",
@@ -2081,6 +2231,7 @@
     {
       "Number": "8.5.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure meeting chat does not allow anonymous users (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "This policy setting controls who has access to read and write chat messages during a\nmeeting.",
@@ -2095,6 +2246,7 @@
     {
       "Number": "8.5.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure only organizers and co-organizers can present (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "This policy setting controls who can present in a Teams meeting.\nNote: Organizers and co-organizers can change this setting when the meeting is set up.",
@@ -2109,6 +2261,7 @@
     {
       "Number": "8.5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure external participants can't give or request control (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This policy setting allows control of who can present in meetings and who can request\ncontrol of the presentation while a meeting is underway.",
@@ -2123,6 +2276,7 @@
     {
       "Number": "8.5.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure external meeting chat is off (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "This meeting policy setting controls whether users can read or write messages in\nexternal meeting chats with untrusted organizations. If an external organization is on the\nlist of trusted organizations this setting will be ignored.",
@@ -2137,6 +2291,7 @@
     {
       "Number": "8.5.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure meeting recording is off by default (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "This setting controls the ability for a user to initiate a recording of a meeting in progress.\nThe recommended state is Off for the Global (Org-wide default) meeting\npolicy.",
@@ -2151,6 +2306,7 @@
     {
       "Number": "8.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure users can report security concerns in Teams (Automated)",
       "Profile Applicability": "• E5 Level 1",
       "Description": "User reporting settings allow a user to report a message as malicious for further\nanalysis. This recommendation is composed of 3 different settings and all must be\nconfigured for compliance:\n• In the Teams admin center: On by default and controls whether users are able\nto report messages from Teams. When this setting is turned off, users can't\nreport messages within Teams, so the corresponding setting in the Microsoft 365\nDefender portal is irrelevant.\n• In the Microsoft Defender portal: On by default for new tenants. Existing\ntenants need to enable it. If user reporting of messages is turned on in the Teams\nadmin center, it also needs to be turned on in the Defender portal for user\nreported messages to show up correctly on the User reported tab on the\nSubmissions page.\n• Defender - Reported item destinations: Controls where items that users report\nfrom Teams are sent: to Microsoft, to a reporting mailbox, or both. Sending them\nonly to a reporting mailbox keeps the reports within the organization. Teams has\nits own destination setting, separate from the destination for messages reported\nfrom Outlook.",
@@ -2165,6 +2321,7 @@
     {
       "Number": "9.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure guest user access is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting allows business-to-business (B2B) guests access to Microsoft Fabric, and\ncontents that they have permissions to. With the setting turned off, B2B guest users\nreceive an error when trying to access Power BI.\nThe recommended state is Enabled for a subset of the organization or\nDisabled.",
@@ -2179,6 +2336,7 @@
     {
       "Number": "9.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure external user invitations are restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting helps organizations choose whether new external users can be invited to\nthe organization through Power BI sharing, permissions, and subscription experiences.\nThis setting only controls the ability to invite through Power BI.\nThe recommended state is Enabled for a subset of the organization or\nDisabled.\nNote: To invite external users to the organization, the user must also have the Microsoft\nEntra Guest Inviter role.",
@@ -2193,6 +2351,7 @@
     {
       "Number": "9.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure guest access to content is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting allows Microsoft Entra B2B guest users to have full access to the browsing\nexperience using the left-hand navigation pane in the organization. Guest users who\nhave been assigned workspace roles or specific item permissions will continue to have\nthose roles and/or permissions, even if this setting is disabled.\nThe recommended state is Enabled for a subset of the organization or\nDisabled.",
@@ -2207,6 +2366,7 @@
     {
       "Number": "9.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Publish to web' is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Power BI enables users to share reports and materials directly on the internet from both\nthe application's desktop version and its web user interface. This functionality generates\na publicly reachable web link that doesn't necessitate authentication or the need to be\nan Entra ID user in order to access and view it.\nThe recommended state is Enabled for a subset of the organization or\nDisabled.",
@@ -2221,6 +2381,7 @@
     {
       "Number": "9.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Interact with and share R and Python' visuals is 'Disabled' (Automated)",
       "Profile Applicability": "• E3 Level 2\n• E5 Level 2",
       "Description": "Power BI allows the integration of R and Python scripts directly into visuals. This feature\nallows data visualizations by incorporating custom calculations, statistical analyses,\nmachine learning models, and more using R or Python scripts. Custom visuals can be\ncreated by embedding them directly into Power BI reports. Users can then interact with\nthese visuals and see the results of the custom code within the Power BI interface.",
@@ -2235,6 +2396,7 @@
     {
       "Number": "9.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow users to apply sensitivity labels for content' is 'Enabled' (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Information protection tenant settings help to protect sensitive information in the Power\nBI tenant. Allowing and applying sensitivity labels to content ensures that information is\nonly seen and accessed by the appropriate users.\nThe recommended state is Enabled or Enabled for a subset of the\norganization.\nNote: Sensitivity labels and protection are only applied to files exported to Excel,\nPowerPoint, or PDF files, that are controlled by \"Export to Excel\" and \"Export reports as\nPowerPoint presentation or PDF documents\" settings. All other export and sharing\noptions do not support the application of sensitivity labels and protection.\nNote 2: There are some prerequisite steps that need to be completed in order to fully\nutilize labeling. See here.",
@@ -2249,6 +2411,7 @@
     {
       "Number": "9.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure shareable links are restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Creating a shareable link allows a user to create a link to a report or dashboard, then\nadd that link to an email or another messaging application.\nThere are 3 options that can be selected when creating a shareable link:\n• People in your organization\n• People with existing access\n• Specific people\nThis setting solely deals with restrictions to People in the organization.\nExternal users by default are not included in any of these categories, and therefore\ncannot use any of these links regardless of the state of this setting.\nThe recommended state is Enabled for a subset of the organization or\nDisabled.",
@@ -2263,6 +2426,7 @@
     {
       "Number": "9.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure enabling of external data sharing is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Power BI admins can specify which users or user groups can share datasets externally\nwith guests from a different tenant through the in-place mechanism. Disabling this\nsetting prevents any user from sharing datasets externally by restricting the ability of\nusers to turn on external sharing for datasets they own or manage.\nThe recommended state is Enabled for a subset of the organization or\nDisabled.",
@@ -2277,6 +2441,7 @@
     {
       "Number": "9.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block ResourceKey Authentication' is 'Enabled' (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "This setting blocks the use of resource key based authentication. The Block\nResourceKey Authentication setting applies to streaming and PUSH datasets. If blocked\nusers will not be allowed to send data to streaming and PUSH datasets using the API\nwith a resource key.\nThe recommended state is Enabled.",
@@ -2291,6 +2456,7 @@
     {
       "Number": "9.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to APIs by service principals is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Use a service principal to access Fabric public APIs that include create, read, update,\nand delete (CRUD) operations, and are protected by a Fabric permission model.\nTo allow an app to use service principal authentication, its service principal must be\nincluded in an allowed security group. You can control who can access service\nprincipals by creating dedicated security groups and using these groups in other tenant\nsettings.\nThe recommended state is Enabled for a subset of the organization or\nDisabled.",
@@ -2305,6 +2471,7 @@
     {
       "Number": "9.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure service principals cannot create and use profiles (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Service principal profiles provide a flexible solution for apps used in a multitenancy\ndeployment. The profiles enable customer data isolation and tighter security boundaries\nbetween customers that are utilizing the app.\nThe recommended state is Enabled for a subset of the organization or\nDisabled.",
@@ -2319,6 +2486,7 @@
     {
       "Number": "9.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure service principals ability to create workspaces, connections and deployment pipelines is restricted (Automated)",
       "Profile Applicability": "• E3 Level 1\n• E5 Level 1",
       "Description": "Use a service principal to access these Fabric APIs that aren't protected by a Fabric\npermission model.\n• Create Workspace\n• Create Connection\n• Create Deployment Pipeline\nTo allow an app to use service principal authentication, its service principal must be\nincluded in an allowed security group. You can control who can access service\nprincipals by creating dedicated security groups and using these groups in other tenant\nsettings.\nThe recommended state is Enabled for a subset of the organization or\nDisabled.",

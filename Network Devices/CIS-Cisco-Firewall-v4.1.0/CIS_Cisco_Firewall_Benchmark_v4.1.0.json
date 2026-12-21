@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Cisco Firewall Benchmark v4.1.0",
   "document_version": "4.1.0",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Logon Password' is set (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Changes the default login password.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable Password' is set (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the password for users accessing privileged EXEC mode when they run the enable\ncommand.",
@@ -29,6 +32,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Master Key Passphrase' is set (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Defines the master key passphrase used for to encrypt the application secret-keys\ncontained in the configuration file for software releases from 8.3(1) and above.",
@@ -40,6 +44,7 @@
     {
       "Number": "1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Password Recovery' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Disables the password recovery",
@@ -52,6 +57,7 @@
     {
       "Number": "1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Password Policy' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 9.x",
       "Description": "Enforces the Enterprise Password Policy by setting compliant local password requirements\nfor the security appliance",
@@ -64,6 +70,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Domain Name' is set (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the domain name for the security appliance",
@@ -75,6 +82,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Host Name' is set (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Changes the device default hostname",
@@ -87,6 +95,7 @@
     {
       "Number": "1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Failover' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables failover between the security appliance and another security appliance in order to\nachieve high availability",
@@ -99,6 +108,7 @@
     {
       "Number": "1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Unused Interfaces' is disable (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Disables the unused interfaces",
@@ -110,6 +120,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Image Integrity' is correct (Not Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Verifies integrity of an uploaded software before upgrading the system",
@@ -120,6 +131,7 @@
     {
       "Number": "1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Image Authenticity' is correct (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 9.x",
       "Description": "Verifies for digitally signed images that the running image is from a trusted source",
@@ -131,6 +143,7 @@
     {
       "Number": "1.4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa local authentication max failed attempts' is set to less than or equal to '3' (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Limits the maximum number of times a local user can enter a wrong password before being\nlocked out",
@@ -143,6 +156,7 @@
     {
       "Number": "1.4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'local username and password' is set (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets a local username and password",
@@ -155,6 +169,7 @@
     {
       "Number": "1.4.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure known default accounts do not exist (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Deletes the known default accounts configured",
@@ -167,6 +182,7 @@
     {
       "Number": "1.4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'TACACS+/RADIUS' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Specifies the AAA server-group and each individual server using the TACACS+ or RADIUS\nprotocol",
@@ -179,6 +195,7 @@
     {
       "Number": "1.4.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa authentication enable console' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Authenticates users trying to access the Enable mode (privileged EXEC mode) through the\n'enable' command.",
@@ -191,6 +208,7 @@
     {
       "Number": "1.4.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa authentication http console' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Authenticates ASDM users who access the security appliance over HTTP",
@@ -203,6 +221,7 @@
     {
       "Number": "1.4.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa authentication secure-http-client' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Provides a secure method, SSL, to protect username and password to be sent in clear text",
@@ -215,6 +234,7 @@
     {
       "Number": "1.4.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa authentication serial console' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Authenticates users who access the security appliance using the serial Console port.",
@@ -227,6 +247,7 @@
     {
       "Number": "1.4.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa authentication ssh console' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Authenticates users who access the device using SSH.",
@@ -239,6 +260,7 @@
     {
       "Number": "1.4.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa authentication telnet console' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Authenticates users who access the security appliance using Telnet.",
@@ -251,6 +273,7 @@
     {
       "Number": "1.4.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa command authorization' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Defines the source of authorization for the commands entered by an administrator/user",
@@ -262,6 +285,7 @@
     {
       "Number": "1.4.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa authorization exec' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Limits the access to the privileged EXEC mode",
@@ -274,6 +298,7 @@
     {
       "Number": "1.4.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa command accounting' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables accounting of administrative access by specifying that each command, or\ncommands of a specified privilege level or higher, entered by an administrator/user is\nrecorded and sent to the accounting server or servers.",
@@ -286,6 +311,7 @@
     {
       "Number": "1.4.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa accounting for SSH' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables accounting of administrative access by specifying the start and stop of SSH\nsessions",
@@ -298,6 +324,7 @@
     {
       "Number": "1.4.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa accounting for Serial console' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables accounting of administrative access by specifying the start and stop of Serial\nconsole sessions",
@@ -310,6 +337,7 @@
     {
       "Number": "1.4.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'aaa accounting for EXEC mode' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables accounting of administrative access by specifying the start and stop of EXEC\nsessions",
@@ -322,6 +350,7 @@
     {
       "Number": "1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ASDM banner' is set (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the banner message for the ASDM access",
@@ -334,6 +363,7 @@
     {
       "Number": "1.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXEC banner' is set (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the banner message for the access to the privileged EXEC mode",
@@ -346,6 +376,7 @@
     {
       "Number": "1.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'LOGIN banner' is set (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the LOGIN banner for access to the Command Line Interface (CLI)",
@@ -358,6 +389,7 @@
     {
       "Number": "1.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'MOTD banner' is set (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the message-of-the-day (MOTD) banner for first access to the Command Line Interface\n(CLI).",
@@ -370,6 +402,7 @@
     {
       "Number": "1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SSH source restriction' is set to an authorized IP address (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Determines the client IP addresses that are allowed to connect to the security appliance\nthrough SSH",
@@ -381,6 +414,7 @@
     {
       "Number": "1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SSH version 2' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the SSH version to 2",
@@ -393,6 +427,7 @@
     {
       "Number": "1.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'RSA key pair' is greater than or equal to 2048 bits (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Generates an RSA key pair used by SSH protocol of at least 2048 bits",
@@ -404,6 +439,7 @@
     {
       "Number": "1.6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SCP protocol' is set to Enable for files transfers (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables Secure Copy protocol",
@@ -414,6 +450,7 @@
     {
       "Number": "1.6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Telnet' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Disables the telnet access to the security appliance in the case it has been configured",
@@ -425,6 +462,7 @@
     {
       "Number": "1.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTP source restriction' is set to an authorized IP address (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Determines the client IP addresses that are allowed to connect to the security appliance\nthrough HTTP",
@@ -436,6 +474,7 @@
     {
       "Number": "1.7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'TLS 1.0' is set for HTTPS access (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enable SSL server version to TLS 1.0",
@@ -447,6 +486,7 @@
     {
       "Number": "1.7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SSL AES 256 encryption' is set for HTTPS access (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the SSL encryption algorithm to AES 256",
@@ -458,6 +498,7 @@
     {
       "Number": "1.8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'console session timeout' is less than or equal to '5' minutes (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the idle timeout for a console session before the security appliance terminates it.",
@@ -470,6 +511,7 @@
     {
       "Number": "1.8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SSH session timeout' is less than or equal to '5' minutes (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the idle timeout for an SSH session before the security appliance terminates it.",
@@ -482,6 +524,7 @@
     {
       "Number": "1.8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTP session timeout' is less than or equal to '5' minutes (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the timeout for an HTTP session before the security appliance terminates it.",
@@ -494,6 +537,7 @@
     {
       "Number": "1.9.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'NTP authentication' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables NTP authentication in order to receive time information only from trusted sources",
@@ -506,6 +550,7 @@
     {
       "Number": "1.9.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'NTP authentication key' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the key used to authenticate NTP servers",
@@ -518,6 +563,7 @@
     {
       "Number": "1.9.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'trusted NTP server' exists (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets a NTP server for which authentication is enabled in order to receive time information",
@@ -530,6 +576,7 @@
     {
       "Number": "1.9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'local timezone' is properly configured (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the local time zone information so that the time displayed by the ASA is more relevant\nto those who are viewing it.",
@@ -542,6 +589,7 @@
     {
       "Number": "1.10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logging' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables logging",
@@ -553,6 +601,7 @@
     {
       "Number": "1.10.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logging to Serial console' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Disables the logging to the Serial console",
@@ -565,6 +614,7 @@
     {
       "Number": "1.10.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logging to monitor' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Disables the logging to monitor",
@@ -577,6 +627,7 @@
     {
       "Number": "1.10.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'syslog hosts' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the SNMP notification recipient or the NMS or SNMP manager that can connect to the\nASA.",
@@ -589,6 +640,7 @@
     {
       "Number": "1.10.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logging with the device ID' is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Includes the device ID in the logs generated",
@@ -600,6 +652,7 @@
     {
       "Number": "1.10.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logging history severity level' is set to greater than or equal to '5' (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Determines which syslog messages should be sent to the SNMP server.",
@@ -612,6 +665,7 @@
     {
       "Number": "1.10.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logging with timestamps' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Allows the timestamp to logs generated",
@@ -624,6 +678,7 @@
     {
       "Number": "1.10.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'syslog logging facility' is equal to '23' (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the facility (location) on the syslog server for the log messages sent by the security\nappliance",
@@ -635,6 +690,7 @@
     {
       "Number": "1.10.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logging buffer size' is greater than or equal to '524288' bytes (512kb) (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Determines the size of the local buffer in which the logs are stored so that they can be\nchecked by the administrator.",
@@ -647,6 +703,7 @@
     {
       "Number": "1.10.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logging buffered severity level' is greater than or equal to '3' (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Determines which syslog messages should be temporary stored in the local buffer so they\ncan be checked by the administrator",
@@ -658,6 +715,7 @@
     {
       "Number": "1.10.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logging trap severity level' is greater than or equal to '5' (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Determines which syslog messages should be sent to the syslog server.",
@@ -669,6 +727,7 @@
     {
       "Number": "1.10.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure email logging is configured for critical to emergency (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables logs to be sent to an email recipient for critical to emergency logs' severity levels",
@@ -680,6 +739,7 @@
     {
       "Number": "1.11.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'snmp-server group' is set to 'v3 priv' (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the SNMP v3 group with authentication and privacy",
@@ -691,6 +751,7 @@
     {
       "Number": "1.11.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'snmp-server user' is set to 'v3 auth SHA' (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the SNMP v3 user with SHA authentication and AES-256 encryption",
@@ -702,6 +763,7 @@
     {
       "Number": "1.11.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'snmp-server host' is set to 'version 3' (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the SNMP notification recipient or the NMS or SNMP manager that can connect to the\nASA.",
@@ -713,6 +775,7 @@
     {
       "Number": "1.11.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SNMP traps' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables SNMP traps to be sent to the NMS",
@@ -725,6 +788,7 @@
     {
       "Number": "1.11.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SNMP community string' is not the default string (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets a SNMP community string different from the default one",
@@ -737,6 +801,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'RIP authentication' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables the authentication of RIPv2 neighbor before routing information is received from\nthe neighbor",
@@ -749,6 +814,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'OSPF authentication' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables the authentication of OSPF neighbor before routing information is received from\nthe neighbor",
@@ -761,6 +827,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EIGRP authentication' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables the authentication of EIGRP neighbor before routing information is received from\nthe neighbor",
@@ -773,6 +840,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'noproxyarp' is enabled for untrusted interfaces (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Disables the Proxy-ARP function on untrusted interfaces",
@@ -785,6 +853,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DNS Guard' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables the protection against DNS cache poisoning attacks",
@@ -797,6 +866,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DHCP services are disabled for untrusted interfaces (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Disables the DHCP service",
@@ -809,6 +879,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ICMP is restricted for untrusted interfaces (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Allows ICMP traffic for specific hosts or subnets and denies ICMP traffic for all other\nsources",
@@ -821,6 +892,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DNS services are configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets DNS server(s) to be used by the appliance to perform DNS queries",
@@ -832,6 +904,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure intrusion prevention is enabled for untrusted interfaces (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables the intrusion prevention with the IP audit feature on untrusted interfaces",
@@ -844,6 +917,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure packet fragments are restricted for untrusted interfaces (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the security appliance to drop fragmented packets received on the untrusted interface.",
@@ -856,6 +930,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure non-default application inspection is configured correctly (Not Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables the inspection of an application that is not in the default global policy application\ninspection",
@@ -868,6 +943,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DOS protection is enabled for untrusted interfaces (Not Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Determines the maximum connections, maximum embryonic connections, maximum\nconnections per client and maximum embryonic connections per client that can be\naccepted on the outside interface",
@@ -880,6 +956,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'threat-detection statistics' is set to 'tcp-intercept' (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables threat detection statistics for attacks blocked by the TCP Intercept function",
@@ -892,6 +969,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ip verify' is set to 'reverse-path' for untrusted interfaces (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Enables the unicast Reverse-Path Forwarding (uRPF) on untrusted interfaces.",
@@ -904,6 +982,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'security-level' is set to '0' for Internet-facing interface (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Sets the security level of the Internet facing interface to 0",
@@ -916,6 +995,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Botnet protection is enabled for untrusted interfaces (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Filters Botnet traffic on the untrusted interface",
@@ -928,6 +1008,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ActiveX filtering is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Removes ActiveX controls from the HTTP reply traffic received on the security appliance.",
@@ -940,6 +1021,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Java applet filtering is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Removes Java applets from the HTTP reply traffic crossing the security appliance.",
@@ -952,6 +1034,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure explicit deny in access lists is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - Cisco ASA 8.x\n•  Level 1 - Cisco ASA 9.x",
       "Description": "Ensures that each access-list has an explicit deny statement",

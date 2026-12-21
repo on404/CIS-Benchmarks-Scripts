@@ -6,8 +6,8 @@ Working files for the CIS Microsoft Windows Server Domain Name System (DNS) STIG
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_Windows_Server_Domain_Name_System_(DNS)_STIG_Benchmark_v1.0.0.xlsx` | All 83 recommendations with their audit and remediation details |
-| `CIS_Microsoft_Windows_Server_Domain_Name_System_(DNS)_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `CIS_Microsoft_Windows_Server_Domain_Name_System_DNS_STIG_Benchmark_v1.0.0.xlsx` | All 83 recommendations with their audit and remediation details |
+| `CIS_Microsoft_Windows_Server_Domain_Name_System_DNS_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

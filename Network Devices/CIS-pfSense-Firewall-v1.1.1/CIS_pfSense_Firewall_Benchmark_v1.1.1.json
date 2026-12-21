@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS pfSense Firewall Benchmark v1.1.1",
   "document_version": "1.1.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSH warning banner is configured (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Before authentication is allowed, a file containing its contents must be provided to the\nremote user, as specified by the Banner argument.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AutoConfigBackup is enable (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Making a backup before and after each large change or series of changes, as well as\nafter each little change, is the recommended practice. A first backup is typically\nprepared in case the change being done has unfavorable repercussions.",
@@ -29,6 +32,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Message Of The Day (MOTD)' is set (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Sets the MOTD message.",
@@ -41,6 +45,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Hostname is set (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Changes the device default hostname.",
@@ -53,6 +58,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DNS server is configured (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "You must specify the main DNS server for your system in order to enable DNS lookups.\nAdditionally, supplementary and third-party DNS servers can be specified. The system\nuses the main name server to resolve host names. The system examines the secondary\nname server, and if required, the tertiary, if a failure or time-out occurs.",
@@ -65,6 +71,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IPv6 is disabled if not used (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Although IPv6 has many advantages over IPv4, not all organizations have IPv6 or dual\nstack configurations implemented.",
@@ -77,6 +84,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DNS Rebind Check' is unchecked (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Ensure that the 'DNS Rebind Check' feature is unchecked to protect against DNS\nrebinding attacks.",
@@ -89,6 +97,7 @@
     {
       "Number": "1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Web Management is Set to use HTTPS (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Web Admin Management Portal should only be accessed using HTTPS Protocol.",
@@ -101,6 +110,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a synchronized High Availability peer is configured (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Ensure a High Availability peer is fully synchronized and in a passive or active state.",
@@ -113,6 +123,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Sessions Timeout is set to less than or equal to 10 Minutes (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The session inactivity timeout setting represents the amount of time a user can be\ninactive before the user's session times out and closes. It only affects user browser\nsessions.",
@@ -125,6 +136,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure LDAP or RADIUS server configured (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Configured the LDAP Servers or Radius server for central authentication.",
@@ -137,6 +149,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Console Menu is Password Protected (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Set the Console Menu to password protected.",
@@ -149,6 +162,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all default accounts are either disabled or utilize strong passwords (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Disable the known default accounts configured. Note: The default admin account must\nremain enabled for high availability synchronization to work. Disabling it could cause\nissues.",
@@ -162,6 +176,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Local Account status' is set to 'Disabled' (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Disable the 'Local User' account except for the admin user.",
@@ -173,6 +188,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Login Protection Threshold is set to 30 or less (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The Login Protection Threshold is a score-based system that helps to prevent\nunauthorized access to the pfSense firewall. This score is based on various criteria,\nincluding the number of unsuccessful login attempts from a specific IP address. This\ncontrol ensures that the Login Protection Threshold is set to a value of 30 or less.",
@@ -184,6 +200,7 @@
     {
       "Number": "3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Allow access again after time is set to 300 or more second (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Account password lockout >= 300 seconds. Allow access again after a user has been\nlocked out (due to failed login attempts). The user is allowed access after the configured\ntime if there have been no login attempts during that time).",
@@ -196,6 +213,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default password of admin is changed (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "To assist users in changing the default password for 'admin' account.",
@@ -209,6 +227,7 @@
     {
       "Number": "4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no Allow Rule with Any in Destination Field present in the Firewall Rules (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The Firewall Rules with Any in Source field allows all the IP Addresses of the Network to\naccess the specified destination configured in the Firewall rules for specific services.",
@@ -221,6 +240,7 @@
     {
       "Number": "4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no Allow Rule with Any in Source field present in the Firewall Rules (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The Firewall Rules with Any in the Destination field allows accessing all the IP\nAddresses of Network from specified Sources configured in the Firewall rules for\nspecific services",
@@ -233,6 +253,7 @@
     {
       "Number": "4.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no Allow Rule with Any in Services field present in the Firewall Rules (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The Firewall Rules with Any in the Service field allows accessing all the Services from\nspecified Source to specified Destination configured in the Firewall rules.",
@@ -245,6 +266,7 @@
     {
       "Number": "4.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure there are no Unused Policies (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Ensure that there are no firewall policies that are unused",
@@ -256,6 +278,7 @@
     {
       "Number": "4.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Logging is Enable for All Firewall Rules (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Ensure all firewall rules have logging enable.",
@@ -268,6 +291,7 @@
     {
       "Number": "4.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ICMP Request is securely configured (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "ICMP (Internet Control Message Protocol) is used by network devices to communicate\nwith each other. While ICMP is essential for network management and troubleshooting,\nallowing all types of ICMP requests may increase the risk of attacks such as Ping Flood\nand ICMP Redirect. Therefore, it is recommended to securely configure the allowed\ntypes of ICMP requests on the firewall.",
@@ -279,6 +303,7 @@
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SNMP traps receivers is set (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Enables SNMP traps receivers where traps are sent.",
@@ -291,6 +316,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SNMP traps is enabled (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Enables SNMP traps to be sent to the Network Management Station (NMS)",
@@ -303,6 +329,7 @@
     {
       "Number": "5.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that the add-on package NET-SNMP is installed and configured securely (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "The add-on package NET-SNMP provides Simple Network Management Protocol\n(SNMP) functionality on pfSense. SNMP is used for network management and\nmonitoring, allowing administrators to collect and view information about devices on the\nnetwork. This rule ensures that the NET-SNMP package is installed and securely\nconfigured.",
@@ -313,6 +340,7 @@
     {
       "Number": "5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure time zone is properly configured (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Sets the local time zone information so that the device's time display is more accurate\nfor viewers.",
@@ -325,6 +353,7 @@
     {
       "Number": "5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DNSSEC' is Enable on DNS Service (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Enable the \"DNSSEC\" in the DNS Service Configuration.",
@@ -337,6 +366,7 @@
     {
       "Number": "5.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RADIUS or LDAP are being used for VPN Authentication (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Set backed authentication for VPN User to LDAP server. Configured the LDAP Servers\nserver for central authentication.",
@@ -349,6 +379,7 @@
     {
       "Number": "5.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Apply a Trusted Signed Certificate for VPN Portal (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Apply a signed certificate from a trusted Certificate Authority (CA) to the SSL VPN portal\nto allow users to connect securely with confidence.",
@@ -361,6 +392,7 @@
     {
       "Number": "5.4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that OpenVPN is configured to use TLS encryption for secure communications. (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Configure OpenVPN to use TLS encryption for secure communication with clients and\nservers.",
@@ -370,6 +402,7 @@
     {
       "Number": "5.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that OpenVPN use strong ciphers or hashing algorithms (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "This rule aims to prevent the use of weak cryptographic algorithms in OpenVPN, which\ncould be exploited by attackers to compromise the confidentiality, integrity, and\navailability of the VPN traffic. Specifically, this rule requires that only strong and secure\ncryptographic ciphers and hashing algorithms are used in OpenVPN.",
@@ -380,6 +413,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure syslog is configured (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Syslog logging is a standard logging protocol that is widely supported. It is\nrecommended for a level 1 deployment only, as syslog does not support encryption",

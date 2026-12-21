@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Oracle Database 23ai Benchmark v1.1.0",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure That Appropriate Version/Patches For Oracle Software Are Installed (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The Oracle installation version and patches should be the most recent that are\ncompatible with the organization's operational needs.",
@@ -17,6 +19,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'extproc' Is Not Present In 'listener.ora' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "extproc should be removed from the listener.ora to mitigate the risk that OS\nlibraries can be invoked by the Oracle instance.",
@@ -28,6 +31,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ACCEPT_MD5_CERTS' Is Configured Correctly (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The setting ACCEPT_MD5_CERTS specifies whether Oracle accepts certificates signed\nwith the MD5 algorithm.\nNote: See Additional Information regarding the deprecation of this setting.",
@@ -42,6 +46,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ACCEPT_SHA1_CERTS' Is Configured Correctly (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The setting ACCEPT_SHA1_CERTS specifies whether Oracle accepts certificates signed\nwith the SHA1 algorithm.\nNote: See Additional Information regarding the deprecation of this setting.",
@@ -56,6 +61,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ALLOWED_WEAK_CERT_ALGORITHMS’ Is NOT Set. (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The ALLOWED_WEAK_CERT_ALGORITHMS setting determines whether Oracle accepts\ncertificates signed with the SHA1 or MD5 or both algorithms.",
@@ -69,6 +75,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ACCEPT_MD5_CERTS' Is NOT SET (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The setting ACCEPT_MD5_CERTS specifies whether Oracle accepts certificates signed\nwith the MD5 algorithm.\nNote: See Additional Information regarding the deprecation of this setting.",
@@ -83,6 +90,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ACCEPT_SHA1_CERTS' Is NOT Set (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The setting ACCEPT_SHA1_CERTS specifies whether Oracle accepts SHA-1 signed\ncertificates.\nNote: See Additional Information regarding the deprecation of this setting.",
@@ -97,6 +105,7 @@
     {
       "Number": "2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ALLOWED_WEAK_CERT_ALGORITHMS' Is NOT Set (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The setting ALLOWED_WEAK_CERT_ALGORITHMS determines whether Oracle accepts\ncertificates signed with the SHA-1 or MD5 or both algorithms.",
@@ -111,6 +120,7 @@
     {
       "Number": "2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQLNET.ALLOWED_LOGON_VERSION_CLIENT' Is Set To 12a (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "This setting SQLNET.ALLOWED_LOGON_VERSION_CLIENT configures the minimum\nauthentication protocols clients can use to connect to database instances. Please note\nthat the term VERSION in the parameter name refers to the version of the authentication\nprotocol, not the version of the Oracle Database release.",
@@ -124,6 +134,7 @@
     {
       "Number": "2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQLNET.ALLOWED_LOGON_VERSION_SERVER' Is Set To 12a (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "This setting SQLNET.ALLOWED_LOGON_VERSION_SERVER configures the minimum\nauthentication protocols clients can use to connect to database instances. Please note\nthat the term VERSION in the parameter name refers to the version of the authentication\nprotocol, not the version of the Oracle Database release.",
@@ -137,6 +148,7 @@
     {
       "Number": "2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQLNET.ENCRYPTION_CLIENT Is Set To 'REQUIRED' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The SQLNET.ENCRYPTION_CLIENT parameter determines whether the client side of a\ndatabase connection enforces network encryption. When set to REQUIRED, this\nparameter mandates that all data transmitted between the client and the database is\nencrypted, preventing the client from connecting if encryption cannot be established.\nThis setting ensures that sensitive data remains protected during transmission.\nIf you are using TLS, this is not a required check. Oracle database network encryption\nconfigured through TLS/SSL is also an acceptable mechanism and may be\nimplemented in lieu of this setting.",
@@ -150,6 +162,7 @@
     {
       "Number": "2.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQLNET.ENCRYPTION_SERVER' Is Set To 'REQUIRED' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The SQLNET.ENCRYPTION_SERVER parameter determines whether the server side of a\ndatabase connection enforces network encryption. When set to REQUIRED, this\nparameter mandates that all data transmitted between the client and the database is\nencrypted, preventing the server from connecting if encryption cannot be established.\nThis setting ensures that sensitive data remains protected during transmission.\nIf you are using TLS, this is not a required check. Oracle database network encryption\nconfigured through TLS/SSL is also an acceptable mechanism and may be\nimplemented in lieu of this setting.\nCaution: Modifying this parameter changes how the database creates and tests\npassword verifiers. Please refer to recommendation 4.4.",
@@ -163,6 +176,7 @@
     {
       "Number": "2.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQLNET.ENCRYPTION_TYPES_CLIENT' Is Set To 'AES256' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The SQLNET.ENCRYPTION_TYPES_CLIENT parameter specifies the encryption algorithms\nthat the client can use for database connections. This setting allows you to ensure that\nall data transmitted between the client and the database is encrypted using strong,\nsecure algorithms.",
@@ -176,6 +190,7 @@
     {
       "Number": "2.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQLNET.ENCRYPTION_TYPES_SERVER' Is Set To AES256 (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The SQLNET.ENCRYPTION_TYPES_SERVER parameter specifies the encryption algorithms\nthat the server enforces for database connections. This setting allows you to ensure that\nall data transmitted between the client and the database is encrypted using strong,\nsecure algorithms.",
@@ -189,6 +204,7 @@
     {
       "Number": "2.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQLNET.CRYPTO_CHECKSUM_CLIENT' Is Set To 'REQUIRED' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The SQLNET.CRYPTO_CHECKSUM_CLIENT parameter specifies the checksum behavior for\nthe client when connecting to a server. This setting enables the client to enforce\ncryptographic checksums, which verify the integrity of data transmitted during client-\nserver interactions.\nOracle networking already performs checksumming, so additional cryptographic\nchecksumming is usually of limited value. A setting of REQUIRED at the server requires\nthat incoming connections are encrypted with AES256.\nOracle database network encryption configured through TLS/SSL is also an acceptable\nmechanism and may be implemented in lieu of this setting.",
@@ -202,6 +218,7 @@
     {
       "Number": "2.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQLNET.CRYPTO_CHECKSUM_SERVER' Is Set To 'REQUIRED' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The SQLNET.CRYPTO_CHECKSUM_SERVER parameter specifies the checksum behavior for\nthe server when connecting to a client. This setting enables the server to enforce\ncryptographic checksums, which verify the integrity of data transmitted during client-\nserver interactions.\nOracle networking already performs checksumming, so additional cryptographic\nchecksumming is usually of limited value. A setting of REQUIRED at the server requires\nthat the outgoing connections are encrypted with AES256.\nOracle database network encryption configured through TLS/SSL is also an acceptable\nmechanism and may be implemented in lieu of this setting.",
@@ -215,6 +232,7 @@
     {
       "Number": "2.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SSL_CERT_REVOCATION' Is Set To 'REQUIRED' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS On Linux Host OS\n•  Level 1 - RDBMS On Windows Server Host OS",
       "Description": "The SSL_CERT_REVOCATION parameter in Oracle's sqlnet.ora file specifies whether\nthe system should check the revocation status of SSL certificates during authentication.\nThis check ensures that invalid, revoked, or compromised certificates cannot be used to\nestablish secure connections.",
@@ -228,6 +246,7 @@
     {
       "Number": "2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'BACKGROUND_CORE_DUMP' Is Not Set To 'Full' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The BACKGROUND_CORE_DUMP parameter in Oracle's init.ora file specifies the level of\ndetail captured in core dumps generated by background processes during an exception.\nSetting this parameter to FULL enables the creation of detailed SGA dumps, which may\ninclude sensitive information.",
@@ -240,6 +259,7 @@
     {
       "Number": "2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SHADOW_CORE_DUMP' Is Not Set To 'Full' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The setting SHADOW_CORE_DUMP determines whether SGA is included in the core dump\nfor foreground(client) processes.",
@@ -252,6 +272,7 @@
     {
       "Number": "2.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'MLE_PROG_LANGUAGES' Is Set To 'OFF' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The MLE_PROG_LANGUAGES will enable Oracle Database Multilingual Engine (MLE),\nwhich is currently supporting Java Script. This parameter is available starting with\nOracle Database 23ai.",
@@ -265,6 +286,7 @@
     {
       "Number": "2.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ALLOW_GROUP_ACCESS_TO_SGA' Is Set To `FALSE` (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The ALLOW_GROUP_ACCESS_TO_SGA controls Linux group access to shared memory on\nLinux platforms. By default, database shared memory is created with owner access\nonly.",
@@ -278,6 +300,7 @@
     {
       "Number": "2.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review Undocumented (Underscore) Parameters Not Set To 'DEFAULT' Values (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Oracle allows the use of undocumented (also known as hidden) parameters, which are\nprimarily intended for internal or diagnostic purposes. Undocumented parameter values\nshould not be set or changed from their default values, unless explicitly instructed by\nOracle Support for internal or diagnostic purposes.",
@@ -290,6 +313,7 @@
     {
       "Number": "2.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'OS_ROLES' Is Set To 'FALSE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The os_roles setting permits externally created groups to be applied to database\nmanagement.",
@@ -302,6 +326,7 @@
     {
       "Number": "2.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'REMOTE_OS_ROLES' Is Set To 'FALSE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The remote_os_roles setting permits remote users' OS roles to be applied to\ndatabase management. This setting should have a value of FALSE.",
@@ -314,6 +339,7 @@
     {
       "Number": "2.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SEC_MAX_FAILED_LOGIN_ATTEMPTS' Is Set To '3' Or Less (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The SEC_MAX_FAILED_LOGIN_ATTEMPTS parameter determines how many failed login\nattempts are allowed before Oracle closes the login connection.",
@@ -326,6 +352,7 @@
     {
       "Number": "2.3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SEC_PROTOCOL_ERROR_FURTHER_ACTION' Is Set To '(DROP,3)' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The SEC_PROTOCOL_ERROR_FURTHER_ACTION setting determines the Oracle server's\nresponse to bad/malformed packets received from the client. This setting should have a\nvalue of (DROP,3) or (DROP, 3), which will cause a connection to be dropped after\nthree bad/malformed packets.",
@@ -338,6 +365,7 @@
     {
       "Number": "2.3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SEC_PROTOCOL_ERROR_TRACE_ACTION' Is Set To 'LOG' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The SEC_PROTOCOL_ERROR_TRACE_ACTION setting determines the Oracle's server's\nlogging response level to bad/malformed packets received from the client by generating\nALERT, LOG, or TRACE levels of detail in the log files. This setting should have a value of\nLOG unless the organization has a compelling reason to use a different value because\nLOG should cause the necessary information to be logged. Setting the value as TRACE\ncan generate an enormous amount of log output and should be reserved for debugging\nonly.",
@@ -350,6 +378,7 @@
     {
       "Number": "2.3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SEC_RETURN_SERVER_RELEASE_BANNER' Is Set To 'FALSE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The information about patch/update release number provides information about the\nexact patch/update release that is currently running on the database. This is sensitive\ninformation that should not be revealed to anyone who requests it.",
@@ -362,6 +391,7 @@
     {
       "Number": "2.3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'REMOTE_LOGIN_PASSWORDFILE' Is Set To 'NONE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The remote_login_passwordfile setting specifies whether or not Oracle checks for a\npassword file during login and how many databases can use the password file. The\nsetting should have a value of NONE or in the event you are running DR/Data Guard,\nEXCLUSIVE is an allowable value.",
@@ -374,6 +404,7 @@
     {
       "Number": "2.3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'REMOTE_LISTENER' Is Empty (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The remote_listener setting determines whether or not a valid listener can be\nestablished on a system separate from the database instance. This setting should be\nempty unless the organization specifically needs a valid listener on a separate system\nor on nodes running Oracle RAC instances.",
@@ -387,6 +418,7 @@
     {
       "Number": "2.3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'RESOURCE_LIMIT' Is Set To 'TRUE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "RESOURCE_LIMIT determines whether resource limits are enforced in database profiles.\nThis setting should have a value of TRUE.",
@@ -399,6 +431,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'FAILED_LOGIN_ATTEMPTS' Is Less Than Or Equal To '5' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The FAILED_LOGIN_ATTEMPTS setting defines the number of consecutive failed login\nattempts allowed before a user's account is locked. While different profiles can have\ncustomized settings based on organizational needs, a minimum recommended value of\n5 should be enforced.\nOrganizations may choose a higher value for specific use cases, such as application\ndata source accounts, to prevent unnecessary lockouts while maintaining security.\nHowever, increasing this threshold should be carefully reviewed to ensure that the\nsystem's security posture is maintained and accounts are protected against\nunauthorized or brute-force login attempts.",
@@ -412,6 +445,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_LOCK_TIME' Is Greater Than Or Equal To '1' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The PASSWORD_LOCK_TIME setting determines how many days must pass for the user's\naccount to be unlocked after the set number of failed login attempts has occurred. The\nsuggested value for this is one day or greater.",
@@ -424,6 +458,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_LIFE_TIME + PASSWORD_GRACE_TIME' Is Less Than Or Equal To '365' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The PASSWORD_LIFE_TIME setting determines how long a password may be used\nbefore the user is required to change it. The suggested value is 365 days or less. Note\nthat recent NIST guidelines recommend using longer lifetimes for human actor\npasswords.",
@@ -436,6 +471,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_REUSE_MAX' Is Set To 'UNLIMITED' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The PASSWORD_REUSE_MAX setting determines how many different passwords must be\nused before the user is allowed to reuse a prior password. The suggested value for this\nis UNLIMITED.",
@@ -449,6 +485,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_VERIFY_FUNCTION' Is Set For All Profiles (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The PASSWORD_VERIFY_FUNCTION enforces password complexity checks when a\ndatabase account's password is changed. It should be set for all profiles.\nNote that this setting does not apply to administrative roles (like SYSDBA, SYSDG or\nSYSOPER) authenticated by the Oracle password file. From 12.2, Oracle provides\npassword complexity rules for password file users (Doc 2294754.1)",
@@ -460,6 +497,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_VERIFY_FUNCTION' Is Configured Correctly (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The setting PASSWORD_VERIFY_FUNCTION is used to enable password complexity\nverification. If using a custom verification function, it's important to ensure that the\ncomplexity function meets your organization's policy for password complexity. Review\nthe code to ensure that the password verification function meets the password\ncomplexity rules that have been set for your organization.",
@@ -472,6 +510,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_ROLLOVER_TIME' Is set to '0' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "This setting PASSWORD_ROLLOVER_TIME enables the gradual database password\nrollover time allowing both the new and old password to be used for a set period of time\nafter a password is changed. This capability is not normally appropriate for human\nactors, but is frequently valuable for application and batch processing service accounts.",
@@ -485,6 +524,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'INACTIVE_ACCOUNT_TIME' Is Less than or Equal to '120' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The INACTIVE_ACCOUNT_TIME parameter in Oracle specifies the number of days an\naccount can remain inactive before it is automatically locked. This setting helps mitigate\nsecurity risks by reducing the exposure of unused accounts, which could be exploited\nfor unauthorized access.",
@@ -498,6 +538,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All Default Passwords Are Changed (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Default passwords should not be used by Oracle database users. Leaving default\npasswords unchanged can create significant security vulnerabilities by allowing\nunauthorized access to the database.",
@@ -509,6 +550,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No Custom 'ORACLE_MAINTAINED' Users Exist (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Oracle-maintained accounts should not be created. The ORACLE_MAINTAINED flag is\nused to identify such accounts. Only users provided by Oracle should have this flag set\nto Y. Custom database users should not be assigned this designation.",
@@ -520,6 +562,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review The Users Created Through Real Application Security (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Oracle Real Application Security (RAS) introduces an alternative user model that allows\nusers to log in directly (e.g., with SQL*Plus) when DIRECT_LOGON = YES. RAS users do\nnot appear in the DBA_USERS or CDB_USERS views and are not created using the\nstandard CREATE USER command, making them difficult to detect. To ensure proper\nsecurity monitoring, the CDB_XS_USERS view should be reviewed regularly.",
@@ -533,6 +576,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Old Password Versions Are Not Used (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "No password versions (hashes) prior to 12c should be allowed for user authentication.",
@@ -545,6 +589,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure The Latest Version of The Password File Is Used (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The database password file is used to authenticate users with administrative privileges\n(SYSDBA, SYSOPER, etc.) from a remote machine. It enables secure remote database\nmanagement and contains a list of privileged users with their corresponding encrypted\npasswords.\nStarting with Oracle 12.2, Oracle enforces stronger password hashing algorithms in\npassword files to improve security. It is recommended to ensure that the password file\nformat is updated to 12.2 to leverage enhanced security mechanisms.",
@@ -558,6 +603,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure That Users In Different RAC Instances Are Identical In PW Files (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "In Oracle Real Application Clusters (RAC) environments, each instance maintains its\nown password file for authenticating users with administrative privileges (SYSDBA,\nSYSOPER, SYSBACKUP, etc.). If password files are not synchronized across all RAC\nnodes, certain administrative users may exist on only one node, causing authentication\nfailures when attempting to log in from other nodes.\nTo ensure seamless remote administration and high availability, all RAC instances must\nhave identical password files.",
@@ -570,6 +616,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No Public Database Links Exist (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Public database links provide a mechanism for establishing connections between\ndatabases, enabling data access across multiple environments.",
@@ -581,6 +628,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure That Database Link Passwords Are Using The Latest Encryption (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "In Oracle databases prior to version 23ai, encrypted passwords for database links are\nstored in the PASSWORDX column, which can be decrypted. Oracle 23ai enhances\nsecurity by storing encrypted database link passwords in the SPARE1 column, making\ndecryption significantly more difficult.",
@@ -592,6 +640,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All Auditable System Actions Commands Are Audited (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Oracle defines (*) the various command categories such as DDL, DML, TCL, etc. partly\ndeviating from the ANSI standard.\nHowever, these command categories are incomplete and only represent a part of the\nauditable commands.\nFor this reason, the term “Auditable System Actions” is used in the following. This type\nof definition allows a flexible and future-oriented possibility to add new commands and\ncommands that will be added to future patch sets.\nAccording to the Oracle definition* of Data Definition Language (DDL) statements, these\ntasks can be performed by definition:\n• Create, modify and delete schema obje\n• Granting and revoking privileges and roles\n• Analyze information about a table, index or cluster\n• Setting up auditing options\n• Adding comments to the data dictionary\nhttps://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Types-of-\nSQL-Statements.html\nEnabling this unified action audit causes logging of all DDL commands, whether\nsuccessful or unsuccessful, issued by the users regardless of the privileges held by the\nusers to issue such statements.",
@@ -605,6 +654,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'LOGON' AND 'LOGOFF' Actions Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Oracle database users log on to the database to perform their work. Enabling this\nunified audit causes logging of all LOGON actions, whether successful or unsuccessful,\nissued by the users regardless of the privileges held by the users to log into the\ndatabase. In addition, LOGOFF and LOGOFF BY CLEANUP action audit captures logoff\nactivities. This audit action also captures logon/logoff to the open database by SYSDBA\nand SYSOPER.",
@@ -615,6 +665,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Critical Packages Are Audited (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Auditing critical packages in Oracle is essential to ensure database security, maintain\naccountability, and support compliance with regulatory requirements. These packages\nprovide powerful functionality, such as scheduling jobs, performing cryptographic\noperations, or handling web-based utilities where, if misused or exploited, can\ncompromise the integrity, confidentiality, and availability of the database.\nAuditing these critical packages is recommended; however, it should be enabled based\non the specific needs and requirements of the organization:\n• SYS.DBMS_AW\n• SYS.DBMS_CRYPTO\n• SYS.DBMS_FGA\n• SYS.DBMS_JAVA_TEST\n• SYS.DBMS_JOB\n• SYS.DBMS_LOGMNR\n• SYS.DBMS_NETWORK_ACL_ADMIN\n• SYS.DBMS_REDACT\n• SYS.DBMS_REDEFINITION\n• SYS.DBMS_RLS\n• SYS.DBMS_SCHEDULER\n• SYS.DBMS_SQL_TRANSLATOR\n• SYS.DBMS_SYS_SQL\n• SYS.DBMS_TSDP_MANAGE\n• SYS.DBMS_TSDP_PROTECT\n• SYS.DBMS_XMLGEN\n• SYS.DBMS_XMLSTORE\n• SYS.OWA_UTIL",
@@ -627,6 +678,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All Export Activities Are Audited (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Auditing all export activities in Oracle is crucial for several security and compliance\nreasons such as data leakage prevention, accountability and traceability as well as\ncompliance with regulations.",
@@ -641,6 +693,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure The Use Of SYS* Privileges Is Audited (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The usage of the SYS* (SYS, SYSKM, SYSBACKUP, SYSRAC, SYSDG, PUBLICSYS, SYSKM,\nSYSBACKUP, SYSRAC, SYSDG, PUBLIC) privileges should always be audited.\nUnder Oracle classic auditing, this was the case with the parameter\nAUDIT_SYS_OPERATIONS = TRUE. To achieve the same behavior with Unified Auditing,\nit is necessary to audit all users who use SYS* privileges.\nAs the SYS* privileges have the special feature of being used first, it is necessary to\naudit them separately, as otherwise they will not be taken into account by the other\naudit policies.\nExample: A user with SYSDBA privileges accesses a table (e.g. HR.EMP). In this case, not\nthe SELECT ANY TABLE privilege, but the SYSDBA privilege is used. As a result, audit\nrule 5.1 does not fire.\nWith unified auditing, it must always be ensured that the privileges are used for object\naccess in the following order (if available):\n1. SYS* privileges (e.g. SYSDBA)\n2. Direct access rights (e.g. direct object grant or public grant)\n3. ANY rights",
@@ -654,6 +707,7 @@
     {
       "Number": "6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure '%ANY%' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The Oracle database ANY keyword provides the user the capability to alter any item in\nthe catalog of the database. Unauthorized grantees should not have that keyword\nassigned to them.",
@@ -665,6 +719,7 @@
     {
       "Number": "6.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Admin Privileges Are Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The Oracle database WITH_ADMIN privilege allows the designated user to grant another\nuser the same privileges. Unauthorized grantees should not have that privilege.",
@@ -676,6 +731,7 @@
     {
       "Number": "6.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'IMPORT' And 'EXPORT' 'FULL DATABASE' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The EXPORT FULL DATABASE and IMPORT FULL DATABASE privileges in Oracle\nDatabase allow users to perform full database exports and imports, which can lead to\ndata exfiltration, unauthorized modifications, and compliance violations if granted to\nunauthorized users.",
@@ -687,6 +743,7 @@
     {
       "Number": "6.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CREATE EXTERNAL JOB' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The CREATE EXTERNAL JOB privilege in Oracle allows a user to create external jobs that\nrun at the OS level using Oracle Scheduler.",
@@ -698,6 +755,7 @@
     {
       "Number": "6.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'BECOME USER' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The BECOME USER system privilege allows a user to switch identities to another\ndatabase user during the execution of a session, which can lead to serious security\nrisks if granted to unauthorized users.",
@@ -709,6 +767,7 @@
     {
       "Number": "6.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'TEXT DATASTORE ACCESS' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The TEXT DATASTORE ACCESS system privilege should be restricted due to the potential\nsecurity risks associated with Oracle Text and its ability to access external files and data\nsources.",
@@ -720,6 +779,7 @@
     {
       "Number": "6.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CREATE', 'ALTER', And 'DROP' 'PUBLIC DATABASE LINK' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Public database links in Oracle allow database users to connect to remote databases\nwithout needing explicit credentials each time.",
@@ -731,6 +791,7 @@
     {
       "Number": "6.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'LOGMINING' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The LOGMINING system privilege in Oracle Database is a powerful privilege that allows\nusers to query online and archived database redo log files through a SQL interface.",
@@ -742,6 +803,7 @@
     {
       "Number": "6.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ALTER SYSTEM' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The Oracle database ALTER SYSTEM privilege allows the designated user to dynamically\nalter the instance's running operations. Unauthorized grantees should not have that\nprivilege.",
@@ -753,6 +815,7 @@
     {
       "Number": "6.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CREATE LIBRARY' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The Oracle database CREATE LIBRARY privilege allows the designated user to create\nobjects that are associated with the shared libraries. Unauthorized grantees should not\nhave that privilege.",
@@ -765,6 +828,7 @@
     {
       "Number": "6.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All `SYSTEM` Privileges Are Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "System privileges grant access to sensitive operations, such as creating or modifying\ndatabase structures, managing user accounts, and accessing sensitive data.",
@@ -776,6 +840,7 @@
     {
       "Number": "6.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DBA' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The DBA role provides full administrative privileges over the database, allowing\ngrantees to perform any operation. Unauthorized users with this role can access and\nmodify critical database configurations and objects.",
@@ -787,6 +852,7 @@
     {
       "Number": "6.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXP_FULL_DATABASE' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The EXP_FULL_DATABASE privilege allows a user to export all objects in the database\nusing Oracle export utility. Unauthorized access to this privilege may result in data\nleakage.",
@@ -798,6 +864,7 @@
     {
       "Number": "6.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'IMP_FULL_DATABASE' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The IMP_FULL_DATABASE privilege allows users to import database objects using\nOracle Import utility. Unauthorized access to this privilege can lead to data\ncorruption.",
@@ -809,6 +876,7 @@
     {
       "Number": "6.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DATAPUMP_EXP_FULL_DATABASE' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The DATAPUMP_EXP_FULL_DATABASE privilege allows a user to export all objects in the\ndatabase using Oracle data pump export utility. Unauthorized access to this privilege\nmay result in data leakage.",
@@ -820,6 +888,7 @@
     {
       "Number": "6.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DATAPUMP_IMP_FULL_DATABASE' is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The DATAPUMP_IMP_FULL_DATABASE privilege allows users to import database objects\nusing Oracle Data Pump Import utility. Unauthorized access to this privilege can lead\nto data corruption.",
@@ -831,6 +900,7 @@
     {
       "Number": "6.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DV_ADMIN’ Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The DV_ADMIN role allows users to configure Database Vault policies and manage\nsecurity controls. Unauthorized access can weaken security.",
@@ -842,6 +912,7 @@
     {
       "Number": "6.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DV_AUDIT_CLEANUP’ Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The DV_AUDIT_CLEANUP role allows grantees to delete or purge data vault audit\nrecords. Unauthorized users with this role can temper with audit records, resulting in\nviolation of security compliance policies.",
@@ -853,6 +924,7 @@
     {
       "Number": "6.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'OLAP_DBA' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The OLAP_DBA role allows grantees to perform Oracle OLAP administration tasks.\nUnauthorized access can impact analytical workspaces.",
@@ -864,6 +936,7 @@
     {
       "Number": "6.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'LBAC_DBA' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The LBAC_DBA role allows users to administer Label-Based Access Control (LBAC).\nUnauthorized users can modify security labels.",
@@ -875,6 +948,7 @@
     {
       "Number": "6.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'JAVA_ADMIN' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The JAVA_ADMIN role allows users to manage Java objects within the database.\nUnauthorized users with this role may leverage this role to compromise Java-based\nsecurity mechanisms.",
@@ -886,6 +960,7 @@
     {
       "Number": "6.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'JAVASYSPRIVS' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The JAVASYSPRIV privilege grants Java system-level permissions within the database.\nUnauthorized access could allow unrestricted Java execution.",
@@ -897,6 +972,7 @@
     {
       "Number": "6.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'LOGSTDBY_ADMINISTRATOR' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The LOGSTDBY_ADMINISTRATOR role provides privileges to administer logical standby\ndatabases. Unauthorized grantees can perform operations that can disrupt logical\nstandby database.",
@@ -908,6 +984,7 @@
     {
       "Number": "6.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQL_FIREWALL_ADMIN' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The SQL_FIREWALL_ADMIN role grants administrative privileges to the SQL Firewall,\nallowing grantees to configure security policies through firewall rules. Unauthorized\nusers can bypass firewall rules, potentially allowing execution of malicious code,\nincluding SQL injection attacks.",
@@ -919,6 +996,7 @@
     {
       "Number": "6.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'MAINTPLAN_APP' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The MAINTPLAN_APP role grants access to database maintenance plans. Unauthorized\nuse can lead to disruptions in Oracle database operation and service.",
@@ -930,6 +1008,7 @@
     {
       "Number": "6.2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'JAVADEBUGPRIV' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The JAVADEBUGPRIV privilege allows debugging of Java stored procedures within the\nOracle database. Debugging privileges can potentially be exploited to inspect or alter\nJava code execution. Revoking this privilege from unauthorized users helps prevent\nunauthorized debugging of Java stored procedures and reduces the risk of exposing\ninternal Java code logic.",
@@ -941,6 +1020,7 @@
     {
       "Number": "6.2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DV_PATCH_ADMIN' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The DV_PATCH_ADMIN privilege allows users to apply patches to the database vault\ncomponent of the Oracle database. This privilege grants the ability to update/upgrade a\ncritical component of the database.",
@@ -952,6 +1032,7 @@
     {
       "Number": "6.2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DV_POLICY_OWNER' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The DV_POLICY_OWNER privilege allows a user to own and manage security policies\nwithin Oracle Database Vault. This role provides control over security policies and rules\ngoverning database access.",
@@ -963,6 +1044,7 @@
     {
       "Number": "6.2.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AUDIT_ADMIN' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The AUDIT_ADMIN privilege allows a user to manage database auditing policies and\naudit records. This role grants control over auditing configurations and access to audit\ntrails.",
@@ -974,6 +1056,7 @@
     {
       "Number": "6.2.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'AUDIT_VIEWER' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The AUDIT_VIEWER privilege allows users to view audit records without modifying them.\nThis role is designed for read-only access to audit logs.",
@@ -985,6 +1068,7 @@
     {
       "Number": "6.2.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PDB_DBA' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The PDB_DBA privilege allows users to manage Pluggable Databases (PDBs) within a\nContainer Database (CDB). This privilege grants the ability to create, drop, and modify\nPDBs.",
@@ -996,6 +1080,7 @@
     {
       "Number": "6.2.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SELECT_CATALOG_ROLE' Is Revoked From Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The Oracle database SELECT_CATALOG_ROLE provides SELECT privileges on two-thirds\nof data dictionary views held in the SYS schema. Unauthorized grantees should not\nhave that role.",
@@ -1007,6 +1092,7 @@
     {
       "Number": "6.2.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE_CATALOG_ROLE' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The Oracle database EXECUTE_CATALOG_ROLE provides EXECUTE privileges for a\nnumber of packages and procedures in the data dictionary in the SYS schema.\nUnauthorized grantees should not have that role.",
@@ -1018,6 +1104,7 @@
     {
       "Number": "6.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CDB_SCHEMA_PRIVS' Does Not Have Unauthorized Privileges (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "In Oracle 23ai, the new Schema Privileges provide fine-grained control over which\nusers can create objects in a particular schema without requiring extensive system\nprivileges such as CREATE ANY TABLE. This improves security by allowing\nadministrators to specifically grant CREATE, ALTER, DROP and SELECT privileges at the\nschema level instead of granting global access.",
@@ -1029,6 +1116,7 @@
     {
       "Number": "6.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ALL' Is Revoked On 'Sensitive' Tables (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Some tables contain critical information such as password hashes, encrypted\npasswords, etc. No user other than SYS should have table privileges on these tables.",
@@ -1039,6 +1127,7 @@
     {
       "Number": "6.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ‘DBA_COL_PRIVS’ Is Revoked from Unauthorized 'GRANTEE' (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "The DBA_COL_PRIVS view provides DBAs a view to manage all column level privileges\ngranted to users and roles.",
@@ -1050,6 +1139,7 @@
     {
       "Number": "6.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Proxy User Privileges Are Revoked from Unauthorized 'GRANTEE' (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Oracle Database supports proxy user authentication, which allows a client user to\nconnect to the database as a proxy user.",
@@ -1061,6 +1151,7 @@
     {
       "Number": "6.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Custom Java Privileges Are Revoked from Unauthorized 'GRANTEE' (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "Oracle supports Java embedded in the database. Privileges exist for this Java, which\nare maintained in separate privilege tables.",
@@ -1072,6 +1163,7 @@
     {
       "Number": "6.8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Directory Object Access Is Revoked From Unauthorized ‘GRANTEE’ (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "A directory object specifies an alias for a directory on the server file system where\nexternal files and data are located.",
@@ -1083,6 +1175,7 @@
     {
       "Number": "6.8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review Directory Objects Privileges (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "A directory object specifies an alias for a directory on the server file system where\nexternal files and data are located.",
@@ -1094,6 +1187,7 @@
     {
       "Number": "6.8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review External Tables With Preprocessor (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "A directory object specifies an alias for a directory on the server file system where\nexternal files and data are located.",
@@ -1105,6 +1199,7 @@
     {
       "Number": "6.8.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review External Tables (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS",
       "Description": "A directory object specifies an alias for a directory on the server file system where\nexternal files and data are located.",

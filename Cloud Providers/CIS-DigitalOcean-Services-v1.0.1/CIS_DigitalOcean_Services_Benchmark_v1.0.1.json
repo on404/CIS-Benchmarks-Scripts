@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS DigitalOcean Services Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Backups are Enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Droplet backup is a service provided by DigitalOcean to help users protect their data by\ncreating automatic, system-level backups of their Droplets. These backups enable users\nto have access to recent copies of their data, which can be crucial for disaster recovery\nand minimizing downtime in case of accidental deletion, system failures, or other data\nloss scenarios.",
@@ -18,6 +20,7 @@
     {
       "Number": "2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a Firewall is Created (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A firewall is a security system that monitors and controls network traffic based on a set\nof security rules, deciding whether to allow incoming and outgoing traffic to pass\nthrough to the systems behind the firewall. Firewalls usually sit between a trusted\nnetwork and an untrusted network; oftentimes the untrusted network is the Internet.\nDigitalOcean Droplets, by default, sit on the public internet making firewalls especially\ncritical (note: this does not apply to VPC droplets).\nDigitalOcean offers a firewall product that you can use and we will discuss the usage of\nthat product below. However, you can also use Linux provided firewall tooling like\niptables, ufw, etc. Host-based firewalls are not covered here.",
@@ -30,6 +33,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Droplet is Connected to a Firewall (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A firewall is a security system that monitors and controls network traffic based on a set\nof security rules, deciding whether to allow incoming and outgoing traffic to pass\nthrough to the systems behind the firewall. Firewalls usually sit between a trusted\nnetwork and an untrusted network; oftentimes the untrusted network is the Internet.\nDigitalOcean Droplets, by default, sit on the public internet making firewalls especially\ncritical (note: this does not apply to VPC droplets).\nDigitalOcean offers a firewall product that you can use and we will discuss the usage of\nthat product below. However, you can also use Linux provided firewall tooling like\niptables, ufw, etc. Host-based firewalls are not covered here.",
@@ -42,6 +46,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Operating System on Droplet is Upgraded (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Upgrading an operating system is crucial for maintaining an efficient, secure, and\ncompatible computing environment. The upgrades may provide enhanced security,\nimproved performance, and access to new features. Regularly upgrading ensures that\nusers can take full advantage of technological advancements while keeping their\nsystems secure against evolving threats.",
@@ -54,6 +59,7 @@
     {
       "Number": "2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Operating System is Updated (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An operating system update, also known as a patch, improves an operating system’s\nfunctionality, security, and stability without upgrading it to a new version. These updates\naddress various issues such as security vulnerabilities, bugs, and other software flaws\nthat could affect the performance and safety of the system.",
@@ -66,6 +72,7 @@
     {
       "Number": "2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Auditd is Enabled (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Auditd is a user-space component of the Linux Auditing System, mainly used for\ncollecting and writing audit logs to the disk. It helps system administrators monitor\nsecurity incidents by logging various system events like file accesses and user\nactivities.\nAuditd can be configured to track detailed system activity, facilitating the identification of\npatterns and anomalies that may be indicative of malicious behavior. The system’s\nflexibility allows for the creation of custom rules tailored to the specific monitoring needs\nof an organization.\nWhen the auditd service starts, it reads the audit.rules file to load its configuration. The\naudit.rules file contains specific rules that tell auditd what to log. These rules can specify\nwhich system calls to track, which files to watch for changes, and what types of user\nactivity to monitor. Please refer to Red Hat’s Defining Audit Rules guide to determine\nwhich rules are appropriate for your organization.\nRefer to this list for audit record types: Audit Record Types",
@@ -78,6 +85,7 @@
     {
       "Number": "2.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure SSH Keys are Used to Authenticate (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "SSH keys are a pair of cryptographic keys that can be used to authenticate to an SSH\nserver as an alternative to password-based logins. SSH, which stands for Secure Shell,\nis a network protocol used to securely access and manage machines over an\nunsecured network. SSH keys offer a more secure way of logging into a server with\nSSH than using a password alone.\nSSH keys must be added prior to Droplet set up. They cannot be retroactively added to\nDroplets when other keys are added. When the authorized keys are placed on a\nDroplet, they control access to the root account only, not named users. Access for\nnamed users must be setup individually on the Droplet operating system itself and not\nvia DigitalOcean cloud platform.",
@@ -90,6 +98,7 @@
     {
       "Number": "2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Unused SSH Keys are Deleted (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "SSH keys are a pair of cryptographic keys that can be used to authenticate to an SSH\nserver as an alternative to password-based logins. SSH, which stands for Secure Shell,\nis a network protocol used to securely access and manage machines over an\nunsecured network. SSH keys offer a more secure way of logging into a server with\nSSH than using a password alone.",
@@ -102,6 +111,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Log Forwarding is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Log forwarding allows you to transmit log data from various databases and applications\nto the log management provider of your choice, including OpenSearch, which is\nrequired for this recommendation.",
@@ -114,6 +124,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure an Upgrade Window is Defined (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "You can upgrade DigitalOcean Kubernetes clusters to newer patch versions (for\nexample, 1.20.1 to 1.20.2) as well as new minor versions (for example, 1.19.1 to 1.20.1)\nin the DigitalOcean Control Panel or in doctl, the command line interface (CLI) tool.\nThere are two ways to upgrade:\n• On demand. When an upgrade becomes available for DigitalOcean Kubernetes,\nyou can manually trigger the upgrade process. You can upgrade to a new minor\nversion using the manual process, provided you first perform all available patch-\nlevel upgrades for your current minor version.\n• Automatically. You can enable automatic upgrades for a cluster that happen\nwithin a maintenance window you specify. Automatic updates trigger on new\npatch versions of Kubernetes and new point releases of DigitalOcean Kubernetes\nsubsystems with non-breaking updates. However, your cluster is not\nautomatically upgraded to new minor Kubernetes versions (for example, 1.19.1 to\n1.20.1).\nRequired Upgrades\nWhen a required upgrade is scheduled for your cluster, a notification appears in the\ncontrol panel indicating the target version and when the required upgrade is scheduled\nto occur. You can configure the weekday and time required upgrades occur in the\nUpgrade window in the Settings tab of the cluster. You can upgrade the cluster yourself\nbefore this date.\nWhen a minor version becomes unsupported, we schedule an upgrade to the latest\npatch version of the next supported minor version. We notify you via email 30 days prior\nto the scheduled upgrade. We notify you again 7 days and the day before the upgrade\nstarts.\nDigitalOcean may schedule an upgrade to the latest patch version of the cluster’s\ncurrent minor version if a serious security vulnerability is identified in the version your\ncluster is running. We notify you at least 7 days before the upgrade, as well as the day\nbefore the upgrade starts.\nDigitalOcean runs a cluster linter check before each required upgrade. A subset of the\nerrors are included in the 30-day notice email and also appear in the control panel. If\ncluster linter errors are present, you must fix the issues.\nThe Upgrade Process\nDuring an upgrade, the control plane (Kubernetes main) is replaced with a new control\nplane running the new version of Kubernetes. This process takes a few minutes, during\nwhich API access to the cluster is unavailable but workloads are not impacted.\nOnce the control plane is replaced, the worker nodes are replaced in a rolling fashion,\none worker pool at a time. DOKS uses the following replacement process for the worker\nnodes:\n1. Identify a number of nodes to drain.\n2. Perform the following steps for each node concurrently:\na. Generate the list of pods running on it. This does not include DaemonSets or\nmirrored pods.\nb. Mark the beginning of the drain start time as an annotation on the node. Eviction\ntimeout is 15 minutes and drain (node deletion) timeout is 30 minutes.\nc. Evict as many pods concurrently as the PodDisruptionBudget (PDB) policies allow. If\nthe process hits the eviction timeout while draining a node, it switches to deleting the\npods. If it hits the drain timeout while draining a node, it switches to deleting the node.\nd. Wait a bit to allow for pod disruption budget to recover.\ne. Repeat the above steps until all pods are drained.\nAs nodes are upgraded, workloads may experience downtime if there is no additional\ncapacity to host the node’s workload during the replacement. If you enable surge\nupgrades, then up to 10 new nodes for a given node pool are created up front before\nthe existing nodes of that node pool start getting drained. Since everything happens\nconcurrently, one node stalling the drain process doesn’t stop the other nodes from\nproceeding. However, since one pool is upgraded at a time, it means that DOKS doesn’t\nmove to the next node pool until the current node pool finishes. When you enable surge\nupgrades, Kubernetes reschedules each worker node’s workload, then replaces the\nnode with a new node running the new version and reattaches any DigitalOcean\nVolumes Block Storage to the new nodes. The new worker nodes have new IP\naddresses.\nSurge Upgrades Surge upgrades create duplicate upgraded nodes while, in parallel,\ndraining workloads from old nodes to the new nodes and removing the old nodes. Surge\nupgrades create up to 10 duplicate nodes. As a result, larger cluster nodes are\nupgraded with at most 10 nodes at a time.\nSurge upgrades are available at no additional cost and are enabled by default when you\ncreate a new Kubernetes cluster. We recommend enabling surge upgrades when\nupgrading an existing cluster for a faster and more stable upgrade.\nTo enable surge upgrades, in the Surge upgrades section of the Settings tab of your\ncluster, click Edit. Select the Enable surge upgrades option and click Save.\nTo use surge upgrades for the entire upgrade duration, your Droplet limit must be at\nleast n + min(10, num_nodes), where num_nodes is the number of nodes in your\ncluster and n is your current Droplet count. For example, if you have a 12-node cluster\nand 5 Droplets, your Droplet limit must at least be 15. You can request a Droplet limit\nincrease at any time.\nIf an upgrade starts with less than the required number of Droplets or the limit is\nreached during the upgrade, then a partial upgrade is done using the available Droplets\nand the remaining upgrade happens without the surge enabled.\nTo minimize the disruptive impact of upgrades, for critical applications, we recommend\nsetting Pod Disruption Budgets.",
@@ -126,6 +137,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure High Availability Control Plane is Enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "DigitalOcean Kubernetes provides a high availability (HA) option that increases uptime\nand provides 99.95% SLA uptime for control planes. If you enable high availability for a\ncluster, multiple replicas of each control plane component are created, ensuring that a\nredundant replica is available when a failure occurs. This results in additional increased\nuptime.",
@@ -138,6 +150,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Security History is Monitored (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The security history of your Droplet shows a record of actions that have been taken in\nan account. Within the history, users can find a record of actions taken within your\naccount, such as user logins, password changes, and resource creation, augmentation,\nand deletion.\nEach record includes the IP address of the device where the action originated and a\ncorrelative time stamp.",
@@ -151,6 +164,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Resource Monitoring is Enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "DigitalOcean Monitoring is a free, opt-in service that gathers metrics about Droplet-level\nresource utilization. It provides additional Droplet graphs and supports configurable\nmetrics alert policies with integrated email Slack notifications to help you track the\noperational health of your infrastructure.",
@@ -163,6 +177,7 @@
     {
       "Number": "5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Access Control to Spaces are Set (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Spaces owners can create, destroy, and read all content in all the Spaces buckets for\nan account. They also make decisions and manage what everyone else can see. If an\nowner wants to allow one or more people to co-manage buckets, there are two options:\nAccess Keys and DigitalOcean Teams.\nAccess Keys\nUsers who connect with access keys can create, destroy, read, and write to all of the\nbuckets for the account. However, the privileges granted by Spaces access keys do not\nprovide access to the control panel and do not extend to other DigitalOcean resources.\nDigitalOcean Teams\nTeams allow members to use the control panel, including creating, managing, and\ndestroying buckets associated with the Team account.Team members can also create,\ndelete, and regenerate access keys for buckets.\nUnlike Spaces access keys, members of a Team can also access other Team\nresources like Droplets, Firewalls, and more.",
@@ -176,6 +191,7 @@
     {
       "Number": "5.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Access and Secret Keys are Created (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "DigitalOcean Spaces Object Storage uses access and secret keys to control and\nmanage access to data. Access and secret keys are used for authentication and\nauthorization when accessing the Spaces service.\nThe access key is a public identifier for your account. It is used to identify the user\nmaking the request to a Spaces bucket. The secret key is a private key associated with\nyour access key. It should be kept confidential and secure. This key is used in\nconjunction with the access key to sign requests to the Spaces API, ensuring that the\nrequest is authorized.\nThere are two scope options for access keys:\n• Limited, which grants access to specific buckets with read or read/write/delete\npermissions.\n• Full Access, which grants unrestricted access to all supported S3 APIs,\nincluding bucket creation and configuration (lifecycle, bucket policies, versioning,\nCORS, and website), and listing all buckets.",
@@ -188,6 +204,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Spaces Bucket Lifecycle Policy is Set (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A lifecycle configuration rule is a policy or rule set to manage the lifecycle of objects in a\nstorage bucket. These rules automate the process of transitioning objects through\ndifferent storage classes or deleting them after they are no longer needed. The\nobjective is to optimize costs and manage data efficiently without manual intervention.\nThere are several cross-platform command-line tools available to tools for managing S3\nand S3-compatible stores, but this example offers guidance on s3cmd. For more\ninformation on S3, including local installation instructions, refer to DigitalOcean’s Setting\nUp s3cmd 2.x with DigitalOcean Spaces reference.",
@@ -200,6 +217,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure File Listing Permissions are Set (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "A Spaces bucket’s file listing is a list of the bucket’s contents in XML. It displays the\nnames (called keys) of every file in the bucket as well as other file information, like the\nfile sizes and last modified dates.\nOwners of a bucket set the visibility permissions of this file listing, which can be:\n• Public: Anyone on the internet can view the listing by visiting the base URL of\nthe bucket, even if the contents of individual files are set to Private.\n• Private: Only users who connect to the bucket using access keys can see the\ncontents.\nYou can set the visibility of the file listing when creating a bucket. On existing buckets,\nyou can view and edit the permissions on the bucket’s Settings tab. The bucket’s\nSettings tab can be found by selecting the individual bucket from the Spaces Access\nKeys landing page.",
@@ -213,6 +231,7 @@
     {
       "Number": "5.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Spaces CDN is Enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Spaces provides a built-in content delivery network (CDN), which is a network of edge\nservers that deliver content to users. Each point of presence (PoP), the location of a\ngroup of edge servers, sends content to the users that are physically closest to it. CDNs\nhelp deliver static and dynamic online content faster and more reliably, and provides a\nlayer of redundancy for websites.",
@@ -225,6 +244,7 @@
     {
       "Number": "5.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure CORS is Enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Client web applications loaded in one domain can interact with resources in a Spaces\nbucket with Cross-Origin Resource Sharing (CORS) configured.",
@@ -237,6 +257,7 @@
     {
       "Number": "5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Unneeded Spaces Bucket are Destroyed (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Destroying a Spaces bucket permanently and irrecoverably destroys the bucket and all\nof its objects. When you confirm the destruction of your last bucket, your Spaces\nsubscription ends automatically and you are no longer charged.",
@@ -249,6 +270,7 @@
     {
       "Number": "6.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Drive is Encrypted with LUKS on Top of Volume (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "DigitalOcean Volumes are scalable, SSD-based block storage devices. Volumes allow\nyou to create and expand your infrastructure’s storage capacity without needing to\nresize your Droplets.\nVolumes are encrypted at rest, which means that the data on a Volume is not readable\noutside of its storage cluster. When you attach a Volume to a Droplet, the Droplet is\npresented with a decrypted block storage device and all data is transmitted over\nisolated networks.\nFor additional security, you can also create a file system in a LUKS (Linux Unified Key\nSetup) encrypted disk on your Volume. This means that the disk will need to be\ndecrypted by the operating system on your Droplet in order to read any data.",

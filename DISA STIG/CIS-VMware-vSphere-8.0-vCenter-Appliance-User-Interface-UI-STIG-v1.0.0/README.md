@@ -6,8 +6,8 @@ Working files for the CIS VMware vSphere 8.0 vCenter Appliance User Interface (U
 
 | File | What it is |
 | --- | --- |
-| `CIS_VMware_vSphere_8.0_vCenter_Appliance_User_Interface_(UI)_STIG_Benchmark_v1.0.0.xlsx` | All 33 recommendations with their audit and remediation details |
-| `CIS_VMware_vSphere_8.0_vCenter_Appliance_User_Interface_(UI)_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `CIS_VMware_vSphere_8.0_vCenter_Appliance_User_Interface_UI_STIG_Benchmark_v1.0.0.xlsx` | All 33 recommendations with their audit and remediation details |
+| `CIS_VMware_vSphere_8.0_vCenter_Appliance_User_Interface_UI_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

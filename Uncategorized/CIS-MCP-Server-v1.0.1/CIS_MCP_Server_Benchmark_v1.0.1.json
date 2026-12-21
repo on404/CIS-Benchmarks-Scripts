@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS MCP Server Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MCP protocol version is pinned and logged (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "MCP servers, hosts, and gateways serve only operator-approved protocol revisions,\nsuch as 2026-07-28, and record the asserted protocol version for every request in\nstructured logs. The allowlist is configured explicitly rather than inherited from SDK\ndefaults, and it defines the revisions the endpoint serves, not only those it accepts per\nrequest. Serving older revisions alongside approved ones creates downgrade paths that\nbypass the allowlist. The allowlist is set no lower than 2025-06-18, the revision that\nintroduced the MCP-Protocol-Version header and header-body validation, because\na server that serves earlier revisions can read a request carrying no header as an\nearlier revision and process it silently. In Streamable HTTP, the protocol version is\nasserted in both the MCP-Protocol-Version header and the\n_meta.io.modelcontextprotocol/protocolVersion field, the two values\nagree, and the deployment rejects any request where they differ. In stdio the version is\ncarried only in _meta. A request that specifies a version outside the allowlist, omits a\nrequired version value, or carries conflicting values is rejected and logged rather than\nprocessed under a default protocol revision.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server capability baseline is established and documented (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "A documented capability baseline is defined and maintained for each MCP server,\nrecording which protocol components and settings it is approved to expose and which\nextensions it is approved to negotiate. Under the 2026-07-28 revision, a server\nadvertises this configuration in the capabilities object returned by\nserver/discover, where core components appear as top-level keys (Tools,\nResources, Prompts, Completions), each with its own settings such as\ntools.listChanged or resources.subscribe, and extensions appear in the\nextensions map keyed by a reverse-DNS ID such as\nio.modelcontextprotocol/tasks. The baseline records the full object with its\nvalues, not just the names, because a configuration can change materially without any\nname being added, for example by enabling tools.listChanged or raising an\nextension limit. It is stored as the canonical JSON capability object, a versioned artifact\nin the enterprise MCP registry under change control, and re-approved on every server\nversion change, configuration change, and scheduled re-discovery. The advertised\nconfiguration should not exceed or differ from the approved baseline, and any deviation\nis unauthorized drift the audit flags. Assessment is manual: the comparison is scripted,\nbut approving the baseline and adjudicating withdrawals require human judgement.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure newly advertised server capabilities are re-validated before invocation (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "When the set of capabilities a server advertises grows beyond its approved baseline,\nthe client and host re-evaluate the additions before permitting invocation. Newly\nadvertised capabilities do not inherit the approval granted to the baselined set. They are\nheld in a staging state until an explicit re-approval is recorded, and the host denies any\nattempt to invoke a staged capability. Under the 2026-07-28 revision, a client learns of\na capability change on a subscriptions/listen stream it has opened, filtered per\nnotification type through toolsListChanged, promptsListChanged, and\nresourcesListChanged. A server sends no notification type the client has not\nrequested, so the host opens and maintains one or more subscription streams that\ntogether cover the affected types. A host that does not subscribe receives no immediate\nchange signal and can detect drift only through scheduled or freshness-driven list\nrefreshes. List results also carry ttlMs and cacheScope, so a client may re-fetch a list\nwhen its freshness expires rather than in response to a notification. The staging gate\ntherefore runs on a diff against the approved baseline at every refresh of the capability\nset, not only when a notification arrives.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MCP client and server identity metadata is captured and validated against the asset inventory (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The self-asserted identity metadata that MCP clients and servers exchange is captured\nand validated against the identities and capability profiles in the enterprise MCP registry.\nUnder the 2026-07-28 revision, a client identifies itself in\n_meta[\"io.modelcontextprotocol/clientInfo\"] on each request and a\nserver in _meta[\"io.modelcontextprotocol/serverInfo\"] on each response.\nBoth fields carry a name and a version, and both are optional in the schema, so an\nimplementation configured not to send one is still conforming. The specification does\nnot define how a receiver treats a malformed identity value, and handling varies by\nimplementation. This Recommendation therefore never accepts a malformed value as\nan approved inventory identity and records it as a metadata-validation finding. Server\ncapabilities and supported protocol versions are obtained separately from the\nserver/discover result. The enterprise standard is that every approved client and\nserver emits these fields, the capturing layer records them, and each captured name\nand version is cross-referenced against the registry. An identity or version not in the\nregistry, or an advertised capability set that differs from the registered profile for that\nidentity, raises an alert and is treated as unauthorized asset expansion until reconciled.\nThese fields are self-reported and are not authenticated by the protocol. They are\ntreated as an inventory signal rather than proof of identity, and tool invocation is not\ngated on them. Where a deployment refuses an unrecognized server, the refusal is\nbound to an authenticated property of the connection, such as the mutual TLS identity,\nthe OAuth client or resource identity, or the pinned artifact hash under the supply-chain\nRecommendations, with the captured serverInfo recorded alongside as the\ncorrelation key.",
@@ -57,6 +62,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure stdio is preferred for local, single-user servers (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The stdio transport is used for local development environments and single-user tool\ndeployments, and Streamable HTTP is reserved for servers that must serve remote\nclients or multiple concurrent users. Each server's transport choice is inventoried, and a\ndocumented operational reason is kept on file for any server on a network-exposed\ntransport where stdio would suffice. When a local stdio server is later promoted to serve\nmultiple users, moving to Streamable HTTP means it must then meet the transport-\nsecurity requirements, TLS and Origin validation, and the applicable client-configuration\nrequirements.",
@@ -70,6 +76,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TLS is required for HTTP and plaintext is disallowed (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "MCP Streamable HTTP servers that carry sensitive data are expected to be deployed\nover a secure transport. The MCP specification requires Origin validation and\nrecommends authentication for HTTP deployments, but it does not prescribe a minimum\nTLS protocol revision. TLS 1.2 or higher is the baseline established here, consistent\nwith current enterprise TLS configuration guidance. A server that serves plaintext HTTP,\nnegotiates a legacy TLS version, or presents an expired certificate does not meet this\nbaseline.",
@@ -83,6 +90,7 @@
     {
       "Number": "2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure authentication propagates through proxies to request- scoped SSE responses (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Under the 2026-07-28 revision, each JSON-RPC request on the Streamable HTTP\ntransport is sent as its own HTTP POST, and the server answers with either a single\nJSON response or a request-scoped Server-Sent Events stream that carries any\nrequest-related notifications and then the final response. There is no standalone GET\nstream and no Last-Event-ID resumption. A request-scoped SSE stream is not\nresumable, so closing or dropping it cancels that request. If the client retries, the retry is\na new HTTP POST authenticated independently. When the MCP server is reached\nthrough one or more proxies, every hop preserves the authentication requirement, so an\nunauthenticated request cannot reach a streamed response.",
@@ -96,6 +104,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure required MCP request metadata headers are present and consistent with the request body (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Under the 2026-07-28 revision, every Streamable HTTP request mirrors selected\nrequest-body fields into HTTP headers so that gateways, load balancers, and\nobservability tooling can route and inspect requests without parsing the body. The MCP-\nProtocol-Version and Mcp-Method headers are required on every POST, with\nvalues matching the protocol version in the body's _meta and the JSON-RPC method\nrespectively. The Mcp-Name header is required on tools/call, resources/read,\nand prompts/get requests, with a value that matches the tool name, resource URI, or\nprompt name in the body. Values that cannot be represented as plain ASCII are carried\nin the specification's Base64 sentinel format, which the server decodes before\ncomparing. A server that processes the request body rejects any request with a missing\nrequired header or a header that disagrees with the body, using HTTP 400 and the\nHeaderMismatch JSON-RPC error (-32020). This Recommendation ensures those\nrejections are enforced, so a request cannot be routed or rate-limited as one operation\nwhile executing as another.",
@@ -109,6 +118,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Origin header is validated on all Streamable HTTP requests to prevent DNS rebinding attacks (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Streamable HTTP servers validate the Origin header on every incoming request. When\nthe Origin header is present and is not on the operator-configured allowlist, the server\nreturns HTTP 403. This is enforced on the request itself, not only on a CORS preflight.\nBecause non-browser MCP clients routinely send no Origin, the specification does not\nrequire an absent Origin to be rejected, and a server may accept it or, under a stricter\nlocal policy, reject it. The control targets a present, hostile Origin, which is the DNS-\nrebinding shape. For locally bound servers, bind to localhost and reject non-localhost\nOrigins.",
@@ -122,6 +132,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure stdio server credentials are sourced from the environment or OS credential store (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Source the stdio server's own credentials from environment variables, an OS keychain\nor secret store, or injected process credentials, and do not use MCP's HTTP browser-\nbased authorization flow to authenticate the client-to-server stdio connection. This does\nnot prohibit a tool or server from independently using OAuth to access a downstream\nservice. Under the 2026-07-28 specification, implementations using an stdio transport\ndo not follow the HTTP authorization specification and instead retrieve credentials from\nthe environment.",
@@ -135,6 +146,7 @@
     {
       "Number": "3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OIDC/OAuth 2.1 or short-lived API tokens are used for remote servers (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Remote (HTTP) MCP servers use transport-level authentication, OAuth 2.1/OIDC for\nuser access or the OAuth client_credentials flow for service-to-service access.\nTokens are scoped and audience-bound narrowly (see the Resource Indicators\nRecommendation), token lifetimes are kept short, and rotation is automated. Where a\ndeployment uses short-lived API tokens instead of interactive OAuth, those tokens are\naudience-bound to this server, validated server-side, issued by an enterprise-controlled\nissuer, and never long-lived static keys. Under the 2026-07-28 revision, clients\nvalidate the iss parameter on authorization responses. Client registration uses Client\nID Metadata Documents as the standard mechanism, where the client identifies itself\nwith a portable HTTPS URL rather than a per-server registration, with pre-registration\nand Dynamic Client Registration retained for backwards compatibility. A client that\nregisters through Dynamic Client Registration or pre-registration declares its OpenID\nConnect application_type, so the authorization server does not default a desktop\nor CLI client to web and reject its localhost redirect URI. It also binds registered\ncredentials to the issuing authorization server's issuer, re-registering when a resource\nmigrates between authorization servers rather than sending credentials to the wrong\nparty.",
@@ -148,6 +160,7 @@
     {
       "Number": "3.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure per-tool authorization policies are enforced (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Authorization for tool invocation is deny-by-default: tools are allowlisted per role or\nidentity, and every authorization decision (allow and deny) is logged with the tool name,\ncalling identity, the policy rule that matched, a timestamp, and a request or correlation\nidentifier that ties the decision to the invocation. Authorization is enforced server-side or\nat the gateway, never in the model or client.",
@@ -161,6 +174,7 @@
     {
       "Number": "3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure token passthrough to downstream APIs is forbidden (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "An MCP server never forwards a client-presented inbound token to a downstream API.\nUnder the MCP authorization specification, the server accepts only tokens whose\naudience is the MCP server itself. To call a downstream API, the server presents a\nseparate token whose audience is that downstream API, never the inbound token. It\nobtains that token through OAuth token exchange when acting on behalf of a user, or\nthrough client_credentials when acting as itself. Because the inbound token's\naudience is the MCP server and not the downstream API, it is never valid there.",
@@ -174,6 +188,7 @@
     {
       "Number": "3.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server-provided tool annotations are not relied upon for authorization or HITL gating decisions (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Authorization policies, RBAC rules, and human-in-the-loop (HITL) gating treat MCP tool\nannotations (readOnlyHint, destructiveHint, idempotentHint,\nopenWorldHint) and any other server-provided behavior annotation as untrusted and\nexclude them from access-control decisions. The specification requires clients to\nconsider tool annotations untrusted unless they come from a trusted server. All\nauthorization and HITL decisions instead rest on an enterprise-controlled tool risk\nclassification that maps tool names and identifiers to approved risk tiers. Annotations\nfrom verified internal servers may inform UI decisions (for example, showing a\nconfirmation dialog) but never substitute for enforcement.",
@@ -187,6 +202,7 @@
     {
       "Number": "3.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OAuth tokens are audience-bound to the MCP server using Resource Indicators (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "OAuth tokens are bound to the MCP server they are used with, so a token minted for\none server cannot be replayed at another. Clients send the Resource Indicators\nresource parameter in both the authorization request and the token request,\nidentifying this MCP server by its canonical URI, so the authorization server mints a\ntoken whose audience is this server. The MCP server validates that an inbound token's\naudience is itself and rejects a token bound to a different resource. Validating a present\niss parameter on authorization responses is a related client responsibility required\nunder the 2026-07-28 revision, not a resource-server check, and is covered by\nRecommendation 3.1.2.",
@@ -200,6 +216,7 @@
     {
       "Number": "3.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure OAuth discovery metadata is served over TLS and validated against the approved authorization server list (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "The OAuth discovery chain for every remote MCP server resolves only to approved\nauthorization servers, over TLS, from documents protected against unauthorized\nmodification. Under the 2026-07-28 revision, a client discovers where to obtain tokens\nby reading the server's Protected Resource Metadata, reached either through the\nresource_metadata parameter of a WWW-Authenticate challenge or, where the\nchallenge is absent, through the well-known protected-resource URIs (the sub-path\nform first, then the root form). The challenge is optional under this revision, so a server\nthat serves only the well-known document is conformant and the audit treats a missing\nchallenge as normal. The Protected Resource Metadata document names at least one\nauthorization server in authorization_servers, and an empty or absent list is\nprotocol-invalid and fails. The client then discovers each authorization server through its\nown metadata, retrieved by trying the OAuth Authorization Server Metadata forms and\nthe OpenID Connect Discovery forms in turn, including path-insertion and path-append\nvariants where the issuer has a path component. The Protected Resource Metadata\ndocument is served only over TLS, its resource value matches the server's canonical\nURI (the RFC 8707 resource identifier the audience-binding Recommendation relies\non), and every entry in its authorization_servers list appears in a change-\ncontrolled export of the enterprise's approved authorization servers. Each listed\nauthorization server's metadata publishes an issuer identical to the approved entry by\nsimple string comparison, which is the identity check the revision requires of clients. The\nfiles or configuration that generate these documents are writable only by the\ndeployment pipeline, enforced through Remediation and confirmed out of band. An\nadvertised authorization server absent from the approved export is a failure, and an\napproved authorization server not currently advertised is flagged for review.",
@@ -213,6 +230,7 @@
     {
       "Number": "3.3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure shared downstream service account identities are prohibited across multiple MCP tools or servers (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Each MCP server, and each tool that accesses backend systems or downstream APIs,\nuses a dedicated downstream service identity with the minimum permissions required\nfor that function. Sharing a service account, workload identity, or API credential across\nmultiple tools or servers is prohibited. An exception is allowed only when explicitly\napproved with a documented justification, an identified owner, a defined expiry date,\nand compensating controls on file, and approved exceptions are reviewed at least\nannually. The MCP specification does not mandate per-tool service identities, so this\nRecommendation is a hardening measure the specification leaves open.",
@@ -226,6 +244,7 @@
     {
       "Number": "3.3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure OAuth scopes are minimized and elevated progressively (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "MCP servers advertise the minimal set of scopes needed for basic functionality in\nProtected Resource Metadata scopes_supported and do not expose an over-broad\nor wildcard scope surface. During initial authorization a client requests only the scopes\nindicated by the WWW-Authenticate challenge or, absent a challenge scope, the\nadvertised scopes_supported. When a privileged operation returns an\ninsufficient_scope challenge, the client elevates through a step-up flow,\nrequesting the union of its previously requested scopes and the scopes named in the\nchallenge, so previously granted permissions are preserved. A granted token may\ntherefore carry more than the operation in progress requires, but every granted scope\nstays within an approved cumulative scope set that the deployment records in the\ncapability baseline, together with the per-tool scopes that compose it. Broad wildcard\nscopes such as admin:* are not granted unless a documented exception approves\nthem.",
@@ -239,6 +258,7 @@
     {
       "Number": "3.3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure confused-deputy safeguards are applied for static OAuth client IDs (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "An MCP server acting as an OAuth proxy with a shared static client ID toward a\ndownstream third-party authorization server, that lets MCP clients dynamically register\n(each obtaining its own client ID), and whose third-party authorization server sets a\nconsent cookie for the static client ID, implements the specification's confused-deputy\nmitigations. The third-party authorization server often lacks dynamic client registration,\nwhich is why the proxy uses one static client ID for all requests. Three mitigations apply.\n(1) Per-client consent keyed to each dynamically-registered MCP client's client_id,\nchecked before any redirect to the third-party authorization server, and never reused\nacross registrations. (2) Exact-string redirect_uri validation with no wildcards or\npattern matching, rejecting any request whose redirect_uri changed without re-\nregistration. (3) State parameter validation, with a cryptographically random single-use\nstate stored server-side only after consent is approved and validated at the callback.\nConsent records are logged with the registered MCP client's identity and a timestamp.",
@@ -252,6 +272,7 @@
     {
       "Number": "4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure per-tool consent or pre-approved allowlists are required (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "MCP hosts display the canonical tool definition to the operator before a tool is executed\nfor the first time, and require either an explicit user decision or a pre-approved allowlist\nentry before execution proceeds. The canonical tool definition includes at least the tool\nname, title, description, and input schema, the output schema where present, and the\nannotations, though server-provided annotations are untrusted and do not determine\nenterprise risk. The pre-approved allowlist path and the per-invocation consent path are\neach configured explicitly and are not interchangeable. A tool newly advertised or\nmodified through a notifications/tools/list_changed notification is not added\nto the allowlist automatically. The tool is quarantined until re-validated under the\ncapability baseline, after which it becomes eligible for allowlist addition or per-invocation\nconsent.",
@@ -265,6 +286,7 @@
     {
       "Number": "4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure project-scoped MCP server definitions are not enabled or executed without explicit user approval (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "A project-scoped server definition is one declared in configuration carried inside a\nproject or repository, rather than in the user's own global configuration. The MCP client\nor host does not enable or execute such a definition without an explicit user review and\napproval of it. A server definition specifies a command the client will launch, so trusting it\nis equivalent to agreeing to run that command. Auto-trust and auto-approval of project-\nscoped servers are disabled, so opening a shared or cloned workspace does not enable\nor launch its declared servers before the user has seen and approved them. Approval is\nper-project and precedes any launch of, or command execution from, a project-scoped\ndefinition.",
@@ -278,6 +300,7 @@
     {
       "Number": "4.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Elicitation requests are consented, redacted, and identity-bound (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The client presents each server-initiated elicitation with clear attribution of the\nrequesting server, provides decline and cancel options, lets the user review form\nresponses before they are sent, and requires an explicit user decision before any form\ndata is submitted or any URL is navigated to. Redaction filters remove personally\nidentifiable information, secrets, and other sensitive data from context surfaced during\nan elicitation exchange, and the client records that the redaction check ran. Server-\ninitiated elicitation is rate-limited. Each elicitation event is logged with the requesting\nserver identity, the mode, a request identifier, the user's decision and its source, the\nredaction result, and the mode-specific fields.\nThe 2026-07-28 specification sets two hard requirements. First, servers do not use\nform-mode elicitation to request secrets such as passwords, API keys, access tokens,\nor payment credentials, and use URL mode for those interactions. Second, for URL-\nmode flows the server securely associates any stored state with the individual user and\nverifies that the completing user is the one for whom the elicitation was generated,\nderiving identity from MCP authorization credentials where possible, to prevent\nphishing-based account takeover.",
@@ -291,6 +314,7 @@
     {
       "Number": "4.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Sampling consent and redaction controls are implemented where Sampling is in use (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "The host requires an explicit user decision before any server-initiated sampling request\nis forwarded to the model. Redaction filters remove personally identifiable information,\nsecrets, and other sensitive data from context before it is included in a sampling\npayload, and the host records that the redaction check ran. Server-initiated sampling is\nrate-limited. Each sampling event is logged with the requesting server identity, a request\nidentifier, the request type, the user's decision and its source, and the redaction result,\nwithout logging raw sensitive prompts.\nUnder the 2026-07-28 revision, the Sampling feature is deprecated. It is a client\ncapability, advertised per request in\n_meta.io.modelcontextprotocol/clientCapabilities, and delivered\nthrough a Multi Round-Trip Request rather than the standalone\nsampling/createMessage method used before this revision. These controls apply to\nany deployment still using sampling, and the documented migration path is to integrate\nthe LLM provider directly rather than relying on sampling.",
@@ -304,6 +328,7 @@
     {
       "Number": "4.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a human can deny tool invocations and sensitive or high-impact operations require confirmation (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "A human can always deny a tool invocation, and sensitive or high-impact operations\nrequire explicit confirmation before they execute. A compliant host makes clear which\ntools are exposed to the model, shows a clear indicator when a tool is invoked, and\nshows the tool inputs to the user before the call. Routine, non-sensitive read operations\nproceed without a prompt but are logged. Sensitive operations, and high-impact or\nirreversible operations such as external communications, financial or legal\ncommitments, security-posture changes, and destructive writes, require explicit human\nconfirmation or approval before execution. In agentic multi-step workflows, the same\nconfirmation applies to a sequence of operations that is collectively high-impact, so the\nhuman's ability to deny covers the aggregate effect, not only a single call. The operator\nmaintains the judgment of what is sensitive or high-impact independently of server-\nprovided tool annotations, which are untrusted unless they come from a trusted server.",
@@ -317,6 +342,7 @@
     {
       "Number": "4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure filesystem scope is restricted to least privilege and enforced by OS-level controls (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Each MCP server process is restricted to the minimum filesystem paths its declared\nfunctionality requires, and that restriction is enforced with OS-level access controls such\nas filesystem ACLs, mandatory access control policies (SELinux or AppArmor), or\ncontainer bind mounts, which the kernel imposes regardless of server behavior. The\nintended scope may be expressed through MCP Roots or, under the 2026-07-28\nrevision where Roots is deprecated, through workspace paths passed as tool\nparameters or resource URIs, and how scope is expressed does not change the\nrequirement. Whatever the expression mechanism, treat it as an advisory hint and do\nnot rely on it for containment. The OS-level controls are the actual security boundary,\nand they enforce the same least-privilege scope at the kernel level.",
@@ -330,6 +356,7 @@
     {
       "Number": "4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MCP stdio server subprocess environment is restricted to the minimum required variables (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "When spawning stdio MCP server subprocesses, the host constructs the subprocess\nenvironment from a documented allowlist of required variables rather than inheriting the\nfull parent environment. Only variables required for the server's declared functionality,\nas documented in the capability baseline, are forwarded, and all others are excluded by\ndefault. The allowlist is a per-server configuration artifact, reviewed whenever the\nserver's capability baseline changes.",
@@ -343,6 +370,7 @@
     {
       "Number": "4.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure untrusted Resource URIs are not directly dereferenced outside MCP without scheme and destination policy (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The host does not directly dereference an untrusted Resource URI or resource link\nthrough the browser, an OS protocol handler, or an arbitrary network fetcher unless the\nscheme and destination are explicitly permitted. A Resource URI is an identifier, and its\nscheme does not authorize local action. A file: // Resource URI identifies a resource\nthat behaves like a filesystem but need not map to a physical local file, so the host\nreads it through the server with resources/read rather than opening a local path.\nThe host distinguishes three handling paths. For MCP-mediated resource access, the\nhost sends the URI to the MCP server in a resources/read request and does not\ndereference it locally. For direct external fetch or navigation, which the specification\nallows for https:// resources a client can load on its own, the host applies a scheme\nand destination allowlist, requires user confirmation for destinations that are not pre-\napproved, and applies SSRF protections. For OS protocol handler invocation, the host\ndefaults to deny unless the scheme is explicitly approved. The allowlist covers both\nResource URIs returned directly by the server and URIs the model or client constructs\nfrom tool outputs.",
@@ -356,6 +384,7 @@
     {
       "Number": "4.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MCP Apps content is rendered in sandboxed isolation with Content Security Policy enforced from declared metadata (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Where the MCP Apps extension (io.modelcontextprotocol/ui) is in use, the host\nrenders all UI resource content inside a sandboxed execution context with a Content\nSecurity Policy constructed from, and never looser than, the domains declared in the\nresource's metadata. The extension delivers HTML documents (MIME type\ntext/html;profile=mcp-app, URI scheme ui://) that the host renders in a\nsandboxed iframe. The extension specification requires sandboxed rendering for all\nview content and requires the host to build the CSP from the declared csp metadata\n(connectDomains, resourceDomains, frameDomains, baseUriDomains). When\nthat metadata is absent, a restrictive default applies (default-src 'none', with\nframe-src 'none' and base-uri 'self' where those are not declared). The host\nmay restrict further but must not allow any undeclared external domain. Web-based\nhosts additionally interpose the sandbox proxy on a separate origin, as the extension\nspecifies. The host logs the effective CSP applied to each rendered resource.",
@@ -369,6 +398,7 @@
     {
       "Number": "4.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MCP Apps permission requests default-deny, all app-to-host messages are logged, and high-risk channels are consented (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Where the MCP Apps extension (io.modelcontextprotocol/ui) is in use, the host\ntreats an app's requested capabilities as default-deny, logs every message the app\nsends to the host, and requires explicit user consent for the high-risk channels. The\nextension lets a UI resource request the camera, microphone, geolocation, and\nclipboardWrite permissions and tells apps not to assume any are granted. The host\ndoes not honor a requested permission automatically. It grants one only on a recorded\nper-permission user decision and denies the rest by default. All View-to-host JSON-RPC\nis auditable, so the host logs every app-to-host message, including ui/message,\nui/update-model-context, ui/open-link, tools/call, and\nresources/read, with the requesting server identity. The extension leaves per-\nmessage consent to the host, so as a requirement beyond the extension, the host\nadditionally gates the two high-risk channels behind explicit user consent:\nui/message, which sends content to the host chat, and ui/update-model-\ncontext, which injects content into the model context. The host also enforces the\n_meta.ui.visibility declaration, keeping tools whose visibility omits \"model\" out\nof the agent's tool list and rejecting an app tools/call for any tool whose visibility\nomits \"app\", so an app cannot invoke a tool it was not granted.",
@@ -382,6 +412,7 @@
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure tool schemas and argument types are validated (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The server validates every tool input and output against the tool's advertised schema at\nthe server middleware layer before the tool executes. Validation uses the JSON\nSchema dialect each schema declares in $schema, defaulting to 2020-12 when none\nis declared. A tools/call request that fails the CallToolRequest structure is a\nprotocol error. A well-formed call whose arguments fail the tool's input schema is\nsurfaced as a tool execution error in a normal result with isError set to true, not as a\n-32602 protocol error. Where a tool declares an outputSchema, the server returns\nstructured results that conform to it. The server sanitizes the whole tool schema,\nincluding tool names, parameter names, descriptions, and outputs, not only\ninputSchema. The validator accepts the full schema vocabulary the 2026-07-28\nrevision permits, including composition keywords, conditionals, and internal $ref and\n$defs. inputSchema keeps a type: \"object\" root, and outputSchema may be\nany valid schema, including arrays and primitives. Implementations do not automatically\ndereference external $ref URIs, and schema depth and validation time are bounded,\nas the revision recommends.",
@@ -395,6 +426,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure resource templates with explicit URI patterns and MIME types are used (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The server exposes resources through predictable, well-defined URI template patterns\nwith an explicit MIME type for each resource type. The specification makes mimeType\noptional on resource definitions and templates, and this Recommendation requires it be\nset explicitly so the client interprets each resource type unambiguously, which is stricter\nthan the base protocol. The server validates every substituted URI-template value\nagainst the expected pattern before constructing the final URI. A read of a non-existent\nresource is rejected with a JSON-RPC -32602 error, the code the specification defines\nfor that case. Resource templates advertise parameterized resources and are not the\nexhaustive set a server serves, because a server may also expose individual resources\nthat no template describes. Where a deployment intends the approved templates to be\nan access-control namespace so that a read outside it is denied, that is a stricter CIS\nposture, not a base-protocol requirement. Where a deployment also serves resource\nbytes over HTTP directly to a user agent, for example a separate download endpoint or\nan https:// resource the host renders, that HTTP surface sets X-Content-Type-\nOptions: nosniff to prevent content-type sniffing. That surface is outside the MCP\nresources/read mechanism, where content is delivered inside the JSON-RPC result\nwith a declared mimeType.",
@@ -408,6 +440,7 @@
     {
       "Number": "5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure prompt templates declare and validate their arguments (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The server publishes MCP prompts with an explicit arguments declaration for every\nparameter. Each argument names the parameter with a non-empty name, and where it\nmarks whether the argument is required it uses a boolean required value, so the\nclient knows what to supply. The base protocol makes the arguments list optional, so\nrequiring an explicit declaration for parameterized prompts is a stricter posture. The\nserver validates provided argument values before processing. This Recommendation\nrequires it to reject an invalid prompt name or a missing required argument with a\nJSON-RPC -32602 error, which the specification recommends and this\nRecommendation elevates to a deterministic requirement for auditing. By design,\nprompts are user-controlled and explicitly selected, so a deployment runs prompt logic\nonly in response to an explicit, identifiable prompts/get call and not as a side effect of\ndiscovery or another operation. The server records the prompt name for every\ninvocation to support supply-chain traceability. Where the deployment versions prompts\nout of band, it records that version because the prompt model carries no version field.",
@@ -421,6 +454,7 @@
     {
       "Number": "5.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure listChanged notifications are rate-limited to prevent client flooding (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "The server applies rate limiting or debouncing per notification type to list_changed\nnotifications and other server-to-client event emissions, to prevent client floods and\ndenial-of-service conditions. Under the 2026-07-28 revision, these notifications flow\non the subscriptions/listen stream to clients that opted into the corresponding\ntype through toolsListChanged, promptsListChanged, or\nresourcesListChanged. Each type is an independent subscription, so the throttle\napplies per type on that stream. The server enforces a minimum interval between two\nsuccessive list_changed notifications of the same type, and batches or applies cool-\ndown logic to high-frequency change events. The server logs the rate of its notification\nemissions so anomalous spikes can be detected.",
@@ -434,6 +468,7 @@
     {
       "Number": "5.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sessions are not used as authentication and, where present, are bound to user identity (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Under the 2026-07-28 revision, the protocol-level session and the Mcp-Session-Id\nheader are removed. Every request carries its protocol version, self-reported client\nidentity metadata, and client capabilities in _meta, and none of these is authentication.\nFor a remote HTTP server, authentication and authorization are established\nindependently for each request through the transport authorization framework, and an\ninvalid or absent credential is rejected, so a session identifier or a continuity handle is\nnever proof of identity. Where an application needs continuity across calls, it uses an\nexplicit, server-issued handle passed as an ordinary tool argument, which the\nspecification treats as an application value rather than a credential. Building on the\nspecification's non-normative guidance for such handles, this Recommendation requires\nthat the handle be generated from a cryptographically secure random source, be non-\nguessable, be bound to the authenticated identity, be re-validated against that identity\non every use, and expire after a server-defined duration. For deployments still on\n2025-11-25, the same principle applies to the protocol session.",
@@ -447,6 +482,7 @@
     {
       "Number": "5.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure legacy Streamable HTTP session and stream- resumption mechanisms are disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Under the 2026-07-28 revision, a server does not implement the legacy Streamable\nHTTP session and stream-resumption mechanisms that earlier revisions defined. A\nserver that supports only this revision responds to a standalone GET or a DELETE on\nthe MCP endpoint with 405, ignores a client-supplied Mcp-Session-Id header and\nneither mints nor echoes one, and ignores a Last-Event-ID header while still serving\nthe request normally, because streams are not resumable. These mechanisms were\nremoved in 2026-07-28, so a server that still honors them exposes a legacy session\nor replay surface an attacker can use to receive another identity's server-initiated\nmessages or to resume a stream that should not be resumable. Deployments that\nstream must also scope each streamed response to its originating authenticated\nrequest so it cannot be retrieved across identities. This request-scoped SSE property is\nconfirmed by reviewing the transport and authentication configuration.",
@@ -460,6 +496,7 @@
     {
       "Number": "5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure logs are separated from the protocol stream in stdio mode (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "In stdio transport mode, stdout is reserved exclusively for valid JSON-RPC protocol\nmessages. A valid message is a response correlated by id, or a notification that relates\nto an in-flight request or an active subscription. A server does not write JSON-RPC\nrequests to stdout under the 2026-07-28 revision because server-initiated\ninteraction uses the multi round-trip pattern inside a response rather than a server-\noriginated request. No log output, diagnostic message, progress banner, or debug line\nmay be written to stdout, and all logging goes to stderr or a file sink. The\nrequirement is unconditional: a single invalid line on stdout is a failure. Logger\nconfiguration is verified at startup to confirm no appender or handler writes to stdout\nbefore the server accepts connections.",
@@ -473,6 +510,7 @@
     {
       "Number": "5.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure path traversal and arbitrary filesystem access are prevented (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The server normalizes and canonicalizes every filesystem path supplied as a tool or\nresource parameter before any access-control check or filesystem operation.\nCanonicalization resolves symbolic links, for example os.path.realpath() in\nPython or fs.realpathSync() in Node.js, before comparing the resolved path\nagainst the configured allowlist of approved directories. Symlink bypass and ../\ndirectory traversal are two independent attack paths, and each is guarded. The read is\nrejected unless the resolved real path is the approved root itself or a descendant of it,\ncompared by path component and not by string prefix, so an approved root such as\n/srv/approved does not admit a sibling such as /srv/approved_evil. Every\nrejected attempt is logged as a security event.",
@@ -486,6 +524,7 @@
     {
       "Number": "5.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure authorization, scope, and expiry controls are enforced on MCP Tasks (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "MCP Tasks are long-running operations that return a task handle for asynchronous\nstatus polling and result retrieval. Because the Tasks extension defines task lifecycle\nmanagement but leaves access control to implementations, authorization is enforced\nindependently at task creation, status polling, and result retrieval. The server ensures\ncallers can only access tasks they created and re-validates authorization when results\nare retrieved since credentials may be revoked or expire during execution. Task handles\nare generated from a cryptographically secure random source, remain non-guessable,\nand never serve as proof of identity on their own. Although the extension makes ttlMs\nnullable and expiration optional, Level 2 deployments enforce a finite, non-null retention\nperiod through ttlMs as a CIS hardening measure. In the 2026-07-28 revision, Tasks\nis an extension (io.modelcontextprotocol/tasks) negotiated through extension\ncapabilities and implemented through tasks/get, tasks/update, and\ntasks/cancel. The extension defines no tasks/list method, so callers cannot\nenumerate tasks.",
@@ -499,6 +538,7 @@
     {
       "Number": "5.6.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure idempotency keys are required for side-effecting tool calls and duplicate side effects are prevented (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "The server requires a client-supplied idempotency key for every side-effecting tool call\nand uses that key to de-duplicate retries, so a request is not executed twice. In MCP's\nstateless model, interrupted operations are recovered by re-issuing the request with a\nnew request ID, which makes the idempotency key, rather than request tracking, the\nmechanism that guarantees safe replay. Duplicate detection is scoped to the\nauthenticated principal, target server or resource, tool name, idempotency key, and a\ncanonical fingerprint of the request arguments. A request with the same key and\nfingerprint returns the previously stored result instead of re-executing. A request that\nreuses a key with a different fingerprint is rejected as an idempotency conflict, to\nprevent payload substitution or cross-principal result exposure. Multi-node deployments\nrequire a shared idempotency store because any node may process a retried request.\nThe Idempotency-Key header and cached-result indicator are conventions defined by\nthis Recommendation and are not MCP specification fields.",
@@ -512,6 +552,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure model context is minimized and MIME handling is honored (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The server sends only the minimum context necessary for the model to complete the\ncurrent operation. Where the server requests a model generation through sampling, that\nrequest travels inside an InputRequiredResult under the multi round-trip request\npattern. The includeContext parameter defaults to none, with the thisServer and\nallServers values deprecated, so a compliant request does not pull in server or\ncross-server context unless the operator opts in. Content filters and size constraints are\napplied to resource content before it is placed in a sampling payload or forwarded\ndirectly to a model provider. Arbitrary or unvalidated bytes are not injected into text\ncontext, and where image or audio context is intentionally supported, it is validated and\npassed as the provider's typed image or audio representation (base64 data with a\nmimeType) rather than as text. Secrets, credentials, and other sensitive data are\nredacted or excluded before context is forwarded to the model. A maximum context\npayload size is defined and enforced at the server middleware layer, coordinated with\nrecommendation 10.2. Because sampling is deprecated as of the 2026-07-28\nrevision, the same minimization and scrubbing apply to any context sent to a model\nprovider through a direct integration.",
@@ -525,6 +566,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure tokens and keys are protected in clients and servers (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "All credentials (API tokens, OAuth client secrets, service-account keys) are stored in\nsystem keychains, managed secret stores, or KMS-backed stores. As a CIS hardening\nposition, secret values are not embedded in deployed configuration or artifacts in any\nform, including encrypted, and are referenced from the managed store at runtime\ninstead. Automated credential rotation is in place, with alerts for credentials approaching\nexpiry.",
@@ -538,6 +580,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure outbound proxy and DNS controls are applied for resource fetchers (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "All outbound network access from MCP server processes is forced through a configured\negress proxy. DNS resolution is restricted to approved internal resolvers, and FQDN\nallowlists are enforced for all resource-retrieval operations. Direct outbound connections\nto arbitrary IP addresses, or to external hostnames not on the approved FQDN list, are\nblocked. All outbound connection attempts, including blocked ones, are logged as\nsecurity events.",
@@ -551,6 +594,7 @@
     {
       "Number": "7.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure lifecycle and invocation metadata is recorded (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Structured audit-log entries are generated for MCP lifecycle events and invocation\noperations. Under the 2026-07-28 stateless model, server/discover calls and the\nper-request protocol metadata in each request's _meta\n(io.modelcontextprotocol/protocolVersion,\nio.modelcontextprotocol/clientCapabilities, and\nio.modelcontextprotocol/clientInfo) are recorded, together with the server\nidentity each result reports in _meta as io.modelcontextprotocol/serverInfo.\nThe invocation operations tools/call, resources/read, and prompts/get are\nrecorded (input metadata, but not full argument payloads for privacy-sensitive tools),\nalong with authentication events, elicitation exchanges, human approval and denial\ndecisions, and Task lifecycle events. Every entry carries a synchronized timestamp, an\nevent type, the producing server's identity, and a correlation identifier tying one\nrequest's events together (the JSON-RPC request id or a deployment correlation value).\nWhere distributed tracing is enabled, the traceparent trace and span identifiers are\nrecorded alongside that correlation identifier, not in place of it. Logs are shipped to a\ncentralized store with integrity controls, captured at the server (stderr or an\nOpenTelemetry exporter) rather than through the deprecated MCP logging utility.",
@@ -564,6 +608,7 @@
     {
       "Number": "7.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure non-null JSON-RPC request IDs are enforced and included in audit logs (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The protocol's JSON-RPC id rules are enforced, and the request id is recorded in the\naudit log. A request id must be a string or an integer, must not be null, and must not\nmatch the id of another request the sender has issued but not yet received a response\nfor. The uniqueness requirement covers only requests still in flight: once a request\ncompletes, its id may be reused, so enforcement applies to ids awaiting a response\nrather than to every id ever seen. A server that receives a null id, or an id that collides\nwith one of its own outstanding requests, rejects the message as a JSON-RPC Invalid\nRequest with error code -32600 and HTTP 400. The JSON-RPC request id is recorded\non each audit-log entry so a logged event can be tied back to the request that produced\nit.",
@@ -577,6 +622,7 @@
     {
       "Number": "7.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MCP audit records carry accurate, monotonic timestamps (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Every record in the MCP audit stream carries a timestamp that is present, encoded in a\nconsistent ISO 8601 format, non-decreasing within the audit stream, and close to real\ntime. The property applies to the recorded timestamp values, not to any particular host\ntime service. The timestamp field is read by name from the pinned audit-log schema.",
@@ -590,6 +636,7 @@
     {
       "Number": "7.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure alerts are generated on audience and issuer validation failures (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "A structured audit event is emitted whenever a token audience or an authorization-\nserver issuer fails validation, and each event carries a recognized event identifier and a\nstandardized error code. A SIEM rule alerts the security operations team on those\nevents. Two kinds of failure are covered. In its resource-server role, an MCP server\nvalidates that an access token was issued for it as the intended audience and returns\nHTTP 401 when it is not. As an OAuth client, an MCP client validates the issuer (iss)\non an authorization response to catch a response returned by the wrong authorization\nserver.",
@@ -603,6 +650,7 @@
     {
       "Number": "7.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure notifications/cancelled and notifications/progress messages are monitored for behavioral anomalies (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "Cancellation and progress signals are monitored for anomalous patterns, with\ncancellation, progress, and task lifecycle kept distinct and each correlated by the\nidentifier the protocol defines for it. Cancellation depends on the transport: on stdio it is\na notifications/cancelled message keyed by params.requestId, while\nStreamable HTTP has no such message and cancellation appears as a response-\nstream close or abort seen at the server or gateway. Progress is correlated by the\nprogressToken carried in _meta, and task lifecycle, where the Tasks extension is in\nuse, is a separate mechanism using a server-generated taskId. Per-server baselines\nfor cancellation rate, stream-close rate, and progress frequency and payload volume\nare established over a learning period. An alert is raised when a server deviates from its\nbaseline in a rolling window, or when a cancellation requestId or progress\nprogressToken matches no request the deployment issued. Because stream\nresumability was removed at this revision, a request re-issued after a broken stream\ncarries a new id, and the baseline excludes it as a legitimate near-duplicate.",
@@ -616,6 +664,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure third-party MCP servers and connectors are vetted and allowlists are enforced (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Code review and security assessment are required for every third-party MCP server and\nconnector before it is approved for use. MCP hosts and clients enforce a runtime\nallowlist so that only approved servers can be connected to. Each allowlist entry is\nkeyed on the server's server.json name together with its approved distribution\nlocator, version, and content digest. A remote server is additionally keyed on its exact\napproved origin. The server.json name only identifies who may publish under a\nnamespace, not whether the installed instance is the approved build, so it is one\ncomponent of the key rather than the whole basis of trust. The allowlist covers every\ndistribution channel the deployment installs from, including remote server URLs, not just\na single ecosystem. The current MCP Registry package types are npm, pypi, nuget,\noci, and mcpb, given as an example rather than a fixed set. The approved tool,\nresource, prompt, and permission surface of each allowlisted server is documented. Any\nexpansion or material change to that surface, or to the executable package, is blocked\nuntil it has been reviewed and promoted through the approval workflow.",
@@ -629,6 +678,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure third-party MCP servers are pinned to a verified content hash and re-vetted before updates (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Each approved third-party MCP server has a recorded SHA-256 content hash of its\napproved artifact, computed the same way the audit recomputes it. The approved\nartifact is unambiguous: a canonical package archive, an oci manifest digest, an mcpb\nartifact, or a deterministic bundle-manifest artifact generated by a documented process.\nThis keeps a single-file entry point from leaving dependencies outside the integrity\nboundary. Where a native SHA-256 pin exists it is recorded directly: mcpb fileSha256\nis SHA-256, and an oci digest is SHA-256 when the reference uses sha256:.\nOtherwise the algorithm is preserved, or an enterprise SHA-256 is computed by the\ndocumented procedure. npm integrity is SHA-512 and pip hash-checking is operator-\nprovided (SHA-256 recommended). Both are verified once, at install time, and are\nseparate from the recorded hash. The recorded hash is keyed to the server's identity:\nthe package.json mcpName for npm installs, the server.json name for registry-\nstyle layouts, and the bundle manifest identity for mcpb. Before starting a server, the\nhost or gateway recomputes the hash of its artifact and refuses to start it if the value\ndiffers from the one recorded for its identity. An installed server with no recorded\napproved hash is also refused. Any update to a third-party server triggers a re-vetting\nworkflow equivalent to initial onboarding before the new version is permitted. The\napproved hash and the re-vetting approval are recorded in the enterprise capability\nbaseline.",
@@ -642,6 +692,7 @@
     {
       "Number": "8.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure third-party MCP server artifacts are served exclusively from an internal private mirror (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Enterprises permitting third-party MCP servers maintain an internal private mirror of all\napproved server artifacts, where each server's provenance has been vetted and its\ncryptographic hashes verified against official publisher records. Production MCP hosts\ninstall packaged servers only from this internal mirror across every installable channel\nthe deployment uses, which may be a self-hosted package mirror and an internal\ncontainer registry. The current MCP Registry package types are npm, pypi, nuget,\noci, and mcpb, named as examples rather than a set every deployment must have. A\nremote MCP server is a live endpoint URL rather than a mirrorable artifact, so its\nequivalent control is to approve its exact origin and route access through an approved\nenterprise egress gateway or private connector, not to mirror it. An internal MCP registry\nimplementing the MCP Registry OpenAPI interface may hold approved discovery\nmetadata for both, but that metadata catalog is distinct from the package artifact\nrepository that serves the code, and the two roles are not conflated. Direct access from\nproduction hosts to external community sources, including registry.npmjs.org,\npypi.org, public container registries, release-hosted mcpb artifacts, and the public\nMCP Registry, is blocked by network egress controls, and remote-server access is\nconfined to the approved origins through the gateway.",
@@ -655,6 +706,7 @@
     {
       "Number": "9.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure remote MCP servers run in containers or VMs with least privilege and gateway ingress controls applied (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Streamable HTTP MCP servers run in containers or VMs with non-root user identities\nand read-only root filesystems. All Linux capabilities are dropped, with only an approved\nset added back, and the process cannot regain privileges through setuid or file\ncapabilities (no-new-privileges). Kernel-enforced confinement (seccomp and\nAppArmor, or an equivalent mandatory access control profile) is left enabled rather than\ndisabled. Servers sit behind a gateway that enforces ingress policy. Authorization\nenforcement, rate limiting, anomaly detection, and a kill switch are centralized at the\ngateway rather than implemented separately in each server. An ingress gateway does\nnot mediate the server's outbound connections, so egress confinement is enforced at\nthe host or network layer.",
@@ -668,6 +720,7 @@
     {
       "Number": "9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the MCP server process is confined to its working set by OS-level kernel-enforced controls (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Each MCP server process is confined to the directories it legitimately needs by OS-level\nenforcement that the kernel applies regardless of what the server code attempts.\nSuitable mechanisms include POSIX ACLs, a mandatory access control profile such as\nAppArmor or SELinux, and container bind mounts for containerized deployments. The\ndeployment selects the mechanism, and whichever is used, the service account's\neffective filesystem access is confined to its working set. MCP Roots is a deprecated\nadvisory feature that a server can ignore, so it is never the boundary and is not relied on\nfor containment. The boundary is verified as the MCP service account, by reading a\nknown file inside the working set and being denied a known file outside it, and denied\nattempts are logged for anomaly detection.",
@@ -681,6 +734,7 @@
     {
       "Number": "9.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure local stdio MCP servers run under least-privilege identities with sandbox or container isolation (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Each local stdio MCP server runs under a least-privilege identity and inside an isolation\nboundary that limits its filesystem reach, network egress, and ability to spawn\nsubprocesses to what its declared function requires. A stdio server is a subprocess of\nthe host and, without such a boundary, inherits the full privileges of the host user: every\nfile, credential, environment variable, and network destination that user can reach. The\nisolation boundary may be a container, an operating-system sandbox, systemd\nsandboxing directives, or a mandatory access control profile combined with capability\nrestrictions. The mechanism varies by platform, but the required properties do not. The\nexecution identity is non-privileged, and where feasible it is distinct from or restricted\nrelative to the interactive user. Filesystem access is limited to the paths the server's\ndeclared function requires. Outbound network access is limited to the destinations the\nserver's function requires, which is none for a server with no network function.\nSubprocess execution is disabled or restricted to declared helper binaries. In higher-risk\nenvironments, sandboxed execution is the default for all local servers, with exceptions\ndocumented.",
@@ -694,6 +748,7 @@
     {
       "Number": "10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure safe, static resources are cached with freshness limits and per-user data is never shared-cached (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Genuinely immutable or infrequently changing resources are cached using ETag or\nLast-Modified headers, which enable conditional requests, and static content carries\nappropriate Cache-Control directives for client-side caching. Cached entries are\ninvalidated when a resource updates, and a relevant change notification invalidates a\ncached result immediately, even before its ttlMs elapses. Authorization decisions,\nsecurity-sensitive resource content, and resources that vary by user identity are never\nheld in a shared cache. This Recommendation covers two caching layers. At the HTTP\nlayer, static resource content served over HTTP carries validators and a Cache-\nControl policy, and dynamic or identity-sensitive content is marked no-store or\nprivate. At the protocol layer, the 2026-07-28 revision requires the cacheable-result\nfields resultType, ttlMs, and cacheScope on the results of resources/list,\nresources/read, resources/templates/list, tools/list, prompts/list,\nand server/discover. Every ordinary result carries resultType: \"complete\".\nAny per-user or identity-sensitive result is marked cacheScope: private, so a\nshared intermediary reuses it only within the same authorization context. Only genuinely\nnon-identity-specific data is marked cacheScope: public. Because a public result\nmay be shared across callers even from an authenticated endpoint, cacheScope is set\nalongside per-primitive access control and is not relied on alone.",
@@ -707,6 +762,7 @@
     {
       "Number": "10.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure request and response body size limits, token budgets, and per-principal quotas are enforced (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "MCP servers enforce maximum size limits on all inbound JSON-RPC request bodies.\nServers bound the size of a non-streaming result payload, and bound the size of each\nindividual message in a streamed or long-lived response, rather than applying a single\ntotal ceiling across an arbitrarily long stream. Servers that proxy model calls enforce\ntoken-budget limits per request and per workload. Per-principal and per-tenant rate\nquotas are enforced independently of global server rate limits. A principal is an\nauthorization context or an application-defined workload scope, not an MCP transport\nconnection, because the protocol is stateless and a connection is not a session. Body-\nsize limits are enforced both at the reverse proxy and in MCP application middleware,\nso that a proxy misconfiguration does not remove the only line of defense.",

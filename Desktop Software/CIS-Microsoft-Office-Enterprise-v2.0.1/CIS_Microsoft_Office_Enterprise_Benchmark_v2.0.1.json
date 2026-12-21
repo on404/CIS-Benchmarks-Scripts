@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Office Enterprise Benchmark v2.0.1",
   "document_version": "2.0.1",
   "recommendations": [
     {
       "Number": "1.1.4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Add-on Management' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting manages Internet Explorer add-ons — which add-ins are always\nenabled, always disabled (blocked), or configurable by the user.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -18,6 +20,7 @@
     {
       "Number": "1.1.4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Bind to object' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting determines whether Microsoft Internet Explorer performs its typical safety\nchecks on Microsoft ActiveX® controls when opening URLs that are passed to it by an\nOffice application. By default, Internet Explorer performs additional safety checks when\nActiveX controls are initialized. Specifically, it prevents the control from being created if\nthe kill bit is set in the registry. It also checks the security settings for the zone of the\nURL in which the control is instantiated to determine whether the control can be safely\ninitialized. For the same behavior of the selectable applications, such as Excel and\nWord when they instantiate the use of Internet Explorer, the policy must be Enabled\nand the applications selected.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -31,6 +34,7 @@
     {
       "Number": "1.1.4.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Consistent Mime Handling' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Internet Explorer uses Multipurpose Internet Mail Extensions (MIME) data to determine\nfile handling procedures for files received through a Web server. This policy setting\ndetermines whether Internet Explorer requires all file-type information provided by Web\nservers to be consistent.\nFor example, if the MIME type of a file is text/plain but the MIME data indicates that the\nfile is actually an executable file, Internet Explorer changes its extension to reflect this\nexecutable status. This capability helps ensure that executable code cannot\nmasquerade as other types of data that may be trusted.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -44,6 +48,7 @@
     {
       "Number": "1.1.4.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable user name and password' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether Internet Explorer opens URLs containing user information\nthat are passed to it by an Office application.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -57,6 +62,7 @@
     {
       "Number": "1.1.4.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Information Bar' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether the Information Bar is displayed for Internet\nExplorer processes when file or code installations are restricted. By default, the\nInformation Bar is displayed for Internet Explorer processes.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -70,6 +76,7 @@
     {
       "Number": "1.1.4.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Local Machine Zone Lockdown Security' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "When Internet Explorer opens a Web page, it places restrictions on what the page can\ndo, based on the page's Internet Explorer security zone. There are several possible\nsecurity zones, each with different sets of restrictions. The security zone for a page is\ndetermined by its location. For example, pages that are located on the Internet will\nnormally be in the more restrictive Internet security zone. They might not be allowed to\nperform some operations, such as accessing the local hard drive. Pages that are\nlocated on your corporate network would normally be in the Intranet security zone, and\ntherefore have fewer restrictions.\nThis setting allows for configuration of policy settings in the zone consistent with a\nselected security level, for example, Low, Medium or High.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -83,6 +90,7 @@
     {
       "Number": "1.1.4.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Mime Sniffing Safety Feature' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether Internet Explorer MIME sniffing prevents\npromotion of a file of one type to a more dangerous file type. For example, it does not\nallow scripts to run from a file marked as text.\nFor Office, this setting affects any web-based content that is accessed within Office.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -96,6 +104,7 @@
     {
       "Number": "1.1.4.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Navigate URL' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether Internet Explorer attempts to load malformed URLs that\nare passed to it from Office applications.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -109,6 +118,7 @@
     {
       "Number": "1.1.4.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Object Caching Protection' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting defines whether a reference to an object is accessible when the user\nnavigates within the same domain or to a new domain. For Office, this applies to URLs\naccessed within Office applications. By default, in Internet Explorer, a reference to an\nobject is no longer accessible when the user browses to a new domain. There is a new\nsecurity context for all scriptable objects so that access to all cached objects is blocked.\nAdditionally, access is blocked when browsing within the same domain (fully qualified\ndomain name). A reference to an object is no longer accessible after the context has\nchanged due to navigation.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -122,6 +132,7 @@
     {
       "Number": "1.1.4.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Protection From Zone Elevation' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting prevents processes running in one zone from being elevated to\nhigher privileges in another zone. Zone elevation attacks can be severe and happen\nrelatively frequently.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -135,6 +146,7 @@
     {
       "Number": "1.1.4.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Restrict ActiveX Install' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting enables blocking of ActiveX® control installation prompts for Internet\nExplorer processes. Users often choose to install software such as ActiveX controls that\nare not permitted by their organization's security policy. Such software can pose\nsignificant security and privacy risks to networks.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -148,6 +160,7 @@
     {
       "Number": "1.1.4.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Restrict File Download' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting suppresses file download prompts that are not user-initiated. In\ncertain circumstances, websites can initiate file download prompts without interaction\nfrom users. This technique can allow websites to put unauthorized files on users' hard\ndrives if they click the wrong button and accept the download.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -161,6 +174,7 @@
     {
       "Number": "1.1.4.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Saved from URL' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether Internet Explorer evaluates URLs passed to it by Office\napplications for Mark of the Web (MOTW) comments.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -174,6 +188,7 @@
     {
       "Number": "1.1.4.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Scripted Window Security Restrictions' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the Scripted Window Security Restrictions security feature,\nwhich restricts pop-up windows and prohibits scripts from displaying windows title and\nstatus bars in a way that is not visible to the user, or hides other windows title and\nstatus bars.\nThe recommended state for this setting is: Enabled (Check: groove.exe,\nexcel.exe, mspub.exe, powerpnt.exe, pptview.exe, visio.exe,\nwinproj.exe, winword.exe, outlook.exe, spDesign.exe, exprwd.exe,\nmsaccess.exe, onent.exe, mse7.exe).",
@@ -187,6 +202,7 @@
     {
       "Number": "1.1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable Automatic Updates' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether the Office automatic updates are enabled or\ndisabled for all Office products installed by using Click-to-Run.\nNote: This policy has no effect on Office products installed via Windows Installer.\nThe recommended state for this setting is: Enabled.",
@@ -200,6 +216,7 @@
     {
       "Number": "1.1.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Hide option to enable or disable updates' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines if the user interface (UI) options to enable or disable\nOffice automatic updates is visible to users. These options are found in the Product\nInformation area of all Office applications installed via Click-to-Run. This policy setting\nhas no effect on Office applications installed via Windows Installer.\nThe recommended state for this setting is: Enabled.",
@@ -213,6 +230,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block Flash activation in Office documents' is set to 'Enabled: Block all activation' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether the Adobe Flash control can be activated by Office\ndocuments. Note that activation blocking applies only within Office processes.\n\"Block all activation\" prevents the Flash control from being loaded, whether directly\nreferenced by the document or indirectly by another embedded object.\nThe recommended state for this setting is: Enabled: Block all activation.",
@@ -226,6 +244,7 @@
     {
       "Number": "1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Restrict legacy JScript execution for Office' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls JScript execution per Security Zone within Internet Explorer\nand WebBrowser Control (WebOC) for Office applications. JScript is Microsoft's legacy\ndialect of the ECMAScript standard that is used in Microsoft's Internet Explorer 11 and\nolder.\nIf Enabled, Office applications will not execute legacy JScript for the Internet or\nRestricted Sites zones and users aren’t notified by the application that legacy JScript\nexecution is restricted. Modern JScript9 will continue to function for all zones.\nThe recommended state for this setting is: Enabled: Access: 69632 Excel:\n69632 OneNote: 69632 Outlook: 69632 PowerPoint: 69632 Project:\n69632 Publisher: 69632 Visio: 69632 Word: 69632",
@@ -239,6 +258,7 @@
     {
       "Number": "2.1.1.3.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Trusted Locations on the network' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether trusted locations on the network can be used.\nTrusted locations specified in the Trust Center are used to define file locations that are\nassumed to be safe by the application opening the file.\nThe recommended state for this setting is: Disabled.",
@@ -252,6 +272,7 @@
     {
       "Number": "2.1.1.3.2.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Disable all trusted locations' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting allows administrators to disable all trusted locations in the specified\napplications.\nThe recommended state for this setting is: Enabled.",
@@ -265,6 +286,7 @@
     {
       "Number": "2.1.1.3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block macros from running in Office files from the internet' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows the blocking of macros from running in Office files that come\nfrom the internet.\nBy enabling this policy setting, macros are blocked from running, even if \"Enable all\nmacros\" is selected in the Macro Settings section of the Trust Center. Users will receive\na notification that macros are blocked from running.\nThe exceptions when macros will be allowed to run are:\n• The Office file is saved to a Trusted Location.\n• The Office file was previously trusted by the user.\n• Macros are digitally signed and the matching Trusted Publisher certificate is\ninstalled on the device.\nThe recommended state for this setting is: Enabled.\nNote: This setting will apply to documents downloaded from Internet websites,\nconsumer storage providers (OneDrive, Google Drive, and Dropbox) or from public\nshares on the Internet (file-sharing sites), and attachments to emails that were received\nfrom outside the Exchange organization.",
@@ -279,6 +301,7 @@
     {
       "Number": "2.1.1.3.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable Trust Bar Notification for unsigned application add-ins and block them' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether the specified Office application notifies users when\nunsigned application add-ins are loaded or silently disables such add-ins without\nnotification.\nThe recommended state for this setting is: Enabled.",
@@ -293,6 +316,7 @@
     {
       "Number": "2.1.1.3.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Require that application add-ins are signed by Trusted Publisher' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether add-ins for the specified Office application must be\ndigitally signed by a trusted publisher.\nThe recommended state for this setting is: Enabled.",
@@ -307,6 +331,7 @@
     {
       "Number": "2.1.1.4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Underline hyperlinks' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether hyperlinks in Access tables, queries, forms, and\nreports are underlined.\nThe recommended state for this setting is: Enabled.",
@@ -320,6 +345,7 @@
     {
       "Number": "2.1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Default file format' is set to 'Enabled: Access 2007' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether new database files are created in the new Access\nformat or in a format used by earlier versions of Access.\nThe recommended state for this setting is: Enabled: Access 2007",
@@ -333,6 +359,7 @@
     {
       "Number": "2.1.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not prompt to convert older databases' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Access prompts users to convert older databases\nwhen they are opened.\nThe recommended state for this setting is: Disabled.",
@@ -346,6 +373,7 @@
     {
       "Number": "2.1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Modal Trust Decision Only' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Access notifies users about untrusted components.\nThe recommended state for this setting is: Disabled.",
@@ -359,6 +387,7 @@
     {
       "Number": "2.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not show data extraction options when opening corrupt workbooks' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Excel presents users with a list of data extraction\noptions before beginning an Open and Repair operation when users choose to open a\ncorrupt workbook in repair or extract mode.\nThe recommended state for this setting is: Enabled.",
@@ -372,6 +401,7 @@
     {
       "Number": "2.2.4.1.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Load Pictures from Web pages not created in Excel' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Excel loads graphics when opening Web pages that\nwere not created in Excel.\nThe recommended state for this setting is: Disabled.",
@@ -385,6 +415,7 @@
     {
       "Number": "2.2.4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Ask to update automatic links' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Excel prompts users to update automatic links, or\nwhether the updates occur in the background with no prompt.\nThe recommended state for this setting is: Enabled.",
@@ -398,6 +429,7 @@
     {
       "Number": "2.2.4.5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Internet and network paths as hyperlinks' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether Excel automatically creates hyperlinks when\nusers enter URL or UNC path information.\nThe recommended state for this setting is: Disabled.",
@@ -411,6 +443,7 @@
     {
       "Number": "2.2.4.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Default file format' is set to 'Enabled: Excel Workbook (*.xlsx)' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the default file format for saving workbooks in Excel.\nThe recommended state for this setting is: Enabled: Excel Workbook (*.xlsx)",
@@ -424,6 +457,7 @@
     {
       "Number": "2.2.4.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable AutoRepublish' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows administrators to disable the _0AutoRepublish feature in\nExcel. If users choose to publish Excel data to a static Web page and enable the\nAutoRepublish feature, Excel saves a copy of the data to the Web page every time the\nuser saves the workbook. By default, a message dialog displays every time the user\nsaves a published workbook when AutoRepublish is enabled. From this dialog, the user\ncan disable AutoRepublish temporarily or permanently, or select \"Do not show this\nmessage again\" to prevent the dialog from appearing after every save. If the user\nselects \"Do not show this message again\", Excel will continue to automatically republish\nthe data after every save without informing the user.\nThe recommended state for this setting is: Enabled.",
@@ -437,6 +471,7 @@
     {
       "Number": "2.2.4.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not show AutoRepublish warning alert' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Excel displays an alert before republishing a\nworkbook to the World Wide Web.\nAutoRepublish is a feature in Excel that allows workbooks to be automatically\nrepublished to the World Wide Web each time the workbook is saved. Several changes\nmight need to be made to allow the workbook to be successfully published, including\nthe following:\n• External references are converted to values.\n• Hidden formulas become visible.\n• The \"Set precision as displayed\" option, which appears beneath the \"When\ncalculating this workbook\" heading in the Advanced section of the Excel Options\ndialog box, is no longer available.\nThese types of changes can mean that the version on the Web page might not be the\nsame as the Excel file.\nThe recommended state for this setting is: Disabled.",
@@ -450,6 +485,7 @@
     {
       "Number": "2.2.4.7.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Always prevent untrusted Microsoft Query files from opening' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Microsoft Query files (.iqy, oqy, .dqy, and .rqy) in an\nuntrusted location are prevented from opening.\nUsing Microsoft Query, users can connect to external data sources, select data from\nthose external sources, import that data into worksheets, and refresh it to keep\nworksheet data synchronized with the data in the external sources.\nNote: This policy setting only applies to subscription versions of Office, such as\nMicrosoft 365 Apps for enterprise.\nThe recommended state for this setting is: Enabled.",
@@ -463,6 +499,7 @@
     {
       "Number": "2.2.4.7.2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Don’t allow Dynamic Data Exchange (DDE) server launch in Excel' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows controls whether Dynamic Data Exchange (DDE) server\nlaunch is allowed.\nThe DDE protocol is a set of messages and guidelines. It sends messages between\napplications that share data and uses shared memory to exchange data between\napplications. Applications can use the DDE protocol for one-time data transfers and for\ncontinuous exchanges in which applications send updates to one another as new data\nbecomes available.\nNote: This policy setting only applies to subscription versions of Office, such as\nMicrosoft 365 Apps for enterprise.\nThe recommended state for this setting is: Enabled.",
@@ -476,6 +513,7 @@
     {
       "Number": "2.2.4.7.2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Don’t allow Dynamic Data Exchange (DDE) server lookup in Excel' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows controls whether Dynamic Data Exchange (DDE) server\nlookup is allowed.\nThe DDE protocol is a set of messages and guidelines. It sends messages between\napplications that share data and uses shared memory to exchange data between\napplications. Applications can use the DDE protocol for one-time data transfers and for\ncontinuous exchanges in which applications send updates to one another as new data\nbecomes available.\nDynamic Data Exchange Server Lookup allows Excel to find and use visible DDE\nservers on the network.\nThe recommended state for this setting is: Enabled.\nNote: This policy setting only applies to subscription versions of Office, such as\nMicrosoft 365 Apps for enterprise.",
@@ -489,6 +527,7 @@
     {
       "Number": "2.2.4.7.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'dBase III / IV files' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel files\nwith dBase III / IV files format.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -502,6 +541,7 @@
     {
       "Number": "2.2.4.7.2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Dif and Sylk files' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel files\nwith Dif and Sylk file format.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -515,6 +555,7 @@
     {
       "Number": "2.2.4.7.2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Excel 2 macrosheets and add-in files' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel files\nwith Excel 2 macrosheets file format.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -528,6 +569,7 @@
     {
       "Number": "2.2.4.7.2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Excel 2 worksheets' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel files\nwith Excel 2 worksheets file format.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -541,6 +583,7 @@
     {
       "Number": "2.2.4.7.2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Excel 3 macrosheets and add-in files' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel files\nwith Excel 3 macrosheets file format.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -554,6 +597,7 @@
     {
       "Number": "2.2.4.7.2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Excel 3 worksheets' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel files\nwith Excel 3 worksheets file format.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -567,6 +611,7 @@
     {
       "Number": "2.2.4.7.2.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Excel 4 macrosheets and add-in files' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel files\nwith Excel 4 macrosheets and add-in file format.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -580,6 +625,7 @@
     {
       "Number": "2.2.4.7.2.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Excel 4 workbooks' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel 4\nworkbooks file format.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -593,6 +639,7 @@
     {
       "Number": "2.2.4.7.2.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Excel 4 worksheets' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel files\nwith Excel 4 worksheets file format.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -606,6 +653,7 @@
     {
       "Number": "2.2.4.7.2.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Excel 95 workbooks' is set to 'Enabled: Open/Save Blocked, Use Open Policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel 95\nworkbooks.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -619,6 +667,7 @@
     {
       "Number": "2.2.4.7.2.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Excel 95-97 workbooks and templates' is set to 'Enabled: Open/Save Blocked, Use Open Policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel files\nwith Excel 95-97 workbooks and templates file format.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -632,6 +681,7 @@
     {
       "Number": "2.2.4.7.2.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Excel 97-2003 workbooks and templates' is set to 'Enabled: Open/Save Blocked, Use Open Policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Excel files\nwith Excel 97-2003 workbooks and templates file format.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -645,6 +695,7 @@
     {
       "Number": "2.2.4.7.2.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set default file block behavior' is set to 'Enabled: Blocked files are not opened' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines if users can open, view, or edit Excel files that are by\ndefault blocked by Microsoft Office.\nThe recommended state for this setting is: Enabled: Blocked files are not\nopened.",
@@ -658,6 +709,7 @@
     {
       "Number": "2.2.4.7.2.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Web pages and Excel 2003 XML spreadsheets' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Web pages\nand Excel 2003 XML spreadsheets.\nOpen/Save blocked, use open policy: Both opening and saving of the file type\nwill be blocked. The file will open based on the policy setting configured in the \"default\nfile block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -671,6 +723,7 @@
     {
       "Number": "2.2.4.7.2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Always open untrusted database files in Protected View' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether database files (.dbf) opened from an untrusted\nlocation are always opened in Protected View.\nThe recommended state for this setting is: Enabled.\nNote: This policy setting only applies to subscription versions of Office, such as\nMicrosoft 365 Apps for enterprise.",
@@ -684,6 +737,7 @@
     {
       "Number": "2.2.4.7.2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not open files from the internet zone in Protected View' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether files downloaded from the Internet zone open in\nProtected View.\nThe recommended state for this setting is: Disabled.",
@@ -697,6 +751,7 @@
     {
       "Number": "2.2.4.7.2.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not open files in unsafe locations in Protected View' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines if files located in unsafe locations will open in Protected\nView.\nThe recommended state for this setting is: Disabled.\nNote: If a specified unsafe location(s) is not configured, the \"Downloaded Program\nFiles\" and \"Temporary Internet Files\" folders are considered unsafe locations.",
@@ -710,6 +765,7 @@
     {
       "Number": "2.2.4.7.2.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set document behavior if file validation fails' is set to 'Enabled: Open in Protected View' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Office handles documents when they fail file validation.\nOffice File Validation is a feature that performs security checks on files. If Office File\nValidation detects a problem with a file, the file cannot be opened.\nThe recommended state for this setting is: Enabled: Open in Protected View.",
@@ -724,6 +780,7 @@
     {
       "Number": "2.2.4.7.2.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set document behavior if file validation fails' is set to 'Unchecked: Do not allow edit' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Office handles documents when they fail file validation.\nOffice File Validation is a feature that performs security checks on files. If Office File\nValidation detects a problem with a file, the file cannot be opened.\nThe recommended state for this setting is: Unchecked: Do not allow edit.",
@@ -738,6 +795,7 @@
     {
       "Number": "2.2.4.7.2.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn off Protected View for attachments opened from Outlook' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines if Excel files in Outlook attachments open in Protected\nView.\nThe recommended state for this setting is: Disabled.",
@@ -751,6 +809,7 @@
     {
       "Number": "2.2.4.7.2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Trusted Locations on the network' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether trusted locations on the network can be used.\nTrusted locations specified in the Trust Center are used to define file locations that are\nassumed to be safe by the application opening the file.\nThe recommended state for this setting is: Disabled.",
@@ -764,6 +823,7 @@
     {
       "Number": "2.2.4.7.2.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Disable all trusted locations' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting allows administrators to disable all trusted locations in the specified\napplications.\nThe recommended state for this setting is: Enabled.",
@@ -777,6 +837,7 @@
     {
       "Number": "2.2.4.7.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block Excel XLL Add-ins that come from an untrusted source' is set to 'Enabled: Blocked' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "An Excel add-in is a collection of custom code and functionality that enhances Microsoft\nExcel's capabilities. These add-ins can be created by third-party developers or by Excel\nusers themselves. Once installed, they become part of Excel and can be used across\ndifferent workbooks.\n.XLL Add-ins are native code add-ins written in C or C++ programming languages. They\noffer high performance and direct access to Excel's internal functions, making them\nsuitable for complex and computationally intensive tasks.\nThe recommended state for this setting is: Enabled: Blocked.",
@@ -790,6 +851,7 @@
     {
       "Number": "2.2.4.7.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block macros from running in Office files from the internet' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows the blocking of macros from running in Office files that come\nfrom the internet.\nBy enabling this policy setting, macros are blocked from running, even if \"Enable all\nmacros\" is selected in the Macro Settings section of the Trust Center. Users will receive\na notification that macros are blocked from running.\nThe exceptions when macros will be allowed to run are:\n• The Office file is saved to a Trusted Location.\n• The Office file was previously trusted by the user.\n• Macros are digitally signed and the matching Trusted Publisher certificate is\ninstalled on the device.\nThe recommended state for this setting is: Enabled.\nNote: This setting will apply to documents downloaded from Internet websites,\nconsumer storage providers (OneDrive, Google Drive, and Dropbox) or from public\nshares on the Internet (file-sharing sites), and attachments to emails that were received\nfrom outside the Exchange organization.",
@@ -803,6 +865,7 @@
     {
       "Number": "2.2.4.7.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable Trust Bar Notification for unsigned application add-ins and block them' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether the specified Office application notifies users when\nan unsigned add-in is loaded, or silently disables the add-in without notification.\nNote: This setting only applies if you enable the Require that application add-ins are\nsigned by Trusted Publisher policy setting, which prevents users from changing this\npolicy setting.\nThe recommended state for this setting is: Enabled.",
@@ -816,6 +879,7 @@
     {
       "Number": "2.2.4.7.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Macro Notification Settings' is set to 'Enabled: Disable VBA macros except digitally signed macros' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how the specified applications warn users when Visual Basic\nfor Applications (VBA) macros or Excel 4.0 (XLM) macros are present. Multiple Office\napps support VBA macros, but XLM macros are only supported by Excel.\nDisable VBA macros except digitally signed macros: The application\ndisplays the Trust Bar for digitally signed macros, allowing users to enable them or\nleave them disabled. Any unsigned macros are disabled, and users are not notified.\nThe recommended state for this setting is: Enabled: Disable VBA macros\nexcept digitally signed macros.",
@@ -829,6 +893,7 @@
     {
       "Number": "2.2.4.7.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Macro Notification Settings' is set to 'Require macros to be signed by a trusted publisher' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how the specified applications warn users when Visual Basic\nfor Applications (VBA) macros or Excel 4.0 (XLM) macros are present. Multiple Office\napps support VBA macros, but XLM macros are only supported by Excel.\nDisable VBA macros except digitally signed macros: The application\ndisplays the Trust Bar for digitally signed macros, allowing users to enable them or\nleave them disabled. Any unsigned macros are disabled, and users are not notified.\nRequiring macros to be signed by a trusted publisher will block any macro signatures\nnot added to the trusted publisher list.\nThe recommended state for this setting is: Require macros to be signed by a\ntrusted publisher (checked).",
@@ -842,6 +907,7 @@
     {
       "Number": "2.2.4.7.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prevent Excel from running XLM macros' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting will prevent Excel from running Excel 4.0 (XLM) macros. XLM macros\nwere first added to Excel in 1992 and were disabled in Excel (Build 16.0.14427.10000)\nby Microsoft in 2021.\nThe recommended state for this setting is: Enabled.",
@@ -855,6 +921,7 @@
     {
       "Number": "2.2.4.7.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Require that application add-ins are signed by Trusted Publisher' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether add-ins for the specified Office application must be\ndigitally signed by a trusted publisher.\nThe recommended state for this setting is: Enabled.",
@@ -869,6 +936,7 @@
     {
       "Number": "2.2.4.7.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Store macro in Personal Macro Workbook by default' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the default location for storing macros in Excel. The Record\nMacro dialog box includes a drop-down menu that allows users to choose whether to\nstore the new macro in the current workbook, a new workbook, or their personal macro\nworkbook (Personal.xlsb), a hidden workbook that opens every time Excel starts.\nThe recommended state for this setting is: Enabled.",
@@ -882,6 +950,7 @@
     {
       "Number": "2.2.4.7.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Trust access to Visual Basic Project' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether automation clients such as Microsoft Visual Studio\nTools for Microsoft Office (VSTO) can access the Visual Basic for Applications project\nsystem in the specified applications. VSTO projects require access to the Visual Basic\nfor applications project system in Excel, PowerPoint, and Word, even though the\nprojects do not use Visual Basic for Applications. Design-time support of controls in both\nVisual Basic and C# projects depends on the Visual Basic for Applications project\nsystem in Word and Excel.\nThe recommended state for this setting is: Disabled.",
@@ -895,6 +964,7 @@
     {
       "Number": "2.2.4.7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Force file extension to match file type' is set to 'Enabled: Always match file type' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Excel loads file types that do not match their extension.\nExcel can load files with extensions that do not match the files' type. For example, if a\ncomma-separated values (CSV) file named example.csv is renamed example.xls (or\nany other file extension supported by Excel 2003 and earlier only), Excel can properly\nload it as a CSV file.\nThe recommended state for this setting is: Enabled: Always match file type",
@@ -908,6 +978,7 @@
     {
       "Number": "2.2.4.7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Scan encrypted macros in Excel Open XML workbooks' is set to 'Enabled: Scan encrypted macros (default)' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether encrypted macros in Open XML documents are\nrequired to be scanned with anti-virus software before being opened.\nThe recommended state for this setting is: Enabled: Scan encrypted macros\n(default).",
@@ -921,6 +992,7 @@
     {
       "Number": "2.2.4.7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn off file validation' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the turn off the file validation feature. Office Binary\nDocuments (97-2003) are checked to see if they conform against the file format schema\nbefore they are opened.\nThe recommended state for this setting is: Disabled.",
@@ -934,6 +1006,7 @@
     {
       "Number": "2.2.4.7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'WEBSERVICE Function Notification Settings' is set to 'Enabled: Disable all without notification' or 'Enabled: Disable all with notification' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Excel will warn users when WEBSERVICE functions\nare present.\nWhen selecting the option \"Disable all with notification\" the application displays the\nTrust Bar for all WEBSERVICE functions. This option enforces the default configuration\nin Office.\nThe recommended state for this setting is: Enabled: Disable all without\nnotification or Enabled: Disable all with notification.",
@@ -947,6 +1020,7 @@
     {
       "Number": "2.3.8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Document Information Panel Beaconing UI' is set to 'Enabled: Always show UI' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users see a security warning when they open\ncustom Document Information Panels that contain a Web beaconing threat. InfoPath\ncan be used to create custom Document Information Panels that can be attached to\nExcel workbooks, PowerPoint presentations, and Word documents.\nThe recommended state for this setting is: Enabled: Always show UI.",
@@ -960,6 +1034,7 @@
     {
       "Number": "2.3.12.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable UI extending from documents and templates' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Office applications load any custom user interface\n(UI) code included with a document or template. Office allows developers to extend the\nUI with customization code that is included in a document or template.\nThe recommended state for this setting is: Enabled: Disallow in Word, Excel,\nPowerPoint, Access, Outlook, Publisher, Project, Visio, and\nInfoPath.",
@@ -973,6 +1048,7 @@
     {
       "Number": "2.3.18.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow users with earlier versions of Office to read with browsers...' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting will allow users with earlier versions of Office to read documents with\nbrowsers supporting Information Rights Management.\nThe recommended state for this setting is: Disabled.",
@@ -986,6 +1062,7 @@
     {
       "Number": "2.3.18.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Always expand groups in Office when restricting permission for documents' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether group names automatically expand to display all the\nmembers of the group when selected in the Permissions dialog box.\nThe recommended state for this setting is: Enabled.",
@@ -999,6 +1076,7 @@
     {
       "Number": "2.3.18.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Always require users to connect to verify permission' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users are required to connect to the Internet or a\nlocal network to have their licenses confirmed every time they attempt to open Excel\nworkbooks, InfoPath forms or templates, Outlook e-mail messages, PowerPoint\npresentations, or Word documents that are protected by Information Rights\nManagement (IRM). This policy is useful for logging the usage of files with restricted\npermissions on the server.\nThe recommended state for this setting is: Enabled.",
@@ -1012,6 +1090,7 @@
     {
       "Number": "2.3.18.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Never allow users to specify groups when restricting permission for documents' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Office users can assign permissions to distribution\nlists when using Information Rights Management.\nThe recommended state for this setting is: Enabled.",
@@ -1025,6 +1104,7 @@
     {
       "Number": "2.3.22.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block signing into Office' is set to 'Enabled: Org ID only' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users can provide credentials to Office using either\ntheir Microsoft Account or the user ID assigned by the organization for accessing Office\n365.\nBy selecting the Org ID only option, users can sign in only by using the user ID\nassigned by the organization for accessing Office 365.\nThe recommended state for this setting is: Enabled: Org ID only",
@@ -1039,6 +1119,7 @@
     {
       "Number": "2.3.22.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Control Blogging' is set to 'Enabled: All Blogging Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users can compose and post blog entries from\nWord.\nThe recommended state for this setting is: Enabled: All Blogging Disabled.",
@@ -1052,6 +1133,7 @@
     {
       "Number": "2.3.23.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block opening of pre-release versions of file formats new to Excel 2016 through the Compatibility Pack for Office 2016 and Excel 2016 Converter' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users with the Microsoft Office Compatibility Pack\nfor Word, Excel, and PowerPoint 2016 File Formats installed can open Office Open\nXML files saved with pre-release versions of Excel 2016. Excel Open XML files usually\nhave the following extensions: .xlsx, .xlsm, .xltx, .xltm, .xlam.\nThe recommended state for this setting is: Enabled.",
@@ -1065,6 +1147,7 @@
     {
       "Number": "2.3.23.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block opening of pre-release versions of file formats new to PowerPoint 2016 through the Compatibility Pack for Office 2016 and PowerPoint 2016 Converter' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users with the Microsoft Office Compatibility Pack\nfor Word, Excel, and PowerPoint 2016 File Formats installed can open Office Open\nXML files saved with pre-release versions of PowerPoint 2016. PowerPoint Open XML\nfiles usually have the following\nextensions: .pptx, .pptm, .potx, .potm, .ppsx, .ppsm, .ppam, .thmx, .xml.\nThe recommended state for this setting is: Enabled.",
@@ -1078,6 +1161,7 @@
     {
       "Number": "2.3.24.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Remove Office Presentation Service from the list of online presentation services in PowerPoint and Word' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting controls removal of Office Presentation Service from the list of online\npresentation services in PowerPoint and Word. This list appears when a user selects\nPresent Online from the Share tab in Backstage view and in the ribbon in PowerPoint.\nThe recommended state for this setting is: Enabled.",
@@ -1091,6 +1175,7 @@
     {
       "Number": "2.3.25.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow users to submit feedback to Microsoft' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users can provide feedback to Microsoft about their\nproduct experiences with Microsoft 365 products. Microsoft will use this feedback to\nimprove the product for users.\nNote: This policy setting only applies to subscription versions of Office, such as\nMicrosoft 365 Apps for enterprise, and to subscription versions of Project and Visio.\nThe recommended state for this setting is: Disabled.",
@@ -1104,6 +1189,7 @@
     {
       "Number": "2.3.25.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Automatically receive small updates to improve reliability' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Microsoft Office Diagnostics is enabled. Office\nDiagnostics enables Microsoft to diagnose system problems by periodically\ndownloading a small file to the computer.\nThe recommended state for this setting is: Disabled.",
@@ -1117,6 +1203,7 @@
     {
       "Number": "2.3.25.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable Opt-in Wizard on first run' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users see the Opt-in Wizard the first time they run a\nMicrosoft Office application.\nThe recommended state for this setting is: Enabled.",
@@ -1130,6 +1217,7 @@
     {
       "Number": "2.3.25.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable Customer Experience Improvement Program' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users can participate in the Microsoft Office\nCustomer Experience Improvement Program to help improve Microsoft Office. When\nusers choose to participate in the Customer Experience Improvement Program (CEIP),\nOffice applications automatically send information to Microsoft about how the\napplications are used. This information is combined with other CEIP data to help\nMicrosoft solve problems and to improve the products and features customers use most\noften. This feature does not collect users' names, addresses, or any other identifying\ninformation except the IP address that is used to send the data.\nThe recommended state for this setting is: Disabled.",
@@ -1143,6 +1231,7 @@
     {
       "Number": "2.3.25.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Send personal information' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users can send personal information to Office.\nWhen users choose to send information, Office apps automatically send information,\nincluding sensitive information, to Microsoft.\nThe recommended state for this setting is: Disabled.",
@@ -1156,6 +1245,7 @@
     {
       "Number": "2.3.27.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow mix of policy and user locations' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether trusted locations can be defined by users, the Office\nCustomization Tool (OCT), and Group Policy, or if they must be defined by Group Policy\nalone.\nThe recommended state for this setting is: Disabled.",
@@ -1169,6 +1259,7 @@
     {
       "Number": "2.3.27.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ActiveX Control Initialization' is set to 'Enabled: 6' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting specifies the Microsoft ActiveX® initialization security level for all\nMicrosoft Office applications.\nThe recommended state for this setting is: Enabled: 6",
@@ -1182,6 +1273,7 @@
     {
       "Number": "2.3.27.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Basic Authentication prompts from network proxies' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Apps such as Word and Excel allow users to use Basic authentication to connect to\nresources on web servers by sending usernames and passwords with each request.\nThese credentials are often stored on the servers, making it easier for attackers to\ncapture them and reuse them against other endpoints or services.\nThe recommended state for this setting is: Disabled.\nNote: This policy setting only applies to subscription versions of Office, such as\nMicrosoft 365 Apps for enterprise, and to subscription versions of Project and Visio.\nNote #2: This change doesn’t affect Outlook connecting to on-premises Exchange\nServer using Basic authentication. This change also doesn’t affect Outlook connecting\nto Exchange Online using Basic authentication. There is a separate effort to deprecate\nBasic authentication with Exchange Online. For more information, see Basic\nauthentication deprecation in Exchange Online",
@@ -1195,6 +1287,7 @@
     {
       "Number": "2.3.27.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow VBA to load typelib references by path from untrusted intranet locations' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting permits VBA to load typelib references by explicit path read from the\nproject data if that path points to an intranet location that is not explicitly in the system\ntrusted sites list.\nIf this policy setting is enabled, VBA will treat intranet paths like local machine paths,\nand therefore VBA will attempt to search for unregistered references in intranet\nlocations that are not local machine or in the system's trusted sites list.\nThe recommended state for this setting is: Disabled.",
@@ -1208,6 +1301,7 @@
     {
       "Number": "2.3.27.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Automation Security' is set to 'Enabled: Disable Macros by default' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether macros can run in an Office application that is\nopened programmatically by another application.\nPolicy setting option:\nDisable macros by default - All macros are disabled in the programmatically\nopened application.\nThe recommended state for this setting is: Enabled: Disable Macros by\ndefault.",
@@ -1221,6 +1315,7 @@
     {
       "Number": "2.3.27.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Control how Office handles form-based sign-in prompts' is set to 'Enabled: Block all prompts' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Office applications handle form-based sign-in prompts.\nOffice Forms Based Authentication [MS-OFBA] is a protocol used in Office suite\napplications since Microsoft Office 2007. It provides a method to authenticate to other\nservices via HTTP over a network connection.\nThe recommended state for this setting is: Enabled: Block all prompts\nNote: This policy setting only applies to subscription versions of Office, such as\nMicrosoft 365 Apps for enterprise, and to subscription versions of Project and Visio.",
@@ -1234,6 +1329,7 @@
     {
       "Number": "2.3.27.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable additional security checks on VBA library references that may refer to unsafe locations on the local machine' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting restricts VBA to checking project library references only against the\nregistry and trusted zones.\nThe recommended state for this setting is: Disabled",
@@ -1247,6 +1343,7 @@
     {
       "Number": "2.3.27.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable all Trust Bar notifications for security issues' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Office applications notify users when potentially\nunsafe features or content are detected, or whether such features or content are silently\ndisabled without notification.\nThe recommended state for this setting is: Disabled.",
@@ -1260,6 +1357,7 @@
     {
       "Number": "2.3.27.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable password to open UI' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Office users can add password encryption to\ndocuments. (Users would access this feature in Microsoft Office tab--click Info, click\nProtect Document, then click Encrypt with Password.)\nThe recommended state for this setting is: Disabled.",
@@ -1273,6 +1371,7 @@
     {
       "Number": "2.3.27.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Encryption mode for Information Rights Management (IRM)' is set to 'Enabled: Cipher Block Chaining (CBC)' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the encryption mode that Office uses to protect content with\nInformation Rights Management.\n• For Microsoft 365 Apps (Version 2304 or later): Cipher Block Chaining (CBC)\nmode is used\n• For earlier Microsoft 365 Apps and Office LTSC 2021, 2019, and 2016: Electronic\nCodebook (ECB) mode is used\nThe recommended state for this setting is: Enabled: Cipher Block Chaining\n(CBC).",
@@ -1286,6 +1385,7 @@
     {
       "Number": "2.3.27.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Encryption type for password protected Office 97-2003 files' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting enables specification of an encryption type for password-protected\nOffice 97-2003 files.\nThe recommended state for this setting is: Enabled: Microsoft Enhanced RSA\nand AES Cryptographic Provider,AES 256,256.",
@@ -1299,6 +1399,7 @@
     {
       "Number": "2.3.27.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Encryption type for password protected Office Open XML files' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows for specification of an encryption type for Office Open XML\nfiles.\nThe chosen encryption type must have a corresponding cryptographic service provider\n(CSP) installed on the computer that encrypts the file.\nThe recommended state for this setting is: Enabled: Microsoft Enhanced RSA\nand AES Cryptographic Provider,AES 256,256.\nNote: This policy setting does not take effect unless the registry key\nHKEY_CURRENT_USER\\Software\\Microsoft\\Office\\16.0<office application\nname>\\Security\\Crypto\\CompatMode is set to 0. By default, the CompatMode value is\nset to 1.",
@@ -1312,6 +1413,7 @@
     {
       "Number": "2.3.27.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Load Controls in Forms3' is set to 'Enabled: 4' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines how ActiveX controls in UserForms should be initialized\nbased upon whether they are Safe For Initialization (SFI) or Unsafe for Initialization\n(UFI).\nIn mode 4, UFI signed controls get loaded with the default properties of the control and\nSFI signed controls get loaded in safe mode. Mode 4 is considered to be the safest\nmode.\nThe recommended state for this setting is: Enabled: 4.",
@@ -1325,6 +1427,7 @@
     {
       "Number": "2.3.27.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Macro Runtime Scan Scope' is set to 'Enabled: Enable for all documents' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting specifies the behavior for both the VBA and Excel 4.0 (XLM) runtime\nscan features. Multiple Office apps support VBA macros, but XLM macros are only\nsupported by Excel.\nThe VBA and XLM runtimes report to an antivirus system certain high-risk code\nbehaviors the macro is about to execute. This allows the antivirus system to indicate\nwhether or not the macro behavior is malicious. If the behavior is determined to be\nmalicious, the Office application closes the session, and the antivirus system can\nquarantine the file. If the behavior is non-malicious, the macro execution proceeds.\nThe recommended state for this setting is: Enabled: Enable for all documents\nNote: Macros can only be scanned if the anti-virus software registers as an\nAntimalware Scan Interface (AMSI) provider on the device.\nNote #2: This policy setting only applies to subscription versions of Office, such as\nMicrosoft 365 Apps for enterprise.",
@@ -1338,6 +1441,7 @@
     {
       "Number": "2.3.27.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Protect document metadata for password protected files' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether metadata is encrypted when an Office Open\nXML file is password protected.\nThe recommended state for this setting is: Enabled.",
@@ -1351,6 +1455,7 @@
     {
       "Number": "2.3.27.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Protect document metadata for rights managed Office Open XML Files' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether metadata is encrypted in Office Open XML files\nthat are protected by Information Rights Management (IRM).\nThe recommended state for this setting is: Enabled.",
@@ -1364,6 +1469,7 @@
     {
       "Number": "2.3.27.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Suppress hyperlink warnings' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Office applications notify users about unsafe\nhyperlinks. Links that Office considers unsafe include links to executable files, TIFF\nfiles, and Microsoft Document Imaging (MDI) files. Other unsafe links are those that use\nprotocols considered to be unsafe such as javascript.\nThe recommended state for this setting is: Disabled.",
@@ -1378,6 +1484,7 @@
     {
       "Number": "2.3.27.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable All ActiveX' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether ActiveX controls are disabled across Microsoft\nOffice applications.\nThe recommended state for this setting is: Enabled.",
@@ -1391,6 +1498,7 @@
     {
       "Number": "2.3.28.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable the Office client from polling the SharePoint Server for published links' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Office applications can poll Office servers to retrieve\nlists of published links.\nThe recommended state for this setting is: Enabled.\nNote: This policy setting applies to Microsoft SharePoint Server specifically. It does not\napply to Microsoft SharePoint Foundation.",
@@ -1404,6 +1512,7 @@
     {
       "Number": "2.3.29.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable Internet Fax feature' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can access the Internet Fax feature in\nOffice applications.\nThe recommended state for this setting is: Enabled.",
@@ -1417,6 +1526,7 @@
     {
       "Number": "2.3.31.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Legacy format signatures' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users can apply binary format digital signatures to\nOffice 97-2003 documents.\nThe recommended state for this setting is: Disabled.",
@@ -1430,6 +1540,7 @@
     {
       "Number": "2.3.31.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Suppress external signature services menu item' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook displays the \"Add Signature Services\"\nmenu item.\nThe recommended state for this setting is: Enabled.",
@@ -1443,6 +1554,7 @@
     {
       "Number": "2.3.32.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable Smart Document's use of manifests' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Office applications can load an XML expansion\npack manifest file with a Smart Document.\nAn XML expansion pack is the group of files that constitutes a Smart Document in Excel\nand Word. Packaging of one or more components provides the logic needed for a Smart\nDocument using an XML expansion pack. These components can include any type of\nfile, including XML schemas, Extensible Stylesheet Language Transforms (XSLTs),\ndynamic-link libraries (DLLs), and image files, as well as additional XML files, HTML\nfiles, Word files, Excel files, and text files.\nThe key component to building an XML expansion pack is creating an XML expansion\npack manifest file. By creating this file, the locations of all files that make up the XML\nexpansion pack is specified, as well as information that instructs Office how to set up\nthe files for Smart Document. The XML expansion pack can also contain information\nabout how to set up some files, such as how to install and register a COM object\nrequired by the XML expansion pack.\nThe recommended state for this setting is: Enabled.",
@@ -1456,6 +1568,7 @@
     {
       "Number": "2.3.36.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Conversion Service Options' is set to 'Enabled: Do not allow to use Microsoft Conversion Service' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting controls users' access to the online features of Office 2016.\nThe recommended state for this setting is: Enabled: Do not allow to use\nMicrosoft Conversion Service",
@@ -1469,6 +1582,7 @@
     {
       "Number": "2.3.36.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Online Content Options' is set to 'Enabled: Do not allow Office to connect to the Internet' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting controls users' access to the online features of Office.\nThe recommended state for this setting is: Enabled: Do not allow Office to\nconnect to the Internet\nNote: This does not apply to Office 365 Apps for Enterprise but does apply to Office\n2016 and 2019. Office 365 has a separate set of group policies for these controls.",
@@ -1482,6 +1596,7 @@
     {
       "Number": "2.3.37.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Open Office documents as read/write while browsing' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users can edit and save Office documents on Web\nservers that they have opened using Internet Explorer.\nThe recommended state for this setting is: Disabled.",
@@ -1495,6 +1610,7 @@
     {
       "Number": "2.3.38.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Improve Proofing Tools' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting controls whether the Help Improve Proofing Tools feature sends\nusage data to Microsoft. The Help Improve Proofing Tools feature collects data about\nuse of the Proofing Tools, such as additions to the custom dictionary, and sends it to\nMicrosoft. After about six months, the feature stops sending data to Microsoft and\ndeletes the data collection file from the user's computer.\nThe recommended state for this setting is: Disabled.",
@@ -1508,6 +1624,7 @@
     {
       "Number": "2.5.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Authentication with Exchange server' is set to 'Enabled: Kerberos Password Authentication' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls which authentication method Outlook uses to authenticate\nwith Microsoft Exchange Server.\nThe recommended state for this setting is: Enabled: Kerberos Password\nAuthentication.",
@@ -1522,6 +1639,7 @@
     {
       "Number": "2.5.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not allow users to change permissions on folders' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting prevents users from changing their mail folder permissions.\nIf this policy setting is enabled, Outlook users cannot change permissions on folders;\nthe settings on the Permissions tab are disabled. Enabling this policy setting does not\naffect existing permissions, and users can still change permissions by sending a sharing\nmessage.\nThe recommended state for this setting is: Enabled.",
@@ -1535,6 +1653,7 @@
     {
       "Number": "2.5.1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable RPC encryption' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook uses remote procedure call (RPC)\nencryption to communicate with Microsoft Exchange servers.\nIf this policy setting is enabled, Outlook uses RPC encryption when communicating with\nan Exchange server.\nThe recommended state for this setting is: Enabled.\nNote: RPC encryption only encrypts the data from the Outlook client computer to the\nExchange server. It does not encrypt the messages themselves as they traverse the\nInternet.",
@@ -1548,6 +1667,7 @@
     {
       "Number": "2.5.1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Automatically download attachments' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook downloads files attached to Internet\nCalendar appointments.\nThe recommended state for this setting is: Disabled.",
@@ -1561,6 +1681,7 @@
     {
       "Number": "2.5.1.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not include Internet Calendar integration in Outlook' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls Internet Calendar integration in Outlook. The Internet\nCalendar feature in Outlook enables users to publish calendars online (using the\nwebcal:// protocol) and subscribe to calendars that others have published. When users\nsubscribe to an Internet calendar, Outlook queries the calendar at regular intervals and\ndownloads any changes as they are posted.\nThe recommended state for this setting is: Enabled.",
@@ -1574,6 +1695,7 @@
     {
       "Number": "2.5.1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Download full text of articles as HTML attachments' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook automatically makes an offline copy of the\nRSS items as HTML attachments.\nThe recommended state for this setting is: Disabled.",
@@ -1587,6 +1709,7 @@
     {
       "Number": "2.5.1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Synchronize Outlook RSS Feeds with Common Feed List' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook subscribes to the Common Feed List, which\nis made available to multiple RSS clients. The Common Feed List is a hierarchical set of\nRSS Feeds to which clients such as Outlook, the Feeds list in Internet Explorer 7, and\nthe Feed Headlines Sidebar gadget in Windows Vista can subscribe.\nThe recommended state for this setting is: Disabled.",
@@ -1600,6 +1723,7 @@
     {
       "Number": "2.5.1.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn off RSS feature' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the RSS aggregation feature in Outlook. Users can\nsubscribe to RSS feeds from within Outlook and read RSS items like e-mail messages.\nThe recommended state for this setting is:Enabled.",
@@ -1613,6 +1737,7 @@
     {
       "Number": "2.5.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not allow Home Page URL to be set in folder Properties' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Users can set a URL to be used as the Home Page for a folder by entering the URL on\nthe Home Page tab on the folder's Properties dialog box.\nThe recommended state for this setting is: Enabled.",
@@ -1626,6 +1751,7 @@
     {
       "Number": "2.5.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable user entries to server list' is set to 'Enabled: Publish default, disallow others' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook users can add entries to the list of\nSharePoint servers when establishing a meeting workspace.\nThe recommended state for this setting is: Enabled: Publish default,\ndisallow others.",
@@ -1639,6 +1765,7 @@
     {
       "Number": "2.5.9.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PST Null Data on Delete' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook is forced to fully nullify deleted data in\nusers' Personal Folder files (.pst) at the time that the data is deleted.\nThe recommended state for this setting is: Enabled.\nNote: This setting does not apply to (.ost) files generated when Outlook is connected to\neither Exchange or Exchange Online.",
@@ -1652,6 +1779,7 @@
     {
       "Number": "2.5.10.4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Plain Text Options' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how plain text messages are formatted when they are sent\nfrom Outlook.\nThe recommended state for this setting is: Disabled.",
@@ -1665,6 +1793,7 @@
     {
       "Number": "2.5.10.6.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not allow folders in non-default stores to be set as folder home pages' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting allows unblocking of folder home pages for folders in non-default stores.\nThe recommended state for this setting is: Enabled.",
@@ -1679,6 +1808,7 @@
     {
       "Number": "2.5.10.6.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not allow Outlook object model scripts to run for public folders' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook executes scripts that are associated with\ncustom forms or folder home pages for public folders. By enabling this policy setting,\nOutlook cannot execute any scripts associated with public folders, overriding any\nconfiguration changes on users' computers.\nThe recommended state for this setting is: Enabled.",
@@ -1692,6 +1822,7 @@
     {
       "Number": "2.5.10.6.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not allow Outlook object model scripts to run for shared folders' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook executes scripts associated with custom\nforms or folder home pages for shared folders.\nIf this policy setting is enabled or not configured, Outlook cannot execute any scripts\nassociated with shared folders.\nThe recommended state for this setting is: Enabled.",
@@ -1705,6 +1836,7 @@
     {
       "Number": "2.5.10.6.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Use Unicode format when dragging e-mail message to file system' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether e-mail messages dragged from Outlook to the file\nsystem are saved in Unicode or ANSI format.\nThe recommended state for this setting is: Disabled.",
@@ -1718,6 +1850,7 @@
     {
       "Number": "2.5.10.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Make Outlook the default program for E-mail, Contacts, and Calendar' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook is the default program for e-mail, contacts,\nand calendar services. If this policy setting is enabled, the \"Make Outlook the default\nprogram for E-mail, Contacts, and Calendar\" check box on the General tab of the Office\nCenter is selected and users cannot change it.\nThe recommended state for this setting is: Enabled.",
@@ -1731,6 +1864,7 @@
     {
       "Number": "2.5.10.8.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Access to published calendars' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines what restrictions apply to users who publish their\ncalendars on Office.com or third-party World Wide Web Distributed Authoring and\nVersioning (WebDAV) servers.\nThe recommended state for this setting is: Enabled.",
@@ -1744,6 +1878,7 @@
     {
       "Number": "2.5.10.8.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prevent publishing to a DAV server' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook users can publish their calendars to a\nDistributed Authoring and Versioning (DAV) server.\nThe recommended state for this setting is: Enabled.",
@@ -1757,6 +1892,7 @@
     {
       "Number": "2.5.10.8.1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prevent publishing to Office.com' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook users can publish their calendars to the\nOffice.com Calendar Sharing Service.\nThe recommended state for this setting is: Enabled.",
@@ -1770,6 +1906,7 @@
     {
       "Number": "2.5.10.8.1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Restrict level of calendar details users can publish' is set to 'Enabled: Disables Full details and Limited details' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the level of calendar details that Outlook users can publish to\nthe Microsoft Outlook Calendar Sharing Service.\nThe recommended state for this setting is: Enabled: Disables 'Full details'\nand 'Limited details'.",
@@ -1783,6 +1920,7 @@
     {
       "Number": "2.5.10.8.1.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Restrict upload method' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook can automatically upload calendar updates\nto Office.com.\nThe recommended state for this setting is: Enabled.",
@@ -1797,6 +1935,7 @@
     {
       "Number": "2.5.10.8.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Add e-mail recipients to users' Safe Senders Lists' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether recipients' e-mail addresses are automatically\nadded to the user's Safe Senders List in Microsoft Outlook.\nThe recommended state for this setting is: Disabled.",
@@ -1810,6 +1949,7 @@
     {
       "Number": "2.5.10.8.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Hide Junk Mail UI' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether the Junk E-mail Filter is enabled in Outlook.\nThe recommended state for this setting is: Disabled.\nNote: This policy setting does not affect the configuration of the Microsoft Exchange\nServer Intelligent Message Filter (IMF), which provides server-level junk e-mail filtering.",
@@ -1824,6 +1964,7 @@
     {
       "Number": "2.5.10.8.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Junk E-mail protection level' is set to 'Enabled: High' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls your Junk E-mail protection level.\nBy selecting the High option, Outlook intercepts most junk e-mail, but might incorrectly\nclassify some legitimate messages as junk. Users are advised to check their Junk E-\nmail folders often.\nThe recommended state for this setting is: Enabled: High.",
@@ -1837,6 +1978,7 @@
     {
       "Number": "2.5.10.8.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Trust e-mail from contacts' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook analyzes e-mail from users' Contacts when\nfiltering junk e-mail.\nThe recommended state for this setting is: Disabled.",
@@ -1850,6 +1992,7 @@
     {
       "Number": "2.5.10.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Internet and network paths into hyperlinks' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting specifies whether Outlook automatically turns text that represents\nInternet and network paths into hyperlinks. This option can also be configured by\nselecting the \"Internet and network paths with hyperlinks\" check box that is available on\nthe Outlook.\nThe recommended state for this setting is: Disabled.",
@@ -1863,6 +2006,7 @@
     {
       "Number": "2.5.11.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn off Outlook Social Connector' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows the configuration of the Outlook Social Connector. The\nOutlook Social Connector allows users to work in Outlook while staying up to date on\nthe status and activities of their friends and contacts, whether they're from an\norganization, or from social networking sites on the Internet, like Facebook and\nLinkedIn.\nThe recommended state for this setting is: Enabled.",
@@ -1876,6 +2020,7 @@
     {
       "Number": "2.5.14.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Automatically download content for e-mail from people in Safe Senders and Safe Recipients Lists' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook automatically downloads external content in\ne-mails from senders in the Safe Senders List or Safe Recipients List.\nThe recommended state for this setting is: Disabled.",
@@ -1889,6 +2034,7 @@
     {
       "Number": "2.5.14.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block Trusted Zones' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether pictures from sites in the Trusted Sites security\nzone are automatically downloaded in Outlook e-mail messages and other items.\nThe recommended state for this setting is: Enabled.",
@@ -1902,6 +2048,7 @@
     {
       "Number": "2.5.14.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Display pictures and external content in HTML e-mail' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook downloads untrusted pictures and external\ncontent located in HTML e-mail messages without users explicitly choosing to download\nthem.\nThe recommended state for this setting is: Enabled.\nNote: If Outlook's default blocking configuration is overridden, in the Trust Center or by\nsome other method, Outlook will display external content in all HTML e-mail messages,\nincluding any that include Web beacons.",
@@ -1916,6 +2063,7 @@
     {
       "Number": "2.5.14.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not permit download of content from safe zones' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook automatically downloads content from safe\nzones when displaying messages.\nThe recommended state for this setting is: Disabled.\nNote: This policy setting is backwards. Despite the name, disabling this policy setting\nprevents the download of content from safe zones and enabling the policy setting allows\nit.",
@@ -1929,6 +2077,7 @@
     {
       "Number": "2.5.14.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Include Internet in Safe Zones for Automatic Picture Download' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether pictures and external content in HTML e-mail\nmessages from untrusted senders on the Internet are downloaded without Outlook\nusers explicitly choosing to do so.\nWhen Disabled, Outlook does not consider the Internet a safe zone, which means that\nOutlook will not automatically download content from external servers unless the sender\nis included in the Safe Senders list. Recipients can choose to download external content\nfrom untrusted senders on a message-by-message basis.\nThe recommended state for this setting is: Disabled.",
@@ -1942,6 +2091,7 @@
     {
       "Number": "2.5.14.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Attachment Secure Temporary Folder' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows administrators to specify a folder path for the Secure\nTemporary Files rather than using the one that is randomly generated by Outlook.\nThe recommended state for this setting is: Disabled.",
@@ -1955,6 +2105,7 @@
     {
       "Number": "2.5.14.2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Missing CRLs' is set to 'Enabled: Error' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook considers a missing certificate revocation\nlist (CRL) a warning or an error.\nDigital certificates contain an attribute that shows where the corresponding CRL is\nlocated. CRLs contain lists of digital certificates that have been revoked by their\ncontrolling certification authorities (CAs), typically because the certificates were issued\nimproperly, or their associated private keys were compromised.\nThe recommended state for this setting is: Enabled: Error.",
@@ -1968,6 +2119,7 @@
     {
       "Number": "2.5.14.2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Missing Root Certificates' is set to 'Enabled: Error' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Outlook functions when a root certificate is missing.\nOutlook will display either an error or warning based on the status of the root certificate.\nThe recommended state for this setting is: Enabled: Error.",
@@ -1981,6 +2133,7 @@
     {
       "Number": "2.5.14.2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Promote Level 2 errors as errors, not warnings' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows the configuration of Level 2 errors as warnings instead of\nerrors. Level 2 errors occur when the message signature appears to be valid, but there\nare other issues with the signature.\nThe recommended state for this setting is: Disabled.\nNote: Potential Level 2 error conditions include the following:\n• Unknown Signature Algorithm\n• No Signing Certification Found\n• Bad Attribute Sets\n• No Issuer Certificate found\n• No CRL Found\n• Out-of-date CRL\n• Root Trust Problem\n• Out-of-date CTL\nNote #2: The title of the Group Policy text is slightly misleading. Promote Level 2\nerrors as errors, not warnings should actually read Promote Level 2\nerrors as warnings, not errors which would align more closely with the\ndescription of the various states Enable/Disable.",
@@ -1994,6 +2147,7 @@
     {
       "Number": "2.5.14.2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Retrieving CRLs (Certificate Revocation Lists)' is set to 'Enabled: When online always retrieve the CRL' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Outlook retrieves Certificate Revocation Lists (CRLs) to\nverify the validity of certificates. CRLs are lists of digital certificates that have been\nrevoked by their controlling Certificate Authority (CAs), typically because the certificates\nwere issued improperly or their associated private keys were compromised.\nThe recommended state for this setting is: Enabled: When online always\nretrieve the CRL.",
@@ -2007,6 +2161,7 @@
     {
       "Number": "2.5.14.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not display 'Publish to GAL' button' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook users can publish e-mail certificates to the\nGlobal Address List (GAL). The GAL contains information for all email users, distribution\ngroups, and Exchange resources.\nThe recommended state for this setting is: Enabled.",
@@ -2020,6 +2175,7 @@
     {
       "Number": "2.5.14.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not provide Continue option on Encryption warning dialog boxes' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether Outlook users are allowed to send e-mail messages after\nthey see an encryption warning dialog.\nThe recommended state for this setting is: Enabled.",
@@ -2033,6 +2189,7 @@
     {
       "Number": "2.5.14.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Message Formats' is set to 'Enabled: S/MIME' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls which message encryption formats Outlook can use. Outlook\nsupports three formats for encrypting and signing messages: S/MIME, Exchange, and\nFortezza.\nThe recommended state for this setting is: Enabled: S/MIME.",
@@ -2046,6 +2203,7 @@
     {
       "Number": "2.5.14.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum encryption settings' is set to 'Enabled: 256' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows the configuration of the minimum cryptographic key length for\nencrypting e-mail messages.\nThe recommended state for this setting is: Enabled: 256.",
@@ -2059,6 +2217,7 @@
     {
       "Number": "2.5.14.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'S/MIME interoperability with external clients:' is set to 'Enabled: Handle internally' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook decodes encrypted messages itself or\npasses them to an external program for processing.\nIf the option Handle internally is selected, Outlook decrypts all S/MIME messages\nitself.\nThe recommended state for this setting is: Enabled: Handle internally",
@@ -2072,6 +2231,7 @@
     {
       "Number": "2.5.14.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Signature Warning' is set to 'Enabled: Always warn about invalid signatures' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Outlook warns users about messages with invalid digital\nsignatures.\nThe recommended state for this setting is: Enabled: Always warn about\ninvalid signatures.",
@@ -2085,6 +2245,7 @@
     {
       "Number": "2.5.14.3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow users to demote attachments to Level 2' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook users can demote attachments to Level 2\nby using a registry key, which will allow them to save files to disk and open them from\nthat location. Outlook uses two levels of security to restrict access to files attached to e-\nmail messages or other items. Files with specific extensions can be categorized as\nLevel 1 (users cannot view the file) or Level 2 (users can open the file after saving it to\ndisk). Users can freely open files of types that are not categorized as Level 1 or Level 2.\nThe recommended state for this setting is: Disabled.",
@@ -2098,6 +2259,7 @@
     {
       "Number": "2.5.14.3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Display Level 1 attachments' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook blocks potentially dangerous attachments\ndesignated Level 1. To protect users from viruses and other harmful files, Outlook uses\ntwo levels of security, designated Level 1 and Level 2, to restrict access to files attached\nto e-mail messages or other items. Potentially harmful files can be classified into these\ntwo levels by file type extension, with all other file types considered safe.\nThe recommended state for this setting is: Disabled.",
@@ -2111,6 +2273,7 @@
     {
       "Number": "2.5.14.3.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not prompt about Level 1 attachments when closing an item' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook displays a warning before closing an item\nthat contains an unsafe attachment that will be blocked when the item is re-opened.\nIf this policy setting is enabled, Outlook will not display a warning when users close\nitems with Level 1 attachments, which could cause data loss.\nIf this policy setting is disabled or not configured, when a user closes an item to which a\nlevel 1 file has been attached, Outlook warns the user that the message contains a\npotentially unsafe attachment and that the user might not be able to access the\nattachment when opening the item later. (Such a sequence of events might occur when\na user closes a draft message that they intend to resume editing at some future time.)\nThe recommended state for this setting is: Disabled.",
@@ -2124,6 +2287,7 @@
     {
       "Number": "2.5.14.3.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not prompt about Level 1 attachments when sending an item' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook displays a warning before sending an item\nthat contains an unsafe attachment that will be blocked when the item is opened by a\nrecipient.\nIf this policy setting is enabled, Outlook will not display a warning when a user sends an\nitem with a Level 1 attachment, which can cause users' data to be at risk.\nIf this policy setting is disabled or not configured, when users attempt to send an item to\nwhich a level 1 file has been attached, Outlook warns them that the message contains a\npotentially unsafe attachment and that the recipient might not be able to access it.\nThe recommended state for this setting is: Disabled.",
@@ -2137,6 +2301,7 @@
     {
       "Number": "2.5.14.3.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remove file extensions blocked as Level 1' is set to 'Enabled: ;' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls which types of attachments (determined by file extension)\nOutlook prevents from being delivered.\nOutlook uses two levels of security to restrict user's access to files attached to e-mail\nmessages or other items. Files with specific extensions can be categorized as Level 1\n(users cannot view the file) or Level 2 (users can open the file after saving it to disk).\nUsers can freely open files of types that are not categorized as Level 1 or Level 2.\nThe recommended state for this setting is: Enabled: ;",
@@ -2150,6 +2315,7 @@
     {
       "Number": "2.5.14.3.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remove file extensions blocked as Level 2' is set to 'Enabled: ;' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls which types of attachments (determined by file extension)\nmust be saved to disk before users can open them. Files with specific extensions can\nbe categorized as Level 1 (users cannot view the file) or Level 2 (users can open the file\nafter saving it to disk). Users can freely open files of types that are not categorized as\nLevel 1 or Level 2.\nThe recommended state for this setting is: Enabled: ;",
@@ -2163,6 +2329,7 @@
     {
       "Number": "2.5.14.3.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow scripts in one-off Outlook forms' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether scripts can run in Outlook forms in which the script\nand layout are contained within the message.\nThe recommended state for this setting is: Disabled.",
@@ -2176,6 +2343,7 @@
     {
       "Number": "2.5.14.3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set Outlook object model custom actions execution prompt' is set to 'Enabled: Automatically Deny' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether Outlook prompts users before executing a custom\naction. Custom actions add functionality to Outlook that can be triggered as part of a\nrule. Among other possible features, custom actions can be created that reply to\nmessages in ways that circumvent the Outlook model's programmatic send protections.\nThe recommended state for this setting is: Enabled: Automatically Deny.",
@@ -2189,6 +2357,7 @@
     {
       "Number": "2.5.14.3.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt when accessing an address book' is set to 'Enabled: Automatically Deny' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls what happens when an untrusted program attempts to gain\naccess to an Address Book using the Outlook object model. The Outlook object model\nincludes entry points to access Outlook data, save data to specified locations, and send\nemails.\nWhen the option Automatically deny is selected, Outlook will automatically deny\nprogrammatic access requests from any program.\nThe recommended state for this setting is: Enabled: Automatically Deny.",
@@ -2203,6 +2372,7 @@
     {
       "Number": "2.5.14.3.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt When accessing the Formula property of a UserProperty object' is set to 'Enabled: Automatically Deny' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls what happens when a user designs a custom form in\nOutlook and attempts to bind an Address Information field to a combination or formula\ncustom field. The Outlook object model includes entry points to access Outlook data,\nsave data to specified locations, and send emails.\nWhen the option Automatically deny is selected, Outlook will automatically deny\nprogrammatic access requests from any program.\nThe recommended state for this setting is: Enabled: Automatically Deny.",
@@ -2217,6 +2387,7 @@
     {
       "Number": "2.5.14.3.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt when executing Save As' is set to 'Enabled: Automatically Deny' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls what happens when an untrusted program attempts to use\nthe Save As command to programmatically save an item.\nWhen the option Automatically deny is selected, Outlook will automatically deny\nprogrammatic access requests from any program.\nThe recommended state for this setting is: Enabled: Automatically Deny.",
@@ -2231,6 +2402,7 @@
     {
       "Number": "2.5.14.3.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt when reading address information' is set to 'Enabled: Automatically Deny' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls what happens when an untrusted program attempts to gain\naccess to a recipient field, such as the To: field, using the Outlook object model.\nWhen the option Automatically deny is selected, Outlook will automatically deny\nprogrammatic access requests from any program.\nThe recommended state for this setting is: Enabled: Automatically Deny.",
@@ -2245,6 +2417,7 @@
     {
       "Number": "2.5.14.3.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt when responding to meeting and task requests' is set to 'Enabled: Automatically Deny' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls what happens when an untrusted program attempts to\nprogrammatically send an e-mail in Outlook using the Response method of a task or\nmeeting request.\nWhen the option Automatically deny is selected, Outlook will automatically deny\nprogrammatic access requests from any program.\nThe recommended state for this setting is: Enabled: Automatically Deny.",
@@ -2259,6 +2432,7 @@
     {
       "Number": "2.5.14.3.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt when sending mail' is set to 'Enabled: Automatically Deny' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls what happens when an untrusted program attempts to send\ne-mail programmatically using the Outlook object model.\nWhen the option Automatically deny is selected, Outlook will automatically deny\nprogrammatic access requests from any program.\nThe recommended state for this setting is: Enabled: Automatically Deny.",
@@ -2273,6 +2447,7 @@
     {
       "Number": "2.5.14.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Outlook Security Mode' is set to 'Enabled: Use Outlook Security Group Policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls which set of security settings are enforced in Outlook.\nWhen the option Use Outlook Security Group Policy is selected, Outlook uses\nsecurity settings from Group Policy.\nThe recommended state for this setting is: Enabled: Use Outlook Security\nGroup Policy.\nNote: This setting must be enabled in order for the other Outlook security policy settings\nmentioned in this guide to be applied.",
@@ -2287,6 +2462,7 @@
     {
       "Number": "2.5.14.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow hyperlinks in suspected phishing e-mail messages' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether hyperlinks in suspected phishing e-mail messages\nin Outlook are allowed.\nBy default, Outlook handles suspicious messages in two ways:\n• If the Junk E-mail Filter does not consider a message to be spam but does\nconsider it to be phishing, the message is left in the Inbox but any links in the\nmessage are disabled and users cannot use the Reply and Reply All\nfunctionality. In addition, any attachments in the suspicious message are\nblocked.\n• If the Junk E-mail Filter considers the message to be both spam and phishing,\nthe message is automatically sent to the Junk E-mail folder. Any message sent to\nthe Junk E-mail folder is converted to plain text format and all links are disabled.\nIn addition, the Reply and Reply All functionality is disabled and any attachments\nin the message are blocked.\nThe InfoBar alerts users to this change in functionality. If users are certain that a\nmessage is legitimate, they can click the InfoBar and enable the links in the message.\nUsers can change the way Outlook handles phishing messages in the Junk E-mail\nOptions dialog box by clearing the Disable links and other functionality in phishing\nmessages (Recommended) check box. If this check box is cleared, Outlook will not\ndisable links in suspected phishing messages unless they are classified as junk e-mail,\nwhich could allow users to disclose confidential information to malicious Web sites.\nThe recommended state for this setting is: Disabled.",
@@ -2300,6 +2476,7 @@
     {
       "Number": "2.5.14.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Security setting for macros' is set to 'Enabled: Warn for signed, disable unsigned' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the security level for macros in Outlook. Macros are a single\ninstruction that expands automatically into a set of instructions to perform a particular\ntask.\nAvailable Policy Options:\nAlways warn = This option corresponds to the \"Warnings for all macros\" option in the\n\"Macro Security\" section of the Outlook Trust Center. Outlook disables all macros that\nare not opened from a trusted location, even if the macros are signed by a trusted\npublisher. For each disabled macro, Outlook displays a security alert dialog box with\ninformation about the macro and its digital signature (if present), and allows users to\nenable the macro or leave it disabled.\nNever warn, disable all = This option corresponds to the \"No warnings and\ndisable all macros\" option in the Trust Center. Outlook disables all macros that are not\nopened from trusted locations, and does not notify users.\nWarning for signed, disable unsigned = This option corresponds to the\n\"Warnings for signed macros; all unsigned macros are disabled\" option in the Trust\nCenter. Outlook handles macros as follows:\n• If a macro is digitally signed by a trusted publisher, the macro can run if the user\nhas already trusted the publisher.\n• If a macro has a valid signature from a publisher that the user has not trusted, the\nsecurity alert dialog box for the macro lets the user choose whether to enable the\nmacro for the current session, disable the macro for the current session, or to\nadd the publisher to the Trusted Publishers list so that it will run without\nprompting the user in the future.\n• If a macro does not have a valid signature, Outlook disables it without prompting\nthe user, unless it is opened from a trusted location.\nNo security check = This option corresponds to the \"No security check for macros\n(Not recommended)\" option in the Trust Center. Outlook runs all macros without\nprompting users. This configuration makes users' computers vulnerable to potentially\nmalicious code and is not recommended.\nThe recommended state for this setting is: Enabled: Warn for signed, disable\nunsigned.",
@@ -2313,6 +2490,7 @@
     {
       "Number": "2.5.14.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Active X One Off Forms' is set to 'Enabled: Load only Outlook Controls' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting configures the use of third-party ActiveX controls in Outlook. This\nsetting can can be configured so that Safe Controls (Microsoft Forms 2.0 controls and\nthe Outlook Recipient and Body controls) are allowed in one-off forms, or so that all\nActiveX controls are allowed to run.\nThe recommended state for this setting is: Enabled: Load only Outlook\nControls.",
@@ -2326,6 +2504,7 @@
     {
       "Number": "2.5.14.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable 'Remember password' for Internet e-mail accounts' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting hides the user's ability to cache passwords locally in the computer's\nregistry. When configured, this policy will hide the Remember Password checkbox and\nnot allow users to have Outlook remember their password.\nThe recommended state for this setting is: Enabled.\nNote: POP3, IMAP, and HTTP e-mail accounts are all considered Internet e-mail\naccounts in Outlook. E-mail account options are listed on the Server Type dialog box\nwhen users choose 'New' under Tools | Account Settings.",
@@ -2339,6 +2518,7 @@
     {
       "Number": "2.5.14.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not automatically sign replies' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting specifies whether replies will be automatically (digitally) signed.\nThe recommended state for this setting is: Disabled.",
@@ -2352,6 +2532,7 @@
     {
       "Number": "2.5.14.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prevent users from customizing attachment security settings' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting prevents users from overriding the set of attachments blocked by\nOutlook.\nThe recommended state for this setting is: Enabled.\nNote: Outlook also checks the Level1Remove registry key (which could allow the user\nto save the file to disk) when this setting is specified.",
@@ -2365,6 +2546,7 @@
     {
       "Number": "2.5.14.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prompt user to choose security settings if default settings fail' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting configures whether users are prompted to choose Outlook security\nsettings if the default settings fail to apply.\nThe recommended state for this setting is: Disabled.",
@@ -2378,6 +2560,7 @@
     {
       "Number": "2.6.5.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Disable Slide Update' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting controls whether users can link slides in a presentation with their\ncounterparts in a PowerPoint Slide Library.\nPowerPoint users can share and reuse slide content by storing individual slide files in a\ncentrally located Slide Library on a server running Office SharePoint Server. Using the\nSlide Update feature, users can associate a slide in a presentation on a user's computer\nwith the original slide that resides in the Slide Library on the server.\nThe recommended state for this setting is: Enabled.",
@@ -2391,6 +2574,7 @@
     {
       "Number": "2.6.6.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Default file format' is set to 'Enabled: PowerPoint Presentation (*pptx)' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting governs the default format for new presentation files that users\ncreate.\nThe recommended state for this setting is: Enabled: PowerPoint Presentation\n(*pptx).",
@@ -2405,6 +2589,7 @@
     {
       "Number": "2.6.6.6.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PowerPoint 97-2003 presentations, shows, templates and add-in files' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save PowerPoint\nfiles with PowerPoint 97-2003 presentations, shows, templates and add-in files.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.\nNote: Use Open Policy action is defined by the Set default file block behavior group\npolicy setting which is included in this benchmark.",
@@ -2418,6 +2603,7 @@
     {
       "Number": "2.6.6.6.2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set default file block behavior' is set to 'Enabled: Blocked files are not opened' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines if users can open, view, or edit PowerPoint files that are\nby default blocked by Microsoft Office.\nThe recommended state for this setting is: Enabled: Blocked files are not\nopened.",
@@ -2431,6 +2617,7 @@
     {
       "Number": "2.6.6.6.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not open files from the internet zone in Protected View' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether files downloaded from the internet zone open in\nProtected View.\nThe recommended state for this setting is: Disabled.",
@@ -2444,6 +2631,7 @@
     {
       "Number": "2.6.6.6.2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not open files in unsafe locations in Protected View' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines if files located in unsafe locations will open in Protected\nView.\nThe recommended state for this setting is: Disabled.\nNote: If a specified unsafe location(s) is not configured, the \"Downloaded Program\nFiles\" and \"Temporary Internet Files\" folders are considered unsafe locations.",
@@ -2457,6 +2645,7 @@
     {
       "Number": "2.6.6.6.2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set document behavior if file validation fails' is set to 'Enabled: Open in Protected View' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Office handles documents when they fail file validation.\nOffice File Validation is a feature that performs security checks on files. If Office File\nValidation detects a problem with a file, the file cannot be opened.\nThe recommended state for this setting is: Enabled: Open in Protected View.",
@@ -2470,6 +2659,7 @@
     {
       "Number": "2.6.6.6.2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set document behavior if file validation fails' is set to 'Unchecked: Do not allow edit' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Office handles documents when they fail file validation.\nOffice File Validation is a feature that performs security checks on files. If Office File\nValidation detects a problem with a file, the file cannot be opened.\nThe recommended state for this setting is: Unchecked: Do not allow edit.",
@@ -2483,6 +2673,7 @@
     {
       "Number": "2.6.6.6.2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn off Protected View for attachments opened from Outlook' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines if PowerPoint files in Outlook attachments open in\nProtected View.\nThe recommended state for this setting is: Disabled.",
@@ -2496,6 +2687,7 @@
     {
       "Number": "2.6.6.6.2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Trusted Locations on the network' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether trusted locations on the network can be used.\nTrusted locations specified in the Trust Center are used to define file locations that are\nassumed to be safe by the application opening the file.\nThe recommended state for this setting is: Disabled.",
@@ -2509,6 +2701,7 @@
     {
       "Number": "2.6.6.6.2.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Disable all trusted locations' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting allows administrators to disable all trusted locations in the specified\napplications.\nThe recommended state for this setting is: Enabled.",
@@ -2522,6 +2715,7 @@
     {
       "Number": "2.6.6.6.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block macros from running in Office files from the internet' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows the blocking of macros from running in Office files that come\nfrom the internet.\nBy enabling this policy setting, macros are blocked from running, even if \"Enable all\nmacros\" is selected in the Macro Settings section of the Trust Center. Users will receive\na notification that macros are blocked from running.\nThe exceptions when macros will be allowed to run are:\n• The Office file is saved to a Trusted Location.\n• The Office file was previously trusted by the user.\n• Macros are digitally signed and the matching Trusted Publisher certificate is\ninstalled on the device.\nThe recommended state for this setting is: Enabled.\nNote: This setting will apply to documents downloaded from Internet websites,\nconsumer storage providers (OneDrive, Google Drive, and Dropbox) or from public\nshares on the Internet (file-sharing sites), and attachments to emails that were received\nfrom outside the Exchange organization.",
@@ -2535,6 +2729,7 @@
     {
       "Number": "2.6.6.6.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable Trust Bar Notification for unsigned application add-ins and block them' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether the specified Office application notifies users when\nunsigned application add-ins are loaded or silently disables such add-ins without\nnotification.\nThe recommended state for this setting is: Enabled.\nNote: This policy setting only applies if you enable the Require that application add-ins\nare signed by Trusted Publisher policy setting, which prevents users from changing this\npolicy setting.",
@@ -2548,6 +2743,7 @@
     {
       "Number": "2.6.6.6.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Require that application add-ins are signed by Trusted Publisher' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether add-ins for the specified Office must be digitally\nsigned by a trusted publisher.\nThe recommended state for this setting is: Enabled.",
@@ -2562,6 +2758,7 @@
     {
       "Number": "2.6.6.6.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Trust access to Visual Basic Project' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether automation clients such as Microsoft Visual Studio\nTools for Microsoft Office (VSTO) can access the Visual Basic for Applications project\nsystem in the specified applications. VSTO projects require access to the Visual Basic\nfor Applications project system in Excel, PowerPoint, and Word, even though the\nprojects do not use Visual Basic for Applications. Design-time support of controls in both\nVisual Basic and C# projects depends on the Visual Basic for Applications project\nsystem in Word and Excel.\nThe recommended state for this setting is: Disabled.",
@@ -2575,6 +2772,7 @@
     {
       "Number": "2.6.6.6.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'VBA Macro Notification Settings' is set to 'Enabled: Disable all except digitally signed macros' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how the specified applications warn users when Visual Basic\nfor Applications (VBA) macros are present.\nThe recommended state for this setting is: Enabled: Disable all except\ndigitally signed macros.",
@@ -2589,6 +2787,7 @@
     {
       "Number": "2.6.6.6.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'VBA Macro Notification Settings' is set to 'Require macros to be signed by a trusted publisher' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how the specified applications warn users when Visual Basic\nfor Applications (VBA) macros are present.\nThe recommended state for this setting is: Require macros to be signed by a\ntrusted publisher.",
@@ -2603,6 +2802,7 @@
     {
       "Number": "2.6.6.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Make hidden markup visible' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether hidden markup is visible when users open\nPowerPoint files in standard or HTML format.\nThe recommended state for this setting is: Enabled.",
@@ -2617,6 +2817,7 @@
     {
       "Number": "2.6.6.6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Run Programs' is set to 'Enabled: disable (don't run any programs)' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the prompting and activation behavior for the Run Programs\noption for action buttons in PowerPoint.\nBy choosing the Disable (don't run any programs) option, if users click an\naction button with the Run Programs action assigned to it, nothing will happen.\nThe recommended state for this setting is: Enabled: Disable (don't run any\nprograms)",
@@ -2630,6 +2831,7 @@
     {
       "Number": "2.6.6.6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Scan encrypted macros in PowerPoint Open XML presentations' is set to 'Enabled: Scan encrypted macros' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether encrypted macros in Open XML documents are\nrequired to be scanned with antivirus software before being opened.\nThe recommended state for this setting is: Enabled: Scan encrypted macros.",
@@ -2643,6 +2845,7 @@
     {
       "Number": "2.6.6.6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn off file validation' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the file validation feature. Office File Validation is a feature\nthat performs security checks on files. If Office File Validation detects a problem with a\nfile, the file cannot be opened.\nThe recommended state for this setting is: Disabled.",
@@ -2656,6 +2859,7 @@
     {
       "Number": "2.6.6.6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Unblock automatic download of linked images' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether PowerPoint automatically downloads links from\nexternal sources.\nThe recommended state for this setting is: Disabled.",
@@ -2669,6 +2873,7 @@
     {
       "Number": "2.6.6.6.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'OLE Active Content' is set to 'Enabled: enable (prompt user before activating OLE Active Content)' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the prompting and activation behavior for the OLE Active\nContent option for action buttons in PowerPoint. The option applies when a presentation\ncontains an OLE object and a user clicks an action button with the Object action action\nassigned to it.\nBy choosing the enable (prompt user before activating OLE Active\nContent) option, PowerPoint prompts the user to continue before activating the action.\nThe recommended state for this setting is: Enabled: enable (prompt user\nbefore activating OLE Active Content)",
@@ -2682,6 +2887,7 @@
     {
       "Number": "2.8.4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block macros from running in Office files from the internet' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows the blocking of macros from running in Office files that come\nfrom the internet.\nBy enabling this policy setting, macros are blocked from running, even if \"Enable all\nmacros\" is selected in the Macro Settings section of the Trust Center. Users will receive\na notification that macros are blocked from running.\nThe exceptions when macros will be allowed to run are:\n• The Office file is saved to a Trusted Location.\n• The Office file was previously trusted by the user.\n• Macros are digitally signed and the matching Trusted Publisher certificate is\ninstalled on the device.\nThe recommended state for this setting is: Enabled.\nNote: This setting will apply to documents downloaded from Internet websites,\nconsumer storage providers (OneDrive, Google Drive, and Dropbox) or from public\nshares on the Internet (file-sharing sites), and attachments to emails that were received\nfrom outside the Exchange organization.",
@@ -2696,6 +2902,7 @@
     {
       "Number": "2.8.4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable Trust Bar Notification for unsigned application add-ins and block them' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether the specified Office application notifies users when\nunsigned application add-ins are loaded or silently disables such add-ins without\nnotification.\nThe recommended state for this setting is: Enabled.",
@@ -2710,6 +2917,7 @@
     {
       "Number": "2.8.4.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Require that application add-ins are signed by Trusted Publisher' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether add-ins for the specified Office application must be\ndigitally signed by a trusted publisher.\nThe recommended state for this setting is: Enabled.",
@@ -2724,6 +2932,7 @@
     {
       "Number": "2.8.4.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'VBA Macro Notification Settings' is set to 'Enabled: Disable all except digitally signed macros' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how the specified applications warn users when Visual Basic\nfor Applications (VBA) macros are present.\nThe recommended state for this setting is: Enabled: Disable all except\ndigitally signed macros.",
@@ -2737,6 +2946,7 @@
     {
       "Number": "2.8.4.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'VBA Macro Notification Settings' is set to 'Require macros to be signed by a trusted publisher' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how the specified applications warn users when Visual Basic\nfor Applications (VBA) macros are present.\nThe recommended state for this setting is: Require macros to be signed by a\ntrusted publisher.",
@@ -2750,6 +2960,7 @@
     {
       "Number": "2.8.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Publisher Automation Security Level' is set to 'Enabled: By UI (prompted)' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether macros opened programmatically by another\napplication can run in Publisher and how those macros will run.\nThe recommended state for this setting is: Enabled: By UI (prompted).\nNote: With the above macro functionality configuration selected, macro behavior will be\ndetermined by the setting VBA Macro Notification Settings in the Trust Center.",
@@ -2763,6 +2974,7 @@
     {
       "Number": "2.11.6.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Use online translation dictionaries' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting determines if online dictionaries are used for the translation of text\nthrough the Research pane.\nThe recommended state for this setting is: Disabled.",
@@ -2776,6 +2988,7 @@
     {
       "Number": "2.11.8.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Update automatic links at Open' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting configures the check/uncheck box in the corresponding UI option for\nupdating automatic links when a document is opened.\nThe recommended state for this setting is: Disabled.",
@@ -2790,6 +3003,7 @@
     {
       "Number": "2.11.8.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Hidden text' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether text that is formatted as hidden displays in Microsoft\nWord.\nThe recommended state for this setting is: Enabled.",
@@ -2803,6 +3017,7 @@
     {
       "Number": "2.11.8.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Default file format' is set to 'Enabled: Word Document (*.docx)' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines the default file format for saving files in Word.\nNote: This policy setting is often set in combination with the Save As Open XML in\nCompatibility Mode policy setting.\nThe recommended state for this setting is: Enabled: Word Document (*.docx).",
@@ -2816,6 +3031,7 @@
     {
       "Number": "2.11.8.7.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set default file block behavior' is set to 'Enabled: Blocked files are not opened' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines if users can open, view, or edit Word files that are by\ndefault blocked by Microsoft Office.\nThe recommended state for this setting is: Enabled: Blocked files are not\nopened.",
@@ -2829,6 +3045,7 @@
     {
       "Number": "2.11.8.7.2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word 2 and earlier binary documents and templates' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Word 2 and\nearlier binary documents and templates.\nBy choosing the Open/Save blocked, use open policy, both the opening and\nsaving of the file type will be blocked. The file will open based on the policy setting\nconfigured in the default file block behavior key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.",
@@ -2842,6 +3059,7 @@
     {
       "Number": "2.11.8.7.2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word 2000 binary documents and templates' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Word 2000\nbinary documents and templates.\nBy choosing the Open/Save blocked, use open policy both the opening and\nsaving of the file type will be blocked. The file will open based on the policy setting\nconfigured in the \"default file block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.",
@@ -2855,6 +3073,7 @@
     {
       "Number": "2.11.8.7.2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word 2003 binary documents and templates' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Word 2003\nbinary documents and templates.\nBy choosing the Open/Save blocked, use open policy both the opening and\nsaving of the file type will be blocked. The file will open based on the policy setting\nconfigured in the \"default file block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.",
@@ -2868,6 +3087,7 @@
     {
       "Number": "2.11.8.7.2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word 2007 and later binary documents and templates' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Word 2007\nand later binary documents and templates.\nBy choosing the Open/Save blocked, use open policy both the opening and\nsaving of the file type will be blocked. The file will open based on the policy setting\nconfigured in the \"default file block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.",
@@ -2881,6 +3101,7 @@
     {
       "Number": "2.11.8.7.2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word 6.0 binary documents and templates' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Word 6.0\nbinary documents and templates.\nBy choosing the Open/Save blocked, use open policy, both the opening and\nsaving of the file type will be blocked. The file will open based on the policy setting\nconfigured in the \"default file block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.",
@@ -2894,6 +3115,7 @@
     {
       "Number": "2.11.8.7.2.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word 95 binary documents and templates' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Word 95\nbinary documents and templates.\nBy choosing the Open/Save blocked, use open policy, both the opening and\nsaving of the file type will be blocked. The file will open based on the policy setting\nconfigured in the \"default file block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.",
@@ -2907,6 +3129,7 @@
     {
       "Number": "2.11.8.7.2.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word 97 binary documents and templates' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Word 97\nbinary documents and templates.\nBy choosing the Open/Save blocked, use open policy both the opening and\nsaving of the file type will be blocked. The file will open based on the policy setting\nconfigured in the \"default file block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.",
@@ -2920,6 +3143,7 @@
     {
       "Number": "2.11.8.7.2.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word XP binary documents and templates' is set to 'Enabled: Open/Save blocked, use open policy' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether users can open, view, edit, or save Word XP\nbinary documents and templates.\nBy choosing the Open/Save blocked, use open policy both the opening and\nsaving of the file type will be blocked. The file will open based on the policy setting\nconfigured in the \"default file block behavior\" key.\nThe recommended state for this setting is: Enabled: Open/Save blocked, use\nopen policy.",
@@ -2933,6 +3157,7 @@
     {
       "Number": "2.11.8.7.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not open files from the internet zone in Protected View' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines whether files downloaded from the Internet zone open in\nProtected View.\nThe recommended state for this setting is: Disabled.",
@@ -2946,6 +3171,7 @@
     {
       "Number": "2.11.8.7.2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not open files in unsafe locations in Protected View' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines if files located in unsafe locations will open in Protected\nView.\nThe recommended state for this setting is: Disabled.\nNote: If a specified unsafe location(s) is not configured, the \"Downloaded Program\nFiles\" and \"Temporary Internet Files\" folders are considered unsafe locations.",
@@ -2959,6 +3185,7 @@
     {
       "Number": "2.11.8.7.2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set document behavior if file validation fails' is set to 'Enabled: Open in Protected View' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Office handles documents when they fail file validation.\nOffice File Validation is a feature that performs security checks on files. If Office File\nValidation detects a problem with a file, the file cannot be opened.\nThe recommended state for this setting is: Enabled: Open in Protected View.",
@@ -2973,6 +3200,7 @@
     {
       "Number": "2.11.8.7.2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set document behavior if file validation fails' is set to 'Unchecked: Do not allow edit' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how Office handles documents when they fail file validation.\nOffice File Validation is a feature that performs security checks on files. If Office File\nValidation detects a problem with a file, the file cannot be opened.\nThe recommended state for this setting is: Unchecked: Do not allow edit.",
@@ -2986,6 +3214,7 @@
     {
       "Number": "2.11.8.7.2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn off Protected View for attachments opened from Outlook' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines if Word files in Outlook attachments open in Protected\nView.\nThe recommended state for this setting is: Disabled.",
@@ -2999,6 +3228,7 @@
     {
       "Number": "2.11.8.7.2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Trusted Locations on the network' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether trusted locations on the network can be used.\nTrusted locations specified in the Trust Center are used to define file locations that are\nassumed to be safe by the application opening the file.\nThe recommended state for this setting is: Disabled.",
@@ -3012,6 +3242,7 @@
     {
       "Number": "2.11.8.7.2.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Disable all trusted locations' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting allows administrators to disable all trusted locations in the specified\napplications.\nThe recommended state for this setting is: Enabled.",
@@ -3025,6 +3256,7 @@
     {
       "Number": "2.11.8.7.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block macros from running in Office files from the internet' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows the blocking of macros from running in Office files that come\nfrom the internet.\nBy enabling this policy setting, macros are blocked from running, even if \"Enable all\nmacros\" is selected in the Macro Settings section of the Trust Center. Users will receive\na notification that macros are blocked from running.\nThe exceptions when macros will be allowed to run are:\n• The Office file is saved to a Trusted Location.\n• The Office file was previously trusted by the user.\n• Macros are digitally signed and the matching Trusted Publisher certificate is\ninstalled on the device.\nThe recommended state for this setting is: Enabled.\nNote: This setting will apply to documents downloaded from Internet websites,\nconsumer storage providers (OneDrive, Google Drive, and Dropbox) or from public\nshares on the Internet (file-sharing sites), and attachments to emails that were received\nfrom outside the Exchange organization.",
@@ -3039,6 +3271,7 @@
     {
       "Number": "2.11.8.7.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable Trust Bar Notification for unsigned application add-ins and block them' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether the specified Office application notifies users when\nunsigned application add-ins are loaded or silently disables such add-ins without\nnotification.\nNote: For this policy to apply, the Require that application add-ins are signed by\nTrusted Publisher policy setting needs to be enabled. This will prevent users from\nchanging the Disable Trust Bar Notification for unsigned application add-ins and block\nthem policy setting.\nThe recommended state for this setting is: Enabled.",
@@ -3052,6 +3285,7 @@
     {
       "Number": "2.11.8.7.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Dynamic Data Exchange' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the ability to use Dynamic Data Exchange (DDE) in Word.\nThe recommended state for this setting is: Disabled.",
@@ -3065,6 +3299,7 @@
     {
       "Number": "2.11.8.7.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Require that application add-ins are signed by Trusted Publisher' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether add-ins for the specified Office application must be\ndigitally signed by a trusted publisher.\nThe recommended state for this setting is: Enabled.",
@@ -3079,6 +3314,7 @@
     {
       "Number": "2.11.8.7.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Scan encrypted macros in Word Open XML Documents' is set to 'Enabled: Scan encrypted macros (default)' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether encrypted macros in Open XML documents are\nrequired to be scanned with anti-malware software before being opened.\nThe recommended state for this setting is: Enabled: Scan encrypted macros\n(default).",
@@ -3092,6 +3328,7 @@
     {
       "Number": "2.11.8.7.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Trust access to Visual Basic Project' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether automation clients such as Microsoft Visual Studio\n2005 Tools for Microsoft Office (VSTO) can access the Visual Basic for Applications\nproject system in the specified applications. VSTO projects require access to the Visual\nBasic for Applications project system in Excel, PowerPoint, and Word, even though the\nprojects do not use Visual Basic for Applications. Design-time support of controls in both\nVisual Basic and C# projects depends on the Visual Basic for Applications project\nsystem in Word and Excel.\nThe recommended state for this setting is: Disabled.",
@@ -3105,6 +3342,7 @@
     {
       "Number": "2.11.8.7.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'VBA Macro Notification Settings' is set to 'Enabled: Disable all except digitally signed macros' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how the specified applications warn users when Visual Basic\nfor Applications (VBA) macros are present.\nThe recommended state for this setting is: Enabled: Disable all except\ndigitally signed macros.",
@@ -3119,6 +3357,7 @@
     {
       "Number": "2.11.8.7.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'VBA Macro Notification Settings' is set to 'Require macros to be signed by a trusted publisher' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls how the specified applications warn users when Visual Basic\nfor Applications (VBA) macros are present.\nThe recommended state for this setting is: Require macros to be signed by a\ntrusted publisher.",
@@ -3132,6 +3371,7 @@
     {
       "Number": "2.11.8.7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Make hidden markup visible' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether hidden markup is visible when users open Word\ndocuments in standard or HTML format.\nThe recommended state for this setting is: Enabled.",
@@ -3145,6 +3385,7 @@
     {
       "Number": "2.11.8.7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn off file validation' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting allows you turn off the file validation feature. Office Binary\nDocuments (97-2003) are checked to see if they conform against the file format schema\nbefore they are opened.\nThe recommended state for this setting is: Disabled.",

@@ -6,8 +6,8 @@ Working files for the CIS GitHub Benchmark v1.2.1.
 
 | File | What it is |
 | --- | --- |
-| `CIS_GitHub_Benchmark_v1.2.1 PDF.xlsx` | All 120 recommendations with their audit and remediation details |
-| `CIS_GitHub_Benchmark_v1.2.1 PDF.json` | The same recommendations as JSON |
+| `CIS_GitHub_Benchmark_v1.2.1.xlsx` | All 120 recommendations with their audit and remediation details |
+| `CIS_GitHub_Benchmark_v1.2.1.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

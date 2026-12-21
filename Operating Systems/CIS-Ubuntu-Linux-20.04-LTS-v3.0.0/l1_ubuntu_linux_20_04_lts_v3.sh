@@ -2,34 +2,53 @@
 # CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 - Level 1
 # Made by cis_repo_builder.py from the commands in the benchmark.
 #
-#   ./l1_ubuntu_linux_20_04_lts_v3.sh                          list the settings, change nothing
-#   ./l1_ubuntu_linux_20_04_lts_v3.sh --show                   list them with their commands
-#   sudo ./l1_ubuntu_linux_20_04_lts_v3.sh --apply             run every "ready" setting
-#   sudo ./l1_ubuntu_linux_20_04_lts_v3.sh --apply --only ID   run one setting, also a "review" one
+#   ./l1_ubuntu_linux_20_04_lts_v3.sh                             list the settings, change nothing
+#   ./l1_ubuntu_linux_20_04_lts_v3.sh --show                      list them with their commands and checks
+#   ./l1_ubuntu_linux_20_04_lts_v3.sh --check                     audit this computer against the settings, change nothing
+#   sudo ./l1_ubuntu_linux_20_04_lts_v3.sh --apply                run every "ready" setting (saves a backup first)
+#   sudo ./l1_ubuntu_linux_20_04_lts_v3.sh --apply --only ID      run one setting, also a "review" one
+#   ./l1_ubuntu_linux_20_04_lts_v3.sh --undo BACKUP               list what a backup would put back
+#   sudo ./l1_ubuntu_linux_20_04_lts_v3.sh --undo BACKUP --apply  put back the files that run changed
 #
-# Other options: --profile server|workstation|master|worker|edge, --skip ID, --force (ignore the system check)
+# Other options: --profile server|workstation|master|worker|edge, --skip ID, --force (ignore the system check),
+#   --no-backup (no backup before --apply), --backup-path DIR (also back up DIR, for example /opt/app/conf)
 # Read the commands and test on a virtual machine first.
 
-APPLY=0; SHOW=0; FORCE=0; PROFILE=""; ONLY=" "; SKIP=" "
+APPLY=0; SHOW=0; CHECK=0; FORCE=0; BACKUP=1; PROFILE=""; ONLY=" "; SKIP=" "; UNDO=""; EXTRA_ROOTS=""
 NEED_ROOT=1; WANT_SYSTEM='Linux'; WANT_ID='ubuntu'; WANT_VERSION='20.04'
+NAME='l1_ubuntu_linux_20_04_lts_v3'; PRODUCT='Ubuntu Linux 20.04 LTS'
 need() { [ -n "$2" ] || { echo "$1 needs a value"; exit 2; }; }
 while [ $# -gt 0 ]; do
     case "$1" in
         --apply) APPLY=1 ;;
         --show) SHOW=1 ;;
+        --check|--audit) CHECK=1 ;;
+        --undo) need "$1" "$2"; UNDO="${2%/}"; case "$UNDO" in /*) ;; *) UNDO="$PWD/$UNDO" ;; esac; shift ;;
+        --no-backup) BACKUP=0 ;;
+        --backup-path)
+            need "$1" "$2"
+            case "$2" in
+                *" "*|*"	"*) echo "--backup-path cannot contain spaces"; exit 2 ;;
+                /?*) EXTRA_ROOTS="$EXTRA_ROOTS ${2#/}" ;;
+                *) echo "--backup-path needs a full path, such as /opt/app/conf"; exit 2 ;;
+            esac
+            shift ;;
         --force) FORCE=1 ;;
         --profile) need "$1" "$2"; PROFILE="$2"; shift ;;
         --only) need "$1" "$2"; ONLY="$ONLY$2 "; shift ;;
         --skip) need "$1" "$2"; SKIP="$SKIP$2 "; shift ;;
-        -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
         *) echo "Unknown option: $1 (see --help)"; exit 2 ;;
     esac
     shift
 done
 case "$PROFILE" in ""|server|workstation|master|worker|edge) ;; *) echo "--profile must be server, workstation, master, worker or edge"; exit 2 ;; esac
+if [ "$APPLY" = 1 ] && [ "$CHECK" = 1 ]; then echo "Use --apply or --check, not both."; exit 2; fi
+STAMP=$(date +%Y%m%d-%H%M%S)
 
-if [ "$APPLY" = 1 ]; then
-    [ "$NEED_ROOT" = 0 ] || [ "$(id -u)" = 0 ] || { echo "Run this with sudo."; exit 1; }
+# Stop when this is not the system the benchmark is for
+check_system() {
+    local system id version match
     system=$(uname -s); id=""; version=""
     if [ "$system" = Darwin ]; then
         id=macos; version=$(sw_vers -productVersion)
@@ -45,26 +64,361 @@ if [ "$APPLY" = 1 ]; then
     [ -z "$WANT_ID" ] || [ "$id" = "$WANT_ID" ] || match=0
     [ -z "$WANT_VERSION" ] || case "$version." in "$WANT_VERSION".*) ;; *) match=0 ;; esac
     if [ "$match" = 0 ] && [ "$FORCE" = 0 ]; then
-        echo "This script is for Ubuntu Linux 20.04 LTS, but this computer runs $system $id $version."
+        echo "This script is for $PRODUCT, but this computer runs $system $id $version."
         echo "Use the right script, or --force to run it anyway."
         exit 1
     fi
-    LOG="$PWD/l1_ubuntu_linux_20_04_lts_v3-$(date +%Y%m%d-%H%M%S).log"
+}
+
+# ---------------------------------------------------------------------------
+# Small commands used by the settings (cis_add_lines) and by --check (the rest).
+# They are plain sh, so they also work from settings that run under ksh.
+write_helpers() {
+    mkdir -p "$1" || exit 1
+    cat > "$1/cis_add_lines" <<'CIS_HELPER'
+#!/bin/sh
+# cis_add_lines FILE LINE...  add each line to FILE unless the same line is already there
+f=$1; shift
+d=$(dirname "$f"); [ -d "$d" ] || mkdir -p "$d" || exit 1
+for l in "$@"; do
+    [ -n "$l" ] || continue
+    if [ -f "$f" ] && grep -qxF -- "$l" "$f"; then continue; fi
+    if [ -s "$f" ] && [ -n "$(tail -c 1 "$f")" ]; then printf '\n' >> "$f"; fi
+    printf '%s\n' "$l" >> "$f" || exit 1
+done
+CIS_HELPER
+    cat > "$1/cis_has_lines" <<'CIS_HELPER'
+#!/bin/sh
+# cis_has_lines FILE LINE...  pass when every line is in FILE
+f=$1; shift; bad=0
+for l in "$@"; do
+    [ -n "$l" ] || continue
+    if [ -f "$f" ] && grep -qxF -- "$l" "$f"; then :; else echo "$f does not have: $l"; bad=1; fi
+done
+exit $bad
+CIS_HELPER
+    cat > "$1/cis_mode" <<'CIS_HELPER'
+#!/bin/sh
+# cis_mode [-R] MODE PATH...  pass when each path has the mode chmod MODE gives, or a stricter one.
+# MODE is octal (640, 0600) or symbolic (u-x,go-rwx).
+set -f
+rec=0; [ "$1" = -R ] && { rec=1; shift; }
+spec=$1; shift; bad=0
+for top in "$@"; do
+    if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
+    if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    for p in $list; do
+        out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
+        function bits(m,   i, o, s) {
+            o = ""
+            for (i = 0; i < 3; i++) {
+                s = 0
+                if (substr(m, 2 + i * 3, 1) == "r") s += 4
+                if (substr(m, 3 + i * 3, 1) == "w") s += 2
+                if (substr(m, 4 + i * 3, 1) ~ /[xst]/) s += 1
+                o = o s
+            }
+            s = 0
+            if (substr(m, 4, 1) ~ /[sS]/) s += 4
+            if (substr(m, 7, 1) ~ /[sS]/) s += 2
+            if (substr(m, 10, 1) ~ /[tT]/) s += 1
+            return s o
+        }
+        function has(d, b) { return int(d / b) % 2 == 1 }
+        { have = bits($1); fail = 0
+          if (spec ~ /^[0-7]+$/) {
+              m = spec; while (length(m) < 4) m = "0" m
+              for (i = 1; i <= 4; i++) for (b = 4; b >= 1; b = b / 2)
+                  if (has(substr(have, i, 1) + 0, b) && !has(substr(m, i, 1) + 0, b)) fail = 1
+              want = m " or stricter"
+          } else {
+              n = split(spec, cl, ",")
+              for (k = 1; k <= n; k++) {
+                  c = cl[k]
+                  if (!match(c, /[-+=]/)) { fail = 2; continue }
+                  who = substr(c, 1, RSTART - 1); op = substr(c, RSTART, 1); what = substr(c, RSTART + 1)
+                  if (who == "" || who ~ /a/) who = "ugo"
+                  want_bits = 0
+                  if (what ~ /r/) want_bits += 4
+                  if (what ~ /w/) want_bits += 2
+                  if (what ~ /x/) want_bits += 1
+                  for (w = 1; w <= 3; w++) {
+                      ch = substr("ugo", w, 1); if (index(who, ch) == 0) continue
+                      d = substr(have, w + 1, 1) + 0
+                      for (b = 4; b >= 1; b = b / 2) {
+                          if (!has(want_bits, b)) { if (op == "=" && has(d, b)) fail = 1; continue }
+                          if (op == "-" && has(d, b)) fail = 1
+                          if ((op == "+" || op == "=") && !has(d, b)) fail = 1
+                      }
+                  }
+              }
+              want = spec
+          }
+          if (fail == 2) { print "cannot read the mode " spec; exit 1 }
+          if (fail) { print p " has mode " have ", should be " want; exit 1 } }')
+        [ -z "$out" ] || { echo "$out"; bad=1; }
+    done
+done
+exit $bad
+CIS_HELPER
+    cat > "$1/cis_owner" <<'CIS_HELPER'
+#!/bin/sh
+# cis_owner [-R] USER GROUP PATH...  pass when each path has that owner and group (an empty value is not checked)
+set -f
+rec=0; [ "$1" = -R ] && { rec=1; shift; }
+u=$1; g=$2; shift 2; bad=0
+for top in "$@"; do
+    if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
+    if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    for p in $list; do
+        set -- $(ls -ldL "$p"); hu=$3; hg=$4
+        set -- $(ls -ldnL "$p"); nu=$3; ng=$4
+        if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
+        if [ -n "$g" ] && [ "$g" != "$hg" ] && [ "$g" != "$ng" ]; then echo "$p has group $hg, should be $g"; bad=1; fi
+    done
+done
+exit $bad
+CIS_HELPER
+    cat > "$1/cis_svc" <<'CIS_HELPER'
+#!/bin/sh
+# cis_svc STATE UNIT...  STATE is enabled, disabled, masked, unmasked, running or stopped
+s=$1; shift; bad=0
+command -v systemctl >/dev/null 2>&1 || { echo "systemctl was not found"; exit 1; }
+for u in "$@"; do
+    en=$(systemctl is-enabled "$u" 2>/dev/null); ac=$(systemctl is-active "$u" 2>/dev/null)
+    [ "$en" = not-found ] && en=""   # not installed: fine for disabled, masked and stopped
+    case "$s" in
+        enabled) case "$en" in enabled|enabled-runtime|static|alias|indirect|generated) ;; *) echo "$u is ${en:-not installed}, should be enabled"; bad=1 ;; esac ;;
+        disabled) case "$en" in enabled|enabled-runtime) echo "$u is enabled, should be disabled"; bad=1 ;; esac ;;
+        masked) case "$en" in masked|masked-runtime|"") ;; *) echo "$u is $en, should be masked"; bad=1 ;; esac ;;
+        unmasked) case "$en" in masked|masked-runtime) echo "$u is masked"; bad=1 ;; esac ;;
+        running) [ "$ac" = active ] || { echo "$u is ${ac:-not running}, should be running"; bad=1; } ;;
+        stopped) [ "$ac" != active ] || { echo "$u is running, should be stopped"; bad=1; } ;;
+    esac
+done
+exit $bad
+CIS_HELPER
+    cat > "$1/cis_pkg" <<'CIS_HELPER'
+#!/bin/sh
+# cis_pkg present|absent PACKAGE...
+want=$1; shift; bad=0
+installed() {
+    if command -v dpkg-query >/dev/null 2>&1; then
+        dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q 'install ok installed'
+    elif command -v rpm >/dev/null 2>&1; then
+        rpm -q "$1" >/dev/null 2>&1
+    elif command -v pkg >/dev/null 2>&1; then
+        pkg info "$1" >/dev/null 2>&1
+    else
+        return 2
+    fi
+}
+for p in "$@"; do
+    installed "$p"; r=$?
+    if [ "$r" = 2 ]; then echo "no package manager found to check $p"; bad=1
+    elif [ "$want" = present ] && [ "$r" != 0 ]; then echo "$p is not installed"; bad=1
+    elif [ "$want" = absent ] && [ "$r" = 0 ]; then echo "$p is installed, should be removed"; bad=1
+    fi
+done
+exit $bad
+CIS_HELPER
+    cat > "$1/cis_sysctl" <<'CIS_HELPER'
+#!/bin/sh
+# cis_sysctl KEY VALUE  pass when the running kernel has that value
+have=$(sysctl -n "$1" 2>/dev/null | tr -s '[:blank:]' ' ')
+want=$(printf '%s' "$2" | tr -s '[:blank:]' ' ')
+[ "$have" = "$want" ] || { echo "$1 is ${have:-not set}, should be $2"; exit 1; }
+CIS_HELPER
+    cat > "$1/cis_defaults" <<'CIS_HELPER'
+#!/bin/sh
+# cis_defaults DOMAIN KEY TYPE VALUE  pass when macOS defaults has that value
+have=$(defaults read "$1" "$2" 2>/dev/null) || { echo "$1 $2 is not set"; exit 1; }
+want=$4
+case "$3" in -bool|-boolean) case "$want" in true|TRUE|True|yes|YES|1) want=1 ;; *) want=0 ;; esac ;; esac
+[ "$have" = "$want" ] || { echo "$1 $2 is $have, should be $want"; exit 1; }
+CIS_HELPER
+    chmod 755 "$1"/cis_*
+}
+
+# ---------------------------------------------------------------------------
+# Backup before --apply, and --undo
+backup_roots() {
+    case "$(uname -s)" in
+        Darwin) printf '%s' "private/etc Library/Preferences$EXTRA_ROOTS" ;;
+        *) printf '%s' "etc$EXTRA_ROOTS" ;;
+    esac
+}
+
+# snapshot FILE: one line for each file, folder and link in the backup folders:
+# path, a tab, then type and mode, owner, group and size; files get a second line with their checksum
+snapshot() {
+    ( cd / || exit 1
+      LC_ALL=C; export LC_ALL
+      for r in $(backup_roots); do
+          [ -e "$r" ] || continue
+          find "$r" \( -type f -o -type d -o -type l \) -exec ls -ldn {} + 2>/dev/null | awk '{
+              meta = substr($1, 1, 10) " " $3 " " $4
+              if (substr($1, 1, 1) != "d") meta = meta " " $5
+              for (i = 1; i <= 8; i++) $i = ""
+              sub(/^ +/, ""); print $0 "\t" meta }'
+          find "$r" -type f -exec cksum {} + 2>/dev/null | awk '{ c = $1; $1 = ""; $2 = ""; sub(/^ +/, ""); print $0 "\tsum " c }'
+      done ) | LC_ALL=C sort > "$1"
+}
+
+start_backup() {
+    BACKUP_DIR="$PWD/$NAME-backup-$STAMP"
+    (umask 077; mkdir "$BACKUP_DIR") || exit 1
+    echo "Saving a copy of /$(backup_roots | sed 's/ / \//g') in $BACKUP_DIR (skip this with --no-backup)"
+    snapshot "$BACKUP_DIR/before.txt"
+    # shellcheck disable=SC2046  # the folder list is meant to be split into words
+    ( cd / && tar -cpf "$BACKUP_DIR/files.tar" $(backup_roots) ) 2> "$BACKUP_DIR/tar-messages.txt"
+    if [ ! -s "$BACKUP_DIR/files.tar" ] || [ ! -s "$BACKUP_DIR/before.txt" ]; then
+        echo "The backup could not be made, so nothing was changed. See $BACKUP_DIR/tar-messages.txt"
+        exit 1
+    fi
+}
+
+# Compare the folders with the snapshot and write changes.txt, the list --undo works from
+finish_backup() {
+    [ -n "$BACKUP_DIR" ] || return 0
+    snapshot "$BACKUP_DIR/after.txt"
+    LC_ALL=C comm -3 "$BACKUP_DIR/before.txt" "$BACKUP_DIR/after.txt" | sed 's/^	//' |
+        awk -F '\t' '{ p = $1; if ($2 ~ /^l/) sub(/ -> .*$/, "", p); print p }' | LC_ALL=C sort -u > "$BACKUP_DIR/changed.txt"
+    awk -F '\t' '
+        function octal(m,   i, o, s) {
+            o = ""
+            for (i = 0; i < 3; i++) {
+                s = 0
+                if (substr(m, 2 + i * 3, 1) == "r") s += 4
+                if (substr(m, 3 + i * 3, 1) == "w") s += 2
+                if (substr(m, 4 + i * 3, 1) ~ /[xst]/) s += 1
+                o = o s
+            }
+            s = 0
+            if (substr(m, 4, 1) ~ /[sS]/) s += 4
+            if (substr(m, 7, 1) ~ /[sS]/) s += 2
+            if (substr(m, 10, 1) ~ /[tT]/) s += 1
+            return s o
+        }
+        FNR == NR {
+            if ($2 !~ /^sum /) {
+                p = $1
+                if ($2 ~ /^l/) { t = p; sub(/ -> .*$/, "", p); sub(/^.* -> /, "", t); target[p] = t }
+                meta[p] = $2
+            }
+            next
+        }
+        {
+            p = $0
+            if (!(p in meta)) { print "remove\t" p; next }
+            split(meta[p], f, " ")
+            if (substr(f[1], 1, 1) == "d") print "dir\t" p "\t" f[2] ":" f[3] "\t" octal(f[1])
+            else if (substr(f[1], 1, 1) == "l") print "link\t" p "\t" target[p]
+            else print "restore\t" p
+        }' "$BACKUP_DIR/before.txt" "$BACKUP_DIR/changed.txt" > "$BACKUP_DIR/changes.txt"
+    rm -f "$BACKUP_DIR/changed.txt"
+    if [ ! -s "$BACKUP_DIR/changes.txt" ]; then
+        rm -rf "$BACKUP_DIR"; BACKUP_DIR=""
+        echo "No file in the backed-up folders changed, so the backup was removed."
+        return 0
+    fi
+    [ -n "$LOG" ] && cp "$LOG" "$BACKUP_DIR/" 2>/dev/null
+    echo "$(wc -l < "$BACKUP_DIR/changes.txt" | tr -d ' ') files changed. Backup: $BACKUP_DIR"
+}
+
+run_undo() {
+    local list kind p owner mode failed n_restore n_remove n_dir
+    list="$UNDO/changes.txt"
+    if [ ! -f "$list" ] || [ ! -f "$UNDO/files.tar" ]; then
+        echo "$UNDO is not a backup made by --apply (changes.txt or files.tar is missing)."
+        exit 2
+    fi
+    n_restore=$(grep -c -e '^restore	' -e '^link	' "$list"); n_remove=$(grep -c '^remove	' "$list"); n_dir=$(grep -c '^dir	' "$list")
+    echo "This backup puts back $n_restore files, removes $n_remove new files and resets $n_dir folders:"
+    sed -e 's/^restore	/  put back  \//' -e 's/^link	\([^	]*\)	\(.*\)/  put back  \/\1 -> \2/' -e 's/^remove	/  remove    \//' -e 's/^dir	\([^	]*\)	.*/  reset     \/\1/' "$list"
+    if [ "$APPLY" = 0 ]; then
+        echo "Nothing was changed. Run again with --apply to undo."
+        return 0
+    fi
+    [ "$(id -u)" = 0 ] || { echo "Run this with sudo."; exit 1; }
+    failed=0
+    # Files are first taken out of the backup into a staging folder; a file is replaced only when its copy is there
+    stage="$UNDO/staging-$STAMP"
+    (umask 077; mkdir "$stage") || exit 1
+    while IFS='	' read -r kind p owner mode; do
+        # Only plain paths under the backed-up folders: never empty, absolute or with ..
+        case "$p" in ""|/*|*..*|.*) echo "[skipped] unexpected path in changes.txt: $p"; failed=$((failed + 1)); continue ;; esac
+        case "$kind" in
+            restore)
+                if ! ( cd "$stage" && tar -xpf "$UNDO/files.tar" "$p" ) 2>/dev/null || { [ ! -e "$stage/$p" ] && [ ! -L "$stage/$p" ]; }; then
+                    echo "[failed] /$p is not in the backup, left as it is"; failed=$((failed + 1)); continue
+                fi
+                { { [ ! -d "/$p" ] || [ -L "/$p" ] || rm -rf "/${p:?}"; } && { [ ! -L "/$p" ] || rm -f "/$p"; } &&
+                    mkdir -p "$(dirname "/$p")" && cp -p "$stage/$p" "/$p"; } ||
+                    { echo "[failed] could not put back /$p"; failed=$((failed + 1)); } ;;
+            link)
+                # owner holds the link target here
+                { rm -rf "/${p:?}" && mkdir -p "$(dirname "/$p")" && ln -s "$owner" "/$p"; } ||
+                    { echo "[failed] could not put back the link /$p"; failed=$((failed + 1)); } ;;
+            dir)
+                [ -d "/$p" ] || mkdir -p "/$p"
+                { chown "$owner" "/$p" && chmod "$mode" "/$p"; } || { echo "[failed] could not reset /$p"; failed=$((failed + 1)); } ;;
+        esac
+    done < "$list"
+    # New files and folders: deepest first, and a folder only when it is empty
+    grep '^remove	' "$list" | cut -f2 | LC_ALL=C sort -r | while IFS= read -r p; do
+        case "$p" in ""|/*|*..*|.*) continue ;; esac
+        if [ -d "/$p" ] && [ ! -L "/$p" ]; then rmdir "/$p" 2>/dev/null || echo "[kept] /$p is not empty"; else rm -f "/$p"; fi
+    done
+    rm -rf "$stage"
+    echo "Undo finished with $failed failed."
+    echo "Packages, services, kernel settings, mounts and anything outside the backed-up folders were not undone."
+    echo "Restart the computer, or reload what changed (for example: systemctl daemon-reload; sysctl --system)."
+    [ "$failed" = 0 ]
+}
+
+# ---------------------------------------------------------------------------
+if [ -n "$UNDO" ]; then
+    run_undo
+    exit $?
+fi
+
+LOG=""; BACKUP_DIR=""; NEXT_CHECK=""
+if [ "$APPLY" = 1 ] || [ "$CHECK" = 1 ]; then
+    if [ "$APPLY" = 1 ]; then
+        [ "$NEED_ROOT" = 0 ] || [ "$(id -u)" = 0 ] || { echo "Run this with sudo."; exit 1; }
+    fi
+    check_system
     WORK="${TMPDIR:-/tmp}/cis-$$-$RANDOM$RANDOM"
     (umask 077; mkdir "$WORK" && mkdir "$WORK/empty") || exit 1
-    TMP="$WORK/commands"
-    # Package managers must not stop to ask a question
-    export DEBIAN_FRONTEND=noninteractive
-    apt() { command apt-get -y "$@"; }; apt-get() { command apt-get -y "$@"; }
-    dnf() { command dnf -y "$@"; }; yum() { command yum -y "$@"; }
-    zypper() { command zypper --non-interactive "$@"; }
-    export -f apt apt-get dnf yum zypper
     trap 'rm -rf "$WORK"' EXIT
+    TMP="$WORK/commands"
+    write_helpers "$WORK/bin"
+    PATH="$WORK/bin:$PATH"; export PATH
+    if [ "$CHECK" = 1 ]; then
+        LOG="$PWD/$NAME-check-$STAMP.csv"
+        echo 'number,state,result,title,detail' > "$LOG" || exit 1
+    else
+        LOG="$PWD/$NAME-$STAMP.log"
+        # Package managers must not stop to ask a question
+        export DEBIAN_FRONTEND=noninteractive
+        apt() { command apt-get -y "$@"; }; apt-get() { command apt-get -y "$@"; }
+        dnf() { command dnf -y "$@"; }; yum() { command yum -y "$@"; }
+        zypper() { command zypper --non-interactive "$@"; }
+        export -f apt apt-get dnf yum zypper
+        if [ "$BACKUP" = 1 ]; then
+            if [ "$NEED_ROOT" = 0 ]; then
+                echo "These settings are not kept in local files, so no backup is made and --undo cannot put them back."
+            else
+                start_backup
+            fi
+        fi
+    fi
 fi
-done_count=0; failed=0; review=0; other=0; ready=0
+done_count=0; failed=0; review=0; other=0; ready=0; passed=0; manual=0
 
 TOTAL=214; seen=0; LIVE=0; CLEAR=""; COLS=80
-if [ "$APPLY" = 1 ] && [ -t 1 ]; then
+if { [ "$APPLY" = 1 ] || [ "$CHECK" = 1 ]; } && [ -t 1 ]; then
     LIVE=1; CLEAR=$(printf '\r\033[K')
     COLS=$(tput cols 2>/dev/null) || COLS=80
     [ "${COLS:-0}" -gt 20 ] || COLS=80
@@ -78,6 +432,7 @@ progress() {
     printf '%s%s' "$CLEAR" "${line:0:$((COLS - 1))}"
 }
 say() { printf '%s%s\n' "$CLEAR" "$1"; }
+csv() { printf '"%s"' "$(printf '%s' "$1" | sed 's/"/""/g' | tr '\n' ' ')"; }
 
 # Run commands with the shell their first line names (ksh on AIX, for example), or else bash
 run_with_shell() {
@@ -90,25 +445,50 @@ run_with_shell() {
     if [ "${first:0:2}" = "#!" ] && [ -n "$shell" ] && [ -x "$shell" ]; then "$shell" "$1"; else bash "$1"; fi
 }
 
+# check_for, with the check commands on standard input: they belong to the next setting
+check_for() { NEXT_CHECK=$(cat); }
+
 # setting ID ROLE STATE TITLE REASON, with the commands on standard input
 setting() {
-    local id="$1" role="$2" state="$3" title="$4" reason="$5" code chosen=0
-    code=$(cat)
+    local id="$1" role="$2" state="$3" title="$4" reason="$5" code check chosen=0 result detail
+    code=$(cat); check=$NEXT_CHECK; NEXT_CHECK=""
     progress "$id $title"
     seen=$((seen + 1))
     case "$SKIP" in *" $id "*) return ;; esac
     if [ "$ONLY" != " " ]; then
         case "$ONLY" in *" $id "*) chosen=1 ;; *) return ;; esac
     fi
-    if [ "$role" != all ] && [ "$role" != "$PROFILE" ]; then
+    # A setting named with --only runs whatever its profile
+    if [ "$role" != all ] && [ "$role" != "$PROFILE" ] && [ "$chosen" = 0 ]; then
         other=$((other + 1))
-        [ "$PROFILE" ] || say "[$role only] $id $title (choose with --profile)"
+        [ "$PROFILE" ] || [ "$CHECK" = 1 ] || say "[$role only] $id $title (choose with --profile)"
+        return
+    fi
+    if [ "$CHECK" = 1 ]; then
+        if [ -z "$check" ]; then
+            manual=$((manual + 1)); result=manual; detail="check by hand: see Audit in the JSON or spreadsheet"
+            say "[manual] $id $title"
+        else
+            # Every line of the check must pass, and every failure is reported
+            { echo 'r=0'; printf '%s\n' "$check" | sed 's/$/ || r=1/'; echo 'exit $r'; } > "$TMP"
+            if (cd "$WORK/empty" && sh "$TMP") < /dev/null > "$WORK/output" 2>&1; then
+                passed=$((passed + 1)); result=pass; detail=""
+                say "[pass] $id $title"
+            else
+                failed=$((failed + 1)); result=fail; detail=$(grep . "$WORK/output" | head -n 3 | cut -c1-200)
+                say "[fail] $id $title - $(printf '%s' "$detail" | head -n 1)"
+            fi
+        fi
+        { printf '%s,%s,%s,' "$id" "$state" "$result"; csv "$title"; printf ','; csv "$detail"; printf '\n'; } >> "$LOG"
         return
     fi
     if [ "$APPLY" = 0 ]; then
         if [ "$state" = ready ]; then ready=$((ready + 1)); else review=$((review + 1)); fi
         say "[$state] $id $title${reason:+ - $reason}"
-        [ "$SHOW" = 1 ] && printf '%s\n' "$code" | sed 's/^/      /'
+        if [ "$SHOW" = 1 ]; then
+            printf '%s\n' "$code" | sed 's/^/      /'
+            [ -z "$check" ] || { echo "    check:"; printf '%s\n' "$check" | sed 's/^/      /'; }
+        fi
         return
     fi
     if [ "$state" != ready ] && [ "$chosen" = 0 ]; then review=$((review + 1)); return; fi
@@ -200,7 +580,7 @@ set -e
 modprobe -r gfs2 2>/dev/null || true
 rmmod gfs2 2>/dev/null || true
 
-printf '%s\n' "blacklist gfs2" "install gfs2 /bin/false" >> /etc/modprobe.d/gfs2.conf
+cis_add_lines /etc/modprobe.d/gfs2.conf "blacklist gfs2" "install gfs2 /bin/false"
 
 #!/usr/bin/env bash
 {
@@ -244,6 +624,9 @@ printf '%s\n' "blacklist gfs2" "install gfs2 /bin/false" >> /etc/modprobe.d/gfs2
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc unmasked tmp.mount
+CIS_CHECK
 setting 1.1.2.1.1 all review 'Ensure /tmp is a separate partition (Automated)' 'it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
 set -e
 systemctl unmask tmp.mount
@@ -374,6 +757,9 @@ apt dist-upgrade
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg present apparmor apparmor-utils
+CIS_CHECK
 setting 1.3.1.1 all ready 'Ensure latest versions of the apparmor packages are installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
 apt install apparmor apparmor-utils
@@ -405,6 +791,10 @@ update-grub
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_owner root root /boot/grub/grub.cfg
+cis_mode u-x,go-rwx /boot/grub/grub.cfg
+CIS_CHECK
 setting 1.4.2 all ready 'Ensure access to bootloader config is configured (Automated)' '' <<'CIS_COMMANDS'
 set -e
 chown root:root /boot/grub/grub.cfg
@@ -412,17 +802,25 @@ chmod u-x,go-rwx /boot/grub/grub.cfg
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-kernel_sysctl.conf "kernel.randomize_va_space = 2"
+cis_sysctl kernel.randomize_va_space 2
+CIS_CHECK
 setting 1.5.1 all ready 'Ensure address space layout randomization is enabled (Automated)' '' <<'CIS_COMMANDS'
 set -e
-printf "\n%s\n" "kernel.randomize_va_space = 2" >> /etc/sysctl.d/60-kernel_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-kernel_sysctl.conf "kernel.randomize_va_space = 2"
 
 sysctl -w kernel.randomize_va_space=2
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-kernel_sysctl.conf "kernel.yama.ptrace_scope = 1"
+cis_sysctl kernel.yama.ptrace_scope 1
+CIS_CHECK
 setting 1.5.2 all review 'Ensure ptrace_scope is restricted (Automated)' 'it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
 set -e
-printf "\n%s\n" "kernel.yama.ptrace_scope = 1" >> /etc/sysctl.d/60-kernel_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-kernel_sysctl.conf "kernel.yama.ptrace_scope = 1"
 
 sysctl -w kernel.yama.ptrace_scope=1
 :
@@ -446,6 +844,11 @@ apt purge prelink
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped apport.service
+cis_svc masked apport.service
+cis_pkg absent apport
+CIS_CHECK
 setting 1.5.5 all review 'Ensure Automatic Error Reporting is not enabled (Automated)' 'it also needs file content or a setting that is not a command; it has alternatives or conditions; a file has to be edited; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop apport.service
@@ -622,6 +1025,12 @@ Enable=true
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped autofs.service
+cis_pkg absent autofs
+cis_svc stopped autofs.service
+cis_svc masked autofs.service
+CIS_CHECK
 setting 2.1.1 server review 'Ensure autofs services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop autofs.service
@@ -632,6 +1041,12 @@ systemctl mask autofs.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped avahi-daemon.socket avahi-daemon.service
+cis_pkg absent avahi-daemon
+cis_svc stopped avahi-daemon.socket avahi-daemon.service
+cis_svc masked avahi-daemon.socket avahi-daemon.service
+CIS_CHECK
 setting 2.1.2 server review 'Ensure avahi daemon services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
@@ -642,6 +1057,12 @@ systemctl mask avahi-daemon.socket avahi-daemon.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped isc-dhcp-server.service isc-dhcp-server6.service
+cis_pkg absent isc-dhcp-server
+cis_svc stopped isc-dhcp-server.service isc-dhcp-server6.service
+cis_svc masked isc-dhcp-server isc-dhcp-server6.service
+CIS_CHECK
 setting 2.1.3 all review 'Ensure dhcp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop isc-dhcp-server.service isc-dhcp-server6.service
@@ -652,6 +1073,12 @@ systemctl mask isc-dhcp-server isc-dhcp-server6.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped named.service
+cis_pkg absent bind9
+cis_svc stopped named.service
+cis_svc masked named.service
+CIS_CHECK
 setting 2.1.4 all review 'Ensure dns server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop named.service
@@ -662,6 +1089,12 @@ systemctl mask named.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped dnsmasq.service
+cis_pkg absent dnsmasq
+cis_svc stopped dnsmasq.service
+cis_svc masked dnsmasq.service
+CIS_CHECK
 setting 2.1.5 all review 'Ensure dnsmasq services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop dnsmasq.service
@@ -672,6 +1105,12 @@ systemctl mask dnsmasq.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped vsftpd.service
+cis_pkg absent vsftpd
+cis_svc stopped vsftpd.service
+cis_svc masked vsftpd.service
+CIS_CHECK
 setting 2.1.6 all review 'Ensure ftp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop vsftpd.service
@@ -682,6 +1121,12 @@ systemctl mask vsftpd.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped slapd.service
+cis_pkg absent slapd
+cis_svc stopped slapd.service
+cis_svc masked slapd.service
+CIS_CHECK
 setting 2.1.7 all review 'Ensure ldap server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop slapd.service
@@ -692,6 +1137,12 @@ systemctl mask slapd.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped dovecot.socket dovecot.service
+cis_pkg absent dovecot-imapd dovecot-pop3d
+cis_svc stopped dovecot.socket dovecot.service
+cis_svc masked dovecot.socket dovecot.service
+CIS_CHECK
 setting 2.1.8 all review 'Ensure message access server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop dovecot.socket dovecot.service
@@ -702,6 +1153,12 @@ systemctl mask dovecot.socket dovecot.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped nfs-server.service
+cis_pkg absent nfs-kernel-server
+cis_svc stopped nfs-server.service
+cis_svc masked nfs-server.service
+CIS_CHECK
 setting 2.1.9 all review 'Ensure network file system services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop nfs-server.service
@@ -712,6 +1169,12 @@ systemctl mask nfs-server.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped ypserv.service
+cis_pkg absent ypserv
+cis_svc stopped ypserv.service
+cis_svc masked ypserv.service
+CIS_CHECK
 setting 2.1.10 all review 'Ensure nis server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop ypserv.service
@@ -722,6 +1185,12 @@ systemctl mask ypserv.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped cups.socket cups.service
+cis_pkg absent cups
+cis_svc stopped cups.socket cups.service
+cis_svc masked cups.socket cups.service
+CIS_CHECK
 setting 2.1.11 server review 'Ensure print server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop cups.socket cups.service
@@ -732,6 +1201,12 @@ systemctl mask cups.socket cups.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped rpcbind.socket rpcbind.service
+cis_pkg absent rpcbind
+cis_svc stopped rpcbind.socket rpcbind.service
+cis_svc masked rpcbind.socket rpcbind.service
+CIS_CHECK
 setting 2.1.12 all review 'Ensure rpcbind services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop rpcbind.socket rpcbind.service
@@ -742,6 +1217,12 @@ systemctl mask rpcbind.socket rpcbind.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped rsync.service
+cis_pkg absent rsync
+cis_svc stopped rsync.service
+cis_svc masked rsync.service
+CIS_CHECK
 setting 2.1.13 all review 'Ensure rsync services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop rsync.service
@@ -752,6 +1233,12 @@ systemctl mask rsync.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped smbd.service
+cis_pkg absent samba
+cis_svc stopped smbd.service
+cis_svc masked smbd.service
+CIS_CHECK
 setting 2.1.14 all review 'Ensure samba file server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop smbd.service
@@ -762,6 +1249,12 @@ systemctl mask smbd.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped snmpd.service
+cis_pkg absent snmpd
+cis_svc stopped snmpd.service
+cis_svc masked snmpd.service
+CIS_CHECK
 setting 2.1.15 all review 'Ensure snmp services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop snmpd.service
@@ -772,6 +1265,12 @@ systemctl mask snmpd.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped tftpd-hpa.service
+cis_pkg absent tftpd-hpa
+cis_svc stopped tftpd-hpa.service
+cis_svc masked tftpd-hpa.service
+CIS_CHECK
 setting 2.1.16 all review 'Ensure tftp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop tftpd-hpa.service
@@ -782,6 +1281,12 @@ systemctl mask tftpd-hpa.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped squid.service
+cis_pkg absent squid squid-openssl
+cis_svc stopped squid.service
+cis_svc masked squid.service
+CIS_CHECK
 setting 2.1.17 all review 'Ensure web proxy server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop squid.service
@@ -792,6 +1297,12 @@ systemctl mask squid.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped apache2.socket apache2.service nginx.service
+cis_pkg absent apache2 nginx
+cis_svc stopped apache2.socket apache2.service nginx.service
+cis_svc masked apache2.socket apache2.service nginx.service
+CIS_CHECK
 setting 2.1.18 all review 'Ensure web server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop apache2.socket apache2.service nginx.service
@@ -802,6 +1313,12 @@ systemctl mask apache2.socket apache2.service nginx.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped xinetd.service
+cis_pkg absent xinetd
+cis_svc stopped xinetd.service
+cis_svc masked xinetd.service
+CIS_CHECK
 setting 2.1.19 all review 'Ensure xinetd services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop xinetd.service
@@ -828,36 +1345,54 @@ systemctl mask <service_name>.socket <service_name>.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg absent nis
+CIS_CHECK
 setting 2.2.1 all review 'Ensure nis client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 apt purge nis
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg absent rsh-client
+CIS_CHECK
 setting 2.2.2 all review 'Ensure rsh client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 apt purge rsh-client
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg absent talk
+CIS_CHECK
 setting 2.2.3 all review 'Ensure talk client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 apt purge talk
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg absent telnet
+CIS_CHECK
 setting 2.2.4 all review 'Ensure telnet client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 apt purge telnet
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg absent ldap-utils
+CIS_CHECK
 setting 2.2.5 all review 'Ensure ldap client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 apt purge ldap-utils
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg absent ftp
+CIS_CHECK
 setting 2.2.6 all review 'Ensure ftp client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 apt purge ftp
@@ -882,15 +1417,22 @@ setting 2.3.2.1 all review 'Ensure systemd-timesyncd configured with authorized 
    a_settings=("NTP=time.nist.gov" "FallbackNTP=time-a-g.nist.gov time-b-g.nist.gov time-c-g.nist.gov")
    [ ! -d /etc/systemd/timesyncd.conf.d/ ] && mkdir /etc/systemd/timesyncd.conf.d/
    if grep -Psq -- '^\h*\[Time\]' /etc/systemd/timesyncd.conf.d/60-timesyncd.conf; then
-      printf '%s\n' "" "${a_settings[@]}" >> /etc/systemd/timesyncd.conf.d/60-timesyncd.conf
+      cis_add_lines /etc/systemd/timesyncd.conf.d/60-timesyncd.conf "${a_settings[@]}"
    else
-      printf '%s\n' "" "[Time]" "${a_settings[@]}" >> /etc/systemd/timesyncd.conf.d/60-timesyncd.conf
+      cis_add_lines /etc/systemd/timesyncd.conf.d/60-timesyncd.conf "[Time]" "${a_settings[@]}"
    fi
 }
 
 systemctl reload-or-restart systemd-timesyncd
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc unmasked systemd-timesyncd.service
+cis_svc enabled systemd-timesyncd.service
+cis_svc running systemd-timesyncd.service
+cis_svc masked systemd-timesyncd.service
+cis_svc stopped systemd-timesyncd.service
+CIS_CHECK
 setting 2.3.2.2 all review 'Ensure systemd-timesyncd is enabled and running (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
 systemctl unmask systemd-timesyncd.service
@@ -905,16 +1447,14 @@ setting 2.3.3.1 all review 'Ensure chrony is configured with authorized timeserv
 #!/usr/bin/env bash
 {
    [ ! -d "/etc/chrony/sources.d/" ] && mkdir /etc/chrony/sources.d/
-   printf '%s\n' "" "#The maxsources option is unique to the pool directive" \
-   "pool time.nist.gov iburst maxsources 4" >> /etc/chrony/sources.d/60-sources.sources
+   cis_add_lines /etc/chrony/sources.d/60-sources.sources "#The maxsources option is unique to the pool directive" "pool time.nist.gov iburst maxsources 4"
    chronyc reload sources &>/dev/null
 }
 
 #!/usr/bin/env bash
 {
    [ ! -d "/etc/chrony/sources.d/" ] && mkdir /etc/chrony/sources.d/
-   printf '%s\n' "" "server time-a-g.nist.gov iburst" "server 132.163.97.3 iburst" \
-   "server time-d-b.nist.gov iburst" >> /etc/chrony/sources.d/60-sources.sources
+   cis_add_lines /etc/chrony/sources.d/60-sources.sources "server time-a-g.nist.gov iburst" "server 132.163.97.3 iburst" "server time-d-b.nist.gov iburst"
    chronyc reload sources &>/dev/null
 }
 
@@ -946,6 +1486,10 @@ systemctl --now enable "$(systemctl list-unit-files | awk '$1~/^crond?\.service/
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_owner root root /etc/crontab
+cis_mode og-rwx /etc/crontab
+CIS_CHECK
 setting 2.4.1.2 all review 'Ensure access to /etc/crontab is configured (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
 chown root:root /etc/crontab
@@ -953,6 +1497,10 @@ chmod og-rwx /etc/crontab
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_owner root root /etc/cron.hourly/
+cis_mode og-rwx /etc/cron.hourly/
+CIS_CHECK
 setting 2.4.1.3 all review 'Ensure access to /etc/cron.hourly is configured (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
 chown root:root /etc/cron.hourly/
@@ -960,6 +1508,10 @@ chmod og-rwx /etc/cron.hourly/
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_owner root root /etc/cron.daily/
+cis_mode og-rwx /etc/cron.daily/
+CIS_CHECK
 setting 2.4.1.4 all review 'Ensure access to /etc/cron.daily is configured (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
 chown root:root /etc/cron.daily/
@@ -967,6 +1519,10 @@ chmod og-rwx /etc/cron.daily/
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_owner root root /etc/cron.weekly/
+cis_mode og-rwx /etc/cron.weekly/
+CIS_CHECK
 setting 2.4.1.5 all review 'Ensure access to /etc/cron.weekly is configured (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
 chown root:root /etc/cron.weekly/
@@ -974,6 +1530,10 @@ chmod og-rwx /etc/cron.weekly/
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_owner root root /etc/cron.monthly/
+cis_mode og-rwx /etc/cron.monthly/
+CIS_CHECK
 setting 2.4.1.6 all review 'Ensure access to /etc/cron.monthly is configured (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
 chown root:root /etc/cron.monthly/
@@ -981,6 +1541,10 @@ chmod og-rwx /etc/cron.monthly/
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_owner root root /etc/cron.yearly/
+cis_mode og-rwx /etc/cron.yearly/
+CIS_CHECK
 setting 2.4.1.7 all review 'Ensure access to /etc/cron.yearly is configured (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
 chown root:root /etc/cron.yearly/
@@ -988,6 +1552,10 @@ chmod og-rwx /etc/cron.yearly/
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_owner root root /etc/cron.d/
+cis_mode og-rwx /etc/cron.d/
+CIS_CHECK
 setting 2.4.1.8 all review 'Ensure access to /etc/cron.d is configured (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
 chown root:root /etc/cron.d/
@@ -1038,6 +1606,12 @@ find /lib/modules/`uname -r`/kernel/drivers/net/wireless -name '*.ko' -printf 'i
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped bluetooth.service
+cis_pkg absent bluez
+cis_svc stopped bluetooth.service
+cis_svc masked bluetooth.service
+CIS_CHECK
 setting 3.1.3 server review 'Ensure bluetooth services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop bluetooth.service
@@ -1048,9 +1622,15 @@ systemctl mask bluetooth.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.ip_forward = 0"
+cis_sysctl net.ipv4.ip_forward 0
+cis_has_lines /etc/sysctl.d/60-netipv6_sysctl.conf "net.ipv6.conf.all.forwarding = 0"
+cis_sysctl net.ipv6.conf.all.forwarding 0
+CIS_CHECK
 setting 3.3.1 all review 'Ensure ip forwarding is disabled (Automated)' 'it has alternatives or conditions; it stops this computer from passing on network traffic, which Docker and virtual machines need' <<'CIS_COMMANDS'
 set -e
-printf '%s\n' "net.ipv4.ip_forward = 0" >> /etc/sysctl.d/60-netipv4_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.ip_forward = 0"
 
 #!/usr/bin/env bash
 {
@@ -1058,7 +1638,7 @@ printf '%s\n' "net.ipv4.ip_forward = 0" >> /etc/sysctl.d/60-netipv4_sysctl.conf
    sysctl -w net.ipv4.route.flush=1
 }
 
-printf '%s\n' "net.ipv6.conf.all.forwarding = 0" >> /etc/sysctl.d/60-netipv6_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv6_sysctl.conf "net.ipv6.conf.all.forwarding = 0"
 
 #!/usr/bin/env bash
 {
@@ -1068,9 +1648,14 @@ printf '%s\n' "net.ipv6.conf.all.forwarding = 0" >> /etc/sysctl.d/60-netipv6_sys
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.send_redirects = 0" "net.ipv4.conf.default.send_redirects = 0"
+cis_sysctl net.ipv4.conf.all.send_redirects 0
+cis_sysctl net.ipv4.conf.default.send_redirects 0
+CIS_CHECK
 setting 3.3.2 all ready 'Ensure packet redirect sending is disabled (Automated)' '' <<'CIS_COMMANDS'
 set -e
-printf '%s\n' "net.ipv4.conf.all.send_redirects = 0" "net.ipv4.conf.default.send_redirects = 0" >> /etc/sysctl.d/60-netipv4_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.send_redirects = 0" "net.ipv4.conf.default.send_redirects = 0"
 
 #!/usr/bin/env bash
 {
@@ -1081,9 +1666,13 @@ printf '%s\n' "net.ipv4.conf.all.send_redirects = 0" "net.ipv4.conf.default.send
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.icmp_ignore_bogus_error_responses = 1"
+cis_sysctl net.ipv4.icmp_ignore_bogus_error_responses 1
+CIS_CHECK
 setting 3.3.3 all ready 'Ensure bogus icmp responses are ignored (Automated)' '' <<'CIS_COMMANDS'
 set -e
-printf '%s\n' "net.ipv4.icmp_ignore_bogus_error_responses = 1" >> /etc/sysctl.d/60-netipv4_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.icmp_ignore_bogus_error_responses = 1"
 
 #!/usr/bin/env bash
 {
@@ -1093,9 +1682,13 @@ printf '%s\n' "net.ipv4.icmp_ignore_bogus_error_responses = 1" >> /etc/sysctl.d/
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.icmp_echo_ignore_broadcasts = 1"
+cis_sysctl net.ipv4.icmp_echo_ignore_broadcasts 1
+CIS_CHECK
 setting 3.3.4 all ready 'Ensure broadcast icmp requests are ignored (Automated)' '' <<'CIS_COMMANDS'
 set -e
-printf '%s\n' "net.ipv4.icmp_echo_ignore_broadcasts = 1" >> /etc/sysctl.d/60-netipv4_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.icmp_echo_ignore_broadcasts = 1"
 
 #!/usr/bin/env bash
 {
@@ -1105,9 +1698,17 @@ printf '%s\n' "net.ipv4.icmp_echo_ignore_broadcasts = 1" >> /etc/sysctl.d/60-net
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.accept_redirects = 0" "net.ipv4.conf.default.accept_redirects = 0"
+cis_sysctl net.ipv4.conf.all.accept_redirects 0
+cis_sysctl net.ipv4.conf.default.accept_redirects 0
+cis_has_lines /etc/sysctl.d/60-netipv6_sysctl.conf "net.ipv6.conf.all.accept_redirects = 0" "net.ipv6.conf.default.accept_redirects = 0"
+cis_sysctl net.ipv6.conf.all.accept_redirects 0
+cis_sysctl net.ipv6.conf.default.accept_redirects 0
+CIS_CHECK
 setting 3.3.5 all review 'Ensure icmp redirects are not accepted (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-printf '%s\n' "net.ipv4.conf.all.accept_redirects = 0" "net.ipv4.conf.default.accept_redirects = 0" >> /etc/sysctl.d/60-netipv4_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.accept_redirects = 0" "net.ipv4.conf.default.accept_redirects = 0"
 
 #!/usr/bin/env bash
 {
@@ -1116,7 +1717,7 @@ printf '%s\n' "net.ipv4.conf.all.accept_redirects = 0" "net.ipv4.conf.default.ac
    sysctl -w net.ipv4.route.flush=1
 }
 
-printf '%s\n' "net.ipv6.conf.all.accept_redirects = 0" "net.ipv6.conf.default.accept_redirects = 0" >> /etc/sysctl.d/60-netipv6_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv6_sysctl.conf "net.ipv6.conf.all.accept_redirects = 0" "net.ipv6.conf.default.accept_redirects = 0"
 
 #!/usr/bin/env bash
 {
@@ -1127,9 +1728,14 @@ printf '%s\n' "net.ipv6.conf.all.accept_redirects = 0" "net.ipv6.conf.default.ac
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.secure_redirects = 0" "net.ipv4.conf.default.secure_redirects = 0"
+cis_sysctl net.ipv4.conf.all.secure_redirects 0
+cis_sysctl net.ipv4.conf.default.secure_redirects 0
+CIS_CHECK
 setting 3.3.6 all ready 'Ensure secure icmp redirects are not accepted (Automated)' '' <<'CIS_COMMANDS'
 set -e
-printf '%s\n' "net.ipv4.conf.all.secure_redirects = 0" "net.ipv4.conf.default.secure_redirects = 0" >> /etc/sysctl.d/60-netipv4_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.secure_redirects = 0" "net.ipv4.conf.default.secure_redirects = 0"
 
 #!/usr/bin/env bash
 {
@@ -1140,9 +1746,14 @@ printf '%s\n' "net.ipv4.conf.all.secure_redirects = 0" "net.ipv4.conf.default.se
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.rp_filter = 1" "net.ipv4.conf.default.rp_filter = 1"
+cis_sysctl net.ipv4.conf.all.rp_filter 1
+cis_sysctl net.ipv4.conf.default.rp_filter 1
+CIS_CHECK
 setting 3.3.7 all ready 'Ensure reverse path filtering is enabled (Automated)' '' <<'CIS_COMMANDS'
 set -e
-printf '%s\n' "net.ipv4.conf.all.rp_filter = 1" "net.ipv4.conf.default.rp_filter = 1" >> /etc/sysctl.d/60-netipv4_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.rp_filter = 1" "net.ipv4.conf.default.rp_filter = 1"
 
 #!/usr/bin/env bash
 {
@@ -1153,9 +1764,17 @@ printf '%s\n' "net.ipv4.conf.all.rp_filter = 1" "net.ipv4.conf.default.rp_filter
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.accept_source_route = 0" "net.ipv4.conf.default.accept_source_route = 0"
+cis_sysctl net.ipv4.conf.all.accept_source_route 0
+cis_sysctl net.ipv4.conf.default.accept_source_route 0
+cis_has_lines /etc/sysctl.d/60-netipv6_sysctl.conf "net.ipv6.conf.all.accept_source_route = 0" "net.ipv6.conf.default.accept_source_route = 0"
+cis_sysctl net.ipv6.conf.all.accept_source_route 0
+cis_sysctl net.ipv6.conf.default.accept_source_route 0
+CIS_CHECK
 setting 3.3.8 all review 'Ensure source routed packets are not accepted (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-printf '%s\n' "net.ipv4.conf.all.accept_source_route = 0" "net.ipv4.conf.default.accept_source_route = 0" >> /etc/sysctl.d/60-netipv4_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.accept_source_route = 0" "net.ipv4.conf.default.accept_source_route = 0"
 
 #!/usr/bin/env bash
 {
@@ -1164,7 +1783,7 @@ printf '%s\n' "net.ipv4.conf.all.accept_source_route = 0" "net.ipv4.conf.default
    sysctl -w net.ipv4.route.flush=1
 }
 
-printf '%s\n' "net.ipv6.conf.all.accept_source_route = 0" "net.ipv6.conf.default.accept_source_route = 0" >> /etc/sysctl.d/60-netipv6_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv6_sysctl.conf "net.ipv6.conf.all.accept_source_route = 0" "net.ipv6.conf.default.accept_source_route = 0"
 
 #!/usr/bin/env bash
 {
@@ -1175,9 +1794,14 @@ printf '%s\n' "net.ipv6.conf.all.accept_source_route = 0" "net.ipv6.conf.default
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.log_martians = 1" "net.ipv4.conf.default.log_martians = 1"
+cis_sysctl net.ipv4.conf.all.log_martians 1
+cis_sysctl net.ipv4.conf.default.log_martians 1
+CIS_CHECK
 setting 3.3.9 all ready 'Ensure suspicious packets are logged (Automated)' '' <<'CIS_COMMANDS'
 set -e
-printf '%s\n' "net.ipv4.conf.all.log_martians = 1" "net.ipv4.conf.default.log_martians = 1" >> /etc/sysctl.d/60-netipv4_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.conf.all.log_martians = 1" "net.ipv4.conf.default.log_martians = 1"
 
 #!/usr/bin/env bash
 {
@@ -1188,9 +1812,13 @@ printf '%s\n' "net.ipv4.conf.all.log_martians = 1" "net.ipv4.conf.default.log_ma
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.tcp_syncookies = 1"
+cis_sysctl net.ipv4.tcp_syncookies 1
+CIS_CHECK
 setting 3.3.10 all ready 'Ensure tcp syn cookies is enabled (Automated)' '' <<'CIS_COMMANDS'
 set -e
-printf '%s\n' "net.ipv4.tcp_syncookies = 1" >> /etc/sysctl.d/60-netipv4_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv4_sysctl.conf "net.ipv4.tcp_syncookies = 1"
 
 #!/usr/bin/env bash
 {
@@ -1200,9 +1828,14 @@ printf '%s\n' "net.ipv4.tcp_syncookies = 1" >> /etc/sysctl.d/60-netipv4_sysctl.c
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_has_lines /etc/sysctl.d/60-netipv6_sysctl.conf "net.ipv6.conf.all.accept_ra = 0" "net.ipv6.conf.default.accept_ra = 0"
+cis_sysctl net.ipv6.conf.all.accept_ra 0
+cis_sysctl net.ipv6.conf.default.accept_ra 0
+CIS_CHECK
 setting 3.3.11 all review 'Ensure ipv6 router advertisements are not accepted (Automated)' 'it has alternatives or conditions; computers that get their IPv6 address automatically can lose it' <<'CIS_COMMANDS'
 set -e
-printf '%s\n' "net.ipv6.conf.all.accept_ra = 0" "net.ipv6.conf.default.accept_ra = 0" >> /etc/sysctl.d/60-netipv6_sysctl.conf
+cis_add_lines /etc/sysctl.d/60-netipv6_sysctl.conf "net.ipv6.conf.all.accept_ra = 0" "net.ipv6.conf.default.accept_ra = 0"
 
 #!/usr/bin/env bash
 {
@@ -1213,12 +1846,20 @@ printf '%s\n' "net.ipv6.conf.all.accept_ra = 0" "net.ipv6.conf.default.accept_ra
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg present ufw
+CIS_CHECK
 setting 4.2.1 all ready 'Ensure ufw is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
 apt install ufw
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg absent nftables
+cis_svc stopped nftables.service
+cis_svc masked nftables.service
+CIS_CHECK
 setting 4.2.2 all review 'Ensure nftables is not in use with ufw (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
 apt purge nftables
@@ -1228,6 +1869,9 @@ systemctl mask nftables.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg absent iptables-persistent
+CIS_CHECK
 setting 4.2.3 all review 'Ensure iptables-persistent is not installed with ufw (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 apt purge iptables-persistent
@@ -1276,6 +1920,9 @@ ufw default deny routed
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg present nftables
+CIS_CHECK
 setting 4.3.1 all ready 'Ensure nftables is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
 apt install nftables
@@ -1346,6 +1993,9 @@ nft chain inet filter output { policy drop \; }
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc enabled nftables
+CIS_CHECK
 setting 4.3.9 all review 'Ensure nftables service is enabled (Automated)' 'a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
 systemctl enable nftables
@@ -1358,12 +2008,20 @@ vi /etc/nftables.conf
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg present iptables iptables-persistent
+CIS_CHECK
 setting 4.4.1.1 all review 'Ensure iptables packages are installed (Automated)' 'a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
 apt install iptables iptables-persistent
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg absent nftables
+cis_svc stopped nftables.service
+cis_svc masked nftables.service
+CIS_CHECK
 setting 4.4.1.2 all review 'Ensure nftables is not in use with iptables (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
 apt purge nftables
@@ -1555,6 +2213,9 @@ printf '%s\n' "Authorized users only. All activity may be monitored and reported
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg present sudo
+CIS_CHECK
 setting 5.2.1 all review 'Ensure sudo is installed (Automated)' 'it comes with an example to adapt' <<'CIS_COMMANDS'
 set -e
 apt install sudo
@@ -1567,18 +2228,27 @@ groupadd sugroup
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg present libpam-runtime
+CIS_CHECK
 setting 5.3.1.1 all ready 'Ensure latest version of pam is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
 apt install libpam-runtime
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg present libpam-modules
+CIS_CHECK
 setting 5.3.1.2 all ready 'Ensure latest version of libpam-modules is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
 apt install libpam-modules
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg present libpam-pwquality
+CIS_CHECK
 setting 5.3.1.3 all ready 'Ensure latest version of libpam-pwquality is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
 apt install libpam-pwquality
@@ -1956,6 +2626,11 @@ mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc unmasked dailyaidecheck.timer dailyaidecheck.service
+cis_svc enabled dailyaidecheck.timer
+cis_svc running dailyaidecheck.timer
+CIS_CHECK
 setting 6.1.2 all ready 'Ensure filesystem integrity is regularly checked (Automated)' '' <<'CIS_COMMANDS'
 set -e
 systemctl unmask dailyaidecheck.timer dailyaidecheck.service
@@ -1964,6 +2639,10 @@ systemctl --now enable dailyaidecheck.timer
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc unmasked systemd-journald.service
+cis_svc running systemd-journald.service
+CIS_CHECK
 setting 6.2.1.1 all ready 'Ensure journald service is enabled and active (Automated)' '' <<'CIS_COMMANDS'
 set -e
 systemctl unmask systemd-journald.service
@@ -1977,6 +2656,9 @@ systemctl reload-or-restart systemd-journald
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg present systemd-journal-remote
+CIS_CHECK
 setting 6.2.2.1.1 all ready 'Ensure systemd-journal-remote is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
 apt install systemd-journal-remote
@@ -1989,6 +2671,11 @@ systemctl reload-or-restart systemd-journal-upload
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc unmasked systemd-journal-upload.service
+cis_svc enabled systemd-journal-upload.service
+cis_svc running systemd-journal-upload.service
+CIS_CHECK
 setting 6.2.2.1.3 all ready 'Ensure systemd-journal-upload is enabled and active (Automated)' '' <<'CIS_COMMANDS'
 set -e
 systemctl unmask systemd-journal-upload.service
@@ -1996,6 +2683,10 @@ systemctl --now enable systemd-journal-upload.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc stopped systemd-journal-remote.socket systemd-journal-remote.service
+cis_svc masked systemd-journal-remote.socket systemd-journal-remote.service
+CIS_CHECK
 setting 6.2.2.1.4 all ready 'Ensure systemd-journal-remote service is not in use (Automated)' '' <<'CIS_COMMANDS'
 set -e
 systemctl stop systemd-journal-remote.socket systemd-journal-remote.service
@@ -2021,6 +2712,11 @@ systemctl reload-or-restart systemd-journald
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_svc unmasked rsyslog.service
+cis_svc enabled rsyslog.service
+cis_svc running rsyslog.service
+CIS_CHECK
 setting 6.2.3.1 all review 'Ensure rsyslog service is enabled and active (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
 systemctl unmask rsyslog.service
@@ -2029,6 +2725,9 @@ systemctl start rsyslog.service
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_pkg present rsyslog
+CIS_CHECK
 setting 6.2.3.2 all ready 'Ensure rsyslog is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
 apt install rsyslog
@@ -2138,6 +2837,10 @@ x Changing group ownership to: \"$l_fix_account\"")
 }
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_mode u-x,go-wx /etc/passwd
+cis_owner root root /etc/passwd
+CIS_CHECK
 setting 7.1.1 all ready 'Ensure access to /etc/passwd is configured (Automated)' '' <<'CIS_COMMANDS'
 set -e
 chmod u-x,go-wx /etc/passwd
@@ -2145,6 +2848,10 @@ chown root:root /etc/passwd
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_mode u-x,go-wx /etc/passwd-
+cis_owner root root /etc/passwd-
+CIS_CHECK
 setting 7.1.2 all ready 'Ensure access to /etc/passwd- is configured (Automated)' '' <<'CIS_COMMANDS'
 set -e
 chmod u-x,go-wx /etc/passwd-
@@ -2152,6 +2859,10 @@ chown root:root /etc/passwd-
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_mode u-x,go-wx /etc/group
+cis_owner root root /etc/group
+CIS_CHECK
 setting 7.1.3 all ready 'Ensure access to /etc/group is configured (Automated)' '' <<'CIS_COMMANDS'
 set -e
 chmod u-x,go-wx /etc/group
@@ -2159,6 +2870,10 @@ chown root:root /etc/group
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_mode u-x,go-wx /etc/group-
+cis_owner root root /etc/group-
+CIS_CHECK
 setting 7.1.4 all ready 'Ensure access to /etc/group- is configured (Automated)' '' <<'CIS_COMMANDS'
 set -e
 chmod u-x,go-wx /etc/group-
@@ -2206,6 +2921,10 @@ chmod u-x,g-wx,o-rwx /etc/gshadow-
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_mode u-x,go-wx /etc/shells
+cis_owner root root /etc/shells
+CIS_CHECK
 setting 7.1.9 all ready 'Ensure access to /etc/shells is configured (Automated)' '' <<'CIS_COMMANDS'
 set -e
 chmod u-x,go-wx /etc/shells
@@ -2213,6 +2932,12 @@ chown root:root /etc/shells
 :
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+[ ! -e /etc/security/opasswd ] || cis_mode u-x,go-rwx /etc/security/opasswd
+[ ! -e /etc/security/opasswd ] || cis_owner root root /etc/security/opasswd
+[ ! -e /etc/security/opasswd.old ] || cis_mode u-x,go-rwx /etc/security/opasswd.old
+[ ! -e /etc/security/opasswd.old ] || cis_owner root root /etc/security/opasswd.old
+CIS_CHECK
 setting 7.1.10 all ready 'Ensure access to /etc/security/opasswd is configured (Automated)' '' <<'CIS_COMMANDS'
 set -e
 [ -e "/etc/security/opasswd" ] && chmod u-x,go-rwx /etc/security/opasswd
@@ -2370,8 +3095,13 @@ CIS_COMMANDS
 
 progress "finished"
 echo
-if [ "$APPLY" = 1 ]; then
+if [ "$CHECK" = 1 ]; then
+    echo "$passed pass, $failed fail, $manual to check by hand, $other for another profile. Nothing was changed. Report: $LOG"
+    [ "$failed" = 0 ]
+elif [ "$APPLY" = 1 ]; then
+    finish_backup
     echo "$done_count done, $failed failed, $review left to review, $other for another profile. Log: $LOG"
+    [ -z "$BACKUP_DIR" ] || echo "To undo: sudo $0 --undo $BACKUP_DIR --apply"
     [ "$failed" = 0 ]
 else
     echo "$ready ready, $review to review, $other for another profile. Nothing was changed."

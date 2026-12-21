@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Everpure FlashArray Purity 6.9.x Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a management SAML SSO configuration is created and enabled (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Purity can be integrated with an external identity provider (IDP) that supports SAML.\nThis allows for single-sign-on (SSO) functionality in the Everpure Web UI, with user\nprovisioning, authentication, and authorization being controlled by the IDP.\nEverpure recommends that you create and enable a management SAML configuration.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a management LDAP/Active Directory service is configured and enabled with at least one group mapped (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "If your environment does not support SAML, Purity can be integrated with an external\nidentity provider (IDP) that supports LDAP. This allows for password login functionality in\nthe Everpure Web UI and CLI, with user provisioning, password management, and\nauthorization being controlled by the IDP.\nIf a SAML configuration does not exist, Everpure recommends that you configure and\nenable the management LDAP directory service, with at least 1 group granted access to\nthe array.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only authorized local administrative accounts exist and a local emergency-access account is retained (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "If your environment does not possess any mechanisms for delegated account\nmanagement, or you have a need for additional local accounts for use as service\naccounts or for handling administration during network outages, FlashArray supports\ncreating additional local administrative accounts.\nIf no management SAML configuration can be enabled, and no management LDAP\ndirectory service can be enabled, then Everpure recommends that you create one or\nmore local administrators.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure administrators and directory groups are granted least- privilege roles via management access policies (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray provides utilities for role based access controls, with 4 built-in management\naccess policies, which can be assigned to administrators, directory service groups, or\nas the maximum role that can be granted by OAuth API Clients.\nManagement access policies may be dynamically created, allowing you to grant users\ndifferent roles in different scopes (e.g. different realms). Everpure recommends the\nfollowing:\nUse more than one management access policy if you possess multiple users\nadministering the system.\nCreate at least 1 realm in order to create logical units of management for the\npurpose of delegating administration.\nGrant users and groups only the permissions needed to perform their\nresponsibilities, utilizing custom management access policies to limit user access\nto the scopes containing objects for which they are responsible.",
@@ -57,6 +62,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSH key-based authentication is configured for CLI access, preferably sourced from LDAP (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray allows for SSH public keys to be retrieved from a configurable attribute\nwithin a configured LDAP server if delegated account management with LDAP is in use.\nIf this is not viable in your environment, or local administrative accounts are in use, then\nSSH public key based authentication can be configured locally per-user.\nEverpure recommends that SSH keys be retrieved from LDAP.",
@@ -70,6 +76,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure brute-force lockout is set to 3 attempts with a lockout duration of at least 1 hour (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports controls to prevent brute-force guessing of passwords. These\ncontrols cause a user to be locked out after a configurable number of consecutive failed\npassword attempts. The lockout lasts for a configurable duration of time.\nEverpure recommends the following:\nThe number of consecutive password failures before lockout should be 3.\nThe lockout duration should be no less than 1 hour.",
@@ -83,6 +90,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the password policy enforces 8+ characters, 3+ character groups, and username and dictionary checks (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports a password policy for administrative user passwords. It allows rules\nto be configured governing complexity requirements, such as minimum length, number\nof required unique character groups (e.g. letters, numbers, symbols), and whether a\nuser's username may appear in their password.\nEverpure recommends the following:\nThe minimum password length should be 8 characters.\nThe minimum number of character groups should be 3.\nThe username check should be enabled.\nThe dictionary check should be enabled.",
@@ -96,6 +104,7 @@
     {
       "Number": "1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OAuth API clients use least-privilege access policies and access-token TTLs of 60 minutes or less (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports configuring one or more identity providers for API Clients. These\nIDPs can then issue identity tokens to any user on the array that can be exchanged with\nthe array for API access using the OAuth2 standard.\nThe configuration also allows you to specify maximum permissions that can be granted\nto users who receive id tokens from the IDP, as well as the TTL for access tokens\nissued to clients.\nEverpure recommends the following:\nAll API Clients should be configured with appropriately limited permissions based\non the use case of the IDP.\nAll API Clients should be configured with a TTL of 60 minutes or fewer.",
@@ -109,6 +118,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure static REST API tokens are used only when necessary and configured to expire periodically (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports administrators creating static API for REST API access. This\nshould only be utilized in cases where OAuth usage is not feasible.\nEverpure recommends the following:\nREST API tokens can be configured to expire. If REST API tokens are\nconfigured, configure them to expire periodically.\nOnly create REST API tokens if no API Clients for OAuth can be created and\nenabled for REST access.\nIf REST API tokens are configured, it is highly recommended that you monitor\nwhich IP addresses access the REST API.",
@@ -122,6 +132,7 @@
     {
       "Number": "1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure administrative audit logs are forwarded to remote syslog or monitored via the REST API (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray creates administrative audit records for all administrative operations that\ncause a change to the system configuration or state.\nEverpure recommends that these logs be monitored via REST API, or sent to\nconfigured remote syslog servers in order to detect suspicious or unexpected activity\nand respond accordingly.",
@@ -135,6 +146,7 @@
     {
       "Number": "1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure administrative session logs are forwarded to remote syslog or monitored via the REST API (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray creates administrative session records for all administrative logins and\nlogouts, whether successful or unsuccessful.\nEverpure recommends that these logs be monitored via REST API, or sent to\nconfigured remote syslog servers in order to detect suspicious or unexpected activity\nand respond accordingly.\nEverpure recommends that you monitor these logs in order to detect use of weak\nauthentication mechanisms.",
@@ -148,6 +160,7 @@
     {
       "Number": "1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure system alerts are actively monitored via remote syslog or email alert watchers (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray creates alerts for a variety of system conditions that may be cause for\nconcern. Not all of these are security related, but a number of them are either directly\nsecurity related or can have an impact on security.\nEverpure recommends that these alerts be monitored via REST API, or sent via syslog\nto configured remote syslog servers, via email using the configured SMTP relay, or via\nremote SNMP managers, in order to detect alerts of concern and respond accordingly.",
@@ -161,6 +174,7 @@
     {
       "Number": "1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure at least one alert watcher is configured to receive alerts of all severities (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray allows configuration of one or more alert watchers, which are email\naddresses that will receive emails for new system alerts. The minimum severity of alerts\nthat will be sent to each watcher is also configurable.\nEverpure recommends that you configure at least 1 alert watcher that receives alerts of\nall severities.",
@@ -174,6 +188,7 @@
     {
       "Number": "1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure at least one remote management syslog server is configured (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray allows the creation of management syslog servers. These servers receive\nmessages for administrative audit logs, administrative session logs, and alerts.\nEverpure recommends that you configure at least 1 management syslog server.",
@@ -187,6 +202,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure array TLS certificates are CA-signed, adequately sized, and rotated at least every 90 days (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray allows certificates on the system to be centrally managed. This includes both\n\"array-type\" certificates, which the FlashArray storage array can use to represent itself\nto clients, and \"external-type\" certificates which can be the public certificates of\ncertificate authorities that sign the certificates of other environmental resources or the\npublic certificates of self-signed environmental resources.\nEverpure recommends the following:\nAll RSA certificates in use should have at least 2048-bit keys.\nAll ECDSA certificates in use should have at least 256-bit keys.\nOnly \"external-type\" certificates should be used as roots of trust for other\nenvironmental resources.\nAll \"array-type\" certificates should be signed by a certificate authority.\nAll \"array-type\" certificates should have a lifetime of at most 90 days.",
@@ -200,6 +216,7 @@
     {
       "Number": "2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure SAML SSO uses HTTPS with encrypted assertions and signed requests (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "SAML may be used for delegated authentication across various protocols on\nFlashArray. The array URL, IDP metadata URL, and IDP URL are all required to use\nhttps if specified.\nIDP Metadata URL usage is optional; if one is not used, then you may instead manually\nconfigure the IDP URL, verification certificate, and IDP entity ID.\nIt is recommended that encrypted assertions from the IDP be enabled if your IDP\nsupports them, and a decryption certificate be configured.\nIt is recommended that signed requests from the array be enabled if your IDP supports\nthem, and a signing credential be configured.",
@@ -213,6 +230,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Active Directory accounts are configured to require TLS (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports native integration with Active Directory domains in order to enable\nLDAP lookups for authorization, and Kerberos authentication.\nFlashArray does this by creating a computer account in the domain to represent itself\nand generate kerberos keys. A unique AD account may be created for each server on\nthe array that needs one.\nEverpure recommends that you configure TLS as required for all AD accounts. This is\nthe default.",
@@ -226,6 +244,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure LDAP directory services use LDAPS with a configured CA root of trust (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports LDAP directory services for administrative login and authorization,\nas well as for NFS authorization.\nEverpure recommends the following:\nUtilize LDAPS in order to establish secure LDAP connections.\nSpecify one or more certificate authorities as roots of trust for each LDAP\ndirectory service.",
@@ -239,6 +258,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure syslog servers use TLS with a configured CA root of trust (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports configuring remote syslog servers to receive a variety of different\nmessages, including administrative and data audit records, session records, and alerts.\nEverpure recommends the following:\nConfigure all syslog servers to use TLS to protect traffic from inspection and\ntampering.\nConfigure one or more certificate authorities as roots of trust for syslog servers.",
@@ -252,6 +272,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SMTP relay host is configured with STARTTLS encryption and authentication (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports configuring a relayhost for the simple mail transfer protocol (SMTP)\nfor the purpose of ensuring email delivery for alert emails.\nEverpure recommends the following:\nConfigure an SMTP relayhost.\nConfigure the starttls encryption mode for SMTP.\nConfigure authentication for your SMTP relayhost, if it supports it.",
@@ -265,6 +286,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SNMP, if enabled, uses SNMPv3 with SHA authentication and AES privacy (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports configuring the simple network management protocol (SNMP). An\nSNMP agent can be configured on the array, allowing external clients to query the array\nusing SNMP for information such as performance metrics and array details.\nSNMP managers can also be configured to receive alerts.\nEverpure recommends that you do not utilize SNMP unless your environment requires\nit.\nIf SNMP is enabled, Everpure recommends the following:\nUtilize SNMPv3, not SNMPv2c.\nConfigure an authentication passphrase with SHA as the authentication protocol.\nThe authentication passphrase should be 8 characters or longer, and sufficiently\ncomplex.\nConfigure a privacy passphrase with AES as the privacy protocol. The privacy\npassphrase should be 8 characters or longer, and sufficiently complex.",
@@ -278,6 +300,7 @@
     {
       "Number": "2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure at least 3 NTP servers and an NTP symmetric key are configured (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "The network time protocol (NTP) allows time to be synchronized between devices on a\nnetwork.\nEverpure recommends the following:\nConfigure at least 3 NTP servers.\nConfigure an NTP symmetric key.\nNote: The NTP symmetric key cannot be configured through the GUI. This can only be\ndone through the CLI.",
@@ -291,6 +314,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure product diagnostic tests for environmental integrations are run periodically (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "For many environmental integrations mentioned in this section, there exists FlashArray\nfunctionality to detect that your configuration is still working.\nEverpure recommends that you periodically run the product diagnostics tests for the\nfollowing configurations:\nSAML\nLDAP\nActive Directory\nSyslog\nSMTP Email delivery to alert watchers\nSNMP delivery to SNMP managers\nNTP",
@@ -304,6 +328,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NFS export policies restrict client access and enforce secure authentication (no wildcards, root squash, no sys auth) (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "NFS Export Policies are used to control access to any given file system export over any\nversion of the NFS protocol. They can set properties such as permitted authentication\nmechanisms, allowance of root access from clients, and read-only vs. read-write based\non client network identity.\nThey may utilize hostnames, IP addresses, subnet ranges, or wildcards as client\nidentities. Any client that does not match any rule in an NFS export policy will be denied\naccess to the exports to which the policy is attached. Everpure recommends the\nfollowing:\nDo not use wildcard (*) clients in any NFS export policy rules.\nDo not permit sys authentication in any NFS export policy rules.\nEnable root squash for all clients in all NFS export policy rules.\nConstrain the allowed IP addresses to only those clients expected to need\naccess to the exports for any given policy.\nEnable only krb5p authentication for clients where privacy is a concern. krb5i\nis recommended to be enabled for clients where data integrity is important but\ndata privacy is not.",
@@ -317,6 +342,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SMB client policies require encryption, restrict client access, and disable anonymous access (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "SMB Client Policies are used to control access to any given file system export over any\nversion of the SMB protocol. They can set properties such as SMB encryption\nrequirements, and read-only vs. read-write based on client network identity.\nThey may utilize hostnames, IP addresses, subnet ranges, or wildcards as client\nidentities. Any client that does not match any rule in an SMB client policy will be denied\naccess to the exports to which the policy is attached. Everpure recommends the\nfollowing:\nDo not use wildcard (*) clients in any SMB client policy rules.\nRequire SMB encryption in all SMB client policy rules.\nDisable anonymous access in all SMB client policy rules.\nConstrain allowed IPs based on clients' expected to need access to the exports\nfor any given policy.",
@@ -330,6 +356,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure native Active Directory integration is used for NFS and SMB identity and authentication (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports native integration with Active Directory domains in order to enable\nLDAP lookups for authorization, and Kerberos authentication, for both NFS and SMB\nfile access.\nFlashArray does this by creating a computer account in the domain to represent itself\nand generate kerberos keys. A unique AD account may be created for each server on\nthe array that needs one.\nEverpure recommends that FlashArray's native Active Directory integration be\nconfigured in all environments where Active Directory provides identity, authentication,\nand authorization for NFS and SMB clients.",
@@ -343,6 +370,7 @@
     {
       "Number": "3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a hard-limit quota policy is enforced on the root managed directory of every file system (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "FlashArray supports configuring quota policies in order to enforce space consumption\nlimits on directories. These allow you to limit the total amount of space any directory and\nits child files and directories can consume.\nQuota policies can be configured to use a soft limit, meaning they only alert when space\nexceeds the limit, or enforce a hard limit, meaning that new writes to the directory will be\nblocked when it is detected that the limit has been exceeded.\nEverpure recommends that you configure a quota policy that enforces a hard limit on\nthe root managed directory for every file system.",
@@ -356,6 +384,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure space consumption and performance are monitored for anomalies (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray offers capabilities for monitoring space consumption, data reduction, and\nperformance across a variety of axes.\nFor performance, these include, but are not limited to:\nArray-wide\nBy directory\nBy volume\nBy volume group\nBy host\nBy host group\nFor space, these include, but are not limited to:\nArray-wide\nBy directory\nBy volume\nBy volume group\nBy host\nBy host group\nEverpure recommends the following:\nMonitor the space consumption at various levels over time for anomalies such as\nrapid reduction in space utilization or data reduction.\nMonitor performance at various levels over time for anomalies such as spikes in\nreads or writes by a specific client or user.",
@@ -369,6 +398,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SMB audit policies with syslog and file log targets are attached to production file systems (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports creation of one or more audit policies for enabling audit of\noperations over the SMB data protocol.\nThese audit policies may be used to send audit records to remote syslog servers for\nmonitoring. Everpure recommends the following:\nConfigure at least 1 syslog server and 1 directory as log targets among your\naudit policies for SMB.\nConfigure at least 1 audit policy with a syslog log target, attached to each file\nsystem that stores production data and enables the SMB protocol for access.\nConfigure at least 1 audit policy with a file log target, attached to each file system\nthat stores production data and enables the SMB protocol for access.\nInstruct administrative users for each file system SMB export to configure\nappropriate SACLs to ensure proper auditing.",
@@ -382,6 +412,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure manual eradication is disabled and the eradication delay is at least 8 days for production data (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray possesses a variety of configurations, such as realms and pods, that pertain\nto data protection.\nThese configurations can have their data eradication properties configured. Everpure\nrecommends the following:\nDisable manual eradication for all pods, realms, or arrays that will contain\nproduction data.\nSet the eradication delay for objects that cannot be manually eradicated to be at\nleast 8 days.",
@@ -395,6 +426,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure production volumes and hosts are protected by ratcheted (SafeMode) protection groups with daily snapshots (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray allows for protection groups (pgroups) to be created. These pgroups can be\nattached to hosts and volumes in order to schedule the creation and replication of\nsnapshots for the purpose of data protection.\nAdditionally, pgroups may be ratcheted to enable a feature known as SafeMode. Once a\npgroup has its retention lock set to ratcheted, the protection that it provides can only be\nincreased, not decreased. So it may be attached to more things, and made to make\nmore snapshots; but it cannot be detached from its members or changed to take and\nretain fewer snapshots.\nAdministrators of the array will not be able to un-ratchet the retention lock and reduce\nprotection without involving Everpure Support. Everpure recommends the following:\nAssociate all volumes with at least one pgroup, or add them to a volume group\nwith an associated pgroup.\nAssociate all hosts with at least one pgroup, or add them to a host group with an\nassociated pgroup.\nRatchet all pgroups that will be associated with production data, in order to\ndisable manual eradication of the associated data.\nConfigure pgroups to create at least 1 snapshot per day.\nConfigure pgroups to replicate at least 1 snapshot per day.\nConfigure pgroups to retain each snapshot for at least 7 days.",
@@ -408,6 +440,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an enabled snapshot policy taking at least one daily snapshot is attached to every directory (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray supports creating snapshot policies for automatically creating, managing,\nand deleting immutable snapshots of FlashArray directories. These policies can be\nadditionally used to replicate file snapshots.\nEverpure recommends the following if you have any file systems on the system:\nAttach at least one enabled snapshot policy to each directory.\nConfigure snapshot policies to create at least 1 snapshot per day.\nConfigure snapshot policies to retain each snapshot for at least 7 days.",
@@ -421,6 +454,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default protection is configured at the array level and for every pod (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray allows the array and its pods to have default protection configured.\nThis allows you to configure pgroups that will be automatically associated with any\nvolumes created within the pod or the array. This can be used to ensure that all block\ndata has some level of data protection by default.\nEverpure recommends the following if you intend to place any volumes on the system:\nConfigure at least 1 pgroup as the default protection for every pod on the system,\nand at the array level.\nAny pgroups configured as default protection for containers that will have\nproduction data should have a ratcheted retention lock, with manual eradication\ndisabled.",
@@ -434,6 +468,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure at least one encrypted array connection is configured for replication (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashArray allows for connections to be created between any 2 FlashArrays for the\npurpose of replicating block and file data asynchronously, or block data synchronously.\nThis allows for backups of data to be copied to other arrays, enabling disaster recovery.\nFlashArray supports creating pods and using them to store file and block data to\ncoordinate replication. Everpure recommends the following:\nCreate at least one array connection.\nEncrypt all array connections.\nEnsure all peer arrays are on at least the same minor version, if not the same\npatch version.\nAdd all file systems and directories to a pod with at least one replica link for\nbacking up data.\nAdd all volumes to either a pgroup with a replication schedule, a pod with at least\none replica link for backing up data, or a stretched pod.",
@@ -447,6 +482,7 @@
     {
       "Number": "4.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a snapshot offload target using HTTPS is configured when no array connection is available (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "FlashArray allows for connections to be created between a FlashArray and a generic\noffload target.\nOffload targets allow snapshots to be stored externally to the array, with storage and\ntransmission of proprietary-format snapshots via standardized 3rd party protocols.\nOffload targets can either utilize the S3 data format, such as Amazon AWS, or the Azure\nblob format. This allows for backups of data to be copied to a 3rd party backup target,\nenabling disaster recovery.\nThis can be an alternative to array connections for backups if there is no secondary\nFlashArray available.\nIf no array connection can be created, Everpure recommends that you configure at least\none offload target.\nIf an offload target is created, and a URI or endpoint is specified, Everpure recommends\nthat it utilizes https.",
@@ -460,6 +496,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the health of array connections and offload targets is continuously monitored (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Whether utilizing array connections or offload targets, FlashArray periodically monitors\nthem for health issues that impact your ability to backup data.\nEverpure recommends that you monitor the health of your array connections and offload\ntargets, in order to detect unhealthy statuses.",

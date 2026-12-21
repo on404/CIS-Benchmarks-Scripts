@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS IBM CICS Transaction Server 6.1 Benchmark v1.1.0",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RACF changes are accepted immediately (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "RACF sends a type 71 ENF signal to listening CICS regions when a RACF CONNECT\nor REMOVE command changes a user's resource authorization level. It also sends a\ntype 71 ENF signal when a user ID is revoked. This can occur when a RACF REVOKE\ncommand is issued or when a user ID is revoked automatically as a result of too many\nfailed password attempts.\nWhen CICS receives a type 71 ENF event for a user ID, all cached user tokens for the\nuser ID are invalidated. Subsequent requests from that user ID result in a refresh of the\nuser's authorization level.\nThe CICS SIT option RACFSYNC can be set to the following\n• YES - CICS listens for type 71 ENF events.\n• NO - CICS does not listen for type 71 ENF events.\nRACFSYNC=YES should be specified.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that only authorized users can run transactions (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The authority to run CICS transactions is determined by a pair of RACF classes\nspecified by the XTRAN SIT option. This option can have the following values\n• YES - The resource class name is TCICSTRN and the grouping class name is\nGCICSTRN.\n• name - The resource class name is Tname and the grouping class name is\nGname.\n• NO - CICS does not perform any transaction security checks, allowing any user\nto run any transaction.\nXTRAN must be set to YES or a name.\nThe profiles in these classes are used to define which users or groups of users have\nauthority to run transactions.\nThere are two special categories of CICS supplied transactions which are not defined in\nthe RACF class.\nCAT1 transactions\nThese are part of the CICS system code. In releases prior to CICS TS 6.1 these had to\nbe defined to RACF to prevent users running these transactions. From CICS TS 6.1 this\nis no longer necessary. Users cannot run these transactions. Any attempt to do so will\nresult in a transaction abend.\nCAT3 transactions\nThese are transactions which are not subject to security, such as the transactions which\nallow a user to sign on to CICS.",
@@ -32,6 +35,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that only authorized users can access resources (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The authority to access CICS resources is determined by a pair of RACF classes for\neach resource. This is specified in the Xnnn SIT options (where nnn is the type of\nresource).\nThe types of resource, and their default resource classes are listed below\nSIT  Generic classes Group classes  Description\nXPCT ACICSPCT BCICSPCT started transactions and SPI command\naccess to transactions\nXDCT DCICSDCT ECICSDCT transient data queues\nXFCT FCICSFCT HCICSFCT Files\nXJCT JCICSJCT KCICSJCT journals\nXPPT MCICSPPT NCICSPPT programs\nXPSB PCICSPSB QCICSPSB PSBs\nXRES RCICSRES WCICSRES miscellaneous resources\nXTST SCICSTST UCICSTST temporary storage queues\nThese options can have the following values\n• YES - Use the default resource class name and the default grouping class name.\n• name - Use user supplied resource class names with the same 1 character suffix\nname as the default names (e.g. Aname and Bname for started transactions).\n• NO - CICS does not perform any resource security checks, allowing any user full\naccess to the resource.\nThe XDB2 SIT option controls access to DB2ENTRY resources. It does not control\naccess to data held within Db2. The XDB2 SIT option does not have a CICS default\nclass and therefore does not have a YES value. The XDB2 SIT option has 2 possible\nvalues\n• name - A user supplied resource class name. This name does not use a CICS\nsupplied 1 character suffix. (e.g. Specify XDB2=ZCICSDB2 if the generic class to\nprotect DB2ENTRY resources was ZCICSDB2 and its matching grouping class\nwas XCICSDB2).\n• NO - CICS does not perform any resource security checks, allowing any user full\naccess to the DB2ENTRY resources.\nXnnn should be set to YES or a name. XDB2 should be set to a name. The profiles in\nthese classes are then used to define which users or groups of users have authority to\naccess the resource.\nIn addition, CICS transaction definitions can disable resource security checking. The\ntransaction definition option is RESSEC. This option can have the following values:\n• YES - Resource security is checked\n• NO - Resource security is not checked\nThe RESSEC transaction option can be overridden by the RESSEC SIT options. This\noption can have the following values:\n• ASIS - The RESSEC value on the transaction definitions is honored\n• ALWAYS - Resource security is checked regardless of the transaction definition\nDisabling resource security in a transaction is not generally recommended.",
@@ -45,6 +49,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SIT parameter SEC=YES is set in all regions (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The CICS SIT option SEC determines if security is enabled in CICS.\nIt can be set to the following\n• YES - Security is enabled\n• NO - Security is disabled",
@@ -59,6 +64,7 @@
     {
       "Number": "1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that only authorized users can issue SPI commands (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "SPI commands in CICS can be used to inquire upon or change the state of resources.\nThey are typically used by operators to monitor CICS and system administrators to\nmake changes. Automation tasks will also need access. They are not normally available\nto general users.\nThe authority to issue SPI commands is determined by a pair of RACF classes specified\nin the XCMD SIT option. This option can have the following values\n• YES - The resource class name is CCICSCMD and the grouping class name is\nVCICSCMD.\n• name - The resource class name is Cname and the grouping class name is\nVname.\n• NO - CICS does not perform any command security checks, allowing any user to\nissue any SPI command.\nXCMD must be set to YES or name. In addition CICS transaction definitions can disable\ncommand security checking. The transaction definition option is CMDSEC. This option\ncan have the following values:\n• YES - Command security is checked\n• NO - Command security is not checked\nThe CMDSEC transaction option can be overridden by the CMDSEC SIT option. This\noption can have the following values:\n• ASIS - The CMDSEC value on the transaction definitions is honored\n• ALWAYS - Commands security is checked regardless of the transaction\ndefinition\nDisabling command security in a transaction is not generally recommended.",
@@ -73,6 +79,7 @@
     {
       "Number": "1.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that a user requires authorization to start work under a different userid (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The CICS SIT option XUSER determines if surrogate security is enabled in CICS. It can\nbe set to the following:\n• YES - Surrogate security is enabled\n• NO - Surrogate security is disabled",
@@ -86,6 +93,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that passwords are redacted in line traces (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "CICS traces out information in a trace data, and in dumps for diagnostic purposes.\nCICS does not display sensitive information in traced internal function calls, but may\ndisplay information in certain network trace information. The CONFDATA parameter can\nbe used to redact known sensitive information in network trace information.\nIt can be set to the following:\n• HIDE - Sensitive information is redacted\n• SHOW - Sensitive information is visible\nIn addition, CONFDATA is an option on a transaction definitions It can be set to the\nfollowing:\n• YES - Sensitive data is redacted unless CONFDATA=SHOW is specified\n• NO - Sensitive information is visible",
@@ -99,6 +107,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that no unencrypted IP connections use BASICAUTH (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Passwords should not appear in unencrypted connections. Therefore, if basic\nauthentication is specified as the authentication mechanism for a connection, the\nconnection must be secure by TLS. This can be done using configuration options in\nCICS TS or AT-TLS.\nTCPIPSERVICE definitions with a PROTOCOL(HTTP) or PROTOCOL(USER) and\nAUTHENTICATE(BASIC) must be secured either by setting SSL(YES) or by using an\nAT-TLS policy.",

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Oracle MySQL Community Server 9.7 Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Place Databases on Non-System Partitions (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "It is generally accepted that host operating systems should include different file system\npartitions for different purposes. One set of file systems is typically called system\npartitions, and these are generally reserved for host system/application operation. The\nother set of file systems is typically called \"non-system partitions\", and such locations\nare generally reserved for storing data.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use Dedicated Least Privileged Account for MySQL Daemon/Service (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "As with any service installed on a host, it can be provided with its own user context.\nProviding a dedicated user to the service provides the ability to precisely constrain the\nservice within the larger host context.",
@@ -30,6 +33,7 @@
     {
       "Number": "1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable MySQL Command History (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS on Linux",
       "Description": "On Linux/UNIX, the MySQL client and MySQL Shell log statements executed\ninteractively to a history file. The default MySQL Client file is named .mysql_history in\nthe user's home directory. The files are split by language and named history.sql,\nhistory.js and history.py. Most interactive commands run in the MySQL client\napplication are saved to a history file. The MySQL command history should be disabled.\nBy default, the MySQL Shell does not save history between sessions.",
@@ -42,6 +46,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify That the MYSQL_PWD Environment Variable is Not in Use (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "MySQL can read a default database password from an environment variable called\nMYSQL_PWD. Avoiding use of this environment variable can better safeguard the\nconfidentiality of MySQL credentials.",
@@ -54,6 +59,7 @@
     {
       "Number": "1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Interactive Login is Disabled (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS on Linux",
       "Description": "When created, the MySQL user may have interactive access to the operating system,\nwhich means that the MySQL user could log into the host as any other user would.",
@@ -65,6 +71,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify That 'MYSQL_PWD' is Not Set in Users' Profiles (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "MySQL can read a default database password from an environment variable called\nMYSQL_PWD.",
@@ -77,6 +84,7 @@
     {
       "Number": "1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure MySQL is Run Under a Sandbox Environment (Manual)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS on Linux\n•  Level 2 - MySQL RDBMS",
       "Description": "Use of the chroot() system call at startup, Systemd with settings to achieve isolation,\nor Docker will put MySQL in a sandbox environment.",
@@ -89,6 +97,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Backup Policy in Place (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "A backup policy should be in place.",
@@ -99,6 +108,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify Backups are Good (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "Backups should be validated on a regular basis.",
@@ -109,6 +119,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure Backup Credentials (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "A database user with the least amount of privileges required to perform backup is\nneeded. The credentials for this user should be protected. The password, certificate,\nand any other credentials should be protected.",
@@ -119,6 +130,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "The Backups Should be Properly Secured (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "The backup files will contain all data in the databases. File system permissions and/or\nencryption should be used to prevent unauthorized users from gaining access to the\nbackups.",
@@ -129,6 +141,7 @@
     {
       "Number": "2.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Point-in-Time Recovery (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS on Linux\n•  Level 2 - MySQL RDBMS",
       "Description": "With binlogs it is possible to implement point-in-time recovery. This makes it possible to\nrestore the changes between the last full backup and the point-in-time.\nEnabling binlogs is not sufficient. The binlogs need to be backed up to separate media.\nThe restore procedure should be created and tested. The data in the binlog files may\ncontain sensitive information which needs to be stored in the proper location with\nrestrictive permissions and may require encryption.",
@@ -142,6 +155,7 @@
     {
       "Number": "2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disaster Recovery (DR) Plan (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "A disaster recovery plan should be created.\nMySQL Cluster (group replication), MySQL Replica Sets (asynchronous replication) or\nboth may be used.\nA replica in a different data center and offsite backups may be used. There should be\ninformation regarding the Recovery Time Objective (RTO), i.e., how long recovery will\ntake, and if the recovery site has the same capacity. Additionally, delayed replicas can\nbe a valuable part of a DR plan. Network (default) and at rest encryption should be used\nto protect data.",
@@ -153,6 +167,7 @@
     {
       "Number": "2.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Backup of Configuration and Related Files (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "It is important to include configurations, logs, keys, certificates, and customized files in\nbackups.",
@@ -163,6 +178,7 @@
     {
       "Number": "2.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Binary and Relay Logs are Encrypted (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS on Linux\n•  Level 2 - MySQL RDBMS",
       "Description": "The binlog_encryption system variable may be used to configure encryption of the\nbinary and relay logs. This may be configured to ON even if binary logging is not enabled\nin order to encrypt relay log files.",
@@ -176,6 +192,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Dedicate the Machine Running MySQL (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "It is recommended that MySQL Server software be installed on a dedicated server. This\narchitectural consideration affords flexibility in that the database server can be placed\non a separate zone allowing access only from particular hosts and over particular\nprotocols.",
@@ -187,6 +204,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do Not Specify Passwords in the Command Line (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "When a command is executed on the command line, for example mysql -u admin -p\npassword or mysqlsh -u admin -p password, the password may be visible in the\nuser's shell/command history or in the process list.",
@@ -199,6 +217,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do Not Reuse Usernames (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "Database user accounts should not be reused for multiple applications or users.",
@@ -209,6 +228,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Non-Default, Unique Cryptographic Material is in Use (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The cryptographic material used by MySQL, such as digital certificates and encryption\nkeys, should be used only for MySQL and only for one instance. Default cryptographic\nmaterial should not be used since it is not unique to the instance.",
@@ -220,6 +240,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'password_lifetime' is Less Than or Equal to '365' (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "Password expiration provides users with a unique time-bounded password lifetime.",
@@ -233,6 +254,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Resets Require Strong Passwords (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "Disabling password reuse, enforcing password strength, and denying reuse can be\nimplemented to prevent successful usage of stolen or previously guessed passwords by\nmalicious users.\nRestricted accounts using passwords on the basis of the number of password changes\nand length ensure a password cannot be chosen from a specified number of the most\nrecent passwords.",
@@ -245,6 +267,7 @@
     {
       "Number": "2.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Require Current Password for Password Reset (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "Require the current password for password reset.",
@@ -257,6 +280,7 @@
     {
       "Number": "2.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Use Dual Passwords to Enable Higher Frequency Password Rotation (Manual)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "Dual passwords act as a tool to encourage password rotations in cases where a\nsynchronized password change is not viable. By having a time delta to have old and\nnew passwords in place, the process of replacing old passwords with new passwords\nwithin applications is simplified.",
@@ -270,6 +294,7 @@
     {
       "Number": "2.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Lock Out Accounts if Not Currently in Use (Manual)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "Accounts that are dormant, potentially compromised, or under attack may be locked to\nprevent access without removing the account or its privileges. Locked accounts can be\nunlocked when access needs to be restored.",
@@ -283,6 +308,7 @@
     {
       "Number": "2.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure AES Encryption Mode for AES_ENCRYPT/AES_DECRYPT is Configured Correctly (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "A block encryption mode with a Cipher Block Chaining (CBC) mode value and key\nlength of 256 is recommended when using the AES_ENCRYPT() and AES_DECRYPT()\nfunctions for encryption.",
@@ -296,6 +322,7 @@
     {
       "Number": "2.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Socket Peer-Credential Authentication is Used Appropriately (Manual)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS on Linux\n•  Level 2 - MySQL RDBMS",
       "Description": "The server-side auth_socket authentication plugin authenticates clients that connect to\nthe MySQL server from the local host through the Unix socket file. Users authenticated\nby the auth_socket need not specify a password when connecting to the server.\nHowever, users authenticated by the auth_socket plugin are restricted from\nconnecting remotely; they can only connect from the local host through the Unix socket\nfile. This method is only suitable in situations where the server administrator OS\naccount access is restricted.",
@@ -308,6 +335,7 @@
     {
       "Number": "2.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure MySQL is Bound to an IP Address (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "By default, the MySQL server accepts TCP/IP connections from MySQL user accounts\non all server host IPv6 and IPv4 interfaces. You can make this configuration more\nrestrictive by setting the bind_address configuration option to a specific IPv4 or IPv6\naddress so that the server only accepts TCP/IP connections on that address.",
@@ -320,6 +348,7 @@
     {
       "Number": "2.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Limit Accepted Transport Layer Security (TLS) Versions (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "MySQL supports multiple protocols of TLS. The higher the version, the stronger the\nsecurity and/or the better the performance.",
@@ -333,6 +362,7 @@
     {
       "Number": "2.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Require Client-Side Certificates (X.509) (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "Client-side certificates may be used as proof of identity as well as to encrypt data in\ntransit.",
@@ -345,6 +375,7 @@
     {
       "Number": "2.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Only Approved Ciphers are Used (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS on Linux\n•  Level 2 - MySQL RDBMS",
       "Description": "MySQL supports multiple encryption ciphers. Ciphers can vary in strength, speed and\noverhead.",
@@ -357,6 +388,7 @@
     {
       "Number": "2.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Implement Connection Delays to Limit Failed Login Attempts (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "MySQL Server can enable administrators to introduce an increasing delay in server\nresponse to clients after a certain number of consecutive failed connection attempts.",
@@ -368,6 +400,7 @@
     {
       "Number": "2.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure FIPS 140-3 OpenSSL Cryptography Is Used (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "Install, configure, and use OpenSSL on a platform that has a NIST certified FIPS 140-3\ninstallation of OpenSSL. This provides MySQL instances the ability to generate and\nvalidate cryptographic hashes to protect unclassified information requiring confidentiality\nand cryptographic protection, in accordance with the data owner's requirements.",
@@ -379,6 +412,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'datadir' Has Appropriate Permissions (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The data directory is the location of the MySQL databases.",
@@ -390,6 +424,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_bin_basename' Files Have Appropriate Permissions (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "MySQL can operate using a variety of log files, each used for different purposes. These\nare the binary log (which can be encrypted), error log, slow query log, relay log, general\nlog, and in the enterprise edition, the audit log (which can be encrypted). Because these\nare files on the host operating system, they are subject to the permissions and\nownership structure provided by the host and may be accessible by users other than the\nMySQL user. Additionally, using secure key management and at rest MySQL encryption\ncan further protect data from OS users.",
@@ -402,6 +437,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_error' Has Appropriate Permissions (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "MySQL can operate using a variety of log files, each used for different purposes. These\nare the binary log (which can be encrypted), error log, slow query log, relay log, general\nlog, and in the enterprise edition, the audit log (which can be encrypted). Because these\nare files on the host operating system, they are subject to the permissions and\nownership structure provided by the host and may be accessible by users other than the\nMySQL user. Additionally, using secure key management and at rest MySQL encryption\ncan further protect data from OS users.\nMuch of the information about the state of MySQL exists in MySQL, the MySQL\nperformance_schema or information_schema. In cases where the information you\nneed is within a running MySQL, use these methods as they are more secure since they\ndo not require OS login and access.",
@@ -414,6 +450,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'slow_query_log' Has Appropriate Permissions (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "MySQL can operate using a variety of log files, each used for different purposes. These\nare the binary log (which can be encrypted), error log, slow query log, relay log, general\nlog, and in the enterprise edition, the audit log (which can be encrypted). Because these\nare files on the host operating system, they are subject to the permissions and\nownership structure provided by the host and may be accessible by users other than the\nMySQL user. Additionally, using secure key management and at rest MySQL encryption\ncan further protect data from OS users.\nMuch of the information about the state of MySQL exists in MySQL, the MySQL\nperformance_schema or information_schema. If you can get the information you\nneed from within MySQL, that is more secure as it does not require OS access. If you\nare not going to use log files, it is best to first disable (don’t enable) and remove any\nprior logs.",
@@ -427,6 +464,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'relay_log_basename' Files Have Appropriate Permissions (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "MySQL can operate using a variety of log files, each used for different purposes. These\nare the binary log (which can be encrypted), error log, slow query log, relay log (which\ncan be encrypted), general log, and in the enterprise edition, the audit log (which can be\nencrypted). Because these are files on the host operating system, they are subject to\nthe permissions and ownership structure provided by the host and may be accessible\nby users other than the MySQL user. Additionally, using secure key management and at\nrest MySQL encryption can further protect data from OS users.",
@@ -439,6 +477,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'general_log_file' Has Appropriate Permissions (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "MySQL can operate using a variety of log files, each used for different purposes. These\nare the binary log (which can be encrypted), error log, slow query log, relay log (which\ncan be encrypted), general log, and in the enterprise edition, the audit log (which can be\nencrypted). Because these are files on the host operating system, they are subject to\nthe permissions and ownership structure provided by the host and may be accessible\nby users other than the MySQL user. Additionally, using secure key management and at\nrest MySQL encryption can further protect data from OS users.\nMuch of the information about the state of MySQL exists in MySQL, the MySQL\nperformance_schema or information_schema. If you can get the information you\nneed from within MySQL, that is more secure as it does not require OS access. If you\nare not going to use log files, it is best to first disable (don’t enable) and remove any\nprior logs.",
@@ -452,6 +491,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSL Key Files Have Appropriate Permissions (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "When configured to use SSL/TLS, MySQL relies on Secure Sockets Layer (SSL) key\nfiles, which are stored on the host's file system. These SSL key files are subject to the\nhost's permissions and ownership structure.\nMySQL 9.7 provides ways to create the SSL certificate, SSL key, and RSA key-pair files\nrequired to support encrypted connections using SSL and secure password exchange\nusing RSA over unencrypted connections. If those files are missing and the server was\ncompiled with OpenSSL, it will attempt to autogenerate them at startup.",
@@ -466,6 +506,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Plugin Directory Has Appropriate Permissions (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The plugin directory is the location of the MySQL plugins. Plugins are storage engines\nor user-defined functions (UDFs).",
@@ -478,6 +519,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Latest Security Patches are Applied (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "Periodically, updates to MySQL server are released to resolve bugs, mitigate\nvulnerabilities, and provide new features. It is recommended that MySQL installations\nbe up to date with the latest security updates.",
@@ -490,6 +532,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Example or Test Databases are Not Installed on Production Servers (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The default MySQL installation does not contain any example or test databases.\nHowever, it is a good idea to review for common example databases and ensure they\nhave been removed from production systems.",
@@ -502,6 +545,7 @@
     {
       "Number": "4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'allow-suspicious-udfs' is Set to 'OFF' (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS on Linux",
       "Description": "This option prevents attaching arbitrary shared library functions as user-defined\nfunctions by checking for at least one corresponding method named _init, _deinit,\n_reset, _clear, or _add.",
@@ -515,6 +559,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Harden Usage for 'local_infile' on MySQL Clients (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The local_infile parameter dictates whether files located on the MySQL client's\ncomputer can be loaded or selected via LOAD DATA INFILE or SELECT local_file.",
@@ -528,6 +573,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'mysqld' is Not Started With '--skip-grant-tables' (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "This option causes mysqld to start without using the privilege system.",
@@ -540,6 +586,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Symbolic Links are Disabled (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The symbolic-links and skip-symbolic-links options for MySQL determine\nwhether symbolic link support is available. When use of symbolic links is enabled, they\nhave different effects depending on the host platform. When symbolic links are disabled,\nthen symbolic links stored in files or entries in tables are not used by the database.",
@@ -551,6 +598,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'secure_file_priv' is Configured Correctly (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The secure_file_priv option restricts paths used by LOAD DATA INFILE or SELECT\nlocal_file. It is recommended that this option be set to a file system location that\ncontains only resources expected to be loaded by MySQL. Even better, if data\nimport/export using LOAD DATA INFILE or SELECT local_file is not used, the\nfunctionality should be disabled entirely by setting --secure-file-priv to NULL.",
@@ -564,6 +612,7 @@
     {
       "Number": "4.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'sql_mode' Contains 'STRICT_ALL_TABLES' (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "When data changing statements are made (i.e., INSERT, UPDATE), MySQL can handle\ninvalid or missing values differently depending on whether strict SQL mode is enabled.\nWhen strict SQL mode is enabled, data may not be truncated or otherwise \"adjusted\" to\nmake the data changing statement work.",
@@ -578,6 +627,7 @@
     {
       "Number": "4.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Use MySQL TDE for at rest data encryption (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "Transparent Data Encryption (TDE) at rest encryption protects your critical data by\nenabling data-at-rest encryption in the database. It protects the privacy of your\ninformation, prevents data breaches and helps meet regulatory requirements.",
@@ -590,6 +640,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Only Administrative Users Have Full Database Access (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The mysql.user, mysql.db, and other mysql tables ending in _priv list a variety of\nprivileges that can be granted (or denied) to MySQL users. Some of the privileges of\nconcern include: Select_priv, Insert_priv, Update_priv, Delete_priv,\nDrop_priv, and so on. Typically, these privileges should not be available to every\nMySQL user and often are reserved for administrative use only. The\ninformation_schema.user_privileges provides a consolidated view of all user\nprivileges.",
@@ -602,6 +653,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'FILE' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The FILE privilege is used to allow or disallow a user from reading and writing files on\nthe server host. Any user with the FILE right granted has the ability to:\n• Read files from the local file system that are readable by the MySQL server (this\nincludes world-readable files).\n• Write files to the local file system where the MySQL server has write access.",
@@ -614,6 +666,7 @@
     {
       "Number": "5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'PROCESS' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "The PROCESS privilege found in the mysql.user table determines whether a given user\ncan see statement execution information for all sessions.",
@@ -626,6 +679,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SUPER' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The SUPER privilege is a powerful and far-reaching privilege and should not be granted\nlightly.\nThe SUPER privilege shown in the INFORMATION_SCHEMA.USER_PRIVILEGES table\ngoverns the use of a variety of MySQL features. These features include CHANGE MASTER\nTO, KILL, mysqladmin kill option, PURGE BINARY LOGS, SET GLOBAL, mysqladmin\ndebug option, logging control, and more.\nStarting with MySQL 8.0, SUPER is deprecated and will be removed in a future version of\nMySQL. Migrating Accounts from SUPER to Dynamic Privileges is recommended.",
@@ -638,6 +692,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SHUTDOWN' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The SHUTDOWN privilege simply enables use of the shut down option to the mysqladmin\ncommand, which allows a user with the SHUTDOWN privilege the ability to shut down the\nMySQL server.",
@@ -649,6 +704,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CREATE USER' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The CREATE USER privilege governs the right of a given user to add or remove users,\nchange existing users' names, or revoke existing users' privileges.",
@@ -661,6 +717,7 @@
     {
       "Number": "5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'GRANT OPTION' is Not Granted to Non- Administrative Users (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The GRANT OPTION privilege exists in different contexts (mysql.user, mysql.db) for the\npurpose of governing the ability of a privileged user to manipulate the privileges of other\nusers.",
@@ -672,6 +729,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'REPLICATION SLAVE' is Not Granted to Non- Administrative Users (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The REPLICATION SLAVE privilege governs whether a given user (in the context of the\nsource server) can request updates that have been made on the source server.",
@@ -683,6 +741,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DML/DDL Grants are Limited to Specific Databases and Users (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "DML/DDL includes the set of privileges used to modify or create data structures. This\nincludes INSERT, SELECT, UPDATE, DELETE, DROP, CREATE, and ALTER privileges.",
@@ -693,6 +752,7 @@
     {
       "Number": "5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Securely Define Stored Procedures and Functions DEFINER and INVOKER (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "Stored procedure and stored function declarations include a definition of permissions\nwhich can be used to escalate permissions. It's important to inspect these settings to\nensure they do not unnecessarily escalate privileges.",
@@ -704,6 +764,7 @@
     {
       "Number": "5.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Proper Use Of 'SET_ANY_DEFINER' (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS",
       "Description": "It's critical to limit users' ability to set an effective authorization ID that is used when\nexecuting a view or stored program. This grant provides a method to escalate privileges\nwithin MySQL views and procedures. A user with this privilege can specify any account\nas the DEFINER attribute for CREATE PROCEDURE, CREATE FUNCTION, CREATE TRIGGER,\nCREATE EVENT, ALTER EVENT, CREATE VIEW, and ALTER VIEW. Without this privilege,\nonly the effective authorization ID can be specified.",
@@ -715,6 +776,7 @@
     {
       "Number": "5.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Proper Use Of 'ALLOW_NONEXISTENT_DEFINER' (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS",
       "Description": "It's critical to limit users' ability to set an effective authorization ID that is used with\nexecuting a view or stored program. This grant provides a method to escalate privileges\nwithin MySQL views and procedures. A user with this privilege can specify a non-\nexisting account as the DEFINER attribute for CREATE PROCEDURE, CREATE FUNCTION,\nCREATE TRIGGER, CREATE EVENT, ALTER EVENT, CREATE VIEW, and ALTER VIEW.\nLater, a user with escalated privileges could be created, providing unintended access\nrights which can be improperly used.\nThis permission is often needed temporarily when performing database migration. Once\na migration is complete, this permission is typically no longer necessary and should be\nremoved.",
@@ -726,6 +788,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_error' is configured correctly (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The error log contains information about events such as mysqld starting and stopping,\nwhen a table needs to be checked or repaired, and, depending on the host operating\nsystem, stack traces when mysqld fails.",
@@ -738,6 +801,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Log Files are Stored on a Non-System Partition (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "MySQL log files can be set in the MySQL configuration to exist anywhere on the file\nsystem. It is common practice to ensure that the system file system is left uncluttered by\napplication logs. System file systems include the root (/), /var, or /usr.",
@@ -749,6 +813,7 @@
     {
       "Number": "6.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'log_error_verbosity' is Set to '2' (Automated)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "The log_error_verbosity system variable, set to 2 by default, specifies the verbosity\nof events sent to the MySQL error log. A value of 2 enables logging of error and warning\nmessages; a value of 3 also includes informational logging; a value of 1 logs only errors.",
@@ -761,6 +826,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log-raw' is Set to 'OFF' (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The log-raw MySQL option determines whether passwords are rewritten by the server\nso as not to appear in log files as plain text. If log-raw is enabled, then passwords are\nwritten to the various log files (general query log, slow query log, and binary\nlog) in plain text.",
@@ -773,6 +839,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure your 'authentication_policy' is Set to a Secure Option (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "Define your authentication policy by setting the MySQL system variable\nauthentication_policy.\nMySQL 9.x supports up to three authentication factors per account definition. Use\nauthentication_policy to constrain which authentication methods are permitted for\neach factor and to align designated accounts with the organization's MFA requirements.\nWhere phishing-resistant authentication is required, include WebAuthn as an approved\nfactor.\nAvoid deprecated or unapproved methods such as mysql_native_password, and\nreview any passwordless WebAuthn use carefully because creation of such accounts\nshould be limited to approved use cases and authorized administrators only.\nCaching SHA-2 authentication remains the default password-based method, but MySQL\n9.x authentication policy should be defined explicitly rather than relying only on defaults.",
@@ -785,6 +852,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Passwords are Not Stored in the Global Configuration (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The [client] section of the MySQL configuration file allows setting a user and\npassword to be used. Verify the password option is not used in the global configuration\nfile (my.cnf).",
@@ -798,6 +866,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Passwords are Set for All MySQL Accounts (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "Blank passwords allow a user to log in without using a password.",
@@ -809,6 +878,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'default_password_lifetime' to Require a Yearly Password Change (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "Password expiry provides passwords with a time-bounded lifetime.",
@@ -822,6 +892,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Complexity Policies are in Place (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "Password complexity includes password characteristics such as length, case, numeric,\nand character sets. For MySQL 9.x, use the component_validate_password\nimplementation rather than relying on the deprecated plugin path, and combine\ncomplexity settings with dictionary checks and approved password policy values.",
@@ -836,6 +907,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No Users Have Wildcard Hostnames (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "MySQL can make use of host wildcards when granting permissions to users on specific\ndatabases. For example, you may grant a given privilege to '<user>'@'%'.",
@@ -846,6 +918,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No Anonymous Accounts Exist (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "Anonymous accounts are users with empty usernames (''). Anonymous accounts have\nno passwords, so anyone can use them to connect to the MySQL server.",
@@ -858,6 +931,7 @@
     {
       "Number": "7.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'caching_sha2_password' uses and enforces 'PBKDF2-SHA512' password storage (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "The caching_sha2_password authentication plugin supports multiple password\nstorage formats. The existing storage format is CRYPT5 with SHA-256. Newer versions\nadd support for PBKDF2_SHA512, which provides a stronger password transformation\nformat.\nThe global dynamic variable caching_sha2_password_storage_format controls the\npreferred format used when passwords are created or changed through CREATE USER\nor ALTER USER.\nThe global dynamic variable caching_sha2_password_enforce_storage_format\ncontrols whether accounts using a password stored in a non-preferred format are\nallowed to continue authenticating normally or are forced to change their password after\nlogin.",
@@ -871,6 +945,7 @@
     {
       "Number": "7.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'activate_all_roles_on_login' is disabled and mandatory role activation is explicitly controlled (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "MySQL roles are not effective until they are activated. When\nactivate_all_roles_on_login is enabled, MySQL automatically activates all roles\ngranted to an account at login, including explicitly granted roles and roles listed in\nmandatory_roles. This behavior takes precedence over roles configured with SET\nDEFAULT ROLE. MySQL documents activate_all_roles_on_login as a global,\ndynamic Boolean variable with a default value of OFF.\nFor MySQL 9.7.0 and later, activate_mandatory_roles provides more granular\ncontrol over automatic role activation. If activate_all_roles_on_login is disabled\nand activate_mandatory_roles is enabled, only mandatory roles are activated in\naddition to the account’s default roles. If activate_all_roles_on_login is enabled,\nactivate_mandatory_roles is ignored and both mandatory and explicitly granted\nroles are activated. MySQL 9.5 introduced activate_mandatory_roles, and it is\nenabled by default.",
@@ -884,6 +959,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'require_secure_transport' is set to 'ON' (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "All network traffic must use SSL/TLS when traveling over untrusted networks.",
@@ -897,6 +973,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ssl_type' is set to 'X509' or 'SPECIFIED' for all remote users (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "All network traffic must use SSL/TLS when traveling over untrusted networks.\nSSL/TLS should be enforced on a per-user basis for users who enter the system\nthrough the network.",
@@ -910,6 +987,7 @@
     {
       "Number": "8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Maximum Connection Limits for Server and per User (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "Limiting concurrent connections to a MySQL server can be used to reduce risk of Denial\nof Service (DoS) attacks performed by exhausting connection resources.",
@@ -922,6 +1000,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Replication Traffic is Secured (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS on Linux\n•  Level 1 - MySQL RDBMS",
       "Description": "The replication traffic between servers should be secured. Security measures should\ninclude ensuring the confidentiality and integrity of the traffic, and performing mutual\nauthentication between the servers before performing replication.",
@@ -932,6 +1011,7 @@
     {
       "Number": "9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SOURCE_SSL_VERIFY_SERVER_CERT' is Set to 'YES' or '1' (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "In the MySQL REPLICA (SLAVE is deprecated as of 8.0.22) context the setting\nSOURCE_SSL_VERIFY_SERVER_CERT (MASTER_SSL_VERIFY_SERVER_CERT is deprecated\nas of 8.0.22) indicates whether the REPLICA should verify the SOURCE's certificate. This\nconfiguration item may be set to Yes or No, and unless SSL has been enabled on the\nREPLICA, the value will be ignored.",
@@ -944,6 +1024,7 @@
     {
       "Number": "9.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'super_priv' is Not Set to 'Y' for Replication Users (Automated)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "The SUPER privilege found in the mysql.user table governs the use of a variety of\nMySQL features. These features include CHANGE MASTER TO, KILL, mysqladmin kill\noption, PURGE BINARY LOGS, SET GLOBAL, mysqladmin debug option, logging control,\nand more.",
@@ -956,6 +1037,7 @@
     {
       "Number": "10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All Group Replication Traffic is Secured (Manual)",
       "Profile Applicability": "•  Level 1 - MySQL RDBMS\n•  Level 1 - MySQL RDBMS on Linux",
       "Description": "MySQL group communication connections and distributed recovery connections can be\nsecured using SSL.",
@@ -967,6 +1049,7 @@
     {
       "Number": "10.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Allowlist Approved Servers Belonging to a MySQL InnoDB Cluster (Manual)",
       "Profile Applicability": "•  Level 2 - MySQL RDBMS\n•  Level 2 - MySQL RDBMS on Linux",
       "Description": "Optionally, specify an allowlist of approved servers that belong to the MySQL InnoDB\nCluster.",

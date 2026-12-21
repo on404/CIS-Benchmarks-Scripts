@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS GitLab Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure any changes to code are tracked in a version control platform (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Manage all code projects in a version control platform.",
@@ -15,6 +17,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure any change to code can be traced back to its associated task (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use a task management system to trace any code back to its associated task.",
@@ -26,6 +29,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure any change to code receives approval of two strongly authenticated users (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that every code change is reviewed and approved by two authorized\ncontributors who are both strongly authenticated - using Multi-Factor Authentication\n(MFA), from the team relevant to the code change.",
@@ -39,6 +43,7 @@
     {
       "Number": "1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure previous approvals are dismissed when updates are introduced to a code change proposal (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that when a proposed code change is updated, previous approvals are declined,\nand new approvals are required.",
@@ -51,6 +56,7 @@
     {
       "Number": "1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure there are restrictions on who can dismiss code change reviews (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Only trusted users should be allowed to dismiss code change reviews.",
@@ -64,6 +70,7 @@
     {
       "Number": "1.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure code owners are set for extra sensitive code or configuration (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Code owners are trusted users that are responsible for reviewing and managing an\nimportant piece of code or configuration. An organization is advised to set code owners\nfor every extremely sensitive code or configuration.",
@@ -77,6 +84,7 @@
     {
       "Number": "1.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure code owner's review is required when a change affects owned code (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure trusted code owners are required to review and approve any code change\nproposal made to their respective owned areas in the code base.",
@@ -90,6 +98,7 @@
     {
       "Number": "1.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure inactive branches are periodically reviewed and removed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Keep track of code branches that are inactive for a lengthy period of time and\nperiodically remove them.",
@@ -103,6 +112,7 @@
     {
       "Number": "1.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all checks have passed before merging new code (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Before a code change request can be merged to the code base, all predefined checks\nmust successfully pass.",
@@ -116,6 +126,7 @@
     {
       "Number": "1.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure open Git branches are up to date before they can be merged into code base (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Organizations should make sure each suggested code change is in full sync with the\nexisting state of its origin code repository before allowing merging.",
@@ -129,6 +140,7 @@
     {
       "Number": "1.1.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure all open comments are resolved before allowing code change merging (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Organizations should enforce a \"no open comments\" policy before allowing code\nchange merging.",
@@ -142,6 +154,7 @@
     {
       "Number": "1.1.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure verification of signed commits for new changes before merging (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure every commit in a pull request is signed and verified before merging.",
@@ -154,6 +167,7 @@
     {
       "Number": "1.1.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure linear history is required (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Linear history is the name for Git history where all commits are listed in chronological\norder, one after another. Such history exists if a pull request is merged either by rebase\nmerge (re-order the commits history) or squash merge (squashes all commits to one).\nEnsure that linear history is required by requiring the use of rebase or squash merge\nwhen merging a pull request.",
@@ -166,6 +180,7 @@
     {
       "Number": "1.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure branch protection rules are enforced for administrators (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure administrators are subject to branch protection rules.",
@@ -179,6 +194,7 @@
     {
       "Number": "1.1.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure pushing or merging of new code is restricted to specific individuals or teams (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that only trusted users can push or merge new code to protected branches.",
@@ -191,6 +207,7 @@
     {
       "Number": "1.1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure force push code to branches is denied (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The \"Force Push\" option allows users with \"Push\" permissions to force their changes\ndirectly to the branch without a pull request, and thus should be disabled.",
@@ -203,6 +220,7 @@
     {
       "Number": "1.1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure branch deletions are denied (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that users with only push access are incapable of deleting a protected branch.",
@@ -215,6 +233,7 @@
     {
       "Number": "1.1.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure any merging of code is automatically scanned for risks (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that every pull request is required to be scanned for risks.",
@@ -226,6 +245,7 @@
     {
       "Number": "1.1.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure any changes to branch protection rules are audited (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that changes in the branch protection rules are audited.",
@@ -237,6 +257,7 @@
     {
       "Number": "1.1.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure branch protection is enforced on the default branch (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enforce branch protection on the default and main branch.",
@@ -248,6 +269,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all public repositories contain a SECURITY.md file (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A SECURITY.md file is a security policy file that offers instruction on reporting security\nvulnerabilities in a project. When someone creates an issue within a specific project, a\nlink to the SECURITY.md file will subsequently be shown.",
@@ -259,6 +281,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure repository creation is limited to specific members (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Limit the ability to create repositories to trusted users and teams.",
@@ -271,6 +294,7 @@
     {
       "Number": "1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure repository deletion is limited to specific users (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure only a limited number of trusted users can delete repositories.",
@@ -284,6 +308,7 @@
     {
       "Number": "1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure issue deletion is limited to specific users (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure only trusted and responsible users can delete issues.",
@@ -297,6 +322,7 @@
     {
       "Number": "1.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all copies (forks) of code are tracked and accounted for (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Track every fork of code and ensure it is accounted for.",
@@ -308,6 +334,7 @@
     {
       "Number": "1.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all code projects are tracked for changes in visibility status (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure every change in visibility of projects is tracked.",
@@ -319,6 +346,7 @@
     {
       "Number": "1.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure inactive repositories are reviewed and archived periodically (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Track inactive repositories and remove them periodically.",
@@ -331,6 +359,7 @@
     {
       "Number": "1.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure inactive users are reviewed and removed periodically (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Track inactive user accounts and periodically remove them.",
@@ -342,6 +371,7 @@
     {
       "Number": "1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure top-level group creation is limited to specific members (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Limit ability to create teams to trusted and specific users.",
@@ -354,6 +384,7 @@
     {
       "Number": "1.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minimum number of administrators are set for the organization (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure the organization has a minimum number of administrators.",
@@ -365,6 +396,7 @@
     {
       "Number": "1.3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Multi-Factor Authentication (MFA) is required for contributors of new code (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Require collaborators from outside the organization to use Multi-Factor Authentication\n(MFA) in addition to a standard user name and password when authenticating to the\nsource code management platform.",
@@ -377,6 +409,7 @@
     {
       "Number": "1.3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the organization is requiring members to use Multi- Factor Authentication (MFA) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Require members of the organization to use Multi-Factor Authentication (MFA) in\naddition to a standard user name and password when authenticating to the source code\nmanagement platform.",
@@ -389,6 +422,7 @@
     {
       "Number": "1.3.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure new members are required to be invited using company-approved email (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Existing members of an organization can invite new members to join, however new\nmembers must only be invited with their company-approved email.",
@@ -401,6 +435,7 @@
     {
       "Number": "1.3.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure two administrators are set for each repository (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure every repository has two users with administrative permissions.",
@@ -413,6 +448,7 @@
     {
       "Number": "1.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure strict base permissions are set for repositories (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Base permissions define the permission level automatically granted to all organization\nmembers. Define strict base access permissions for all of the repositories in the\norganization, including new ones.",
@@ -425,6 +461,7 @@
     {
       "Number": "1.3.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure an organization’s identity is confirmed with a “Verified” badge (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Confirm the domains an organization owns with a \"Verified\" badge.",
@@ -436,6 +473,7 @@
     {
       "Number": "1.3.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Source Code Management (SCM) email notifications are restricted to verified domains (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Restrict the Source Code Management (SCM) organization's email notifications to\napproved domains only.",
@@ -448,6 +486,7 @@
     {
       "Number": "1.3.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure an organization provides SSH certificates (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "As an organization, become an SSH Certificate Authority and provide SSH keys for\naccessing repositories.",
@@ -460,6 +499,7 @@
     {
       "Number": "1.3.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Git access is limited based on IP addresses (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Limit Git access based on IP addresses by having a allowlist of IP addresses from\nwhich connection is possible.",
@@ -472,6 +512,7 @@
     {
       "Number": "1.3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure anomalous code behavior is tracked (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Track code anomalies.",
@@ -482,6 +523,7 @@
     {
       "Number": "1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure administrator approval is required for every installed application (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure an administrator approval is required when installing applications.",
@@ -495,6 +537,7 @@
     {
       "Number": "1.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure stale applications are reviewed and inactive ones are removed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure stale (inactive) applications are reviewed and removed if no longer in use.",
@@ -505,6 +548,7 @@
     {
       "Number": "1.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the access granted to each installed application is limited to the least privilege needed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure installed application permissions are limited to the lowest privilege level\nrequired.",
@@ -515,6 +559,7 @@
     {
       "Number": "1.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only secured webhooks are used (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use only secured webhooks in the source code management platform.",
@@ -527,6 +572,7 @@
     {
       "Number": "1.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure scanners are in place to identify and prevent sensitive data in code (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Detect and prevent sensitive data in code, such as confidential ID numbers, passwords,\netc.",
@@ -538,6 +584,7 @@
     {
       "Number": "1.5.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure scanners are in place to secure Continuous Integration (CI) pipeline instructions (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Detect and prevent misconfigurations and insecure instructions in CI pipelines",
@@ -548,6 +595,7 @@
     {
       "Number": "1.5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure scanners are in place to secure Infrastructure as Code (IaC) instructions (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Detect and prevent misconfigurations or insecure instructions in Infrastructure as Code\n(IaC) files, such as Terraform files.",
@@ -558,6 +606,7 @@
     {
       "Number": "1.5.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure scanners are in place for code vulnerabilities (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Detect and prevent known open source vulnerabilities in the code.",
@@ -568,6 +617,7 @@
     {
       "Number": "1.5.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure scanners are in place for open-source vulnerabilities in used packages (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Detect, prevent and monitor known open-source vulnerabilities in packages that are\nbeing used.",
@@ -579,6 +629,7 @@
     {
       "Number": "1.5.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure scanners are in place for open-source license issues in used packages (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Detect open-source license problems in used dependencies and fix them.",
@@ -590,6 +641,7 @@
     {
       "Number": "1.5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure scanners are in place for web application runtime security weaknesses (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Dynamic Application Security Testing (DAST) runs automated penetration tests to find\nvulnerabilities in your web applications as they are running. DAST automates a hacker’s\napproach and simulates real-world attacks for critical threats such as cross-site scripting\n(XSS), SQL injection (SQLi), and cross-site request forgery (CSRF) to uncover\nvulnerabilities and misconfigurations that other security tools cannot detect.",
@@ -601,6 +653,7 @@
     {
       "Number": "1.5.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure scanners are in place for API runtime security weaknesses (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Dynamic Application Security Testing (DAST) runs automated penetration tests to find\nvulnerabilities in your APIs as they are running. DAST automates a hacker’s approach\nand simulates real-world attacks for critical threats such as cross-site scripting (XSS),\nSQL injection (SQLi), and cross-site request forgery (CSRF) to uncover vulnerabilities\nand misconfigurations that other security tools cannot detect.",
@@ -612,6 +665,7 @@
     {
       "Number": "2.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure each pipeline has a single responsibility (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure each pipeline has a single responsibility in the build process.",
@@ -623,6 +677,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all aspects of the pipeline infrastructure and configuration are immutable (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure the pipeline orchestrator and its configuration are immutable.",
@@ -633,6 +688,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the build environment is logged (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Keep build logs of the build environment detailing configuration and all activity within it.\nAlso, consider to store them in a centralized organizational log store.",
@@ -644,6 +700,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the creation of the build environment is automated (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Automate the creation of the build environment.",
@@ -655,6 +712,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to build environments is limited (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict access to the build environment (orchestrator, pipeline executor, their\nenvironment, etc.) to trusted and qualified users only.",
@@ -667,6 +725,7 @@
     {
       "Number": "2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure users must authenticate to access the build environment (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Require users to login in to access the build environment - where the orchestrator, the\npipeline executer, where the build workers are running, etc.",
@@ -679,6 +738,7 @@
     {
       "Number": "2.1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure build secrets are limited to the minimal necessary scope (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Build tools providers offer a secure way to store secrets that should be used during the\nbuild process. These secrets will often be credentials used to access other tools, for\nexample for pulling code or for uploading artifacts. Access to these secrets can be\ndefined on various scopes. To protect these critical assets it is important to choose the\nmost restrictive scope necessary.",
@@ -691,6 +751,7 @@
     {
       "Number": "2.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the build infrastructure is automatically scanned for vulnerabilities (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Scan the build infrastructure and its dependencies for vulnerabilities. It is recommended\nthat this be done automatically.",
@@ -702,6 +763,7 @@
     {
       "Number": "2.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default passwords are not used (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Do not use default passwords of build tools and components.",
@@ -712,6 +774,7 @@
     {
       "Number": "2.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure webhooks of the build environment are secured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use secured webhooks of the build environment.",
@@ -723,6 +786,7 @@
     {
       "Number": "2.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minimum number of administrators are set for the build environment (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure the build environment has a minimum number of administrators.",
@@ -733,6 +797,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure build workers are single-used (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use a clean instance of build worker for every pipeline run.",
@@ -745,6 +810,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure build worker environments and commands are passed and not pulled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A worker’s environment can be passed (for example, a pod in a Kubernetes cluster in\nwhich an environment variable is passed to it). It also can be pulled, like a virtual\nmachine that is installing a package. Ensure that the environment and commands are\npassed to the workers and not pulled from it.",
@@ -756,6 +822,7 @@
     {
       "Number": "2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the duties of each build worker are segregated (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Separate responsibilities in the build workflow, such as testing, compiling, pushing\nartifacts, etc., to different build workers so that each worker will have a single duty.",
@@ -767,6 +834,7 @@
     {
       "Number": "2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure build workers have minimal network connectivity (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that build workers have minimal network connectivity.",
@@ -779,6 +847,7 @@
     {
       "Number": "2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure run-time security is enforced for build workers (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Add traces to build workers' operating systems and installed applications so that in run\ntime, collected events can be analyzed to detect suspicious behavior patterns and\nmalware.",
@@ -789,6 +858,7 @@
     {
       "Number": "2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure build workers are automatically scanned for vulnerabilities (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Scan build workers for vulnerabilities. It is recommended that this be done\nautomatically.",
@@ -800,6 +870,7 @@
     {
       "Number": "2.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure build workers' deployment configuration is stored in a version control platform (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Store the deployment configuration of build workers in a version control platform, such\nas GitLab.",
@@ -812,6 +883,7 @@
     {
       "Number": "2.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure resource consumption of build workers is monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Monitor the resource consumption of build workers and set alerts for high consumption\nthat can lead to resource exhaustion.",
@@ -823,6 +895,7 @@
     {
       "Number": "2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all build steps are defined as code (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use pipeline as code for build pipelines and their defined steps.",
@@ -834,6 +907,7 @@
     {
       "Number": "2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure steps have clearly defined build stage input and output (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Define clear expected input and output for each build stage.",
@@ -845,6 +919,7 @@
     {
       "Number": "2.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure output is written to a separate, secured storage repository (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Write pipeline output artifacts to a secured storage repository.",
@@ -856,6 +931,7 @@
     {
       "Number": "2.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure changes to pipeline files are tracked and reviewed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Track and review changes to pipeline files.",
@@ -866,6 +942,7 @@
     {
       "Number": "2.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to build process triggering is minimized (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict access to pipeline triggers.",
@@ -877,6 +954,7 @@
     {
       "Number": "2.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure pipelines are automatically scanned for misconfigurations (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Scan the pipeline for misconfigurations. It is recommended that this be performed\nautomatically.",
@@ -887,6 +965,7 @@
     {
       "Number": "2.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure pipelines are automatically scanned for vulnerabilities (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Scan pipelines for vulnerabilities. It is recommended that this be implemented\nautomatically.",
@@ -897,6 +976,7 @@
     {
       "Number": "2.3.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure scanners are in place to identify and prevent sensitive data in pipeline files (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Detect and prevent sensitive data, such as confidential ID numbers, passwords, etc., in\npipelines.",
@@ -908,6 +988,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all artifacts on all releases are signed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Sign all artifacts in all releases with user or organization keys.",
@@ -918,6 +999,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all external dependencies used in the build process are locked (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "External dependencies may be public packages needed in the pipeline, or perhaps the\npublic image being used for the build worker. Lock these external dependencies in\nevery build pipeline.",
@@ -928,6 +1010,7 @@
     {
       "Number": "2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure dependencies are validated before being used (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Validate every dependency of the pipeline before use.",
@@ -939,6 +1022,7 @@
     {
       "Number": "2.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the build pipeline creates reproducible artifacts (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify that the build pipeline creates reproducible artifacts, meaning that an artifact of\nthe build pipeline is the same in every run when given the same input.",
@@ -950,6 +1034,7 @@
     {
       "Number": "2.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure pipeline steps produce a Software Bill of Materials (SBOM) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "SBOM (Software Bill of Materials) is a file that specifies each component of software or\na build process. Generate an SBOM after each run of a pipeline.",
@@ -961,6 +1046,7 @@
     {
       "Number": "2.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure pipeline steps sign the Software Bill of Materials (SBOM) produced (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "SBOM (Software Bill of Materials) is a file that specifies each component of software or\na build process. It should be generated after every pipeline run. After it is generated, it\nmust then be signed.",
@@ -971,6 +1057,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure third-party artifacts and open-source libraries are verified (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure third-party artifacts and open-source libraries in use are trusted and verified.",
@@ -981,6 +1068,7 @@
     {
       "Number": "3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Software Bill of Materials (SBOM) is required from all third-party suppliers (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A Software Bill Of Materials (SBOM) is a file that specifies each component of software\nor a build process. Require an SBOM from every third-party provider.",
@@ -991,6 +1079,7 @@
     {
       "Number": "3.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure signed metadata of the build process is required and verified (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Require and verify signed metadata of the build process for all dependencies in use.",
@@ -1001,6 +1090,7 @@
     {
       "Number": "3.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure dependencies are monitored between open-source components (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Monitor, or ask software suppliers to monitor, dependencies between open-source\ncomponents in use.",
@@ -1012,6 +1102,7 @@
     {
       "Number": "3.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure trusted package managers and repositories are defined and prioritized (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Prioritize trusted package registries over others when pulling a package.",
@@ -1022,6 +1113,7 @@
     {
       "Number": "3.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a signed Software Bill of Materials (SBOM) of the code is supplied (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A Software Bill of Materials (SBOM) is a file that specifies each component of software\nor a build process. When using a dependency, demand its SBOM and ensure it is\nsigned for validation purposes.",
@@ -1032,6 +1124,7 @@
     {
       "Number": "3.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure dependencies are pinned to a specific, verified version (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Pin dependencies to a specific version. Avoid using the \"latest\" tag or broad version.",
@@ -1042,6 +1135,7 @@
     {
       "Number": "3.1.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure all packages used are more than 60 days old (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Use packages that are more than 60 days old.",
@@ -1053,6 +1147,7 @@
     {
       "Number": "3.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an organization-wide dependency usage policy is enforced (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enforce a policy for dependency usage across the organization. For example, disallow\nthe use of packages less than 60 days old.",
@@ -1063,6 +1158,7 @@
     {
       "Number": "3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure packages are automatically scanned for known vulnerabilities (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Automatically scan every package for vulnerabilities.",
@@ -1074,6 +1170,7 @@
     {
       "Number": "3.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure packages are automatically scanned for license implications (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A software license is a document that provides legal conditions and guidelines for the\nuse and distribution of software, usually defined by the author. It is recommended to\nscan for any legal implications automatically.",
@@ -1085,6 +1182,7 @@
     {
       "Number": "3.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure packages are automatically scanned for ownership change (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Scan every package automatically for ownership change.",
@@ -1096,6 +1194,7 @@
     {
       "Number": "4.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure all artifacts are signed by the build pipeline itself (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configure the build pipeline to sign every artifact it produces and verify that each artifact\nhas the appropriate signature.",
@@ -1107,6 +1206,7 @@
     {
       "Number": "4.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure artifacts are encrypted before distribution (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Encrypt artifacts before they are distributed and ensure only trusted platforms have\ndecryption capabilities.",
@@ -1118,6 +1218,7 @@
     {
       "Number": "4.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure only authorized platforms have decryption capabilities of artifacts (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Grant decryption capabilities of artifacts only to trusted and authorized platforms.",
@@ -1128,6 +1229,7 @@
     {
       "Number": "4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the authority to certify artifacts is limited (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Software certification is used to verify the safety of certain software usage and to\nestablish trust between the supplier and the consumer. Any artifact can be certified.\nLimit the authority to certify different artifacts.",
@@ -1138,6 +1240,7 @@
     {
       "Number": "4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure number of permitted users who may upload new artifacts is minimized (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Minimize ability to upload artifacts to the lowest number of trusted users possible.",
@@ -1148,6 +1251,7 @@
     {
       "Number": "4.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure user access to the package registry utilizes Multi- Factor Authentication (MFA) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enforce Multi-Factor Authentication (MFA) for user access to the package registry.",
@@ -1158,6 +1262,7 @@
     {
       "Number": "4.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure user management of the package registry is not local (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Manage users and their access to the package registry with an external authentication\nserver and not with the package registry itself.",
@@ -1168,6 +1273,7 @@
     {
       "Number": "4.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure anonymous access to artifacts is revoked (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "For GitLab projects anonymous access is not available. Verify that all that require\naccess controls are Private or Internal.",
@@ -1180,6 +1286,7 @@
     {
       "Number": "4.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minimum number of administrators are set for the package registry (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure the package registry has a minimum number of administrators.",
@@ -1192,6 +1299,7 @@
     {
       "Number": "4.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all signed artifacts are validated upon uploading the package registry (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Validate artifact signatures before uploading to the package registry.",
@@ -1204,6 +1312,7 @@
     {
       "Number": "4.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all versions of an existing artifact have their signatures validated (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Validate the signature of all versions of an existing artifact.",
@@ -1215,6 +1324,7 @@
     {
       "Number": "4.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure changes in package registry configuration are audited (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Audit changes of the package registry configuration.",
@@ -1226,6 +1336,7 @@
     {
       "Number": "4.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure webhooks of the repository are secured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use secured webhooks to reduce the possibility of malicious payloads.",
@@ -1237,6 +1348,7 @@
     {
       "Number": "4.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure artifacts contain information about their origin (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "When delivering artifacts, ensure they have information about their origin. This may be\ndone by providing a Software Bill of Manufacture (SBOM) or some metadata files.",
@@ -1247,6 +1359,7 @@
     {
       "Number": "5.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure deployment configuration files are separated from source code (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Deployment configurations are often stored in a version control system. Separate\ndeployment configuration files from source code repositories.",
@@ -1257,6 +1370,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure changes in deployment configuration are audited (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Audit and track changes made in deployment configuration.",
@@ -1267,6 +1381,7 @@
     {
       "Number": "5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure scanners are in place to identify and prevent sensitive data in deployment configuration (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Detect and prevent sensitive data – such as confidential ID numbers, passwords, etc. –\nin deployment configurations.",
@@ -1277,6 +1392,7 @@
     {
       "Number": "5.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Limit access to deployment configurations (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict access to the deployment configuration to trusted and qualified users only.",
@@ -1288,6 +1404,7 @@
     {
       "Number": "5.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Scan Infrastructure as Code (IaC) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Detect and prevent misconfigurations or insecure instructions in Infrastructure as Code\n(IaC) files, such as Terraform files.",
@@ -1298,6 +1415,7 @@
     {
       "Number": "5.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure deployment configuration manifests are verified (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify the deployment configuration manifests.",
@@ -1308,6 +1426,7 @@
     {
       "Number": "5.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure deployment configuration manifests are pinned to a specific, verified version (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Deployment configuration is often stored in a version control system and is pulled from\nthere. Pin the configuration used to a specific, verified version or commit Secure Hash\nAlgorithm (SHA). Avoid referring configuration without its version tag specified.",
@@ -1319,6 +1438,7 @@
     {
       "Number": "5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure deployments are automated (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Automate deployments of production environment and application.",
@@ -1329,6 +1449,7 @@
     {
       "Number": "5.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the deployment environment is reproducible (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify that the deployment environment – the orchestrator and the production\nenvironment where the application is deployed – is reproducible. This means that the\nenvironment stays the same in each deployment if the configuration has not changed.",
@@ -1339,6 +1460,7 @@
     {
       "Number": "5.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to production environment is limited (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict access to the production environment to a few trusted and qualified users only.",
@@ -1350,6 +1472,7 @@
     {
       "Number": "5.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default passwords are not used (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Do not use default passwords of deployment tools and components.",

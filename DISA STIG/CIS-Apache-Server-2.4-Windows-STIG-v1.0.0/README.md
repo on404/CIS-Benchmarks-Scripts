@@ -6,8 +6,8 @@ Working files for the CIS Apache Server 2.4 Windows STIG Benchmark v1.0.0.
 
 | File | What it is |
 | --- | --- |
-| `CIS Apache Server 2.4 Windows STIG Benchmark V1.0.0 PDF.xlsx` | All 54 recommendations with their audit and remediation details |
-| `CIS Apache Server 2.4 Windows STIG Benchmark V1.0.0 PDF.json` | The same recommendations as JSON |
+| `CIS_Apache_Server_2.4_Windows_STIG_Benchmark_v1.0.0.xlsx` | All 54 recommendations with their audit and remediation details |
+| `CIS_Apache_Server_2.4_Windows_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Everpure FlashBlade Purity 4.5.x Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure administrative network access policies restrict management interfaces to a minimal set of trusted IPs (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Network access policies allow traffic to the system to be restricted based on the IP\naddress of the incoming client, and the product interface they are attempting to access.\nEverpure recommends the following:\nNo interfaces should be allowed to all clients (\"*\").\nThe system network access policy should be configured to only allow access\nfrom the minimal set of IPs used to administer the FlashBlade, and that only\npolicies used for administration be allowed.\nThe set of administrative interfaces that Everpure recommends to create allowlists for\nis:\n1. management-ssh, which controls SSH access\n2. management-rest-api, which controls REST API access\n3. management-web-ui, which controls web UI browser access\n4. SNMP, which controls which IPs can utilize the simple network management\nprotocol to access the array\n5. fleet-management, which controls which IPs are allowed to send remote\nexecution traffic within a fleet of arrays\nFor any interface not being used, it is recommended that all rules pertaining to that\ninterface be removed (e.g. if you do not use SNMP within your network, then enabling\nrules for it is not needed).",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a management SAML SSO configuration is created and enabled (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Purity can be integrated with an external identity provider (IDP) that supports SAML.\nThis allows for single-sign-on (SSO) functionality in the Everpure Web UI, with user\nprovisioning, authentication, and authorization being controlled by the IDP.\nEverpure recommends that you create and enable a management SAML configuration.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a management LDAP directory service is configured and enabled with at least one group mapped (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "If your environment does not support SAML, Purity can be integrated with an external\nidentity provider (IDP) that supports LDAP. This allows for password login functionality in\nthe Everpure Web UI and CLI, with user provisioning, password management, and\nauthorization being controlled by the IDP.\nIf a SAML configuration does not exist, Everpure recommends that you configure and\nenable the management LDAP directory service, with at least 1 group granted access to\nthe array.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only authorized local administrative accounts exist (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "If your environment does not possess any mechanisms for delegated account\nmanagement, or you have need for additional local accounts for use as service\naccounts or for handling administration during network outages, FlashBlade supports\ncreating additional local administrative accounts.\nIf no management SAML configuration can be enabled, and no management LDAP\ndirectory service can be enabled, then Everpure recommends that you create one or\nmore local administrators.",
@@ -57,6 +62,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure administrators and directory groups are granted least- privilege roles (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade provides utilities for role based access controls, with 4 built-in roles, which\ncan be assigned to administrators, directory service groups, or as the maximum role\ngrantable by OAuth API Clients.\nEverpure recommends that you make use of more than one role if you possess multiple\nusers administering the system.",
@@ -70,6 +76,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSH Certificate Authorities are configured, or SSH public keys where CAs are not viable (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade allows for SSH Certificate Authorities to be configured, allowing short-lived\nSSH certificates that are signed by a central authority to be issued to users for\nauthentication.\nIf SSH Certificate Authorities are not viable in your environment, then SSH public key\nbased authentication can be configured per-user.\nEverpure recommends that you configure SSH Certificate Authorities.",
@@ -83,6 +90,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure brute-force lockout is set to 3 attempts with a lockout duration of at least 1 hour (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports controls to prevent brute-force guessing of passwords. These\ncontrols cause a user to be locked out after a configurable number of consecutive failed\npassword attempts. The lockout lasts for a configurable duration of time.\nEverpure recommends the following:\nThe number of consecutive password failures before lockout should be 3.\nThe lockout duration should be no less than 1 hour.",
@@ -95,6 +103,7 @@
     {
       "Number": "1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the password policy enforces 8+ characters, 3+ character groups, and username and dictionary checks (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports a password policy for administrative user passwords. It allows\nrules to be configured governing complexity requirements, such as minimum length,\nnumber of required unique character groups (e.g. letters, numbers, symbols), and\nwhether a user's username may appear in their password.\nEverpure recommends the following:\nThe minimum password length should be 8 characters.\nThe minimum number of character groups should be 3.\nThe username check should be enabled.\nThe dictionary check should be enabled.",
@@ -108,6 +117,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OAuth API clients use least-privilege max roles and access-token TTLs of 60 minutes or less (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports configuring one or more identity providers for API Clients. These\nIDPs can then issue identity tokens to any user on the array that can be exchanged with\nthe array for API access using the OAuth2 standard.\nThe configuration also allows you to specify maximum permissions grantable to users\nwho receive id tokens from the IDP, as well as the TTL for access tokens issued to\nclients.\nEverpure recommends the following:\nConfigure all API Clients with appropriately limited permissions based on the use\ncase of the IDP.\nConfigure all API Clients with a TTL of 60 minutes or fewer.",
@@ -121,6 +131,7 @@
     {
       "Number": "1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure static REST API tokens are used only when necessary and configured to expire periodically (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports administrators creating static API tokens for REST API access.\nThis should only be utilized in cases where OAuth usage is not feasible.\nREST API tokens can be configured to expire.\nEverpure recommends the following:\nIf REST API tokens are to be configured, they should be configured to expire\nperiodically.\nREST API tokens should only be created if no API Clients for OAuth can be\ncreated and enabled for REST access.\nIf REST API tokens are to be configured, it is highly recommended that\nadministrative network access policies (1.1) be configured to restrict which IP\naddresses may access the REST API.",
@@ -134,6 +145,7 @@
     {
       "Number": "1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure administrative audit logs are forwarded to remote syslog or monitored via the REST API (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade creates administrative audit records for all administrative operations that\ncause a change to the system configuration or state.\nEverpure recommends that these logs be monitored via REST API, or sent to\nconfigured remote syslog servers in order to detect suspicious or unexpected activity\nand respond accordingly.",
@@ -147,6 +159,7 @@
     {
       "Number": "1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure administrative session logs are forwarded to remote syslog or monitored via the REST API (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade creates administrative session records for all administrative logins and\nlogouts, whether successful or unsuccessful.\nEverpure recommends the following:\nThese logs should be monitored via REST API, or sent to configured remote\nsyslog servers in order to detect suspicious or unexpected activity and respond\naccordingly.\nThese logs should be monitored in order to detect use of weak authentication\nmechanisms.",
@@ -160,6 +173,7 @@
     {
       "Number": "1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure system alerts are actively monitored via syslog, email, or SNMP (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade creates alerts for a variety of system conditions that may be cause for\nconcern. Not all of these are security related, but a number of them are either directly\nsecurity related or can have an impact on security.\nEverpure recommends that these alerts should be monitored via REST API, or sent via\nconfigured remote syslog servers, via email using the configured SMTP relay, or via\nremote SNMP managers in order to detect alerts of concern and respond accordingly.",
@@ -173,6 +187,7 @@
     {
       "Number": "1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure at least one alert watcher is configured to receive alerts of all severities (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade allows configuration of one or more alert watchers, which are email\naddresses that will receive emails for new system alerts. The minimum severity of alerts\nthat will be sent to each watcher is also configurable.\nEverpure recommends that you configure at least 1 alert watcher that receives alerts of\nall severities.",
@@ -186,6 +201,7 @@
     {
       "Number": "1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure at least one management syslog server is configured (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade allows creation of management syslog servers. These servers receive\nmessages for administrative audit logs, administrative session logs, and alerts.\nEverpure recommends that you configure at least 1 management syslog server.\nGuidance on strong configuration for syslog servers is provided in the 2.6 Syslog with\nTLS recommendation.",
@@ -199,6 +215,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure system certificates use strong keys, are CA-signed, and are rotated regularly (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade allows certificates on the system to be centrally managed. This includes\nboth \"array\"-type certificates, which the FlashBlade storage array can use to represent\nitself to clients, and \"external\"-type certificates which can be the public certificates of\ncertificate authorities that sign the certificates of other environmental resources or the\npublic certificates of self-signed environmental resources.\nEverpure recommends the following:\nAll RSA certificates in use should have at least 2048-bit keys.\nAll ECDSA certificates in use should have at least 256-bit keys.\nOnly \"external\"-type certificates should be used as roots of trust for other\nenvironmental resources.\nAll \"array\"-type certificates should be signed by a certificate authority.\nAll \"array\"-type certificates should have a lifetime of at most 90 days.",
@@ -212,6 +229,7 @@
     {
       "Number": "2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure TLS policies enforce TLS 1.3 (or modern PFS ciphers for TLS 1.2) (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "FlashBlade TLS Policies allow you to manage the appliance certificate, TLS versions,\nand TLS ciphers presented by FlashBlade to clients in any TLS negotiations that may\noccur between a client and FlashBlade. They can be managed at the array level, or per-\nIP.\nEverpure recommends the following:\nOnly use TLS1.3 if your environment permits it.\nIf your environment must enable TLS1.2, only enable modern ciphers with perfect\nforward secrecy. At the time of writing, a safe, modern set of ciphers for TLS1.2\nand TLS1.3 includes the following: ECDHE+AESGCM, ECDHE+CHACHA20,\nTLS_AES_256_GCM_SHA384, TLS_CHACHA20_POLY1305_SHA256,\nTLS_AES_128_GCM_SHA256.\nIf any weak ciphers or weaker TLS versions must be enabled, enable them only\non the minimal set of network IPs accessed by clients that need them.",
@@ -224,6 +242,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SAML SSO uses HTTPS with encrypted assertions and signed requests (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "SAML may be used for delegated authentication across various protocols on\nFlashBlade. The array URL, IDP metadata URL, and IDP URL are all required to use\nhttps if specified.\nIDP Metadata URL usage is optional; if one is not used, then you may instead manually\nconfigure the IDP URL, verification certificate, and IDP entity ID.\nEverpure recommends the following:\nEnable encrypted assertions from the IDP (if your IDP supports them), and\nconfigure a decryption certificate.\nIf the SAML binding being configured is \"http-redirect\", then enable signed\nrequests from the array (if your IDP supports them), and configure a signing\ncredential.",
@@ -237,6 +256,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Active Directory accounts enable only AES256 Kerberos encryption (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports native integration with Active Directory domains in order to enable\nLDAP lookups for authorization, and Kerberos authentication.\nFlashBlade does this by creating a computer account in the domain to represent itself\nand generate kerberos keys. A unique AD account may be created for each server on\nthe array that needs one.\nEverpure recommends that you only enable AES256 kerberos for all AD accounts. This\nis the default.",
@@ -250,6 +270,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure LDAP directory services use LDAPS with a configured CA root of trust (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports LDAP directory services for administrative login and authorization,\nas well as for NFS authorization.\nEverpure recommends the following:\nUtilize LDAPS in order to establish secure LDAP connections.\nSpecify one or more certificate authorities as roots of trust for each LDAP\ndirectory service.",
@@ -263,6 +284,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure syslog servers use TLS with a configured CA root of trust (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports configuring remote syslog servers to receive a variety of different\nmessages, including administrative and data audit records, session records, and alerts.\nEverpure recommends the following:\nAll syslog servers should be communicated to use TLS to protect traffic from\ninspection and tampering.\nConfigure one or more certificate authorities as roots of trust for syslog servers.",
@@ -276,6 +298,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SMTP relay host is configured with STARTTLS encryption (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports configuring a relayhost for the simple mail transfer protocol\n(SMTP) for the purpose of ensuring email delivery for alert emails.\nEverpure recommends the following:\nConfigure an SMTP relayhost.\nConfigure the starttls encryption mode for SMTP.",
@@ -289,6 +312,7 @@
     {
       "Number": "2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure SNMP, if enabled, uses SNMPv3 with SHA authentication and AES privacy (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "FlashBlade supports configuring the simple network management protocol (SNMP). An\nSNMP agent can be configured on the array, allowing external clients to query the array\nusing SNMP for information such as performance metrics and array details.\nSNMP managers can also be configured to receive alerts.\nEverpure recommends that you do not utilize SNMP unless your environment requires\nit. If enabled, Everpure recommends the following:\nUtilize SNMPv3, not SNMPv2c.\nConfigure an authentication passphrase, with SHA as the authentication protocol.\nThe authentication passphrase should be 8 characters or longer, and sufficiently\ncomplex.\nConfigure a privacy passphrase, with AES as the privacy protocol. The privacy\npassphrase should be 8 characters or longer, and sufficiently complex.\nConfigure the administrative network access policy to restrict the IPs from which\nSNMP traffic will be accepted.",
@@ -301,6 +325,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure at least 3 NTP servers are configured (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The network time protocol (NTP) allows time to be synchronized between devices on a\nnetwork.\nEverpure recommends that you configure at least 3 NTP servers.",
@@ -313,6 +338,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure product diagnostic tests for environmental integrations are run periodically (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "For many environmental integrations mentioned in this section, there exists FlashBlade\nfunctionality to detect that your configuration is still working.\nEverpure recommends that you periodically run the product's diagnostics tests for the\nfollowing configurations:\n1. SAML\n2. LDAP\n3. Active Directory\n4. Syslog\n5. SMTP Email delivery to alert watchers\n6. SNMP delivery to SNMP managers",
@@ -325,6 +351,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NFS export policies restrict client access and enforce secure authentication (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "NFS Export Policies are used to control access to any given file system export over any\nversion of the NFS protocol. They can set properties such as permitted authentication\nmechanisms, allowance of root access from clients, and read-only vs. read-write based\non client network identity.\nThey may utilize hostnames, IP addresses, subnet ranges, or wildcards as client\nidentities. Any client that does not match any rule in an NFS export policy will be denied\naccess to the exports to which the policy is attached.\nEverpure recommends the following:\nDo not use wildcard (*) clients in any NFS export policy rules.\nDo not permit sys authentication in any NFS export policy rules.\nEnable root squash for all clients in all NFS export policy rules.\nRestrict client ports to secure ports for all clients in all NFS export policy rules.\nAppropriately constrain allowed IPs based on clients expected to need access to\nthe exports for any given policy.\nEnable only krb5p authentication for clients where privacy is a concern. krb5i is\nrecommended to be enabled for clients where data integrity is important but data\nprivacy is not.",
@@ -338,6 +365,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SMB client policies require encryption and restrict client access (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "SMB Client Policies are used to control access to any given file system export over any\nversion of the SMB protocol. They can set properties such as SMB encryption\nrequirements, and read-only vs. read-write based on client network identity.\nThey may utilize hostnames, IP addresses, subnet ranges, or wildcards as client\nidentities. Any client that does not match any rule in an SMB client policy will be denied\naccess to the exports to which the policy is attached.\nEverpure recommends the following:\nDo not use wildcard (*) clients in any SMB client policy rules.\nRequire SMB encryption in all SMB client policy rules.\nAppropriately constrain allowed IPs based on clients expected to need access to\nthe exports for any given policy.",
@@ -351,6 +379,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SMB share ACLs grant least privilege and avoid broad \"everyone\" access (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "SMB Share ACLs can be used to set the maximum permissions that any given SMB\nprincipal (users or groups) may be granted on a given export. Even if an individual file or\nfolder DACL would grant a principal some permission, if it is denied to them via Share\nACL policies then they will be denied that permission.\nA permission does not need to be explicitly denied to a principal; if no rule within a\nShare ACL policy allows a permission to a principal then it will be implicitly denied to\nthem.\nEverpure recommends the following:\nOnly grant permissions to principals in a Share ACL policy if they need access to\nthe exports to which the policy is attached.\nDo not explicitly allow \"full control\" to the SMB well-known group \"everyone\".\nWithin a multi-domain environment, share ACL policies should use explicit\n\"@domain\" suffixes for all principals.",
@@ -364,6 +393,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure native Active Directory integration is used for NFS and SMB identity and authentication (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports native integration with Active Directory domains in order to enable\nLDAP lookups for authorization, and Kerberos authentication, for both NFS and SMB\nfile access.\nFlashBlade does this by creating a computer account in the domain to represent itself\nand generate kerberos keys. A unique AD account may be created for each server on\nthe array that needs one.\nEverpure recommends that you configure FlashBlade's native Active Directory\nintegration in all environments where Active Directory provides identity, authentication,\nand authorization for NFS and SMB clients.",
@@ -377,6 +407,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Kerberos keys use modern encryption types (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports directly uploading kerberos keys for use in kerberos\nauthentication. Each key identifies a service principal based on the protocols it can\nauthenticate, the FQDN over which a client must connect to be authenticated by that\nkey, and the encryption type of the key.\nEverpure recommends the following:\nIf utilizing NFS in a non-Active Directory environment, enable Kerberos for NFS\nby uploading the appropriate kerberos keys to FlashBlade.\nAll Kerberos keys should use modern AES256 and Camellia256 encryption\ntypes.",
@@ -390,6 +421,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure S3 object store access policies enforce least privilege (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports the S3 protocol to access object data, and supports creating object\nstore access policies to manage the permissions granted to S3 users and roles.\nFlashBlade also contains some built-in policies that may be used for simple needs in\nsimple environments such as testing labs.\nWhile S3 access policies support explicit \"deny\" rules, they are not necessary in order\nto deny permissions in many cases. Any permission that a user or role is not explicitly\n\"allowed\" to do via a policy will be denied to them.\nEverpure recommends the following:\nNo users or roles in production systems should be assigned the pure:policy/full-\naccess policy.\nS3 prefixes and resources should be utilized in object store access policies to\nappropriately constrain users and roles to data that they are intended to access.\nIP address controls should be utilized in object store access policies in order to\nensure users can only access data from trusted network addresses.",
@@ -403,6 +435,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure S3 buckets are not public and public access is blocked at the account level (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports configuring bucket policies to make buckets public. This allows\nunauthenticated read access to buckets.\nEverpure recommends the following:\nDo not make any buckets public on production systems.\nConfigure object store accounts to block new public buckets and block new\npublic policies at the account level.",
@@ -416,6 +449,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure S3 delegated authentication with SAML uses constrained, short-lived roles (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports configuring SAML providers for S3 in order to enable\nauthentication using FlashBlade's Security Token Service (STS).\nAn object store role may be created, with a trust policy and a set of access policies. A\ntrust policy defines which SAML providers may be used to assume the role, allowing\nexchange of SAML Assertions issued by the SAML provider for short-lived S3\ncredentials. Access policies define the level of S3 access once the role is assumed.\nThis allows single sign-on credentials to be utilized for short-lived S3 access, without\nthe need to manage long-lived credentials locally on FlashBlade.\nEverpure recommends the following:\nConfigure STS if SAML exists within your environment. If both SAML and OIDC\nexist, use at least one of the two.\nThe maximum session duration for a role should be no longer than 6 hours.\nConfigure at least one security condition in the trust policy to constrain which\nusers may gain access to a role using SAML SSO.",
@@ -429,6 +463,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure S3 delegated authentication with OIDC uses constrained, short-lived roles (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports configuring OIDC providers for S3 in order to enable authentication\nusing FlashBlade's S3 Security Token Service (STS).\nAn object store role may be created, with a trust policy and a set of access policies. A\ntrust policy defines which OIDC providers may be used to assume the role, allowing\nexchange of OIDC Assertions issued by the OIDC provider for short-lived S3\ncredentials. Access policies define the level of S3 access once the role is assumed.\nThis allows single sign-on credentials to be utilized for short-lived S3 access, without\nthe need to manage long-lived user accounts and credentials locally on FlashBlade.\nEverpure recommends the following:\nConfigure STS if OIDC exists within your environment. If both SAML and OIDC\nexist, use at least one of the two.\nThe maximum session duration for a role should be no longer than 6 hours.\nConfigure at least one security condition in the trust policy to constrain which\nusers may gain access to a role using OIDC SSO.",
@@ -442,6 +477,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure servers are used to logically isolate file export access (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade allows one or more servers to be created in order to create logically isolated\nunits of networking.\nA given server may be configured with its own DNS configuration, as well as its own\nLDAP directory service configuration, and Active Directory account, for governing the\nidentity, authentication, and authorization of clients accessing file systems exported over\nthat server.\nAny given file system may be exported to one or more different servers, with different\npolicies for each server. This can be used to:\n1. Prevent exposing the existence of a file system over networks from which it\nshould not be accessed.\n2. Ensure that a specific DNS and authentication domain are used for identity and\naccess controls to a file system export on specific networks.\n3. Ensure that only appropriate domains can authenticate to access a given file\nsystem.\n4. Restrict the network segments that may be used to access an export that may\nneed less secure settings.\nEverpure recommends the following:\nUtilize servers to tightly control file export access where appropriate.\nCreate different export policies for any servers with different DNS configurations,\nin order to avoid accidental collision on hostname-based rules.\nIsolate any exports that require weak export security settings or weak Active\nDirectory authentication settings to their own server(s) in order to reduce risk of\ncompromise.",
@@ -455,6 +491,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure hard-limit space quotas are enforced on file systems, buckets, and object store accounts (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports configuring space quotas in order to enforce space consumption\nlimits on file systems, buckets, and object store accounts. These allow you to limit the\ntotal amount of space any file system, bucket, or object store account can consume.\nQuotas can be configured to use a soft limit, meaning they only alert when space\nexceeds the limit, or enforce a hard limit, meaning that new writes/PUTs to the file\nsystem, bucket, or account will be blocked when it is detected that the limit has been\nexceeded.\nEverpure recommends the following:\nConfigure a provisioned size that enforces a hard limit on every file system.\nConfigure a quota limit that enforces a hard limit on every object store account.\nConfigure a quota limit that enforces a hard limit on every bucket.\nConfigure a default bucket limit for every object store account.\nConfigure default bucket limits to be hard limits for every object store account.",
@@ -468,6 +505,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure space consumption and performance are monitored for anomalies (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade offers capabilities for monitoring space consumption, data reduction, and\nperformance across a variety of axes.\nFor performance, these include, but are not limited to:\n1. Array-wide\n2. By file system\n3. By NFS client\n4. By S3 client\n5. By user on a file system\n6. By file system on a file system\n7. By bucket\nFor space, these include, but are not limited to:\n1. Array-wide\n2. By file system\n3. By object store account\n4. By bucket\nEverpure recommends the following:\nMonitor the space consumption at various levels over time for anomalies such as\nrapid reduction in space utilization or data reduction.\nMonitor performance at various levels over time for anomalies such as spikes in\nreads or writes by a specific client or user.",
@@ -481,6 +519,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SMB audit policies with a syslog log target are attached to production file systems (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports creation of one or more audit policies for enabling audit of\noperations over the SMB data protocol. These audit policies may be used to send audit\nrecords to remote syslog servers for monitoring.\nEverpure recommends the following:\nConfigure at least 1 syslog server as a log target in an audit policy for SMB.\nAttach at least 1 audit policy to each file system that stores production data and\nenables the SMB protocol for access.\nInstruct administrative users for each file system SMB export to configure\nappropriate SACLs for ensuring proper auditing.\nGuidance on strong configuration for syslog servers is provided in the 2.6 Syslog with\nTLS recommendation.",
@@ -494,6 +533,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure File SafeMode is enabled with an eradication delay of at least 8 days and a protective snapshot policy (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "FlashBlade offers a set of features that are known as \"SafeMode\". For file, when\nSafeMode is enabled, snapshots will be automatically taken of all file systems at a\nconfigured interval. That interval cannot be changed without involvement by Everpure\nSupport.\nManual eradication of all file systems and snapshots will also be disabled, and can only\nbe made possible with the involvement of Everpure Support.\nEverpure recommends the following if you have any file systems or snapshots on the\nsystem:\nWork with Everpure Support to enable file SafeMode.\nWork with Everpure Support to set the file eradication delay to no fewer than 8\ndays.\nWork with Everpure Support to configure the file SafeMode snapshot policy to\ntake at least 1 snapshot per day, and retain them for at least 2 weeks.",
@@ -507,6 +547,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an enabled snapshot policy taking at least one daily snapshot is attached to every file system and file replica link (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade supports creating snapshot policies for automatically creating, managing,\nand deleting immutable snapshots of FlashBlade file systems. These policies can be\nadditionally used to replicate file snapshots.\nEverpure recommends the following if you have any file systems on the system:\nAttach and enable at least one snapshot policy to each file system.\nAttach and enable at least one snapshot policy to each file replica link.\nConfigure snapshot policies to create or replicate at least 1 snapshot per day.\nConfigure snapshot policies to retain each snapshot for at least 7 days.",
@@ -519,6 +560,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure object versioning is enabled on all buckets (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade allows for versioning to be enabled on S3 buckets. Versioning within S3\nprotocol allows for previous versions of an object to be saved with a unique version id\nwhen new data is written to the object key.\nThese old versions are immutable and cannot be changed. This allows prior versions to\nbe backed up or restored at a later date.\nIf you have any object store accounts on the system, Everpure recommends that you\nenable object versioning on all buckets.",
@@ -532,6 +574,7 @@
     {
       "Number": "4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Object Lock and WORM protections are configured on buckets containing production data (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "FlashBlade supports S3 Object Lock. Object Locks can be used to protect objects from\noverwrite, replacement, and/or deletion, depending on whether or not versioning is\nenabled.\nWhen object lock is in use, buckets can also be configured such that they cannot be\neradicated while any locked objects are still protected - providing WORM (write once\nread many) style protections, with assurance that data marked for protection by clients\nmay not be deleted by compromised administrators.\nEverpure recommends the following if you have any object store accounts on the\nsystem:\nEnable object lock on all buckets.\nSet the default retention to at least 7 days.\nSet the default retention mode to \"compliance\".\nSet the eradication mode on buckets containing production data to \"retention-\nbased\".\nSet the retention lock on buckets containing production data to \"ratcheted\".",
@@ -545,6 +588,7 @@
     {
       "Number": "4.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Object SafeMode is enabled for buckets not protected by Object Lock (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "FlashBlade offers a set of features that are known as \"SafeMode\". For object store,\nwhen SafeMode is enabled, manual eradication of buckets can be disabled, object\nreplacement/deletion operations can be blocked, and those can only be made possible\nwith the involvement of Everpure Support.\nObject SafeMode can be configured array-wide, meaning all buckets will be protected\nfrom manual eradication, or per-bucket, meaning that you must take action to protect\nindividual buckets.\nEverpure recommends the following if you have any object store accounts on the\nsystem and you are not utilizing Object Locks to protect data:\nWork with Everpure Support to enable object SafeMode for any buckets that do\nnot enable object lock.\nEnsure all buckets with production data have a retention lock of \"ratcheted\".\nWork with Everpure Support to set the object store eradication delay to no fewer\nthan 8 days.",
@@ -558,6 +602,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure at least one encrypted array connection with replica links is configured (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade allows for connections to be created between any 2 FlashBlades for the\npurpose of replicating file and object data asynchronously. This allows for backups of\ndata to be copied to other arrays, enabling disaster recovery.\nEverpure recommends the following:\nEstablish at least one array connection.\nAll array connections should be encrypted.\nAll peer arrays should be on at least the same minor version, if not the same\npatch version.\nAll file systems should have at least one file replica link for backing up data.\nAll buckets should have at least one bucket replica link for backing up data.",
@@ -571,6 +616,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an S3 replication target is configured when no array connection is available (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "FlashBlade allows for connections to be created between a FlashBlade and a generic\nS3 backup target, such as Amazon AWS for the purpose of replicating object data\nasynchronously. This allows for backups of data to be copied to a 3rd party S3 target,\nenabling disaster recovery.\nThis can be an alternative if only object store is in use on FlashBlade, and there is no\nsecondary FlashBlade available.\nIf only FlashBlade's object store is in use, and no array connection can be created,\nEverpure recommends that you configure at least one S3 replication target.",
@@ -584,6 +630,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the health of array connections and S3 targets is continuously monitored (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Whether utilizing array connections or S3 targets, FlashBlade periodically monitors\nthem for health issues that impact your ability to backup data.\nEverpure recommends that you monitor the health of your array connections and S3\ntargets, in order to detect unhealthy statuses.",

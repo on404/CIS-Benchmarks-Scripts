@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS AWS Database Services Benchmark v2.1.1",
   "document_version": "2.1.1",
   "recommendations": [
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Use of Security Groups (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Security groups act as a firewall for associated Amazon RDS DB instances, controlling\nboth inbound and outbound traffic.",
@@ -19,6 +21,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data at Rest is Encrypted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon Aurora allows you to encrypt your databases using keys you manage through\nAWS Key Management Service (KMS).",
@@ -33,6 +36,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data in Transit Encryption is Enforced (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Use TLS (Transport Layer Security) to secure data in transit. Aurora supports TLS-\nencrypted connections between your application and your DB instance, and this\nconfiguration can be enforced so non-TLS connections are prohibited.",
@@ -46,6 +50,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IAM Roles and Policies are Created (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "AWS Identity and Access Management (IAM) helps manage access to AWS resources.\nWhile you cannot directly associate IAM roles with Amazon Aurora instances, you can\nuse IAM roles and policies to define which AWS IAM users and groups have\nmanagement permissions for Amazon RDS resources and what actions they can\nperform. Here is a guide:",
@@ -59,6 +64,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database Audit Logging is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon Aurora provides advanced auditing capabilities through AWS CloudTrail and\nAmazon RDS Database Activity Streams. Here is a step-by-step guide on how to\nenable and use these features:",
@@ -72,6 +78,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Passwords are Regularly Rotated (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Regularly rotating your Aurora passwords is critical to access management, contributing\nto maintaining system security. The database password can be rotated in Amazon\nAurora, but the access keys refer to the rotation of AWS IAM User access keys.",
@@ -85,6 +92,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Least Privilege Access (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Use the principle of least privilege when granting access to your Amazon Aurora\nresources. This principle of least privilege (POLP) is a computer security concept where\nusers are given the minimum access levels necessary to complete their job functions.\nIn Amazon Aurora, this can be implemented at various levels, including AWS IAM for\nmanaging AWS resources and within the database for managing database users and\nroles.\nHere is a step-by-step guide for each:",
@@ -98,6 +106,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Automatic Backups and Retention Policies are configured (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Backups help protect your data from accidental loss or database failure. With Amazon\nAurora, you can turn on automatic backups and specify a retention period. The backups\ninclude a daily snapshot of the entire DB instance and transaction logs.",
@@ -111,6 +120,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database is not Publicly accessible (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "AuroraDB databases must not be publicly accessible. This means the database's\nnetwork configuration should prevent assignment of public IP addresses or exposure to\nthe public internet, ensuring that connections are only permitted from trusted internal\nnetworks.",
@@ -124,6 +134,7 @@
     {
       "Number": "2.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Database has IAM Auth is Enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "AuroraDB clusters should be configured to leverage AWS IAM authentication for\ndatabase connections. This ensures that users authenticate using temporary IAM-based\ntokens rather than static long-lived passwords.",
@@ -137,6 +148,7 @@
     {
       "Number": "2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database has delete protection enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that delete protection is enabled on database instances to prevent accidental or\nunauthorized deletion. This setting safeguards critical databases by requiring explicit\ndisabling of delete protection before deletion, reducing the risk of data loss through\nhuman error or malicious activity.",
@@ -150,6 +162,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Choose the Appropriate Database Engine (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon RDS supports several database engines, including MySQL, PostgreSQL,\nMariaDB, Oracle, SQL Server, and Db2. Select the engine and engine version for each\nDB instance based on documented workload requirements, application compatibility,\nlicensing, and vendor support status, and ensure that only approved, currently\nsupported engine versions are in use.",
@@ -162,6 +175,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Create The Appropriate Deployment Configuration (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This control is important and helps businesses to choose from two deployment options,\neither single or multi-AZ deployment. Depending on the business factor and their\nsecurity needs the organization is then encouraged to make a decision that would\nbenefit them.",
@@ -175,6 +189,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Create a Virtual Private Cloud (VPC) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Setting up a Virtual Private Cloud (VPC) protects the private network that has been\nestablished from any external networks from interfering. It allows internal networks to\ncommunicate with one another with the network that has been established.",
@@ -188,6 +203,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Configure Security Groups (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Configuring security groups benefits the user because it helps manage networks within\nthe database and gives only certain permission for traffic that leaves and enters the\ndatabase.",
@@ -201,6 +217,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Encryption at Rest (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This helps ensure that the data is kept secure and protected when at rest. The user\nmust choose from two key options which then determine when the data is encrypted at\nrest.",
@@ -214,6 +231,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Encryption in Transit (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon Relational Database uses SSL/TLS to encrypt data during transit. To secure\nyour data in transit the individual should identify their client application and what is\nsupported by SSL/TLS to configure it correctly.",
@@ -227,6 +245,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Implement Access Control and Authentication (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Users should select whether they like to enable authentication. If they want to\nauthenticate a password would be required, which would only allow the authorized\nperson to access the database. Defining access control allows specific workers in a\nbusiness access to the database.",
@@ -240,6 +259,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Regularly Patch Systems (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon RDS applies operating system and database engine updates during a\nmaintenance window. Enable automatic minor version upgrades, define a maintenance\nwindow for each DB instance, and apply pending maintenance actions and major\nversion upgrades in a timely manner so that instances do not run software with known\nvulnerabilities.",
@@ -253,6 +273,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Monitoring and Logging is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon RDS integrates with Amazon CloudWatch, Enhanced Monitoring, CloudWatch\nLogs, and RDS event notifications. Enable monitoring and publish database logs for\neach DB instance, and configure alarms and event subscriptions so that performance\nproblems, failures, and suspicious activity are detected and can be investigated.",
@@ -266,6 +287,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Enable Backup and Recovery (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The individual logs into their AWS account and chooses their Amazon relational\ndatabase that they want to backup. To have the database being backed up\nautomatically the individual is encouraged to enable backup. This ensures that the file is\nbeing saved automatically and can prevent it from accidental loss. This ensures that the\nindividual can restore their files quickly in the event of a data loss.",
@@ -279,6 +301,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Regularly Review Security Configuration (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This helps by reviewing the database factors from database engine, review instance\ndetails, security networks, encryption settings, audit logging, and authentication. By\nupdating or removing a few things from these lists it helps tighten security and ensures\nthat the users do not have excessive permissions.",
@@ -292,6 +315,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database is not Publicly accessible (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "RDS databases must not be publicly accessible. This means the database's network\nconfiguration should prevent assignment of public IP addresses or exposure to the\npublic internet, ensuring that connections are only permitted from trusted internal\nnetworks.",
@@ -305,6 +329,7 @@
     {
       "Number": "3.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Database has IAM Auth is Enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "RDS clusters should be configured to leverage AWS IAM authentication for database\nconnections. This ensures that users authenticate using temporary IAM-based tokens\nrather than static long-lived passwords.",
@@ -318,6 +343,7 @@
     {
       "Number": "3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database has delete protection enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that delete protection is enabled on database instances to prevent accidental or\nunauthorized deletion. This setting safeguards critical databases by requiring explicit\ndisabling of delete protection before deletion, reducing the risk of data loss through\nhuman error or malicious activity.",
@@ -331,6 +357,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AWS Identity and Access Management (IAM) is in use (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "AWS Identity and Access Management (IAM) lets you securely control your users'\naccess to AWS services and resources. To manage access control for Amazon\nDynamoDB, you can create IAM policies that control access to tables and data.",
@@ -344,6 +371,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Fine-Grained Access Control is implemented (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Fine-Grained Access Control (FGAC) on Amazon DynamoDB allows you to control\naccess to data at the row level. Using IAM policies, you can restrict access based on\nthe content within the request. Here is how you can implement FGAC:",
@@ -357,6 +385,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DynamoDB Encryption at Rest (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Encryption at rest in Amazon DynamoDB enhances the security of your data by\nencrypting it using AWS Key Management Service (AWS KMS) keys. Here is how to\nenable encryption at rest while creating a DynamoDB table.",
@@ -370,6 +399,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DynamoDB Encryption in Transit (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Use the SSL/TLS protocol to encrypt data in transit between your applications and\nDynamoDB. Amazon DynamoDB encrypts data in transit by default using Transport\nLayer Security (TLS) encryption. Here is a step-by-step guide on how to ensure\nencryption in transit for your DynamoDB:",
@@ -383,6 +413,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure VPC Endpoints are configured (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Using VPC endpoints with Amazon DynamoDB allows you to securely access\nDynamoDB resources within your Amazon Virtual Private Cloud (VPC). This keeps your\ntraffic off the public internet.",
@@ -397,6 +428,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DynamoDB Streams and AWS Lambda for Automated Compliance Checking is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enabling DynamoDB Streams and integrating AWS Lambda allows you to automate\ncompliance checking and perform actions based on changes made to your DynamoDB\ndata.",
@@ -410,6 +442,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Monitor and Audit Activity is enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Regular monitoring and auditing of activity in Amazon DynamoDB help ensure your\ndatabase's security, performance, and compliance.",
@@ -423,6 +456,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database has delete protection enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that delete protection is enabled on database instances to prevent accidental or\nunauthorized deletion. This setting safeguards critical databases by requiring explicit\ndisabling of delete protection before deletion, reducing the risk of data loss through\nhuman error or malicious activity.",
@@ -436,6 +470,7 @@
     {
       "Number": "4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database has Backup enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure your DynamoDB tables have backups enabled to protect against accidental data\nloss or corruption. This can be achieved in two ways: by enabling Point-in-Time\nRecovery (PITR), which provides continuous backups for up to 35 days, and by\nconfiguring on-demand backups that can be automated using the AWS Backup service.",
@@ -449,6 +484,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Secure Access to ElastiCache (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Securing access to Amazon ElastiCache involves implementing appropriate\nauthentication and authorization mechanisms.",
@@ -462,6 +498,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Network Security is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Implementing network security for Amazon ElastiCache involves configuring your Virtual\nPrivate Cloud (VPC), security groups, and network access controls to control access to\nyour ElastiCache clusters.",
@@ -475,6 +512,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Encryption at Rest and in Transit is configured (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enabling encryption at rest and in transit for Amazon ElastiCache helps protect your\ndata when it is stored and transmitted.",
@@ -488,6 +526,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Automatic Updates and Patching are Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enabling automatic updates and patching for Amazon ElastiCache ensures that your\nElastiCache clusters run the latest software versions with important security fixes and\nenhancements.",
@@ -501,6 +540,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Virtual Private Cloud (VPC) is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Implementing VPC security best practices for Amazon ElastiCache involves configuring\nyour Virtual Private Cloud (VPC) and associated resources to enhance the security of\nyour ElastiCache clusters.",
@@ -514,6 +554,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Monitoring and Logging is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Implementing monitoring and logging for Amazon ElastiCache allows you to gain\nvisibility into the performance, health, and behavior of your ElastiCache clusters.",
@@ -527,6 +568,7 @@
     {
       "Number": "5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Security Configurations are Reviewed Regularly (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Regularly updating and reviewing the security configuration of your Amazon\nElastiCache clusters helps ensure that your clusters are protected against potential\nvulnerabilities and aligned with your security requirements.",
@@ -540,6 +582,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Authentication and Access Control is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon ElastiCache controls data access for Valkey and Redis OSS with users and\nuser groups (role-based access control). Each user has an access string that defines\nthe commands and keys it may use, and can authenticate with IAM or a password.\nEnsure that every replication group has a user group attached, that the built-in default\nuser is disabled or restricted, and that each user is granted only the access it needs.",
@@ -553,6 +596,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Audit Logging is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "To manage your enterprise caching solution, it is important that you know how your\nclusters are performing and the resources they are consuming. It's also important that\nyou know the events that are being generated and the costs of your deployment.\nAmazon CloudWatch provides metrics for monitoring your cache performance. In\naddition, cost allocation tags help you monitor and manage costs.",
@@ -566,6 +610,7 @@
     {
       "Number": "5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Security Configurations are Reviewed Regularly (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Regularly updating and reviewing the security configuration of your Amazon Keyspaces\nenvironment helps ensure that your database is protected against potential\nvulnerabilities and aligned with your security requirements.",
@@ -579,6 +624,7 @@
     {
       "Number": "5.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure ElastiCache has Cluster Mode Enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Cluster Mode Enabled for ElastiCache distributes data across multiple shards, enabling\nhorizontal scaling, higher availability, and isolating potential failures or resource\nexhaustion to a subset of the data set, rather than the entire cluster.",
@@ -592,6 +638,7 @@
     {
       "Number": "5.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure ElastiCache is deployed across multiple Availability Zones (AZs) (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Deploying Amazon ElastiCache across multiple Availability Zones means configuring\nthe cache cluster nodes (primary and replicas) to be distributed in different AZs within\nthe same AWS region. This multi-AZ deployment improves fault tolerance and\navailability by mitigating risks associated with failure or degradation in a single\nAvailability Zone. If the primary node or an AZ becomes unavailable, ElastiCache can\nautomatically fail over to a replica in a different AZ, minimizing downtime and data\nunavailability.",
@@ -605,6 +652,7 @@
     {
       "Number": "5.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ElastiCache has automatic backups enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that Amazon ElastiCache clusters that store critical or stateful data have\nautomatic backups enabled with a non-zero retention period. This setting configures\nElastiCache to take daily snapshots of caches and retain them for a defined number of\ndays, allowing restoration of data in case of corruption, accidental deletion, or\ninfrastructure failure.",
@@ -618,6 +666,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Network Security is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon MemoryDB clusters run inside a Virtual Private Cloud (VPC). Place clusters in\nprivate subnets and use security groups and network access control lists (ACLs) to\nallow connections only from the applications and administrators that require access.",
@@ -631,6 +680,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data at Rest and in Transit is Encrypted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon MemoryDB encrypts data at rest using AWS Key Management Service (KMS)\nkeys and supports Transport Layer Security (TLS) for data in transit. Ensure that TLS is\nenabled on every cluster and that the KMS key used for encryption at rest meets\norganizational requirements.",
@@ -644,6 +694,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Authentication and Access Control is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon MemoryDB controls data access with users and Access Control Lists (ACLs),\nand controls management operations with AWS Identity and Access Management\n(IAM). Ensure that each cluster uses an ACL containing only authenticated, least-\nprivilege users instead of the built-in open-access ACL.",
@@ -657,6 +708,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Audit Logging is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enabling audit logging on Amazon MemoryDB allows you to capture and store logs of\nactivities performed on your clusters.",
@@ -669,6 +721,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Security Configurations are Reviewed Regularly (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This helps by removing or updating any IAM roles, security networks, encryption\nsettings, audit logging, and authentication. By updating or removing a few things from\nthese lists it helps tighten security and ensures that the users do not have excessive\npermissions.",
@@ -682,6 +735,7 @@
     {
       "Number": "6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Monitoring and Alerting is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Implementing monitoring and alerting on Amazon MemoryDB allows you to proactively\ndetect and respond to any performance issues, security events, or operational\nanomalies.",
@@ -695,6 +749,7 @@
     {
       "Number": "6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MemoryDB has automatic backups enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that Amazon MemoryDB clusters that store critical or stateful data have\nautomatic backups enabled with a non-zero retention period. This setting configures\nMemoryDB to take snapshots of database and retain them for a defined number of\ndays, allowing restoration of data in case of corruption, accidental deletion, or\ninfrastructure failure.",
@@ -708,6 +763,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Network Architecture Planning (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Plan the network architecture to isolate your DocumentDB instances within a secure\nVirtual Private Cloud (VPC). Configure appropriate security groups and network access\ncontrol lists (ACLs) to control inbound and outbound traffic to your DocumentDB\ninstances.",
@@ -721,6 +777,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure VPC Security is Configured (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Creating a VPC, configuring subnets, and creating security groups help isolate your\nDocumentDB instances within your virtual network and control inbound and outbound\ntraffic.",
@@ -734,6 +791,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Encryption at Rest is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon DocumentDB can encrypt cluster storage, automated backups, snapshots, and\nreplicas at rest using AWS Key Management Service (KMS) keys. Ensure that storage\nencryption is enabled on every DocumentDB cluster.",
@@ -747,6 +805,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Encryption in Transit is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon DocumentDB supports Transport Layer Security (TLS) to encrypt connections\nbetween applications and the cluster. Ensure that the tls parameter is enabled in the\ncluster parameter group so that unencrypted connections are refused.",
@@ -760,6 +819,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Implement Access Control and Authentication (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Configure authentication mechanisms for your DocumentDB instances, such as using\nAWS Identity and Access Management (IAM) users or database users. Define\nappropriate user roles and permissions to control access to the DocumentDB instances\nand databases.",
@@ -773,6 +833,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Audit Logging is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable audit logging to capture database activities, including login attempts, queries,\nand modifications. Send the logs to Amazon CloudWatch or a centralized log\nmanagement system for analysis and monitoring.",
@@ -786,6 +847,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Regular Updates and Patches (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Stay informed about the latest security updates and patches released by Amazon for\nDocumentDB. Regularly apply updates and patches to your DocumentDB instances to\nprotect against known vulnerabilities.",
@@ -799,6 +861,7 @@
     {
       "Number": "7.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Implement Monitoring and Alerting (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This helps by alerting the system if any unusual event has occurred or if a particular\nthreshold has been achieved because the user is able to set a desired interval or the\ncluster. This then allows system administrators to swiftly correct the situation and avoid\nsubsequent complications if something unusual is happening.",
@@ -812,6 +875,7 @@
     {
       "Number": "7.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Implement Backup and Disaster Recovery (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Set up automated backups for your DocumentDB instances to ensure data durability\nand recoverability. Consider implementing a disaster recovery plan that includes data\nreplication across different availability zones or regions.",
@@ -825,6 +889,7 @@
     {
       "Number": "7.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Configure Backup Window (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon DocumentDB takes automated backups during a daily preferred backup\nwindow. Define a backup window for each cluster that falls in a period of low activity and\ndoes not overlap the maintenance window.",
@@ -838,6 +903,7 @@
     {
       "Number": "7.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Conduct Security Assessments (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically perform security assessments, including vulnerability assessments and\npenetration testing, to identify and address any security weaknesses. Review your\nsecurity configuration against best practices and industry standards.",
@@ -851,6 +917,7 @@
     {
       "Number": "7.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DocumentDB has delete protection enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that delete protection is enabled on database instances to prevent accidental or\nunauthorized deletion. This setting safeguards critical databases by requiring explicit\ndisabling of delete protection before deletion, reducing the risk of data loss through\nhuman error or malicious activity.",
@@ -864,6 +931,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Keyspace Security is Configured (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "To access Amazon Keyspaces, the user would be required to log in with their AWS\ncredentials. Once logged in the user can access the AWS resources and can explore\nthe resources that Amazon Keyspaces offers. Amazon Keyspaces offers a lot of\nsecurity that can mitigate a potential attack.",
@@ -877,6 +945,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Network Security is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "In order to access Amazon Keyspaces the user is required to set specific networking\nparameters and security measurements without these extra steps they will not be able\nto access it. Users are required to create or select a virtual private cloud (VPC) and\ndefine their inbound and outbound rules accordingly.",
@@ -890,6 +959,7 @@
     {
       "Number": "8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data at Rest and in Transit is Encrypted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Once a user is logged in to their AWS account and has access to their Amazon\nKeyspaces they are encouraged to choose from the following two options to encrypt\ntheir data. Depending on which key they select for encryption at rest would store the\ndata according to their preference. For encryption in transit the user is also encouraged\nto choose from two options depending on if the data needs to be encrypted during\ntransit.",
@@ -903,6 +973,7 @@
     {
       "Number": "8.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Amazon Keyspaces tables have Point-in-Time Recovery (PITR) enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that Amazon Keyspaces tables have Point-in-Time Recovery (PITR) enabled.\nWhen PITR is enabled, Amazon Keyspaces automatically creates continuous backups\nof table data, allowing tables to be restored to any point in time within the last 35 days.\nThis protection is applied at the table level and provides defense against accidental\nwrites, deletions, and other data loss scenarios.",
@@ -916,6 +987,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Network Security is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This helps ensure that all the necessary security measurements are taken to prevent a\ncyber-attack. Such as utilizing VPC, creating certain inbound and outbound rules, and\nACLs.",
@@ -929,6 +1001,7 @@
     {
       "Number": "9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data at Rest is Encrypted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This helps ensure that the data is kept secure and protected when at rest. The user\nmust choose from two key options which then determine when the data is encrypted at\nrest.",
@@ -942,6 +1015,7 @@
     {
       "Number": "9.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data in Transit is Encrypted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enabling encryption in transit helps that the data is protected when it is moving from one\nlocation to another.",
@@ -955,6 +1029,7 @@
     {
       "Number": "9.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Authentication and Access Control is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This helps ensure that there are specific IAM roles and policies that are given the\nnecessary information within a Neptune DB cluster to operate as needed.",
@@ -968,6 +1043,7 @@
     {
       "Number": "9.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Audit Logging is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This control is important because it helps ensure activity within the cluster and identifies\nwho has last modified the document and who has access to it, in case of breaches. It\nalso ensures compliance with regulation requirements.",
@@ -981,6 +1057,7 @@
     {
       "Number": "9.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Security Configurations are Reviewed Regularly (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This helps by removing or updating any IAM roles, security networks, encryption\nsettings, audit logging, and authentication. By updating or removing a few things from\nthese lists it helps tighten security and ensures that the users do not have excessive\npermissions.",
@@ -994,6 +1071,7 @@
     {
       "Number": "9.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Monitoring and Alerting is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon Neptune publishes metrics to Amazon CloudWatch and emits events for\nfailures, failovers, and configuration changes. Configure CloudWatch alarms and event\nsubscriptions for each Neptune cluster so that performance issues, security events, and\noperational anomalies are detected and acted on.",
@@ -1007,6 +1085,7 @@
     {
       "Number": "9.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Neptune Database is not Publicly accessible (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Neptune databases must not be publicly accessible. This means the database's network\nconfiguration should prevent assignment of public IP addresses or exposure to the\npublic internet, ensuring that connections are only permitted from trusted internal\nnetworks.",
@@ -1020,6 +1099,7 @@
     {
       "Number": "9.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Neptune Database has automatic backups enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that Amazon Neptune DB clusters have automated backups enabled with a non-\nzero backup retention period (for example, 7 to 35 days). Neptune automatically creates\ncontinuous, incremental backups of cluster data and retains them for the configured\nretention period, allowing point-in-time recovery to any second within the backup\nwindow.",
@@ -1033,6 +1113,7 @@
     {
       "Number": "9.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database has delete protection enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that delete protection is enabled on database instances to prevent accidental or\nunauthorized deletion. This setting safeguards critical databases by requiring explicit\ndisabling of delete protection before deletion, reducing the risk of data loss through\nhuman error or malicious activity.",
@@ -1046,6 +1127,7 @@
     {
       "Number": "9.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Neptune DB instances are deployed across multiple Availability Zones (AZs) (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Deploying Amazon Neptune across multiple Availability Zones means configuring the\ndatabase cluster nodes (primary and replicas) to be distributed in different AZs within\nthe same AWS region. This multi-AZ deployment improves fault tolerance and\navailability by mitigating risks associated with failure or degradation in a single\nAvailability Zone. If the primary node or an AZ becomes unavailable, Neptune can\nautomatically fail over to a replica in a different AZ, minimizing downtime and data\nunavailability.",
@@ -1059,6 +1141,7 @@
     {
       "Number": "10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data Ingestion is Secure (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Data is written to Amazon Timestream through its ingestion API by applications,\ndevices, and AWS services. Ensure that every data producer authenticates with least-\nprivilege IAM credentials, sends data over encrypted connections, and, where possible,\nreaches Timestream through a VPC endpoint.",
@@ -1072,6 +1155,7 @@
     {
       "Number": "10.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data at Rest is Encrypted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable encryption at rest for Amazon Timestream to protect your data while it is stored.\nUtilize AWS Key Management Service (KMS) to manage and control the encryption\nkeys used for data encryption. Configure Timestream to encrypt your data using AWS-\nmanaged keys or customer-managed keys.",
@@ -1085,6 +1169,7 @@
     {
       "Number": "10.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Encryption in Transit is Configured (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Configure your applications or tools to use secure communication protocols when\ninteracting with Amazon Timestream. Utilize endpoints to establish private and secure\nconnections to Timestream.",
@@ -1098,6 +1183,7 @@
     {
       "Number": "10.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access Control and Authentication is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Utilize AWS Identity and Access Management (IAM) to control access to your Amazon\nTimestream resources. Define IAM policies that grant or deny permissions for specific\nTimestream actions and resources.",
@@ -1111,6 +1197,7 @@
     {
       "Number": "10.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Fine-Grained Access Control is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Leverage Timestream's fine-grained access control capabilities to control table or row\nlevel access. Define access policies that limit access to specific tables, columns, or\nrows based on user roles or conditions. Implement data filtering and row-level security\nto restrict access to sensitive information.",
@@ -1124,6 +1211,7 @@
     {
       "Number": "10.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Audit Logging is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable AWS CloudTrail to capture and log API calls and activities related to Amazon\nTimestream. Configure CloudTrail to store the logs in a secure location and regularly\nreview the logs for any unauthorized or suspicious activities.",
@@ -1137,6 +1225,7 @@
     {
       "Number": "10.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Regular Updates and Patches are Installed (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Stay updated with the latest security patches and updates provided by AWS for Amazon\nTimestream. Follow AWS security best practices and recommendations to ensure your\nTimestream implementation remains secure.",
@@ -1150,6 +1239,7 @@
     {
       "Number": "10.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Monitoring and Alerting is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Utilize Amazon CloudWatch to monitor key metrics, events, and logs related to Amazon\nTimestream. Set up appropriate alarms and notifications to detect security incidents or\nabnormal behavior proactively.",
@@ -1163,6 +1253,7 @@
     {
       "Number": "10.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Review and Update the Security Configuration (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Conduct regular security reviews and assessments of your Amazon Timestream\nimplementation. Evaluate access permissions, encryption settings, and security controls\nto ensure they align with your organization's security requirements.",
@@ -1176,6 +1267,7 @@
     {
       "Number": "10.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database has automated Backups enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that Amazon Timestream tables have automated backups enabled through\nAWS Backup with a defined backup schedule and retention policy. AWS Backup\nprovides scheduled, automated backup functionality for Timestream tables, creating\nregular point-in-time snapshots that are retained according to a configurable lifecycle\npolicy.",
@@ -1189,6 +1281,7 @@
     {
       "Number": "11.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Implement Identity and Access Management (IAM) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This control is important because by having IAM roles implemented in the database it\nonly allows certain people who are authenticated into the database to modify the\ndatabase and would not give access to unauthorized personnel. This ensures that the\ndata is being protected from any threat actor.",
@@ -1202,6 +1295,7 @@
     {
       "Number": "11.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Network Access is Secure (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "By applying certain network access such as Virtual Private Cloud (VPC) it protects the\nprivate network that has been established from any external networks from interfering. It\nallows internal networks to communicate with one another with the network that has\nbeen established. The Access Control List (ACLs) allows only specific individuals to\naccess the resources. Also, by monitoring and logging the activity within the database it\nhelps the individual know what is being logged within the activity and determine what\nnext step they should take to address it.",
@@ -1215,6 +1309,7 @@
     {
       "Number": "11.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data at Rest is Encrypted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This helps ensure that the data is kept secure and protected when at rest. The user\nmust choose from two key options which then determine when the data is encrypted at\nrest.",
@@ -1228,6 +1323,7 @@
     {
       "Number": "11.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data in Transit is Encrypted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Use Transport Layer Security (TLS) to encrypt communications between clients and\nyour QLDB instance. QLDB provides TLS support by default, allowing secure\ncommunication over the network. Configure your client applications to use TLS when\nconnecting to QLDB.",
@@ -1241,6 +1337,7 @@
     {
       "Number": "11.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Implement Access Control and Authentication (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Utilize QLDB's built-in authentication and access control mechanisms. Define IAM\npolicies to control which users or roles can perform specific actions on QLDB resources.\nLeverage IAM roles for cross-service access, securely integrating QLDB with other\nAWS services.",
@@ -1254,6 +1351,7 @@
     {
       "Number": "11.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Monitoring and Logging is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable QLDB's built-in logging to capture important system events and database\nactivity. Monitor the logs for any suspicious activities or errors. Leverage Amazon\nCloudWatch to collect and analyze logs, set up alarms, and receive notifications for\npotential security incidents.",
@@ -1267,6 +1365,7 @@
     {
       "Number": "11.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to Enable Backup and Recovery (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Having the data backed up ensures that all the crucial information is stored securely it\ndefends against any human errors and system errors that resulted in data loss. An\norganization that has a disaster recovery plan is prepared for any disruption that would\nimpact business operations.",

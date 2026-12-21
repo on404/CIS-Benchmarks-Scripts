@@ -6,8 +6,8 @@ Working files for the CIS Microsoft Office 2016 Benchmark v1.1.0 (archived).
 
 | File | What it is |
 | --- | --- |
-| `CIS Microsoft Office 2016 Benchmark v1.1.0_ARCHIVE.xlsx` | All 53 recommendations with their audit and remediation details |
-| `CIS Microsoft Office 2016 Benchmark v1.1.0_ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_Microsoft_Office_2016_Benchmark_v1.1.0_ARCHIVE.xlsx` | All 53 recommendations with their audit and remediation details |
+| `CIS_Microsoft_Office_2016_Benchmark_v1.1.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

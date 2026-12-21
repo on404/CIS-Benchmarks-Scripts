@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Google ChromeOS Benchmark v1.2.1",
   "document_version": "1.2.1",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure more than one Super Admin account exists (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Having more than one Super Admin account is needed primarily so that a single point of\nfailure can be avoided. Also, for larger organizations, having multiple Super Admins can\nbe useful for workload balancing purposes.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no more than 4 Super Admin accounts exist (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Having more than one Super Admin account is needed primarily so that a single point of\nfailure can be avoided, but having too many should be avoided.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Super Admin accounts are used only for Super Admin activities (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Super Admin accounts have access to all features in the Google Admin console and\nAdmin API and can manage every aspect of your organization's account. Super Admins\nalso have full access to all users' calendars and event details.\nIt is recommended to give each super administrator two accounts: one for their Super\nAdmin account, and a second account for daily activities. Users should only sign in to a\nSuper Admin account to perform Super Admin tasks, such as setting up 2-Step\nVerification (2SV), managing billing and user licenses, or helping another admin recover\ntheir account. Super administrators should use a separate, non-admin account for day-\nto-day activities.\nSuper Admins should sign in as needed to do specific tasks and then sign out. Leaving\nSuper Admin accounts signed in can increase exposure to phishing attacks.",
@@ -44,6 +48,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review Devices Periodically (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "All ChromeOS devices that are managed by your organization are listed in the Devices\nsection of Google Workspace. It is a best practice to periodically audit the list for any\nunknown devices as well as remove any devices that are no longer in service.\nIf any unknown devices are found, they should be investigated.",
@@ -56,6 +61,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Any Unused Enrollment Tokens Are Revoked (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "An organization should not have any unused enrollment tokens.",
@@ -68,6 +74,7 @@
     {
       "Number": "2.3.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Maximum user session length' Is Configured (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This control sets the length of time that a session can run before the user is logged out\nand the session is terminated. The user is shown in the system tray how much time is\nremaining before they will be automatically logged out.\nThe values are between 1 minute to 1440 minutes. If no value is set, then the system\nobserves an unlimited session time.\nWhile 60 minutes is a good operating baseline for the session, depending on your\norganization this may vary. For example, in K-12 a 24 hour (1440 minutes) session\nmight be the best setting. Use the best setting for your organization's needs.",
@@ -81,6 +88,7 @@
     {
       "Number": "2.3.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Custom terms of service' Is Configured (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "An access warning informs the user that the system is reserved for authorized use only,\nand that the use of the system may be monitored.",
@@ -94,6 +102,7 @@
     {
       "Number": "2.3.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Task Manager' Is Set to 'Block users from ending processes with the Chrome task manager' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Task Manager in ChromeOS allows the user to kill any current processes running.",
@@ -107,6 +116,7 @@
     {
       "Number": "2.3.1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Site isolation' is set to 'Require Site Isolation for all websites, as well as any origins below' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls if every website will load into its own process.\nDisabled (0): Doesn't turn off site isolation, but it lets users opt out.\nThe recommended state for this setting is: Enabled (1)",
@@ -120,6 +130,7 @@
     {
       "Number": "2.3.1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Origin-keyed process isolation' Is 'Isolate origins in separate processes' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "To further enhance security, Chrome is moving to a more granular process isolation\nmodel called Origin Isolation. Previously, Chrome used Site Isolation, which grouped\ndifferent origins from the same site (for example, a.example.com and b.example.com)\ninto a single renderer process. With Origin Isolation, each individual origin (for example,\na.example.com is isolated from b.example.com) will be isolated in its own renderer\nprocess. This change strengthens Chrome's security architecture by better aligning\nprocess boundaries with the web's fundamental origin-based security model, offering\ngreater protection against potential vulnerabilities within sites. While each individual\nprocess will be smaller, this increase in process granularity may lead to higher overall\nmemory and CPU usage. To balance security and performance, Origin Isolation will be\nenabled by default only on devices with at least 4GB of RAM.",
@@ -133,6 +144,7 @@
     {
       "Number": "2.3.1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Password manager' is Explicitly Configured (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome has a built-in password manager to store passwords for users. Chrome\nwill use local authentication to allow users to gain access to these passwords.\nThe recommended state for this setting is: Explicitly set to Enabled (1) or Disabled\n(0) based on the organization's needs.\nNOTE: If you choose to Enable this setting, please review Disable\nsynchronization of data with Google and ensure this setting is configured to\nmeet organizational requirements.",
@@ -146,6 +158,7 @@
     {
       "Number": "2.3.1.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Web Authentication requests on sites with broken TLS certificates' Is Set to 'Do not allow WebAuthn API requests on sites with broken TLS certificates' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the WebAuthn API and its interaction with sites that have a\nbroken TLS certificate. It can be configured to either:\nDisabled (0): Do not allow WebAuthn API requests on sites with\nbroken TLS certificates.\nEnabled (1): Allow WebAuthn API requests on sites with broken\nTLS certificates.\nIf the value for AllowWebAuthnWithBrokenTlsCerts is not changed from the\ndefault, it will behave as it is disabled.xempt.",
@@ -159,6 +172,7 @@
     {
       "Number": "2.3.1.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Online revocation checks' is set to 'Do not perform online OCSP/CRL checks' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome can reactivate soft-fail, online revocation checks, although they may\nprovide some benefit in most cases.\nIf this setting is disabled, unsecure online OCSP/CRL checks are no longer performed.\nThe recommended state for this setting is: Disabled (0)",
@@ -172,6 +186,7 @@
     {
       "Number": "2.3.1.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Insecure hashes in TLS handshakes' Is Set to 'Do not allow insecure hashes in TLS handshakes' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the ability for Google Chrome to allow legacy or insecure hashes\nduring the TLS handshake. It can be configured to either:\nDisabled (0): Do Not Allow Insecure Hashes in TLS Handshakes\nEnabled (1): Allow Insecure Hashes in TLS Handshakes\nIf the value for InsecureHashesInTLSHandshakesEnabled is not changed from the\ndefault, it will behave as if it is enabled.",
@@ -185,6 +200,7 @@
     {
       "Number": "2.3.1.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Post-quantum TLS' Is Set to 'Allow post- quantum key agreement in TLS connections' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This configures whether Google Chrome will offer a post-quantum key agreement\nalgorithm in TLS, using the ML-KEM NIST standard, and will protect user traffic from\nquantum computers when communicating with compatible servers. Enabling a post-\nquantum key agreement is backwards compatible, so there will be no issue with existing\nTLS servers.",
@@ -197,6 +213,7 @@
     {
       "Number": "2.3.1.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Lock screen PIN' Is Set to 'Do not allow users to set a weak PIN' and a minimum PIN length of 6 or greater (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Lock screen PIN is a secure and convenient alternative for day-to-day use. Its\nsecurity relies on the underlying hardware and software design of ChromeOS to protect\nagainst brute-force attacks and ensure that it cannot be used to compromise the user's\nbroader Google Account.",
@@ -210,6 +227,7 @@
     {
       "Number": "2.3.1.4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PIN auto-submit' Is Set to 'Disable PIN auto-submit on the lock and login screen' (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The PIN auto-submit setting is a convenience feature that unlocks the device as\nsoon as the correct PIN is typed, without needing to press Enter.",
@@ -223,6 +241,7 @@
     {
       "Number": "2.3.1.4.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Incognito mode' is set to 'Disallow incognito mode' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Specifies whether the user may open pages in Incognito mode in Google Chrome. The\npossible values are:\nIncognito mode available (0 - Same as Disabled))\nIncognito mode disabled (1)\nIncognito mode forced (2)\nThe recommended state for this setting is: Enabled: Incognito mode disabled\n(1)",
@@ -236,6 +255,7 @@
     {
       "Number": "2.3.1.4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Browser history' is set to 'Always save browser history' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome is configured to save the browser history.\nThe recommended state for this setting is: Always save browser history\nNOTE: This setting will preserve browsing history that could contain a user's personal\nbrowsing history. Please make sure that this setting is in compliance with organizational\npolicies.",
@@ -249,6 +269,7 @@
     {
       "Number": "2.3.1.4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Clear browser history' Is Set to 'Do not allow clearing history in settings menu' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome can delete the browser and download history using the clear browsing\ndata menu.\nThe recommended state for this setting is: Disabled (0)\nNOTE: Even when this setting is disabled, the browsing and download history aren't\nguaranteed to be retained. Users can edit or delete the history database files directly,\nand the browser itself may remove (based on expiration period) or archive any or all\nhistory items at any time.",
@@ -262,6 +283,7 @@
     {
       "Number": "2.3.1.4.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Online revocation checks' is set to 'Perform online OCSP/CRL checks' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Google Chrome performs revocation checking for server certificates that successfully\nvalidate and are signed by locally-installed CA certificates. If Google Chrome is unable\nto obtain revocation status information, such certificates will be treated as revoked\n('hard-fail').\nDisabled: Google Chrome uses existing online revocation-checking settings.\nThe recommended state for this setting is: Enabled (1)",
@@ -275,6 +297,7 @@
     {
       "Number": "2.3.1.4.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Geolocation' is set to 'Do not allow sites to detect users' geolocation' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome supports tracking a user's physical location using GPS, data about\nnearby Wi-Fi access points or cellular signal sites/towers (even if you’re not using\nthem), and your computer’s IP.\nDisabled (0, same as 3)\nAllow sites to track the users' physical location (1)\nDo not allow any site to track the users' physical location\n(2)\nAsk whenever a site wants to track the users' physical\nlocation (3)\nThe recommended state for this setting is: Enabled with a value Do not allow any\nsite to track the users' physical location (2)",
@@ -288,6 +311,7 @@
     {
       "Number": "2.3.1.4.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Google online login frequency' Is Set to '1' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "During login, Google ChromeOS can authenticate against an online server or by using\nan offline cached password. This configuration sets the frequency of forced online sign-\nins on the login screen for users signing into their ChromeOS device without SAML\nsingle sign-on (SSO).",
@@ -300,6 +324,7 @@
     {
       "Number": "2.3.1.4.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Google online unlock frequency' is set to '1' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This configuration sets the frequency of forced online sign-ins on the lock screen for\nusers unlocking their ChromeOS device without SAML single sign-on (SSO).",
@@ -313,6 +338,7 @@
     {
       "Number": "2.3.1.4.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SAML single sign-on login frequency is set to 'Every day' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy is for organizations that are using SAML single sign-on (SSO). This\nconfiguration sets the frequency of forced online sign-ins on the login screen for users\nsigning into their ChromeOS device with SAML single sign-on (SSO).",
@@ -326,6 +352,7 @@
     {
       "Number": "2.3.1.4.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SAML single sign-on unlock frequency is set to '1' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This configuration sets the frequency of forced online sign-ins on the lock screen for\nusers unlocking their ChromeOS device with SAML single sign-on (SSO).",
@@ -339,6 +366,7 @@
     {
       "Number": "2.3.1.4.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allowed certificate transparency URLs' is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome can specify URLs/hostnames for which Certificate Transparency will\nnot be enforced. If this setting is disabled, no URLs are excluded from Certificate\nTransparency requirements.\nThe recommended state for this setting is: Disabled (0)",
@@ -352,6 +380,7 @@
     {
       "Number": "2.3.1.4.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Certificate transparency CA allowlist' is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome can exclude certificates by their subjectPublicKeyInfo hashes from\nenforcing Certificate Transparency requirements. If this setting is disabled, no\ncertificates are excluded from Certificate Transparency requirements.\nThe recommended state for this setting is: Disabled (0)",
@@ -365,6 +394,7 @@
     {
       "Number": "2.3.1.4.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'User management of installed CA certificates' Is Set to 'Disallow users from managing certificates' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy allows a user to import or remove CA certificates in Certificate Manager.\nThe settings for User management of installed CA certificates are:\nAllow users to manage all certificates — This is the default. Users can edit trust\nsettings for all CA certificates, remove user-imported certificates, and import\ncertificates.\nAllow users to manage user certificates — Users can manage only user-imported\ncertificates, but they can’t change trust settings for built-in certificates.\nDisallow users from managing certificates — Users can view CA certificates, but\nthey can’t manage them.",
@@ -377,6 +407,7 @@
     {
       "Number": "2.3.1.4.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'User management of installed client certificates' Is Set to 'Disallow users from managing certificates' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy allows a user to import or remove certificates in Certificate Manager.\nThe settings for User management of installed certificates are:\nAllow users to manage all certificates — This is the default. Users can edit trust\nsettings for all certificates, remove user-imported certificates, and import\ncertificates.\nAllow users to manage user certificates — Users can manage only user-imported\ncertificates, but they can’t change trust settings for built-in certificates.\nDisallow users from managing certificates — Users can view certificates, but they\ncan’t manage them.",
@@ -389,6 +420,7 @@
     {
       "Number": "2.3.1.4.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable leak detection for entered credentials' Is Set to 'Enable Leak detection for entered credentials' (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls the ability for Google Chrome to verify if any entered credentials\nwere part of a leak. If a user's credentials are compromised, the user will be alerted.\nThe password is not stored on Google's servers, unless Password Sync is enabled, and\nis encrypted with a secret key known only to your device. To find out more on how\nGoogle protects your password, see their support article How Chrome protects your\npasswords.\nNote: This setting has no effect if Safe Browsing is not enabled.",
@@ -402,6 +434,7 @@
     {
       "Number": "2.3.1.4.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Unsupported system warning' is set to 'Allow Chrome to display warnings when running on an unsupported system' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome will show a warning that appears when Google Chrome is running on a\ncomputer or operating system that is no longer supported.\nThe recommended state for this setting is: Disabled (0)",
@@ -415,6 +448,7 @@
     {
       "Number": "2.3.1.4.23",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Advanced Protection Program is configured (Manual)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Enable Google's Advanced Protection Platform for all users and prevent the use of\nsecurity codes where applicable.",
@@ -428,6 +462,7 @@
     {
       "Number": "2.3.1.4.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Override insecure origin restrictions' is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome can use a list of origins (URLs) or hostname patterns (such as\n\"*.example.com\") for which security restrictions on insecure origins will not apply and\nare prevented from being labeled as \"Not Secure\" in the omnibox.\nThe recommended state for this setting is: Disabled (0)",
@@ -441,6 +476,7 @@
     {
       "Number": "2.3.1.4.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow remote debugging' is set to 'Do not allow use of the remote debugging' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls whether users may use remote debugging.\nThe recommended state for this setting is: Do not allow use of the remote\ndebugging.",
@@ -455,6 +491,7 @@
     {
       "Number": "2.3.1.4.26",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'TLS encrypted ClientHello' Is 'Enable the TLS Encrypted ClientHello experiment' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the defaults for using Encrypted ClientHello (ECH). ECH is an\nextension to TLS and encrypts the initial handshake with a website that can only be\ndecrypted by that website. Google Chrome may, or may not, use ECH based on 3\nfactors: server support, HTTPS DNS record availability, or rollout status. It can be\nconfigured to either:\nDisabled (0): Disable the TLS Encrypted ClientHello experiment\nEnabled (1): Enable the TLS Encrypted ClientHello experiment\nIf the value for EncryptedClientHelloEnabled is not changed from the default, it\nwill behave as if it is enabled.",
@@ -468,6 +505,7 @@
     {
       "Number": "2.3.1.4.27",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Strict MIME type checking for worker scripts' Is Set to 'Require a JavaScript MIME type for worker scripts' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the ability for Google Chrome to upgrade to HTTPS from HTTP\nwhile navigating to certain sites. It can be configured to either:\nDisabled (0): Scripts for workers (Web Workers, Service Workers,\netc.) use lax MIME type checking. Worker scripts with\nlegacy MIME types, like text/ascii, will work.\nEnabled (1): Scripts for workers (Web Workers, Service Workers,\netc.) require a JavaScript MIME type, like text/javascript.\nWorker scripts with legacy MIME types, like text/ascii,\nwill be rejected.\nIf the value for StrictMimetypeCheckForWorkerScriptsEnabled is not changed\nfrom the default, it will behave as if it is enabled.",
@@ -481,6 +519,7 @@
     {
       "Number": "2.3.1.4.28",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'File/directory picker without user gesture' Is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the ability for showOpenFilePicker(),\nshowSaveFilePicker(), and showDirectoryPicker() web APIs to be called\nwithout user interaction.\nIf the value for FileOrDirectoryPickerWithoutGestureAllowedForOrigins is\nnot changed from the default, it will behave as if it is disabled.",
@@ -494,6 +533,7 @@
     {
       "Number": "2.3.1.4.29",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Media picker without user gesture' Is Not Configured (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the ability for getDisplayMedia() web API to be called without\nuser interaction based on sites that are configured in this policy. By default, no site can\ncall the getDisplayMedia() API for screen capture without a prior user gesture.",
@@ -507,6 +547,7 @@
     {
       "Number": "2.3.1.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Remote access clients' Is Configured (Manual)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The policy imposes what client domain names have access to remotely connect to the\nChromeOS device. If the policy is unset then any client from any domain can connect to\nthe ChromeOS device.",
@@ -520,6 +561,7 @@
     {
       "Number": "2.3.1.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remote access hosts' is set with a domain defined in 'Remote access host domain' (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Chrome allows the configuration of a list of domains that are allowed to access the\nuser's system. When enabled, remote systems can only connect if they are one of the\nspecified domains listed.\nSetting this to an empty list (Disabled) allows remote systems from any domain to\nconnect to this user's system.\nThe recommended state for this setting is: Enabled (1) and at least one domain set\nNOTE: The list of domains is organization specific.",
@@ -533,6 +575,7 @@
     {
       "Number": "2.3.1.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Firewall traversal' is set to 'Disable the use of relay servers' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome allows the use of relay servers when clients are trying to connect to this\nmachine and a direct connection is not available.\nDisable (0): The use of relay servers by the remote access host is not allowed\nEnabled (1): The use of relay servers by the remote access host is allowed\nThe recommended state for this setting is: Disabled (0)",
@@ -546,6 +589,7 @@
     {
       "Number": "2.3.1.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remote support connections' is set to 'Prevent remote support connections' (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This is a setting for Chrome Remote desktop. If this setting is Disabled, the remote\naccess host service cannot be started or configured to accept incoming connections.\nDisabled (0): Prevent remote access connections to this machine\nEnabled (1): Allow remote access connections to this machine\nThe recommended state for this setting is: Disabled (0)",
@@ -559,6 +603,7 @@
     {
       "Number": "2.3.1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Show sign-out button in tray' Is Set to 'Show sign-out button in tray' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Show sign-out button in tray policy controls whether a sign-out button is\nin the system tray while the screen is not locked and the session is active.",
@@ -572,6 +617,7 @@
     {
       "Number": "2.3.1.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Proxy mode' is Not Set to 'Always auto detect the proxy' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome offers the functionality to configure the proxy settings by automatic\ndiscovery using WPAD (Web Proxy Auto-Discovery Protocol). Setting this configures the\nproxy settings for Chrome and ARC-apps, which ignore all proxy-related options\nspecified from the command line.\nDisabled (0): Lets users choose their proxy settings.\nThe recommended state for this setting is: Enabled and the value of ProxyMode is not\nset to auto_detect",
@@ -585,6 +631,7 @@
     {
       "Number": "2.3.1.7.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Ignore proxy on captive portals' Is Set to 'Keep policies for captive portal pages' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy configures the ability for Google ChromeOS to bypass any proxy for captive\nportal authentication.\nIf enabled, this causes authentication webpages – starting from the captive portal sign-\nin page until Chrome detects a successful internet connection – to open in a separate\nwindow and ignore all policy settings and restrictions for the current user.\nIf disabled, this means any captive portal authentication pages are shown in a new\nbrowser tab that uses the current user's proxy settings.\nThis policy only takes effect if a proxy is set up (by policy, extension, or the user in\nchrome://settings).",
@@ -598,6 +645,7 @@
     {
       "Number": "2.3.1.7.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Supported authentication schemes' is set to 'NTLM' and 'Negotiate' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Specifies which HTTP authentication schemes are supported by Google Chrome.\nDisabled (0): Allows all supported authentication schemes.\nThe recommended state for this setting is: Enabled with the value of ntlm,\nnegotiate",
@@ -611,6 +659,7 @@
     {
       "Number": "2.3.1.7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Basic authentication for HTTP' is set to 'HTTPS is required to use Basic authentication scheme' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting determines if Basic authentication receives challenges over non-\nsecure HTTP. Basic authentication is a non-secure authentication method that relies on\nsending the username and password to the server in plaintext.\nThe recommended state for this setting is: Disabled.\nNote: This policy setting is ignored (and Basic is always forbidden) if the AuthSchemes\n(Supported authentication schemes) policy is set and does not include Basic.",
@@ -624,6 +673,7 @@
     {
       "Number": "2.3.1.7.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'SSL error override' is set to 'Block users from clicking through SSL warnings' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting controls whether a user is able to proceed to a webpage when an invalid\nSSL certificate warning has occurred.\nThe recommended state for this setting is: Disabled (0)",
@@ -637,6 +687,7 @@
     {
       "Number": "2.3.1.7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'WebRTC ICE candidate URLs for local IPs' Is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting specifies a list of URLs or patterns for which local IP addresses will be\nexposed by WebRTC.\nThe recommended state for this setting is: Disabled (0)\nNOTE: This setting, if Enabled, weakens the protection of local IPs if needed by\nadministrators.",
@@ -650,6 +701,7 @@
     {
       "Number": "2.3.1.7.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'DNS over HTTPS' is set to 'Require DNS- over-HTTPS' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This controls the mode of the DNS-over-HTTPS resolver. Please note that this setting\nwill only set the default mode for each query. The mode may be overridden for special\ntypes of queries, such as requests to resolve a DNS-over-HTTPS server hostname.\nDisable DNS-over-HTTPS (off)\nEnable DNS-over-HTTPS with insecure fallback (automatic) - Enable\nDNS-over-HTTPS queries first if a DNS-over-HTTPS server is available and may\nfallback to sending insecure queries on error.\nEnable DNS-over-HTTPS without insecure fallback (secure) - Only\nsend DNS-over-HTTPS queries and will fail to resolve on error.\nThe recommended state for this setting is: Enabled with a value of Enable DNS-\nover-HTTPS without insecure fallback (secure)\nNote: When enabling this policy, it is recommended to also configure the\nDnsOverHttpsTemplates policy so that the URI templates are set. You can find out\nmore information on the DnsOverHttpsTemplates enterprise policy site.",
@@ -663,6 +715,7 @@
     {
       "Number": "2.3.1.7.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Cross-origin authentication' is set to 'Block cross-origin authentication' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether third-party sub-content can open a HTTP Basic Auth\ndialog and is typically disabled.\nThe recommended state for this setting is: Block cross-origin authentication",
@@ -676,6 +729,7 @@
     {
       "Number": "2.3.1.7.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable globally scoped HTTP authentication cache' is set to 'Disabled' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether HTTP auth credentials may be automatically used in the\ncontext of another web site visited in Google Chrome.\nThe recommended state for this setting is: Disabled (0)\nNOTE: This setting is intended to give enterprises depending on the legacy behavior a\nchance to update their login procedures and will be removed in the future.",
@@ -689,6 +743,7 @@
     {
       "Number": "2.3.1.7.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HSTS policy bypass list' is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting allows a list of names to be specified that will be exempt from HTTP Strict\nTransport Security (HSTS) policy checks, then potentially upgraded from http:// to\nhttps://.\nThe recommended state for this setting is: Disabled (0)",
@@ -702,6 +757,7 @@
     {
       "Number": "2.3.1.7.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DNS interception checks enabled' is set to 'Perform DNS interception checks ' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting determines whether a local switch is configured for DNS interception\nchecks. These checks attempt to discover if the browser is behind a proxy that redirects\nunknown host names.\nThe recommended state for this setting is: Enabled (1)\nNOTE: This detection might not be necessary in an enterprise environment where the\nnetwork configuration is known. It can be disabled to avoid additional DNS and HTTP\ntraffic on startup and each DNS configuration change.",
@@ -715,6 +771,7 @@
     {
       "Number": "2.3.1.7.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Http Allowlist' Is Properly Configured (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting allows administrators to list specific sites that will not be upgraded to\nHTTPS and will not show an error interstitial if HTTPS-First Mode is enabled.\nNote: Wildcards (*, [*], etc.) are not allowed in the URL listings.",
@@ -727,6 +784,7 @@
     {
       "Number": "2.3.1.7.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Automatic HTTPS upgrades' Is Set to 'Allow HTTPS upgrades' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the ability for Google Chrome to upgrade to HTTPS from HTTP\nwhile navigating to certain sites. It can be configured to either:\nDisabled (0): Disable HTTPS Upgrades\nEnabled (1): HTTPS Upgrades may be applied depending on feature\nlaunch status\nIf the value for HttpsUpgradesEnabled is not changed from the default, it will behave\nas if it is enabled.",
@@ -740,6 +798,7 @@
     {
       "Number": "2.3.1.7.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Proxy socket pool size randomization' Is Set to 'Allow socket pool size randomization' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether Chrome introduces subtle, unpredictable variations to its\nproxy network connection limits. Enabling this policy ensures the browser dynamically\nand randomly shifts connection capacity thresholds rather than adhering to a static,\npredictable limit.",
@@ -753,6 +812,7 @@
     {
       "Number": "2.3.1.8.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'SafeSearch and Restricted Mode' is set to 'Always use Safe Search for Google Web Search queries' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting ensures that web search results with Google are performed with\nSafeSearch set to always active. Disabled means SafeSearch in Google Search is not\nenforced.\nThe recommended state for this setting is: Enabled (1)",
@@ -766,6 +826,7 @@
     {
       "Number": "2.3.1.8.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Screen video capture' is set to 'Do not allow sites to prompt the user to share a video stream of their screen' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting controls whether Google Chrome can use screen-share APIs, including\nweb-based online meetings, video, or screen sharing.\nThe recommended state for this setting is Do not allow sites to prompt the\nuser to share a video stream of their screen.\nNOTE: This setting is not considered (and a site will be allowed to use screen-share\nAPIs) if the site matches an origin pattern in any of the following other settings:\nScreenCaptureAllowedByOrigins, WindowCaptureAllowedByOrigins,\nTabCaptureAllowedByOrigins, SameOriginTabCaptureAllowedByOrigins.",
@@ -779,6 +840,7 @@
     {
       "Number": "2.3.1.8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Translator API' Is Set to 'Disallow the use of Translator API in Google Chrome' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls access to the built-in, client-side browser translation APIs within\nGoogle Chrome. The TranslatorAPIAllowed policy in Chrome enables or disables\nthe built-in, on-device AI Translator API. This feature allows websites to translate text\ndirectly within the browser using AI models, rather than relying on cloud-based services.",
@@ -792,6 +854,7 @@
     {
       "Number": "2.3.1.8.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Cookies' is set to 'Session Only' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "When leaving the setting _RestoreOnStartup _unset results in the use of\n_DefaultCookiesSetting _for all sites, if it's set. If _DefaultCookiesSetting _is not set, the\nuser's personal setting applies.\nDisabled (0, user's personal setting applies)\nAllow all sites to set local data (1)\nDo not allow any site to set local data (2)\nKeep cookies for the duration of the session (4)\nThe recommended state for this setting is: Enabled with a value of Keep cookies\nfor the duration of the session (4)\nNOTE: If the RestoreOnStartup setting is set to restore URLs from previous sessions\nthis setting will not be respected and cookies will be stored permanently for those sites.\nAn example of those URLs are SSO or intranet sites.",
@@ -805,6 +868,7 @@
     {
       "Number": "2.3.1.8.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Third-party cookie blocking' is set to 'Disallow third-party cookies' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Chrome allows cookies to be set by web page elements that are not from the domain in\nthe user's address bar. Enabling this feature prevents third party cookies from being set.\nThe recommended state for this setting is: Enabled (1)",
@@ -818,6 +882,7 @@
     {
       "Number": "2.3.1.8.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'First-Party Sets' Is Set to 'Disable First- Party Sets for all affected users' (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls access to the First-Party Sets. First-Party Sets are a way for sites to\ndeclare relationships with each other and enable limited cross-site cookie access for\nspecific, user-facing purposes. It can be configured to either:\nDisabled (0): Disable First-Party Sets for all affected users\nEnabled (1): Enable First-Party Sets for all affected users",
@@ -831,6 +896,7 @@
     {
       "Number": "2.3.1.8.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Clipboard' Is Set to 'Do not allow any site to use the clipboard site permission' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the defaults for clipboard permission access from sites. It can be\nconfigured to either:\nDisabled (2): Does not allow access to the clipboard site permission by any site\nEnabled (3): Sites ask the user to allow access to the clipboard site permission\nIf the value for DefaultClipboardSetting is not changed from the default, it will\nbehave as if it is enabled. ClipboardAllowedForUrls or\nClipboardBlockedForUrls will override this setting for any site that matches the\nconfigured URL patterns.\nWith the setting disabled, organizations will need to set ClipboardAllowedForUrls\nfor any URLs they want to make exempt.",
@@ -845,6 +911,7 @@
     {
       "Number": "2.3.1.8.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Notifications' is set to 'Do not allow any site to show desktop notifications' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Google Chrome offers websites the ability to display desktop notifications. These are\npush messages which are sent from the website operator through Google infrastructure\nto Chrome.\nAllow sites to show desktop notifications (1)\nDo not allow any site to show desktop notifications (2)\nAsk every time a site wants to show desktop notifications (3)\nThe recommended state for this setting is: Enabled with a value of Do not allow\nany site to show desktop notifications (2)",
@@ -858,6 +925,7 @@
     {
       "Number": "2.3.1.8.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Auto open downloaded files' Is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls whether specified file types are allowed to auto open on download.\nIt also controls specified URLs to allow those specified file types to auto open when they\nare downloaded from those URLs.",
@@ -871,6 +939,7 @@
     {
       "Number": "2.3.1.8.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Cast' is set to 'Do not allow users to cast' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether Google Cast is able to connect to all IP Addresses or only\nprivate IP Addresses as defined in RFC1918 (IPv4) and RFC4193 (IPv6). Note that if\nthe EnabledMediaRouter setting is set to Disabled there is no positive or negative\neffect for this setting.\nThe recommended state for this setting is: Disabled (0)",
@@ -884,6 +953,7 @@
     {
       "Number": "2.3.1.8.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Control use of insecure content exceptions' is set to 'Do not allow any site to load mixed content' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Setting controls whether users can add exceptions to allow mixed content for specific\nsites.\nDo not allow any site to load mixed content (2)\nAllow users to add exceptions to allow mixed content (3)\nThe recommended state for this setting is: Enabled with the value of Do not allow\nany site to load mixed content (2)\nNOTE: This policy can be overridden for specific URL patterns using the\nInsecureContentAllowedForUrls and InsecureContentBlockedForUrls policies.",
@@ -897,6 +967,7 @@
     {
       "Number": "2.3.1.8.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable URL-keyed anonymized data collection' is set to 'Data collection is never active' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome offers the feature URL-keyed anonymized data collection. This sends\nURLs of pages the user visits to Google to optimize its services.\nThe recommended state for this setting is: Disabled (0)",
@@ -910,6 +981,7 @@
     {
       "Number": "2.3.1.8.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Web Bluetooth API' is set to 'Do not allow any site to request access to Bluetooth devices via the Web Bluetooth API' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Google Chrome has an API which allows the access to nearby Bluetooth devices from\nthe browser with users consent.\nDo not allow any site to request access to Bluetooth\ndevices via the Web Bluetooth API (2)\nAllow sites to ask the user to grant access to a nearby\nBluetooth device (3)\nThe recommended state for this setting is: Enabled with a value of Do not allow\nany site to request access to Bluetooth devices via the Web\nBluetooth API (2)",
@@ -923,6 +995,7 @@
     {
       "Number": "2.3.1.8.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Local file access to file: // URLs on these sites in the PDF Viewer' Is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting will allow specified URLs to access file: // URLs in the PDF Viewer. By\ndefault all domains are blocked from accessing file: // URLs in the PDF Viewer",
@@ -935,6 +1008,7 @@
     {
       "Number": "2.3.1.8.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Third-party storage partitioning' Is Set to 'Block third-party storage partitioning from being enabled' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting will block any site from accessing the storage session from any other site.\nThis will block third party trackers that are embedded on multiple sites from tracking a\nuser across the sites they visit. Blocking third party access to the user agent will not\nallow sites to infer data about the user from the data from another site.\nIt can be configured to either:\nEnabled (1): Allow third-party storage partitioning to be\nenabled.\nDisabled (2): Block third-party storage partitioning from being\nenabled.",
@@ -948,6 +1022,7 @@
     {
       "Number": "2.3.1.9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Download location prompt' is set to 'Ask the user where to save the file before downloading' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome offers to download files automatically to the default download directory\nwithout prompting.\nIf this setting is enabled, users are always asked where to save each file before\ndownloading.\nThe recommended state for this setting is: Enabled (1)",
@@ -961,6 +1036,7 @@
     {
       "Number": "2.3.1.9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Spell check service' is set to 'Disable the spell checking web service' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome can use Google web service to help resolve spelling errors.\nThe recommended state for this setting is: Disabled (0)",
@@ -974,6 +1050,7 @@
     {
       "Number": "2.3.1.9.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Google Translate' is set to 'Never offer translation' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting enables Google translation services on Google Chrome.\nThe recommended state for this setting is: Disabled (0)",
@@ -987,6 +1064,7 @@
     {
       "Number": "2.3.1.9.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Alternate error pages' is set to 'Never use alternate error pages' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome offers to show suggestions for the page you were trying to reach when\nit is unable to connect to a web address such as 'Page Not Found'.\nThe recommended state for this setting is: Disabled (0)",
@@ -1000,6 +1078,7 @@
     {
       "Number": "2.3.1.9.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Address form Autofill' is set to 'Never Autofill address forms' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Chrome allows users to auto-complete web forms with saved information such as\naddress or phone number. Disabling this feature will prompt a user to enter all\ninformation manually.\nThe recommended state for this setting is: Disabled (0)",
@@ -1013,6 +1092,7 @@
     {
       "Number": "2.3.1.9.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Credit card form Autofill' is set to 'Never Autofill credit card forms' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Chrome allows users to auto-complete web forms with saved credit card information.\nDisabling this feature will prompt a user to enter all information manually.\nThe recommended state for this setting is: Disabled (0)",
@@ -1026,6 +1106,7 @@
     {
       "Number": "2.3.1.9.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Payment methods' is set to 'Always tell websites that no payment methods are saved' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting allows you to set whether a website can check to see if the user has\npayment methods saved.\nThe recommended state for this setting is: Disabled (0)",
@@ -1039,6 +1120,7 @@
     {
       "Number": "2.3.1.9.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Network prediction' Is Set to 'Do not predict network actions' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome comes with the network prediction feature which provides DNS\nprefetching, TCP and SSL preconnection, and prerendering of web pages.\nPredict network actions on any network connection (0) or (1)\nDo not predict network actions on any network connection (2)\nThe recommended state for this setting is: Enabled with a value of Do not predict\nnetwork actions on any network connection (2)",
@@ -1052,6 +1134,7 @@
     {
       "Number": "2.3.1.9.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Browser guest mode' is set to 'Prevent guest browser logins' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting controls whether a user may utilize guest profiles in Google Chrome.\nThe recommended state for this setting is: Disabled (0)",
@@ -1065,6 +1148,7 @@
     {
       "Number": "2.3.1.9.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Native Messaging blocked hosts' is set to '*' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Allows you to specify which native messaging hosts should not be loaded.\nDisabled (0): Google Chrome will load all installed native messaging hosts.\nThe recommended state for this setting is: Enabled with a value of *\nNOTE: This needs to be handled carefully. If an extension is enabled, yet can't\ncommunicate with its backend code, it could behave in strange ways which results in\nhelpdesk tickets + support load.",
@@ -1078,6 +1162,7 @@
     {
       "Number": "2.3.1.9.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow user feedback' is set to 'Do not allow user feedback' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether users are able to utilize the Chrome feedback feature to\nsend feedback, suggestions, and surveys to Google, as well as issue reports.\nThe recommended state for this setting is: Disabled (0)",
@@ -1091,6 +1176,7 @@
     {
       "Number": "2.3.1.9.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'File selection dialogs' is set to 'Block file selection dialogs' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting allows access to local files by allowing file selection dialogs in Google\nChrome.\nThe recommended state for this setting is: Disabled (0)",
@@ -1104,6 +1190,7 @@
     {
       "Number": "2.3.1.11.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Live translate' Is Set to 'Disable Live Translate' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting controls the automated Live Translate feature within Google Chrome. Live\nTranslate detects foreign audio during media playback and automatically generates\ncaptions in the applicable language. Disabling this setting stops the browser from\ncontinuously capturing and processing audio streams for real-time transcription.",
@@ -1117,6 +1204,7 @@
     {
       "Number": "2.3.1.12.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Search suggest' is set to 'Never allow users to use Search Suggest' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Google Chrome offers suggestions in Google Chrome's omnibox while a user is typing.\nThe recommended state for this setting is: Disabled (0)",
@@ -1130,6 +1218,7 @@
     {
       "Number": "2.3.1.12.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Side Panel search' Is Set to 'Disable Side Panel search on all web pages' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the Google Search Side Panel. It can be configured to either:\nDisabled (0): Disable Google Search Side Panel on all web pages\nEnabled (1): Enable Google Search Side Panel on all web pages",
@@ -1142,6 +1231,7 @@
     {
       "Number": "2.3.1.13.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'WebUSB API' is set to 'Do not allow any site to request access to USB devices via the WebUSB API' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Google Chrome has an API which allows access to connected USB devices from the\nbrowser\nDo not allow any site to request access to USB devices via\nthe WebUSB API (2)\nAllow sites to ask the user to grant access to a connected\nUSB device (3)\nThe recommended state for this setting is: Enabled with a value of Do not allow\nany site to request access to USB devices via the WebUSB API (2)",
@@ -1155,6 +1245,7 @@
     {
       "Number": "2.3.1.13.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Audio input (microphone)' is set to 'Disable audio input' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting allows administrators to set whether the end-user is prompted for access to\naudio capture devices.\nDisabled (0): Turns off prompts and audio capture will only work for URLs\nconfigured in the AudioCaptureAllowedUrls list.\nEnabled (1): With the exception of URLs set in the AudioCaptureAllowedUrls\nlist, users get prompted for audio capture access.\nNOTE: The setting affects all audio input (not just the built-in microphone).\nThe recommended state for this setting is: Disabled",
@@ -1168,6 +1259,7 @@
     {
       "Number": "2.3.1.13.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Video input (camera)' is set to 'Disable camera input for websites and apps' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting allows administrators to set whether the end-user is prompted for access to\nvideo capture devices.\nDisabled (0): Turns off prompts and video capture will only work for URLs\nconfigured in the VideoCaptureAllowedUrls list.\nEnabled (1): With the exception of URLs set in the VideoCaptureAllowedUrls\nlist, users get prompted for video capture access.\nNOTE: The setting affects all video input (not just the built-in camera).\nThe recommended state for this setting is: Disabled (0)",
@@ -1181,6 +1273,7 @@
     {
       "Number": "2.3.1.13.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Web Serial API' is set to 'Do not allow any site to request access to serial ports via the Web Serial API' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting controls website access and use of the system serial port.\nDo not allow any site to request access to serial ports via\nthe Serial API (2)\nAllow sites to ask the user to grant access to a serial\nport (3)\nThe recommended state for this setting is: Do not allow any site to request\naccess to serial ports via the Serial API (2)\nNOTE: If more granular control is needed (per website) then this setting can be used in\ncombination with the SerialAllowAllPortsForUrls, SerialAskForUrls and\nSerialBlockedForUrls settings. For example, SerialAllowAllPortsForUrls can be used to\nallow serial port access to specific sites. Please see the references below for more\ninformation.",
@@ -1194,6 +1287,7 @@
     {
       "Number": "2.3.1.13.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Privacy screen' Is Set to 'Always enable the privacy screen' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The privacy screen for ChromeOS is a feature that activates when the user walks away\nfrom the Chromebook. If activated, the screen will dim after 10 seconds. It can also\nkeep the screen awake while the user is in front of the Chromebook even if they are not\ninteracting with the device.\nThis policy requires a built in webcam and for ChromeOS devices with an integrated\nelectronic privacy screen.",
@@ -1206,6 +1300,7 @@
     {
       "Number": "2.3.1.13.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Sensors' is set to 'Do not allow any site to access sensors' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting controls website access and use of system sensors such as motion and\nlight.\nAllow sites to access sensors (1)\nDo not allow any site to access sensors (2)\nThe recommended state for this setting is: Do not allow any site to access\nsensors (2)\nThe recommended state for this setting is: Enabled with a value of Do not allow\nany site to access sensors\nNOTE: If more granular control is needed (per website) then this setting can be used in\ncombination with the SensorsAllowedForUrls and SensorsBlockedForUrls settings. For\nexample, SensorsAllowedForUrls can be used to allow sensor access to specific sites.\nPlease see the references below for more information.",
@@ -1219,6 +1314,7 @@
     {
       "Number": "2.3.1.13.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'File system write access' Is Set to 'Do not allow sites to request write access to files and directories' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting allows organizations to list the URL patterns that specify which sites\ncan ask users to grant them write access to files or directories in the host operating\nsystem's file system via the File System API.\nNote: Leaving the policy unset means DefaultFileSystemWriteGuardSetting (Control\nuse of the File System API for writing) applies for all sites, if it is set. If not, users'\npersonal settings apply.\nNote #2: URL patterns can't conflict with FileSystemWriteBlockedForUrls (Block read\naccess via the File System API on these sites). Neither policy takes precedence if a\nURL matches with both.\nThe recommended state for this setting is: Disabled.",
@@ -1232,6 +1328,7 @@
     {
       "Number": "2.3.1.13.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enterprise Hardware Platform API' is set to 'Do not allow managed extensions to use the Enterprise Hardware Platform API' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting allows extensions installed by enterprise policies to be allowed to use the\nEnterprise Hardware Platform API.\nThe recommended state for this setting is: Disabled (0)",
@@ -1245,6 +1342,7 @@
     {
       "Number": "2.3.1.14.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Verified Mode' Is Set to 'Require verified mode boot for Verified Access' (Manual)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Verified Access ensures that a device connecting to your network has been unmodified\nand is policy- compliant. Verified Access serves as an access point for a network\nservice (such as a VPN gateway, a sensitive server, an enterprise Certificate Authority\n[CA], or an enterprise Wi-Fi access point) to get a hardware-backed cryptographic\nguarantee of the identity of the device and user that’s trying to access it.\nVerified Access uses the Trusted Platform Module (TPM) - present in every Chrome OS\ndevice - to enable enterprise network services to cryptographically confirm the identity\nand status of secure mode and enterprise policy using a Google server-side Application\nProgramming Interface (API).",
@@ -1258,6 +1356,7 @@
     {
       "Number": "2.3.1.15.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Managed browser reporting' Is Set to 'Enable managed browser cloud reporting' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls the upload of information from the operation of the browser to your\norganization's Google Admin console.\nBy default, this policy is disabled and there is no data collected. When enabled, the data\nis collected and uploaded to the Google Admin console.\nNote: For Chrome browser, this policy requires your organization to use Chrome\nBrowser Cloud Management (CBCM). CBCM is not required for ChromeOS.",
@@ -1270,6 +1369,7 @@
     {
       "Number": "2.3.1.15.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Managed browser reporting upload frequency' Is Set to Less Than or Equal to 24 Hours (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls the frequency of uploads of the Chrome status reports to your\norganization's Google Admin console. This policy includes the reports when setting\nManaged browser reporting to Enable managed browser cloud\nreporting.\nWhen unset, this policy defaults to uploading status reports every 24 hours. If set to\nanother time amount, the policy will upload successive status reports as defined by the\npolicy.",
@@ -1282,6 +1382,7 @@
     {
       "Number": "2.3.1.16.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Safe Browsing protection' is set to 'Safe Browsing is active in the standard mode', 'Allow real time proxied checks', and 'Do not allow users to override this setting' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether Google Chrome's Safe Browsing feature is enabled and\nthe mode in which it operates. If you set this setting as mandatory, users cannot change\nor override the Safe Browsing setting in Google Chrome.\nIf this setting is left unset, Safe Browsing will operate in Standard Protection mode.\nUsers, however, can change this setting.\nNo Protection (0): Safe Browsing is never active.\nStandard Protection (1): Safe Browsing is active in the standard mode.\nEnhanced Protection (2): Safe Browsing is active in the enhanced mode.\nThis mode provides better security, but requires sharing more browsing\ninformation with Google.\nThe recommended state for this setting is: Safe Browsing is active in the\nstandard mode. (1) or higher",
@@ -1295,6 +1396,7 @@
     {
       "Number": "2.3.1.16.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no URLs Are Configured in 'Safe Browsing allowed domains' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The setting determines the functionality of Safe Browsing.\nDisabled (0): Safe Browsing protection applies to all resources\nEnabled (1), with a list of 1 or more sites: Means Safe Browsing will trust the\ndomains you designate. It won't check them for dangerous resources such as\nphishing, malware, or unwanted software.\nThe recommended state for this setting is: Disabled (0)\nNOTE: Safe Browsing's download protection service won't check downloads hosted on\nthese domains, and its password protection service won't check for password reuse.",
@@ -1308,6 +1410,7 @@
     {
       "Number": "2.3.1.16.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Safe Browsing for trusted sources' is set to 'Perform Safe Browsing checks on all downloaded files' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome can be adjusted to allow downloads without Safe Browsing checks\nwhen the requested file is from a trusted source. Trusted sources can be defined using\nrecommendation 'Configure the list of domains on which Safe Browsing will not trigger\nwarnings'.\nThe recommended state for this setting is: Disabled (0)\nNOTE: On Microsoft Windows, this functionality is only available on instances that are\njoined to a Microsoft Active Directory domain, running on Windows 10 Pro, or enrolled in\nChrome Browser Cloud Management.",
@@ -1321,6 +1424,7 @@
     {
       "Number": "2.3.1.16.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Download restrictions' is set to 'Block malicious downloads' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome can block certain types of downloads, and won't let users bypass the\nsecurity warnings, depending on the classification of Safe Browsing.\nNo special restrictions. Default. (0, Disabled) (Default)\nBlock malicious downloads and dangerous file types. (1)\nBlock malicious downloads, uncommon or unwanted downloads,\nand dangerous file types. (2)\nBlock all downloads. (3)\nBlock malicious downloads. Recommended. (4)\nThe recommended state for this setting is: Enabled with a value of Block\nmalicious downloads. Recommended. (4)\nNOTE: These restrictions apply to downloads triggered from webpage content, as well\nas the \"Download link...\" menu option. They don't apply to the download of the currently\ndisplayed page or to saving as PDF from the printing options.",
@@ -1334,6 +1438,7 @@
     {
       "Number": "2.3.1.16.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable bypassing Safe Browsing warnings' is set to 'Do not allow user to bypass Safe Browsing warning' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google provides the Safe Browsing service. It shows a warning page when users\nnavigate to sites that are flagged as potentially malicious.\nDisabled (0): Users can choose to proceed to the flagged site after the warning\nappears.\nThe recommended state for this setting is: Enabled (1)",
@@ -1347,6 +1452,7 @@
     {
       "Number": "2.3.1.16.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'SafeSites URL filter' is set to 'Filter sites for adult content' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Google Chrome can use the Google Safe Search API to classify URLs as pornographic\nor not.\nThe recommended state for this setting is: Filter sites for adult content",
@@ -1360,6 +1466,7 @@
     {
       "Number": "2.3.1.16.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Suppress lookalike domain warnings on domains' is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting prevents the display of lookalike URL warnings on the sites listed. These\nwarnings are typically shown on sites that Google Chrome believes might be trying to\nspoof another site with which the user is familiar.\nDisabled (0) or set to an empty list: Warnings may appear on any site the user\nvisits.\nEnabled (1) and set to one or more domains: No lookalike warnings pages will\nbe shown when the user visits pages on that domain.\nThe recommended state for this setting is: Disabled (0)",
@@ -1373,6 +1480,7 @@
     {
       "Number": "2.3.1.16.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Abusive Experience Intervention' is set to 'Prevent sites with abusive experiences from opening new windows or tabs' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Abusive Experience Intervention is a proactive security measure that\nuses automated detection and a tiered enforcement system to protect users from\ndeceptive online practices that can lead to phishing, malware, and a degraded browsing\nexperience.",
@@ -1386,6 +1494,7 @@
     {
       "Number": "2.3.1.17.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Generative AI policy defaults' Is Set to 'Allow GenAI features without improving AI models' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Generative AI policy defaults sets the default options for all policies in\nthe Generative AI feature set if those setting are unset. This policy will be overridden\nfor any settings that are set individually.\nThe Generative AI policy defaults can only be set in the Google Admin\nConsole and cannot be set locally.\nNote: For compliance, adherence to security recommendations is achieved by either\nimplementing the recommended setting or disabling the feature(s) based on\norganizational needs.",
@@ -1399,6 +1508,7 @@
     {
       "Number": "2.3.1.17.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Help me write' Is Set to 'Use the value specified in the Generative AI policy defaults setting' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Help me write is an AI-based assistant that helps a user write web content, and is\nbased on prompts entered by the user and the contents of the web page.\nNote: For compliance, adherence to security recommendations is achieved by either\nimplementing the recommended setting or disabling the feature(s) based on\norganizational needs.",
@@ -1412,6 +1522,7 @@
     {
       "Number": "2.3.1.17.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DevTools AI features' Is Set to 'Use the value specified in the Generative AI policy defaults setting' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "DevTools AI features is an AI-based assistant that provides additional debugging\ninformation. It requires the sending of error messages, stack traces, code snippets,\nnetwork requests, and/or any other data collected for debugging purposes to Google to\ntrain the generative AI model. That data could include prompts, inputs, outputs, source\nmaterials, and written feedback, depending on the feature, and may also be reviewed\nby humans to improve AI models.\nNote: Response body or authentication and cookie headers in network requests are not\nincluded in the data sent to the server.\nNote: For compliance, adherence to security recommendations is achieved by either\nimplementing the recommended setting or disabling the feature(s) based on\norganizational needs.",
@@ -1425,6 +1536,7 @@
     {
       "Number": "2.3.1.17.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'History search settings' Is Set to 'Use the value specified in the Generative AI policy defaults setting' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "History search settings is an AI-based assistant that helps search their\nbrowsing history and can receive generated answers based on page contents in\naddition to just page title and URL.\nNote: For compliance, adherence to security recommendations is achieved by either\nimplementing the recommended setting or disabling the feature(s) based on\norganizational needs.",
@@ -1438,6 +1550,7 @@
     {
       "Number": "2.3.1.17.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Tab compare' Is Set to 'Use the value specified in the Generative AI policy defaults setting' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Tab compare is an AI-based tool for comparing product information across a user's\ntabs. This feature can be offered to the user when multiple tabs with products in a\nsimilar category are open.\nNote: For compliance, adherence to security recommendations is achieved by either\nimplementing the recommended setting or disabling the feature(s) based on\norganizational needs.",
@@ -1451,6 +1564,7 @@
     {
       "Number": "2.3.1.17.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Local foundational model settings' is set to 'Do not download model' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting dictates whether Chrome automatically downloads and runs Google’s local\nfoundational AI models (such as Gemini Nano) directly on the endpoint. Disabling this\npolicy prevents the browser from silently pulling down multi-gigabyte AI model files and\nimmediately deletes any previously downloaded model payloads from local storage.",
@@ -1464,6 +1578,7 @@
     {
       "Number": "2.3.1.17.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Help me read' Is Set to 'Use the value specified in the Generative AI policy defaults setting' (Manual)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Help me read is an AI-based assistant that helps a user read web content, and is\nbased on prompts entered by the user and the contents of the web page.\nNote: For compliance, adherence to security recommendations is achieved by either\nimplementing the recommended setting or disabling the feature(s) based on\norganizational needs.",
@@ -1477,6 +1592,7 @@
     {
       "Number": "2.3.1.17.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Built-in AI APIs' is set to 'Do not allow the built- in APIs' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether external websites can access Chrome’s built-in AI APIs,\nsuch as the LanguageModel, Summarization, Writer, and Rewriter APIs. Disabling this\npolicy blocks web pages from accessing the browser's integrated generative AI engines\nto process or generate text.",
@@ -1489,6 +1605,7 @@
     {
       "Number": "2.3.1.18.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Component updates' is set to 'Enable updates for all components' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome's Component Updater updates several components of Google Chrome\non a regular basis (applies only to Chrome browser components).\nThe recommended state for this setting is: Enabled (1)\nNOTE: Updates to any component that does not contain executable code, does not\nsignificantly alter the behavior of the browser, or is critical for its security will not be\ndisabled (E.g. certificate revocation lists and Safe Browsing data is updated regardless\nof this setting). FYI chrome://components lists all components, but not if they are\naffected by this setting.\nNOTE: Google provided the following list of some of the components controlled by\nthis setting:\nRecovery component\nPnacl\nFloc\nOptimization hints\nSSL error assistant\nCRL set\nOrigin trials\nSW reporter\nPKI metadata",
@@ -1503,6 +1620,7 @@
     {
       "Number": "2.3.1.18.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Relaunch notification' sets 'Time Period (hours)' to '168 or less' and 'Initial quiet period (hours)' to less than 'Time Period (hours)' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome allows administrators to set the time period, in milliseconds, over which\nusers are notified that it must be relaunched to apply a pending update.\nIf not set, or Disabled, the default period of 604800000 milliseconds (7 days) is used.\nThe recommended state for this setting is: Enabled with value 86400000 (1 day)",
@@ -1516,6 +1634,7 @@
     {
       "Number": "2.3.1.18.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Relaunch notification' is set to 'Show notification recommending relaunch' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome can notify users that it must be restarted to apply a pending update.\nThis setting controls how users are notified to relaunch Chrome browser or restart their\nChromeOS device to get the latest update.\nThe control can be set to one of three options:\nNo relaunch notification: Activates a minimal default level of notifications. Chrome\nbrowser indicates to users that a relaunch is needed via subtle changes to its\nmenu. In ChromeOS, a notification in the system tray prompts the user to\nrelaunch.\nShow notification recommending relaunch: Users see a recurring message that\nthey should relaunch Chrome browser or restart their ChromeOS device. Users\ncan close the notification and keep using the old version of Chrome browser or\nChromeOS until they choose to relaunch Chrome browser or restart their\nChromeOS device.\nForce relaunch after a period: Users can close the notification but will see a\nrecurring message that they need to relaunch Chrome browser or restart their\nChromeOS device within a certain amount of time.\nThe recommended state for this setting is: Enabled with a value of Show a\nrecurring prompt to the user indicating that a relaunch is\nrequired (2)",
@@ -1529,6 +1648,7 @@
     {
       "Number": "2.3.1.19.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Variations' is set to 'Enable Chrome variations' (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Configuring this setting allows specifying which variations are allowed to be applied in\nGoogle Chrome. Variations provide a means for Google to offer modifications to Google\nChrome without shipping a new version of the browser by selectively enabling or\ndisabling already existing features.\nEnable all variations: Allows all variations to be applied to the browser\n(Default value).\nEnable variations concerning critical fixes only: Allows only\nvariations considered critical security or stability fixes to be applied to Google\nChrome.\nDisable all variations: Prevent all variations from being applied to the\nbrowser. Please note that this mode can potentially prevent the Google Chrome\ndevelopers from providing critical security fixes in a timely manner and is thus not\nrecommended.\nThe recommended state for this setting is: Enable all variations (0)\nNOTE: Google strongly believes there is no added security benefit for turning this to\ncritical fixes, as leaving it on increases the stability of the browser. Disabling variations\ncan also prevent getting critical security updates in a timely manner.",
@@ -1542,6 +1662,7 @@
     {
       "Number": "2.3.1.20.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow reporting of domain reliability related data' Is 'Never send domain reliability data to Google' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the defaults for clipboard permission access from sites. It can be\nconfigured to either:\nDisabled (0): Never send domain reliability data to Google\nEnabled (1): Domain Reliability data may be sent to Google\ndepending on Chrome User Metrics (UMA) policy\nIf the value for DomainReliabilityAllowed is not changed from the default, it will\nbehave as it is enabled.",
@@ -1555,6 +1676,7 @@
     {
       "Number": "2.3.1.20.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Chrome Sync (ChromeOS)' is set to 'Allow Chrome Sync' and Exclude 'Passwords' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting allows you to specify data types that will be limited/excluded from uploading\ndata to the Google Chrome synchronization service.\nThe recommended state for this setting is: Enabled with the following text value\npasswords (Case Sensitive)\nNOTE: Other settings in addition to passwords can be included based on\norganizational needs.",
@@ -1568,6 +1690,7 @@
     {
       "Number": "2.3.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Forced re-enrollment' Is Set to 'Force device to re-enroll with user credentials after wiping' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy can force your organization's ChromeOS devices to re-enroll to your account\nafter a device wipe. By default, a user is not required to enter a username and\npassword for re-enrollment to occur. Re-enrollment ensures that your organization's\nChromeOS devices remain managed, and that the policies you set are enforced on the\ndevice.\nThe three settings for this policy are:\nForce device to automatically re-enroll after wiping — ChromeOS devices\nautomatically re-enroll into your organization's account after a wipe without user\ncredentials being required.\nForce device to re-enroll with user credentials after wiping — A User must\nmanually re-enroll ChromeOS devices into your account by logging in with their\ncredentials.\nDevice is not forced to re-enroll after wiping — The ChromeOS device is not re-\nenrolled into yout organization's account and can be used without restrictions.\nNote: When a ChromeOS device is being removed from service, or is no longer being\nmanaged through your organization, then the device should be [deprovisioned].\n(https://support.google.com/chrome/a/answer/3523633?.sjid=10825622187269789335-\nNC)",
@@ -1580,6 +1703,7 @@
     {
       "Number": "2.3.2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Powerwash' Is Set to 'Allow powerwash to be triggered' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Powerwash allows a user to restore ChromeOS device to a factory state.\nAllowing users to initiate a powerwash is the default.",
@@ -1592,6 +1716,7 @@
     {
       "Number": "2.3.2.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Verified access' Is Set to 'Enable for content protection' (Manual)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Verified Access ensures that a device connecting to your network has been unmodified\nand is policy- compliant. Verified Access serves as an access point for a network\nservice (such as a VPN gateway, a sensitive server, an enterprise Certificate Authority\n[CA], or an enterprise Wi-Fi access point) to get a hardware-backed cryptographic\nguarantee of the identity of the device and user that’s trying to access it.\nVerified Access uses the Trusted Platform Module (TPM) - present in every Chrome OS\ndevice - to enable enterprise network services to cryptographically confirm the identity\nand status of secure mode and enterprise policy using a Google server-side Application\nProgramming Interface (API).",
@@ -1605,6 +1730,7 @@
     {
       "Number": "2.3.2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disabled device return instructions' Is Configured (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls what text is displayed on a ChromeOS device that has been\ndisabled due to loss or theft.",
@@ -1617,6 +1743,7 @@
     {
       "Number": "2.3.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Guest mode' Is Set to 'Disable guest mode' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "A guest login on ChromeOS is an anonymous user session where a password is not\nrequired. The Guest mode control allows an option to sign in as a guest on managed\nChromeOS devices. When set to Allow guest mode, then the login screen will offer\nthe ability to sign in as a guest user. When set to Disable guest mode, that option is\nremoved from the login screen.\nThe default is Disable guest mode for K-12 EDU domains, and Allow guest\nmode on all others.",
@@ -1630,6 +1757,7 @@
     {
       "Number": "2.3.2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Sign-in restriction' Is Set to 'Restrict sign-in to a list of users' and Configured (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy creates restrictions on who is allowed to sign into your organization's\nChromeOS devices. If the policy is not configured, there is no restriction on who can\nsign into the device(s).",
@@ -1642,6 +1770,7 @@
     {
       "Number": "2.3.2.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Sign-in screen' Is Set to 'Never show user names and photos' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy configures whether the sign-in screen on your organization's ChromeOS\ndevices display names and pictures of users who have signed in previously.",
@@ -1654,6 +1783,7 @@
     {
       "Number": "2.3.2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'User data' Is Set to 'Do not erase local user data' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether ChromeOS devices are switched to ephemeral mode. In\nephemeral mode, local user data is saved on disk for the length of the session and then\nthe data is deleted after the session is over. No data is therefore saved to the device.\nThe recommended state for this setting is: Do not erase local user data\nNote: When set to Do not erase local user data, all local user data is\nencrypted on device.",
@@ -1666,6 +1796,7 @@
     {
       "Number": "2.3.2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Privacy screen on sign-in screen' Is Set to 'Always enable the privacy screen on sign-in screen' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The privacy screen for ChromeOS is a feature that activates when the user walks away\nfrom the Chromebook. If activated, the screen will dim after 10 seconds. It can also\nkeep the screen awake while the user is in front of the Chromebook even if they are not\ninteracting with the device.\nThis policy requires ChromeOS devices with both a built-in webcam and an integrated\nelectronic privacy screen.",
@@ -1679,6 +1810,7 @@
     {
       "Number": "2.3.2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Show numeric keyboard for password' Is Set to 'Default to a standard keyboard for password input' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls whether ChromeOS displays a numeric keyboard or a standard\nkeyboard on the login screen. The two configuration options are:\nDefault to a numeric keyboard for password input\nDefault to a standard keyboard for password input",
@@ -1691,6 +1823,7 @@
     {
       "Number": "2.3.2.3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow devices to automatically update OS version' Is Set to 'Allow updates' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls the automatic updating of ChromeOS.",
@@ -1703,6 +1836,7 @@
     {
       "Number": "2.3.2.3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Target version' Is Set to Either 'Use latest version' or no older than n-3 (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy configures what versions of ChromeOS are allowed in your organization.",
@@ -1715,6 +1849,7 @@
     {
       "Number": "2.3.2.3.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Roll back to target version' Is Set to 'Do not roll back OS' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy controls if ChromeOS versions can be rolled back to a pervious version.",
@@ -1727,6 +1862,7 @@
     {
       "Number": "2.3.2.3.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Release channel' Is Set to 'Stable channel' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls what update release channel your organization's ChromeOS\ndevices follow.",
@@ -1739,6 +1875,7 @@
     {
       "Number": "2.3.2.3.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Rollout plan' Is Configured (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy configures how updates are rolled out in your organization.",
@@ -1751,6 +1888,7 @@
     {
       "Number": "2.3.2.3.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Peer to peer' Is Set to 'Do not allow peer to peer auto update downloads' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy controls whether ChromeOS devices are allowed to update via peer-to-peer\nconnections.",
@@ -1763,6 +1901,7 @@
     {
       "Number": "2.3.2.3.1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enforce updates' Is Configured (Manual)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy set controls how devices and users are handled when running a version of\nChromeOS that is outside the required version(s).",
@@ -1775,6 +1914,7 @@
     {
       "Number": "2.3.2.3.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Update downloads' Is Set to 'Use HTTPS for update downloads' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls whether updates can be dowloaded over HTTPS only or also with\nHTTP.",
@@ -1787,6 +1927,7 @@
     {
       "Number": "2.3.2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Variations' Is Set to 'Enable Chrome variations' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Configuring this setting allows specifying which variations are allowed to be applied in\nGoogle Chrome. Variations provide a means for Google to offer modifications to Google\nChrome without shipping a new version of the browser by selectively enabling or\ndisabling already existing features.\nEnable all variations: Allows all variations to be applied to the browser\n(Default value).\nEnable variations concerning critical fixes only: Allows only\nvariations considered critical security or stability fixes to be applied to Google\nChrome.\nDisable all variations: Prevent all variations from being applied to the\nbrowser. Please note that this mode can potentially prevent the Google Chrome\ndevelopers from providing critical security fixes in a timely manner and is thus not\nrecommended.\nThe recommended state for this setting is: Enable all variations\nNOTE: Google strongly believes there is no added security benefit for turning this to\ncritical fixes, as leaving it on increases the stability of the browser. Disabling variations\ncan also prevent getting critical security updates in a timely manner.",
@@ -1800,6 +1941,7 @@
     {
       "Number": "2.3.2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Metrics reporting' Is Set to 'Never send metrics to Google' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy allows Google ChromeOS to report data back to Google. That data is made\nup of diagnostic data, crash reports, and usage metrics. It does not include web page\nURLs or any personal information except in crash reports. Depending on what was\nhappening at the time of the crash, the crash report contains system information at the\ntime of the crash and might contain webpage URLs or personal information.",
@@ -1812,6 +1954,7 @@
     {
       "Number": "2.3.2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Device system log upload' Is Set to 'Enable device system log upload' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls whether system logs are uploaded to the management server. The\ndefault is unset or no system logs are reported.",
@@ -1825,6 +1968,7 @@
     {
       "Number": "2.3.2.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Authenticated Proxy Traffic' Is Set to 'Block system traffic to go through a proxy with authentication' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy controls whether system traffic can go through an internet proxy server with\nauthentication.",
@@ -1837,6 +1981,7 @@
     {
       "Number": "2.3.2.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable Key Locker' Is Set to 'Use Key Locker with the encryption algorithm for user storage encryption' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls whether the AES Keylocker implementation is enabled for local user\nstorage. This policy only applies to user homes which use dm-crypt for encryption.\nLegacy home users, those that do not use dm-crypt, are not supported and will default\nto AESNI (or disabled).",
@@ -1850,6 +1995,7 @@
     {
       "Number": "2.3.2.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Post-quantum TLS' Is Set to 'Allow post- quantum key agreement in TLS connections' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This configures whether Google Chrome will offer a post-quantum key agreement\nalgorithm in TLS, using the ML-KEM NIST standard, and will protect user traffic from\nquantum computers when communicating with compatible servers. Enabling a post-\nquantum key agreement is backwards compatible, so there will be no issue with existing\nTLS servers.",
@@ -1862,6 +2008,7 @@
     {
       "Number": "2.3.3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Managed guest session' Is Configured (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Managed guest sessions allow multiple users to share the same ChromeOS device\nwithout having to sign in to their Google Account. This should be used for ChromeOS\ndevices as loaner devices or shared computers.\nManaged guest sessions allow users to have a full browsing experience and access\nmultiple websites in windowed mode but not in full-screen.",
@@ -1874,6 +2021,7 @@
     {
       "Number": "2.3.3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Maximum user session length' Is Configured (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This control sets the length of time that a session can run before the user is logged out\nand the session is terminated. The user is shown in the system tray how much time is\nremaining before they will be automatically logged out.\nThe values are between 1 minute to 1440 minutes. If no value is set, then the system\nobserves an unlimited session time.\nWhile 60 minutes is a good operating baseline for the session, depending on your\norganization this may vary. For example, in K-12 a 24 hour (1440 minutes) session\nmight be the best setting. Use the best setting for your organization's needs.",
@@ -1887,6 +2035,7 @@
     {
       "Number": "2.3.3.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Custom terms of service' Is Configured (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "An access warning informs the user that the system is reserved for authorized use only,\nand that the use of the system may be monitored.",
@@ -1900,6 +2049,7 @@
     {
       "Number": "2.3.3.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Task Manager' Is Set to 'Block users from ending processes with the Chrome task manager' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Task Manager in ChromeOS allows the user to kill any current processes running.",
@@ -1913,6 +2063,7 @@
     {
       "Number": "2.3.3.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Manifest v2 extension availability' Is Set to 'Enable force-installed manifest v2 extensions on the sign-in screen' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting controls extension management settings for Google Chrome,\nspecifically v2 extensions. This policy setting is being sunsetted as Google develops the\nManifest v3, but that rollout is currently postponed.\nThe policy can be configured to:\nDefault browser behavior\nManifest v2 is disabled\nManifest v2 is enabled\nManifest v2 is enabled for forced extensions only",
@@ -1925,6 +2076,7 @@
     {
       "Number": "2.3.3.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Web Authentication requests on sites with broken TLS certificates' Is Set to 'Do not allow WebAuthn API requests on sites with broken TLS certificates' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy setting controls the WebAuthn API and its interaction with sites that have a\nbroken TLS certificate. It can be configured to either:\nDo not allow WebAuthn API requests on sites with broken TLS\ncertificates.\nAllow WebAuthn API requests on sites with broken TLS\ncertificates.",
@@ -1938,6 +2090,7 @@
     {
       "Number": "2.3.3.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Insecure hashes in TLS handshakes' Is Set to 'Do not allow insecure hashes in TLS handshakes' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the ability for Google Chrome to allow legacy or insecure hashes\nduring the TLS handshake. It can be configured to either:\nDo Not Allow Insecure Hashes in TLS Handshakes\nAllow Insecure Hashes in TLS Handshakes\nIf the value for InsecureHashesInTLSHandshakesEnabled is not changed from the\ndefault, it will behave as if it is enabled.",
@@ -1951,6 +2104,7 @@
     {
       "Number": "2.3.3.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Post-quantum TLS' Is Set to 'Allow post- quantum key agreement in TLS connections' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This configures whether Google Chrome will offer a post-quantum key agreement\nalgorithm in TLS, using the ML-KEM NIST standard, and will protect user traffic from\nquantum computers when communicating with compatible servers. Enabling a post-\nquantum key agreement is backwards compatible, so there will be no issue with existing\nTLS servers.",
@@ -1963,6 +2117,7 @@
     {
       "Number": "2.3.3.3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Incognito mode' is set to 'Disallow incognito mode' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Specifies whether the user may open pages in Incognito mode in Google Chrome. The\npossible values are:\nIncognito mode available\nIncognito mode disabled\nIncognito mode forced\nThe recommended state for this setting is: Incognito mode disabled",
@@ -1976,6 +2131,7 @@
     {
       "Number": "2.3.3.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Browser history' is set to 'Always save browser history' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google ChromeOS is configured to save the browser history.\nThe recommended state for this setting is: Always save browser history\nNOTE: This setting will preserve browsing history that could contain a user's personal\nbrowsing history. Please make sure that this setting is in compliance with organizational\npolicies.",
@@ -1989,6 +2145,7 @@
     {
       "Number": "2.3.3.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'TLS encrypted ClientHello' Is 'Enable the TLS Encrypted ClientHello experiment' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the defaults for using Encrypted ClientHello (ECH). ECH is an\nextension to TLS and encrypts the initial handshake with a website that can only be\ndecrypted by that website. Google Chrome may, or may not, use ECH based on 3\nfactors: server support, HTTPS DNS record availability, or rollout status. It can be\nconfigured to either:\nDisable the TLS Encrypted ClientHello experiment\nEnable the TLS Encrypted ClientHello experiment\nIf the value for EncryptedClientHelloEnabled is not changed from the default, it\nwill behave as though it is enabled.",
@@ -2002,6 +2159,7 @@
     {
       "Number": "2.3.3.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Strict MIME type checking for worker scripts' Is Set to 'Require a JavaScript MIME type for worker scripts' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the ability for Google Chrome to upgrade to HTTPS from HTTP\nwhile navigating to certain sites. It can be configured to either:\nScripts for workers (Web Workers, Service Workers, etc.)\nuse lax MIME type checking. Worker scripts with legacy MIME\ntypes, like text/ascii, will work.\nScripts for workers (Web Workers, Service Workers, etc.)\nrequire a JavaScript MIME type, like text/javascript.\nWorker scripts with legacy MIME types, like text/ascii,\nwill be rejected.\nIf the default is not changed, it will behave as if it is enabled.",
@@ -2015,6 +2173,7 @@
     {
       "Number": "2.3.3.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'File/directory picker without user gesture' Is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the ability for the file/directory picker to be called without user\ninteraction.\nIf the value is not changed from the default, it will behave as if it is disabled.",
@@ -2028,6 +2187,7 @@
     {
       "Number": "2.3.3.3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Media picker without user gesture' Is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls if URLs or hostname patterns can display the media picker for a\nscreen capture without user interaction.",
@@ -2040,6 +2200,7 @@
     {
       "Number": "2.3.3.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remote access clients' Is Configured (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls what client domain names have remote access to the client\nChromeOS devices in your organization. Only a connection from one of the specified\nclient domains can connect to the client device.\nLeaving the policy empty (or unsetting it) applies the default policy for the connection\ntype. For remote assistance, this allows clients from any domain to connect to the host.\nFor anytime remote access, only the host owner can connect.",
@@ -2052,6 +2213,7 @@
     {
       "Number": "2.3.3.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remote access hosts' is set with a domain defined in 'Remote access host domain' (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Chrome allows the configuration of a list of domains that are allowed to access the\nuser's system. When enabled, remote systems can only connect if they are one of the\nspecified domains listed.\nSetting this to an empty list (Disabled) allows remote systems from any domain to\nconnect to this user's system.\nThe recommended state for this setting is: Enabled (1) and at least one domain set.\nNOTE: The list of domains is organization-specific.",
@@ -2065,6 +2227,7 @@
     {
       "Number": "2.3.3.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Firewall traversal' is set to 'Disable the use of relay servers' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome allows the use of relay servers when clients are trying to connect to this\nmachine and a direct connection is not available.\nThe use of relay servers by the remote access host is not\nallowed\nThe use of relay servers by the remote access host is\nallowed\nThe recommended state for this setting is: The use of relay servers by the\nremote access host is not allowed",
@@ -2078,6 +2241,7 @@
     {
       "Number": "2.3.3.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remote support connections' is set to 'Prevent remote support connections' (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This is a setting for Chrome Remote desktop. If this setting is Disabled, the remote\naccess host service cannot be started or configured to accept incoming connections.\nPrevent remote access connections to this machine\nAllow remote access connections to this machine\nThe recommended state for this setting is: Prevent remote access connections\nto this machine",
@@ -2091,6 +2255,7 @@
     {
       "Number": "2.3.3.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Show sign-out button in tray' Is Set to 'Show sign-out button in tray' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Show sign-out button in tray policy controls whether a sign-out button is\nin the system tray while the screen is not locked and the session is active.",
@@ -2104,6 +2269,7 @@
     {
       "Number": "2.3.3.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Proxy mode' is Not Set to 'Always auto detect the proxy' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome offers the functionality to configure the proxy settings by automatic\ndiscovery using WPAD (Web Proxy Auto-Discovery Protocol). Setting this configures the\nproxy settings for Chrome and ARC-apps, which ignore all proxy-related options\nspecified from the command line.\nDisabled (0): Lets users choose their proxy settings.\nThe recommended state for this setting is: Enabled and the value of ProxyMode is not\nset to auto_detect",
@@ -2117,6 +2283,7 @@
     {
       "Number": "2.3.3.6.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Ignore proxy on captive portals' Is Set to 'Keep policies for captive portal pages' (Manual)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy configures the ability for Google ChromeOS to bypass any proxy for captive\nportal authentication.\nIf enabled, these authentication webpages, starting from the captive portal sign-in page\nuntil Chrome detects a successful internet connection, will open in a separate window\nand ignore all policy settings and restrictions for the current user.\nIf disabled, any captive portal authentication pages are shown in a new browser tab that\nuses the current user's proxy settings.\nThis policy only takes effect if a proxy is set up (by policy, extension, or the user in\nchrome://settings).",
@@ -2129,6 +2296,7 @@
     {
       "Number": "2.3.3.6.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'SSL error override' is set to 'Block users from clicking through SSL warnings' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting controls whether a user is able to proceed to a webpage when an invalid\nSSL certificate warning has occurred.\nThe recommended state for this setting is: Block users from clicking through\nSSL warnings",
@@ -2142,6 +2310,7 @@
     {
       "Number": "2.3.3.6.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'DNS over HTTPS' is set to 'Require DNS- over-HTTPS' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This controls the mode of the DNS-over-HTTPS resolver. Please note that this setting\nwill only set the default mode for each query. The mode may be overridden for special\ntypes of queries, such as requests to resolve a DNS-over-HTTPS server hostname.\nDisable DNS-over-HTTPS (off)\nEnable DNS-over-HTTPS with insecure fallback (automatic) - Enable\nDNS-over-HTTPS queries first if a DNS-over-HTTPS server is available and may\nfallback to sending insecure queries on error.\nEnable DNS-over-HTTPS without insecure fallback (secure) - Only\nsend DNS-over-HTTPS queries and will fail to resolve on error.\nThe recommended state for this setting is: Enabled with a value of Enable DNS-\nover-HTTPS without insecure fallback (secure)\nNote: When enabling this policy, it is recommended to also configure the\nDnsOverHttpsTemplates policy so that the URI templates are set. You can find out\nmore information on the DnsOverHttpsTemplates enterprise policy site.",
@@ -2155,6 +2324,7 @@
     {
       "Number": "2.3.3.6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SharedArrayBuffer' Is Set to 'Prevent sites that are not cross-origin isolated from using SharedArrayBuffers' (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls whether SharedArrayBuffers can be used in a non cross-origin-\nisolated context.",
@@ -2167,6 +2337,7 @@
     {
       "Number": "2.3.3.6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Globally scoped HTTP authentication cache' is set to 'HTTP authentication credentials are scoped to top-level sites' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether HTTP auth credentials may be automatically used in the\ncontext of another web site visited in Google Chrome.\nThe recommended state for this setting is: HTTP authentication credentials\nare scoped to top-level sites\nNOTE: This setting is intended to give enterprises depending on the legacy behavior a\nchance to update their login procedures and will be removed in the future.",
@@ -2180,6 +2351,7 @@
     {
       "Number": "2.3.3.6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HSTS policy bypass list' is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting allows a list of names to be specified that will be exempt from HTTP Strict\nTransport Security (HSTS) policy checks, then potentially upgraded from http:// to\nhttps://.\nThe recommended state for this setting is not configured.",
@@ -2193,6 +2365,7 @@
     {
       "Number": "2.3.3.6.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DNS interception checks enabled' is set to 'Perform DNS interception checks' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting determines whether a local switch is configured for DNS interception\nchecks. These checks attempt to discover if the browser is behind a proxy that redirects\nunknown host names.\nThe recommended state for this setting is: Perform DNS interception checks\nNOTE: This detection might not be necessary in an enterprise environment where the\nnetwork configuration is known. It can be disabled to avoid additional DNS and HTTP\ntraffic on startup and each DNS configuration change.",
@@ -2206,6 +2379,7 @@
     {
       "Number": "2.3.3.6.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Proxy socket pool size randomization' Is Set to 'Allow socket pool size randomization' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether Chrome introduces subtle, unpredictable variations to its\nproxy network connection limits. Enabling this policy ensures the browser dynamically\nand randomly shifts connection capacity thresholds rather than adhering to a static,\npredictable limit.",
@@ -2219,6 +2393,7 @@
     {
       "Number": "2.3.3.7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'SafeSearch and Restricted Mode' is set to 'Always use Safe Search for Google Web Search queries' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting ensures that web search results with Google are performed with\nSafeSearch set to always active. Disabled means SafeSearch in Google Search is not\nenforced.\nThe recommended state for this setting is: Enabled (1)",
@@ -2232,6 +2407,7 @@
     {
       "Number": "2.3.3.7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Clipboard' Is Set to 'Do not allow any site to use the clipboard site permission' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls the defaults for clipboard permission access from sites. It can be\nconfigured to either:\nAllow the user to decide\nAllow sites to ask the user to grant the clipboard site permission\nDo not allow any site to use the clipboard site permission",
@@ -2245,6 +2421,7 @@
     {
       "Number": "2.3.3.7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Auto open downloaded files' Is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls whether specified file types are allowed to auto open on download.\nIt also controls specified URLs to allow those specified file types to auto open when they\nare downloaded from those URLs.",
@@ -2258,6 +2435,7 @@
     {
       "Number": "2.3.3.7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Control use of insecure content exceptions' is set to 'Do not allow any site to load mixed content' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Setting controls whether users can add exceptions to allow mixed content for specific\nsites.\nDo not allow any site to load mixed content\nAllow users to add exceptions to allow mixed content\nThe recommended state for this setting is: Do not allow any site to load\nmixed content",
@@ -2271,6 +2449,7 @@
     {
       "Number": "2.3.3.7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow insecure content on these sites' Is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy specifies a list of pages that can display active mixed content, such as\nscripts and iframes. Also, Chrome does not automatically upgrade optionally-blockable,\nor passive, mixed content from HTTP to HTTPS. Passive mixed content includes\nimages, audio, and video.",
@@ -2283,6 +2462,7 @@
     {
       "Number": "2.3.3.7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable URL-keyed anonymized data collection' is set to 'Data collection is never active' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome offers URL-keyed anonymized data collection as a feature. This sends\nURLs of pages the user visits to Google to optimize its services.\nThe recommended state for this setting is: Disabled (0)",
@@ -2296,6 +2476,7 @@
     {
       "Number": "2.3.3.7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Local file access to file: // URLs on these sites in the PDF Viewer' Is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting will allow specified URLs to access file: // URLs in the PDF Viewer. By\ndefault all domains are blocked from accessing file: // URLs in the PDF Viewer.",
@@ -2308,6 +2489,7 @@
     {
       "Number": "2.3.3.8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Idle settings' Is Configured (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "A locking screen saver is one of the standard security controls to limit access to a\ncomputer and the current user's session when the computer is temporarily unused or\nunattended.",
@@ -2320,6 +2502,7 @@
     {
       "Number": "2.3.3.9.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'WebUSB API' is set to 'Do not allow any site to request access' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Google Chrome has an API which allows access to connected USB devices from the\nbrowser\nDo not allow any site to request access\nAllow sites to ask the user for access\nAllow the user to decide if sites can ask\nThe recommended state for this setting is Do not allow any site to request\naccess.",
@@ -2333,6 +2516,7 @@
     {
       "Number": "2.3.3.9.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Audio input (microphone)' is set to 'Disable audio input' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting allows administrators to set whether the end-user is prompted for access to\naudio capture devices.\nDisable audio input - turns off prompts\nPrompt user to allow each time - users get prompted for audio capture\naccess.\nNOTE: The setting affects all audio input (not just the built-in microphone).\nThe recommended state for this setting is: Disable audio input",
@@ -2346,6 +2530,7 @@
     {
       "Number": "2.3.3.9.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Video input (camera)' is set to 'Disable camera input for websites and apps' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting allows administrators to set whether the end-user is prompted for access to\nvideo capture devices.\nDisable camera input for websites and apps - turns off prompts\nEnable camera input for website and apps - users get prompted for\nvideo capture access\nNOTE: The setting affects all video input (not just the built-in camera).\nThe recommended state for this setting is Disable camera input for websites\nand apps.",
@@ -2359,6 +2544,7 @@
     {
       "Number": "2.3.3.9.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Web Serial API' is set to 'Do not allow any site to request access to serial ports via the Web Serial API' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting controls website access and use of the system serial port.\nAllow the user to decide (default) — Lets websites ask for access, but users can\nchange this setting.\nAllow sites to ask the user to grant access to serial ports via the Web Serial API\n— Lets websites ask the user for access to serial ports.\nDo not allow any site to request access to serial ports via the Web Serial API\nThe recommended state for this setting is: Do not allow any site to request\naccess to serial ports via the Serial API\nNOTE: If more granular control is needed (per website) then this setting can be used in\ncombination with the SerialAllowAllPortsForUrls, SerialAskForUrls and\nSerialBlockedForUrls settings. For example, SerialAllowAllPortsForUrls can be used to\nallow serial port access to specific sites. Please see the references below for more\ninformation.",
@@ -2372,6 +2558,7 @@
     {
       "Number": "2.3.3.9.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Privacy screen' Is Set to 'Always enable the privacy screen' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The privacy screen for ChromeOS is a feature that activates when the user walks away\nfrom the Chromebook. If activated, the screen will dim after 10 seconds. It can also\nkeep the screen awake while the user is in front of the Chromebook even if they are not\ninteracting with the device.\nThis policy requires a built in webcam and for ChromeOS devices with an integrated\nelectronic privacy screen.",
@@ -2384,6 +2571,7 @@
     {
       "Number": "2.3.3.9.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'File system write access' Is Set to 'Do not allow sites to request write access to files and directories' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy setting allows organizations to list the URL patterns that specify which sites\ncan ask users to grant them write access to files or directories in the host operating\nsystem's file system via the File System API.\nNote: Leaving the policy unset means DefaultFileSystemWriteGuardSetting (Control\nuse of the File System API for writing) applies for all sites, if it is set. If not, users'\npersonal settings apply.\nNote #2: URL patterns can't conflict with FileSystemWriteBlockedForUrls (Block read\naccess via the File System API on these sites). Neither policy takes precedence if a\nURL matches with both.\nThe recommended state for this setting is: Disabled.",
@@ -2397,6 +2585,7 @@
     {
       "Number": "2.3.3.9.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Sensors' is set to 'Do not allow any site to access sensors' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This setting controls website access and use of system sensors such as motion and\nlight.\nAllow sites to access sensors\nDo not allow any site to access sensors\nThe recommended state for this setting is Do not allow any site to access\nsensors.\nNOTE: If more granular control is needed (per website) then this setting can be used in\ncombination with the SensorsAllowedForUrls and SensorsBlockedForUrls settings. For\nexample, SensorsAllowedForUrls can be used to allow sensor access to specific sites.\nPlease see the references below for more information.",
@@ -2410,6 +2599,7 @@
     {
       "Number": "2.3.3.9.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'USB device detected notification' Is Set to 'Show notifications when USB devices are detected' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy controls notifications when USB devices are connected to a ChromeOS\ndevice. By default, notifications are shown when a USB device is connected. The\nsettings are:\nShow notifications when USB devices are detected - notifications\nare shown when a USB device is connected\nDo not show notifications when USB devices are detected -\nnotifications are not shown when a USB device is connected",
@@ -2423,6 +2613,7 @@
     {
       "Number": "2.3.3.10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Safe Browsing protection' is set to 'Safe Browsing is active in the standard mode' and 'Allow real time proxied checks' (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Control whether Google Chrome's Safe Browsing feature is enabled and the mode in\nwhich it operates. If you set this setting as mandatory, users cannot change or override\nthe Safe Browsing setting in Google Chrome.\nIf this setting is left not set, Safe Browsing will operate in Standard Protection mode, but\nusers can change this setting.\nAllow the user to decide\nSafe Browsing is never active\nSafe Browsing is active in the standard mode\nSafe Browsing is active in the enhanced mode. This mode\nprovides better security, but requires sharing more\nbrowsing information with Google\nThe recommended state for this setting is: Safe Browsing is active in the\nstandard mode or higher.",
@@ -2436,6 +2627,7 @@
     {
       "Number": "2.3.3.10.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Download restrictions' is set to 'Block malicious downloads' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google Chrome can block certain types of downloads, and won't let users bypass the\nsecurity warnings, depending on the classification of Safe Browsing.\nNo special restrictions (Default)\nBlock malicious downloads\nBlock malicious downloads and dangerous file types\nBlock malicious downloads, uncommon or unwanted downloads\nand dangerous file types\nBlock all downloads\nThe recommended state for this setting is Block malicious downloads.\nNOTE: These restrictions apply to downloads triggered from webpage content, as well\nas the \"Download link...\" menu option. They don't apply to the download of the currently\ndisplayed page or to saving as PDF from the printing options.",
@@ -2449,6 +2641,7 @@
     {
       "Number": "2.3.3.10.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable bypassing Safe Browsing warnings' is set to 'Do not allow user to bypass Safe Browsing warning' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Google provides the Safe Browsing service. It shows a warning page when users\nnavigate to sites that are flagged as potentially malicious. The settings for the policy are:\nAllow user to bypass Safe Browsing warning (Default)\nDo not allow user to bypass Safe Browsing warning\nThe recommended state for this setting is Do not allow user to bypass Safe\nBrowsing warning.",
@@ -2462,6 +2655,7 @@
     {
       "Number": "2.3.3.10.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'SafeSites URL filter' is set to 'Filter top level sites (but not embedded iframes) for adult content' (Automated)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Google Chrome can use the Google Safe Search API to classify URLs as pornographic\nor not.\nThe recommended state for this setting is: Filter sites for adult content",
@@ -2475,6 +2669,7 @@
     {
       "Number": "2.3.3.10.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Suppress lookalike domain warnings on domains' is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting prevents the display of lookalike URL warnings on the sites listed. These\nwarnings are typically shown on sites that Google Chrome believes might be trying to\nspoof another site with which the user is familiar.",
@@ -2488,6 +2683,7 @@
     {
       "Number": "2.3.3.11.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Data controls reporting' Is Set to 'Enable reporting of data control events' (Manual)",
       "Profile Applicability": "Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "This policy controls real-time reporting when the data leak prevention event triggers.\nThis is disabled by default. Setting this policy to Enable reporting of data leak\nprevention events will switch on real-time reporting of data leak prevention events.\nSetting this policy to Disable reporting of data leak prevention events\nor leaving it unset will switch off the reporting.\nNote: Data control rules are defined on the rules page which centralizes the creation\nand management of all rules. Please create and modify any Chrome action data control\nrules from there.\nTo access the rules page follow these instructions:\n1. Log in to https://admin.google.com as an administrator\n2. Select Rules\nCreate rules based on your organization's requirements. Refer to the Google Enterprise\nHelp Center for the Set ChromeOS data controls documents.",
@@ -2498,6 +2694,7 @@
     {
       "Number": "2.3.3.12.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Generative AI policy defaults' Is Set to 'Allow GenAI features without improving AI models' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Generative AI policy defaults sets the default options for all policies in\nthe Generative AI feature set if those setting are unset. This policy will be overridden\nfor any settings that are set individually.\nThe Generative AI policy defaults can only be set in the Google Admin\nConsole and cannot be set locally.\nNote: For compliance, adherence to security recommendations is achieved by either\nimplementing the recommended setting or disabling the feature(s) based on\norganizational needs.",
@@ -2511,6 +2708,7 @@
     {
       "Number": "2.3.3.12.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Built-in AI APIs' is set to 'Do not allow the built- in APIs' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting controls whether external websites can access Chrome’s built-in AI APIs,\nsuch as the LanguageModel, Summarization, Writer, and Rewriter APIs. Disabling this\npolicy blocks web pages from accessing the browser's integrated generative AI engines\nto process or generate text.",
@@ -2523,6 +2721,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allowed types of apps and extensions' is set to 'Extension', 'Hosted App', 'Chrome Packaged App', and 'Theme' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Enabling this setting allows you to specify which app/extension types are allowed.\nDisabled (0): Results in no restrictions on the acceptable extension and app types.\nThe recommended state for this setting is: Enabled with the values of extension,\nhosted_app, platform_app, theme.",
@@ -2536,6 +2735,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'App and extension install sources' Is Not Set (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Enabling this setting allows you to specify which extensions the users can NOT install.\nExtensions already installed will be removed if blocklisted.\nDisabled (0): then the user can install any extension in Google Chrome.\nThe recommended state for this setting is: Enabled with a value of *\nNOTE: Chrome does offer a more granular permission-based configuration called\nExtension management settings if blocklisting all extensions is too aggressive,\nwhich allows an organization to drill down to the exact permissions that they want to\nlock down. The extensions management settings require more coordination and effort to\nunderstand what the security requirements are to block site and device permissions\nglobally, as well as more IT management to deploy. The benefit would be allowing\naccess to more extensions to their end-users. See link in reference section.\nNOTE: If Chrome Cleanup is Disabled, users may want to configure the extension\nblocklist instead of using the Extension Management option. Chrome Cleanup can help\nprotect against malicious extensions when paired with the Extension Management\nsetting.",
@@ -2549,6 +2749,7 @@
     {
       "Number": "2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Chrome Web Store unpublished extensions' Is Set to 'Disable unpublished extensions' (Automated)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This policy disables any extensions in Google Chrome that were downloaded from the\nChrome Web Store and are now unpublished. The policy can be configured to either:\nEnabled (0): Allow unpublished extensions\nDisabled (1): Disable unpublished extensions\nIf the value for ExtensionUnpublishedAvailability is not changed from the\ndefault, it will behave as if it is enabled.\nNote: Off-store extensions such as unpacked extensions installed using developer\nmode and extensions installed using the command-line switch are ignored. Force-\ninstalled extensions that are self-hosted are ignored. All version-pinned extensions are\nalso ignored.",
@@ -2562,6 +2763,7 @@
     {
       "Number": "3.1.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure users cannot delegate access to their mailbox (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Mail delegation allows the delegate to read, send, and delete messages on their behalf.\nFor example, a manager can delegate Gmail access to another person in their\norganization, such as an administrative assistant.",
@@ -2575,6 +2777,7 @@
     {
       "Number": "3.1.1.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure protection against encrypted attachments from untrusted senders is enabled (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "As a Google Workspace administrator, you can protect incoming mail against phishing\nand harmful software (malware). You can also choose what action to take based on the\ntype of threat detected.",
@@ -2588,6 +2791,7 @@
     {
       "Number": "3.1.1.2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure protection against attachments with scripts from untrusted senders is enabled (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "As a Google Workspace administrator, you can protect incoming mail against phishing\nand harmful software (malware). You can also choose what action to take based on the\ntype of threat detected.",
@@ -2601,6 +2805,7 @@
     {
       "Number": "3.1.1.2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure protection against anomalous attachment types in emails is enabled (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "As a Google Workspace administrator, you can protect incoming mail against phishing\nand harmful software (malware). You can also choose what action to take based on the\ntype of threat detected.",
@@ -2614,6 +2819,7 @@
     {
       "Number": "3.1.1.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure link identification behind shortened URLs is enabled (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Identify links behind short URLs, and display a warning when you click links to untrusted\ndomains.",
@@ -2627,6 +2833,7 @@
     {
       "Number": "3.1.1.2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure scan linked images for malicious content is enabled (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Scan linked images for malicious content, and display a warning when you click links to\nuntrusted domains.",
@@ -2640,6 +2847,7 @@
     {
       "Number": "3.1.1.2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure warning prompt is shown for any click on links to untrusted domains (Manual)",
       "Profile Applicability": "Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Display a warning when you click links to untrusted domains.",

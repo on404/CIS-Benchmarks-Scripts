@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS OPNsense Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure SSH warning banner is configured (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Before authentication is allowed, a file containing its contents must be provided to the\nremote user, as specified by the Banner argument.",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Backup count is set to 5 or more. (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "OPNsense is able to store a user defined number of backups in a local cache.",
@@ -28,6 +31,7 @@
     {
       "Number": "1.3",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure 'Message Of The Day (MOTD)' is set (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Sets the MOTD message.",
@@ -39,6 +43,7 @@
     {
       "Number": "1.4",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Hostname is set (Automated)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Changes the device default hostname.",
@@ -51,6 +56,7 @@
     {
       "Number": "1.5",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure DNS server is configured (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "You must specify the main DNS server for your system in order to enable DNS lookups.\nAdditionally, supplementary and third-party DNS servers can be specified. The system\nuses the main name server to resolve host names. The system examines the secondary\nname server, and if required, the tertiary, if a failure or time-out occurs.",
@@ -63,6 +69,7 @@
     {
       "Number": "1.6",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure IPv6 is disabled if not used (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Although IPv6 has many advantages over IPv4, not all organizations have IPv6 or dual\nstack configurations implemented.",
@@ -74,6 +81,7 @@
     {
       "Number": "1.7",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure 'Disable DNS Rebinding Checks' is unchecked (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Ensure that the 'Disable DNS Rebinding Checks' is unchecked to protect against DNS\nrebinding attacks.",
@@ -85,6 +93,7 @@
     {
       "Number": "1.8",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Web Management is Set to use HTTPS (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Web Admin Management Portal should only be accessed using HTTPS Protocol.",
@@ -96,6 +105,7 @@
     {
       "Number": "2.1",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Sessions Timeout is set to less than or equal to 10 Minutes (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "The session inactivity timeout setting represents the amount of time a user can be\ninactive before the user's session times out and closes. It only affects user browser\nsessions.",
@@ -107,6 +117,7 @@
     {
       "Number": "2.2",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure LDAP or RADIUS server configured (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Configured the LDAP Servers or Radius server for central authentication.",
@@ -118,6 +129,7 @@
     {
       "Number": "2.3",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Console Menu is Password Protected (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Set the Console Menu to password protected.",
@@ -129,6 +141,7 @@
     {
       "Number": "2.4",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure all default accounts are either disabled or utilize strong passwords (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Disable the known default accounts configured. Note: The default admin account must\nremain enabled for high availability synchronization to work. Disabling it could cause\nissues.",
@@ -141,6 +154,7 @@
     {
       "Number": "3.1",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure 'Local Account status' is set to 'Disabled' (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Disable the 'Local User' account except for the admin user.",
@@ -151,6 +165,7 @@
     {
       "Number": "3.2",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Login Protection methods are enabled. (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "OPNsense strongly recommends enabling two-factor authentication (e.g., using TOTP)\nto protect user accounts, which is highly effective against password-based brute-force\nattacks.",
@@ -163,6 +178,7 @@
     {
       "Number": "3.3",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure default password of admin is changed (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Ensure the default password is changed for the root user.",
@@ -175,6 +191,7 @@
     {
       "Number": "4.1.1",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Default Deny is Enforced on All Internal Interfaces (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "You must enforce a default deny policy on all internal interfaces (e.g., LAN, VLANs,\nDMZ, VPN).",
@@ -186,6 +203,7 @@
     {
       "Number": "4.1.2",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Least Privilege is Applied to All Permit Rules (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "All allow rules must restrict traffic by:\n• Source\n• Destination\n• Protocol\n• Port/service",
@@ -197,6 +215,7 @@
     {
       "Number": "4.1.3",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure “Any → Any” Rules are Prohibited (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "You must not deploy any rule that permits “any source → any destination → any port.”",
@@ -209,6 +228,7 @@
     {
       "Number": "4.1.4",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Every Rule Has a Description Using a Standard Format (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Every firewall rule must include a description using the format: <ZONE> → <DEST> :\n<SERVICE> (Purpose)",
@@ -219,6 +239,7 @@
     {
       "Number": "4.1.5",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Aliases are Used for Hosts, Networks, and Port Groups (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "You must use aliases for:\n• Any host referenced more than once\n• Any port group referenced more than once\n• All VLANs / security zones",
@@ -230,6 +251,7 @@
     {
       "Number": "4.1.6",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Rules are Implemented on the Ingress Interface (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "You must define rules on the interface where traffic enters the firewall.",
@@ -241,6 +263,7 @@
     {
       "Number": "4.1.7",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Standard Rule Ordering is Used Per Interface (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Rules must be ordered as follows:\n1. Management / anti-lockout\n2. Infrastructure (DNS/DHCP/NTP)\n3. Internal access rules\n4. Internet access rules\n5. Explicit block rules (logged)",
@@ -251,6 +274,7 @@
     {
       "Number": "4.1.8",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Floating Rules are Restricted to Cross-Zone Policy Use Cases (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Floating rules must be used only when:\n• Policy must apply across multiple interfaces\n• “Quick” evaluation is required",
@@ -262,6 +286,7 @@
     {
       "Number": "5.1.1",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure time zone is properly configured (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Sets the local time zone information so that the device's time display is more accurate\nfor viewers.",
@@ -272,6 +297,7 @@
     {
       "Number": "5.2.1",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure 'DNSSEC' is Enable on DNS Service (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "Enable the \"DNSSEC\" in the DNS Service Configuration.",
@@ -282,6 +308,7 @@
     {
       "Number": "5.3.1",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure WireGuard is used as the default VPN method (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "WireGuard must use a dedicated RFC1918 subnet that is not reused by any internal\nVLAN. Additionally, WireGuard must remain disabled unless explicitly required for\napproved remote access or site-to-site VPN use cases.",
@@ -294,6 +321,7 @@
     {
       "Number": "6.1",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Logging is Enabled for Inter-Zone Deny Rules (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "All deny rules that enforce segmentation between VLANs/zones must have logging\nenabled.",
@@ -306,6 +334,7 @@
     {
       "Number": "6.2",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Logging is Enabled for Management Plane Deny Rules (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "All deny rules targeting firewall management services or MGMT networks must be\nlogged.",
@@ -318,6 +347,7 @@
     {
       "Number": "6.3",
       "Level": "Profile 1",
+      "Levels": ["Profile 1"],
       "Title": "Ensure Remote Syslog is Configured (Manual)",
       "Profile Applicability": "•  Profile 1",
       "Description": "OPNsense must forward logs to a remote log server or SIEM using syslog.",

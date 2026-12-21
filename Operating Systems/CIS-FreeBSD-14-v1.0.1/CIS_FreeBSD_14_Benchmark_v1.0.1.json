@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS FreeBSD 14 Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "1.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ext2fs kernel module is not available (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The ext2fs filesystem module is used for reading or writing the traditional Linux\nfilesystems like ext2/ext3/ext4.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure msdosfs kernel module is not available (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The msdosfs driver will permit the FreeBSD kernel to read and write MS-DOS based file\nsystems.",
@@ -29,6 +32,7 @@
     {
       "Number": "1.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure zfs kernel module is not available (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The zfs filesystem is a highly scalable filesystem used in FreeBSD for larger systems\nwith huge disk spaces.",
@@ -41,6 +45,7 @@
     {
       "Number": "1.1.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure /tmp is a separate partition (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The /tmp directory is a world-writable directory used for temporary storage by all users\nand some applications.\n/tmp can be configured to use tmpfs.\ntmpfs puts everything into the kernel internal caches and grows and shrinks to\naccommodate the files it contains and is able to swap unneeded pages out to swap\nspace. It has maximum size limits which can be adjusted on the fly via mount -o\nremount.\nSince tmpfs lives completely in the page cache and on swap, all tmpfs pages will be\nshown as \"Shared\" in free. Notice that these counters also include shared memory.\nThe most reliable way to get the count is using df and du.\ntmpfs has two mount options for sizing:\n• size: Specifies the total file system size in bytes. If zero (the default) or a value\nlarger than SIZE_MAX - PAGE_SIZE is given, the available amount of memory\n(including main memory and swap space) will be used.\n• inodes: Specifies the maximum number of nodes available to the file system. If\nnot specified, the file system chooses a reasonable maximum based on the file\nsystem size, which can be limited with the size option.\nThese parameters accept a suffix k, m, g, t, or p, which denote byte, kilobyte, megabyte,\ngigabyte, terabyte and petabyte respectively and can be changed on remount.",
@@ -53,6 +58,7 @@
     {
       "Number": "1.1.2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure nosuid option set on /tmp partition (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The nosuid mount option specifies that the filesystem cannot contain setuid files.\nWARNING This option is worthless if a publicly available suid or sgid wrapper is\ninstalled on your system. It is set automatically when the user does not have super-user\nprivileges.",
@@ -64,6 +70,7 @@
     {
       "Number": "1.1.2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure noexec option set on /tmp partition (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The noexec mount option specifies that the filesystem cannot contain executable\nbinaries.\nWARNING: This option was not designed as a security feature and no guarantee is\nmade that it will prevent malicious code execution; for example, it is still possible to\nexecute scripts which reside on a noexec mounted partition.",
@@ -75,6 +82,7 @@
     {
       "Number": "1.1.2.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure separate partition exists for /home (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The /home directory is used to support disk storage needs of local users.",
@@ -88,6 +96,7 @@
     {
       "Number": "1.1.2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure nosuid option set on /home partition (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The nosuid mount option specifies that the filesystem cannot contain setuid files.\nWARNING This option is worthless if a publicly available suid or sgid wrapper is\ninstalled on your system. It is set automatically when the user does not have super-user\nprivileges.",
@@ -99,6 +108,7 @@
     {
       "Number": "1.1.2.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure separate partition exists for /var (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The /var directory is used by daemons and other system services to temporarily store\ndynamic data. Some directories created by these processes may be world-writable.",
@@ -112,6 +122,7 @@
     {
       "Number": "1.1.2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure nosuid option set on /var partition (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The nosuid mount option specifies that the filesystem cannot contain setuid files.\nWARNING This option is worthless if a publicly available suid or sgid wrapper is\ninstalled on your system. It is set automatically when the user does not have super-user\nprivileges.",
@@ -123,6 +134,7 @@
     {
       "Number": "1.1.2.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure separate partition exists for /var/tmp (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The /var/tmp directory is a world-writable directory used for temporary storage by all\nusers and some applications. Temporary files residing in /var/tmp are to be preserved\nbetween reboots.",
@@ -136,6 +148,7 @@
     {
       "Number": "1.1.2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure nosuid option set on /var/tmp partition (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The nosuid mount option specifies that the filesystem cannot contain setuid files.\nWARNING This option is worthless if a publicly available suid or sgid wrapper is\ninstalled on your system. It is set automatically when the user does not have super-user\nprivileges.",
@@ -147,6 +160,7 @@
     {
       "Number": "1.1.2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure noexec option set on /var/tmp partition (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The noexec mount option specifies that the filesystem cannot contain executable\nbinaries.\nWARNING This option was not designed as a security feature and no guarantee is\nmade that it will prevent malicious code execution; for example, it is still possible to\nexecute scripts which reside on a noexec mounted partition.",
@@ -158,6 +172,7 @@
     {
       "Number": "1.1.2.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure separate partition exists for /var/log (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The /var/log directory is used by system services to store log data.",
@@ -171,6 +186,7 @@
     {
       "Number": "1.1.2.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure nosuid option set on /var/log partition (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The nosuid mount option specifies that the filesystem cannot contain setuid files.\nWARNING This option is worthless if a publicly available suid or sgid wrapper is\ninstalled on your system. It is set automatically when the user does not have super-user\nprivileges.",
@@ -182,6 +198,7 @@
     {
       "Number": "1.1.2.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure noexec option set on /var/log partition (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The noexec mount option specifies that the filesystem cannot contain executable\nbinaries.\nWARNING This option was not designed as a security feature and no guarantee is\nmade that it will prevent malicious code execution; for example, it is still possible to\nexecute scripts which reside on a noexec mounted partition.",
@@ -193,6 +210,7 @@
     {
       "Number": "1.1.2.6.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure separate partition exists for /var/audit (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The auditing daemon, auditd, stores log data in the /var/audit directory.",
@@ -206,6 +224,7 @@
     {
       "Number": "1.1.2.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure nosuid option set on /var/audit partition (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The nosuid mount option specifies that the filesystem cannot contain setuid files.\nWARNING This option is worthless if a publicly available suid or sgid wrapper is\ninstalled on your system. It is set automatically when the user does not have super-user\nprivileges.",
@@ -217,6 +236,7 @@
     {
       "Number": "1.1.2.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure noexec option set on /var/audit partition (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The noexec mount option specifies that the filesystem cannot contain executable\nbinaries.\nWARNING This option was not designed as a security feature and no guarantee is\nmade that it will prevent malicious code execution; for example, it is still possible to\nexecute scripts which reside on a noexec mounted partition.",
@@ -228,6 +248,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure update server certificate key fingerprints are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "FreeBSD downloads binary updates from an update server and uses Public Key\nInfrastructure to verify the downloads. This key fingerprint is used in the file\n/etc/freebsd-update.conf. This key fingerprint varies between different versions of\nFreeBSD and must be validated manually.",
@@ -239,6 +260,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure package manager repositories are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Systems need to have the respective package manager repositories configured to\nensure that the system is able to receive the latest patches and updates.",
@@ -250,6 +272,7 @@
     {
       "Number": "1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure updates, patches, and additional security software are installed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Periodically patches are released for included software either due to security flaws or to\ninclude additional functionality.",
@@ -261,6 +284,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure bootloader password is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Setting the boot loader password will require that anyone rebooting the system must\nenter a password before being able to set command line boot parameters.",
@@ -273,6 +297,7 @@
     {
       "Number": "1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permissions on bootloader config are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The loader.conf file contain information on boot settings and passwords for unlocking\nboot options.",
@@ -284,6 +309,7 @@
     {
       "Number": "1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure address space layout randomization (ASLR) is enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Address space layout randomization (ASLR) is an exploit mitigation technique which\nrandomly arranges the address space of key data areas of a process.\nNOTE Starting from FreeBSD 13.2 ASLR is enabled by default.",
@@ -296,6 +322,7 @@
     {
       "Number": "1.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure core dump backtraces are disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A core dump is the memory of an executable program. It is generally used to determine\nwhy a program aborted. It can also be used to glean confidential information from a core\nfile.",
@@ -308,6 +335,7 @@
     {
       "Number": "1.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure core dump storage is disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A core dump is the memory of an executable program. It is generally used to determine\nwhy a program aborted. It can also be used to glean confidential information from a core\nfile.",
@@ -319,6 +347,7 @@
     {
       "Number": "1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure message of the day is configured properly (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The contents of the /etc/motd file are displayed to users after login and function as a\nmessage of the day for authenticated users.\nUnix-based systems have typically displayed information about the OS release and\npatch level upon logging in to the system. This information can be useful to developers\nwho are developing software for a particular OS platform.",
@@ -330,6 +359,7 @@
     {
       "Number": "1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure local login warning banner is configured properly (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The contents of the /etc/issue file are displayed to users prior to login for local\nterminals.\nUnix-based systems typically display information about the OS release and patch level\nupon logging in. This information can be useful to developers who are developing\nsoftware for a particular OS platform. FreeBSD does not use the issue file by default.\nsshd needs to be configured properly to utilize the /etc/issue file.",
@@ -341,6 +371,7 @@
     {
       "Number": "1.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure remote login warning banner is configured properly (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The contents of the /etc/issue.net file are displayed to users prior to login for remote\nconnections from configured services.\nUnix-based systems have typically displayed information about the OS release and\npatch level upon logging in to the system. This information can be useful to developers\nwho are developing software for a particular OS platform.\nFreeBSD does not specifically utilizes issue.net. This is only required for telnetd or\nftpd.",
@@ -352,6 +383,7 @@
     {
       "Number": "1.6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to /etc/motd is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The contents of the /etc/motd file are displayed to users after login and function as a\nmessage of the day for authenticated users.",
@@ -363,6 +395,7 @@
     {
       "Number": "1.6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to /etc/issue is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The contents of the /etc/issue file are displayed to users prior to login for local\nterminals.",
@@ -375,6 +408,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure time synchronization is in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Synchronize system time between all systems in an environment using a service such\nas the Network Time Protocol (NTP) daemon, ntpd or chrony which are designed to\nsynchronize system clocks across a variety of systems using a source that is accurate.\nNTP can be configured to be a client and/or a server.\nNote: If another method for time synchronization is being used, this section may be\nskipped.",
@@ -386,6 +420,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure autofs services are not in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The autofs service allows automatic mounting of devices, which typically includes\nCD/DVDs and USB drives.",
@@ -399,6 +434,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ftp server services are not in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "FTP (File Transfer Protocol) is a traditional and widely used standard tool for\ntransferring files between a server and clients over a network, especially where no\nauthentication is necessary (permits anonymous users to connect to a server).\nFreeBSD ships with one basic ftpd in the base system and there is also the famous\nvsftpd available through package.",
@@ -411,6 +447,7 @@
     {
       "Number": "2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure message access server services are not in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The dovecot and cyrus-imapd services are open source IMAP and POP3 server\npackages.",
@@ -423,6 +460,7 @@
     {
       "Number": "2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure network file system services are not in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Network File System (NFS) is one of the first and most widely distributed file\nsystems in the UNIX environment. It provides the ability for systems to mount file\nsystems of other servers through the network. FreeBSD ships with an NFS Server in\ndisabled state in the base system.",
@@ -434,6 +472,7 @@
     {
       "Number": "2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure nis server services are not in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Network Information Service (NIS), formerly known as Yellow Pages, is a client-\nserver directory service protocol used to distribute system configuration files. The NIS\nclient ( ypbind ) was used to bind a machine to an NIS server and receive the\ndistributed configuration files.",
@@ -445,6 +484,7 @@
     {
       "Number": "2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rpcbind services are not in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The rpcbind utility maps RPC services to the ports on which they listen. RPC\nprocesses notify rpcbind when they start, registering the ports they are listening on and\nthe RPC program numbers they expect to serve. The client system then contacts\nrpcbind on the server with a particular RPC program number. The rpcbind redirects\nthe client to the proper port number so it can communicate with the requested service.\nPortmapper is an RPC service, which always listens on tcp and udp 111, and is used to\nmap other RPC services (such as nfs, nlockmgr, quotad, mountd, etc.) to their\ncorresponding port number on the server. When a remote host makes an RPC call to\nthat server, it first consults with portmap to determine where the RPC server is listening.",
@@ -456,6 +496,7 @@
     {
       "Number": "2.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure snmp services are not in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Simple Network Management Protocol (SNMP) is a widely used protocol for monitoring\nthe health and welfare of network equipment, computer equipment and devices like\nUPSs.\nNet-SNMP is a suite of applications used to implement SNMPv1 (RFC 1157), SNMPv2\n(RFCs 1901-1908), and SNMPv3 (RFCs 3411-3418) using both IPv4 and IPv6.\nSupport for SNMPv2 classic (a.k.a. \"SNMPv2 historic\" - RFCs 1441-1452) was dropped\nwith the 4.0 release of the UCD-snmp package.\nThe Simple Network Management Protocol (SNMP) server is used to listen for SNMP\ncommands from an SNMP management system, execute the commands or collect the\ninformation and then send results back to the requesting system.",
@@ -468,6 +509,7 @@
     {
       "Number": "2.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure telnet server services are not in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The freebsd-telnetd package contains the telnet daemon, which accepts\nconnections from users from other systems via the telnet protocol.",
@@ -480,6 +522,7 @@
     {
       "Number": "2.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure tftp server services are not in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Trivial File Transfer Protocol (TFTP) is a simple protocol for exchanging files between\ntwo TCP/IP machines. TFTP servers allow connections from a TFTP Client for sending\nand receiving files.",
@@ -492,6 +535,7 @@
     {
       "Number": "2.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure web proxy server services are not in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Squid is a standard proxy server used in many distributions and environments.",
@@ -505,6 +549,7 @@
     {
       "Number": "2.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure mail transfer agents are configured for local-only mode (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Mail Transfer Agents (MTA), such as sendmail and Postfix, are used to listen for\nincoming mail and transfer the messages to the appropriate user or mail server. If the\nsystem is not intended to be a mail server, it is recommended that the MTA be\nconfigured to only process local mail.",
@@ -516,6 +561,7 @@
     {
       "Number": "2.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only approved services are listening on a network interface (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A network port is identified by its number, the associated IP address, and the type of the\ncommunication protocol such as TCP or UDP.\nA listening port is a network port on which an application or process listens on, acting as\na communication endpoint.\nEach listening port can be open or closed (filtered) using a firewall. In general terms, an\nopen port is a network port that accepts incoming packets from remote locations.",
@@ -528,6 +574,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IPv6 status is identified (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Internet Protocol Version 6 (IPv6) is the most recent version of Internet Protocol (IP). It's\ndesigned to supply IP addressing and additional security to support the predicted\ngrowth of connected devices. IPv6 is based on 128-bit addressing and can support 340\nundecillion, which is 340,282,366,920,938,463,463,374,607,431,768,211,456 unique\naddresses.\nFeatures of IPv6\n• Hierarchical addressing and routing infrastructure\n• Stateful and Stateless configuration\n• Support for quality of service (QoS)\n• An ideal protocol for neighboring node interaction",
@@ -542,6 +589,7 @@
     {
       "Number": "3.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure sctp kernel module is not available (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Stream Control Transmission Protocol (SCTP) is a transport layer protocol used to\nsupport message-oriented communication, with several streams of messages in one\nconnection. It serves a similar function as TCP and UDP, incorporating features of both.\nIt is message-oriented like UDP, and ensures reliable in-sequence transport of\nmessages with congestion control like TCP.",
@@ -553,6 +601,7 @@
     {
       "Number": "3.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ip forwarding is disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The net.inet.ip.forwarding and net.inet6.ip.forwarding flags tell the system\nwhether it can forward packets.\nIn FreeBSD, there are also two other services, mainly gateway and ipv6_gateway, that\nenable the same behind the scenes.",
@@ -566,6 +615,7 @@
     {
       "Number": "3.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure packet redirect sending is disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "ICMP Redirects are used to send routing information to other hosts. As a host itself\ndoes not act as a router (in a host only configuration), there is no need to send\nredirects.",
@@ -579,6 +629,7 @@
     {
       "Number": "3.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure broadcast & multicast icmp requests are ignored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Broadcast ICMP request is an ICMP packet sent to all hosts in a subnet, used for\nnetwork diagnostics like discovering hosts or testing connectivity, but often disabled for\nsecurity reasons. Multicast ICMP request targets a specific group of subscribed hosts,\nallowing efficient data distribution for applications like streaming media, reducing\nbandwidth usage by sending data to multiple recipients simultaneously.\nThis will cause the system to ignore all ICMP echo and timestamp requests to\nbroadcast and multicast addresses.",
@@ -591,6 +642,7 @@
     {
       "Number": "3.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure icmp redirects are not accepted (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "ICMP redirect messages are packets that convey routing information and tell your host\n(acting as a router) to send packets via an alternate path. It is a way of allowing an\noutside routing device to update your system routing tables.",
@@ -603,6 +655,7 @@
     {
       "Number": "3.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure source routed packets are not accepted (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "In networking, source routing allows a sender to partially or fully specify the route\npackets take through a network. In contrast, non-source routed packets travel a path\ndetermined by routers in the network. In some cases, systems may not be routable or\nreachable from some locations (e.g. private addresses vs. Internet routable), and so\nsource routed packets would need to be used.",
@@ -615,6 +668,7 @@
     {
       "Number": "3.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure tcp syn cookies is enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "When tcp.syncookies is set, the kernel will handle TCP SYN packets normally until\nthe half-open connection queue is full, at which time, the SYN cookie functionality kicks\nin. SYN cookies work by not using the SYN queue at all. Instead, the kernel simply\nreplies to the SYN with a SYN/ACK, but will include a specially crafted TCP sequence\nnumber that encodes the source and destination IP address and port number and the\ntime the packet was sent. A legitimate connection would send the ACK packet of the\nthree way handshake with the specially crafted sequence number. This allows the\nsystem to verify that it has received a valid response to a SYN cookie and allow the\nconnection, even though there is no corresponding SYN in the queue.",
@@ -627,6 +681,7 @@
     {
       "Number": "3.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ipv6 router advertisements are not accepted (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "ICMPv6 RAs(Router Advertisements) are intended to help facilitate bootstrapping the\nconnectivity of an IPv6 node on a network. They tell the hosts on the LAN how they\nshould go about acquiring their global unicast IPv6 address and become productive\nmembers of the network. The RA also provides the end-node information about the\nlocal router and its ability to be the default gateway. This process is well documented in\nSection 4 of the IETF RFC 4861 “Neighbor Discovery for IP version 6 (IPv6)”.\nUnfortunately, there are some security risks related to ICMPv6 RA messages. On\nnetworks that do not yet use IPv6, the dual-stack hosts sit dormant waiting for an\neventual RA message to awaken their IPv6 connectivity. An attacker can craft a “rogue\nRA” message on these networks, get the dual-protocol nodes on the network to\nconfigure their IPv6 addresses and utilize the attacker’s system as their default\ngateway. The attacker can then easily perform a Man-In-The-Middle (MITM) attack\nwithout the user’s knowledge using this technique. This issue is documented in RFC\n6104 “Rogue IPv6 Router Advertisement Problem Statement”. On networks that already\nhave IPv6 running, rogue RAs can destabilize the network (and still perform a MITM\nattack).\nThis setting disables the system's ability to accept IPv6 router advertisements.",
@@ -639,6 +694,7 @@
     {
       "Number": "3.4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ipfw is enabled and configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The ipfw interface provides a new in-kernel packet classification framework that is\nbased on a network-specific Virtual Machine (VM) and an ipfw userspace command line\ntool.\nThe ipfw interface reuses the existing dummynet subsystems such as the existing hook\ninfrastructure, the connection tracking system, NAT, userspace queuing and logging\nsubsystem.",
@@ -651,6 +707,7 @@
     {
       "Number": "3.4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a single firewall utility is in use (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "FreeBSD ships with multiple firewall utilities, providing uses with options to best suit\ntheir environment. This section provides guidance to ensure that only one firewall utility\nis implemented.",
@@ -661,6 +718,7 @@
     {
       "Number": "4.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permissions on /etc/crontab are configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/crontab file is used by cron to control its own jobs. The commands in this\nitem make sure that root is the user and group owner of the file and that only the owner\ncan access the file.",
@@ -673,6 +731,7 @@
     {
       "Number": "4.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permissions on /etc/cron.d are configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/cron.d directory contains system cron jobs that need to run in a similar\nmanner to the hourly, daily weekly and monthly jobs from /etc/crontab, but require\nmore granular control as to when they run. The files in this directory cannot be\nmanipulated by the crontab command, but are instead edited by system administrators\nusing a text editor. The commands below restrict read/write and search access to user\nand group root, preventing regular users from accessing this directory.",
@@ -685,6 +744,7 @@
     {
       "Number": "4.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure crontab is restricted to authorized users (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "crontab is the program used to install, deinstall, or list the tables that drive the cron\ndaemon. Each user can have their crontab, and though these are files in\n/var/cron/tabs, they are not intended to be edited directly.\nIf the /var/cron/allow file exists, you must be listed (one user per line) therein to be\nallowed to use this command. If the /var/cron/allow file does not exist but the\n/var/cron/deny file does exist, then you must not be listed in the /var/cron/deny file\nto use this command.\nIf both files exist, /var/cron/allow precedents. This means that /var/cron/deny is\nnot considered when using the crontab.\nIf neither of these files exists, then depending on site-dependent configuration\nparameters, only the super user will be allowed to use this command, or all users will be\nable to use this command.\nRegardless of the existence of any of these files, the root administrative user is always\nallowed to set up a crontab.\nIf the files /var/cron/allow and /var/cron/deny exist, they must be world-readable.\nIf they are not, cron will only allow access to all users once the permissions are fixed.\nUnder the /var/cron/tabs directory, there is one file for each user's crontab. Users\ncannot edit the files under that directory directly to ensure that only users allowed by the\nsystem to run periodic tasks can add them, and only syntactically correct crontabs will\nbe written there.\nNote:\n• Even though a given user is not listed in cron.allow, cron jobs can still be run\nas that user\n• The files /var/cron/allow and /var/cron/deny, if they exist, only control\nadministrative access to the crontab command for scheduling and modifying cron\njobs",
@@ -696,6 +756,7 @@
     {
       "Number": "4.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure at is restricted to authorized users (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The at utility allows some moderately complex time specifications. It accepts times of\nthe form HHMM or HH:MM to run a job at a specific time of day. (If that time is already\npast, the next day is assumed.) As an alternative, the following keywords may be\nspecified: midnight, noon, or teatime (4pm) and time-of-day may be suffixed with AM or\nPM for running in the morning or the evening. The day on which the job is to be run may\nalso be specified by giving a date in the form month-name day with an optional year, or\ngiving a date of the forms DD.MM.YYYY, DD.MM.YY, MM/DD/YYYY, MM/DD/YY,\nMMDDYYYY, or MMDDYY. The specification of a date must follow the specification of\nthe time of day. Time can also be specified as: [now] + count time-units, where the time-\nunits can be minutes, hours, days, weeks, months or years and at may be told to run\nthe job today by suffixing the time with today and to run the job tomorrow by suffixing\nthe time with tomorrow.\nFor example, to run a job at 4pm three days from now, use at 4pm + 3 days, to run a job\nat 10:00am on July 31, use at 10am Jul 31 and to run a job at 1am tomorrow, use at\n1am tomorrow.\nThe superuser may use these commands in any case. For other users, permission to\nuse at is determined by the files /var/at/at.allow and /var/at/at.deny.\nIf the file /var/at/at.allow exists, only usernames mentioned in it are allowed to use\nat. In these two files, a user is considered to be listed only if the user name has no blank\nor other characters before it on its line and a newline character immediately after the\nname, even at the end of the file. Other lines are ignored and may be used for\ncomments.\nIf /var/at/at.allow does not exist, /var/at/at.deny is checked, every username\nnot mentioned in it is then allowed to use at.\nIf neither exists, only the superuser is allowed use of at. This is the default configuration.",
@@ -707,6 +768,7 @@
     {
       "Number": "4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permissions on /etc/ssh/sshd_config are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The file /etc/ssh/sshd_config contains configuration specifications for sshd.",
@@ -718,6 +780,7 @@
     {
       "Number": "4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permissions on SSH private host key files are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "An SSH private key is one of two files used in SSH public key authentication. In this\nauthentication method, the possession of the private key is proof of identity. Only a\nprivate key that corresponds to a public key will be able to authenticate successfully.\nThe private keys need to be stored and handled carefully, and no copies of the private\nkey should be distributed.",
@@ -729,6 +792,7 @@
     {
       "Number": "4.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permissions on SSH public host key files are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "An SSH public key is one of two files used in SSH public key authentication. In this\nauthentication method, a public key is a key that can be used for verifying digital\nsignatures generated using a corresponding private key. Only a public key that\ncorresponds to a private key will be able to authenticate successfully.",
@@ -741,6 +805,7 @@
     {
       "Number": "4.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd access is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Several options are available to limit which users and groups can access the system via\nSSH. It is recommended that at least one of the following options be leveraged:\n• AllowUsers: The AllowUsers variable allows the system administrator to allow\nspecific users to ssh into the system. The list consists of space-separated user\nnames. Numeric user IDs are not recognized with this variable. If a system\nadministrator wants to restrict user access further by only allowing the allowed\nusers to log in from a particular host, the entry can be specified in the form of\nuser@host.\n• AllowGroups: The AllowGroups variable allows the system administrator to\nallow specific groups of users to SSH into the system. The list consists of space-\nseparated group names. This variable does not recognize numeric group IDs.\n• DenyUsers: The DenyUsers variable allows the system administrator to deny\nspecific users the ability to ssh into the system. The list consists of space-\nseparated user names. Numeric user IDs are not recognized with this variable. If\na system administrator wants to restrict user access further by denying a user\naccess from a particular host, the entry can be specified as user@host.\n• DenyGroups: The DenyGroups variable allows the system administrator to deny\nspecific groups of users access to the system via SSH. The list consists of\nspace-separated group names; this variable does not recognize numeric group\nIDs.",
@@ -753,6 +818,7 @@
     {
       "Number": "4.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd Banner is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Banner parameter specifies a file whose contents must be sent to the remote user\nbefore authentication is permitted. By default, no banner is displayed.",
@@ -764,6 +830,7 @@
     {
       "Number": "4.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd Ciphers are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This variable limits the ciphers that SSH can use during communication.\nNote:\n• Some organizations may have stricter requirements for approved ciphers.\n• Ensure that ciphers used are in compliance with site policy.\n• The only \"strong\" ciphers currently FIPS 140-2 compliant are:\no aes256-ctr\no aes192-ctr\no aes128-ctr",
@@ -776,6 +843,7 @@
     {
       "Number": "4.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Note: To clarify, the two settings described below are only meant for idle connections\nfrom a protocol perspective and are not meant to check if the user is active or not. An\nidle user does not mean an idle connection. SSH does not and never had, intentionally,\nthe capability to drop idle users. In SSH versions before 8.2p1 there was a bug that\ncaused these values to behave in such a manner that they were abused to disconnect\nidle users. This bug has been resolved in 8.2p1 and thus it can no longer be abused\ndisconnect idle users.\nThe two options ClientAliveInterval and ClientAliveCountMax control the timeout\nof SSH sessions. Taken directly from man 5 sshd_config:\n• ClientAliveInterval Sets a timeout interval in seconds after which if no data\nhas been received from the client, sshd(8) will send a message through the\nencrypted channel to request a response from the client. The default is 0,\nindicating that these messages will not be sent to the client.\n• ClientAliveCountMax Sets the number of client alive messages which may be\nsent without sshd(8) receiving any messages back from the client. If this\nthreshold is reached while client alive messages are being sent, sshd will\ndisconnect the client, terminating the session. It is important to note that the use\nof client alive messages is very different from TCPKeepAlive. The client alive\nmessages are sent through the encrypted channel and therefore will not be\nspoofable. The TCP keepalive option en‐abled by TCPKeepAlive is spoofable.\nThe client alive mechanism is valuable when the client or server depend on\nknowing when a connection has become unresponsive. The default value is 3. If\nClientAliveInterval is set to 15, and ClientAliveCountMax is left at the default,\nunresponsive SSH clients will be disconnected after approximately 45 seconds.\nSetting a zero ClientAliveCountMax disables connection termination.",
@@ -789,6 +857,7 @@
     {
       "Number": "4.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd DisableForwarding is enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The DisableForwarding parameter disables all forwarding features, including X11,\nssh-agent(1), TCP, and StreamLocal. This option overrides all other forwarding-related\noptions and may simplify restricted configurations.\n• X11Forwarding allows tunneling X11 traffic through the connection to enable\nremote graphic connections.\n• ssh-agent is a program that holds private keys used for public key\nauthentication. Environment variables allow the agent to be located and\nautomatically used for authentication when logging in to other machines using\nSSH. SSH port forwarding is a mechanism in SSH for tunneling application ports\nfrom the client to the server or servers to clients. It can be used to add encryption\nto legacy applications and pass through firewalls. Some system administrators\nand IT professionals use it to open backdoors into the internal network from their\nhome machines.",
@@ -801,6 +870,7 @@
     {
       "Number": "4.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd HostbasedAuthentication is disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The HostbasedAuthentication parameter specifies if authentication is allowed\nthrough trusted hosts via the user of .rhosts, or /etc/hosts.equiv, along with\nsuccessful public key client host authentication.",
@@ -813,6 +883,7 @@
     {
       "Number": "4.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd IgnoreRhosts is enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The IgnoreRhosts parameter specifies that .rhosts and .shosts files will not be used\nin RhostsRSAAuthentication or HostbasedAuthentication.",
@@ -825,6 +896,7 @@
     {
       "Number": "4.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd KexAlgorithms is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Key exchange is any cryptography method that exchanges cryptographic keys between\ntwo parties, allowing the use of a cryptographic algorithm. If the sender and receiver\nwish to exchange encrypted messages, each must be equipped to encrypt messages to\nbe sent and decrypt messages received.\nNotes:\n• Kex algorithms have a higher preference the earlier they appear in the list\n• Some organizations may have stricter requirements for approved Key exchange\nalgorithms\n• Ensure that Key Exchange Algorithms used comply with site policy\n• The only Key Exchange Algorithms currently FIPS 140-2 approved are:\no ecdh-sha2-nistp256\no ecdh-sha2-nistp384\no ecdh-sha2-nistp521\no diffie-hellman-group-exchange-sha256\no diffie-hellman-group16-sha512\no diffie-hellman-group18-sha512\no diffie-hellman-group14-sha256",
@@ -837,6 +909,7 @@
     {
       "Number": "4.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd LoginGraceTime is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The LoginGraceTime parameter specifies the time allowed for successful\nauthentication to the SSH server. The longer the grace period is, the more open\nunauthenticated connections can exist. Like other session controls in this session, the\ngrace period should be limited to appropriate organizational limits to ensure the service\nis available for needed access.",
@@ -849,6 +922,7 @@
     {
       "Number": "4.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd LogLevel is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "LogLevel gives the verbosity level used when logging messages from sshd. The\npossible values are: QUIET, FATAL, ERROR, INFO, VERBOSE, DEBUG, DEBUG1, DEBUG2, and\nDEBUG3. The default is INFO. DEBUG and DEBUG1 are equivalent. DEBUG2 and DEBUG3\neach specify higher levels of debugging output.\nNote: Logging with a DEBUG level violates users' privacy and is not recommended.",
@@ -861,6 +935,7 @@
     {
       "Number": "4.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd MACs are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This variable limits the types of MAC algorithms that SSH can use during\ncommunication.\nNotes:\n• Some organizations may have stricter requirements for approved MACs.\n• Ensure that MACs used are in compliance with site policy.\n• The only \"strong\" MACs currently FIPS 140-2 approved are:\no HMAC-SHA1\no HMAC-SHA2-256\no HMAC-SHA2-384\no HMAC-SHA2-512",
@@ -873,6 +948,7 @@
     {
       "Number": "4.2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd MaxAuthTries is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The MaxAuthTries parameter specifies the maximum number of authentication\nattempts permitted per connection. When the login failure count reaches half the\nnumber, error messages will be written to the syslog file detailing the login failure.",
@@ -885,6 +961,7 @@
     {
       "Number": "4.2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd MaxSessions is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The MaxSessions parameter specifies the maximum number of open sessions\npermitted from a given connection.",
@@ -897,6 +974,7 @@
     {
       "Number": "4.2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd MaxStartups is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The MaxStartups parameter specifies the maximum number of concurrent\nunauthenticated connections to the SSH daemon.",
@@ -909,6 +987,7 @@
     {
       "Number": "4.2.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd PermitEmptyPasswords is disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The PermitEmptyPasswords parameter specifies if the SSH server allows login to\naccounts with empty password strings.",
@@ -921,6 +1000,7 @@
     {
       "Number": "4.2.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd PermitRootLogin is disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The PermitRootLogin parameter specifies if the root user can log in using SSH. The\ndefault is prohibit-password.",
@@ -933,6 +1013,7 @@
     {
       "Number": "4.2.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd PermitUserEnvironment is disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The PermitUserEnvironment option allows users to present environment options to\nthe SSH daemon.",
@@ -945,6 +1026,7 @@
     {
       "Number": "4.2.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd UsePAM is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The UsePAM directive enables the Pluggable Authentication Module (PAM) interface. If\nset to yes this will enable PAM authentication using\nChallengeResponseAuthentication and PasswordAuthentication directives in\naddition to PAM account and session module processing for all authentication types.",
@@ -956,6 +1038,7 @@
     {
       "Number": "4.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sudo is installed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "sudo allows a permitted user to execute a command as the superuser or another user,\nas specified by the security policy. The invoking user's real (not effective) user ID is\nused to determine the user name with which to query the security policy.",
@@ -967,6 +1050,7 @@
     {
       "Number": "4.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sudo commands use pty (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "sudo can be configured to run only from a pseudo terminal (pseudo-pty).",
@@ -979,6 +1063,7 @@
     {
       "Number": "4.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sudo log file exists (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Defaults logfile entry sets the path to the sudo log file. Setting a path turns on\nlogging to a file; negating this option turns it off. By default, sudo logs via syslog.",
@@ -992,6 +1077,7 @@
     {
       "Number": "4.3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure users must provide password for escalation (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The operating system must be configured so that users must provide a password for\nprivilege escalation.",
@@ -1004,6 +1090,7 @@
     {
       "Number": "4.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure re-authentication for privilege escalation is not disabled globally (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The operating system must be configured so that users must re-authenticate for\nprivilege escalation.",
@@ -1015,6 +1102,7 @@
     {
       "Number": "4.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sudo authentication timeout is configured correctly (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "sudo caches used credentials for a default of 5 minutes. This is for ease of use when\nthere are multiple administrative tasks to perform. The timeout can be modified to suit\nlocal security policies.",
@@ -1026,6 +1114,7 @@
     {
       "Number": "4.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to the su command is restricted (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The su command allows a user to run a command or shell as another user. Normally,\nthe su command can be executed by any user. By uncommenting the pam_wheel.so\nstatement in /etc/pam.d/su, the su command will only allow users in a specific groups\nto execute su. This group should be empty to reinforce the use of sudo for privileged\naccess.",
@@ -1037,6 +1126,7 @@
     {
       "Number": "4.4.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure password length is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "minlen - Minimum acceptable size for the new password.\nBelow are the minimum allowed password lengths for different kinds of\npasswords/passphrases. The keyword disabled can be used to disallow passwords of\na given kind regardless of length. Each subsequent number must be no larger than the\npreceding one.\nN0 is used for passwords consisting of characters from one character class only. The\ncharacter classes are digits, lower-case, upper-case, and other characters. There is\nalso a special class for non-ASCII characters that cannot be classified but are assumed\nto be non-digits.\nN1 is used for passwords consisting of characters from two character classes that do\nnot meet the requirements for a passphrase.\nN2 is used for passphrases. A passphrase must consist of sufficient words.\nN3 and N4 are used for passwords of characters from three and four-character classes,\nrespectively.\nIn addition to being sufficiently long, passwords must contain enough different\ncharacters for the character classes and the minimum length they have been checked\nagainst.",
@@ -1049,6 +1139,7 @@
     {
       "Number": "4.4.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure password quality is enforced for the root user (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "If the pam_passwdqc enforce=everyone option is enabled, the module will return an\nerror on the failed check, even if the user changing the password is the root.\nThis option is off by default, meaning only the message about the failed check is\nprinted, but root can change the password anyway.\nNote: The root user is not asked for an old password, so the checks that compare the\nold and new passwords are not performed.",
@@ -1061,6 +1152,7 @@
     {
       "Number": "4.4.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure pam_unix does not include nullok (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The nullok argument overrides the default action of pam_unix.so to prevent users\nfrom gaining access to a service if their official password is blank.",
@@ -1071,6 +1163,7 @@
     {
       "Number": "4.5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure strong password hashing algorithm is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A cryptographic hash function converts an arbitrary-length input into a fixed length\noutput. Password hashing performs a one-way transformation of a password, turning\nthe password into another string, called the hashed password.",
@@ -1083,6 +1176,7 @@
     {
       "Number": "4.5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure password expiration is 365 days or less (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The passwordtime parameter in /etc/login.conf allows an administrator to force\npasswords to expire once they reach a defined age. It is recommended that the\npasswordtime parameter be set to less than or equal to 365 days.",
@@ -1095,6 +1189,7 @@
     {
       "Number": "4.5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure password expiration warning days is 7 or more (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The warnpassword parameter in /etc/login.conf allows an administrator to notify\nusers that their password will expire in a defined number of days. It is recommended\nthat the warnpassword parameter be set to 7 or more days.",
@@ -1105,6 +1200,7 @@
     {
       "Number": "4.5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default group for the root account is GID 0 (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The usermod command can be used to specify which group the root account belongs\nto. This affects permissions of files that are created by the root account.",
@@ -1116,6 +1212,7 @@
     {
       "Number": "4.5.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root user umask is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The user file-creation mode mask (umask) is used to determine the file permission for\nnewly created directories and files. In FreeBSD, the default permissions for any newly\ncreated directory is 0755 (rwxr-xr-x), and for any newly created file it is 0644 (rw-r--\nr--). The umask modifies the default FreeBSD permissions by restricting (masking)\nthese permissions. The umask is not simply subtracted, but is processed bitwise. Bits\nset in the umask are cleared in the resulting file mode.\numask can be set with either Octal or Symbolic values:\n• Octal (Numeric) Value - Represented by either three or four digits. ie umask\n0027 or umask 027. If a four digit umask is used, the first digit is ignored. The\nremaining three digits effect the resulting permissions for user, group, and\nworld/other respectively.\n• Symbolic Value - Represented by a comma separated list for User u, group g,\nand world/other o. The permissions listed are not masked by umask. ie a umask\nset by umask u=rwx,g=rx,o= is the Symbolic equivalent of the Octal umask\n027. This umask would set a newly created directory with file mode drwxr-x---\nand a newly created file with file mode rw-r-----.\nroot user Shell Configuration Files:\n• /root/.profile - Is executed to configure the root users' shell before the initial\ncommand prompt. Is only read by login shells.\n• /root/.shrc - Is executed for interactive shells. only read by a shell that's\nboth interactive and non-login\numask is set by order of precedence. If umask is set in multiple locations, this order of\nprecedence will determine the system's default umask.\nOrder of precedence:\n1. /root/.profile\n2. /root/.shrc\n3. The system default umask",
@@ -1128,6 +1225,7 @@
     {
       "Number": "4.5.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure system accounts are secured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Several accounts are provided with most distributions that are used to manage\napplications and are not intended to provide an interactive shell. Furthermore, a user\nmay add special accounts not intended to provide an interactive shell.",
@@ -1140,6 +1238,7 @@
     {
       "Number": "4.5.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure nologin is not listed in /etc/shells (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "/etc/shells is a text file that contains the full pathnames of valid login shells. This file\nis consulted by chsh and is available to be queried by other programs.\nBe aware that there are programs that consult this file to find out if a user is a normal\nuser; for example, FTP daemons traditionally disallow access to users with shells not\nincluded in this file.",
@@ -1151,6 +1250,7 @@
     {
       "Number": "4.5.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default user umask is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The user file-creation mode mask (umask) determines the file permission for newly\ncreated directories and files. In FreeBSD, the default permission for any newly created\ndirectory is 0755 (rwxr-xr-x), and for any newly created file, it is 0644 (rw-r--r--).\nThe umask modifies the default FreeBSD permissions by restricting (masking) these\npermissions. The umask is not simply subtracted but is processed bitwise. Bits set in the\numask are cleared in the resulting file mode.\numask can be set with either Octal or Symbolic values:\n• Octal (Numeric) Value - Represented by three or four digits. ie umask 022 or\numask 027. If a four-digit umask is used, the first digit is ignored. The remaining\nthree digits affect the resulting permissions for user, group, and world/other,\nrespectively.\n• Symbolic Value - Represented by a comma separated list for User u, group g,\nand world/other o. The permissions listed are not masked by umask. i.e. a umask\nset by umask u=rwx,g=rx,o= is the Symbolic equivalent of the Octal umask\n027. This umask would set a newly created directory with file mode drwxr-x---\nand a newly created file with file mode rw-r-----.\nThe default umask can use the login class capability database /etc/login.conf\nmodule or in a System Wide Shell Configuration File. The user creating the\ndirectories or files has the discretion of changing the permissions via the chmod\ncommand or choosing a different default umask by adding the umask command into a\nUser Shell Configuration File, ( .cshrc or .shrc), in their home directory.\nSetting the default umask:\n• Login class capability database:\no will set the umask according to the system default in /etc/login.conf\nand user settings, solving the problem of different umask settings with\ndifferent shells, display managers, remote sessions, etc.\no The umask=<mask> value in the /etc/login.conf file is interpreted as\nOctal\n• System Wide Shell Configuration File:\no /etc/profile - used to set system-wide environmental variables on\nusers' shells. The variables are sometimes the same ones in the\n.profile; however, this file is used to set an initial PATH or PS1 for all\nshell users of the system. is only executed for interactive login shells,\nor shells executed with the --login parameter.\no /etc/profile.d - /etc/profile will execute the scripts within\n/etc/profile.d/*.sh. It is recommended to place your configuration in\na shell script within /etc/profile.d to set your own system-wide\nenvironmental variables.\no /etc/csh.cshrc - System-wide version of .cshrc.\nUser Shell Configuration Files:\n• ~/.profile - This is executed to configure your shell before the initial command\nprompt. Is only read by login shells.\n• ~/.shrc - Is executed for interactive shells if the user's shell is set to /bin/sh.\nonly read by a shell that's both interactive and non-login\n• ~/.cshrc - Is executed for interactive shells if the user's shell is set to /bin/csh.\nonly read by a shell that's both interactive and non-login\numask is set by order of precedence. If umask is set in multiple locations, this order of\nprecedence will determine the system's default umask.\nOrder of precedence:\n1. A file in /etc/profile.d/ ending in .sh - This will override any other system-\nwide umask setting\n2. In the file /etc/profile\n3. In the file /etc/login.conf",
@@ -1164,6 +1264,7 @@
     {
       "Number": "5.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure syslog is installed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The syslogd software is recommended for FreeBSD and is shipped with the base\nsystem.",
@@ -1175,6 +1276,7 @@
     {
       "Number": "5.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure syslogd service is enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that the syslogd service is enabled.",
@@ -1186,6 +1288,7 @@
     {
       "Number": "5.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure syslogd default file permissions are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "syslogd will create log files that do not already exist on the system. This setting\ncontrols what permissions will be applied to these newly created files. These settings\nare handled by a different tool newsyslog which also handles the logfile rotation and\nretention.",
@@ -1198,6 +1301,7 @@
     {
       "Number": "5.1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure logging is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/syslog.conf, /etc/syslog.d/*.conf and\n/usr/local/etc/syslog.d/*.conf files specify logging rules and which files are to be\nused to log certain classes of messages.",
@@ -1209,6 +1313,7 @@
     {
       "Number": "5.1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure syslog is configured to send logs to a remote log host (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Syslog supports the ability to send log events it gathers to a remote log host or to\nreceive messages from remote hosts, thus enabling centralized log management.",
@@ -1221,6 +1326,7 @@
     {
       "Number": "5.1.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rsyslog is not configured to receive logs from a remote client (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Syslog supports the ability to receive messages from remote hosts, thus acting as a log\nserver. Clients should not receive data from other hosts.",
@@ -1231,6 +1337,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure newsyslog is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The system includes the capability of rotating log files regularly to avoid filling up the\nsystem with logs or making the logs unmanageably large. The files\n/etc/newsyslog.conf, /etc/newsyslog.conf.d/*.conf and\n/usr/local/etc/newsyslog.conf.d/*.conf is the configuration file used to rotate\nlog files created by syslog.",
@@ -1242,6 +1349,7 @@
     {
       "Number": "5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all logfiles have appropriate access configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Log files stored in /var/log/ contain logged information from many services on the\nsystem and potentially from other logged hosts as well.",
@@ -1253,6 +1361,7 @@
     {
       "Number": "5.2.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditd service is enabled (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Turn on the auditd daemon to record system events.",
@@ -1264,6 +1373,7 @@
     {
       "Number": "5.2.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure audit log storage size is configured (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configure the maximum size of the audit log file. Once the log reaches the maximum\nsize, it will be rotated and a new log file will be started.",
@@ -1276,6 +1386,7 @@
     {
       "Number": "5.2.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure audit logs are not automatically deleted (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The expire-after specifies when audit log files will expire and be removed.",
@@ -1287,6 +1398,7 @@
     {
       "Number": "5.2.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure actions as another user are always logged (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "sudo provides users with temporarily elevated privileges to perform operations, either as\nthe superuser or another user.",
@@ -1297,6 +1409,7 @@
     {
       "Number": "5.2.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure events that modify the sudo log file are collected (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Monitor the sudo log file. If the system has been properly configured to disable the use\nof the su command and force all administrators to have to log in first and then use sudo\nto execute privileged commands, then all administrator commands will be logged to\n/var/log/sudo.log. Any time a command is executed, an audit event will be triggered\nas the /var/log/sudo.log file will be opened for write and the executed administration\ncommand will be written to the log.",
@@ -1307,6 +1420,7 @@
     {
       "Number": "5.2.3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure use of privileged commands are collected (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Monitor privileged programs, those that have the setuid and/or setgid bit set on\nexecution, to determine if unprivileged users are running these commands.",
@@ -1318,6 +1432,7 @@
     {
       "Number": "5.2.3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure discretionary access control permission modification events are collected (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Monitor changes to file permissions, attributes, ownership, and group. The parameters\nin this section track changes for system calls that affect file permissions and attributes.\nThe following commands and system calls affect the permissions, ownership, and\nvarious attributes of files.\n• chmod\n• fchmod\n• fchmodat\n• chown\n• fchown\n• fchownat\n• lchown\n• setxattr\n• lsetxattr\n• fsetxattr\n• removexattr\n• lremovexattr\n• fremovexattr\nIn all cases, an audit record will only be written for non-system user IDs and will ignore\nDaemon events.",
@@ -1328,6 +1443,7 @@
     {
       "Number": "5.2.3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure successful file system mounts are collected (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Monitor the use of the mount system call. The mount (and umount ) system call controls\nthe mounting and unmounting of file systems. The parameters below configure the\nsystem to create an audit record when the mount system call is used by a non-\nprivileged user",
@@ -1339,6 +1455,7 @@
     {
       "Number": "5.2.3.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure login and logout events are collected (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Monitor login and logout events.",
@@ -1350,6 +1467,7 @@
     {
       "Number": "5.2.3.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure file deletion events by users are collected (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Monitor the use of system calls associated with the deletion or renaming of files and file\nattributes. This configuration statement sets up monitoring for:\n• unlink - remove a file\n• unlinkat - remove a file attribute\n• rename - rename a file\n• renameat rename a file attribute system calls and tags them with the identifier\n\"delete\".",
@@ -1360,6 +1478,7 @@
     {
       "Number": "5.2.3.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure successful and unsuccessful attempts to use the usermod command are recorded (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The operating system must generate audit records for successful/unsuccessful uses of\nthe usermod command.",
@@ -1370,6 +1489,7 @@
     {
       "Number": "5.2.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the audit log directory is 0750 or more restrictive (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The audit log directory contains audit log files.",
@@ -1381,6 +1501,7 @@
     {
       "Number": "5.2.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure audit log files are mode 0640 or less permissive (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Audit log files contain information about the system and system activity.",
@@ -1391,6 +1512,7 @@
     {
       "Number": "5.2.4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure only authorized users own audit log files (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Audit log files contain information about the system and system activity.",
@@ -1401,6 +1523,7 @@
     {
       "Number": "5.2.4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure only authorized groups are assigned ownership of audit log files (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Audit log files contain information about the system and system activity.",
@@ -1411,6 +1534,7 @@
     {
       "Number": "5.2.4.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure audit configuration files are restrictive (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Audit configuration files control auditd and what events are audited.",
@@ -1421,6 +1545,7 @@
     {
       "Number": "5.2.4.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure audit configuration files are owned by root (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Audit configuration files control auditd and what events are audited.",
@@ -1431,6 +1556,7 @@
     {
       "Number": "5.2.4.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure audit configuration files belong to group wheel (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Audit configuration files control auditd and what events are audited.",
@@ -1441,6 +1567,7 @@
     {
       "Number": "5.2.4.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure audit tools are 555 or more restrictive (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Audit tools include, but are not limited to, vendor-provided and open source audit tools\nneeded to successfully view and manipulate audit information system activity and\nrecords. Audit tools include custom queries and report generators.",
@@ -1451,6 +1578,7 @@
     {
       "Number": "5.2.4.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure audit tools are owned by root (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Audit tools include, but are not limited to, vendor-provided and open source audit tools\nneeded to successfully view and manipulate audit information system activity and\nrecords. Audit tools include custom queries and report generators.",
@@ -1461,6 +1589,7 @@
     {
       "Number": "5.2.4.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure audit tools belong to group wheel (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Audit tools include, but are not limited to, vendor-provided and open source audit tools\nneeded to successfully view and manipulate audit information system activity and\nrecords. Audit tools include custom queries and report generators.",
@@ -1471,6 +1600,7 @@
     {
       "Number": "5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AIDE is installed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Advanced Intrusion Detection Environment (AIDE) is an intrusion detection tool that\nuses predefined rules to check the integrity of files and directories in the FreeBSD\noperating system. AIDE has its own database for this purpose.\naide takes a snapshot of files and directories, including modification times, permissions,\nand file hashes. This snapshot can then be used to compare against the current state of\nthe filesystem to detect system modifications.",
@@ -1483,6 +1613,7 @@
     {
       "Number": "5.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure filesystem integrity is regularly checked (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Periodic checking of the filesystem integrity is needed to detect changes to the\nfilesystem.",
@@ -1495,6 +1626,7 @@
     {
       "Number": "6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permissions on /etc/passwd are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/passwd file contains user account information used by many system utilities,\nwhich must be readable for these utilities to operate.",
@@ -1507,6 +1639,7 @@
     {
       "Number": "6.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permissions on /etc/group are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/group file contains a list of all the valid groups defined in the system. The\ncommand below allows read/write access for root and read access for everyone else.",
@@ -1519,6 +1652,7 @@
     {
       "Number": "6.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permissions on /etc/master.passwd are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The /etc/master.passwd file is used to store the information about user accounts that\nis critical to the security of those accounts, such as the hashed password and other\nsecurity information.",
@@ -1531,6 +1665,7 @@
     {
       "Number": "6.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permissions on /etc/shells are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "/etc/shells is a text file that contains the full pathnames of valid login shells. This file\nis consulted by chsh and is available to be queried by other programs.",
@@ -1543,6 +1678,7 @@
     {
       "Number": "6.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure world writable files and directories are secured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "World writable files are the least secure. Data in world-writable files can be modified and\ncompromised by any user on the system. World writable files may also indicate an\nincorrectly written script or program that could potentially be the cause of a larger\ncompromise to the system's integrity. See the chmod(2) man page for more\ninformation.\nSetting the sticky bit on world writable directories prevents users from deleting or\nrenaming files in that directory that are not owned by them.",
@@ -1554,6 +1690,7 @@
     {
       "Number": "6.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no unowned or ungrouped files or directories exist (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Administrators may delete users or groups from the system and neglect to remove all\nfiles and/or directories owned by those users or groups.",
@@ -1565,6 +1702,7 @@
     {
       "Number": "6.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SUID and SGID files are reviewed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The owner of a file can set the file's permissions to run with the owner's or group's\npermissions, even if the user running the program is not the owner or a member of the\ngroup. The most common reason for a SUID or SGID program is to enable users to\nperform functions (such as changing their password) that require root privileges.",
@@ -1576,6 +1714,7 @@
     {
       "Number": "6.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure accounts in /etc/master.passwd use shadowed passwords (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Local accounts can use shadowed passwords. These passwords are saved in a\nshadow password file, /etc/master.passwd, encrypted by a salted one-way hash.\nAccounts with a shadowed password have an x in the second field in /etc/passwd.",
@@ -1587,6 +1726,7 @@
     {
       "Number": "6.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure /etc/master.passwd password fields are not empty (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "An account with an empty password field means that anybody may log in as that user\nwithout providing a password.",
@@ -1598,6 +1738,7 @@
     {
       "Number": "6.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all groups in /etc/passwd exist in /etc/group (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Over time, system administration errors and changes can lead to groups being defined\nin /etc/passwd but not in /etc/group .",
@@ -1609,6 +1750,7 @@
     {
       "Number": "6.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no duplicate UIDs exist (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Although the adduser or pw program will not let you create a duplicate User ID (UID),\nan administrator can manually edit the /etc/passwd file and change the UID field.",
@@ -1621,6 +1763,7 @@
     {
       "Number": "6.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no duplicate GIDs exist (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Although the pw program will not let you create a duplicate Group ID (GID), it is possible\nfor an administrator to manually edit the /etc/group file and change the GID field.",
@@ -1632,6 +1775,7 @@
     {
       "Number": "6.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no duplicate user names exist (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Although the adduser or pw program will not let you create a duplicate user name, it is\npossible for an administrator to manually edit the /etc/passwd file and change the\nusername.",
@@ -1643,6 +1787,7 @@
     {
       "Number": "6.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no duplicate group names exist (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Although the groupadd program will not let you create a duplicate group name, it is\npossible for an administrator to manually edit the /etc/group file and change the group\nname.",
@@ -1654,6 +1799,7 @@
     {
       "Number": "6.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root path integrity (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The root user can execute any command on the system and could be fooled into\nexecuting programs unintentionally if the PATH is not set correctly.",
@@ -1665,6 +1811,7 @@
     {
       "Number": "6.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root is the only UID 0 account (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Any account with UID 0 has superuser privileges on the system.",
@@ -1677,6 +1824,7 @@
     {
       "Number": "6.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure local interactive user home directories are configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The user home directory is space defined for the particular user to set local environment\nvariables and to store personal files. While the system administrator can establish\nsecure permissions for users' home directories, the users can easily override these.\nUsers can be defined in /etc/passwd without a home directory or with a home directory\nthat does not actually exist.",
@@ -1688,6 +1836,7 @@
     {
       "Number": "6.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure local interactive user dot files access is configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "While the system administrator can establish secure permissions for users' \"dot\" files,\nthe users can easily override these.\n• .forward file specifies an email address to forward the user's mail to.\n• .rhost file provides the \"remote authentication\" database for the rcp, rlogin, and\nrsh commands and the rcmd() function. These files bypass the standard\npassword-based user authentication mechanism. They specify remote hosts and\nusers that are considered trusted (i.e. are allowed to access the local system\nwithout supplying a password)\n• .netrc file contains data for logging into a remote host or passing authentication\nto an API.\n• .sh_history or .history file keeps track of the user’s last commands.",

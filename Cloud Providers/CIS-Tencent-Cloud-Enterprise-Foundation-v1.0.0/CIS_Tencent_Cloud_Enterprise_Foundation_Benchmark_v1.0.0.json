@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Tencent Cloud Enterprise Foundation Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Image Repositories Are Configured with Appropriate Permissions (Kubernetes Engine [TKE]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Repositories can be public or private. Public repositories allow all users on the internet\nto access and download images. If an image contains sensitive information, you are\nadvised to configure the repository as private to prevent information leakage.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that TKE Clusters Are Bound to Security Groups with Least-Privilege Rules (Kubernetes Engine [TKE]) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that each TKE cluster is bound to an appropriate security group and that the\nsecurity group rules enforce the principle of least privilege for network access to the\ncluster.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CLB Instances Are Bound to Security Groups with Least-Privilege Rules (Cloud Load Balancer [CLB]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that each CLB instance is bound to an appropriate security group and that the\nsecurity group rules enforce the principle of least privilege, for example, restricting\ninbound access on service ports to trusted IP address ranges.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Least-Privilege Policies Are Configured for COS Buckets (Cloud Object Storage [COS] ) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that bucket policies for COS buckets are configured according to the principle of\nleast privilege. Buckets must not be configured to allow unrestricted read access (for\nexample, read access for any user on the internet), as this can expose object names\nand data to unauthorized parties.",
@@ -57,6 +62,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Hotlink Protection Is Enabled for COS Buckets (Cloud Object Storage [COS]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that hotlink protection is enabled for COS buckets that are accessed over the\npublic network. Configure hotlink protection with an appropriate allowlist (and optional\nblocklist) so that only trusted domains or IP addresses can directly reference COS\nresources.",
@@ -70,6 +76,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Logging Is Enabled for COS Buckets (Cloud Object Storage [COS]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that logging is enabled for COS buckets. Configure the log management feature\nso that detailed access logs for a source bucket are written to a designated destination\nbucket in the same region.",
@@ -82,6 +89,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Cloud Workload Protection Platform Is Installed on All CVM Instances (Cloud Virtual Machine [CVM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that the Cloud Workload Protection Platform (CWP) agent is installed and\nrunning on all CVM instances. CWP provides security capabilities such as Trojan\ndetection and removal, password cracking interception, login behavior audit,\nvulnerability management, and asset component identification. Failure to install the\nCWP agent will expose CVM instances to network security threats and increase the risk\nof data leakage.",
@@ -95,6 +103,7 @@
     {
       "Number": "1.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that SSH Key-based Authentication Is Used for Linux CVM Login (Cloud Virtual Machine [CVM]) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that SSH key-based authentication is used for logging in to Linux CVM\ninstances instead of traditional password authentication. SSH key authentication is\nmore secure and convenient, and helps prevent unauthorized access caused by weak\nor compromised passwords. (Only applicable for Linux machines)",
@@ -108,6 +117,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CVM Instances Are Bound to Security Groups with Least-Privilege Rules (Cloud Virtual Machine [CVM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that each CVM instance is bound to an appropriate security group and that the\nsecurity group rules are configured based on the principle of least privilege. Trusted IP\nranges should be explicitly allowed for required service ports to ensure secure access,\nand unnecessary or broad access must be avoided.",
@@ -121,6 +131,7 @@
     {
       "Number": "1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that MariaDB Instances Are Bound to Security Groups with Least-Privilege Rules (MariaDB [MariaDB]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that each MariaDB instance is bound to an appropriate security group and that\nthe security group rules are configured based on the principle of least privilege. Trusted\nIP address ranges should be explicitly allowed for required database service ports, and\nunnecessary or broad access must be avoided.",
@@ -134,6 +145,7 @@
     {
       "Number": "1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that TDSQL for MySQL Instances Are Bound to Security Groups with Least-Privilege Rules (TDSQL for MySQL) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that each TDSQL for MySQL instance is bound to an appropriate security group\nand that the security group rules are configured based on the principle of least privilege.\nTrusted IP addresses should be explicitly allowed for required database service ports,\nand unnecessary or broad access must be avoided.",
@@ -147,6 +159,7 @@
     {
       "Number": "1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Intrusion Prevention Policies Are Configured and Enabled in Cloud Workload Protection Platform (Cloud Workload Protection Platform [CWP]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that intrusion prevention policies are configured and enabled in CWP, including\nfile (virus/Trojan) scanning rules and network attack detection rules. Proper\nconfiguration helps detect and block malicious files and network attacks on protected\nhosts in a timely manner.",
@@ -160,6 +173,7 @@
     {
       "Number": "1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Scheduled Vulnerability Scanning Is Configured and Enabled in Cloud Workload Protection Platform (Cloud Workload Protection Platform [CWP]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that scheduled vulnerability scanning policies are configured and enabled in\nCWP. Properly configured policies allow hosts to be scanned at regular intervals so that\nsecurity vulnerabilities can be identified and addressed in a timely manner.",
@@ -173,6 +187,7 @@
     {
       "Number": "1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Security Baseline Check Policies Are Configured and Enabled in Cloud Workload Protection Platform (Cloud Workload Protection Platform [CWP]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that security baseline check policies are configured and enabled in CWP.\nSecurity baseline checks evaluate host configuration against defined baseline\nrequirements and help identify configuration compliance issues in a timely manner.",
@@ -186,6 +201,7 @@
     {
       "Number": "1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Security Groups Are Configured with Least- Privilege Rules for CVM Instances (Cloud Virtual Machine [CVM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that security groups are created and used to control network access to CVM\ninstances. Security group rules must be configured based on the principle of least\nprivilege so that only trusted IP address ranges and required ports are allowed,\nreducing unnecessary exposure of CVM assets.",
@@ -199,6 +215,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that API Keys Are Not Enabled for High-privilege Sub- accounts (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that high-privilege sub-accounts (for example, sub-accounts with super\nadministrator-level permissions) do not have active API keys. API keys are used for\nprogrammatic access and are often stored in codes, scripts, or configuration files,\nmaking them prone to leakage. If a high-privilege API key is compromised, an attacker\nmay gain control over a wide range of cloud resources.",
@@ -211,6 +228,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Sub-account Passwords Expire Within 365 Days or Less (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that sub-account password policies enforce periodic password changes. Sub-\naccount passwords are primary credentials for interactive access. If passwords are not\nchanged for extended periods (for example, more than 365 days), the risk of password\ncompromise and long-term unauthorized use increases.",
@@ -223,6 +241,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Sub-accounts Do Not Have Both Programmatic and Console Access Enabled (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that sub-accounts are not granted both programmatic access (API keys) and\nuser interface (console) access at the same time, unless there is a clearly justified\nbusiness need. Simultaneously enabling both access methods expands the account’s\nattack surface and can blur the distinction between human users and\nmachine/automation accounts, increasing the risk of misuse if credentials are\ncompromised.",
@@ -235,6 +254,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that No API Keys Are Enabled for Root Accounts (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that API keys are not created or enabled for root accounts. Root accounts\ntypically have full administrative permissions over all resources under the account, and\nAPI keys provide programmatic access that is often embedded in code, scripts, or\nconfiguration files, making them prone to leakage. If a root account API key is\ncompromised, an attacker could gain extensive control over cloud assets.",
@@ -248,6 +268,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that MFA Is Enabled for Sub-account Operation Protection (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that sub-accounts are bound to an MFA device and that Operation Protection is\nconfigured to require MFA verification for sensitive operations. Without MFA binding,\nsub-accounts cannot use MFA for secondary verification during critical operations,\nincreasing the risk of unauthorized or high-impact changes.",
@@ -260,6 +281,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that API Keys Are Removed from Unused Accounts (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that API keys (AK/SK) are not retained for accounts that have never been used\nto log in and provide no operational value. Leaving such unused API keys enabled\nunnecessarily expands the attack surface and may provide attackers with additional\nentry points if the keys are exposed.",
@@ -272,6 +294,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that MFA Is Enabled for Sub-account Login Protection (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that sub-accounts are bound to an MFA device and that Login Protection is\nconfigured to require MFA verification during login. Without MFA binding, sub-accounts\ncannot use MFA for secondary verification at login, increasing the risk of account\ncompromise through stolen or guessed passwords.",
@@ -284,6 +307,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that API Keys Unused for a Defined Period Are Removed from Sub-accounts (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that sub-account API keys that have not been used for an extended period (for\nexample, 30 days or more) are identified and removed. Long-unused or deprecated API\nkeys provide little to no operational value while expanding the attack surface and may\nbe misused by former users or malicious actors if exposed.",
@@ -296,6 +320,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Sub-account API Keys Are Rotated Every 90 Days or Less (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that sub-account API keys (AK/SK) are rotated regularly (for example, at least\nevery 90 days). Sub-account API keys are primary credentials for programmatic access.\nIf keys are not changed for an extended period, the likelihood and impact of key\ncompromise increase.",
@@ -309,6 +334,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Login Protection Is Enabled for Root Accounts (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that login protection (multi-factor authentication or equivalent) is enabled for root\naccounts. The root account typically has full administrative permissions over all\nresources under the account. If a root account is compromised, all associated cloud\nassets are at very high risk. Enabling login protection adds a second step to the login\nprocess and reduces the likelihood of successful malicious logins.",
@@ -321,6 +347,7 @@
     {
       "Number": "2.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that No More Than One Active Access Key Exists per Sub-account (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that each sub-account has no more than one active API key (AK/SK).\nMaintaining multiple API keys for the same sub-account increases the credential\nexposure surface and complicates management. If any of these keys are leaked,\nattackers gain additional opportunities to abuse programmatic access.",
@@ -333,6 +360,7 @@
     {
       "Number": "2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that MFA Is Enabled for Root Account Operation Protection (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that multi-factor authentication (MFA) is enabled for operation protection on the\nroot account. The root account typically has full administrative privileges over all\nresources under the account. If a root account is misused—either through human error\nor malicious compromise—critical cloud assets may be affected. Enabling MFA for\nsensitive operations adds an extra verification step beyond username and password,\nreducing the likelihood and impact of unauthorized or erroneous changes.",
@@ -345,6 +373,7 @@
     {
       "Number": "2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Sub-accounts Unused for 45 Days or Longer Are Disabled (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that sub-accounts which have been inactive for an extended period (for\nexample, 45 days or more) and are no longer required are identified and deleted.\nDeprecated or unused sub-accounts may still retain permissions and credentials,\nincreasing the risk of unauthorized access, asset unavailability, or data breaches if they\nare abused by former users or attackers.",
@@ -357,6 +386,7 @@
     {
       "Number": "2.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that CAM Policies Comply with the Principle of Least Privilege (Cloud Access Management [CAM]) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that sub-accounts are granted only the minimum permissions required to\nperform their duties. Assigning excessive or high-level permissions to sub-accounts\nsignificantly increases security risk; if such an account is compromised, an attacker may\ngain broad control over cloud resources and sensitive data.",
@@ -370,6 +400,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CLB Instances Are Configured with Health Checks and Proactively Monitored (Cloud Load Balancer [CLB]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that Cloud Load Balancer (CLB) instances are operating in a normal state.\nAbnormal CLB instances may forward requests to incorrect backend targets or fail to\nforward traffic, resulting in service unavailability, request failures, or degraded\nperformance.",
@@ -382,6 +413,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CLB Does Not Forward High-Risk Ports (Cloud Load Balancer [CLB]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that Cloud Load Balancer (CLB) instances do not expose high-risk management\nor internal service ports to the public network. CLB listeners should only forward\nrequired public service ports (for example, 80 and 443), and must not forward\nadministrative or internal ports (for example, SSH, RDP, and database ports) directly to\nthe internet.",
@@ -393,6 +425,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that No CLB Listeners Allow Ingress from 0.0.0.0/0 to Non-Service Ports (Cloud Load Balancer [CLB]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that Cloud Load Balancer (CLB) instances do not allow unrestricted (0.0.0.0/0)\naccess to non-service ports. CLB listeners and access control settings should be\nconfigured so that only required service ports (for example, 80 and 443, or other\napproved application ports) are accessible, and non-service or internal ports are not\nexposed to all IP address ranges.",
@@ -405,6 +438,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Certificate Associated with CLB Is Within the Validity Period (Cloud Load Balancer [CLB]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Certificates managed within the CLB service should be monitored for expiration and\nremoved or updated promptly once they expire.",
@@ -417,6 +451,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CFS File Systems Are Associated with Permission Groups According to the Principle of Least Privilege (Cloud File Storage [CFS]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that each Cloud File Storage (CFS) file system is associated with an appropriate\npermission group and that the permission group rules are configured according to the\nprinciple of least privilege. Only trusted IP address ranges should be allowed to access\nrequired service ports, and unnecessary or overly broad access (for example, allowing\nall IP addresses) must be avoided.",
@@ -429,6 +464,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Redis® Is Associated with a Security Group Configured with Least-privilege Network Access Rules (CloudDB for Redis® [Redis®]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that each CloudDB for Redis® instance is associated with an appropriate\nsecurity group and the security group rules are configured according to the principle of\nleast privilege. Only trusted IP address ranges should be allowed to access the required\nRedis service ports, and broad or unnecessary access (for example, allowing all IP\naddresses) must be avoided.",
@@ -442,6 +478,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that No Security Groups Allow Ingress from 0.0.0.0/0 to Remote Server Administration Ports (Cloud Virtual Machine [CVM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that security groups do not contain overly permissive inbound rules (for\nexample, allowing all IP ranges such as 0.0.0.0/0 or all ports). Overly broad security\ngroup rules can expose internal services directly to the internet and significantly\nincrease the risk of unauthorized access and attack.",
@@ -454,6 +491,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that No Security Groups Allow Ingress from 0.0.0.0/0 to Non-Service Ports (Cloud Virtual Machine [CVM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that security group rules do not allow open access from all IP segments (for\nexample, 0.0.0.0/0) to non-service ports on CVM instances. Security groups act as\nvirtual firewalls and should be configured according to the principle of least privilege so\nthat only trusted IP addresses and required service ports are allowed.",
@@ -466,6 +504,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Default Domain Names Are Set for HTTP/HTTPS Listeners (Cloud Load Balancer [CLB]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that a default domain (Default Server) is configured for each HTTP/HTTPS\nlistener on CLB instances. When a client request does not match any configured\ndomain name for that listener, CLB forwards the request to the default domain. By\ndefining forwarding rules for the default domain, unmatched or potentially illegitimate\nrequests can be directed to a blackhole route or other non-sensitive target, preventing\nthem from reaching backend real servers (RS).",
@@ -478,6 +517,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that No Network ACLs Allow Ingress from 0.0.0.0/0 to Remote Server Administration Ports (Virtual Private Cloud [VPC]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that network ACLs associated with subnets do not contain inbound rules that\nallow unrestricted traffic from any source. Inbound rules that permit all protocols and all\nports from 0.0.0.0/0 (action: Allow) expose the subnet to unnecessary risk and broad\nexternal access. Network ACLs should be configured according to the principle of least\nprivilege, allowing only required traffic from trusted IP ranges.",
@@ -489,6 +529,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that No Network ACLs Allow Ingress from 0.0.0.0/0 to Non-Service Ports (Virtual Private Cloud [VPC]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that network ACLs associated with subnets do not contain overly permissive\ninbound rules for non-service ports. For the purpose of this control, service ports are\ndefined as TCP ports 80 and 443. Any inbound rule that allows traffic from 0.0.0.0/0 to\nports other than 80 and 443 with action Allow can unnecessarily expose the subnet and\nits assets to the public network and is considered non-compliant.",
@@ -500,6 +541,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Connectivity from VPC to Underlay Network Is Governed by Least-privilege Access Controls (Virtual Private Cloud [VPC]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that access from VPC networks to the Underlay network (for example, to public\nservices or PaaS products deployed in the Underlay) is explicitly controlled and limited\nto the minimum required scope. Access policies must restrict the VPCs, subnets,\ndestination VIPs, and ports according to specific business requirements, rather than\nallowing broad or unrestricted connectivity.",
@@ -511,6 +553,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Scheduled Snapshot Policies Are Configured for CBS Volumes (Cloud Block Storage [CBS]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is recommended that automatic scheduled snapshot policies are configured for CBS\nvolumes according to their business criticality. Periodic creation of snapshots improves\ndata durability and supports low-cost, high-efficiency disaster recovery.",
@@ -524,6 +567,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Scheduled Snapshot Policies Are Configured for Core CBS Volumes (Cloud Block Storage [CBS]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that automatic scheduled snapshots are enabled for core Cloud Block Storage\n(CBS) volumes (for example, system disks or critical data disks). Periodic snapshots\nimprove data security and support low-cost, high-availability disaster recovery for key\nworkloads.",
@@ -537,6 +581,7 @@
     {
       "Number": "4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Encryption Is Enabled for CBS (Cloud Block Storage [CBS]) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that Cloud Block Storage (CBS) volumes are encrypted to protect data at rest.\nEncrypted volumes help prevent unauthorized access, data leakage, and tampering,\nthereby strengthening the confidentiality and integrity of stored data.",
@@ -550,6 +595,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CBS Volumes Are Properly Mounted to Their Associated Instances (Cloud Block Storage [CBS]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "All CBS volumes should be in their expected state (either mounted to the correct CVM\ninstance or intentionally unmounted for maintenance/migration). Unmounted or\nabnormally mounted volumes may cause data inaccessibility, instance startup failures,\nor service interruptions.",
@@ -561,6 +607,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CFS File Systems Are in a Normal Operating State (Cloud File Storage [CFS]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "CFS file systems should be monitored and confirmed to be in a normal operating state.\nAbnormal file systems may result in access failures, data corruption, or service\ninterruption for workloads dependent on shared file storage.",
@@ -572,6 +619,7 @@
     {
       "Number": "4.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Server-Side Encryption Is Enabled for COS Buckets (Cloud Object Storage [COS]) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that server-side encryption is enabled for Cloud Object Storage (COS) buckets.\nServer-side encryption protects data at rest by automatically encrypting objects upon\nupload and decrypting them during access, reducing the risk of unauthorized access or\ndata exposure.",
@@ -585,6 +633,7 @@
     {
       "Number": "4.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Cross-Region Replication Is Enabled for COS Buckets (Cloud Object Storage [COS]) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that cross-region replication is enabled for Cloud Object Storage (COS) buckets.\nCross-region replication automatically and asynchronously copies new and updated\nobjects—including metadata and version information—from a source bucket to a\ndestination bucket in another region. Replication helps maintain identical object copies\nand supports disaster recovery by ensuring data redundancy across geographically\nseparated locations.",
@@ -598,6 +647,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Public Access Is Disabled for COS Buckets (Cloud Object Storage [COS]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that Cloud Object Storage (COS) buckets do not allow public read or public\nread/write access. Public access settings permit anonymous users to read or modify\nbucket data, resulting in significant data exposure and integrity risks. Buckets should be\nconfigured with private read/write permissions unless a specific, approved business\nneed exists.",
@@ -610,6 +660,7 @@
     {
       "Number": "4.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Server-Side Encryption Is Set to SSE-KMS for CSP Buckets with Full Access Permissions (Cloud Storage Private [CSP]) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "For CSP buckets that are configured with full access permissions, it is strongly\nrecommended to enable server-side encryption using KMS-managed keys (SSE-KMS).\nUnencrypted sensitive data stored in buckets is at risk of unauthorized access,\ntampering, and regulatory non-compliance, especially when broad access controls are\ngranted.",
@@ -623,6 +674,7 @@
     {
       "Number": "4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Automated Backups Are Enabled for MariaDB Instances (MariaDB) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that automated backups are enabled for MariaDB instances. Regular backups\n(for example, at least once per day) support data recovery in the event of accidental\ndeletion, data corruption, or infrastructure failures.",
@@ -636,6 +688,7 @@
     {
       "Number": "4.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Automated Backups Are Enabled for TDSQL for MySQL (TDSQL for MySQL) (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that automated backups are enabled for TDSQL for MySQL instances. Regular\nbackups (for example, at least once per day) protect against data loss caused by\naccidental deletion, data corruption, or system failures.",
@@ -649,6 +702,7 @@
     {
       "Number": "4.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Data Encryption Is Enabled for TDSQL for MySQL Instances (TDSQL for MySQL) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that storage encryption is enabled for TDSQL for MySQL instances. Storage\nencryption protects data at rest and helps prevent unauthorized access, tampering, or\nexposure of sensitive information.",
@@ -662,6 +716,7 @@
     {
       "Number": "4.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Automated Backups Are Enabled for TDSQL for PostgreSQL (TDSQL for PostgreSQL) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify that automatic backups are enabled for the TDSQL for PostgreSQL instance and\nthat data is backed up at least once every 24 hours.",
@@ -674,6 +729,7 @@
     {
       "Number": "4.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Automated Backups Are Enabled for Redis® Instances (CloudDB for Redis® [Redis®]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify that automatic backups are enabled for CloudDB for Redis® instances and that\nthe backup cycle and retention period meet minimum requirements.",
@@ -686,6 +742,7 @@
     {
       "Number": "4.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Scheduled Snapshot Policies Are Configured for CFS File Systems (Cloud File Storage [CFS]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify that automatic periodic snapshots are enabled for CFS file systems to enhance\ndata protection and support cost-effective disaster recovery.",
@@ -699,6 +756,7 @@
     {
       "Number": "4.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Off-Cloud Storage Is Configured for BRMS (Backup Recovery Management System [BRMS]) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "It is recommended to configure off-cloud storage for backup data managed by BRMS.\nVerify that off-cloud storage is configured to ensure that backup copies are not stored\nsolely within the cloud environment, thereby reducing the risk of data loss caused by\ncloud-level failures.",
@@ -711,6 +769,7 @@
     {
       "Number": "4.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Backup Resource Sets Are Configured to Include All Critical Data in BRMS (Backup Recovery Management System [BRMS]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify that resource sets are correctly configured to ensure that backup tasks include all\ncritical data and avoid incomplete backups.",
@@ -722,6 +781,7 @@
     {
       "Number": "4.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Retention Policy Is Configured for Backup Policies in BRMS (Backup Recovery Management System [BRMS]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "If retention policies are not enabled, backup data will accumulate without cleanup. This\nmay lead to storage exhaustion and subsequent backup failures.",
@@ -733,6 +793,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CVM Instances Are Running Normally (Cloud Virtual Machine [CVM]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Abnormal CVM instance status may cause service disruption. Regular verification helps\nensure that any anomalies are not caused by unexpected changes or failures.",
@@ -745,6 +806,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Multi-level Approval Workflows Are Configured for High-Risk Operations (Approval Management) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Performing high-risk operations without prior approval may lead to operational mistakes\nthat could affect system stability or service availability. Regular verification helps ensure\nthat appropriate approval controls are in place.",
@@ -756,6 +818,7 @@
     {
       "Number": "5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that High-Risk Script and Command Detection Is Enabled (Application Operations Platform) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Delivering high-risk commands (such as shutdown, reboot, or delete operations)\nthrough scripts without interception may result in unintended changes or service impact.\nVerification is required to ensure that command detection and blocking rules are\nproperly configured.",
@@ -767,6 +830,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Independent Roles and ACL Policies Are Configured for Producers and Consumers (TDMQ for CKafka [CKafka]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Lack of independent roles and granular access control for producers and consumers\nmay lead to unauthorized access, data disorder, or invalid business data across Kafka\ntopics.",
@@ -779,6 +843,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Independent Roles Are Configured for Producers and Consumers to Produce and Consume Different Namespace Resources (TDMQ for Apache Pulsar [TDMQ Pulsar]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configuring independent roles for each producer and consumer can largely avoid issues\nsuch as data disorder and invalid business data caused by unclear permissions.",
@@ -791,6 +856,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Independent Roles Are Configured for Producers and Consumers to Produce and Consume Different Namespace Resources (TDMQ for Apache RocketMQ [TDMQ RocketMQ]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Absence of independent roles and granular permissions for producers and consumers\nmay lead to unauthorized access, data disorder, or invalid business data within\nnamespace resources.",
@@ -804,6 +870,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Distinct User Accounts and Permission Policies Are Configured for Producers and Consumers (TDMQ for RabbitMQ [TDMQ RabbitMQ]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Lack of separate user accounts and explicit permissions for producers and consumers\nmay lead to unauthorized access, data disorder, or invalid business data within\ndesignated cluster.",
@@ -816,6 +883,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Deployment Groups Are Isolated by Projects for Different Tenants (Cloud Task [TCT]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Failure to isolate deployment groups across tenants may result in cross-tenant data\nexposure, resource contention, or unintended modification of tasks and workflows.",
@@ -828,6 +896,7 @@
     {
       "Number": "6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Different Tenants or Services Are Isolated Through Transaction Grouping or DTF Cluster Configuration (Distributed Transaction Framework [DTF]) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Lack of isolation between tenants or services may result in data exposure, transaction\nconflicts, resource contention, or difficulty attributing operational activities during audits.",

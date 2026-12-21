@@ -34,13 +34,15 @@ Test on a virtual machine or take a backup first. Without `--apply` nothing is c
 ./l1_almalinux_os_10_v1.sh --show                 # list the settings and their commands
 sudo ./l1_almalinux_os_10_v1.sh --apply           # run the ready settings
 sudo ./l1_almalinux_os_10_v1.sh --apply --only ID # run one setting, also a review one
+./l1_almalinux_os_10_v1.sh --check                 # audit: what passes and fails, nothing changed
+sudo ./l1_almalinux_os_10_v1.sh --undo BACKUP --apply # undo a run from its backup folder
 ```
 
 Each script holds only its own level, so for Level 2 run the Level 1 script as well.
 Some settings are only for one kind of computer. Choose it with `--profile server` or `--profile workstation`.
 `remediation.md` has the full steps, including those done in a console or a settings file.
 
-**Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
+`--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
 ## Review first (201)
 

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Cisco Firepower Threat Defense Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to the local Admin account (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The default Admin user should never be used for anything outside of initial setup.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do not use the default \"admin\" account (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The use of named accounts is recommended for all access to the Firepower interface.\nThe default \"admin\" account should only be used in exceptional circumstances.",
@@ -29,6 +32,7 @@
     {
       "Number": "1.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use an External Authentication Source for Administrative Logins (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "By default, the Firepower administrative account is set during installation (commonly to\n\"admin\", but any value appropriate to the organization is fine), and is locally defined. It is\nrecommended that a back-end directory be used to authenticate all other administrative\naccess of all levels.",
@@ -42,6 +46,7 @@
     {
       "Number": "1.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable SSHv2 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "SSHv2 is the preferred choice for secure remote access. Once configured it allows for\nan encrypted connection to the remote device.",
@@ -52,6 +57,7 @@
     {
       "Number": "1.1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Appropriate Roles for all Administrative Users (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Firepower Management platform has the ability to assign roles (RBAC) to each\nadministrative user.",
@@ -64,6 +70,7 @@
     {
       "Number": "1.1.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Use Dedicated User Accounts for API Access (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Keeping standard admin users (who use the UI or occassionally the CLI) separate from\naccounts that are used for scripting and automation is a key security principal.",
@@ -76,6 +83,7 @@
     {
       "Number": "1.1.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict access to the FMC CLI (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "By default, there is one admin user with full administrator rights to the FTD CLI\ncommand line. This admin user can create multiple accounts and grant them either\nbasic, which is read-only, or config, which is read-write, access levels.",
@@ -89,6 +97,7 @@
     {
       "Number": "1.1.4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create a Realm (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A realm consists of one or more LDAP or Microsoft Active Directory servers that share\nthe same directory credentials. You must configure a realm to perform user and user\ngroup queries, user control, or to configure an authoritative identity source.",
@@ -102,6 +111,7 @@
     {
       "Number": "1.1.4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create an Identity Policy (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "An identity policy associates traffic on your network with an authoritative identity source\nand a realm.",
@@ -115,6 +125,7 @@
     {
       "Number": "1.1.4.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create an Identity Rule (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "These are the Rules that will be applied within your Identity Policy.",
@@ -128,6 +139,7 @@
     {
       "Number": "1.1.4.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Manage a Realm (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This section describes how to perform various maintenance tasks for a realm using\ncontrols on the Realms page.",
@@ -140,6 +152,7 @@
     {
       "Number": "1.1.4.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Compare Realms (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Utilize this technique to find differences between your Realms. You must be an Admin,\nAccess Admin, Network Admin, or Security Approver to perform this task.",
@@ -152,6 +165,7 @@
     {
       "Number": "1.1.4.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Manage an Identity Policy (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "In a multidomain deployment, the system displays policies created in the current\ndomain, which you can edit. It also displays policies created in ancestor domains, which\nyou cannot edit. To view and edit policies created in a lower domain, switch to that\ndomain.",
@@ -165,6 +179,7 @@
     {
       "Number": "1.1.4.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Manage an Identity Rule (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Describes the technique and ability to manage Identity Rule's.",
@@ -176,6 +191,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create Periodic Backups of Firepower Management Center (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "At a minimum, backing up the FMC server configuration is recommended. Backing up\nmanaged devices is usually not critical, the quickest recovery of a compromised\nFirepower device is to re-install it from scratch, then to use FMC to configure it by\ndeploying the appropriate policies to it.",
@@ -188,6 +204,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Scheduled Rule Updates (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Snort Vulnerability database should be automatically downloaded and deployed at\na reasonable cadence, preferably daily.",
@@ -200,6 +217,7 @@
     {
       "Number": "1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Scheduled Geolocation Updates (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Geo Location database should be automatically downloaded and deployed at a\nreasonable cadence, preferably daily.",
@@ -212,6 +230,7 @@
     {
       "Number": "1.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Update of URL Filtering Database (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The URL Filtering database should be automatically downloaded and deployed at a\nreasonable cadence, at a minimum daily.",
@@ -223,6 +242,7 @@
     {
       "Number": "1.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Regularly update the FMC Server Version (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Firepower Infrastructure OS Components are updated frequently by Cisco. It is\nrecommended that the version of the FMC Server be checked monthly at a minimum,\nand updated if recommended.",
@@ -235,6 +255,7 @@
     {
       "Number": "1.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Regularly update the Firepower Sensors (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Firepower Infrastructure OS Components are updated frequently by Cisco. It is\nrecommended that the version of the Firepower Sensors be checked monthly at a\nminimum, and updated if recommended. In most cases it is recommended that the\nFirepower Sensors be kept at the same version as the FMC Server. Because of the\nduration of the update process however, it is common to see the sensors \"lag\" slightly\nbehind the FMC Server due to constraints in scheduling maintenance windows.",
@@ -247,6 +268,7 @@
     {
       "Number": "1.4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create a Health Policy for your FMC Server (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Health Policy defines various settings indicating the overall health and resource\nutilization of the FMC Server and the Firepower Appliances.",
@@ -259,6 +281,7 @@
     {
       "Number": "1.4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Health Policy is assigned to the managed Firepower Appliances (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This checks to ensure that an appropriate Health Policy is assigned to all managed\nFirepower devices",
@@ -270,6 +293,7 @@
     {
       "Number": "1.4.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Health Policy is assigned to all FMC Servers (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This checks to ensure that an appropriate Health Policy is assigned to all managed\nFirepower devices",
@@ -281,6 +305,7 @@
     {
       "Number": "1.4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Central Logging for FMC (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Syslog allows for central logging in almost every environment in a format that almost all\nlogging infrastructure can consume. In higher security environments, SNMPv3 Traps\nshould be used (see Recommendations in Section 1.4.3)",
@@ -293,6 +318,7 @@
     {
       "Number": "1.4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Central Logging for FMC Managed Devices (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Syslog allows for central logging in almost every environment. In higher security\nenvironments, SNMPv3 Traps should be used (see Recommendation x.x.x)",
@@ -305,6 +331,7 @@
     {
       "Number": "1.4.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Monitor for Clock Drift within the Firepower Infrastructure (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This setting generates an alert if any of the various times in the Firepower infrastructure\ndo not agree with each other.",
@@ -317,6 +344,7 @@
     {
       "Number": "1.4.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set FMC Time Synchronization to Multiple Reliable NTP Source(s) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure the FMC Server to acquire it's time from a reliable source, consistent with\nyour organization's policies.",
@@ -329,6 +357,7 @@
     {
       "Number": "1.4.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Firepower Sensor / Devices to Synchronize time to FMC (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Set all managed Firepower devices to acquire their time synchronization from the FMC\nServer.",
@@ -341,6 +370,7 @@
     {
       "Number": "1.4.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Audit Logging to be Sent to Syslog (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Audit Logging logs the details of all configuration changes.",
@@ -353,6 +383,7 @@
     {
       "Number": "1.4.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "If SNMP is configured, ensure that SNMP v3 only is used to Manage your FMC Server (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that if SNMP is configured, that only SNMPv3 is enabled for FMC",
@@ -365,6 +396,7 @@
     {
       "Number": "1.4.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "If SNMP is configured, ensure that SNMP v3 only is used to Manage your Firepower Managed Devices (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that if SNMP is configured, that only SNMPv3 is enabled.",
@@ -377,6 +409,7 @@
     {
       "Number": "1.5.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Run Scheduled Nmap Scans (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Internal subnets should be scanned periodically to discover new hosts and services,\nalso to identify when services or hosts are retired.",
@@ -388,6 +421,7 @@
     {
       "Number": "1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Database Retention Policies (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The various databases within Firepower are set to maximum values of events rather\nthan time periods, with an overall maximum count. These values vary by model (see the\n\"defaults\" section in this recommendation)",
@@ -401,6 +435,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Access Policy Default Logging (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Each Access Policy should have it's default logging set to send all events to both Syslog\nand the FMC Events Database. While it is also recommended that each rule have\nlogging explicitly defined, this recommendation is to prevent a situation where a\nmisconfigured rule results in matching traffic not being properly logged.",
@@ -413,6 +448,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create an outbound SSL Policy (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "As time moves forward, we see more and more traffic that was previously in clear text\nnow being implemented with encryption. This makes inspecting that traffic for malicious\nactivity more and more complex. Decrypting traffic for inspection makes that process\nmuch easier, however, privacy and legal factors should be considered before\nimplementing such as process. Decryption is governed by the \"SSL Policy\". In addition\nto site categories or individual sites, rules within that policy can be assigned by user\naccounts, workstation names, subnets or applications as in most other Firepower\npolicies.",
@@ -425,6 +461,7 @@
     {
       "Number": "2.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Intrusion prevention policy (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Intrusion policies are sets of intrusion detection and prevention setting that inspect\ntraffic for violations and in the case of inline deployments can block malicious traffic.\nThese policies are the system's last line of defense before traffic transitions to its\ndestination.",
@@ -436,6 +473,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable TLS server identity discovery (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "TLS server identity discovery is the process by which a FTD verifies the identity of the\nserver that is trying to make a secure connection via TLS or SSL. This is vital for\nensuring the security and authenticity of the server.",
@@ -448,6 +486,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Access Policy File Policy (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "FirePower allows detection of files by type, then imposing an action on detected files,\nwhich can consist of any or all of: Block Malware Detect Files Block Files Malware\nCloud Lookup\nWith in these categories, processing options include: Spero Analysis for MSEXE\nDynamic Analysis Capacity Handling (if busy, store suspect files for later processing)\nLocal Malware Analysis Reset Connection\nThese values are configurable by Application Protocol and Direction of Transfer.",
@@ -460,6 +499,7 @@
     {
       "Number": "2.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Decrypt traffic (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "SSL decryption policies turn encrypted traffic into plaintext traffic. This allows the FTD\ndevice to apply URL filtering, intrusion and malware control as well as services that\nrequire deep packet inspection. If your policies allow the traffic it is then re-encrypted\nbefore it leaves the device.",
@@ -472,6 +512,7 @@
     {
       "Number": "2.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Access Policy - URL Filtering (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Firepower allows restriction of sites by category and reputation. For instance, allowing\n\"hacking\" sites of good reputation only would likely permit information security blogs and\ntools, but block sites that post pirated software or key generation tools. Permitting social\nmedia sites of good reputation only would permit mainstream sites such as LinkedIn,\nFacebook, Instagram or Twitter, but would block social media sites that have more\nextremist content.",
@@ -484,6 +525,7 @@
     {
       "Number": "2.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable secure VPN anyconnect tunnelling protocols (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A secure VPN uses strong encryption protocols making it difficult for anyone to intercept\ndata. Traffic is masked to prevent leakage. Strong encryption is recommended with the\nVPN tunneling. The IKEv2 policy should include AES-256 or AES-GCM-256 for\nencryption, a Diffie-Hellman group of 20, a SHA-384 or SHA-512 integrity hash, and a\nPseudo Random Function (PRF) hash of SHA-384 or SHA-512.",
@@ -495,6 +537,7 @@
     {
       "Number": "2.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable secure Site to Site VPN tunnelling protocols (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A secure VPN uses strong encryption protocols making it difficult for anyone to intercept\ndata. Traffic is masked to prevent leakage. Strong encryption is recommended with the\nVPN tunneling. The IKEv2 policy should include AES-256 or AES-GCM-256 for\nencryption, a Diffie-Hellman group of 20, a SHA-384 or SHA-512 integrity hash, and a\nPseudo Random Function (PRF) hash of SHA-384 or SHA-512.",
@@ -507,6 +550,7 @@
     {
       "Number": "2.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Access Policy Application Settings should be set (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "When creating a rule, where possible the \"Application\" field should be preferred for use\nover the traditional \"Dest Port\" fields. Even when the destination port is known, the\nApplication value should be added for each rule.",
@@ -519,6 +563,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the Network Time Protocol Server (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Network Time Protocol (NTP) is intended to synchronize all participating devices to\nwithin a few milliseconds of Coordinated Universal Time (UTC). NTP is important for\ncorrect logging and tracking of events.",
@@ -532,6 +577,7 @@
     {
       "Number": "3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the Domain Name System (DNS) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Devices communicating with each other over a network generally rely on DNS to\ntranslate hostnames to IP addresses. Certain FTD functions use DNS examples include\nNTP, access control policies, VPN services provided by the threat defense, ping, or\ntraceroute",
@@ -544,6 +590,7 @@
     {
       "Number": "3.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable fragment reassembly (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "",
@@ -556,6 +603,7 @@
     {
       "Number": "3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Block older SSL and TLS versions (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Transport Layer Protocol or TLS utilities cryptography to encrypt web traffic. Firepower\nThreat Defense can block older TLS and SSL version to help protect the network from\ncompromise. It is recommended that you move to TLS 1.3 for your enterprise.",
@@ -568,6 +616,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure default action to Block (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The default action handles traffic that does not match any of the rulesets created by\nnetwork administrators. A Block default configuration ensures only permitted and\ndesired traffic passes through the network, minimizing unauthorized access and\npreventing potentially malicious traffic from accessing and compromising the network.",

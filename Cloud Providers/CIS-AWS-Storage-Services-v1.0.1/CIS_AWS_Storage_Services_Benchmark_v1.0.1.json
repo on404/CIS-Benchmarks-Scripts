@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS AWS Storage Services Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure securing AWS Backups (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "As an AWS administrator, it's important to know what you're responsible for. You're\nresponsible for keeping things safe in the cloud, which means taking care of the\nresources and data on AWS. Here's what you need to secure, according to AWS\ndocumentation:\n1. Responsible for alert communication with AWS.\n2. Managing access credentials for AWS resources.\n3. Configuring backup plans according to organization policies.\n4. Ensuring backup recovery capability.\n5. Including AWS Backups in the organization's disaster recovery procedures.\n6. Ensuring user awareness and familiarity with AWS Backups platform usage",
@@ -16,6 +18,7 @@
     {
       "Number": "2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure to create backup template and name (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "To create a backup plan, select a template and specify a name for the plan.\nAdditionally, define backup rules according to your requirements and then click on\ncreate backup option.",
@@ -27,6 +30,7 @@
     {
       "Number": "2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure to create AWS IAM Policies (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "AWS IAM policies, specify the desired permissions for accessing AWS resources and\ndefine the conditions under which those permissions are granted. Configure the\nappropriate policies to keep your resources secure.",
@@ -39,6 +43,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure to create IAM roles for Backup (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An AWS Identity and Access Management (IAM) role is similar to a user, in that it is an\nAWS identity with permissions policies that determine what the identity can and cannot\ndo in AWS. However, instead of being uniquely associated with one person, a role is\nintended to be assumable by anyone who needs it.",
@@ -51,6 +56,7 @@
     {
       "Number": "2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure AWS Backup with Service Linked Roles (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "AWS Service Linked Roles are IAM roles designed specifically for AWS Backup. These\nroles come with default configurations allowing access to all AWS resources by default.",
@@ -63,6 +69,7 @@
     {
       "Number": "3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure EC2 instance are created with EBS (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "EBS are storage volumes that you attach to Amazon EC2 instances. After you attach a\nvolume to an instance, you can use it in the same way you would use a local hard drive\nattached to a computer, for example to store files or to install applications.",
@@ -73,6 +80,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure configuring Security Groups (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Security groups are your first line of defense for the EC2 instance. A security group is a\nfirewall that controls inbound and outbound traffic.",
@@ -84,6 +92,7 @@
     {
       "Number": "3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the proper configuration of EBS storage (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "All computer instances need to have a device on which to store files. EBS is built on top\nof EC2 instances as a block storage device.",
@@ -96,6 +105,7 @@
     {
       "Number": "3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the creation of a new volume (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Leave the root volume unchanged and create a new volume. To ensure the security of\nthe instance and prevent data loss, select \"no\" under the \"delete on termination\" option\nand encrypt your volume using AWS KMS. A default key is available for encrypting the\nvolume.",
@@ -109,6 +119,7 @@
     {
       "Number": "3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure creating snapshots of EBS volumes (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "A snapshot is a backup of your EBS volume that captures its state at a specific point in\ntime, storing only the data changes since the last snapshot to optimize storage costs\nand speed. Snapshots are crucial for data recovery, creating new EBS volumes, and\nreplicating data across AWS regions for disaster recovery and high availability.\nRestoring from a snapshot allows you to create a new EBS volume and attach it to an\nEC2 instance in the same availability zone, ensuring data integrity and accessibility.",
@@ -122,6 +133,7 @@
     {
       "Number": "3.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Proper IAM Configuration for EC2 Instances (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "IAM, or Identity and Access Management, is a vital security service used to control and\nmanage access to AWS resources, ensuring only authorized users and services can\ninteract with them. It allows you to create users and groups, set permissions, enforce\nmulti-factor authentication, and implement least privilege principles to enhance security\nand compliance.",
@@ -135,6 +147,7 @@
     {
       "Number": "3.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure creating IAM User (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "IAM users are individuals whose accounts have been created by the AWS\nadministrator, providing them access to specific AWS resources. These users have\nundergone identity verification with your organization, ensuring that only authorized\npersonnel can manage and interact with your AWS environment.",
@@ -148,6 +161,7 @@
     {
       "Number": "3.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the Creation of IAM Groups (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "IAM Groups are collections of users that share the same permissions for accessing\nAWS resources. For instance, you can create a group named \"Administrators,\" which\nincludes users who require full access to your AWS environment. This simplifies\npermission management by assigning common access policies to all members of the\ngroup.",
@@ -160,6 +174,7 @@
     {
       "Number": "3.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Granular Policy Creation (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Granular policies are meticulously tailored to AWS resources, ensuring precision in\naccess control measures.",
@@ -172,6 +187,7 @@
     {
       "Number": "3.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Resource Access via Tag-based Policies (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "For optimal granularity in EC2 access, configuring IAM policies via tags proves highly\neffective. This involves editing the JSON text editor to specify access permissions\nbased on specific tags. In the provided example, I'm granting the \"developers\" group\naccess exclusively to the newly created EC2 image, as illustrated in the attached\nscreenshot depicting the policy creation process.",
@@ -184,6 +200,7 @@
     {
       "Number": "3.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Secure Password Policy Implementation (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Password policies outline the appropriate parameters for password configuration within\nan organization.",
@@ -196,6 +213,7 @@
     {
       "Number": "3.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Monitoring EC2 and EBS with CloudWatch (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "CloudWatch is an AWS monitoring service that allows you to keep an eye on your AWS\nresources. You can track metrics via log files or worldclass data visuals. AWS\nCloudWatch allows the administrator to keep an eye on his/her AWS resources. You\ncan set up alarms, monitor activity, and analyze log data. CloudWatch is a must to keep\nyour AWS EBS and EC2 resources secure.",
@@ -209,6 +227,7 @@
     {
       "Number": "3.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure creating an SNS subscription (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Create an SNS notification to send to the system administrator’s email address.",
@@ -219,6 +238,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "EFS (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "AWS EFS is a scalable and fully-managed storage service that enables you to quickly\ndeploy file systems without the hassle of configuring, patching, or maintaining them.",
@@ -232,6 +252,7 @@
     {
       "Number": "4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Implementation of EFS (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "AWS EFS is a fully managed storage service that enables rapid file system deployment\nwithout the need for configuration, patching, or maintenance.",
@@ -245,6 +266,7 @@
     {
       "Number": "4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure EFS and VPC Integration (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "You can use EFS as a network file system across availability zones on a virtual private\ncloud. This capability allows the organization to create a highly available file sharing\nsolution. Leveraging AWS VPC and EC2 in tandem with AWS EFS makes for a highly\navailable and scalable cloud file storage solution.",
@@ -258,6 +280,7 @@
     {
       "Number": "4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure controlling Network access to EFS Services (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "It’s important that you secure access to your resources on your AWS VPC network.\nThere are several ways to ensure that you control what traffic is accessing your\nresources. Some of which include tightening down network layer security using a\nSecurity Group and a NACL within the VPC console. You can also tighten down\nSecurity Groups within your EC2 console and by using AWS IAM. Maintaining network\nsecurity is a high priority to ensure that no unauthorized users can access the data\nstored on your EFS service.",
@@ -270,6 +293,7 @@
     {
       "Number": "4.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure using Security Groups for VPC (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "A security group controls the traffic that is allowed to reach and leave the resources that\nit is associated with. For example, after you associate a security group with an EC2\ninstance, it controls the inbound and outbound traffic for the instance.",
@@ -280,6 +304,7 @@
     {
       "Number": "4.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Secure Ports (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Securing network ports is essential for protecting AWS storage services like Amazon\nS3, EFS, and EBS. By configuring security groups and network access control lists\n(NACLs) to allow only necessary traffic, you minimize the risk of unauthorized access.\nRegular audits and monitoring of port usage ensure that only approved ports and\nprotocols are operational, enhancing the overall security of your AWS storage\nenvironment.",
@@ -292,6 +317,7 @@
     {
       "Number": "4.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure File-Level Access Control with Mount Targets (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Mount targets act as gateways, enabling resources to be accessed across different\navailability zones within a VPC. When you create an EFS file system, mount targets are\nautomatically provisioned in each availability zone associated with the VPC. This\nensures high availability and redundancy, allowing seamless and efficient access to the\nEFS file system from any availability zone.",
@@ -304,6 +330,7 @@
     {
       "Number": "4.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure managing mount target security groups (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Managing security groups for mount targets is essential for controlling access to your\nAmazon EFS file systems. By configuring these security groups, you ensure that only\nauthorized network traffic can access your file systems, enhancing security. Regular\nreviews and updates of security group rules maintain strict access control, protecting\nyour data from unauthorized access and potential breaches.",
@@ -316,6 +343,7 @@
     {
       "Number": "4.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure using VPC endpoints - EFS (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "With AWS PrivateLink, VPC Endpoints allow services to communicate within AWS\nusing private IP addresses within approved CIDR ranges. This communication can be\nachieved without the need for a VPN, ensuring secure and efficient data transfer.",
@@ -329,6 +357,7 @@
     {
       "Number": "4.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure managing AWS EFS access points (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "EFS access points serve as gateways to your EFS file system, allowing applications to\ninteract with the file system across various resources. Proper configuration of these\naccess points within your applications is crucial to ensure seamless and secure access.\nBy configuring EFS access points, you can control and manage which users have\naccess to specific resources in your EFS environment, enhancing security and\noperational efficiency.",
@@ -341,6 +370,7 @@
     {
       "Number": "4.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure accessing Points and IAM Policies (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "You can use IAM policies to control access to your EFS access points. To achieve this,\nutilize the elasticfilesystem:AccessPointArn IAM condition key. The\nAccessPointArn represents the Amazon Resource Name (ARN) of the access point\nthat the file system is mounted with.",
@@ -352,6 +382,7 @@
     {
       "Number": "4.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure configuring IAM for AWS Elastic Disaster Recovery (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Before installing the AWS Elastic Disaster Recovery client, you need to configure AWS\nIAM permissions and users for both the AWS Replication and AWS Failback Client.",
@@ -364,6 +395,7 @@
     {
       "Number": "5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "FSX (AWS Elastic File Cache) (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Amazon File Cache is a fully managed, high speed cache on AWS that is used to\nprocess file data, regardless of where the data is stored. AWS File Cache is a\nserverless service on AWS that spares the administrators from the burden of managing\nfile servers and storage volumes, updating hardware, configuring software, running out\nof capacity, or tuning performance. AWS Elastic cache is capable of handling hundreds\nof GB/s of throughput and up to millions of operations per second. AWS FSx is an\nexcellent service for cost optimization and high scalability. Amazon File Cache\nautomatically loads data into the cache when it’s accessed for the first time and\nautomatically releases data when it’s not used.",
@@ -375,6 +407,7 @@
     {
       "Number": "5.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Amazon Elastic File Cache (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Amazon File Cache is available in the following AWS Regions:\n1. US East (N. Virginia)\n2. US East (Ohio)\n3. US West (Oregon)\n4. Canada (Central)\n5. Europe (Frankfurt)\n6. Europe (Ireland)\n7. Europe (London)\n8. Europe (Stockholm)\n9. Asia Pacific (Hong Kong)\n10. Asia Pacific (Mumbai)\n11. Asia Pacific (Seoul)\n12. Asia Pacific (Tokyo)\n13. Asia Pacific (Singapore)\n14. Asia Pacific (Sydney)\nAmazon Elastic File Cache Compatibility: In order to use AWS FSx, you must ensure\nthat the operating system you’re using on the compute instance is compatible with AWS\nFSx. Below are the compatible operating systems:\n1. Amazon Linux 2 and Amazon Linux\n2. Red Hat Enterprise Linux (RHEL)\n3. CentOS\n4. Rocky Linux\n5. Ubuntu. The Lustre client must be installed on these systems in order for the FSx\nservice to work.",
@@ -387,6 +420,7 @@
     {
       "Number": "5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the creation of an FSX Bucket (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An S3 bucket will store the data that Amazon Elastic File Cache accesses",
@@ -398,6 +432,7 @@
     {
       "Number": "5.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the creation of Elastic File Cache (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "With the prerequisites completed, we can now proceed to create our Elastic File Cache.",
@@ -409,6 +444,7 @@
     {
       "Number": "5.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure installation and configuration of Lustre Client (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "To utilize the newly created File Cache, you must install the Lustre Client on your EC2\ninstance.",
@@ -420,6 +456,7 @@
     {
       "Number": "5.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure EC2 Kernel compatibility with Lustre (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "The latest kernel included with the Ubuntu Amazon EC2 AMI is not compatible with the\nLustre service, which is crucial for mounting the cache on your EC2 instance. To\ndowngrade your kernel, specific prerequisites must be met if you are using the default\nUbuntu machine image as of November 8, 2023.",
@@ -431,6 +468,7 @@
     {
       "Number": "5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure mounting FSx cache (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Mounting the FSx cache is a crucial step to optimize data retrieval and system\nperformance. This process involves connecting the FSx file system to your compute\ninstances, allowing them to access cached data efficiently. Properly mounting the FSx\ncache ensures low-latency access to frequently used data, enhances overall application\nperformance, and leverages the full capabilities of the AWS FSx service. This setup is\nessential for achieving high performance and efficient data processing in your AWS\nenvironment.",
@@ -442,6 +480,7 @@
     {
       "Number": "5.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure exporting cache to S3 (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "The S3 bucket we created earlier will store the files generated at this mount point.",
@@ -453,6 +492,7 @@
     {
       "Number": "5.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure cleaning up FSx Resources (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Cleaning up FSx resources involves removing unused or unnecessary FSx file systems\nand associated components to optimize costs and maintain a secure cloud\nenvironment. This includes deleting redundant file systems, snapshots, and mount\ntargets, while ensuring all data is backed up or migrated. Regular cleanup prevents\nresource sprawl, reduces expenses, and maintains the overall health and performance\nof your AWS infrastructure.",
@@ -464,6 +504,7 @@
     {
       "Number": "6.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Amazon Simple Storage Service (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Amazon Simple Storage Service (Amazon S3) is an object storage service that provides\nindustry-leading scalability, data availability, security, and performance. It allows\ncustomers of all sizes and industries to store and protect any amount of data for virtually\nany use case, including data lakes, cloud-native applications, and mobile apps. With\ncost-effective storage classes and intuitive management features, you can optimize\ncosts, organize data, and configure precise access controls to meet your specific\nbusiness, organizational, and compliance requirements.",
@@ -475,6 +516,7 @@
     {
       "Number": "6.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure direct data addition to S3 (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Your bucket name must be unique and not already in use on AWS. Click on your bucket\nname, and in the right corner, you will find an option to upload data directly to your S3\nbucket. You can choose the file option to upload individual files, images, or even entire\nfolders.",
@@ -486,6 +528,7 @@
     {
       "Number": "6.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Storage Classes are Configured (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Amazon S3 offers various storage classes to optimize cost and performance based on\ndata access patterns and retention needs. Standard Storage is for frequently accessed\ndata, while Standard-IA and One Zone-IA are for infrequent access, with the latter\noffering cost savings by storing in a single Availability Zone. Intelligent-Tiering\nautomatically moves data between access tiers based on usage, and Glacier and\nGlacier Deep Archive provide low-cost options for long-term archival storage with\nvarying retrieval times. Each class balances availability, durability, performance, and\ncost, enabling a tailored storage strategy to meet specific requirements.",
@@ -496,6 +539,7 @@
     {
       "Number": "7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Elastic Disaster Recovery is Configured (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "AWS Elastic Disaster Recovery is a service that enables you to create and maintain\nbackups of your workloads on AWS, particularly your servers. This service is crucial for\nensuring high resilience for your AWS workloads. It operates by establishing and\nmaintaining backups in selected AWS regions, guaranteeing that your data is safe,\ndurable, and highly available in the event of issues in the primary availability zone or\nregion where your AWS server is located.",
@@ -508,6 +552,7 @@
     {
       "Number": "7.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure AWS Disaster Recovery Configuration (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "It’s important to understand how the network on EDR works. This isn’t a simple service\nto configure, but it works with multiple work loads over the network. You can connect\nyour on-premises or third-party cloud service to AWS EDR over the network. Below are\nthe descriptions of the AWS network architecture:\n1. Your local network inside the data center or cloud a.Connect an AWS Replication\nAgent to each of your resources.\n2. AWS Cloud Architecture a. Choose the AWS Region that you want to house your\ndisaster recovery instances. b.Create AWS API Endpoints for EC2, Disaster\nRecovery, and S3. c.Upon creation of Disaster Recovery endpoints, two subnets\nwill be created in your VPC i.Staging Area Subnets: Replication servers with EBS\nvolumes attached to each disk on the replication servers. ii.Recovery Subnets:\nRecovery EC2 instances attached to EBS volumes/ d.Connect local network over\nTCP port 443 to EDR and S3 e.Connect local replication agent to AWS\nreplication servers over TCP port 1500 f.Connectivity out of staging area:\nConnect staging area on AWS to EDR over TCP port 443 g.Allow connection to\nS3 over TCP 443 h.Allow connectivity to EC2 over TCP 443 to connect to API\nEndpoint",
@@ -517,6 +562,7 @@
     {
       "Number": "7.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure functionality of Endpoint Detection and Response (EDR) (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Establish and maintain an effective Endpoint Detection and Response (EDR) system to\nproactively monitor, detect, and respond to security threats on endpoints such as\ncomputers, mobile devices, and servers. This involves deploying EDR software that\ncontinuously collects data from endpoints, analyzes this data for signs of malicious\nactivity, and provides real-time alerts and detailed incident reports. Regularly test and\nupdate the EDR system to ensure it can accurately identify and mitigate advanced\nthreats, including zero-day exploits and sophisticated malware, ensuring comprehensive\nprotection and swift response to potential security incidents.",
@@ -528,6 +574,7 @@
     {
       "Number": "7.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure configuration of replication settings (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Set up and maintain the replication settings to ensure accurate and efficient data\nduplication across systems. Proper configuration includes specifying source and target\nlocations, defining replication schedules, and setting bandwidth limits to optimize\nperformance. Regularly review and update these settings to accommodate changes in\ndata volume and network conditions, ensuring data integrity and availability during\nreplication processes.",
@@ -539,6 +586,7 @@
     {
       "Number": "7.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure proper IAM configuration for AWS Elastic Disaster Recovery (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Set up and maintain Identity and Access Management (IAM) roles and policies\nspecifically for AWS Elastic Disaster Recovery. This includes defining least-privilege\naccess for users and services, creating roles for automated processes, and enforcing\nmulti-factor authentication (MFA) for added security. Regularly review and update IAM\npolicies to adapt to changes in the organization and to maintain compliance with\nsecurity best practices, ensuring that only authorized personnel and services can\naccess and manage disaster recovery resources.",
@@ -550,6 +598,7 @@
     {
       "Number": "7.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure installation of the AWS Replication Agent (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Set up and verify the installation of the AWS Replication Agent on all relevant systems\nto facilitate efficient and reliable data replication. This process includes downloading the\nagent, configuring it according to best practices, and ensuring it is correctly integrated\nwith your AWS environment. Regularly check the agent’s performance and update it as\nneeded to maintain optimal functionality and data integrity during replication processes.",
@@ -561,6 +610,7 @@
     {
       "Number": "7.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure proper configuration of the Launch Settings (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Set up and verify the launch settings to ensure systems and applications start correctly\nand securely. This includes defining startup parameters, specifying required resources,\nand configuring security settings to prevent unauthorized changes. Regularly review\nand update these settings to align with best practices and organizational requirements,\nensuring optimal performance and security at launch.",
@@ -572,6 +622,7 @@
     {
       "Number": "7.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure execution of a recovery drill (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "To ensure your organization is prepared for a disaster, it's crucial to verify that your\ndisaster recovery services function as expected. Your IT team should conduct regular\nrecovery drills on your AWS Elastic Recovery Instance to confirm everything operates\nsmoothly and according to plan.",
@@ -583,6 +634,7 @@
     {
       "Number": "7.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Continuous Disaster Recovery Operations (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Maintain ongoing disaster recovery operations to ensure that systems and data can be\nswiftly restored in the event of a disruption. This involves regularly updating and testing\nrecovery plans, monitoring replication processes, and verifying the integrity and\naccessibility of backups. Continuously evaluate and improve disaster recovery\nstrategies to adapt to evolving threats and organizational changes, ensuring resilience\nand minimal downtime during incidents.",
@@ -594,6 +646,7 @@
     {
       "Number": "7.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure execution of a Disaster Recovery Failover (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Execute a comprehensive disaster recovery failover to transition operations from the\nprimary system to a backup system during disruptions. This process includes ensuring\nall critical data and applications are accurately replicated to the backup site for\nseamless operational continuity. Regularly test and document the failover process to\nidentify and resolve any issues, maintaining readiness to minimize downtime and data\nloss during real disasters.",
@@ -605,6 +658,7 @@
     {
       "Number": "7.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure execution of a failback (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "This method involves transitioning operations back from the backup or recovery system\nto the primary system after the resolution of a disruption or disaster. You can execute a\nfailback either to the original server, ensuring continuity and restoring the previous state,\nor to a new server, which might be necessary if the original server is compromised or no\nlonger functional. The failback process ensures that all updated data and configurations\nare transferred back, maintaining the integrity and functionality of the primary system.",
@@ -617,6 +671,7 @@
     {
       "Number": "7.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure CloudWatch Metrics for AWS EDR (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Set up and monitor AWS CloudWatch metrics for Endpoint Detection and Response\n(EDR) to track and analyze the performance and security of your AWS environment.\nThis involves configuring CloudWatch to collect detailed logs and metrics on EDR\nactivities, such as threat detections, response actions, and system health. Regularly\nreview these metrics to identify trends, anomalies, and potential security issues,\nenabling proactive management and timely responses to ensure the effectiveness of\nyour EDR solution.",
@@ -628,6 +683,7 @@
     {
       "Number": "7.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure working of EDR (Manual)",
       "Profile Applicability": "• Level 2",
       "Audit": "1. Preparing the Environment for EDR - Before getting started with EDR, you must\nprepare the environment that you want to back up.\n2. Preparing the Source Server - Allow direct access to Elastic Disaster Recovery\nand Amazon S3 AWS service API endpoints through HTTPS protocol (TCP port\n443). Direct outbound TCP port 1500 from the source server to the staging area\nsubnet, which contains the replication servers.\n3. Preparing the Staging Area Subnet - Allow Direct access to EDR, S3, and EC2\nthrough HTTPS protocol (TCP port 443) Direct inbound TCP port 1500 for\nreplication traffic\n4. Accessing the AWS Elastic Disaster Recovery Console -\n• Search for “AWS Elastic Disaster Recovery” in the AWS Console.\n• Select “Elastic Disaster Recovery”\n5. Configuring the Replication Settings Template - Select Configure and\nInitializein in the AWS Elastic Disaster Recovery screen. You will be\nnavigated to setup your replication settings template. This will create a staging\narea in a subnet of your choice and a replication server instance types. The\ndefault replication server instance type will be a t3 micro EC2 instance. This is\ngood for normal workloads with small I/O operations.\n6. Next, configure EBS encryption and volume types. This will depend on your\nworkload requirements.\n7. To encrypt EBS volumes, leave the setting as “default.” If you wish to make a\ncustom encryption setting, you will need to create an AWS KMS key.\n8. Configure the security group to your specific needs. Remember what ports need\nto be opened on inbound / outbound traffic that was specified in previous steps:\nYou can choose how you want your data routed and if you want to throttle\nnetwork traffic to reserve bandwidth. To keep your data as secure as possible,\nit’s recommended to get set up with a VPN or AWS direct connect, so your\nbackups are not traveling over the public internet. Point in time policy defines the\nsnapshot retention time. Because Elastic Disaster Recovery service uses\nincremental backups, it’s not necessary to keep old copies of backups. Now,\nyou’re ready to launch this template.",

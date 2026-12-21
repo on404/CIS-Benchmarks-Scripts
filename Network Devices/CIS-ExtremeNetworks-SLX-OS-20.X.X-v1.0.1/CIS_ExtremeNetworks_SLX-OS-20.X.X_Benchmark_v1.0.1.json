@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS ExtremeNetworks SLX-OS-20.X.X Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the system is on a supported Network Operating System (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Extreme Networks releases software releases periodically to close defects, upgrade\nsecurity postures, and close security vulnerabilities. Customers are expected to be\nutilizing a supported software release.",
@@ -15,6 +17,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Host Name (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Extreme Networks switches ship with a default host name. The host-name property\nshould be set up to be unique name on the management network. This enables the\nswitch to be resolved with a unique FQDN.",
@@ -25,6 +28,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Default Chassis Name is changed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is incredibly important to change default ID's to ensure that they are not easily\ncompromised from an attacker.",
@@ -35,6 +39,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Login Banner (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "An approved use notification, in the form of a Login Banner, should be displayed before\ngranting access to the switch. Such a banner ensures that the privacy and security\nnotification verbiage used is consistent with applicable federal laws, Executive Orders,\ndirectives, policies, regulations, standards, and guidance.",
@@ -45,6 +50,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Change default username and password (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Extreme switches have a default username and password. These need to be changed\nfrom their default values.",
@@ -55,6 +61,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password complexity is configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is prudent to use a minimum length to 14 characters. Maximum length should be as\nlong as possible based on system constraints",
@@ -66,6 +73,7 @@
     {
       "Number": "2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure system is running TLS 1.2 or later (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensuring secure data transmission is crucial in our digital age. TLS 1.2 stands out by\noffering advanced encryption algorithms, improved key exchange mechanisms, and\nenhanced protection against known vulnerabilities. This level of security ensures the\nprivacy and integrity of sensitive information transmitted over the internet. As a result,\nmost modern browsers and services now mandate the use of TLS 1.2 or higher for\nsecure connections.",
@@ -76,6 +84,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure multiple NTP servers are configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "NTP servers ensure that the system maintains the correct time to prevent drift and\ndelays. If an adversary gains access to an NTP server it is more difficult to cause issues\nif there are multiple servers configured on the device",
@@ -86,6 +95,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable NTP Server Authentication (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The switch should be synchronized with NTP server with authentication turned on.\nAuthenticating to the NTP servers prevent an adversary from spoofing the NTP address\nand establishing connection.",
@@ -96,6 +106,7 @@
     {
       "Number": "2.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Syslog Server Configuration (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Switches should have a syslog server configuration to enable the syslog logging activity\nto function.",
@@ -106,6 +117,7 @@
     {
       "Number": "2.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Syslog Facility Configuration (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Switches should have a syslog server configuration to enable the syslog logging activity\nto function.",
@@ -116,6 +128,7 @@
     {
       "Number": "2.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Syslog Audit Class Configuration (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A syslog audit class is a categorization mechanism used in logging systems to classify\nand group different types of audit events. This allows administrators to define what\nspecific events or activities should be logged.",
@@ -126,6 +139,7 @@
     {
       "Number": "2.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Local Login Authentication (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enabling local login authentication in AAA (Authentication, Authorization, and\nAccounting) allows a system to authenticate users using a local database instead of\nrelying on an external server like RADIUS or TACACS+. Here’s how it works:\n• Local User Database: The system uses its own local database to store\nusernames and passwords.\n• Authentication Process: When a user attempts to log in, the system checks the\nlocal database for the credentials.\n• Fallback Option: It can be used as a fallback method if the external\nauthentication server is unavailable.\nThis setup is useful as a backup method to ensure users can still authenticate even if\nthe external server is down.",
@@ -136,6 +150,7 @@
     {
       "Number": "2.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Accounting (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "AAA accounting, a crucial component of the AAA framework, stands for Authentication,\nAuthorization, and Accounting. Here's a breakdown of what AAA accounting entails:\n• Tracking User Activities: AAA accounting monitors and records user activities on\na network, such as login attempts, resource access, and changes to system\nconfigurations.\n• Usage Auditing: It helps in auditing the usage of network resources by keeping\ndetailed logs of user interactions with the system, which can be vital for both\nsecurity and performance analysis.\n• Resource Management: By tracking resource utilization, AAA accounting aids in\nmanaging network resources efficiently, ensuring that users are billed or charged\naccurately for the resources they consume.\n• Compliance and Reporting: It supports compliance with regulatory requirements\nby maintaining detailed records of user actions, which can be used for reporting\nand auditing purposes.\n• Troubleshooting and Diagnostics: Detailed logs generated by AAA accounting\nassist in troubleshooting network issues and diagnosing problems by providing a\nhistorical record of user activities and system events.\nIn essence, AAA accounting ensures that all user actions are tracked and recorded,\nwhich is essential for maintaining security, compliance, and efficient resource\nmanagement in a network environment.",
@@ -146,6 +161,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Unused Interfaces (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Any unused interface should be disabled. The SLX-OS switches enable all ports by\ndefault. However, unused ports should be disabled and only used ports should be\nenabled.",
@@ -157,6 +173,7 @@
     {
       "Number": "3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Proxy Arp (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Proxy ARP (Proxy Address Resolution Protocol) is a network technique that allows one\ndevice on a local network to respond to ARP (Address Resolution Protocol) requests on\nbehalf of another device\nWhile Proxy ARP can be useful, it also has some drawbacks:\n• Security Risks: It can potentially expose the network to security risks, such as\nARP spoofing and man-in-the-middle attacks.\n• Network Performance: It can introduce additional traffic on the network, which\nmay impact performance.",
@@ -167,6 +184,7 @@
     {
       "Number": "4.1.1",
       "Level": "BGP Enabled",
+      "Levels": ["BGP Enabled"],
       "Title": "Ensure BGP Configuration (Automated)",
       "Profile Applicability": "•  BGP Enabled",
       "Description": "BGP, or Border Gateway Protocol, is a standardized exterior gateway protocol used to\nexchange routing information between different autonomous systems (AS) on the\ninternet.",
@@ -177,6 +195,7 @@
     {
       "Number": "4.1.2",
       "Level": "BGP Enabled",
+      "Levels": ["BGP Enabled"],
       "Title": "Ensure AS number configuration (Automated)",
       "Profile Applicability": "•  BGP Enabled",
       "Description": "A BGP AS number (ASN), or Autonomous System Number, is a unique identifier\nassigned to each autonomous system (AS) on the internet.",
@@ -187,6 +206,7 @@
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check V3 host configuration (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "SNMPv3 (Simple Network Management Protocol version 3) is the latest version of\nSNMP, designed to provide secure access to devices by incorporating robust security\nfeatures",

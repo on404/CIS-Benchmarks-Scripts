@@ -10,6 +10,7 @@ Working files for the CIS Google Chrome Benchmark v3.0.0.
 | `CIS_Google_Chrome_Benchmark_v3.0.0.json` | The same recommendations as JSON |
 | `l1_google_chrome_v3.ps1` | PowerShell script with 58 recommendations |
 | `l2_google_chrome_v3.ps1` | PowerShell script with 16 recommendations |
+| `remediation.md` | Remediation steps for every recommendation, also those the scripts leave out |
 
 ## Recommendations by level
 
@@ -37,6 +38,8 @@ Test on a virtual machine or take a backup first. Some settings can block remote
 ```powershell
 .\l1_google_chrome_v3.ps1 -WhatIf   # preview
 .\l1_google_chrome_v3.ps1
+.\l1_google_chrome_v3.ps1 -Audit   # compare with the benchmark, write a CSV report, change nothing
+.\l1_google_chrome_v3.ps1 -Undo .\l1_google_chrome_v3-backup-DATE.json   # put back the old values
 ```
 
 Each script holds only its own level, so for Level 2 run the Level 1 script as well.

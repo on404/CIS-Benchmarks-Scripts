@@ -6,8 +6,8 @@ Working files for the CIS Microsoft Windows Server 2008 (non-R2) Benchmark v3.3.
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_Windows_Server_2008_(non-R2)_Benchmark_v3.3.0_ARCHIVE.xlsx` | All 317 recommendations with their audit and remediation details |
-| `CIS_Microsoft_Windows_Server_2008_(non-R2)_Benchmark_v3.3.0_ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_Microsoft_Windows_Server_2008_non-R2_Benchmark_v3.3.0_ARCHIVE.xlsx` | All 317 recommendations with their audit and remediation details |
+| `CIS_Microsoft_Windows_Server_2008_non-R2_Benchmark_v3.3.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

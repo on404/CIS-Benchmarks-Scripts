@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Check Point Firewall Benchmark v1.1.0",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Minimum Password Length is set to 14 or higher (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Defines the minimum length a password can be. The minimum number of characters of a\npassword that is to be allowed for users or SNMP users. Does not apply to passwords that\nhave already been set.",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Disallow Palindromes is selected (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A palindrome is a sequence of letters, numbers, or characters that can be read the same in\neach direction. racecar, bob, and noon are some of the famous examples of Palindrome.",
@@ -27,6 +30,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Complexity is set to 3 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This checks all new passwords to ensure that they meet basic requirements for strong\npasswords. The required number of character types are: Upper case alphabetic (A-Z),\nLower case alphabetic (a-z), Digits (0-9), Other (everything else). A value of \"1\" effectively\ndisables this check. Changes to this setting do not affect existing passwords.",
@@ -38,6 +42,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Check for Password Reuse is selected and History Length is set to 12 or more (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Check for reuse of passwords. When a user's password is changed, the new password is\nchecked against the recent passwords for the user. An identical password is not allowed.\nThe number of passwords kept in the record is set by History length. Does not apply to\nSNMP passwords. Enables or disables password history checking and password history\nrecording, for all users.",
@@ -49,6 +54,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Expiration is set to 90 days (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The number of days for which a password is valid. After that time, the password expires.\nThe count starts when the user changes their passwords. Users are required to change an\nexpired password the next time they log in. If set to never, passwords do not expire. Does\nnot apply to SNMP users.",
@@ -60,6 +66,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Warn users before password expiration is set to 7 days (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The number of days before the password expires that the user starts getting warned they\nwill have to change it. A user that does not log in will not see the warning.",
@@ -71,6 +78,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Lockout users after password expiration is set to 1 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Lockout users after password expiration. After a user's password has expired, they have\nthis number of days to log in and change it. If they do change their password within that\nnumber of days they will be unable to log in: They are locked out. A value of never allows\nthe user to wait as long as they want to change their password.",
@@ -82,6 +90,7 @@
     {
       "Number": "1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Deny access to unused accounts is selected (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Deny access to unused accounts. If there has been no successful login attempt in a set\nperiod of time, the user is locked out and cannot log in.",
@@ -93,6 +102,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Days of non-use before lock-out is set to 30 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Days of non-use before lock-out. The number of days in which a user has not (successfully)\nlogged in before that user is locked out. This only takes effect if Deny access to unused\naccounts is selected.",
@@ -104,6 +114,7 @@
     {
       "Number": "1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Force users to change password at first login after password was changed from Users page is selected (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Force users to change password at first login after their password was changed using the\ncommand set user password or from the WebUI User Management > Users page.",
@@ -115,6 +126,7 @@
     {
       "Number": "1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Deny access after failed login attempts is selected (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "If the configured limit is reached, the user is locked out (unable to log in) for a configurable\nperiod of time.",
@@ -126,6 +138,7 @@
     {
       "Number": "1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Maximum number of failed attempts allowed is set to 5 or fewer (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This only takes effect if Deny access after failed attempts is enabled. The number of failed\nlogin attempts that a user is allowed before being locked out. After making that many\nsuccessive failed attempts, future attempts will fail. When one login attempt succeeds,\ncounting of failed attempts stops, and the count is reset to zero.",
@@ -138,6 +151,7 @@
     {
       "Number": "1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Allow access again after time is set to 300 or more seconds (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Allow access again after a user has been locked out (due to failed login attempts). The user\nis allowed access after the configured time if there have been no login attempts during that\ntime). This setting only takes effect if Deny access after failed login attempts is selected.",
@@ -149,6 +163,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Login Banner' is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure a login banner, ideally approved by the organization’s legal team. This banner\nshould, at minimum, prohibit unauthorized access, provide notice of logging or monitoring,\nand avoid using the word “welcome” or similar words of invitation.",
@@ -159,6 +174,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Message Of The Day (MOTD)' is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Sets the MOTD message.",
@@ -169,6 +185,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Core Dump is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A Core Dump contains the recorded state of the working memory and CPU's contents of the\nGaia system at the time that a Gaia process terminated abnormally. The core file is stored in\nthe /var/log/dump/usermode directory.",
@@ -180,6 +197,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Config-state is saved (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The 'Config state' setting provides the detail of the current configuration which is saved or\nunsaved. Saved state indicates the current configuration of the system is matched with the\nsaved configuration, while unsaved state indicates a configuration change has been made\nand it has not been saved to the configuration file.",
@@ -191,6 +209,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unused interfaces are disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disables the unused interfaces.",
@@ -202,6 +221,7 @@
     {
       "Number": "2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DNS server is configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Gaia uses the Domain Name Service (DNS) to translate host names into IP addresses. To\nenable DNS lookups, you must specify the primary DNS server for your system. You can\nalso specify secondary and tertiary DNS servers. When resolving host names, the system\nconsults the primary name server. If a failure or time-out occurs, the system consults the\nsecondary name server, and if necessary, the tertiary.",
@@ -213,6 +233,7 @@
     {
       "Number": "2.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IPv6 is disabled if not used (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Although IPv6 has many advantages over IPv4, not all organizations have IPv6 or dual\nstack configurations implemented",
@@ -224,6 +245,7 @@
     {
       "Number": "2.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Host Name is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Changes the device default hostname.",
@@ -234,6 +256,7 @@
     {
       "Number": "2.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Telnet is disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disables the telnet access to the security appliance in the case it has been configured.",
@@ -245,6 +268,7 @@
     {
       "Number": "2.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DHCP is disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable the Dynamic Host Configuration Protocol (DHCP) server on your device.",
@@ -256,6 +280,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SNMP agent is disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Simple Network Management Protocol (SNMP) server is used to listen for SNMP\ncommands from an SNMP management system, execute the commands or collect the\ninformation and then send results back to the requesting system.",
@@ -267,6 +292,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SNMP version is set to v3-Only (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Sets the SNMP v3.",
@@ -278,6 +304,7 @@
     {
       "Number": "2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SNMP traps is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enables SNMP traps to be sent to the NMS.",
@@ -289,6 +316,7 @@
     {
       "Number": "2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SNMP traps receivers is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enables SNMP traps receivers where traps to be sent to.",
@@ -300,6 +328,7 @@
     {
       "Number": "2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NTP is enabled and IP address is set for Primary and Secondary NTP server (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "These settings enable the use of primary and secondary NTP servers to provide\nredundancy in case of a failure involving the primary NTP server.",
@@ -311,6 +340,7 @@
     {
       "Number": "2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure timezone is properly configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Sets the local time zone information so that the time displayed by the device is more\nrelevant to those who are viewing it.",
@@ -322,6 +352,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'System Backup' is set. (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "List last-successful backup which is taken either locally or on a remote server. The backup\ncan be taken locally on the device and also on a remote server via FTP, tftp or scp. The\nbackup which is taken last is marked with (latest) in backup type.",
@@ -333,6 +364,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Snapshot' is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "An image of the system partition creates when takes the snapshots, includes all the\nconfiguration settings, Operating System and Checkpoint files. The locally stored firewall\nlogs are not stored in the snapshots, as log partition is not included in the Snapshots.\nSnapshots can be restored on the same hardware on which it takes or on the same\nconfiguration hardware.",
@@ -344,6 +376,7 @@
     {
       "Number": "2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configuring Scheduled Backups (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The backup can be scheduled to take daily, weekly or monthly. The backup can be taken\nlocally on the device and also on a remote server via FTP, tftp or scp. The backup which is\ntaken last is marked with (latest) in backup type.",
@@ -354,6 +387,7 @@
     {
       "Number": "2.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CLI session timeout is set to less than or equal to 10 minutes (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Set the CLI Session Timeout value for device management to 10 minutes or less to\nautomatically close inactive sessions.",
@@ -365,6 +399,7 @@
     {
       "Number": "2.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Web session timeout is set to less than or equal to 10 minutes (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Set the WebUI Session Timeout value for device management to 10 minutes or less to\nautomatically close inactive sessions.",
@@ -376,6 +411,7 @@
     {
       "Number": "2.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Client Authentication is secured. (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Client Authentication allows a user and device to authenticate to the firewall and inherit\npre-configured firewall rules for a set amount of time. By default, these connections are\nunencrypted yet can travel over unsecured networks. It is recommended that all Client\nAuthentication connections be made using the HTTPS configuration. This both uniquely\nidentifies the gateway and keeps the authentication credentials from being copied when\ngoing over the network.",
@@ -387,6 +423,7 @@
     {
       "Number": "2.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Radius or TACACS+ server is configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configured the TACACS-Servers or Radius server for central authentication.",
@@ -398,6 +435,7 @@
     {
       "Number": "2.5.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure allowed-client is set to those necessary for device management (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Permit only the necessary IP addresses to be used to manage the device.",
@@ -409,6 +447,7 @@
     {
       "Number": "2.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure mgmtauditlogs is set to on (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The mgmtauditlogs specifies if the Gaia sends the Gaia audit logs (for configuration changes\nthat authorized users make) to a Check Point Management Server.",
@@ -419,6 +458,7 @@
     {
       "Number": "2.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure auditlog is set to permanent (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The auditlog specifies if the Gaia saves the logs for configuration changes that authorized\nusers have done.",
@@ -429,6 +469,7 @@
     {
       "Number": "2.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure cplogs is set to on (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The cplogs specifies if the Gaia sends the Gaia system logs to a Check Point Management\nServer:",
@@ -439,6 +480,7 @@
     {
       "Number": "3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable the Firewall Stealth Rule (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Create a rule to drop Any Service from Any Source or Any VPN that attempts to connect to\nthe gateway.",
@@ -449,6 +491,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure a Default Drop/Cleanup Rule (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that the final rule in the rulebase explicitly drops all services, destinations, etc not\nspecifically allowed in the previous rules. It is important that any access not explicitly\nallowed be explicitly dropped.",
@@ -459,6 +502,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use Checkpoint Sections and Titles (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use Sections to organize rules into related groups, whenever possible. Set each off with a\ndescriptive Section Title.",
@@ -469,6 +513,7 @@
     {
       "Number": "3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Hit count is Enable for the rules (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Hit Count setting shows the number of hits for the rules if enabled. When a new\nconnection crosses a Firewall, hits are incremented for the matching rule.",
@@ -479,6 +524,7 @@
     {
       "Number": "3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure no Allow Rule with Any in Destination filed present in the Firewall Rules (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Firewall Rules with Any in Source field allows all the IP Addresses of the Network to\naccess the specified destination configured in the Firewall rules for specific services.",
@@ -489,6 +535,7 @@
     {
       "Number": "3.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure no Allow Rule with Any in Source filed present in the Firewall Rules (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Firewall Rules with Any in the Destination field allows accessing all the IP Addresses of\nNetwork from specified Sources configured in the Firewall rules for specific services.",
@@ -499,6 +546,7 @@
     {
       "Number": "3.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure no Allow Rule with Any in Services filed present in the Firewall Rules (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Firewall Rules with Any in the Service field allows accessing all the Services from\nspecified Source to specified Destination configured in the Firewall rules.",
@@ -509,6 +557,7 @@
     {
       "Number": "3.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Logging should be enable for all Firewall Rules (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Track Field defines how the events of the rule are captured.",
@@ -519,6 +568,7 @@
     {
       "Number": "3.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Review and Log Implied Rules (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Rulebase clarity helps all workers and reviewers. Stating rules explicitly in the rulebase\nmakes policy analysis and review significantly easier. Select the ‗Log Implied Rules‘ to\nensure all understand when connectivity is denied or allowed through a subtle Implied\nRule.",
@@ -530,6 +580,7 @@
     {
       "Number": "3.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Drop Out of State TCP Packets is enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Drop out of state TCP Packets setting will drop the out of state or non-synchronized\nTCP Packets for which firewall does not have a matching state table entry.",
@@ -541,6 +592,7 @@
     {
       "Number": "3.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Drop Out of State ICMP Packets is enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "This drops the out of state ICMP packets.",
@@ -552,6 +604,7 @@
     {
       "Number": "3.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Anti-Spoofing is enabled and action is set to Prevent for all Interfaces (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Anti-Spoofing is a technique which is used to identify and drop the packets that have a\nfalse source IP address. The Anti-Spoofing detect mode is only monitor the Anti-spoofing\nevents while prevent mode drops the Anti-spoofing events.",
@@ -562,6 +615,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Disk Space Alert is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This is used to generate the Log and Alert when disk space reaches the configured limit.",
@@ -572,6 +626,7 @@
     {
       "Number": "3.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Accept RIP is not enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Accept RIP is a Global property setting which you can set either to accept or reject the\nRIP packets which is using UDP Port 520. RIP maintains information about reachable\nsystems and routes to those systems.",
@@ -583,6 +638,7 @@
     {
       "Number": "3.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Accept Domain Name over TCP (Zone Transfer) is not enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The 'Domain Name Over TCP (Zone transfer)' is a global property setting which is used to\nallow or reject all the TCP-type DNS packets to and from anywhere. These rules are\nconsidered as rule zero which are executed before any user-defined rules.",
@@ -593,6 +649,7 @@
     {
       "Number": "3.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Accept Domain Name over UDP (Queries) is not enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The 'Domain Name Over UDP (Queries)' is a global property setting which is used to allow\nor reject all the UDP-type DNS packets to and from anywhere. These rules are considered\nas rule zero which are execute before any user-defined rules.",
@@ -603,6 +660,7 @@
     {
       "Number": "3.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Accept ICMP Requests is not enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The 'Accept ICMP requests' is a global property setting which is used to allow the ICMP\nrequests from any location. ICMP is used to send control messages (for example, ping,\ndestination unreachable, source quench, route change) to other systems. These rules are\nconsidered as rule zero which are executed before any user-defined rules.",
@@ -613,6 +671,7 @@
     {
       "Number": "3.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Allow bi-directional NAT is enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Allow bi-directional NAT applies to automatic NAT rules in the NAT Rule Base and allows\ntwo automatic NAT rules to match a connection. Without Bidirectional NAT, only one\nautomatic NAT rule can match a connection.",
@@ -623,6 +682,7 @@
     {
       "Number": "3.19",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Automatic ARP Configuration NAT is enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Proxy ARP is a mechanism that allows the configuration of a Gateway to respond to ARP\nrequests on behalf of other hosts.",
@@ -633,6 +693,7 @@
     {
       "Number": "3.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Logging is enabled for Track Options of Global Properties (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This defines the system-wide logging and alerting of parameters.",

@@ -6,8 +6,8 @@ Working files for the CIS Red Hat OpenShift Container Platform Benchmark v1.6.0.
 
 | File | What it is |
 | --- | --- |
-| `CIS Red Hat OpenShift Container Platform Benchmark V1.6.0 PDF.xlsx` | All 118 recommendations with their audit and remediation details |
-| `CIS Red Hat OpenShift Container Platform Benchmark V1.6.0 PDF.json` | The same recommendations as JSON |
+| `CIS_Red_Hat_OpenShift_Container_Platform_Benchmark_v1.6.0.xlsx` | All 118 recommendations with their audit and remediation details |
+| `CIS_Red_Hat_OpenShift_Container_Platform_Benchmark_v1.6.0.json` | The same recommendations as JSON |
 | `l1_red_hat_openshift_container_platform_v1.sh` | Shell script: 0 ready to run, 1 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
@@ -31,12 +31,14 @@ Test on a virtual machine or take a backup first. Without `--apply` nothing is c
 ./l1_red_hat_openshift_container_platform_v1.sh --show                 # list the settings and their commands
 sudo ./l1_red_hat_openshift_container_platform_v1.sh --apply           # run the ready settings
 sudo ./l1_red_hat_openshift_container_platform_v1.sh --apply --only ID # run one setting, also a review one
+./l1_red_hat_openshift_container_platform_v1.sh --check                 # audit: what passes and fails, nothing changed
+sudo ./l1_red_hat_openshift_container_platform_v1.sh --undo BACKUP --apply # undo a run from its backup folder
 ```
 
 Each script holds only its own level, so for Level 2 run the Level 1 script as well.
 `remediation.md` has the full steps, including those done in a console or a settings file.
 
-**Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
+`--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
 ## Review first (1)
 

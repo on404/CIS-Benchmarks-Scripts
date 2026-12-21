@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS DigitalOcean Foundations Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Secure Sign In for Teams is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "At DigitalOcean, when a team owner requires team members to use a secure sign-in\nmethod, only team members who log in to DigitalOcean via Google or GitHub or a\nDigitalOcean account with two-factor authentication (2FA) can access the team.\nThis functionality can be enabled during team creation or anytime thereafter.",
@@ -17,6 +19,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Two Factor Authentication for all Accounts/ Teams is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "To understand two-factor authentication (2FA), we must first understand authentication\nfactors. An authentication factor is a piece of information used to verify that you’re\nallowed to do something, like a keycard used to unlock a hotel door.\nThe following list presents a non-exhaustive list of authentication factors:\n• Something you know: Private knowledge that only you have(e.g. Password or\nPIN).\n• Something you have: Physical object that only you have(e.g. phone, a key, or a\nbank card).\n• Something you are: Physical characteristic that only you have(e.g. Fingerprint\nor your voice).\nWith that in mind, consider that 2FA is a form of verification that requires two\nauthentication factors. An example of this, in practice, is a bank requiring your bank\ncard (something you have) and your PIN (something you know) before allowing you to\nwithdraw funds.\nWhen you first create your account, 2FA is disabled by default; but, enabling and\nsubsequently auditing the functionality is simple.",
@@ -31,6 +34,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSH Keys are Audited (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Secure Shell (SSH) keys are a pair of cryptographic keys that operate as a more secure\nmethod to authenticate to a server as opposed to a password. Technically, SSH is a\nnetwork protocol used to securely access and manage machines over an unsecured\nnetwork.\nSSH keys must be added prior to Droplet creation and cannot be retroactively added to\nDroplets when other keys are added. When the authorized keys are placed on a\nDroplet, they control access to the root account only, not named users accounts.\nAccess for named users must be set up individually on the Droplet operating system,\nnot via the DigitalOcean cloud platform.\nAuditing SSH keys is a process that involves reviewing and verifying the security and\nappropriateness of SSH keys used within an organization. This process is crucial for\nmaintaining security and compliance, especially in environments where SSH is used\nextensively for remote access and authentication. Some important aspects of SSH key\nuse are ensuring the key is generated using a secure algorithm, ensuring the private\nkey is securely stored, and verifying the public and private keys are correctly paired.",
@@ -44,6 +48,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Distribution List is used as the Team Contact Email (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The team contact email is where DigitalOcean sends operational alerts and\nmaintenance notices. By default, the team contact email is the email address of the\nperson who created the team.\nEveryone on a team can view the team contact email, but only owners can change it on\nthe team settings page.\nEmails that are sent exclusively to the team contact email include:\n• Resource alerts, like deployment failures and failovers\n• Alert policy notifications\n• Emergency migration or reboot notices\n• SSL certificate renewal notices\nAdditionally, some team emails are sent only to people with specific roles:\n• Billing emails are sent to owners and billers.\n• Droplet password emails are sent to whoever created the related Droplet.\n• Support ticket emails are sent to everyone who participated in the support ticket.\nUsing a distribution list email instead of an individual’s as the team contact prevents a\nsingle point of failure for account access if that person becomes unavailable.",
@@ -57,6 +62,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Legacy Tokens are Replaced with Scoped Tokens (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "A token is a secure string used to authenticate and authorize access to an API or\nservice (e.g. DigitalOcean’s API). When you include a token in your API requests, it\nproves your identity and grants you permissions to perform certain actions on your\nresources.\nLegacy tokens were the original personal access tokens that granted broad access\n(either full read/write or read-only) to all team resources.\nCustom scoped tokens allow more fine-grained permission control when compared to\nlegacy tokens. You can assign specific scopes (permissions) like creating droplets,\nreading databases, or updating firewalls to custom scoped tokens, which allows you to\ngrant only the exact access needed.\nMigrating to custom scoped tokens is essential for maintaining the security of your\nDigitalOcean resources.",
@@ -69,6 +75,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access Tokens Do Not Have Over-Provisioned Scopes (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Over-provisioned scoped tokens are personal access tokens that have been granted\npermissions in excess of what is needed for their intended use. Over-provisioned\nscoped tokens not only allow broader access than is necessary; but, broadens the\norganization’s risk footprint unnecessarily.",
@@ -81,6 +88,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OAuth and Authorized Third-Party Applications are Appropriate (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "OAuth 2 is an open standard for authorization that enables third-party applications to\nobtain limited access to DigitalOcean users accounts without requiring the user to share\ntheir credentials with the third-party application.\nReviewing OAuth applications for appropriateness involves evaluating whether an\napplication’s use of OAuth aligns with security policies. This process aims to ensure that\nonly trustworthy applications are granted access to sensitive user or organizational\ndata.",
@@ -93,6 +101,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Role-Based Access Controls are Implemented (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Role-Based Access Control (RBAC) is a method of regulating access to computer or\nnetwork resources based on the roles of individual users within an organization. It\ninvolves assigning permissions to specific roles, rather than directly to individual users,\nand then assigning individual users to those specific roles. In doing so, the organization\ncreates a layer of abstraction between users and permissions, making it easier to\nmanage access rights across the organization.\nThe simplification of management access rights is achieved by grouping similar users\ntogether and defining what actions they can perform on specific resources. RBAC\nallows organizations to enforce security policies more efficiently, reduce administrative\nwork, and ensure users have appropriate access to perform their job functions without\nexcessive privileges.\nDigitalOcean supports a customer’s ability to enable RBAC by way of six predefined\nroles innate to all teams. In assigning these roles, customers are able to issue specific\npermissions at scale in a manner that upholds the principle of least privilege. The\nfollowing list outlines the predefined roles as well as their affiliated permissions:\n• Owner: Permits users full access to shared resources, billing information, and\nteam settings.\n• Member: Permits users full access to shared resources; but, does not allow them\nto change team settings. This user has no access to billing information.\n• Biller: Permits the user full access to billing information; but, does not allow them\nto view team settings or shared resources.\n• Modifier: Permits users to update; but, does not allow them to delete resources.\nThis role is ideal for teams who wish to protect sensitive resources from deletion\nwhile still allowing members to manage them.\n• Billing viewer: Permits read-only access to billing information only, giving users\ninsight into billing details for cost analysis, transparency, and governance without\nexposing sensitive operational controls.\n• Resource viewer: Permits read-only access to resources, ideal for audit or\ncompliance purposes. Users with this role will not have permission to create,\nupdate, or delete resources.",
@@ -106,6 +115,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Security History is Reviewed Regularly (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Your team’s security history shows a record of actions that have been taken by team\nmembers within your Team (e.g.,Creating resources, deleting resources, amending API\ntokens, etc). Specifically, the history includes the action, the user who performed the\naction, the originating IP address, and how long ago the action happened.\nIf you need data older than what is available in your security history, open a Support\nticket. For account activity, like logging in or joining a team, view your account’s Activity\ntab.",

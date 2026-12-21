@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Amazon Linux 2014.09-2015.03 Benchmark v1.1.0 (archived)",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create Separate Partition for /tmp (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /tmp directory is a world-writable directory used for temporary storage by all users\nand some applications.",
@@ -16,6 +18,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set nodev option for /tmp Partition (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The nodev mount option specifies that the filesystem cannot contain special devices.",
@@ -26,6 +29,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set nosuid option for /tmp Partition (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The nosuid mount option specifies that the filesystem cannot contain set userid files.",
@@ -36,6 +40,7 @@
     {
       "Number": "1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set noexec option for /tmp Partition (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The noexec mount option specifies that the filesystem cannot contain executable binaries.",
@@ -46,6 +51,7 @@
     {
       "Number": "1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create Separate Partition for /var (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /var directory is used by daemons and other system services to temporarily store\ndynamic data. Some directories created by these processes may be world-writable.",
@@ -57,6 +63,7 @@
     {
       "Number": "1.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Bind Mount the /var/tmp directory to /tmp (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /var/tmp directory is normally a standalone directory in the /var file system. Binding\n/var/tmp to /tmp establishes an unbreakable link to /tmp that cannot be removed (even by\nthe root user). It also allows /var/tmp to inherit the same mount options that /tmp owns,\nallowing /var/tmp to be protected in the same /tmp is protected. It will also prevent /var\nfrom filling up with temporary files as the contents of /var/tmp will actually reside in the\nfile system containing /tmp.",
@@ -67,6 +74,7 @@
     {
       "Number": "1.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create Separate Partition for /var/log (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /var/log directory is used by system services to store log data .",
@@ -78,6 +86,7 @@
     {
       "Number": "1.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create Separate Partition for /var/log/audit (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The auditing daemon, auditd, stores log data in the /var/log/audit directory.",
@@ -89,6 +98,7 @@
     {
       "Number": "1.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create Separate Partition for /home (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /home directory is used to support disk storage needs of local users.",
@@ -100,6 +110,7 @@
     {
       "Number": "1.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Add nodev Option to /home (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "When set on a file system, this option prevents character and block special devices from\nbeing defined, or if they exist, from being used as character and block special devices.",
@@ -110,6 +121,7 @@
     {
       "Number": "1.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Add nodev Option to Removable Media Partitions (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Set nodev on removable media to prevent character and block special devices that are\npresent on the removable be treated as these device files.",
@@ -120,6 +132,7 @@
     {
       "Number": "1.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Add noexec Option to Removable Media Partitions (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Set noexec on removable media to prevent programs from executing from the removable\nmedia.",
@@ -130,6 +143,7 @@
     {
       "Number": "1.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Add nosuid Option to Removable Media Partitions (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Set nosuid on removable media to prevent setuid and setgid executable files that are on\nthat media from being executed as setuid and setgid.",
@@ -140,6 +154,7 @@
     {
       "Number": "1.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Add nodev Option to /dev/shm Partition (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The nodev mount option specifies that the /dev/shm (temporary filesystem stored in\nmemory) cannot contain block or character special devices.",
@@ -150,6 +165,7 @@
     {
       "Number": "1.1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Add nosuid Option to /dev/shm Partition (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The nosuid mount option specifies that the /dev/shm (temporary filesystem stored in\nmemory) will not execute setuid and setgid on executable programs as such, but rather\nexecute them with the uid and gid of the user executing the program.",
@@ -160,6 +176,7 @@
     {
       "Number": "1.1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Add noexec Option to /dev/shm Partition (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Set noexec on the shared memory partition to prevent programs from executing from\nthere.",
@@ -170,6 +187,7 @@
     {
       "Number": "1.1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Sticky Bit on All World-Writable Directories (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Setting the sticky bit on world writable directories prevents users from deleting or\nrenaming files in that directory that are not owned by them.",
@@ -180,6 +198,7 @@
     {
       "Number": "1.1.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable Mounting of cramfs Filesystems (Not Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The cramfs filesystem type is a compressed read-only Linux filesystem embedded in small\nfootprint systems. A cramfs image can be used without having to first decompress the\nimage.",
@@ -190,6 +209,7 @@
     {
       "Number": "1.1.19",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable Mounting of freevxfs Filesystems (Not Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The freevxfs filesystem type is a free version of the Veritas type filesystem. This is the\nprimary filesystem type for HP-UX operating systems.",
@@ -200,6 +220,7 @@
     {
       "Number": "1.1.20",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable Mounting of jffs2 Filesystems (Not Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The jffs2 (journaling flash filesystem 2) filesystem type is a log-structured filesystem\nused in flash memory devices.",
@@ -210,6 +231,7 @@
     {
       "Number": "1.1.21",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable Mounting of hfs Filesystems (Not Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The hfs filesystem type is a hierarchical filesystem that allows you to mount Mac OS\nfilesystems.",
@@ -220,6 +242,7 @@
     {
       "Number": "1.1.22",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable Mounting of hfsplus Filesystems (Not Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The hfsplus filesystem type is a hierarchical filesystem designed to replace hfs that\nallows you to mount Mac OS filesystems.",
@@ -230,6 +253,7 @@
     {
       "Number": "1.1.23",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable Mounting of squashfs Filesystems (Not Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The squashfs filesystem type is a compressed read-only Linux filesystem embedded in\nsmall footprint systems (similar to cramfs). A squashfs image can be used without having\nto first decompress the image.",
@@ -240,6 +264,7 @@
     {
       "Number": "1.1.24",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable Mounting of udf Filesystems (Not Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The udf filesystem type is the universal disk format used to implement ISO/IEC 13346 and\nECMA-167 specifications. This is an open vendor filesystem type for data storage on a\nbroad range of media. This filesystem type is necessary to support writing DVDs and newer\noptical disc formats.",
@@ -250,6 +275,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify Amazon GPG Key is Installed (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Amazon cryptographically signs updates with a GPG key to verify that they are valid.",
@@ -261,6 +287,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify that gpgcheck is Globally Activated (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The gpgcheck option, found in the main section of the /etc/yum.conf file determines if an\nRPM package's signature is always checked prior to its installation.",
@@ -271,6 +298,7 @@
     {
       "Number": "1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Obtain Software Package Updates with yum (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The yum update utility performs software updates, including dependency analysis, based\non repository metadata and can be run manually from the command line, invoked from one\nof the provided front-end tools, or configured to run automatically at specified intervals.",
@@ -281,6 +309,7 @@
     {
       "Number": "1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify Package Integrity Using RPM (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "RPM has the capability of verifying installed packages by comparing the installed files\nagainst the file information stored in the package.",
@@ -291,6 +320,7 @@
     {
       "Number": "1.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Install AIDE (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "In some installations, AIDE is not installed automatically.",
@@ -301,6 +331,7 @@
     {
       "Number": "1.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Implement Periodic Execution of File Integrity (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Implement periodic file checking, in compliance with site policy.",
@@ -312,6 +343,7 @@
     {
       "Number": "1.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable SELinux in /etc/grub.conf (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Configure SELINUX to be enabled at boot time and verify that it has not been overwritten\nby the grub boot parameters",
@@ -322,6 +354,7 @@
     {
       "Number": "1.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set the SELinux State (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Set SELinux to enable when the system is booted.",
@@ -332,6 +365,7 @@
     {
       "Number": "1.4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set the SELinux Policy (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Configure SELinux to meet or exceed the default targeted policy, which constrains daemons\nand system software only.",
@@ -342,6 +376,7 @@
     {
       "Number": "1.4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Remove SETroubleshoot (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The SETroubleshoot service notifies desktop users of SELinux denials through a user-\nfriendly interface. The service provides important information around configuration errors,\nunauthorized intrusions, and other potential errors.",
@@ -352,6 +387,7 @@
     {
       "Number": "1.4.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Remove MCS Translation Service (mcstrans) (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The mcstransd daemon provides category label information to client processes requesting\ninformation. The label translations are defined in /etc/selinux/targeted/setrans.conf",
@@ -362,6 +398,7 @@
     {
       "Number": "1.4.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Check for Unconfined Daemons (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Daemons that are not defined in SELinux policy will inherit the security context of their\nparent process.",
@@ -372,6 +409,7 @@
     {
       "Number": "1.4.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Install SELinux (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The libselinux, libselinux-utils, and policycoreutils packages contain the libraries\nand utilities needed to administer SELinux.",
@@ -382,6 +420,7 @@
     {
       "Number": "1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set User/Group Owner on /etc/grub.conf (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Set the owner and group of /etc/grub.conf to the root user.",
@@ -392,6 +431,7 @@
     {
       "Number": "1.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Permissions on /etc/grub.conf (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Set permission on the /etc/grub.conf file to read and write for root only.",
@@ -402,6 +442,7 @@
     {
       "Number": "1.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Boot Loader Password (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Setting the boot loader password will require that anyone rebooting the system must enter\na password before being able to set command line boot parameters",
@@ -412,6 +453,7 @@
     {
       "Number": "1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict Core Dumps (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "A core dump is the memory of an executable program. It is generally used to determine\nwhy a program aborted. It can also be used to glean confidential information from a core\nfile. The system provides the ability to set a soft limit for core dumps, but this can be\noverridden by the user.",
@@ -422,6 +464,7 @@
     {
       "Number": "1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Randomized Virtual Memory Region Placement (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Set the system flag to force randomized virtual memory region placement.",
@@ -432,6 +475,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use the Latest OS Release (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Periodically, Amazon releases updates to the Amazon Linux operating system to support\ndeliver new functionality as well as the bundle together a set of patches that can be tested\nas a unit.",
@@ -442,6 +486,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove telnet-server (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The telnet-server package contains the telnetd daemon, which accepts connections from\nusers from other systems via the telnet protocol.",
@@ -452,6 +497,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove telnet Clients (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The telnet package contains the telnet client, which allows users to start connections to\nother systems via the telnet protocol.",
@@ -462,6 +508,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove rsh-server (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Berkeley rsh-server (rsh, rlogin, rcp) package contains legacy services that exchange\ncredentials in clear-text.",
@@ -472,6 +519,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove rsh (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The rsh package contains the client commands for the rsh services.",
@@ -482,6 +530,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove NIS Client (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Network Information Service (NIS), formerly known as Yellow Pages, is a client-server\ndirectory service protocol used to distribute system configuration files. The NIS client\n(ypbind) was used to bind a machine to an NIS server and receive the distributed\nconfiguration files.",
@@ -492,6 +541,7 @@
     {
       "Number": "2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove NIS Server (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Network Information Service (NIS) (formally known as Yellow Pages) is a client-server\ndirectory service protocol for distributing system configuration files. The NIS server is a\ncollection of programs that allow for the distribution of configuration files.",
@@ -502,6 +552,7 @@
     {
       "Number": "2.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove tftp (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Trivial File Transfer Protocol (TFTP) is a simple file transfer protocol, typically used to\nautomatically transfer configuration or boot files between machines. TFTP does not\nsupport authentication and can be easily hacked. The package tftp is a client program that\nallows for connections to a tftp server.",
@@ -512,6 +563,7 @@
     {
       "Number": "2.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove tftp-server (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Trivial File Transfer Protocol (TFTP) is a simple file transfer protocol, typically used to\nautomatically transfer configuration or boot machines from a boot server. The package\ntftp-server is the server package used to define and support a TFTP server.",
@@ -522,6 +574,7 @@
     {
       "Number": "2.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove talk (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The talk software makes it possible for users to send and receive messages across\nsystems through a terminal session. The talk client (allows initialization of talk sessions)\nis installed by default.",
@@ -532,6 +585,7 @@
     {
       "Number": "2.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove talk-server (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The talk software makes it possible for users to send and receive messages across systems\nthrough a terminal session. The talk client (allows initiate of talk sessions) is installed by\ndefault.",
@@ -542,6 +596,7 @@
     {
       "Number": "2.1.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Remove xinetd (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The eXtended InterNET Daemon (xinetd) is an open source super daemon that replaced\nthe original inetd daemon. The xinetd daemon listens for well known services and\ndispatches the appropriate daemon to properly respond to service requests.",
@@ -552,6 +607,7 @@
     {
       "Number": "2.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable chargen-dgram (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "chargen-dram is a network service that responds with 0 to 512 ASCII characters for each\ndatagram it receives. This service is intended for debugging and testing purposes. It is\nrecommended that this service be disabled.",
@@ -562,6 +618,7 @@
     {
       "Number": "2.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable chargen-stream (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "chargen-stream is a network service that responds with 0 to 512 ASCII characters for each\nconnection it receives. This service is intended for debugging and testing purposes. It is\nrecommended that this service be disabled.",
@@ -572,6 +629,7 @@
     {
       "Number": "2.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable daytime-dgram (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "daytime-dgram is a network service that responds with the server's current date and time.\nThis service is intended for debugging and testing purposes. It is recommended that this\nservice be disabled.",
@@ -582,6 +640,7 @@
     {
       "Number": "2.1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable daytime-stream (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "daytime-stream is a network service that responds with the server's current date and\ntime. This service is intended for debugging and testing purposes. It is recommended that\nthis service be disabled.",
@@ -592,6 +651,7 @@
     {
       "Number": "2.1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable echo-dgram (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "echo-dgram is a network service that responds to clients with the data sent to it by the\nclient. This service is intended for debugging and testing purposes. It is recommended that\nthis service be disabled.",
@@ -602,6 +662,7 @@
     {
       "Number": "2.1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable echo-stream (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "echo-stream is a network service that responds to clients with the data sent to it by the\nclient. This service is intended for debugging and testing purposes. It is recommended that\nthis service be disabled.",
@@ -612,6 +673,7 @@
     {
       "Number": "2.1.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable tcpmux-server (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "tcpmux-server is a network service that allows a client to access other network services\nrunning on the server. It is recommended that this service be disabled.",
@@ -622,6 +684,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Daemon umask (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Set the default umask for all processes started at boot time. The settings in umask\nselectively turn off default permission when a file is created by a daemon process.",
@@ -632,6 +695,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove the X Window System (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The X Window system provides a Graphical User Interface (GUI) where users can have\nmultiple windows in which to run programs and various add on. The X Window system is\ntypically used on desktops where users login, but not on servers where users typically do\nnot login.",
@@ -642,6 +706,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Avahi Server (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Avahi is a free zeroconf implementation, including a system for multicast DNS/DNS-SD\nservice discovery. Avahi allows programs to publish and discover services and hosts\nrunning on a local network with no specific configuration. For example, a user can plug a\ncomputer into a network and Avahi automatically finds printers to print to, files to look at\nand people to talk to, as well as network services running on the machine.",
@@ -652,6 +717,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Print Server - CUPS (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Common Unix Print System (CUPS) provides the ability to print to both local and\nnetwork printers. A system running CUPS can also accept print jobs from remote systems\nand print them to local printers. It also provides a web based remote administration\ncapability.",
@@ -663,6 +729,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove DHCP Server (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Dynamic Host Configuration Protocol (DHCP) is a service that allows machines to be\ndynamically assigned IP addresses.",
@@ -674,6 +741,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Network Time Protocol (NTP) (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Network Time Protocol (NTP) is designed to synchronize system clocks across a\nvariety of systems and use a source that is highly accurate. The version of NTP delivered\nwith Amazon Linux can be found at http://www.ntp.org. NTP can be configured to be a\nclient and/or a server.",
@@ -685,6 +753,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove LDAP (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Lightweight Directory Access Protocol (LDAP) was introduced as a replacement for\nNIS/YP. It is a service that provides a method for looking up information from a central\ndatabase. The default client/server LDAP application for Amazon Linux is OpenLDAP.",
@@ -696,6 +765,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable NFS and RPC (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Network File System (NFS) is one of the first and most widely distributed file systems\nin the UNIX environment. It provides the ability for systems to mount file systems of other\nservers through the network.",
@@ -706,6 +776,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove DNS Server (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Domain Name System (DNS) is a hierarchical naming system that maps names to IP\naddresses for computers, services and other resources connected to a network.",
@@ -716,6 +787,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove FTP Server (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The File Transfer Protocol (FTP) provides networked computers with the ability to transfer\nfiles.",
@@ -726,6 +798,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove HTTP Server (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "HTTP or web servers provide the ability to host web site content. The default HTTP server\nshipped with Amazon Linux is Apache.",
@@ -736,6 +809,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove Dovecot (IMAP and POP3 services) (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Dovecot is an open source IMAP and POP3 server for Linux based systems.",
@@ -747,6 +821,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove Samba (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Samba daemon allows system administrators to configure their Linux systems to share\nfile systems and directories with Windows desktops. Samba will advertise the file systems\nand directories via the Small Message Block (SMB) protocol. Windows desktop users will\nbe able to mount these directories and file systems as letter drives on their systems.",
@@ -757,6 +832,7 @@
     {
       "Number": "3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove HTTP Proxy Server (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The default HTTP proxy package shipped with Amazon Linux is squid.",
@@ -767,6 +843,7 @@
     {
       "Number": "3.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove SNMP Server (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Simple Network Management Protocol (SNMP) server is used to listen for SNMP\ncommands from an SNMP management system, execute the commands or collect the\ninformation and then send results back to the requesting system.",
@@ -777,6 +854,7 @@
     {
       "Number": "3.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Mail Transfer Agent for Local-Only Mode (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Mail Transfer Agents (MTA), such as sendmail and Postfix, are used to listen for incoming\nmail and transfer the messages to the appropriate user or mail server. If the system is not\nintended to be a mail server, it is recommended that the MTA be configured to only process\nlocal mail. By default, the MTA is set to loopback mode on Amazon Linux.",
@@ -787,6 +865,7 @@
     {
       "Number": "4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable IP Forwarding (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The net.ipv4.ip_forward flag is used to tell the server whether it can forward packets or\nnot. If the server is not to be used as a router, set the flag to 0.",
@@ -797,6 +876,7 @@
     {
       "Number": "4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Send Packet Redirects (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "ICMP Redirects are used to send routing information to other hosts. As a host itself does\nnot act as a router (in a host only configuration), there is no need to send redirects.",
@@ -807,6 +887,7 @@
     {
       "Number": "4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Source Routed Packet Acceptance (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "In networking, source routing allows a sender to partially or fully specify the route packets\ntake through a network. In contrast, non-source routed packets travel a path determined\nby routers in the network. In some cases, systems may not be routable or reachable from\nsome locations (e.g. private addresses vs. Internet routable), and so source routed packets\nwould need to be used.",
@@ -817,6 +898,7 @@
     {
       "Number": "4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable ICMP Redirect Acceptance (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "ICMP redirect messages are packets that convey routing information and tell your host\n(acting as a router) to send packets via an alternate path. It is a way of allowing an outside\nrouting device to update your system routing tables. By setting\nnet.ipv4.conf.all.accept_redirects to 0, the system will not accept any ICMP redirect\nmessages, and therefore, won't allow outsiders to update the system's routing tables.",
@@ -827,6 +909,7 @@
     {
       "Number": "4.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable Secure ICMP Redirect Acceptance (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Secure ICMP redirects are the same as ICMP redirects, except they come from gateways\nlisted on the default gateway list. It is assumed that these gateways are known to your\nsystem, and that they are likely to be secure.",
@@ -837,6 +920,7 @@
     {
       "Number": "4.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Log Suspicious Packets (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "When enabled, this feature logs packets with un-routable source addresses to the kernel\nlog.",
@@ -847,6 +931,7 @@
     {
       "Number": "4.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Ignore Broadcast Requests (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Setting net.ipv4.icmp_echo_ignore_broadcasts to 1 will cause the system to ignore all\nICMP echo and timestamp requests to broadcast and multicast addresses.",
@@ -857,6 +942,7 @@
     {
       "Number": "4.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Bad Error Message Protection (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Setting icmp_ignore_bogus_error_responses to 1 prevents the kernel from logging bogus\nresponses (RFC-1122 non-compliant) from broadcast reframes, keeping file systems from\nfilling up with useless log messages.",
@@ -867,6 +953,7 @@
     {
       "Number": "4.2.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable RFC-recommended Source Route Validation (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Setting net.ipv4.conf.all.rp_filter and net.ipv4.conf.default.rp_filter to 1\nforces the Linux kernel to utilize reverse path filtering on a received packet to determine if\nthe packet was valid. Essentially, with reverse path filtering, if the return packet does not\ngo out the same interface that the corresponding source packet came from, the packet is\ndropped (and logged if log_martians is set).",
@@ -877,6 +964,7 @@
     {
       "Number": "4.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable TCP SYN Cookies (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "When tcp_syncookies is set, the kernel will handle TCP SYN packets normally until the\nhalf-open connection queue is full, at which time, the SYN cookie functionality kicks in. SYN\ncookies work by not using the SYN queue at all. Instead, the kernel simply replies to the\nSYN with a SYN|ACK, but will include a specially crafted TCP sequence number that\nencodes the source and destination IP address and port number and the time the packet\nwas sent. A legitimate connection would send the ACK packet of the three way handshake\nwith the specially crafted sequence number. This allows the server to verify that it has\nreceived a valid response to a SYN cookie and allow the connection, even though there is no\ncorresponding SYN in the queue.",
@@ -887,6 +975,7 @@
     {
       "Number": "4.3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable IPv6 Router Advertisements (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "This setting disables the systems ability to accept router advertisements",
@@ -897,6 +986,7 @@
     {
       "Number": "4.3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable IPv6 Redirect Acceptance (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "This setting prevents the system from accepting ICMP redirects. ICMP redirects tell the\nsystem about alternate routes for sending traffic.",
@@ -907,6 +997,7 @@
     {
       "Number": "4.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable IPv6 (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Although IPv6 has many advantages over IPv4, few organizations have implemented IPv6.",
@@ -917,6 +1008,7 @@
     {
       "Number": "4.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Install TCP Wrappers (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "TCP Wrappers provides a simple access list and standardized logging method for services\ncapable of supporting it. In the past, services that were called from inetd and xinetd\nsupported the use of tcp wrappers. As inetd and xinetd have been falling in disuse, any\nservice that can support tcp wrappers will have the libwrap.so library attached to it.",
@@ -927,6 +1019,7 @@
     {
       "Number": "4.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create /etc/hosts.allow (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/hosts.allow file specifies which IP addresses are permitted to connect to the\nhost. It is intended to be used in conjunction with the /etc/hosts.deny file.",
@@ -937,6 +1030,7 @@
     {
       "Number": "4.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify Permissions on /etc/hosts.allow (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/hosts.allow file contains networking information that is used by many\napplications and therefore must be readable for these applications to operate.",
@@ -947,6 +1041,7 @@
     {
       "Number": "4.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create /etc/hosts.deny (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/hosts.deny file specifies which IP addresses are not permitted to connect to the\nhost. It is intended to be used in conjunction with the /etc/hosts.allow file.",
@@ -957,6 +1052,7 @@
     {
       "Number": "4.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify Permissions on /etc/hosts.deny (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/hosts.deny file contains network information that is used by many system\napplications and therefore must be readable for these applications to operate.",
@@ -967,6 +1063,7 @@
     {
       "Number": "4.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable DCCP (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Datagram Congestion Control Protocol (DCCP) is a transport layer protocol that\nsupports streaming media and telephony. DCCP provides a way to gain access to\ncongestion control, without having to do it at the application layer, but does not provide in-\nsequence delivery.",
@@ -977,6 +1074,7 @@
     {
       "Number": "4.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable SCTP (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Stream Control Transmission Protocol (SCTP) is a transport layer protocol used to\nsupport message oriented communication, with several streams of messages in one\nconnection. It serves a similar function as TCP and UDP, incorporating features of both. It is\nmessage-oriented like UDP, and ensures reliable in-sequence transport of messages with\ncongestion control like TCP.",
@@ -987,6 +1085,7 @@
     {
       "Number": "4.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable RDS (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Reliable Datagram Sockets (RDS) protocol is a transport layer protocol designed to\nprovide low-latency, high-bandwidth communications between cluster nodes. It was\ndeveloped by the Oracle Corporation.",
@@ -997,6 +1096,7 @@
     {
       "Number": "4.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable TIPC (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Transparent Inter-Process Communication (TIPC) protocol is designed to provide\ncommunication between cluster nodes.",
@@ -1007,6 +1107,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable iptables (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "IPtables is an application that allows a system administrator to configure the IPv4 tables,\nchains and rules provided by the Linux kernel firewall.",
@@ -1017,6 +1118,7 @@
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Install the rsyslog package (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The rsyslog package is a third party package that provides many enhancements to syslog,\nsuch as multi-threading, TCP communication, message filtering and data base support.",
@@ -1027,6 +1129,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Activate the rsyslog Service (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The chkconfig command can be used to ensure that the syslog service is turned off and\nthat the rsyslog service is turned on.",
@@ -1037,6 +1140,7 @@
     {
       "Number": "5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure /etc/rsyslog.conf (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/rsyslog.conf file specifies rules for logging and which files are to be used to log\ncertain classes of messages.",
@@ -1048,6 +1152,7 @@
     {
       "Number": "5.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create and Set Permissions on rsyslog Log Files (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "A log file must already exist for rsyslog to be able to write to it.",
@@ -1059,6 +1164,7 @@
     {
       "Number": "5.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure rsyslog to Send Logs to a Remote Log Host (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The rsyslog utility supports the ability to send logs it gathers to a remote log host running\nsyslogd(8) or to receive messages from remote hosts, reducing administrative overhead.",
@@ -1070,6 +1176,7 @@
     {
       "Number": "5.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Accept Remote rsyslog Messages Only on Designated Log Hosts (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "By default, rsyslog does not listen for log messages coming in from remote systems. The\nModLoad tells rsyslog to load the imtcp.so module so it can listen over a network via\nTCP. The InputTCPServerRun option instructs rsyslogd to listen on the specified TCP\nport.",
@@ -1081,6 +1188,7 @@
     {
       "Number": "5.2.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure Audit Log Storage Size (Not Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Configure the maximum size of the audit log file. Once the log reaches the maximum size, it\nwill be rotated and a new log file will be started.",
@@ -1091,6 +1199,7 @@
     {
       "Number": "5.2.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable System on Audit Log Full (Not Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The auditd daemon can be configured to halt the system when the audit logs are full.",
@@ -1101,6 +1210,7 @@
     {
       "Number": "5.2.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Keep All Auditing Information (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Normally, auditd will hold 4 logs of maximum log file size before deleting older log files.",
@@ -1111,6 +1221,7 @@
     {
       "Number": "5.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable auditd Service (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Turn on the auditd daemon to record system events.",
@@ -1121,6 +1232,7 @@
     {
       "Number": "5.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable Auditing for Processes That Start Prior to auditd (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Configure grub so that processes that are capable of being audited can be audited even if\nthey start up prior to auditd startup.",
@@ -1131,6 +1243,7 @@
     {
       "Number": "5.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Record Events That Modify Date and Time Information (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Capture events where the system date and/or time has been modified. The parameters in\nthis section are set to determine if the adjtimex (tune kernel clock), settimeofday (Set\ntime, using timeval and timezone structures) stime (using seconds since 1/1/1970) or\nclock_settime (allows for the setting of several internal clocks and timers) system calls\nhave been executed and always write an audit record to the /var/log/audit.log file upon\nexit, tagging the records with the identifier \"time-change\"",
@@ -1141,6 +1254,7 @@
     {
       "Number": "5.2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Record Events That Modify User/Group Information (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Record events affecting the group, passwd (user IDs), shadow and gshadow (passwords) or\n/etc/security/opasswd (old passwords, based on remember parameter in the PAM\nconfiguration) files. The parameters in this section will watch the files to see if they have\nbeen opened for write or have had attribute changes (e.g. permissions) and tag them with\nthe identifier \"identity\" in the audit log file.",
@@ -1151,6 +1265,7 @@
     {
       "Number": "5.2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Record Events That Modify the System's Network Environment (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Record changes to network environment files or system calls. The below parameters\nmonitor the sethostname (set the system's host name) or setdomainname (set the system's\ndomainname) system calls, and write an audit event on system call exit. The other\nparameters monitor the /etc/issue and /etc/issue.net files (messages displayed pre-\nlogin), /etc/hosts (file containing host names and associated IP addresses) and\n/etc/sysconfig/network (directory containing network interface scripts and\nconfigurations) files.",
@@ -1161,6 +1276,7 @@
     {
       "Number": "5.2.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Record Events That Modify the System's Mandatory Access Controls (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Monitor SELinux mandatory access controls. The parameters below monitor any write\naccess (potential additional, deletion or modification of files in the directory) or attribute\nchanges to the /etc/selinux directory.",
@@ -1171,6 +1287,7 @@
     {
       "Number": "5.2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Collect Login and Logout Events (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Monitor login and logout events. The parameters below track changes to files associated\nwith login/logout events. The file /var/log/faillog tracks failed events from login. The\nfile /var/log/lastlog maintain records of the last time a user successfully logged in. The\nfile /var/log/btmp keeps track of failed login attempts and can be read by entering the\ncommand /usr/bin/last -f /var/log/btmp. All audit records will be tagged with the\nidentifier \"logins.\"",
@@ -1181,6 +1298,7 @@
     {
       "Number": "5.2.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Collect Session Initiation Information (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Monitor session initiation events. The parameters in this section track changes to the files\nassociated with session events. The file /var/run/utmp file tracks all currently logged in\nusers. The /var/log/wtmp file tracks logins, logouts, shutdown and reboot events. All audit\nrecords will be tagged with the identifier \"session.\"",
@@ -1191,6 +1309,7 @@
     {
       "Number": "5.2.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Collect Discretionary Access Control Permission Modification Events (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Monitor changes to file permissions, attributes, ownership and group. The parameters in\nthis section track changes for system calls that affect file permissions and attributes. The\nchmod, fchmod and fchmodat system calls affect the permissions associated with a file. The\nchown, fchown, fchownat and lchown system calls affect owner and group attributes on a\nfile. The setxattr, lsetxattr, fsetxattr (set extended file attributes) and removexattr,\nlremovexattr, fremovexattr (remove extended file attributes) control extended file\nattributes. In all cases, an audit record will only be written for non-system userids (auid >=\n500) and will ignore Daemon events (auid = 4294967295). All audit records will be tagged\nwith the identifier \"perm_mod.\"",
@@ -1201,6 +1320,7 @@
     {
       "Number": "5.2.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Collect Unsuccessful Unauthorized Access Attempts to Files (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Monitor for unsuccessful attempts to access files. The parameters below are associated\nwith system calls that control creation (creat), opening (open, openat) and truncation\n(truncate, ftruncate) of files. An audit log record will only be written if the user is a non-\nprivileged user (auid > = 500), is not a Daemon event (auid=4294967295) and if the system\ncall returned EACCES (permission denied to the file) or EPERM (some other permanent\nerror associated with the specific system call). All audit records will be tagged with the\nidentifier \"access.\"",
@@ -1211,6 +1331,7 @@
     {
       "Number": "5.2.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Collect Use of Privileged Commands (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Monitor privileged programs (those that have the setuid and/or setgid bit set on execution)\nto determine if unprivileged users are running these commands.",
@@ -1221,6 +1342,7 @@
     {
       "Number": "5.2.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Collect Successful File System Mounts (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Monitor the use of the mount system call. The mount (and umount) system call controls the\nmounting and unmounting of file systems. The parameters below configure the system to\ncreate an audit record when the mount system call is used by a non-privileged user",
@@ -1231,6 +1353,7 @@
     {
       "Number": "5.2.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Collect File Deletion Events by User (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Monitor the use of system calls associated with the deletion or renaming of files and file\nattributes. This configuration statement sets up monitoring for the unlink (remove a file),\nunlinkat (remove a file attribute), rename (rename a file) and renameat (rename a file\nattribute) system calls and tags them with the identifier \"delete\".",
@@ -1241,6 +1364,7 @@
     {
       "Number": "5.2.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Collect Changes to System Administration Scope (sudoers) (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Monitor scope changes for system administrations. If the system has been properly\nconfigured to force system administrators to log in as themselves first and then use the\nsudo command to execute privileged commands, it is possible to monitor changes in scope.\nThe file /etc/sudoers will be written to when the file or its attributes have changed. The\naudit records will be tagged with the identifier \"scope.\"",
@@ -1251,6 +1375,7 @@
     {
       "Number": "5.2.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Collect System Administrator Actions (sudolog) (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Monitor the sudo log file. If the system has been properly configured to disable the use of\nthe su command and force all administrators to have to log in first and then use sudo to\nexecute privileged commands, then all administrator commands will be logged to\n/var/log/sudo.log. Any time a command is executed, an audit event will be triggered as\nthe /var/log/sudo.log file will be opened for write and the executed administration\ncommand will be written to the log.",
@@ -1261,6 +1386,7 @@
     {
       "Number": "5.2.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Collect Kernel Module Loading and Unloading (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Monitor the loading and unloading of kernel modules. The programs insmod (install a\nkernel module), rmmod (remove a kernel module), and modprobe (a more sophisticated\nprogram to load and unload modules, as well as some other features) control loading and\nunloading of modules. The init_module (load a module) and delete_module (delete a\nmodule) system calls control loading and unloading of modules. Any execution of the\nloading and unloading module programs and system calls will trigger an audit record with\nan identifier of \"modules\".",
@@ -1271,6 +1397,7 @@
     {
       "Number": "5.2.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Make the Audit Configuration Immutable (Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "Set system audit so that audit rules cannot be modified with auditctl. Setting the flag \"-e\n2\" forces audit to be put in immutable mode. Audit changes can only be made on system\nreboot.",
@@ -1281,6 +1408,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure logrotate (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The system includes the capability of rotating log files regularly to avoid filling up the\nsystem with logs or making the logs unmanageable large. The file\n/etc/logrotate.d/syslog is the configuration file used to rotate log files created by\nsyslog or rsyslog. These files are rotated on a weekly basis via a cron job and the last 4\nweeks are kept.",
@@ -1291,6 +1419,7 @@
     {
       "Number": "6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable anacron Daemon (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The anacron daemon is used on systems that are not up 24x7. The anacron daemon will\nexecute jobs that would have normally been run had the system not been down.",
@@ -1301,6 +1430,7 @@
     {
       "Number": "6.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable crond Daemon (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The crond daemon is used to execute batch jobs on the system.",
@@ -1311,6 +1441,7 @@
     {
       "Number": "6.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set User/Group Owner and Permission on /etc/anacrontab (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/anacrontab file is used by anacron to control its own jobs. The commands in\nthis item make sure that root is the user and group owner of the file and is the only user\nthat can read and write the file.",
@@ -1321,6 +1452,7 @@
     {
       "Number": "6.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set User/Group Owner and Permission on /etc/crontab (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/crontab file is used by cron to control its own jobs. The commands in this item\nmake here sure that root is the user and group owner of the file and is the only user that\ncan read and write the file.",
@@ -1331,6 +1463,7 @@
     {
       "Number": "6.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set User/Group Owner and Permission on /etc/cron.hourly (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "This directory contains system cron jobs that need to run on an hourly basis. The files in\nthis directory cannot be manipulated by the crontab command, but are instead edited by\nsystem administrators using a text editor. The commands below restrict read/write and\nsearch access to user and group root, preventing regular users from accessing this\ndirectory.",
@@ -1341,6 +1474,7 @@
     {
       "Number": "6.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set User/Group Owner and Permission on /etc/cron.daily (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/cron.daily directory contains system cron jobs that need to run on a daily\nbasis. The files in this directory cannot be manipulated by the crontab command, but are\ninstead edited by system administrators using a text editor. The commands below restrict\nread/write and search access to user and group root, preventing regular users from\naccessing this directory.",
@@ -1351,6 +1485,7 @@
     {
       "Number": "6.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set User/Group Owner and Permission on /etc/cron.weekly (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/cron.weekly directory contains system cron jobs that need to run on a weekly\nbasis. The files in this directory cannot be manipulated by the crontab command, but are\ninstead edited by system administrators using a text editor. The commands below restrict\nread/write and search access to user and group root, preventing regular users from\naccessing this directory.",
@@ -1361,6 +1496,7 @@
     {
       "Number": "6.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set User/Group Owner and Permission on /etc/cron.monthly (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/cron.monthly directory contains system cron jobs that need to run on a monthly\nbasis. The files in this directory cannot be manipulated by the crontab command, but are\ninstead edited by system administrators using a text editor. The commands below restrict\nread/write and search access to user and group root, preventing regular users from\naccessing this directory.",
@@ -1371,6 +1507,7 @@
     {
       "Number": "6.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set User/Group Owner and Permission on /etc/cron.d (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/cron.d directory contains system cron jobs that need to run in a similar manner\nto the hourly, daily weekly and monthly jobs from /etc/crontab, but require more\ngranular control as to when they run. The files in this directory cannot be manipulated by\nthe crontab command, but are instead edited by system administrators using a text editor.\nThe commands below restrict read/write and search access to user and group root,\npreventing regular users from accessing this directory.",
@@ -1381,6 +1518,7 @@
     {
       "Number": "6.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict at Daemon (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The at daemon works with the cron daemon to allow non-privileged users to submit one\ntime only jobs at their convenience. There are two files that control at: /etc/at.allow and\n/etc/at.deny. If /etc/at.allow exists, then users listed in the file are the only ones that\ncan create at jobs. If /etc/at.allow does not exist and /etc/at.deny does exist, then any\nuser on the system, with the exception of those listed in /etc/at.deny, are allowed to\nexecute at jobs. An empty /etc/at.deny file allows any user to create at jobs. If neither\n/etc/at.allow nor /etc/at.deny exist, then only superuser can create at jobs. The\ncommands below remove the /etc/at.deny file and create an empty /etc/at.allow file\nthat can only be read and modified by user and group root.",
@@ -1391,6 +1529,7 @@
     {
       "Number": "6.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict at/cron to Authorized Users (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Configure /etc/cron.allow and /etc/at.allow to allow specific users to use these\nservices. If /etc/cron.allow or /etc/at.allow do not exist, then /etc/at.deny and\n/etc/cron.deny are checked. Any user not specifically defined in those files is allowed to\nuse at and cron. By removing the files, only users in /etc/cron.allow and /etc/at.allow\nare allowed to use at and cron. Note that even though a given user is not listed in\ncron.allow, cron jobs can still be run as that user. The cron.allow file only controls\nadministrative access to the crontab command for scheduling and modifying cron jobs.",
@@ -1401,6 +1540,7 @@
     {
       "Number": "6.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set SSH Protocol to 2 (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "SSH supports two different and incompatible protocols: SSH1 and SSH2. SSH1 was the\noriginal protocol and was subject to security issues. SSH2 is more advanced and secure.",
@@ -1411,6 +1551,7 @@
     {
       "Number": "6.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set LogLevel to INFO (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The INFO parameter specifies that login and logout activity will be logged.",
@@ -1421,6 +1562,7 @@
     {
       "Number": "6.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Permissions on /etc/ssh/sshd_config (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/ssh/sshd_config file contains configuration specifications for sshd. The\ncommand below sets the owner and group of the file to root.",
@@ -1431,6 +1573,7 @@
     {
       "Number": "6.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable SSH X11 Forwarding (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The X11Forwarding parameter provides the ability to tunnel X11 traffic through the\nconnection to enable remote graphic connections.",
@@ -1441,6 +1584,7 @@
     {
       "Number": "6.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set SSH MaxAuthTries to 4 or Less (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The MaxAuthTries parameter specifies the maximum number of authentication attempts\npermitted per connection. When the login failure count reaches half the number, error\nmessages will be written to the syslog file detailing the login failure.",
@@ -1451,6 +1595,7 @@
     {
       "Number": "6.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set SSH IgnoreRhosts to Yes (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The IgnoreRhosts parameter specifies that .rhosts and .shosts files will not be used in\nRhostsRSAAuthentication or HostbasedAuthentication.",
@@ -1461,6 +1606,7 @@
     {
       "Number": "6.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set SSH HostbasedAuthentication to No (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The HostbasedAuthentication parameter specifies if authentication is allowed through\ntrusted hosts via the user of .rhosts, or /etc/hosts.equiv, along with successful public\nkey client host authentication. This option only applies to SSH Protocol Version 2.",
@@ -1471,6 +1617,7 @@
     {
       "Number": "6.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable SSH Root Login (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The PermitRootLogin parameter specifies if the root user can log in using ssh(1). The\ndefault is no.",
@@ -1481,6 +1628,7 @@
     {
       "Number": "6.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set SSH PermitEmptyPasswords to No (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The PermitEmptyPasswords parameter specifies if the server allows login to accounts with\nempty password strings.",
@@ -1491,6 +1639,7 @@
     {
       "Number": "6.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do Not Allow Users to Set Environment Options (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The PermitUserEnvironment option allows users to present environment options to the\nssh daemon.",
@@ -1501,6 +1650,7 @@
     {
       "Number": "6.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use Only Approved Cipher in Counter Mode (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "This variable limits the types of ciphers that SSH can use during communication.",
@@ -1512,6 +1662,7 @@
     {
       "Number": "6.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Idle Timeout Interval for User Login (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The two options ClientAliveInterval and ClientAliveCountMax control the timeout of\nssh sessions. When the ClientAliveInterval variable is set, ssh sessions that have no\nactivity for the specified length of time are terminated. When the ClientAliveCountMax\nvariable is set, sshd will send client alive messages at every ClientAliveInterval\ninterval. When the number of consecutive client alive messages are sent with no response\nfrom the client, the ssh session is terminated. For example, if the ClientAliveInterval is\nset to 15 seconds and the ClientAliveCountMax is set to 3, the client ssh session will be\nterminated after 45 seconds of idle time.",
@@ -1522,6 +1673,7 @@
     {
       "Number": "6.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Limit Access via SSH (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "There are several options available to limit which users and group can access the system\nvia SSH. It is recommended that at least of the following options be leveraged:\nAllowUsers\nThe AllowUsers variable gives the system administrator the option of allowing specific\nusers to ssh into the system. The list consists of comma separated user names. Numeric\nuserIDs are not recognized with this variable. If a system administrator wants to restrict\nuser access further by only allowing the allowed users to log in from a particular host, the\nentry can be specified in the form of user@host.\nAllowGroups\nThe AllowGroups variable gives the system administrator the option of allowing specific\ngroups of users to ssh into the system. The list consists of comma separated user names.\nNumeric groupIDs are not recognized with this variable.\nDenyUsers\nThe DenyUsers variable gives the system administrator the option of denying specific\nusers to ssh into the system. The list consists of comma separated user names. Numeric\nuserIDs are not recognized with this variable. If a system administrator wants to restrict\nuser access further by specifically denying a user's access from a particular host, the entry\ncan be specified in the form of user@host.\nDenyGroups\nThe DenyGroups variable gives the system administrator the option of denying specific\ngroups of users to ssh into the system. The list consists of comma separated group names.\nNumeric groupIDs are not recognized with this variable.",
@@ -1532,6 +1684,7 @@
     {
       "Number": "6.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set SSH Banner (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The Banner parameter specifies a file whose contents must be sent to the remote user\nbefore authentication is permitted. By default, no banner is displayed.",
@@ -1542,6 +1695,7 @@
     {
       "Number": "6.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Upgrade Password Hashing Algorithm to SHA-512 (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The commands below change password encryption from md5 to sha512 (a much stronger\nhashing algorithm). All existing accounts will need to perform a password change to\nupgrade the stored hashes to the new algorithm.",
@@ -1552,6 +1706,7 @@
     {
       "Number": "6.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Password Creation Requirement Parameters Using pam_cracklib (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The pam_cracklib module checks of the strength of passwords. It performs checks such as\nmaking sure a password is not a dictionary word, it is a certain length, contains a mix of\ncharacters (e.g. alphabet, numeric, other) and more. The following are definitions of the\npam_cracklib.so options.\n try_first_pass - retrieve the password from a previous stacked PAM module. If\nnot available, then prompt the user for a password.\n retry=3 - Allow 3 tries before sending back a failure.\n minlen=14 - password must be 14 characters or more\n dcredit=-1 - provide at least 1 digit\n ucredit=-1 - provide at least one uppercase character\n ocredit=-1 - provide at least one special character\n lcredit=-1 - provide at least one lowercase character\nThe setting shown above is one possible policy. Alter these values to conform to your own\norganization's password policies.",
@@ -1562,6 +1717,7 @@
     {
       "Number": "6.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Lockout for Failed Password Attempts (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Lock out userIDs after n unsuccessful consecutive login attempts. The first sets of changes\nare made to the main PAM configuration files /etc/pam.d/system-auth and\n/etc/pam.d/password-auth. The second set of changes are applied to the program specific\nPAM configuration file (in this case, the ssh daemon). The second set of changes must be\napplied to each program that will lock out userID's.\nSet the lockout number to the policy in effect at your site.",
@@ -1572,6 +1728,7 @@
     {
       "Number": "6.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Limit Password Reuse (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/security/opasswd file stores the users' old passwords and can be checked to\nensure that users are not recycling recent passwords.",
@@ -1582,6 +1739,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict root Login to System Console (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The file /etc/securetty contains a list of valid terminals that may be logged in directly as\nroot.",
@@ -1592,6 +1750,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict Access to the su Command (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The su command allows a user to run a command or shell as another user. The program\nhas been superseded by sudo, which allows for more granular control over privileged\naccess. Normally, the su command can be executed by any user. By uncommenting the\npam_wheel.so statement in /etc/pam.d/su, the su command will only allow users in the\nwheel group to execute su.",
@@ -1602,6 +1761,7 @@
     {
       "Number": "7.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Password Expiration Days (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The PASS_MAX_DAYS parameter in /etc/login.defs allows an administrator to force\npasswords to expire once they reach a defined age. It is recommended that the\nPASS_MAX_DAYS parameter be set to less than or equal to 90 days.",
@@ -1612,6 +1772,7 @@
     {
       "Number": "7.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Password Change Minimum Number of Days (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The PASS_MIN_DAYS parameter in /etc/login.defs allows an administrator to prevent\nusers from changing their password until a minimum number of days have passed since the\nlast time the user changed their password. It is recommended that PASS_MIN_DAYS\nparameter be set to 7 or more days.",
@@ -1622,6 +1783,7 @@
     {
       "Number": "7.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Password Expiring Warning Days (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The PASS_WARN_AGE parameter in /etc/login.defs allows an administrator to notify users\nthat their password will expire in a defined number of days. It is recommended that the\nPASS_WARN_AGE parameter be set to 7 or more days.",
@@ -1632,6 +1794,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable System Accounts (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "There are a number of accounts provided with the Amazon Linux that are used to manage\napplications and are not intended to provide an interactive shell.",
@@ -1642,6 +1805,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Default Group for root Account (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The usermod command can be used to specify which group the root user belongs to. This\naffects permissions of files that are created by the root user.",
@@ -1652,6 +1816,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Default umask for Users (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The default umask determines the permissions of files created by users. The user creating\nthe file has the discretion of making their files and directories readable by others via the\nchmod command. Users who wish to allow their files and directories to be readable by\nothers by default may choose a different default umask by inserting the umask command\ninto the standard shell configuration files (.profile, .cshrc, etc.) in their home directories.",
@@ -1662,6 +1827,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Lock Inactive User Accounts (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "User accounts that have been inactive for over a given period of time can be automatically\ndisabled. It is recommended that accounts that are inactive for 35 or more days be\ndisabled.",
@@ -1672,6 +1838,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Warning Banner for Standard Login Services (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The contents of the /etc/issue file are displayed prior to the login prompt on the system's\nconsole and serial devices, and also prior to logins via telnet. The contents of the\n/etc/motd file is generally displayed after all successful logins, no matter where the user is\nlogging in from, but is thought to be less useful because it only provides notification to the\nuser after the machine has been accessed.",
@@ -1682,6 +1849,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove OS Information from Login Warning Banners (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Unix-based systems have typically displayed information about the OS release and patch\nlevel upon logging in to the system. This information can be useful to developers who are\ndeveloping software for a particular OS platform. If mingetty(8) supports the following\noptions, they display operating system information:\n\\m - machine architecture (uname -m)\n\\r - operating system release (uname -r)\n\\s - operating system name\n\\v - operating system version (uname -v)",
@@ -1692,6 +1860,7 @@
     {
       "Number": "8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set GNOME Warning Banner (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The GNOME Display Manager is used for login session management. See the manual page\ngdm(1) for more information. The remediation action for this item sets a warning message\nfor GDM users before they log in.",
@@ -1702,6 +1871,7 @@
     {
       "Number": "9.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Verify System File Permissions (Not Scored)",
       "Profile Applicability": "  Level 2",
       "Description": "The RPM package manager has a number of useful options. One of these, the -V (or -\nverify) option, can be used to verify that system packages are correctly installed. The -V\noption can be used to verify a particular package or to verify all system packages (-Va). If\nno output is returned, the package is installed correctly. The following table describes the\nmeaning of output from the verify option:\nCode Meaning\nS File size differs.\nM File mode differs (includes permissions and file type).\n5 The MD5 checksum differs.\nD The major and minor version numbers differ on a device file.\nL A mismatch occurs in a link.\nU The file ownership differs.\nG The file group owner differs.\nT The file time (mtime) differs.\nThe rpm -qf command can be used to determine which package a particular file belongs\nto. For example the following command determines which package the /etc/passwd file\nbelongs to:\n# rpm -qf /etc/passwd\nsetup-2.5.58-7.el5\nTo verify the settings for the package that controls the /etc/passwd file, run the following:\n# rpm -V setup-2.5.58-7.el5\n.M...... c /etc/passwd\nS.5....T c /etc/printcap\nNote that you can feed the output of the rpm -qf command to the rpm -V command:\n# rpm -V `rpm -qf /etc/passwd`\n.M...... c /etc/passwd\nS.5....T c /etc/printcap",
@@ -1713,6 +1883,7 @@
     {
       "Number": "9.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify Permissions on /etc/passwd (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/passwd file contains user account information that is used by many system\nutilities and therefore must be readable for these utilities to operate.",
@@ -1723,6 +1894,7 @@
     {
       "Number": "9.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify Permissions on /etc/shadow (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/shadow file is used to store the information about user accounts that is critical to\nthe security of those accounts, such as the hashed password and other security\ninformation.",
@@ -1733,6 +1905,7 @@
     {
       "Number": "9.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify Permissions on /etc/gshadow (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/gshadow file contains information about group accounts that is critical to the\nsecurity of those accounts, such as the hashed password and other security information.",
@@ -1743,6 +1916,7 @@
     {
       "Number": "9.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify Permissions on /etc/group (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/group file contains a list of all the valid groups defined in the system. The\ncommand below allows read/write access for root and read access for everyone else.",
@@ -1753,6 +1927,7 @@
     {
       "Number": "9.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify User/Group Ownership on /etc/passwd (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/passwd file contains a list of all the valid userIDs defined in the system, but not\nthe passwords. The command below sets the owner and group of the file to root.",
@@ -1763,6 +1938,7 @@
     {
       "Number": "9.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify User/Group Ownership on /etc/shadow (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/shadow file contains the one-way cipher text passwords for each user defined in\nthe /etc/passwd file. The command below sets the user and group ownership of the file to\nroot.",
@@ -1773,6 +1949,7 @@
     {
       "Number": "9.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify User/Group Ownership on /etc/gshadow (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/gshadow file contains information about group accounts that is critical to the\nsecurity of those accounts, such as the hashed password and other security information.",
@@ -1783,6 +1960,7 @@
     {
       "Number": "9.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify User/Group Ownership on /etc/group (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/group file contains a list of all the valid groups defined in the system. The\ncommand below allows read/write access for root and read access for everyone else.",
@@ -1793,6 +1971,7 @@
     {
       "Number": "9.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Find World Writable Files (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Unix-based systems support variable settings to control access to files. World writable files\nare the least secure. See the chmod(2) man page for more information.",
@@ -1803,6 +1982,7 @@
     {
       "Number": "9.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Find Un-owned Files and Directories (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Sometimes when administrators delete users from the password file they neglect to\nremove all files owned by those users from the system.",
@@ -1813,6 +1993,7 @@
     {
       "Number": "9.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Find Un-grouped Files and Directories (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Sometimes when administrators delete users from the password file they neglect to\nremove all files owned by those users from the system.",
@@ -1823,6 +2004,7 @@
     {
       "Number": "9.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Find SUID System Executables (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The owner of a file can set the file's permissions to run with the owner's or group's\npermissions, even if the user running the program is not the owner or a member of the\ngroup. The most common reason for a SUID program is to enable users to perform\nfunctions (such as changing their password) that require root privileges.",
@@ -1833,6 +2015,7 @@
     {
       "Number": "9.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Find SGID System Executables (Not Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The owner of a file can set the file's permissions to run with the owner's or group's\npermissions, even if the user running the program is not the owner or a member of the\ngroup. The most common reason for a SGID program is to enable users to perform\nfunctions (such as changing their password) that require root privileges.",
@@ -1843,6 +2026,7 @@
     {
       "Number": "9.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Fields are Not Empty (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "An account with an empty password field means that anybody may log in as that user\nwithout providing a password.",
@@ -1853,6 +2037,7 @@
     {
       "Number": "9.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify No Legacy \"+\" Entries Exist in /etc/passwd File (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The character + in various files used to be markers for systems to insert data from NIS\nmaps at a certain point in a system configuration file. These entries are no longer required\non Amazon Linux systems, but may exist in files that have been imported from other\nplatforms.",
@@ -1863,6 +2048,7 @@
     {
       "Number": "9.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify No Legacy \"+\" Entries Exist in /etc/shadow File (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The character + in various files used to be markers for systems to insert data from NIS\nmaps at a certain point in a system configuration file. These entries are no longer required\non Amazon Linux systems, but may exist in files that have been imported from other\nplatforms.",
@@ -1873,6 +2059,7 @@
     {
       "Number": "9.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify No Legacy \"+\" Entries Exist in /etc/group File (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The character + in various files used to be markers for systems to insert data from NIS\nmaps at a certain point in a system configuration file. These entries are no longer required\non Amazon Linux systems, but may exist in files that have been imported from other\nplatforms.",
@@ -1883,6 +2070,7 @@
     {
       "Number": "9.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify No UID 0 Accounts Exist Other Than root (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Any account with UID 0 has superuser privileges on the system.",
@@ -1893,6 +2081,7 @@
     {
       "Number": "9.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root PATH Integrity (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The root user can execute any command on the system and could be fooled into executing\nprograms unintentionally if the PATH is not set correctly.",
@@ -1903,6 +2092,7 @@
     {
       "Number": "9.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check Permissions on User Home Directories (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "While the system administrator can establish secure permissions for users' home\ndirectories, the users can easily override these.",
@@ -1913,6 +2103,7 @@
     {
       "Number": "9.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check User Dot File Permissions (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "While the system administrator can establish secure permissions for users' \"dot\" files, the\nusers can easily override these.",
@@ -1923,6 +2114,7 @@
     {
       "Number": "9.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check Permissions on User .netrc Files (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "While the system administrator can establish secure permissions for users' .netrc files,\nthe users can easily override these.",
@@ -1933,6 +2125,7 @@
     {
       "Number": "9.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Presence of User .rhosts Files (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "While no .rhosts files are shipped with Amazon Linux, users can easily create them.",
@@ -1943,6 +2136,7 @@
     {
       "Number": "9.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check Groups in /etc/passwd (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Over time, system administration errors and changes can lead to groups being defined in\n/etc/passwd but not in /etc/group.",
@@ -1953,6 +2147,7 @@
     {
       "Number": "9.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check That Users Are Assigned Valid Home Directories (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Users can be defined in /etc/passwd without a home directory or with a home directory\ndoes not actually exist.",
@@ -1963,6 +2158,7 @@
     {
       "Number": "9.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check User Home Directory Ownership (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The user home directory is space defined for the particular user to set local environment\nvariables and to store personal files.",
@@ -1973,6 +2169,7 @@
     {
       "Number": "9.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Duplicate UIDs (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Although the useradd program will not let you create a duplicate User ID (UID), it is\npossible for an administrator to manually edit the /etc/passwd file and change the UID\nfield.",
@@ -1983,6 +2180,7 @@
     {
       "Number": "9.2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Duplicate GIDs (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Although the groupadd program will not let you create a duplicate Group ID (GID), it is\npossible for an administrator to manually edit the /etc/group file and change the GID\nfield.",
@@ -1993,6 +2191,7 @@
     {
       "Number": "9.2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check That Reserved UIDs Are Assigned to System Accounts (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Traditionally, UNIX systems establish \"reserved\" UIDs (0-499 range) that are intended for\nsystem accounts.",
@@ -2003,6 +2202,7 @@
     {
       "Number": "9.2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Duplicate User Names (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Although the useradd program will not let you create a duplicate user name, it is possible\nfor an administrator to manually edit the /etc/passwd file and change the user name.",
@@ -2013,6 +2213,7 @@
     {
       "Number": "9.2.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Duplicate Group Names (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "Although the groupadd program will not let you create a duplicate group name, it is\npossible for an administrator to manually edit the /etc/group file and change the group\nname.",
@@ -2023,6 +2224,7 @@
     {
       "Number": "9.2.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Presence of User .netrc Files (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The .netrc file contains data for logging into a remote host for file transfers via FTP.",
@@ -2033,6 +2235,7 @@
     {
       "Number": "9.2.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Presence of User .forward Files (Scored)",
       "Profile Applicability": "  Level 1",
       "Description": "The .forward file specifies an email address to forward the user's mail to.",

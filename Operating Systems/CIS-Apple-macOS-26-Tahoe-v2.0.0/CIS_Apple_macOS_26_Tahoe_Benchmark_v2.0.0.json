@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Apple macOS 26 Tahoe Benchmark v2.0.0",
   "document_version": "2.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Apple-provided Software Updates Are Installed (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Software vendors release security patches and software updates for their products\nwhen security vulnerabilities are discovered. There is no simple way to complete this\naction without a network connection to an Apple software repository. Please ensure\nappropriate access for this control. This check is only for what Apple provides through\nsoftware update.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Download New Updates When Available Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "In the GUI, both \"Install macOS updates\" and \"Install app updates from the App Store\"\nare dependent on whether \"Download new updates when available\" is selected.",
@@ -30,6 +33,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Install of macOS Updates Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Ensure that macOS updates are installed after they are available from Apple. This\nsetting enables macOS updates to be automatically installed. Some environments will\nwant to approve and test updates before they are delivered. It is best practice to test\nfirst where updates can and have caused disruptions to operations. Automatic updates\nshould be turned off where changes are tightly controlled and there are mature testing\nand approval processes. Automatic updates should not be turned off simply to allow the\nadministrator to contact users in order to verify installation. A dependable, repeatable\nprocess involving a patch agent or remote management tool should be in place before\nauto-updates are turned off.",
@@ -42,6 +46,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Install Application Updates from the App Store Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Ensure that application updates are installed after they are available from Apple. These\nupdates do not require reboots or administrator privileges for end users.",
@@ -54,6 +59,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Install Security Responses and System Files Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Ensure that system and security updates are installed after they are available from\nApple. This setting enables definition updates for XProtect and Gatekeeper. With this\nsetting in place, new malware and adware that Apple has added to the list of malware or\nuntrusted software will not execute. These updates do not require reboots or end user\nadmin rights.\nApple has introduced a security feature that allows for smaller downloads and the\ninstallation of security updates when a reboot is not required. This feature is only\navailable when the last regular update has already been applied. This feature\nemphasizes that a Mac must be up-to-date on patches so that Apple's security tools can\nbe used to quickly patch when a rapid response is necessary.",
@@ -66,6 +72,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Software Update Deferment Is Less Than or Equal to 30 Days (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple provides the capability to manage software updates on Apple devices through\nmobile device management. Part of those capabilities permit organizations to defer\nsoftware updates and allow for testing. Many organizations have specialized software\nand configurations that may be negatively impacted by Apple updates. If software\nupdates are deferred, they should not be deferred for more than 30 days. This control\nonly verifies that deferred software updates are not deferred for more than 30 days.\nNote: Software deferment is deprecated by Apple and will be removed in a future OS\nrelease/update. Apple Device Management Profile - SoftwareUpdate",
@@ -79,6 +86,7 @@
     {
       "Number": "2.1.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit iCloud Passwords & Keychain (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "The iCloud Passwords & Keychain is Apple's synchronization service that works with\nApple Accounts to synchronize password, passkey, and credit card information across\nmacOS, iOS, iPadOS. The capability allows users to use synced password, passkey,\nand credit card information in either macOS, iOS, or iPadOS for use in Safari and other\napplications.\nThe password, passkey, and credit card information stored on macOS in the keychain is\nstored in Apple's cloud, including on Enterprise-managed computers.\nWhen using personal Apple Accounts, credentials and payment information may include\nboth enterprise-related and personal data, depending on user behavior and account\nusage patterns.",
@@ -91,6 +99,7 @@
     {
       "Number": "2.1.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit iCloud Drive (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "iCloud Drive is Apple's storage solution for applications on both macOS and iOS to use\nthe same files that are resident in Apple's cloud storage. The iCloud Drive folder is\navailable much like Dropbox, Microsoft OneDrive, or Google Drive.\nOne of the concerns in public cloud storage is that proprietary data may be\ninappropriately stored in an end user's personal repository. Organizations that need\nspecific controls on information should ensure that this service is turned off or the user\nknows what information must be stored on services that are approved for storage of\ncontrolled information.",
@@ -103,6 +112,7 @@
     {
       "Number": "2.1.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure iCloud Drive Document and Desktop Sync Is Disabled (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "With macOS 10.12, Apple introduced the capability to have a user's Desktop and\nDocuments folders automatically synchronize to the user's iCloud Drive, provided they\nhave enough room purchased through Apple on their iCloud Drive. This capability\nmirrors what Microsoft is doing with the use of OneDrive and Office 365. There are\nconcerns with using this capability.\nThe storage space that Apple provides for free is used by users with iCloud mail, all of a\nuser's Photo Library created with the ever larger Multi-Pixel iPhone cameras, and all\niOS Backups. Adding a synchronization capability for users who have files going back a\ndecade or more, storage may be tight using the free 5GB provided without purchasing\nmuch larger storage capacity from Apple. Users with multiple computers running 10.12\nand above with unique content on each will have issues as well.\nEnterprise users may not be allowed to store Enterprise information in a third-party\npublic cloud. In previous implementations, such as iCloud Drive or DropBox, the user\nselected what files were synchronized even if there were no other controls. The new\nfeature synchronizes all files in a folder widely used to put working files.\nThe automatic synchronization of all files in a user's Desktop and Documents folders\nshould be disabled.\nhttps://derflounder.wordpress.com/2016/09/23/icloud-desktop-and-documents-in-macos-\nsierra-the-good-the-bad-and-the-ugly/",
@@ -115,6 +125,7 @@
     {
       "Number": "2.1.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit Security Keys Used With Apple Accounts (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Apple has introduced the capability of using security keys to protect Apple Accounts\nusing two-factor authentication in macOS 13.2, in iOS 16.3, and in iPadOS 16.3. This\nfeature along with the purchase of two hardware tokens (a backup device is required)\nprotects against the compromise of Apple Accounts. This feature requires all devices\nusing an enrolled Apple Account to meet the minimum OS standard.",
@@ -127,6 +138,7 @@
     {
       "Number": "2.1.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit Freeform Sync to iCloud (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Starting with macOS 13.1 Apple has made FreeForm, a collaboration tool, available for\nmacOS, iOS and iPadOS. This application allows for extensive whiteboard creation and\nsharing using iCloud. Organizations may want to audit the use of Freeform iCloud\nsharing of internally created boards.",
@@ -138,6 +150,7 @@
     {
       "Number": "2.1.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit Find My Mac (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Find My is Apple's consumer solution for device tracking of your devices. This allows a\nuser to track the location of devices associated with their Apple Account. This is a great\nsolution for consumer or user device management and tracking, but it is not meant to be\nan enterprise management solution to device tracking and information management on\nenterprise managed devices. There are multiple enterprise MDM solutions for managing\norganizational devices.",
@@ -150,6 +163,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Firewall Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "A firewall is a piece of software that blocks unwanted incoming connections to a system.\nThe socketfilter Firewall is what is used when the Firewall is turned on in the Security &\nPrivacy Preference Pane. Logging is required to appropriately monitor what access is\nallowed and denied. The logs can be viewed in the macOS Unified Logs.\nPrior to macOS 15.0 Sequoia, there were additional steps to turn on firewall logging\nafter enabling the firewall. As of macOS 15, logging is turned on automatically without\nuser interaction. The logging recommendation has been removed in the macOS 15\nbenchmark and will not be included going forward. If your organization is looking for\nmore detailed information about network security, you will need a third-party solution.",
@@ -162,6 +176,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Firewall Stealth Mode Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "While in Stealth mode, the computer will not respond to unsolicited probes, dropping\nthat traffic.",
@@ -174,6 +189,7 @@
     {
       "Number": "2.3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AirDrop Is Disabled When Not Actively Transferring Files (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "AirDrop is Apple's built-in, on-demand, ad hoc file exchange system that is compatible\nwith both macOS and iOS. It uses Bluetooth LE for discovery that limits connectivity to\nMac or iOS users that are in close proximity. Depending on the setting, it allows\neveryone or only Contacts to share files when they are near each other.\nIn many ways, this technology is far superior to the alternatives. The file transfer is done\nover a TLS encrypted session, does not require any open ports that are required for file\nsharing, does not leave file copies on email servers or within cloud storage, and allows\nfor the service to be mitigated so that only people already trusted and added to contacts\ncan interact with you.\nWhile there are positives to AirDrop, there are privacy concerns that could expose\npersonal information. For that reason, AirDrop should be disabled, and should only be\nenabled when needed and disabled afterwards. The recommendation against enabling\nthe sharing is not based on any known lack of security in the protocol, but for specific\nuser operational concerns.\nIf AirDrop is enabled, the Mac is advertising that a Mac is addressable on the\nlocal network and open to either unwanted AirDrop upload requests or for a\nnegotiation on whether the remote user is in the user's contacts list. Neither\nprocess is desirable.\nIn most known use cases, AirDrop use qualifies as ad hoc networking when it\ninvolves Apple device users deciding to exchange a file using the service.\nAirDrop can thus be enabled on the fly for that exchange.\nFor organizations concerned about any use of AirDrop because of Digital Loss\nPrevention (DLP) monitoring on other protocols, Jamf has an article on reviewing\nAirDrop logs.\nDetecting outbound AirDrop transfers and logging them",
@@ -187,6 +203,7 @@
     {
       "Number": "2.3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AirPlay Receiver Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "In macOS Monterey (12.0), Apple has added the capability to share content from\nanother Apple device to the screen of a host Mac. While there are many valuable uses\nof this capability, such sharing on a standard Mac user workstation should be enabled\nad hoc as required rather than allowing a continuous sharing service. The feature can\nbe restricted by Apple Account or network and is configured to use by accepting the\nconnection on the Mac. Part of the concern is frequent connection requests may\nfunction as a denial-of-service and access control limits may provide too much\ninformation to an attacker.\nhttps://macmost.com/how-to-use-a-mac-as-an-airplay-receiver.html\nhttps://support.apple.com/guide/mac-pro-rack/use-airplay-apdf1417128d/mac",
@@ -200,6 +217,7 @@
     {
       "Number": "2.3.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Set Time and Date Automatically Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Correct date and time settings are required for authentication protocols, file creation,\nmodification dates, and log entries.\nNote: If your organization has internal time servers, enter them here. Enterprise mobile\ndevices may need to use a mix of internal and external time servers. If multiple servers\nare required, use the Date & Time System Preference with each server separated by a\nspace.\nAdditional Note: The default Apple time server is time.apple.com. Variations include\ntime.euro.apple.com. While it is certainly more efficient to use internal time servers,\nthere is no reason to block access to global Apple time servers or to add a\ntime.apple.com alias to internal DNS records. There are no reports that Apple gathers\nany information from NTP synchronization, as the computers already phone home to\nApple for Apple services including iCloud use and software updates. Best practice is to\nallow DNS resolution to an authoritative time service for time.apple.com, preferably to\nconnect to Apple servers, but local servers are acceptable as well.",
@@ -213,6 +231,7 @@
     {
       "Number": "2.3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Time Service Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "In macOS 10.14, Apple replace ntp with timed for time services, and is used to ensure\ncorrect time is kept. Correct date and time settings are required for authentication\nprotocols, file creation, modification dates and log entries.",
@@ -225,6 +244,7 @@
     {
       "Number": "2.3.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Screen Sharing Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Screen Sharing allows a computer to connect to another computer on a network and\ndisplay the computer’s screen. While sharing the computer’s screen, the user can\ncontrol what happens on that computer, such as opening documents or applications,\nopening, moving, or closing windows, and even shutting down the computer.\nWhile mature administration and management does not use graphical connections for\nstandard maintenance, most help desks have capabilities to assist users in performing\ntheir work when they have technical issues and need support. Help desks use graphical\nremote tools to understand what the user sees and assist them so they can get back to\nwork. For macOS, some of these remote capabilities can use Apple's OS tools. Control\nis therefore not meant to prohibit the use of a just-in-time graphical view from authorized\npersonnel with authentication controls. Sharing should not be enabled except in narrow\nwindows when help desk support is required.\nScreen Sharing on macOS can allow the use of the insecure VNC protocol. VNC is a\nclear text protocol that should not be used on macOS.",
@@ -237,6 +257,7 @@
     {
       "Number": "2.3.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure File Sharing Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "File sharing from a user workstation creates additional risks, such as:\nOpen ports are created that can be probed and attacked\nPasswords are attached to user accounts for access that may be exposed and\nendanger other parts of the organizational environment, including directory\naccounts\nIncreased complexity makes security more difficult and may expose additional\nattack vectors\nApple's File Sharing uses the Server Message Block (SMB) protocol to share to other\ncomputers that can mount SMB shares. This includes other macOS computers.\nApple warns that SMB sharing stored passwords is less secure, and anyone with\nsystem access can gain access to the password for that account. When sharing with\nSMB, each user accessing the Mac must have SMB enabled. Storing passwords,\nespecially copies of valid directory passwords, decreases security for the directory\naccount and should not be used.",
@@ -249,6 +270,7 @@
     {
       "Number": "2.3.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Printer Sharing Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "By enabling Printer Sharing, the computer is set up as a print server to accept print jobs\nfrom other computers. Dedicated print servers or direct IP printing should be used\ninstead.",
@@ -260,6 +282,7 @@
     {
       "Number": "2.3.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Remote Login Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Remote Login allows an interactive terminal connection to a computer.",
@@ -273,6 +296,7 @@
     {
       "Number": "2.3.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Remote Management Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Remote Management is the client portion of Apple Remote Desktop (ARD). Remote\nManagement can be used by remote administrators to view the current screen, install\nsoftware, report on, and generally manage client Macs.\nThe screen sharing options in Remote Management are identical to those in the Screen\nSharing section. In fact, only one of the two can be configured. If Remote Management\nis used, refer to the Screen Sharing section above on issues regarding screen sharing.\nRemote Management should only be enabled when a Directory is in place to manage\nthe accounts with access. Computers will be available on port 5900 on a macOS\nSystem and could accept connections from untrusted hosts depending on the\nconfiguration, which is a major concern for mobile systems. As with other sharing\noptions, an open port even for authorized management functions can be attacked, and\nboth unauthorized access and Denial-of-Service vulnerabilities could be exploited. If\nremote management is required, the pf firewall should restrict access only to known,\ntrusted management consoles. Remote management should not be used across the\nInternet without the use of a VPN tunnel.",
@@ -286,6 +310,7 @@
     {
       "Number": "2.3.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Remote Apple Events Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple Events is a technology that allows one program to communicate with other\nprograms. Remote Apple Events allows a program on one computer to communicate\nwith a program on a different computer.",
@@ -298,6 +323,7 @@
     {
       "Number": "2.3.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Internet Sharing Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Internet Sharing uses the open source natd process to share an internet connection\nwith other computers and devices on a local network. This allows the Mac to function as\na router and share the connection to other, possibly unauthorized, devices.",
@@ -310,6 +336,7 @@
     {
       "Number": "2.3.3.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Content Caching Is Disabled (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "Starting with macOS 10.13, Apple introduced a service to make it easier to deploy data\nfrom Apple, including software updates, where there are bandwidth constraints to the\nInternet and fewer constraints or greater bandwidth exist on the local subnet. This\ncapability can be very valuable for organizations that have throttled and possibly\nmetered Internet connections. In heterogeneous enterprise networks with multiple\nsubnets, the effectiveness of this capability would be determined by how many Macs\nwere on each subnet at the time new, large updates were made available upstream.\nThis capability requires the use of mac OS clients as P2P nodes for updated Apple\ncontent. Unless there is a business requirement to manage operational Internet\nconnectivity and bandwidth, user endpoints should not store content and act as a cluster\nto provision data.\nContent types supported by Content Caching in macOS",
@@ -322,6 +349,7 @@
     {
       "Number": "2.3.3.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Media Sharing Is Disabled (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "Starting with macOS 10.15, Apple has provided a control which permits a user to share\nApple downloaded content on all Apple devices that are signed in with the same Apple\nAccount. This allows users to share downloaded Movies, Music, or TV shows with other\ncontrolled macOS, iOS and iPadOS devices, as well as photos with Apple TVs.\nWith this capability, guest users can also use media downloaded on the computer.\nThe recommended best practice is not to use the computer as a server, but to utilize\nApple's cloud storage in order to download and use content stored there if content\nstored with Apple is used on multiple devices.\nhttps://support.apple.com/guide/mac-help/set-up-media-sharing-on-mac-\nmchlp13371337/mac\nNote: In macOS 15.0 Sequoia, Apple added a supported profile key for Media Sharing\nthat replaces the keys in the benchmarks in previous versions.",
@@ -334,6 +362,7 @@
     {
       "Number": "2.3.3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Bluetooth Sharing Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Bluetooth Sharing allows files to be exchanged with Bluetooth-enabled devices. This\nsetting only disables the receiving of files and requires both devices to be paired\nthrough Bluetooth as well as accepted by the receiver. This setting does not disable the\nability to send files from the device to another paired Bluetooth device.\nBluetooth pairing only requires an acceptance dialog on either device attempting to pair.\nIt does require the Bluetooth pane in System Settings to be open for any macOS\ndevice to be discoverable. While it does give a verification code, it does not require\neither device to enter the code, but just accept the dialog box (on either device). At that\npoint, the two devices are paired and files can be shared through Bluetooth. To receive\nfiles through Bluetooth File Exchange application, the user does have to accept\nthe file(s) through a dialog box.\nUsers should only pair to known trusted Bluetooth devices.",
@@ -347,6 +376,7 @@
     {
       "Number": "2.3.3.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Computer Name Does Not Contain PII or Protected Organizational Information (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "If the computer is used in an organization that assigns host names, it is a good idea to\nchange the computer name to the host name. This is more of a best practice than a\nsecurity measure. If the host name and the computer name are the same, computer\nsupport may be able to track problems down more easily.\nFor organizations or for users that self-administer their own computers, it is important to\nnot use sensitive or Personal Identifiable Information (PII) in computer names. The\nname of a computer that uses untrusted networks will be exposed at a minimum to the\nresponsible network team of that network. For instance, having your name as your\nhostname can provide useful knowledge to an attacker monitoring the network to which\nyou may be connected.\nExamples of possibly inappropriate content in computer names include:\nUser directory account names\nComputer directory account names where machine accounts exist\nContact phone numbers\nPhysical locations of offices or residences\nPersonal information that can be augmented with Facebook data to assist social\nengineering attacks\nStandard naming patterns avoid collisions and mitigate risk for computer users.\nWith mobile devices, using DHCP IP tracking has serious drawbacks; hostname or\ncomputer name tracking makes much more sense for those organizations that can\nimplement it. If the computer is using different names for the \"Computer Name\" DNS\nand Directory environments, it can be difficult to manage Macs in an Enterprise asset\ninventory.",
@@ -358,6 +388,7 @@
     {
       "Number": "2.3.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Backup Automatically is Enabled If Time Machine Is Enabled (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "Backup solutions are only effective if the backups run on a regular basis. The time to\ncheck for backups is before the hard drive fails or the computer goes missing. In order\nto simplify the user experience so that backups are more likely to occur, Time Machine\nshould be on and set to Back Up Automatically whenever the target volume is available.\nOperational staff should ensure that backups complete on a regular basis and the\nbackups are tested to ensure that file restoration from backup is possible when needed.\nBackup dates are available even when the target volume is not available in the Time\nMachine plist.\nSnapshotDates = ( \"2020-08-20 12:10:22 +0000\", \"2021-02-03 23:43:22 +0000\", \"2022-\n02-19 21:37:21 +0000\", \"2023-02-22 13:07:25 +0000\", \"2024-08-20 14:07:14 +0000\"\nWhen the backup volume is connected to the computer, more extensive information is\navailable through tmutil. See man tmutil.\nNote: This recommendation needs to be set on devices where Time Machine is\nenabled. If Time Machine is disabled, then the audit is passed by default.",
@@ -370,6 +401,7 @@
     {
       "Number": "2.3.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Time Machine Volumes Are Encrypted If Time Machine Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "One of the most important security tools for data protection on macOS is FileVault. With\nencryption in place, it makes it difficult for an outside party to access your data if they\nget physical possession of the computer. One very large weakness in data protection\nwith FileVault is the level of protection on backup volumes. If the internal drive is\nencrypted but the external backup volume that goes home in the same laptop bag is\nnot, it is self-defeating. Apple tries to make this mistake easily avoided by providing a\ncheckbox to enable encryption when setting up a Time Machine backup. Using this\noption does require some password management, particularly if a large drive is used\nwith multiple computers. A unique, complex password to unlock the drive can be stored\nin keychains on multiple systems for ease of use.\nWhile some portable drives may contain non-sensitive data and encryption may make\ninteroperability with other systems difficult, backup volumes should be protected just like\nboot volumes.\nNote: This recommendation needs to be set on devices where Time Machine is\nenabled. If Time Machine is disabled, the audit is passed by default.",
@@ -381,6 +413,7 @@
     {
       "Number": "2.3.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'allowUIConfigurationProfileInstallation' Is Set to Disabled (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "macOS configuration profiles are powerful tools to customize and manage the operating\nsystem. These profiles can be used by unauthorized attackers to gain privileged access\nto the operating system. All profiles should be reviewed by the organization to verify that\nthose profiles meet the organization's requirements.\nNote: This recommendation is designed around the use of an MDM in your\norganization, and it is highly advised to use an MDM.",
@@ -393,6 +426,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Audit Menu Bar and Control Center Icons (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The Menu Bar is the horizontal strip that runs across the very top of your Mac's screen.\nThe Control Center is a panel that groups the most frequently used system settings into\none convenient location, similar to Control Center on an iPhone or iPad.",
@@ -405,6 +439,7 @@
     {
       "Number": "2.5.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure Access Apple Private Cloud Compute for Organizational Compliance (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Apple Private Cloud Compute (PCC) offloads complex generative AI inference tasks\nfrom Apple Silicon devices to Apple owned secure cloud servers. Organizations should\nmake a risk-based decision on whether devices are allowed to utilize the PCC for Apple\nIntelligence usage or if cloud-based AI processing must be restricted and or blocked to\ncomply with organizational data loss prevention (DLP).\nThe scope of the benchmark is based around macOS but your organization may decide\nto deploy a network-based solution. In the audit we are describing how to implement\nblocking the PCC by editing the hostname file. A more thorough method would be to\ninclude the server urls in your organization's firewall allow/blocklist. In either solution,\nrisk-based auditing should be in place.",
@@ -418,6 +453,7 @@
     {
       "Number": "2.5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure External Intelligence Extensions Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The External Intelligence Extensions allows Apple Intelligence to interface\nwith third-party generative AI tools. Apple's external intelligence extension represents a\ncalculated risk. They are extending their on-device privacy and security model to the\ncloud with PCC (Private Cloud Compute), and then carefully integrating with a third-\nparty AI like ChatGPT, emphasizing user consent, data minimization, and strong\ncontractual obligations. The inherent nature of sending data to an external service,\nhowever, means a degree of trust is placed on that third party's security posture and\nadherence to agreements. Sending data to an external service is an additional risk that\nmust be reviewed and accepted in an organizational security plan.",
@@ -430,6 +466,7 @@
     {
       "Number": "2.5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Writing Tools Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple Intelligence Writing Tools are a suite of AI-powered features integrated across\niOS, iPadOS, and macOS, enabling users to enhance their text by proofreading for\nerrors, rewriting content to adjust tone or style, summarizing lengthy passages into\nconcise forms, and even composing new text from scratch. While many of these\nfunctions process securely on-device, there is the possibility of leveraging Apple's\nprivate cloud infrastructure.",
@@ -442,6 +479,7 @@
     {
       "Number": "2.5.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Mail Summarization Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple Intelligence's Mail summarization feature uses AI to quickly condense long emails\nor entire email threads into a few key sentences or bullet points. It automatically\nappears as a short summary under emails in your inbox, or you can manually tap a\n\"Summarize\" button within an open email to get a more detailed overview of complex\nmessages and conversations, helping you grasp the main points at a glance without\nreading everything.",
@@ -454,6 +492,7 @@
     {
       "Number": "2.5.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Notes Summarization Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple Intelligence's Notes summarization feature quickly condenses content within the\nNotes app. This includes summarizing written text you've highlighted or, notably,\nautomatically generating summaries from audio recordings taken directly within Notes,\nlike lectures or meetings, helping you grasp key information at a glance.",
@@ -466,6 +505,7 @@
     {
       "Number": "2.5.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Safari Reader Summarization Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Beginning in macOS 15 (Sequoia), Apple Intelligence introduces native page\nsummarization capabilities directly within Safari via the Reader view interface. While this\nprocessing leverages local Neural Engine models or end-to-end encrypted Private\nCloud Compute, rendering webpage content through automated machine learning\nsummarization daemons introduces potential risks around indirect prompt injection,\nsensitive data exposure, and unauthorized processing of web payload text.\nFor managed enterprise environments handling sensitive, proprietary, or regulated web\nassets, automatic content parsing by generative AI summarization tools should be\nrestricted. Organizations can enforce this setting via MDM by setting the\nallowSafariSummary key to false within the com.apple.applicationaccess configuration\nprofile payload.",
@@ -478,6 +518,7 @@
     {
       "Number": "2.5.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Mail Smart Replies Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Mail Smart Replies (allowMailSmartReplies) injects generative AI response prompts\ndirectly into the native macOS Mail user interface. Operating under the Apple\nIntelligence framework, this feature parses inbound message text and draft contexts—\nprocessing data either through local on-device neural engines or streaming telemetry\nout to Apple Private Cloud Compute (PCC) infrastructure.\nIn enterprise deployments, email threads routinely carry sensitive data that is not shared\noutside the organization (or with vetted 3rd parties). Allowing Apple Intelligence to\nevaluate inbound mail opens an export vector and exposes the device to potential\nprompt injection vectors embedded within incoming messages.",
@@ -490,6 +531,7 @@
     {
       "Number": "2.5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Siri Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "With macOS 10.12 Sierra, Apple has introduced Siri from iOS to macOS. While there\nare data spillage concerns with the use of data-gathering personal assistant software,\nthe risk here does not seem greater in sending queries to Apple through Siri than in\nsending search terms in a browser to Google or Microsoft. While it is possible that Siri\nwill be used for local actions rather than Internet searches, Siri could, in theory, tell\nApple about confidential Programs and Projects that should not be revealed. This\nappears to be a usage edge case.\nIn cases where sensitive or protected data is processed and Siri could expose that\ninformation through assisting a user in navigating their machine, it should be disabled.\nSiri does need to phone home to Apple, so it should not be available from air-gapped\nnetworks as part of its requirements.\nMost of the use case data published has shown that Siri is a tremendous time saver on\niOS where multiple screens and menus need to be navigated through. Information like\nsports scores, weather, movie times, and simple to-do items on existing calendars can\nbe easily found with Siri. None of the standard use cases should be more risky than\nalready approved activity.\nFor information on Apple's privacy policy for Siri, click here.",
@@ -502,6 +544,7 @@
     {
       "Number": "2.5.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Listen for (Siri) Is Disabled (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "macOS includes the Siri digital assistant and if enabled it is always listening in case it is\nneeded. In Sonoma a user may choose either \"Hey Siri\" or either \"Siri\" and \"Hey Siri.\" In\neither case, Siri is using the microphone at all times to listen for instructions and then\ncan record questions once activated. In an organizational environment where people\nare talking and listening on video/voice calls, there are too many opportunities for\nunauthorized information disclosure to have a live microphone at all times. If Siri will be\nused it may be on, with \"Listen for\" Off and a keyboard shortcut selected.\nNote: Currently this recommendation cannot be disabled either globally with a profile or\nindividually with a plist change, but only through the GUI. Due to this, we are moving\nthis recommendation to be manual (but still disabled) and disabling Siri until it is\npossible to disable Listen for through a non-GUI method.",
@@ -514,6 +557,7 @@
     {
       "Number": "2.6.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Location Services Is Enabled (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "macOS uses location information gathered through local Wi-Fi networks to enable\napplications to supply relevant information to users. With the operating system verifying\nthe location, users do not need to change the time or the time zone. The computer will\nchange them based on the user's location. They do not need to specify their location for\nweather or travel times, and they will receive alerts on travel times to meetings and\nappointments where location information is supplied.\nLocation Services simplify some processes with mobile computers, such as asset\nmanagement and time or log management.\nThere are some use cases where it is important that the computer not be able to report\nits exact location. While the general use case is to enable Location Services, it should\nnot be allowed if the physical location of the computer and the user should not be public\nknowledge.",
@@ -525,6 +569,7 @@
     {
       "Number": "2.6.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Show Location Icon in Control Center when System Services Request Your Location' Is Enabled (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "This setting provides the user an understanding of the current status of Location\nServices and which applications are using it.",
@@ -537,6 +582,7 @@
     {
       "Number": "2.6.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit Location Services Access (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "macOS uses location information gathered through local Wi-Fi networks to enable\napplications to supply relevant information to users. While Location Services may be\nvery useful, it may not be desirable to allow all applications that can use Location\nServices to use your location for Internet queries in order to provide tailored content\nbased on your current location.\nEnsure applications that can use Location Services are authorized and provide that\ninformation where the application interacts with external systems. Apple offers feedback\nwithin System Preferences and may be enabled to supply information on the menu bar\nwhen Location Services are used.\nSafari can deny access from websites or prompt for access.\nApplications that support Location Services can be individually controlled in the Privacy\ntab in Security & Privacy under System Preferences.\nAccess should be evaluated to ensure that privacy controls are as expected.",
@@ -549,6 +595,7 @@
     {
       "Number": "2.6.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit Full Disk Access for Applications (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Starting with macOS 10.14 Mojave, Apple introduced Transparency, Consent, and\nControl (TCC) to enhance user privacy by requiring apps to get explicit permission\nbefore accessing sensitive data or system features. Full Disk Access (FDA) is a privacy\ncategory managed by the TCC (Transparency, Consent, and Control) framework. It\ncontrols whether applications can access certain protected areas of the file system,\nsuch as Mail, Messages, Safari data, and system logs.",
@@ -561,6 +608,7 @@
     {
       "Number": "2.6.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Share Mac Analytics Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Share Mac Analytics (Share with App Developers dependent on Mac Analytic sharing)\nincludes diagnostics, usage, and location data. Turn off all Analytics and Improvements\nsharing.",
@@ -573,6 +621,7 @@
     {
       "Number": "2.6.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Improve Siri & Dictation Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Improve Siri & Dictation allows Apple to store and review audio of your Siri and\ndictation interactions from the device. Turn off all Analytics and Improvements sharing.",
@@ -585,6 +634,7 @@
     {
       "Number": "2.6.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Improve Assistive Voice Features Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Improve Assistive Voice shares audio recordings and transcripts of Vocal\nShortcuts and Voice Control interactions anonymously to Apple. These are recordings\nand transcripts from the user that are being submitted which may include PII or\nrestricted organizational information. Sharing this kind of information with any 3rd party,\nincluding the platform vendor, needs to be risk evaluated and only allowed after review\nand approval based on your organization's policies.",
@@ -597,6 +647,7 @@
     {
       "Number": "2.6.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Share with app developers' Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Share with app developers allows Apple to share crash and usage data with app\ndevelopers. Turn off all Analytics and Improvements sharing.",
@@ -609,6 +660,7 @@
     {
       "Number": "2.6.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Share iCloud Analytics Is Disabled (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Share iCloud Analytics shares analytics of usage and data from your iCloud account to\nApple to help improve its products and services (including Siri and other intelligent\nfeatures). Turn off all Analytics and Improvements sharing.\nThis setting will not appear if the user is not signed into a personal Apple Account.",
@@ -621,6 +673,7 @@
     {
       "Number": "2.6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Limit Ad Tracking Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple provides a framework that allows advertisers to target Apple users and end-users\nwith advertisements. While many people prefer to see advertising that is relevant to\nthem and their interests, the detailed information that is collected, correlated, and\navailable to advertisers in repositories via data mining is often disconcerting. This\ninformation is valuable to both advertisers and attackers, and has been used with other\nmetadata to reveal users' identities.\nOrganizations should manage advertising settings on computers rather than allow users\nto configure the settings.\nApple Information\nAd tracking should be limited on 10.15 and prior.",
@@ -633,6 +686,7 @@
     {
       "Number": "2.6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Gatekeeper Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Gatekeeper is Apple’s application that utilizes allowlisting to restrict downloaded\napplications from launching. It functions as a control to limit applications from unverified\nsources from running without authorization. In an update to Gatekeeper in macOS 13\nVentura, Gatekeeper checks every application on every launch, not just quarantined\napps.",
@@ -644,6 +698,7 @@
     {
       "Number": "2.6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure FileVault Is Enabled and Cannot be Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "FileVault secures a system's data by automatically encrypting its boot volume and\nrequiring a password or recovery key to access it.\nFileVault should be used with a saved escrow key to ensure that the owner can decrypt\ntheir data if the password is lost.\nFileVault may also be enabled using command line using the fdesetup command. To\nuse this functionality, consult the Der Flounder blog for more details (see link below\nunder References).",
@@ -657,6 +712,7 @@
     {
       "Number": "2.6.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit Lockdown Mode (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Apple introduced Lockdown Mode as a security feature in their 2022 OS releases that\nprovides additional security protection Apple describes as extreme. Users and\norganizations that suspect some users are targets of advanced attacks must consider\nusing this control.\nWhen lockdown mode is enabled, specific trusted websites can be excluded from\nLockdown protection if necessary.",
@@ -669,6 +725,7 @@
     {
       "Number": "2.6.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an Administrator Password Is Required to Access System-Wide Preferences (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "System Preferences controls system and user settings on a macOS Computer. System\nPreferences allows the user to tailor their experience on the computer as well as\nallowing the System Administrator to configure global security settings. Some of the\nsettings should only be altered by the person responsible for the computer.\nNote: This recommendation does not restrict standard users from installing software\nupdates. Apple has configured macOS to allow standard users to approve those\nupdates: Install and enforce software updates for Apple devices - Apple Support",
@@ -681,6 +738,7 @@
     {
       "Number": "2.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Screen Saver Hot Corners Are Secure For Current User (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Hot Corners can be configured to disable the screen saver by moving the mouse cursor\nto a corner of the screen. This can only be accomplished by the current user, so that is\nthe only user that needs to be audited.",
@@ -694,6 +752,7 @@
     {
       "Number": "2.7.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit iPhone Mirroring (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "iPhone Mirroring is a new feature offered in iOS 18 and macOS 15.0 Sequoia. It\nallows a macOS device to remotely access an iOS device connected to the same Apple\nAccount. If a user has different Apple Accounts signed into iOS and macOS (ex. a\nmanaged Apple Account on macOS and a personal Apple Account on iOS), the feature\nis not available.",
@@ -706,6 +765,7 @@
     {
       "Number": "2.8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Audit Universal Control Settings (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Universal Control is an Apple feature that allows Mac users to control multiple other\nMacs and iPads with the same keyboard, mouse, and trackpad using the same Apple\nAccount. The technology relies on already available iCloud services, particularly\nHandoff.\nUniversal Control simplifies the use of iCloud connectivity of multiple computers using\nthe same Apple Account. This may simplify data transfer from organizationally-managed\nand personal devices. The use of the same iCloud account and Handoff is the\nunderlying concern that should be evaluated. The use of the same keyboard or mouse\nacross multiple devices does not by itself decrease organizational security.\nUniversal Clipboard, a feature of Universal Control, allows any device using the same\nApple Account to access the clipboard of any other devices using the same Apple\nAccount.",
@@ -718,6 +778,7 @@
     {
       "Number": "2.9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Help Apple Improve Search Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple provides a mechanism to send diagnostic and analytics data back to Apple to\nhelp them improve the platform. Information sent to Apple may contain internal\norganizational information that should be controlled and not available for processing by\nApple.",
@@ -731,6 +792,7 @@
     {
       "Number": "2.10.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the OS Is Not Active When Resuming from Standby (Intel) (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "In order to use a computer with Full Disk Encryption (FDE), macOS must keep\nencryption keys in memory to allow the use of the disk that has been FileVault\nprotected. The storage volume has been unlocked and acts as if it were not encrypted.\nWhen the system is not in use, the volume is protected through encryption. When the\nsystem is sleeping and available to quickly resume, the encryption keys remain in the\nSecure Enclave (if the device is a Mac with a T1 security chip, it remains in memory).\nhttps://www.helpnetsecurity.com/2018/08/20/laptop-sleep-security/\nMac systems should be set to hibernate after sleeping for a risk-acceptable time period.\nThe default value for \"standbydelay\" is three hours (10800 seconds). This value is likely\nappropriate for most desktops. If Mac desktops are deployed in unmonitored, less\nphysically secure areas with confidential data, this value might be adjusted. The desktop\nwould have to retain power, however, so that the running OS or physical RAM could be\nattacked.\nMacBooks should be set so that the standbydelay is 15 minutes (900 seconds) or less.\nThis setting should allow laptop users in most cases to stay within physically secured\nareas while going to a conference room, auditorium, or other internal location without\nhaving to unlock the encryption. When the user goes home at night, the laptop will auto-\nhibernate after 15 minutes and require the FileVault password to unlock prior to logging\nback into the system when it resumes.\nMacBooks should also be set to a hibernate mode that removes power from the RAM.\nThis will stop the possibility of cold boot attacks on the system.\nMacs running Apple silicon chips, rather than Intel chips, do not require the same\nconfiguration as Intel-based Macs.",
@@ -744,6 +806,7 @@
     {
       "Number": "2.10.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Sleep and Display Sleep Is Enabled on Apple Silicon Devices (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "MacBooks should be set so that the sleep is 15 minutes or less and the display should\nsleep at 10 minutes or less. This setting should allow laptop users in most cases to stay\nwithin physically secured areas while going to a conference room, auditorium, or other\ninternal location without having to unlock the encryption. When the user goes home at\nnight, the laptop will auto-sleep after 15 minutes and to log back into the system when it\nresumes.\nNote: If the screen saver is properly configured to the benchmark (15 minutes or less),\nthen this recommendation will also pass no matter the sleep and displaysleep\nsetting.",
@@ -757,6 +820,7 @@
     {
       "Number": "2.10.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Power Nap Is Disabled for Intel Macs (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Power Nap allows the system to stay in low power mode, especially while on battery\npower, and periodically connect to previously known networks with stored credentials for\nuser applications to phone home and get updates. This capability requires FileVault to\nremain unlocked and the use of previously joined networks to be risk accepted based on\nthe SSID without user input.\nThis control has been updated to check the status on both battery and AC Power. The\npresence of an electrical outlet does not completely correlate with logical and physical\nsecurity of the device or available networks.",
@@ -769,6 +833,7 @@
     {
       "Number": "2.10.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Wake for Network Access Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "This feature allows the computer to take action when the user is not present and the\ncomputer is in energy saving mode. These tools require FileVault to remain unlocked\nand fully rejoin known networks. This macOS feature is meant to allow the computer to\nresume activity as needed regardless of physical security controls.\nThis feature allows other users to be able to access your computer’s shared resources,\nsuch as shared printers or Apple Music playlists, even when your computer is in sleep\nmode. In a closed network when only authorized devices could wake a computer, it\ncould be valuable to wake computers in order to do management push activity. Where\nmobile workstations and agents exist, the device will more likely check in to receive\nupdates when already awake. Mobile devices should not be listening for signals on any\nunmanaged network or where untrusted devices exist that could send wake signals.",
@@ -782,6 +847,7 @@
     {
       "Number": "2.11.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an Inactivity Interval of 15 Minutes Or Less for the Screen Saver Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "A locking screen saver is one of the standard security controls to limit access to a\ncomputer and the current user's session when the computer is temporarily unused or\nunattended. In macOS, the screen saver starts after a value is selected in the drop-\ndown menu. 15 minutes or less is an acceptable value. Any value can be selected\nthrough the command line or script, but a number that is not reflected in the GUI can be\nproblematic. 15 minutes is the default for new accounts.",
@@ -794,6 +860,7 @@
     {
       "Number": "2.11.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Require Password After Screen Saver Begins or Display Is Turned Off Is Enabled for 5 Seconds or Immediately (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Sleep and screen saver modes are low power modes that reduce electrical consumption\nwhile the system is not in use.",
@@ -807,6 +874,7 @@
     {
       "Number": "2.11.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Custom Message for the Login Screen Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "An access warning informs the user that the system is reserved for authorized use only,\nand that the use of the system may be monitored.",
@@ -819,6 +887,7 @@
     {
       "Number": "2.11.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Login Window Displays as Name and Password Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The login window prompts a user for his/her credentials, verifies their authorization\nlevel, and then allows or denies the user access to the system.",
@@ -830,6 +899,7 @@
     {
       "Number": "2.11.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Show Password Hints Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Password hints are user-created text displayed when an incorrect password is used for\nan account.",
@@ -842,6 +912,7 @@
     {
       "Number": "2.12.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Users' Accounts Do Not Have a Password Hint (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Password hints help the user recall their passwords for various systems and/or\naccounts. In most cases, password hints are simple and closely related to the user's\npassword.",
@@ -854,6 +925,7 @@
     {
       "Number": "2.12.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Audit Touch ID (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Apple has integrated Touch ID with macOS and allows fingerprint use for many common\noperations. All use of Touch ID requires the presence of a password and the use of that\npassword after every reboot, or when more than 48 hours has elapsed since the device\nwas last unlocked. Touch ID is not a password replacement. The use of Touch ID can,\nhowever, make the use of passwords more secure for authorized users with physical\naccess to a Mac. Normal day-to-day work operations can eliminate the use of console\npassword entry unless a reboot is required other than on Monday morning. The\ninfrequency of password screen unlock can enable a more complicated pass phrase\nthat is seldom used. When Touch ID is used it remediates the risk of shoulder surfing\n(including video surveillance) to capture console credentials. There have been many\nreported shoulder surfing password captures on iOS devices. Reports have not been\nwidespread on Macs, but shoulder surfing password capture is simpler than the other\nmethods of breaking in to an encrypted Mac.\nWhen a SmartCard or YubiKey is provisioned by an organization and is available for\nConsole authentication, that is a much more secure option than the use of Touch ID and\nis preferred.",
@@ -866,6 +938,7 @@
     {
       "Number": "2.13.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Guest Account Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The guest account allows users access to the system without having to create an\naccount or password. Guest users are unable to make setting changes and cannot\nremotely login to the system. All files, caches, and passwords created by the guest user\nare deleted upon logging out.",
@@ -879,6 +952,7 @@
     {
       "Number": "2.13.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Guest Access to Shared Folders Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Allowing guests to connect to shared folders enables users to access selected shared\nfolders and their contents from different computers on a network.",
@@ -891,6 +965,7 @@
     {
       "Number": "2.13.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Automatic Login Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The automatic login feature saves a user's system access credentials and bypasses the\nlogin screen. Instead, the system automatically loads to the user's desktop screen.",
@@ -903,6 +978,7 @@
     {
       "Number": "2.13.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Local Admin MCX Bypass Is Disabled (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "The AdminMayDisableMCX key allows users with local administrator rights to bypass\nthe managed configuration profiles during user authentication. Originating from legacy\nManaged Client for OS X (MCX) controls, this mechanism remains active in modern\nmacOS releases if not explicitly restricted.\nWhen this is enabled, macOS allows a users with local administrator rights to hold the\nShift key while logging in at the standard login window which trigger a session-level\noverride that bypasses user-targeted MDM configuration profiles, including login window\nrestrictions, application allowlists, and user-level preference controls. Because macOS\ndoes not enforce a restrictive default for this behavior, a configuration profile payload\nmust be installed to disable the override.\nWhen this policy is configured, users with local administrator rights can disable\nmanaged preferences, both while logging at the local device and remotely (i.e. Apple\nRemote Desktop, VNC, etc). Organizations that do not require support staff to log into\nmacOS devices with local admin rights should not enable this setting, this\ntroubleshooting can be performed through your organization's MDM admin console or\nwith other managed tools.",
@@ -916,6 +992,7 @@
     {
       "Number": "2.14.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit Game Center Settings (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "With macOS 10.13, Apple has introduced a separate section for Game Center in\nSystem Settings. It is possible to log in with the Apple ID and use the iCloud-based\nGame Center services.\nGame Center is a feature from Apple that allows users to engage in game-related\nactivities with friends when playing multiplayer games online on the Game Center social\nnetwork. User profile data such as nickname, contact discovery, and also nearby players\nmay be shared through iCloud.\nApple collects information here, such as the games users play and when they play\nthem, all scores and achievements, and the challenges users send and receive. This\ninformation is used to track users' high scores, achievements, and challenges and to\nimprove Game Center.\nThe automatic sign in to Game Center with AppleID should be disabled if not aligned\nwith organizational rules\nPersonal profile visibility, Finding by Friends, requests from Contacts, Nearby Player\ndetection and Connecting with Friends are all visibility options that should be risk\naccepted through an organizational policy before use.\nUsers should not sign in to Game Center on organizational managed devices if not\ncovered under acceptable use. For personal devices Game Center should not be signed\nin if the user is not using Apple's gaming service.",
@@ -928,6 +1005,7 @@
     {
       "Number": "2.15.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Audit Notification Settings (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Notification capabilities are designed to allow users to receive updates from applications\nthat are not currently in use. These can be background applications or even notices\nfrom processes running on a computer that is not currently being actively used. Where\nthe screen of a computer is visible to others other than the logged-in user due to shared\nworking spaces or public spaces, consideration should be given to the exposure of\nsensitive data in notifications. Applications that use the system-wide application service\nmay be individually managed, and applications that might expose confidential\ninformation to unauthorized users should not expose notifications except to the current\nuser, especially on the locked screen when the computer may be unattended.",
@@ -940,6 +1018,7 @@
     {
       "Number": "2.16.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit Wallet & Apple Pay Settings (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Touch ID is a prerequisite for using Apple Pay and Wallet on macOS. Apple Pay allows\nan Apple account holder to enroll their credit cards in Apple Pay and pay enrolled\nvendors without using the physical card or number. Apple's service eliminates the\nrequirement to send the credit card number itself to the vendor. Apple Pay on a Mac\nallows the use of credit cards the user has already enrolled and reduces user risk for\ncredit card purchases.",
@@ -951,6 +1030,7 @@
     {
       "Number": "2.17.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Audit Internet Accounts for Authorized Use (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Apple provides a section in System Settings to create and display Internet Accounts.\nSetting up an Internet Account allows the user to configure access to pre-existing\naccounts that are Internet Accessible. The Internet Accounts section is not managing\nnetwork access to firewall rules, it only provides a location to manage credentials and\naudit external accounts for applications that make use of the \"Internet Accounts.\" Some\napplications, like Thunderbird and Firefox, do not natively use Internet Accounts and\nstore credentials with the application settings. Disabling the Internet Accounts section\ndoes not block access if network reachable, it just makes auditing and use more difficult.\nDepending on the maturity of network controls, auditing the providers listed in Internet\nAccounts is part of managing acceptable use.",
@@ -963,6 +1043,7 @@
     {
       "Number": "2.18.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure On-Device Dictation Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "In macOS 14.0 Sonoma, Apple released the ability to limit dictation to staying on-device\nand not sending data to the Siri servers. The use of dictation is likely to include editing\ndocuments with confidential information. While Apple does have controls to obfuscate\nvoice data that exists on their servers, it is recommended that Dictation-collected\ninformation does not leave the local Mac.",
@@ -975,6 +1056,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Security Auditing Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "macOS's audit facility, auditd, receives notifications from the kernel when certain\nsystem calls, such as open, fork, and exit, are made. These notifications are\ncaptured and written to an audit log.\nApple has deprecated auditd as of macOS 11.0 Big Sur. In macOS 14.0 Sonoma it is\nno longer enabled by default and it is suggested to use an application that integrates\nwith the EndpointSecurity API. These applications are third party and not built into the\nmacOS. Until auditd is removed from macOS completely, running the binary is the\nbest way to collect logging in macOS and the only one that is part of the OS.",
@@ -986,6 +1068,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Security Auditing Flags For User-Attributable Events Are Configured Per Local Organizational Requirements (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "Auditing is the capture and maintenance of information about security-related events.\nAuditable events often depend on differing organizational requirements.",
@@ -998,6 +1081,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure install.log Is Retained for 365 or More Days and No Maximum Size (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "macOS writes information pertaining to system-related events to the file\n/var/log/install.log and has a configurable retention policy for this file. The\ndefault logging setting limits the file size of the logs and the maximum size for all logs.\nThe default allows for an errant application to fill the log files and does not enforce\nsufficient log retention. The Benchmark recommends a value based on standard use\ncases. The value should align with local requirements within the organization.\nThe default value has an \"all_max\" file limitation, no reference to a minimum retention,\nand a less precise rotation argument.\nThe all_max flag control will remove old log entries based only on the size of the log\nfiles. Log size can vary widely depending on how verbose installing applications are in\ntheir log entries. The decision here is to ensure that logs go back a year, and depending\non the applications a size restriction could compromise the ability to store a full year.\nWhile this Benchmark is not scoring for a rotation flag, the default rotation is sequential\nrather than using a timestamp. Auditors may prefer timestamps in order to simply review\nspecific dates where event information is desired.\nPlease review the File Rotation section in the man page for more information.\nman asl.conf\nThe maximum file size limitation string should be removed \"all_max=\"\nAn organization-appropriate retention should be added \"ttl=\"\nThe rotation should be set with timestamps \"rotate=utc\" or \"rotate=local\"",
@@ -1010,6 +1094,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Security Auditing Logs Are Retained for 30 Days (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The macOS audit capability contains important information to investigate security or\noperational issues. This resource is only completely useful if it is retained long enough\nto allow technical staff to find the root cause of anomalies in the records.\nRetention can be set to respect both size and longevity. To retain as much as the\nrecommendation is to use the following:\nexpire-after:30d\nThis recommendation is based on minimum amount of days retained for review and\ninvestigation. When a third party tool is in use to allow remote logging or the store and\nforwarding of logs, this is a supplemental source of data.\nNote: If you organization has storage constraint issues, you can add a storage value\nlimit to expire-after: in addition to days retained. For example: expire-\nafter:30d OR 5G or expire-after:30d OR 10000M. In addition, your\norganization may also look at the what audit flags are enabled and make a risk decision\non which are mission critical.",
@@ -1023,6 +1108,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access to Audit Records Is Controlled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The audit system on macOS writes important operational and security information that\ncan be both useful for an attacker and a place for an attacker to attempt to obfuscate\nunwanted changes that were recorded. As part of defense-in-depth, the\n/etc/security/audit_control configuration and the files in /var/audit should\nbe owned only by root with group wheel with read-only rights and no other access\nallowed. macOS ACLs should not be used for these files.\nThe default folder for storing logs is /var/audit, but it can be changed. This\nrecommendation will ensure that any target directory has appropriate access control in\nplace even if the target directory is not the default of /var/audit.",
@@ -1036,6 +1122,7 @@
     {
       "Number": "3.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit Software Inventory (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "With the introduction of Mac OS X 10.6.6, Apple added a new application, App Store,\nwhich resides in the Applications directory. This application allows a user with admin\nprivileges and an Apple ID to browse Apple's online App Store, purchase (including no-\ncost purchases), and install new applications, bypassing Enterprise software inventory\ncontrols. Any admin user can install software in the /Applications directory whether from\ninternet downloads, thumb drives, optical media, cloud storage, or even binaries\nthrough email. Even standard users can run executables downloaded to their home\nfolder by default. The source of the software is not nearly as important as a consistent\naudit of all installed software for patch compliance and appropriateness.\nA single user desktop where the user, administrator, and the person approving software\nare all the same person probably does not need to audit software inventory to this\nextent. It is helpful in the case of stability problems or malware, however.\nScan systems on a monthly basis and determine the number of unauthorized pieces of\nsoftware that are installed. Verify that if an unauthorized piece of software is found one\nmonth, it is removed from the system the next.\nExport System Information through the built-in System Information Application or other\nthird-party tools on an organizationally defined timetable.",
@@ -1048,6 +1135,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Bonjour Advertising Services Is Disabled (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "Bonjour is an auto-discovery mechanism for TCP/IP devices which enumerates devices\nand services within a local subnet. DNS on macOS is integrated with Bonjour and\nshould not be turned off, but the Bonjour advertising service can be disabled.",
@@ -1061,6 +1149,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure HTTP Server Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "macOS used to have a graphical front-end to the embedded Apache web server in the\noperating system. Personal web sharing could be enabled to allow someone on another\ncomputer to download files or information from the user's computer. Personal web\nsharing from a user endpoint has long been considered questionable, and Apple has\nremoved that capability from the GUI. Apache, however, is still part of the Operating\nSystem and can be easily turned on to share files and provide remote connectivity to an\nend-user computer. Web sharing should only be done through hardened web servers\nand appropriate cloud services.",
@@ -1073,6 +1162,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NFS Server Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "macOS can act as an NFS fileserver. NFS sharing could be enabled to allow someone\non another computer to mount shares and gain access to information from the user's\ncomputer. File sharing from a user endpoint has long been considered questionable,\nand Apple has removed that capability from the GUI. NFSD is still part of the Operating\nSystem and can be easily turned on to export shares and provide remote connectivity to\nan end-user computer.\nThe etc/exports file contains the list of NFS shared directories. If the file exists, it is likely\nthat NFS sharing has been enabled in the past or may be available periodically. As an\nadditional check, the audit verifies that there is no /etc/exports file.",
@@ -1085,6 +1175,7 @@
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Home Folders Are Secure (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "By default, macOS allows all valid users into the top level of every other user's home\nfolder and restricts access to the Apple default folders within. Another user on the same\nsystem can see you have a \"Documents\" folder but cannot see inside it. This\nconfiguration does work for personal file sharing but can expose user files to standard\naccounts on the system.\nThe best parallel for Enterprise environments is that everyone who has a Dropbox\naccount can see everything that is at the top level but can't see your pictures. Similarly\nwith macOS, users can see into every new Directory that is created because of the\ndefault permissions.\nHome folders should be restricted to access only by the user. Sharing should be used\non dedicated servers or cloud instances that are managing access controls. Some\nenvironments may encounter problems if execute rights are removed as well as read\nand write. Either no access or execute only for group or others is acceptable.",
@@ -1097,6 +1188,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure System Integrity Protection Status (SIP) Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "System Integrity Protection is a security feature introduced in OS X 10.11 El Capitan.\nSystem Integrity Protection restricts access to System domain locations and restricts\nruntime attachment to system processes. Any attempt to inspect or attach to a system\nprocess will fail. Kernel Extensions are now restricted to /Library/Extensions and are\nrequired to be signed with a Developer ID.",
@@ -1110,6 +1202,7 @@
     {
       "Number": "5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Apple Mobile File Integrity (AMFI) Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple Mobile File Integrity (AMFI) was first released in macOS 10.12. The daemon and\nservice block attempts to run unsigned code. AMFI uses launchd, code signatures,\ncertificates, entitlements, and provisioning profiles to create a filtered entitlement\ndictionary for an app. AMFI is the macOS kernel module that enforces code-signing and\nlibrary validation.",
@@ -1122,6 +1215,7 @@
     {
       "Number": "5.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Signed System Volume (SSV) Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Signed System Volume is a security feature introduced in macOS 11.0 Big Sur.\nDuring system installation, a SHA-256 cryptographic hash is calculated for all immutable\nsystem files and stored in a Merkle tree which itself is hashed as the Seal. Both are\nstored in the metadata of the snapshot created of the System volume.\nThe seal is verified by the boot loader at startup. macOS will not boot if system files\nhave been tampered with. If validation fails, the user will be instructed to reinstall the\noperating system.\nDuring read operations for files located in the Signed System Volume, a hash is\ncalculated and compared to the value stored in the Merkle tree.",
@@ -1134,6 +1228,7 @@
     {
       "Number": "5.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Appropriate Permissions Are Enabled for System Wide Applications (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Applications in the System Applications Directory (/Applications) should be world-\nexecutable since that is their reason to be on the system. They should not be world-\nwritable and allow any process or user to alter them for other processes or users to then\nexecute modified versions.\nSome application vendors use a world-writable folder for their applications. This is\nagainst the standard practice on POSIX systems. If your organization is using an\napplication that does not follow standard practices, you can add the application to the\nexclusion list in the audit and remediation (ie. the way Xcode is excluded with the grep\n-v Xcode.app command). It is also recommended that you alert the vendor that their\napplication should be updated to follow security best practices.",
@@ -1146,6 +1241,7 @@
     {
       "Number": "5.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No World Writable Folders Exist in the System Folder (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Software sometimes insists on being installed in the\n/System/Volumes/Data/System Directory and has inappropriate world-writable\npermissions.\nMacs with writable files in System should be investigated forensically. A file with open\nwritable permissions is a sign of at best a rogue application. It could also be a sign of a\ncomputer compromise and a persistent presence on the system.",
@@ -1158,6 +1254,7 @@
     {
       "Number": "5.1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure No World Writable Folders Exist in the Library Folder (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "Software sometimes insists on being installed in the\n/System/Volumes/Data/Library directory and has inappropriate world-writable\npermissions. This software could be compromised with the folder(s) being world-writable\nby unauthorized actions.",
@@ -1170,6 +1267,7 @@
     {
       "Number": "5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Account Lockout Threshold Is Configured (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The account lockout threshold specifies the amount of times a user can enter an\nincorrect password before a lockout will occur.\nEnsure that a lockout threshold is part of the password policy on the computer.\nNote: In previous versions of macOS, the ability to log back into the system with a\nlocked account would be possible after set amounts of time had passed. This is\ncurrently no longer the case due to various login methodologies in macOS. Apple's\ndocumentation states that there are set time limits but testing is showing that the\naccounts do not always unlock after that time. Make sure your organization is using\nsome sort of management to unlock a user's account locally if their account becomes\nlocked.",
@@ -1182,6 +1280,7 @@
     {
       "Number": "5.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Minimum Length Is Configured (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "A minimum password length is the fewest number of characters a password can contain\nto meet a system's requirements.\nEnsure that a minimum of a 15-character password is part of the password policy on the\ncomputer.\nWhere the confidentiality of encrypted information in FileVault is more of a concern,\nrequiring a longer password or passphrase may be sufficient rather than imposing\nadditional complexity requirements that may be self-defeating.",
@@ -1194,6 +1293,7 @@
     {
       "Number": "5.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Complex Password Must Contain Alphabetic Characters Is Configured (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Complex passwords contain one character from each of the following classes: English\nuppercase letters, English lowercase letters, Westernized Arabic numerals, and non-\nalphanumeric characters.\nEnsure that an Alphabetic character is part of the password policy on the computer.",
@@ -1207,6 +1307,7 @@
     {
       "Number": "5.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Complex Password Must Contain Numeric Character Is Configured (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Complex passwords contain one character from each of the following classes: English\nuppercase letters, English lowercase letters, Westernized Arabic numerals, and non-\nalphanumeric characters.\nEnsure that a number or numeric value is part of the password policy on the computer.",
@@ -1220,6 +1321,7 @@
     {
       "Number": "5.2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Complex Password Must Contain Special Character Is Configured (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Complex passwords contain one character from each of the following classes: English\nuppercase letters, English lowercase letters, Westernized Arabic numerals, and non-\nalphanumeric characters. Ensure that a special character is part of the password policy\non the computer.",
@@ -1233,6 +1335,7 @@
     {
       "Number": "5.2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Complex Password Must Contain Uppercase and Lowercase Characters Is Configured (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Complex passwords contain one character from each of the following classes: English\nuppercase letters, English lowercase letters, Westernized Arabic numerals, and non-\nalphanumeric characters.\nEnsure that both uppercase and lowercase letters are part of the password policy on the\ncomputer.",
@@ -1246,6 +1349,7 @@
     {
       "Number": "5.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Age Is Configured (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Over time, passwords can be captured by third parties through mistakes, phishing\nattacks, third-party breaches, or merely brute-force attacks. To reduce the risk of\nexposure and to decrease the incentives of password reuse (passwords that are not\nforced to be changed periodically generally are not ever changed), users should reset\npasswords periodically. This control uses 365 days as the acceptable value. Some\norganizations may be more or less restrictive. This control mainly exists to mitigate\nagainst password reuse of the macOS account password in other realms that may be\nmore prone to compromise. Attackers take advantage of exposed information to attack\nother accounts.",
@@ -1258,6 +1362,7 @@
     {
       "Number": "5.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password History Is Set to at least 24 (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Over time, passwords can be captured by third parties through mistakes, phishing\nattacks, third-party breaches, or merely brute-force attacks. To reduce the risk of\nexposure and to decrease the incentives of password reuse (passwords that are not\nforced to be changed periodically generally are not ever changed), users must reset\npasswords periodically. This control ensures that previous passwords are not reused\nimmediately by keeping a history of previous password hashes. Ensure that password\nhistory checks are part of the password policy on the computer. This control checks\nwhether a new password is different than the previous 24. The latest NIST guidance\nbased on exploit research referenced in this section details how one of the greatest\nrisks is password exposure rather than password cracking. Passwords should be\nchanged to a new unique value whenever a password might have been exposed to\nanyone other than the account holder. Attackers have maintained persistent control\nbased on predictable password change patterns and substantially different patterns\nshould be used in case of a leak.",
@@ -1270,6 +1375,7 @@
     {
       "Number": "5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all internal user storage APFS volumes are encrypted (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple developed the APFS (Apple File System) structure primarily for flash and solid-\nstate drives. This file structure was first made available in 10.12 and then became the\ndefault in 10.13.\nmacOS computers generally have several volumes created as part of APFS formatting,\nincluding Preboot, Recovery and Virtual Memory (VM), as well as traditional user disks.\nAll APFS volumes that do not have specific roles and do not require encryption should\nbe encrypted. \"Role\" disks include Preboot, Recovery and VM. User disks are labelled\nwith \"(No specific role)\" by default.",
@@ -1283,6 +1389,7 @@
     {
       "Number": "5.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all APFS and HFS+ external user storage volumes are encrypted (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple developed the APFS (Apple File System) structure primarily for flash and solid-\nstate drives. This file structure was first made available in 10.12 and then became the\ndefault in 10.13.\nApple introduced CoreStorage with Mac OS X 10.7 Lion. It is used as the default for\nformatting on macOS volumes prior to macOS 10.13 High Sierra. All HFS and\nCoreStorage Volumes should be encrypted. CoreStorage has been deprecated and\nreplaced with APFS for volume encryption.",
@@ -1295,6 +1402,7 @@
     {
       "Number": "5.3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit Connected FAT32 and ExFAT Drives (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "While FAT32 and exFAT offer cross-platform convenience, they introduce critical\nsecurity gaps. These formats do not support encryption without third-party products (on\nany platform). Consequently, FAT32 and exFAT should be reserved strictly for\ntemporary, non-sensitive data transfers, while any sustained use or sensitive data\nstorage should utilize APFS (Encrypted).\nNote: While the recommendation for FAT32 and ExFAT drives is not automated, we\nhave included a script check within CIS-CAT if your organization does want to not allow\neither format to be used and does not have an existing solution.",
@@ -1308,6 +1416,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Sudo Timeout Period Is Set to Zero (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The sudo command allows the user to run programs as the root user. Working as the\nroot user allows the user an extremely high level of configurability within the system.\nThis control, along with the control to use a separate timestamp for each tty, limits the\nwindow where an unauthorized user, process, or attacker could utilize legitimate\ncredentials that are valid for longer than required.",
@@ -1321,6 +1430,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Separate Timestamp Is Enabled for Each User/tty Combo (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Using tty tickets ensures that a user must enter the sudo password in each Terminal\nsession.\nWith sudo versions 1.8 and higher, introduced in 10.12, the default value is to have tty\ntickets for each interface so that root access is limited to a specific terminal. The default\nconfiguration can be overwritten or not configured correctly on earlier versions of\nmacOS.",
@@ -1335,6 +1445,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the \"root\" Account Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The root account is a superuser account that has access privileges to perform any\nactions and read/write to any file on the computer. With some versions of Linux, the\nsystem administrator may commonly use the root account to perform administrative\nfunctions.\nPrevious versions of the benchmark included a graphical check for the audit and\nremediation as well as a different Terminal command for the remediation. After\nextensive testing, it was discovered that if root was enabled it could be granted a\nsecure token which was not removed with the previous remediation. To rectify this issue,\nthe audit was updated to verify if root has a secure token even if the root account is\nnot enabled. The remediation was also updated to remove root's secure token as well\nas an updated command to disable the root user.",
@@ -1349,6 +1460,7 @@
     {
       "Number": "5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an Administrator Account Cannot Login to Another User's Active and Locked Session (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "macOS has a privilege that can be granted to any user that will allow that user to unlock\nactive users' sessions.",
@@ -1361,6 +1473,7 @@
     {
       "Number": "5.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a Login Window Banner Exists (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "A Login window banner warning informs the user that the system is reserved for\nauthorized use only. It enforces an acknowledgment by the user that they have been\ninformed of the use policy in the banner if required. The system recognizes either the\n.txt and the .rtf formats.",
@@ -1373,6 +1486,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Guest Home Folder Does Not Exist (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "In the previous two controls, the guest account login has been disabled and sharing to\nguests has been disabled, as well. There is no need for the legacy Guest home folder to\nremain in the file system. When normal user accounts are removed, you have the option\nto archive it, leave it in place, or delete. In the case of the guest folder, the folder\nremains in place without a GUI option to remove it. If at some point in the future a Guest\naccount is needed, it will be re-created. The presence of the Guest home folder can\ncause automated audits to fail when looking for compliant settings within all User\nfolders, as well. Rather than ignoring the folder's continued existence, it is best\nremoved.",
@@ -1385,6 +1499,7 @@
     {
       "Number": "5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure XProtect Is Running and Updated (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "XProtect is Apple's native signature-based antivirus technology. XProtect both finds and\nblocks the execution of known malware. There are many AV and Endpoint Detection\nand Response (EDR) tools available for macOS. The native Apple provisioned tool\nlooks for specific known malware and is completely integrated into the OS. No matter\nwhat other tools are being used, XProtect should have the latest signatures available.",
@@ -1398,6 +1513,7 @@
     {
       "Number": "5.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Logging Is Enabled for Sudo (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "In order to properly monitor the use of the sudo command, logs events for any use of\nsudo should be captured in the unified log.",
@@ -1411,6 +1527,7 @@
     {
       "Number": "6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Audit Show All Filename Extensions (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "A filename extension is a suffix added to a base filename that indicates the base\nfilename's file format. This is intended for any user that logs into the GUI and has a\nhome folder and not for service accounts. For the audit, we will continue to verify that\nevery account with a home folder has filename extensions enabled.\nIn macOS 15.0 Sequoia, the Show all filename extensions no longer worked\nconsistently but does nominally default to showing all filename extensions. Due to this,\nthe recommendation has been modified to audit this setting, but it is remaining in the\nbenchmark as a good security practice to train users to verify that the file they are\nopening is the correct and expected filetype.",
@@ -1424,6 +1541,7 @@
     {
       "Number": "6.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Protect Mail Activity in Mail Is Enabled (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Apple provides privacy protection that should be enabled for the mail app on macOS to\nreduce information collection from a user that receives email.",
@@ -1436,6 +1554,7 @@
     {
       "Number": "6.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Automatic Opening of Safe Files in Safari Is Disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Safari will automatically run or execute what it considers safe files. This can include\ninstallers and other files that execute on the operating system. Safari evaluates file\nsafety by using a list of filetypes maintained by Apple. The list of files include text,\nimage, video and archive formats that would be run in the context of the OS rather than\nthe browser.",
@@ -1448,6 +1567,7 @@
     {
       "Number": "6.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit History and Remove History Items (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Organizational management of user web browsing history is a challenge affected by\nmultiple facets. Organizations should decide whether to manage browser history and\nhow much history should be maintained.",
@@ -1460,6 +1580,7 @@
     {
       "Number": "6.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Warn When Visiting A Fraudulent Website in Safari Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple uses the Google Safe Browsing API to check for fraudulent websites and report\nthem to the user attempting to visit one.",
@@ -1472,6 +1593,7 @@
     {
       "Number": "6.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Prevent Cross-site Tracking in Safari Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "There is a vast network of groups that collect, use, and sell user data. One method used\nto collect user data is pay and provide content and services for website owners. Along\nwith that \"assistance,\" the site owners also push tracking cookies on visitors. In many\ncases the help allows a content owner to keep the site up. The tracking cookies allow\ninformation brokers to track web users across visited sites. For better privacy and to\nprovide some resistance to data brokers, prevent cross-tracking.",
@@ -1484,6 +1606,7 @@
     {
       "Number": "6.3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit Hide IP Address in Safari Setting (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Public (Routable) IP addresses can be used to track people to their current location,\nincluding home and business addresses. While a valid IP address is necessary to load\nthe site, the valid address does not need to be provided to known trackers and should\nbe hidden.",
@@ -1496,6 +1619,7 @@
     {
       "Number": "6.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Advertising Privacy Protection in Safari Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Apple provides a framework that allows advertisers to target Apple users and end-users\nwith advertisements. While many people prefer that when they see advertising it is\nrelevant to them and their interests, the detailed information that is data mining\ncollected, correlated, and available to advertisers in repositories is often disconcerting.\nThis information is valuable to both advertisers and attackers and has been used with\nother metadata to reveal users' identities.\nOrganizations should manage advertising settings on computers rather than allow users\nto configure the settings.\nApple Information\nAd tracking should be limited on 10.15 and prior.",
@@ -1508,6 +1632,7 @@
     {
       "Number": "6.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Show Full Website Address in Safari Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Attackers use websites with malicious or unwanted content to exploit the user or the\ncomputer. Part of the attack chain is to lure someone to load their content rather than\nthe desired content. In order to reduce the risk in interacting with unwanted content, the\nfull website address should always be displayed in Safari.",
@@ -1520,6 +1645,7 @@
     {
       "Number": "6.3.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Audit AutoFill (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "AutoFill capabilities in a Web Browser are a feature to allow a user to avoid re-typing\nthe same user information in every form that a user encounters. Part of the modern\ninternet consists of vendors establishing a seemingly close relationship with as many\nusers as possible to market to them, data-mine from them and sell their data to third-\nparty data aggregators. AutoFill can be a method for a user to share too much\ninformation with untrusted website owners. Many security professionals advise disabling\nAutoFill to reduce the risk of over-sharing. These security professionals appear to\nbelieve that manual data entry is better, since completing the required forms are often\nthe only method to connect to needed data. The best method for security is to ensure\nthat the data ready to be auto-filled is an acceptable risk to sites a user interacts with.\nUsers must review what data they accept the risk to share.",
@@ -1532,6 +1658,7 @@
     {
       "Number": "6.3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Audit Pop-up Windows (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Browser pop-up windows have long been one of the most annoying delivery\nmechanisms of unwanted web content. The content can be unwanted content, including\nNot Safe For Work, or malicious content relying on a user interacting with the pop-up.\nSafari has a built-in capability to disable pop-ups that should be enabled.",
@@ -1544,6 +1671,7 @@
     {
       "Number": "6.3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Show Status Bar Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The Status Bar in Safari shows the full URL of any link on hover. It protects the user\nfrom visiting sites where the domain has been obfuscated by allowing the user to review\nwhether the link points to an unexpected location.",
@@ -1556,6 +1684,7 @@
     {
       "Number": "6.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Secure Keyboard Entry Terminal.app Is Enabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Secure Keyboard Entry prevents other applications on the system and/or network from\ndetecting and recording what is typed into Terminal. Unauthorized applications and\nmalicious code could intercept keystrokes entered in the Terminal.",
@@ -1568,6 +1697,7 @@
     {
       "Number": "6.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Audit Passwords (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Apple has provided a new interface in macOS Monterey for managing passwords that\nmirrors the interfaced capability already available in iOS. Password management in\nmacOS was previously available in both Safari Preferences and in Keychain Access.\nApple is attempting to simplify password management for macOS and make the user\nexperience more similar to iOS. Organizations are justifiably concerned about the risk of\npassword managers, particularly as a possible backdoor to improved credential\nmanagement regimes and greater use of Multi-Factor-Authentication (MFA).\nApple has information posted on this system preference with additional information.\nChange Passwords preferences on Mac\nA warning icon is shown next to a website for any of the following reasons:\nEasily guessed\nAppeared in a data leak\nReused on another website",

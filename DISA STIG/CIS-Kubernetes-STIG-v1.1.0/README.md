@@ -6,8 +6,8 @@ Working files for the CIS Kubernetes STIG Benchmark v1.1.0.
 
 | File | What it is |
 | --- | --- |
-| `CIS Kubernetes STIG Benchmark v1.1.0 PDF.xlsx` | All 91 recommendations with their audit and remediation details |
-| `CIS Kubernetes STIG Benchmark v1.1.0 PDF.json` | The same recommendations as JSON |
+| `CIS_Kubernetes_STIG_Benchmark_v1.1.0.xlsx` | All 91 recommendations with their audit and remediation details |
+| `CIS_Kubernetes_STIG_Benchmark_v1.1.0.json` | The same recommendations as JSON |
 | `cat1_kubernetes_stig_v1.sh` | Shell script: 0 ready to run, 7 to review first |
 | `cat2_kubernetes_stig_v1.sh` | Shell script: 8 ready to run, 23 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
@@ -32,12 +32,14 @@ Test on a virtual machine or take a backup first. Without `--apply` nothing is c
 ./cat1_kubernetes_stig_v1.sh --show                 # list the settings and their commands
 sudo ./cat1_kubernetes_stig_v1.sh --apply           # run the ready settings
 sudo ./cat1_kubernetes_stig_v1.sh --apply --only ID # run one setting, also a review one
+./cat1_kubernetes_stig_v1.sh --check                 # audit: what passes and fails, nothing changed
+sudo ./cat1_kubernetes_stig_v1.sh --undo BACKUP --apply # undo a run from its backup folder
 ```
 
 Each script holds only its own level.
 `remediation.md` has the full steps, including those done in a console or a settings file.
 
-**Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
+`--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
 ## Review first (30)
 

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS OceanBase Enterprise Edition V4 Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Place Databases on Non-System Partitions (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "It is generally accepted that host operating systems should include different filesystem\npartitions for different purposes. One set of filesystems is typically called system\npartitions, and these are generally reserved for host system/application operation. The\nother set of filesystems is typically called \"non-system partitions\", and such locations\nare generally reserved for storing data.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Partition Size for Log Files is Large Enough (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The database files and directories should place to a non-system partition and the\npartition size should be large enough. For OceanBase stable running and\naccommondating log growth, the partition size for OceanBase log files must have at\nleast 3-4 times the available memory .",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'data_dir' Has Appropriate Permissions (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The cluster-level configuration parameter 'data_dir' displays the directory for storing\ndata such as SSTables. Currently, it is read-only and cannot be modified.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use Dedicated Least Privileged Account for OceanBase Daemon/Service (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "As with any service installed on a host, it can be provided with its own user context.\nProviding a dedicated user to the service provides the ability to precisely constrain the\nservice within the larger host context.",
@@ -55,6 +60,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Appropriate Version for OceanBase Software Is Installed (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The OceanBase installation version should be the most recent that are compatible with\nthe organization's operational needs.",
@@ -67,6 +73,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use OceanBase Official Signed Installation Packages (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "OceanBase official release packages are signed with a GPG key. Before using the\npackages, users can verify their integrity by checking the signature, thereby preventing\nsupply chain poisoning attacks caused by tampered or untrusted installation packages.",
@@ -80,6 +87,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Backup Strategy in Place (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "A backup strategy should be in place.",
@@ -92,6 +100,7 @@
     {
       "Number": "3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Automatic Major Compaction before Backup (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "Automatic major compaction should be enabled before the backup is scheduled.",
@@ -104,6 +113,7 @@
     {
       "Number": "3.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Alert Threshold for Unexpected Backup Events (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "An alert should be triggered when the unexpected backup events occur such as data\nbackup timeout, log backup delay or no successful data backup in many days.",
@@ -116,6 +126,7 @@
     {
       "Number": "3.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Point-in-Time Recovery (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "With clogs it is possible to implement point-in-time recovery. This makes it possible to\nrestore the changes between the last full backup and the point-in-time.\nThe clogs need to be backed up with data backup. The restore procedure should be\ncreated and tested.",
@@ -128,6 +139,7 @@
     {
       "Number": "3.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify Backups are Good (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "Backups should be validated on a regular basis.",
@@ -140,6 +152,7 @@
     {
       "Number": "3.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Limit Accepted Transport Layer Security (TLS) Versions (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "OceanBase supports multiple protocols of TLS. The higher the version the stronger the\nsecurity and/or better the performance.",
@@ -153,6 +166,7 @@
     {
       "Number": "3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Only Approved Servers can Access (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "Specify an allowlist of approved servers that can access to the cluster.",
@@ -165,6 +179,7 @@
     {
       "Number": "3.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Limit Accepted TLS Versions (Automated)",
       "Profile Applicability": "•  Level 2 -OceanBase RDBMS on Linux",
       "Description": "OceanBase supports communication encryption to ensure that traffic between nodes\ncannot be eavesdropped or tampered with.",
@@ -178,6 +193,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Replication Traffic is Secured (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The replication traffic between servers in OceanBase cluster should be secured.\nSecurity measures should include ensuring the confidentiality and integrity of the traffic,\nand performing mutual authentication between the servers before performing\nreplication.",
@@ -191,6 +207,7 @@
     {
       "Number": "4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Passwords are Set for All OceanBase Accounts (Automated)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "If any account exists without a password (i.e., a null-password account), it reduces the\nattack cost—attackers only need to guess the username correctly to gain access\nwithout requiring a password. Therefore, it is essential to ensure that all OceanBase\naccounts are configured with passwords to prevent unauthorized malicious users from\naccessing the database.",
@@ -204,6 +221,7 @@
     {
       "Number": "4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable creating accounts via the GRANT statement (Automated)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "When using the GRANT statement, if the target user does not exist, the system will\nattempt to create the user. This may lead to unintentional creation of a user with an\nempty password when the GRANT statement contains errors, introducing account\nmanagement risks. Enabling the NO_AUTO_CREATE_USER setting in the sql_mode\nconfiguration option can prevent the GRANT statement from creating users.",
@@ -217,6 +235,7 @@
     {
       "Number": "4.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Password Complexity Policies are in Place (Automated)",
       "Profile Applicability": "•  Level 2 -OceanBase RDBMS on Linux",
       "Description": "OceanBase MySQL tenants support configuring password complexity policies through\ntenant-level system variables. Enabling password complexity policies helps prevent\nweak password usage and raises the bar for password cracking.\nVariable Name Function\nChecks whether a user's password can be\nthe same as the username.<br>- on:\nvalidate_password_check_user_name Password cannot be the same as the\nusername.<br>- off: Password can be the\nsame as the username.\nvalidate_password_length Sets the minimum length for user passwords.\nSets the minimum number of uppercase and\nvalidate_password_mixed_case_count lowercase letters that the password must\ncontain.\nSets the minimum number of digits that the\nvalidate_password_number_count\npassword must contain.\nSets the password complexity policy.<br>-\nlow: Only checks password length.<br>-\nmedium: Checks password length,\nvalidate_password_policy\nuppercase letters, lowercase letters, digits,\nspecial characters, and whether the\npassword is the same as the username.\nvalidate_password_special_char_count Sets the minimum number of special\ncharacters that the password must contain.",
@@ -230,6 +249,7 @@
     {
       "Number": "4.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Do Not Reuse Usernames (Manual)",
       "Profile Applicability": "•  Level 2 -OceanBase RDBMS on Linux",
       "Description": "Each database user account should be assigned a unique purpose (e.g., dedicated to a\nspecific individual or application) and should not be shared among multiple different\napplications or users.",
@@ -243,6 +263,7 @@
     {
       "Number": "4.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configure account locking after consecutive authentication failures (Manual)",
       "Profile Applicability": "•  Level 2 -OceanBase RDBMS on Linux",
       "Description": "OceanBase MySQL tenants support using the tenant-level configuration parameter\nconnection_control_failed_connections_threshold to specify the threshold for\nfailed login attempts. Accounts exceeding this threshold will be locked, and the lock\nduration can be set via the parameters connection_control_min_connection_delay\nand connection_control_max_connection_delay. This helps prevent brute-force\nattacks on account passwords and enhances database security.",
@@ -256,6 +277,7 @@
     {
       "Number": "4.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'default_password_lifetime' to Require a Yearly Password Change (Manual)",
       "Profile Applicability": "•  Level 2 -OceanBase RDBMS on Linux",
       "Description": "The system parameter default_password_lifetime can be used to configure the global\npassword expiration period for OceanBase tenant users. After a password expires, it\nmust be reset before any further operations can be performed. Configuring a password\nexpiration period enhances operational security and system compliance, reducing the\nrisks associated with password leakage.",
@@ -269,6 +291,7 @@
     {
       "Number": "4.1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure No Users Have Wildcard Hostnames (Automated)",
       "Profile Applicability": "•  Level 2 -OceanBase RDBMS on Linux",
       "Description": "All user accounts in the database should be strictly restricted to connect only from\nspecific hosts or IP addresses explicitly required for their business operations.",
@@ -282,6 +305,7 @@
     {
       "Number": "4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CREATE USER' is Not Granted to Non- Administrative Users (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The \"CREATE USER\" privilege controls the ability of a specific user to add or delete\nusers, modify existing usernames, and revoke permissions from existing users.",
@@ -294,6 +318,7 @@
     {
       "Number": "4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PROCESS' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The \"PROCESS\" privilege controls whether a specified user can view the statement\nexecution information of all sessions.",
@@ -306,6 +331,7 @@
     {
       "Number": "4.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SUPER' is Not Granted to Non-Administrative Users (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The SUPER privilege determines whether a user can perform certain powerful\nadministrative functions, including terminating user sessions via the KILL command,\nmodifying global MySQL variables using SET GLOBAL, and executing various\ncommands related to replication and logging.",
@@ -318,6 +344,7 @@
     {
       "Number": "4.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use TDE for At-Rest Data Encryption (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "OceanBase supports table-granularity transparent encryption to achieve secure data\nstorage.",
@@ -330,6 +357,7 @@
     {
       "Number": "4.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure AES Encryption Mode is Configured Correctly (Manual)",
       "Profile Applicability": "•  Level 2 -OceanBase RDBMS on Linux",
       "Description": "When using AES_ENCRYPT() and AES_DECRYPT() functions for encryption, it is\nrecommended to use block cipher encryption in Cipher Block Chaining (CBC) mode\nwith a 256-bit key length.",
@@ -343,6 +371,7 @@
     {
       "Number": "4.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure ALL Events are Audited (Manual)",
       "Profile Applicability": "•  Level 2 -OceanBase RDBMS on Linux",
       "Description": "The database audit function must record all critical operations to support security\nincident traceability, compliance reviews, and behavioral analysis.",
@@ -356,6 +385,7 @@
     {
       "Number": "4.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Audit Filters Capture Connection Attempts (Manual) (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The functions audit_log_filter_set_filter and audit_log_filter_set_user are used to define\naudit rules, which can audit both successful and failed connection events and write\nthem to the audit log file.",
@@ -368,6 +398,7 @@
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'FAILED_LOGIN_ATTEMPTS' Is Less than or Equal to '5' (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The FAILED_LOGIN_ATTEMPTS setting determines how many failed login attempts are\npermitted before the system locks the user's account. While different profiles can have\ndifferent and more restrictive settings, such as USERS, the minimum(s) recommended\nhere should be set on the DEFAULT profile.",
@@ -380,6 +411,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_LOCK_TIME' Is Greater than or Equal to '1' (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The PASSWORD_LOCK_TIME setting determines how many days must pass for the user's\naccount to be unlocked after the set number of failed login attempts has occurred. The\nsuggested value for this is one day or greater.",
@@ -392,6 +424,7 @@
     {
       "Number": "5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_LIFE_TIME' Is LESS than or Equal to '365' (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The PASSWORD_LIFE_TIME setting determines how long a password may be used\nbefore the user is required to be change it. The suggested value for this is 365 days or\nless.",
@@ -404,6 +437,7 @@
     {
       "Number": "5.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_GRACE_TIME' Is LESS than or Equal to '5' (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The PASSWORD_GRACE_TIME setting determines how many days can pass after the\nuser's password expires before the user's login capability is automatically locked out.\nThe suggested value for this is five days or less.",
@@ -416,6 +450,7 @@
     {
       "Number": "5.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_VERIFY_FUNCTION' Is Set for All Profiles (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The PASSWORD_VERIFY_FUNCTION determines password settings requirements when a\nuser password is changed at the SQL command prompt. It should be set for all profiles.",
@@ -428,6 +463,7 @@
     {
       "Number": "5.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Passwords are Set for All Accounts (Automated)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "Blank passwords allow a user to login without using a password.",
@@ -440,6 +476,7 @@
     {
       "Number": "5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Public Role Privileges (Automated)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The unnecessary privileges should be revoked from default public role to minimize\nsecurity risks and adhere to the principle of least privilege.",
@@ -452,6 +489,7 @@
     {
       "Number": "5.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Minimum Privileges (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The unnecessary privileges should be revoked from user to minimize security risks and\nadhere to the principle of least privilege.",
@@ -464,6 +502,7 @@
     {
       "Number": "5.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Only Allowed Client can Access to Cluster (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "Specify an client whitelist of approved servers that can access to the cluster.",
@@ -476,6 +515,7 @@
     {
       "Number": "5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use TDE for At-Rest Data Encryption (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "Transparent Data Encryption (TDE) at-rest encryption protects your critical data by\nenabling data-at-rest encryption in the database. It protects the privacy of your\ninformation, prevents data breaches and helps meet regulatory requirements.",
@@ -487,6 +527,7 @@
     {
       "Number": "5.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'AUDIT_TRAIL' is not set to NONE (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The audit_trail setting determines whether or not OceanBase's basic audit features\nare enabled. It can be set to OS(Operating System); DB; DB_EXTENDED; or DB,\nEXTENDED. The value should be set according to the needs of the organization. NONE\nmeans audit is disabled.",
@@ -499,6 +540,7 @@
     {
       "Number": "5.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'AUDIT_SYS_OPERATIONS' is set to TRUE (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "The AUDIT_SYS_OPERATIONS setting provides for the auditing of all user activities\nconducted under the SYS accounts. The setting should be set to TRUE to enable this\nauditing.",
@@ -511,6 +553,7 @@
     {
       "Number": "5.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Audit Options According to Requirements (Manual)",
       "Profile Applicability": "•  Level 1 - OceanBase RDBMS on Linux",
       "Description": "Enabling the audit option causes auditing of any attempt, successful or not to do\ndatabase operations. For auditing requests, audit rule should be configured to align with\nspecific requirements.",

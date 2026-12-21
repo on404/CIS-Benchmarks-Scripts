@@ -9,6 +9,7 @@ Working files for the CIS Microsoft Office System 2016 STIG Benchmark v1.0.0.
 | `CIS_Microsoft_Office_System_2016_STIG_Benchmark_v1.0.0.xlsx` | All 20 recommendations with their audit and remediation details |
 | `CIS_Microsoft_Office_System_2016_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
 | `cat2_office_system_2016_stig_v1.ps1` | PowerShell script with 16 recommendations |
+| `remediation.md` | Remediation steps for every recommendation, also those the scripts leave out |
 
 ## Recommendations by level
 
@@ -35,6 +36,8 @@ Test on a virtual machine or take a backup first. Some settings can block remote
 ```powershell
 .\cat2_office_system_2016_stig_v1.ps1 -WhatIf   # preview
 .\cat2_office_system_2016_stig_v1.ps1
+.\cat2_office_system_2016_stig_v1.ps1 -Audit   # compare with the benchmark, write a CSV report, change nothing
+.\cat2_office_system_2016_stig_v1.ps1 -Undo .\cat2_office_system_2016_stig_v1-backup-DATE.json   # put back the old values
 ```
 
 Each script holds only its own level.

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS IBM Cloud Foundations Benchmark v2.0.0",
   "document_version": "2.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Monitor account owner for frequent, unexpected, or unauthorized logins (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Monitor login activity of the account owner to prevent unauthorized usage of the\nprivileged account.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure API keys unused for 180 days are detected and optionally disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Monitor API key usage in your account and search for API keys that are unused or used\ninfrequently.",
@@ -28,6 +31,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure API keys are rotated every 90 days (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Replace production API keys with new API keys regularly, every 90 days for example,\nas a best practice to secure your account.",
@@ -41,6 +45,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict user API key creation and service ID creation in the account via IAM roles (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use IAM settings to restrict user API key creation and service ID (and related API key)\ncreation in the account. Enable both settings to restrict all users in the account from\ncreating user API keys and service IDs except those with an IAM policy that explicitly\nallows it.",
@@ -54,6 +59,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no owner account API key exists (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "API keys by definition allow access to your account and resources in your account. The\nAPI key authenticates the identity and allows all access assigned to the identity for\nwhich it was created, therefore an API key created by user with administrative privileges\nhas administrative level access to resources in the account.",
@@ -67,6 +73,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure multi-factor authentication (MFA) is enabled for all users in account (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Requires users to provide multiple factors of login credentials to authenticate their\nidentity and gain access to IBM Cloud resources.",
@@ -80,6 +87,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure multi-factor authentication (MFA) is enabled for the account owner and all administrative users (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Requires account owner to provide multiple factors of login credentials to authenticate\ntheir identity and gain access to IBM Cloud resources.",
@@ -93,6 +101,7 @@
     {
       "Number": "1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure multi-factor authentication (MFA) is enabled at the account level (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Requires users to provide multiple factors of login credentials to authenticate their\nidentity and gain access to IBM Cloud resources.",
@@ -106,6 +115,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure contact email is valid (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "In order to receive emails and account alerts related to an IBM Cloud account, a valid\nemail address should always be on record with IBM Cloud. If you lose access to an\nemail address, you should update your email address on record to ensure continuity of\ncorrespondence.",
@@ -119,6 +129,7 @@
     {
       "Number": "1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure contact phone number is valid (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A valid phone number should be on record with IBM Cloud in the event that IBM needs\nto contact you regarding your IBM Cloud account.",
@@ -131,6 +142,7 @@
     {
       "Number": "1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Trusted Profiles are used in place of ServiceIDs wherever feasible (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "IBM Cloud trusted profiles are used to securely manage identity and access for\napplications running on IBM Cloud without relying on static credentials like API keys.",
@@ -144,6 +156,7 @@
     {
       "Number": "1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Context-Based Restrictions are implemented to enforce secure, conditional access to critical resources based on network location, IP range, or identity attributes (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "IBM Cloud Context-Based Restrictions are a security feature that allows administrators\nto control access to cloud resources based on the context of the request, such as the IP\naddress the request is made from, not just the identity of the user or service.",
@@ -157,6 +170,7 @@
     {
       "Number": "1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure limitations on External Identity Interactions are Enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use IAM settings to restrict external identity interactions in your account. This will block\nall API calls if the calling userID is not authenticated to your account and has logged in\nusing an API key in a different account.",
@@ -170,6 +184,7 @@
     {
       "Number": "1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IAM users with the same level of access are members of access groups and IAM policies are assigned only to access groups or Trusted Profiles (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Simplify and secure the access management process by using access groups or\nTrusted Profiles when you assign access to groups of users with identical access\nneeds.",
@@ -182,6 +197,7 @@
     {
       "Number": "1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a support access group has been created to manage incidents with IBM Support (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "If you experience problems with IBM Cloud®, you can use support cases to get help\nwith technical, access (IAM), billing & usage, and invoice or sales inquiry issues. You\ncan create and manage a support case by using the Support Center. Access to Support\nCenter is governed via IAM roles. In order to access Support Center, a user must have\nviewer or higher on the Support Center service. To create or edit service cases, a user\nmust have editor or higher on the Support Center service. After you submit a support\ncase, the support team investigates the issue based on your type of support plan.\nThe types of available support depends on the support level of the account. Your\nsupport plan also determines the severity level that you can assign to support cases.\nFor more information, see Case severity and response time.",
@@ -195,6 +211,7 @@
     {
       "Number": "1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Minimal Number of Users are Granted Administrative Privileges (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Comply with the principle of granting least privilege by using Access Groups or Trusted\nProfiles to manage admin privileges and by avoiding the use of broadly scoped access\npolicies.",
@@ -208,6 +225,7 @@
     {
       "Number": "1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Minimal Number of Service IDs are Granted Administrative Privileges (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Comply with the principle of granting least privilege by using Access Groups to manage\nadmin privileges and by avoiding the use of many Service IDs with Administrative\nPrivileges.",
@@ -221,6 +239,7 @@
     {
       "Number": "1.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IAM Does Not Allow Public Access to Cloud Services (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "IBM Cloud features the capability for users with specific access roles to create access\npolicies that allow all users (authenticated and non-authenticated) to access resources\nin the account. This “all users” access in turn ends up in public (including non-\nauthenticated) access to resources. Determine if this capability is required by your\norganization and disable if not required.",
@@ -234,6 +253,7 @@
     {
       "Number": "1.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Inactive User Accounts are Suspend (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Revoke access privileges for users in an IBM Cloud account that are inactive, typically\ndefined as user accounts with no logins in a given time frame.",
@@ -247,6 +267,7 @@
     {
       "Number": "1.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable audit logging for IBM Cloud Identity and Access Management (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use the IBM Cloud Activity Tracker with IBM Cloud Logs service to monitor certain IAM\nevents.",
@@ -260,6 +281,7 @@
     {
       "Number": "2.1.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Cloud Object Storage encryption is done with customer managed keys (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Users can store objects in IBM Cloud Object Storage buckets by providing their own\nencryption keys which get applied at a per object level.",
@@ -273,6 +295,7 @@
     {
       "Number": "2.1.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Cloud Object Storage Encryption is set to On with BYOK (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "You can use IBM Cloud encryption key management service, for example Key Protect,\nto bring your own root key (BYOK) to IBM Cloud and use it to add envelope encryption\nfor data that is stored in IBM Cloud Object Storage buckets.",
@@ -287,6 +310,7 @@
     {
       "Number": "2.1.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Cloud Object Storage Encryption is set to On with KYOK (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "You can use IBM Cloud encryption key management services, for example, Hyper\nProtect Crypto Services to keep and manage exclusive control over the root keys used\nto add envelop encryption for data that is stored in IBM Cloud Object Storage buckets.",
@@ -301,6 +325,7 @@
     {
       "Number": "2.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure network access for Cloud Object Storage is restricted to specific IP range (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "IBM Cloud Object Storage bucket level context-based restriction rules allow users to\nrestricts all access to data unless the request originates from a list of allowed IP\naddresses. Context-based restrictions are recommended over legacy bucket Firewalls\nfor restricting IP addresses that can be used to access buckets.",
@@ -314,6 +339,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure network access for Cloud Object Storage is set to be exposed only on Private end-points (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "IBM Cloud Object Storage bucket context-based restrictions allows administrators to\nrestricts all access to data unless the request originates from a list of allowed IP\naddresses that are part of the private subnets only.",
@@ -327,6 +353,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Cloud Object Storage bucket access is restricted by using IAM and S3 access control (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Access controls on the Cloud Object Storage buckets are governed via IBM Identity and\nAccess Management (IAM). However, some permissions can also be granted (or\nrestricted) via S3 access controls.",
@@ -340,6 +367,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Public (anonymous) Access to IBM Cloud Object Storage buckets is Disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "You can disable public (anonymous) access to IBM Cloud Object Storage buckets.",
@@ -352,6 +380,7 @@
     {
       "Number": "2.2.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure IBM Cloud® Block Storage for Virtual Private Cloud is encrypted with BYOK (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, IBM Cloud® Block Storage for Virtual Private Cloud provides provider-\nmanaged encryption for all data. For enhanced security, customers can bring their own\nencryption keys and manage them through IBM Key Management Service – Key\nProtect. The customer can choose to use BYOK instead of provider-managed keys for\nenhanced security.",
@@ -365,6 +394,7 @@
     {
       "Number": "2.2.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure IBM Cloud® Block Storage for Virtual Private Cloud is encrypted with KYOK (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, IBM Cloud® Block Storage for Virtual Private Cloud provides provider-\nmanaged encryption for all data. For enhanced security, customers can bring their own\nencryption keys and manage them through IBM Key Management Service – Hyper\nProtect Crypto Services (HPCS). The customer can choose to use KYOK instead of\nprovider-managed keys for enhanced security.",
@@ -378,6 +408,7 @@
     {
       "Number": "2.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IBM Cloud® File Storage for Virtual Private Cloud is encrypted with provider managed keys (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "By default, IBM Cloud® File Storage for Virtual Private Cloud provides provider-\nmanaged encryption for all data. For enhanced security, customers can bring their own\nencryption keys and manage them through IBM Key Management Services – Key\nProtect or Hyper Protect Crypto Services (HPCS).",
@@ -390,6 +421,7 @@
     {
       "Number": "2.2.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure IBM Cloud® File Storage for Virtual Private Cloud is encrypted with BYOK (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, IBM® Cloud File Storage for Virtual Private Cloud provides provider-\nmanaged encryption for all data. For enhanced security, customers can bring their own\nencryption keys and manage them through IBM Key Management Service – Key\nProtect. The customer can choose to use BYOK instead of provider-managed keys for\nenhanced security.",
@@ -403,6 +435,7 @@
     {
       "Number": "2.2.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure IBM Cloud® File Storage for Virtual Private Cloud is encrypted with KYOK (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, IBM Cloud® File Storage for Virtual Private Cloud provides provider-\nmanaged encryption for all data. For enhanced security, customers can bring their own\nencryption keys and manage them through IBM Key Management Service – Hyper\nProtect Crypto Services (HPCS). The customer can choose to use KYOK instead of\nprovider-managed keys for enhanced security.",
@@ -415,6 +448,7 @@
     {
       "Number": "2.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure boot volumes are encrypted with Customer managed keys (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, IBM Cloud® Block Storage for Virtual Private Cloud provides provider-\nmanaged encryption for all data. For enhanced security, customers can bring their own\nencryption keys and manage them through IBM Key Management Services – Key\nProtect or Hyper Protect Crypto Services (HPCS).",
@@ -428,6 +462,7 @@
     {
       "Number": "2.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure secondary volumes are encrypted with customer managed keys (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, IBM Cloud® Block Storage for Virtual Private Cloud provides provider-\nmanaged encryption for all data. For enhanced security, customers can bring their own\nencryption keys and manage them through IBM Key Management Services – Key\nProtect or Hyper Protect Crypto Services (HPCS).",
@@ -441,6 +476,7 @@
     {
       "Number": "2.2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure unattached volumes are encrypted with customer managed keys (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, IBM Cloud® Block Storage provides provider-managed encryption for all\ndata. For enhanced security, customers can bring their own encryption keys and\nmanage them through IBM Key Management Services – Key Protect or Hyper Protect\nCrypto Services (HPCS).",
@@ -454,6 +490,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure auditing is configured in the IBM Cloud account (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Collect audit events from IBM Cloud resources so that you can monitor activity in your\nIBM Cloud account.",
@@ -467,6 +504,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure data retention for audit events (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Create Cloud Object Storage buckets for long-term storage of all audit log events so\nthat you have access to data for a longer period of time, you can comply with highly\nregulated environments, you can recover quickly in the eventuality of a disaster\nscenario, and you can adhere to internal data storage policies.",
@@ -480,6 +518,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that events are collected and processed to identify anomalies or abnormal events (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Events that you collect and centralize in the IBM Cloud Logs service provide information\nabout actions that take place on your account. You can analyze this data to resolve\nproblems, identify anomalies, and be notified of abnormal situations.",
@@ -493,6 +532,7 @@
     {
       "Number": "3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure alerts are defined on custom views to notify of unauthorized requests, critical account actions, and high-impact operations in your account (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Events that you collect and centralize in the IBM Cloud Logs service provide information\nabout actions that take place on your account. You can define alerts to notify promptly\nof problems, anomalies, and abnormal situations.",
@@ -506,6 +546,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the account owner can login only from a list of authorized countries/IP ranges (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Monitor the account owner's access to the IBM Cloud account is done from authorized\nlocations that are restricted by IP addresses.",
@@ -519,6 +560,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Activity Tracker data is encrypted at rest (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure Activity Tracker data is encrypted at rest.",
@@ -532,6 +574,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IBM Cloud Databases disk encryption is enabled with customer managed keys (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "IBM Cloud Databases provides automatic encryption at rest when provisioning the\nservice. It is not an option to deploy a database service without encryption at rest.\nHowever, using the service's integration with IBM Key Protect, customers can bring their\nown encryption key at the time of database provisioning. Furthermore, IBM Cloud\nDatabases backups are also encrypted by default.\nBefore any UI or CLI commands. Follow the authorization instructions between the HSM\nand Database service.\n1. Open your IBM Cloud dashboard.\n2. From the menu bar, click Manage, Access (IAM).\n3. In the side navigation, click Authorizations.\n4. Click Create.\n5. In the Source service menu, select the service of the deployment. For\nexample, Databases for PostgreSQL or Messages for RabbitMQ\n6. In the Source service instance menu, select All instances.\n7. In the Target service menu, select Key Protect.\n8. Select or retain the default value Account as the resource group for the Target\nService.\n9. In the Target service Instance ID menu, select the service instances to\nauthorize.\n10. Under Service access, check the box to enable the Reader role.\n11. Click Authorize.\n12. Service Creation via UI or CLI with the appropriate encryption key from IBM Key\nProtect\nUsing Console:\n1. Head to the respective catalog page of the service you want to provision with a\ncustomer-managed encryption key (e.g.,\nhttps://cloud.ibm.com/catalog/services/databases-for-postgresql)\n2. Fill out the form with the desired region, RAM, CPU, Disk, Database version, and\nNetworking settings.\n3. Click Select a Key Protect instance, your authorized Key Protect instances\nwill appear in the dropdown. Select the one you want to use.\n4. Directly to the right, click Select a disk encryption key. A list of available\nencryption keys from the previously selected Key Protect instance will be\nselectable for encrypting your database at rest.\nUsing CLI:\nRun the following command after logging into IBM Cloud via the CLI\nibmcloud resource service-instance-create example-database <service-name>\nstandard us-south \\\n-p \\ '{\"disk_encryption_key_crn\": \"crn:v1:<...>:key:<id>\"}'",
@@ -544,6 +587,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure network access to IBM Cloud Databases service is set to be exposed on “Private end points only” (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "All Cloud Databases deployments offer integration with IBM Cloud Service Endpoints. It\ngives you the ability to enable connections to your deployments from the public internet\nand over the IBM Cloud Private network.\nService Endpoints are available in all IBM Cloud Multi-Zone Regions and Single-Zone\nRegions. In other words, Deployments in all regions can utilize the available service\nendpoint options.\nPublic endpoints provide a connection to your deployment on the public network.\nHowever, at provision time, a private endpoint is the default option for all deployments.\nYour environment needs to have internet access to connect to a deployment.\nA deployment with a service endpoint on the private network gets an endpoint that is not\naccessible from the public internet. All traffic is routed to hardware dedicated to Cloud\nDatabases deployments and remains on the IBM Cloud Private network. All traffic to\nand from this endpoint is free and unmetered as long as the traffic remains in IBM\nCloud. Once your environment has access to the IBM Cloud Private network, an\ninternet connection is not required to connect to your deployment.",
@@ -556,6 +600,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure incoming connections are limited to allowed sources (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict incoming connections to database instances to approved sources, ensuring\naccess is limited to authorized entities.",
@@ -567,6 +612,7 @@
     {
       "Number": "5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure IBM Cloudant encryption is enabled with customer managed keys (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "IBM Cloudant encrypts all client data at-rest by default. For customers using a\nDedicated Hardware plan instance, it is optional to use the service's integration with IBM\nKey Protect for customers to bring their own encryption key at provision time for the\ninstance.\nTo provision a Cloudant Dedicated Hardware plan instance using Bring-Your-Own-Key\nwith Key Protect, first ensure you are logged into your IBM Cloud account at\nhttps://cloud.ibm.com/. Note a paid account is required to provision a Cloudant\nDedicated Hardware plan instance.\nBefore provisioning the Dedicated Hardware plan instance with BYOK with Key Protect,\nfollow the authorization instructions between Key Protect and Cloudant:\n1. Open your IBM Cloud dashboard.\n2. From the menu bar, click Manage, Access (IAM).\n3. In the side navigation, click Authorizations.\n4. Click Create.\n5. In the Source service menu, select the Cloudant in Account.\n6. In the Source service instance menu, select All instances.\n7. In the Target service menu, select Key Protect in Account, and leave Instance\nID of string equals All instances.\n8. Enable the Reader role by checking the checkbox.\n9. Click Authorize.\nEnsure the necessary encryption key(s) in Key Protect have been created. (See IBM\nKey Protect documentation for those steps.)\nNext provision a Cloudant Dedicated Hardware plan instance and choose the BYOK\nwith Key Protect option during the provisioning process:\nUsing Console:\n1. From the IBM Cloud Dashboard, click on Create resource.\n2. Type Cloudant in the search bar and click the Cloudant tile to open it.\n3. Select Cloudant offering.\n4. Click the Dedicated tab.\n5. Click Create Host.\n6. Select the IBM Cloud region.\n7. Configure the Cloudant instance by specifying the Instance name and\nResource group.\n8. Under Configure Host, choose the Location for deployment to specify the\nphysical location of the Dedicated Hardware plan instance.\n9. Choose Yes or No for Will the data stored require HIPPA compliance?.\n10. To use a customer-managed (BYOK) encryption key, choose the KMS instance\nunder Key Management Service instance.\n11. Under Disk encryption key, choose the name of the encryption key to use from\nthe KMS instance in the previous step.\n12. Click Create to provision the Dedicated Hardware plan instance. Note that\nduring provisioning, a spinning wheel appears next to the instance in your IBM\nCloud Dashboard. A request is sent to provision a Dedicated Hardware plan\ninstance on bare metal servers. Provisioning time is asynchronous and can take\nup to 5 days.\nUsing CLI:\n1. Login to the IBM Cloud via the CLI.\n2. Run the following command to provision a Cloudant Dedicated Hardware plan\ninstance using a customer-managed encryption key stored in IBM Key Protect:\nibmcloud resource service-instance-create <name> cloudantnosqldb dedicated-\nhardware <region> -p '{\"location\":\"<location>\", \"hipaa\":\"<hipaa>\",\n\"kms_instance_crn\": \"<kms_instance_crn>\", \"kms_key_crn\": \"<kms_key_crn>\"}'\nWhere the customer parameters to enter are as follows:\n• name: An arbitrary name of the Cloudant Dedicated Hardware instance.\n• region: The major region where you want to deploy, for example us-south, us-\neast, etc.\n• location: The actual physical location of the Dedicated Hardware plan instance,\nwhich might differ from the region. The location can be in any IBM Cloud\nlocation, including major regions and locations outside the major regions.\n• hipaa: Either true or false.\n• kms_instance_crn: An optional parameter that must be set to the CRN of the\nKey Protect instance housing the encryption key for BYOK. All IBM Cloudant\nenvironments are encrypted. If you would like to BYOK with Key Protect, supply\nthe CRN of the Key Protect instance that holds the encryption key. Otherwise,\ndon't supply this parameter in the CLI, which means the environment is\nencrypted with an IBM Cloudant-managed key.\n• kms_key_crn: This parameter is required if you use the kms_instance_crn\nparameter. Otherwise, it must not be supplied in the CLI command. The\nkms_key_crn parameter is set to the CRN of the encryption key stored in the\nKey Protect instance defined by the kms_instance_crn parameter.\nBelow is an example CLI command with the parameters populated with sample values:\nibmcloud resource service-instance-create cloudant-dedicated-with-byok\ncloudantnosqldb dedicated-hardware us-south -p '{\"location\":\"dallas\",\n\"hipaa\":\"false\", \"kms_instance_crn\": \"crn:v1:bluemix:public:kms:us-\nsouth:a/abcdefg7df5907a4ae72ad28d9f493d6:888a5a41-543c-4ca7-af83-\n74da3bb8f711::\", \"kms_key_crn\": \"crn:v1:bluemix:public:kms:us-\nsouth:a/abcdefg7df5907a4ae72ad28d9f493d6:888a5a41-543c-4ca7-af83-\n74da3bb8f711:key:0123c653-f904-4fe7-9fdb-5097e1ed85db\"}'",
@@ -579,6 +625,7 @@
     {
       "Number": "6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable TLS 1.2 at minimum for all inbound traffic on IBM Cloud Internet Services Proxy (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Transport Layer Security (TLS) options let you control whether visitors can browse\nyour website over a secure connection, and when they do, how IBM Cloud™ Internet\nServices connects to your origin server. Ensure minimum TLS level for TLS termination\nis set to TLS 1.2. Use the latest version of the TLS protocol (TLS 1.3) for improved\nsecurity and performance by switching from Disabled to Enabled or Enabled+ORTT in\nthe list.\nTLS encryption modes\nSet the TLS mode by selecting one of the following options from the Mode list.\nThese options are listed in the order from the least secure (Off) to the most secure\n(End-to-End CA signed).\n• Off (not recommended)\n• Client-to-Edge (edge to origin not encrypted, self-signed certificates are not\nsupported)\n• End-to-End flexible (edge to origin certificates can be self-signed)\n• End-to-End CA signed (default and recommended)\n• HTTPS only origin pull (Enterprise only)\nTraffic encryption - Minimum TLS version\nSet the minimum TLS version for traffic trying to connect to your site by selecting one of\nthe versions from the list.\nBy default, this is set to 1.2. Higher TLS versions provide additional security, but might\nnot be supported by all browsers. This could result in some customers being unable to\nconnect to your site.\nThe minimum TLS version applies to whichever TLS encryption mode is selected.",
@@ -592,6 +639,7 @@
     {
       "Number": "6.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Web application firewall is ENABLED in IBM Cloud Internet Services (CIS) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A Web Application Firewall (WAF) is a security solution designed to protect web\napplications by monitoring, filtering, and blocking malicious HTTP/S (OSI Layer 7) traffic\nbetween a client (usually a browser) and a web server.\nWhat is a Web Application Firewall?\nA WAF sits between the internet and your web application, acting as a reverse proxy\nthat inspects incoming and outgoing web traffic. It uses rule-based logic, machine\nlearning, or behavioral analysis to detect and prevent common threats including the\nOWASP Top-10 attack techniques.\nA WAF may use one or more of the following detection methods:\n• Signature-based detection (matches known attack patterns)\n• Anomaly-based detection (flags behavior outside the baseline)\n• Policy-based rules (user-defined or vendor-supplied rules)\nKey benefits of a CIS WAF\nThe IBM Cloud™ Internet Services WAF is an easy way to set up, manage, and\ncustomize security rules to protect your web applications from common web threats.\nSee the following list for key features:\n• Easy setup: The CIS WAF is part of our overall service, which takes just a few\nminutes to set up. After you redirect your DNS to us, you can switch on the WAF\nand set up the rules you need.\n• Always on protection: Once CIS WAF is deployed and enabled it will protect\nagainst some of the common web application attack patterns like\no Zero-day vulnerabilities -\no Top-10 attack techniques\no Use of stolen/leaked credentials\n• Detailed reporting: See greater detail in the reporting, for example, threats\nblocked by rule/rule group.",
@@ -606,6 +654,7 @@
     {
       "Number": "6.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DDoS protection is Active on IBM Cloud Internet Services (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "IBM Cloud Internet services provides automatic DDoS protection for any proxied DNS\nrecords or a Range Application. For an application to be protected against DDoS\nattacks the DNS records for the application should be proxied. If the application is\naccessed via a Cloud Internet Services global load balancer, the global load balancer\nshould be proxied. In addition, it is required to allowlist only IPs from the Cloud Internet\nServices on your application ingress points. The list of ips to be allow listed is found\nhere.",
@@ -619,6 +668,7 @@
     {
       "Number": "6.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no VPC access control lists allow ingress from 0.0.0.0/0 to port 22 (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "VPC access control lists filter all incoming and outgoing traffic in IBM Cloud VPC. An\nACL is a built-in, virtual firewall where ACL rules control traffic to and from the subnets,\nrather than to and from the virtual servers. It is recommended that no ACL allows\nunrestricted ingress access to port 22.",
@@ -632,6 +682,7 @@
     {
       "Number": "6.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the default security group of every VPC restricts all traffic (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "VPC security groups provide stateful filtering of ingress/egress network traffic to Virtual\nServer. It is recommended that no security group allows unrestricted ingress access to\na Virtual Server. Unless modified, the default security group allows inbound traffic from\nall members of the group that is, all other virtual servers that are attached to this\nsecurity group.",
@@ -645,6 +696,7 @@
     {
       "Number": "6.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no VPC security groups allow ingress from 0.0.0.0/0 to port 3389 (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "VPC security groups provide stateful filtering of ingress/egress network traffic to Virtual\nServer Instances. It is recommended that no security group allows unrestricted ingress\naccess to port 3389.",
@@ -658,6 +710,7 @@
     {
       "Number": "6.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no VPC security groups allow ingress from 0.0.0.0/0 to port 22 (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "VPC security groups provide stateful filtering of ingress/egress network traffic to Virtual\nServers. It is recommended that no security group allows unrestricted ingress access to\nport 22.",
@@ -671,6 +724,7 @@
     {
       "Number": "6.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no VPC access control lists allow ingress from 0.0.0.0/0 to port 3389 (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "VPC access control lists filter all incoming and outgoing traffic in IBM Cloud VPC. An\nACL is a built-in, virtual firewall where ACL rules control traffic to and from the subnets,\nrather than to and from the virtual servers. It is recommended that no ACL allows\nunrestricted ingress access to port 3389.",
@@ -684,6 +738,7 @@
     {
       "Number": "7.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure data in Kubernetes secrets is encrypted using a Key Management Service (KMS) provider (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Protect sensitive information in your IBM Cloud Kubernetes Service cluster to ensure\ndata integrity and to prevent your data from being exposed to unauthorized users.\nUnderstanding Key Management Service (KMS) providers When you enable a key\nmanagement service (KMS) provider for your cluster, you bring your own root key. The\nroot key is used to encrypt the data encryption keys (DEKs) which are then used to\nencrypt the secrets in your cluster. The root key is stored in the KMS provider instance\nthat you control. The encrypted DEKs are stored in etcd and can only be unencrypted\nusing the root key from the KMS provider.\nSupported KMS providers IBM Cloud Kubernetes Service supports the following KMS\nproviders:\n• IBM Key Protect for IBM Cloud.\n• Hyper Protect Crypto Services.\nKey Protect leverages FIPS 140-2 Level 3 certified cloud-based hardware security\nmodules. Hyper Protect Crypto Services is built on FIPS 140-2 Level 4 certified\nhardware.\nAs adding a different KMS provider requires updating the managed master default\nconfiguration, you can have only one KMS provider and key enabled in the cluster at a\ntime.",
@@ -697,6 +752,7 @@
     {
       "Number": "7.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TLS 1.2+ for all inbound traffic at IBM Cloud Kubernetes Service Ingress (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that all insecure (HTTP) client requests to applications and services hosted on\nIBM Cloud Kubernetes Service are redirected to secure TLS connections (HTTPS) and\nensure that only TLS versions 1.2+ are supported.\nYou set up Ingress application load balancers (ALBs) in your cluster to secure your\ndomain with the IBM-provided TLS certificate or your custom TLS certificate. Some\nusers might try to access your apps by using an insecure http request to your ALB\ndomain, for example http://www.myingress.com, instead of using https.",
@@ -710,6 +766,7 @@
     {
       "Number": "7.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IBM Cloud Kubernetes Service worker nodes are updated to the latest version to ensure patching of vulnerabilities (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Update the worker nodes in a cluster to the latest patch version so that security fixes\nare applied to those worker nodes.",
@@ -723,6 +780,7 @@
     {
       "Number": "7.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IBM Cloud Kubernetes Service cluster has image pull secrets enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "To pull container images from a registry, your IBM Cloud Kubernetes Service cluster\nuses a special type of Kubernetes secret - an imagePullSecret. This image pull secret\nstores the credentials to access a container registry.\nBy default, your cluster is set up to pull images from only your account's namespaces in\nIBM Cloud Container Registry and deploy containers from these images to the default\nKubernetes namespace in your cluster.",
@@ -736,6 +794,7 @@
     {
       "Number": "7.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure IBM Cloud Kubernetes Service clusters have the monitoring service enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The following recommendation should be considered optional, as while adhering\nto it would provide enhanced security, IBM Cloud Monitoring is a costed\noption.\nIBM Cloud services, such as IBM Cloud Kubernetes Service, generate platform metrics\nthat you can use to gain operational visibility into the performance and health of the\nservice in your account.\nEvery Kubernetes master is continuously monitored by the IBM Cloud Kubernetes\nService; however, you are responsible for monitoring the rest of your cluster\ncomponents.\nIBM Cloud Monitoring is a cloud-native, container-intelligence management system that\ncan be included as part of your IBM Cloud architecture. It offers administrators, DevOps\nteams, and developers full-stack telemetry with advanced features to monitor and\ntroubleshoot, define alerts, and design custom dashboards.\nWith IBM Cloud Monitoring, by deploying a monitoring agent to your worker nodes you\ncan collect cluster and pod metrics, such as the CPU and memory usage of your worker\nnodes, incoming and outgoing HTTP traffic for your pods, and data about several\ninfrastructure components. In addition, the agent can collect custom application metrics\nby using either a Prometheus-compatible scraper or a StatsD facade.",
@@ -749,6 +808,7 @@
     {
       "Number": "7.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure IBM Cloud Kubernetes Service clusters have the logging service enabled (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The following recommendation should be considered optional, as while adhering\nto it would provide enhanced security, IBM Cloud Logs is a costed option.\nBy default, logs are generated and written locally for all the following IBM Cloud\nKubernetes Service cluster components: worker nodes, containers, applications,\npersistent storage, Ingress application load balancer, Kubernetes API, and the kube-\nsystem namespace.\nIBM Cloud Logs supports integration with common workload environments on IBM\nCloud - including IBM Cloud Kubernetes Service - and provides observability services\nso you can view, analyze, and alert on activity tracking events and logging activity.\nA logging agent collects logs with the extension *.log and extensionless files that are\nstored in the /var/log/containers directory of your pod from all namespaces,\nincluding kube-system. The agent then forwards the logs to your service IBM Cloud\nLogs instance. You can also track user-initiated administrative activity made in your\ncluster. Kubernetes Service automatically generates cluster management events and\nforwards these event logs to IBM Cloud Logs.",
@@ -762,6 +822,7 @@
     {
       "Number": "8.1.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure IBM Key Protect has automated rotation for customer managed keys enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "IBM® Key Protect for IBM Cloud® allows you to rotate your root key (CRK) which is the\nkey material created within the KMS Hardware Security Module (HSM) when you\ncreated the root key using KP APIs. This CRK is used to encrypt the Data Encryption\nKey (DEK) that is used to encrypt your data. By encrypting the DEK (wDEK), wDEK can\nbe stored with the data.\nIt is a best practice to rotate your CRK (that is, to create a new version of the key) on a\nregular basis. Regular rotations reduce what is known as the \"cryptoperiod\" of the key\nand can also be used in specific cases such as personnel turnover, process\nmalfunctions, or the detection of a security issue.\nYou can set a rotation interval on the CRK or manually rotate the CRK based on your\norganization policy.\nWhen it's time to rotate the key based on the rotation interval that you specify, Key\nProtect automatically creates a new root key in the HSM. Automated key rotation\ncurrently retains all prior CRK key versions so that only decryption of encrypted data\nwith the older version of the CRK can take place transparently.\nFrequency of key rotation After you generate a root key in Key Protect, you decide the\nfrequency of its rotation. You might want to rotate your keys due to personnel turnover,\nprocess malfunction, or according to your organization's internal key expiration policy.\nRotate your keys regularly, for example every 30 days, to meet cryptographic best\npractices.",
@@ -776,6 +837,7 @@
     {
       "Number": "8.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Keys in the IBM Cloud® Key Protect Service are configured for high availability (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "IBM® Key Protect for IBM Cloud® is a highly available, regional service with multiple\navailability zones and automatic features that help keep your applications secure and\noperational. Within a region high availability is achieved through routing traffic to other\navailability zones if one zone is down.\nHigh Availability across regions can be achieved by two ways.\nDynamic cross-region high availability:\nThere are three regions, us-south (located in Dallas, Texas, United States), jp-tok\n(located in Tokyo, Japan), and eu-de (located in Frankfurt, Germany) where Key Protect\nhas failover support into a separate region where data is replicated into standby\ninfrastructure (fail-over region) if you select the Cross-region plan. This allows your keys\nare available in another region if the primary region goes down. In the event primary\nregion goes down, your requests are routed to the fail-over region transparently,\ntherefore you can continue to call same endpoint without any disruption.\nManual cross-region high availability:\nIn case if you cannot use any of these three regions, you can still achieve high\navailability, however it is your responsibility to own the process to achieve high\navailability for the keys. The process involves you creating a Key Protect instance in two\ndifferent regions and import same root key in both regions. Because keys created using\nthe same key material are effectively identical, either key can be used to wrap or\nunwrap any data encryption keys (DEKs). Note that the Key Protect endpoint, instance\nid and key id are different in each region, so you need to change the endpoint, instance\nid and key id when you switch using the other region. Also, every time a root key is\nrotated, new key material is added to the key, which creates a new version of the key.\nTherefore, import the rotated key into Key Protect in both regions. This process works\nonly for Bring Your Own Key (root key).",
@@ -789,6 +851,7 @@
     {
       "Number": "8.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all data stores are encrypted in the IBM Cloud® (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "When you provision any data services in the IBM Cloud, such as Cloud Object Storage,\nDatabases such as PostGreSQL, MongoDB, database for ElasticSearch, ETCD,\nbackups created for any data store, and data volumes for compute etc., you want to\nencrypt the data-at-rest with your root key that you created in Key Protect key\nmanagement service. You can use Bring Your Own Key (CRK) or provider key to\nenable encryption of your data-at-rest in data store associated with any of the services\nin the IBM Cloud that is integrated with the Key Protect Service.",
@@ -803,6 +866,7 @@
     {
       "Number": "8.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure certificates imported into or generated through IBM Cloud® Secrets Manager are automatically renewed before expiration (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "You can use the IBM Cloud Secrets Manager service dashboard to set the renewable\nperiod for the certificates that you manage in the Secrets Manager service. Private\ncertificates generated through Secrets Manger are rotated by replacing existing\ncertificate value with new certificate version. Public certificates generated in Secrets\nManager are moved to Active, Rotation Pending status to indicate that the request to\nrenew the certificate is being processed. Secrets Manager does DNS validation to verify\nthat you own the domain listed in the certificate, if succeeded, Secrets Manager gets a\nnew certificate and status changes back to Active. if validation failed, the status of the\ncertificate changes to Active, Rotation failed.",
@@ -816,6 +880,7 @@
     {
       "Number": "8.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access settings to secrets follow least privilege rule and allow access for a limited time to applications and non- administrative users as needed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "You can enable different levels of access to IBM Cloud® Secrets Manager resources in\nyour IBM Cloud account by creating and modifying IBM Cloud IAM access policies. As\nan account owner, determine an access policy type for users, service IDs, and access\ngroups based on your internal access control requirements. For example, if you want to\ngrant user access to Secrets Manager at the most minimal scope available, you can\nassign access to a secret group in an instance.\nReview your IAM settings to confirm that permissive access to the Secrets Manager\nservice is not allowed. Grant access to secrets for non-administrative users and\napplications only for the duration necessary to complete their tasks and promptly revoke\naccess when it is no longer required.\nLimit access to specific Secrets Manager instances or secret groups and assign only\nthe minimum service role necessary for the required operations. Additionally, you can\nconfigure custom IAM roles to restrict access to a specific set of Secrets Manager\nactions tailored to a workload's needs.",
@@ -830,6 +895,7 @@
     {
       "Number": "8.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure notification service is enabled in the IBM Cloud Secrets Manager to notify life cycle events (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Secrets stored in the Secrets Manager go through life-cycle changes, as an\nadministrator of your Secrets Manager instance, you may want to notify your users,\napplications through available delivery channels such as email, SMS etc., or through\nevent-driven programming using webhooks.",
@@ -843,6 +909,7 @@
     {
       "Number": "8.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure secrets stored in the IBM Cloud® Secrets Manager are rotated periodically (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "As you use Secrets Manager to design your secrets management strategy, consider\nhow often you want to rotate your secrets based on the internal guidelines for your\norganization. Determine ahead of time which users or service IDs require access to\nrotate secrets, and how those secrets can be rotated to avoid interruptions to your\napplications.\nBy scheduling automatic rotation of secrets at regular intervals, you reduce the\nlikelihood of compromised credentials. When it's time to rotate the secret based on the\nrotation interval that you specify, Secrets Manager automatically creates a new version\nof your secret. You can safely delete old version of the secrets only after their newest\nversions are fully deployed to your applications. If any secrets are in use, you can use\nSecrets Manager LOCK feature to lock the secrets from getting deleted.",
@@ -857,6 +924,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Default Network Security Group of Every Workspace Restricts All Traffic (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is recommended that the default security group for every workspace restricts all\ninbound (ingress) traffic, to enforce a least-privilege security posture and reduce\nunintended exposure of PowerVS resources.",
@@ -868,6 +936,7 @@
     {
       "Number": "9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no workspace security groups allow ingress from 0.0.0.0/0 to port 3389 (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is recommended that workspace security groups do not allow unrestricted ingress\naccess from 0.0.0.0/0 to port 3389, which is the Remote Desktop Protocol (RDP) port\nused for remote server administration.",
@@ -879,6 +948,7 @@
     {
       "Number": "9.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no workspace network security groups allow ingress from 0.0.0.0/0 to port 22 (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is recommended that no workspace security groups allow unrestricted ingress access\nto SSH on port 22.",
@@ -891,6 +961,7 @@
     {
       "Number": "9.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no workspace network security groups allow inbound traffic from the Internet from 0.0.0.0/0 to any infrastructure ports (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is recommended that inbound traffic from the Internet to high-risk ports is restricted,\nfollowing the principle of least privilege access. The ports specified in this control are\nDNS (53), POP3 (110), SMTP (25). DHCP (67, 68), SNMP (161, 162).",
@@ -902,6 +973,7 @@
     {
       "Number": "9.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no workspace network security groups allow inbound traffic from the Internet from 0.0.0.0/0 to any administrative ports (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is recommended that inbound traffic from the Internet to administrative ports is\nrestricted, following the principle of least privilege access. These ports are RDP (3389),\nSSH (22), VNC (Listener: 5500, Server: 5900) and RPC (135, 111).",
@@ -914,6 +986,7 @@
     {
       "Number": "9.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no workspace network security groups allow inbound traffic from the Internet from 0.0.0.0/0 to any fileshare port (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is recommended that inbound traffic from the Internet to file sharing application ports\nis restricted, following the principle of least privilege access. These ports are NetBIOS\n(139), SMB (445), FTP (21).",
@@ -925,6 +998,7 @@
     {
       "Number": "9.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no workspace network security groups allow inbound traffic from the Internet allowing access from 0.0.0.0/0 to telnet port (23) or RSH port (514) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is recommended the inbound traffic from the Internet to telnet port (23) or remote shell\n(RSH, port 514) is restricted.",

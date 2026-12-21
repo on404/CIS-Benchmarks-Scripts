@@ -11,6 +11,7 @@ Working files for the CIS Microsoft Windows 11 Enterprise Benchmark v5.1.1.
 | `l1_windows_11_enterprise_v5.ps1` | PowerShell script with 287 recommendations |
 | `l2_windows_11_enterprise_v5.ps1` | PowerShell script with 115 recommendations |
 | `bl_windows_11_enterprise_v5.ps1` | PowerShell script with 45 recommendations |
+| `remediation.md` | Remediation steps for every recommendation, also those the scripts leave out |
 
 ## Recommendations by level
 
@@ -39,6 +40,8 @@ Test on a virtual machine or take a backup first. Some settings can block remote
 ```powershell
 .\l1_windows_11_enterprise_v5.ps1 -WhatIf   # preview
 .\l1_windows_11_enterprise_v5.ps1
+.\bl_windows_11_enterprise_v5.ps1 -Audit   # compare with the benchmark, write a CSV report, change nothing
+.\bl_windows_11_enterprise_v5.ps1 -Undo .\bl_windows_11_enterprise_v5-backup-DATE.json   # put back the old values
 ```
 
 Each script holds only its own level, so for Level 2 run the Level 1 script as well.

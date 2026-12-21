@@ -6,8 +6,8 @@ Working files for the CIS Apple macOS 14 (Sonoma) STIG Benchmark v1.0.0.
 
 | File | What it is |
 | --- | --- |
-| `CIS Apple macOS 14 (Sonoma) STIG V1.0.0 PDF.xlsx` | All 155 recommendations with their audit and remediation details |
-| `CIS Apple macOS 14 (Sonoma) STIG V1.0.0 PDF.json` | The same recommendations as JSON |
+| `CIS_Apple_macOS_14_Sonoma_STIG_Benchmark_v1.0.0.xlsx` | All 155 recommendations with their audit and remediation details |
+| `CIS_Apple_macOS_14_Sonoma_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

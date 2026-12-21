@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Mozilla Firefox 38 ESR Benchmark v1.0.0 (archived)",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create local-settings.js file (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The local-settings.js file is used by Firefox to reference and load the mozilla.cfg file\nwhich contains all the locked preferences.",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set permissions on local-settings.js (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Set permissions on local-settings.js so that it can only be modified or deleted by an\nAdministrator.",
@@ -27,6 +30,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create mozilla.cfg file (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The mozilla.cfg file is used by Firefox to configure all the locked preferences.",
@@ -38,6 +42,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set permissions on mozilla.cfg (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Set permissions on mozilla.cfg so that it can only be modified or deleted by an\nAdministrator.",
@@ -49,6 +54,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Protect Firefox Binaries (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that Firefox is installed and owned by an administrative account in order to protect\nthe binaries and to prevent users from circumventing security settings.",
@@ -60,6 +66,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Automatic Updates (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature configures Firefox to automatically download and install updates as they are\nmade available.",
@@ -71,6 +78,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Auto-Notification of Outdated Plugins (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature automatically detects when installed plugins are out of date and notifies the\nusers to update the plugins.",
@@ -82,6 +90,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Information Bar for Outdated Plugins (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature automatically shows an information bar when installed Plugins are out of date\nand notifies the users to update the plugins.",
@@ -93,6 +102,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Update Interval Time Checks (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This configuration sets the amount of time the system waits in between each check for\nupdates.",
@@ -105,6 +115,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Update Wait Time Prompt (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This setting determines the amount of time, in seconds, which the system will wait before\ndisplaying the Software Update dialogue box (after an unobtrusive alert has already been\nshown).",
@@ -117,6 +128,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Update-related UI Components are Displayed (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This setting dictates whether the Firefox Update service will notify the user when update\nrelated events occur, such as updates being available or downloaded. It is recommended\nthat updated-related notifications be displayed.",
@@ -128,6 +140,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Search Provider Update Behavior (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature dictates whether Firefox will update installed search providers. Search\nproviders allow the user to search directly from the \"Search bar\" which is adjacent to the\nURL bar.",
@@ -139,6 +152,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Validate Proxy Settings (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Firefox can be configured to use one or more proxy servers. When a proxy server is\nconfigured for a given protocol (HTTP, FTP, Gopher, etc), Firefox will send applicable\nrequests to that proxy server for fulfillment. It is recommended that the list of proxy\nservers configured in Firefox be reviewed to ensure it contains only trusted proxy servers.",
@@ -150,6 +164,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Do Not Send Cross SSL/TLS Referrer Header (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "This preference dictates whether Firefox will send the URL of the SSL/TLS-protected\nreferring site to the referred SSL/TLS protected site.",
@@ -162,6 +177,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable NTLM v1 (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature NT Lan Manager (NTLM) v1 protocol to be used for authentication to\nresources that request this authentication type.",
@@ -174,6 +190,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Warning For \"Phishy\" URLs (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is possible to disguise a website's true location by making use of username/password\nsyntax within the URL (known as \"phishy URLs\").  This setting will display a warning\nmessage whenever a user clicks a link to a phishy URL.",
@@ -186,6 +203,7 @@
     {
       "Number": "3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable IDN Show Punycode (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "This feature determines whether all Internationalized Domain Names (IDNs) displayed in\nthe browser are displayed as Punycode or as Unicode.",
@@ -197,6 +215,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set File URI Origin Policy (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature determines the restrictions placed on the scripts and links loaded into the\nbrowser from local HTML files.",
@@ -208,6 +227,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Cloud Sync (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Firefox allows users to sync preferences and settings, including saved credentials, to cloud-\nbased servers in order to retrieve them from other computers.  This setting determines\nwhether cloud sync in enabled.",
@@ -219,6 +239,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable WebRTC (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "These settings determine whether WebRTC (Web Real Time Communications) is\nallowed.  WebRTC is used for peer to peer communication such as file sharing or video\ncalls.",
@@ -230,6 +251,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set SSL Override Behavior (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "When Firefox encounters an invalid certificate and the user clicks \"Add Exception\", a dialog\nis displayed with a text box to fetch the certificate from the given URL. This preference\ncontrols whether Firefox will or will not automatically fill in the URL text box and auto-\nfetch the certificate on behalf of the user. Setting this preference to 0 forces the user to\nenter a URL and click the \"Get Certificate\" button before adding an exception for an invalid\ncert.",
@@ -241,6 +263,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Security TLS Version Maximum (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature sets the maximum required protocol version.",
@@ -252,6 +275,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Security TLS Version Minimum (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature sets the minimum protocol version that may be used when negotiating\nTLS/SSL sessions.",
@@ -263,6 +287,7 @@
     {
       "Number": "4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set OCSP Use Policy (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "This setting dictates whether Firefox will leverage Online Certificate Status Protocol (OCSP)\nto determine if a given certificate has been revoked.",
@@ -276,6 +301,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Block Mixed Active Content (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature disables the ability to view HTTP content such as JavaScript, CSS, objects, and\nxhr requests.",
@@ -287,6 +313,7 @@
     {
       "Number": "4.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set OCSP Response Policy (Scored)",
       "Profile Applicability": "•  Level 2",
       "Description": "This setting dictates whether Firefox will consider a given certificate to be invalid if Firefox\nis unable to obtain an Online Certificate Status Protocol (OCSP) response for it.",
@@ -300,6 +327,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disallow JavaScript's Ability to Change the Status Bar Text (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Status Bar shows the location of the content when a user hovers over a hyperlink, a\nuser visits a link, or when content is being downloaded on a web page.",
@@ -311,6 +339,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Scripting of Plugins by JavaScript (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Javascript can initiate and interact with the Plug-ins installed in Firefox.",
@@ -322,6 +351,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disallow JavaScript's Ability to Hide the Address Bar (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Address Bar shows the current URL, which can be used to identify the website.",
@@ -333,6 +363,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disallow JavaScript's Ability to Hide the Status Bar (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Status Bar shows the location of the content when a user visits a link or when content\nis being downloaded on a web page.",
@@ -344,6 +375,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Closing of Windows via Scripts (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Firefox can be configured to prevent scripts from closing browser windows.",
@@ -355,6 +387,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Block Pop-up Windows (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Pop-up Blocker is used to block Pop-ups which a website might open with or without\nany user interaction. These Pop-Ups can be used to open un-trusted malicious content.",
@@ -366,6 +399,7 @@
     {
       "Number": "5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Displaying JavaScript in History URLs (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This will ensure that JavaScript URLs are not displayed in the history bar.",
@@ -377,6 +411,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disallow Credential Storage (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Firefox allows credentials to be stored for certain websites.",
@@ -388,6 +423,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do Not Accept Third Party Cookies (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "A third-party cookie is a cookie sent by a domain that differs from the domain in the\nbrowser's address bar.",
@@ -401,6 +437,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Tracking Protection (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "These settings instruct the browser to communicate the preference not to be tracked to\nwebsites to which it connects, and additionally attempt to block tracking.",
@@ -412,6 +449,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Delay for Enabling Security Sensitive Dialog Boxes (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature sets the amount of time in milliseconds that elapse before the buttons on\nsecurity-sensitive dialog boxes are enabled.",
@@ -424,6 +462,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Geolocation Serivces (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This settings determines whether Firefox will provide geographic location information to\nwebsites.",
@@ -435,6 +474,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure Application Plug-ins (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Some active content such as audio and video can be automatically loaded by Firefox on\nwebsites. It is recommended to secure application plug-ins.",
@@ -446,6 +486,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disabling Auto-Install of Add-ons (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This configuration will show how to ensure that no website is allowed to automatically\ninstall Add-Ons. Also, it will list how to ensure that proper notifications are shown when\ninstalling Add-Ons.",
@@ -457,6 +498,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Extension Block List (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature enables Mozilla to retrieve a list of blocked applications from the server.",
@@ -468,6 +510,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Extension Block List Interval (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature determines how often Mozilla will attempt to retrieve a list of blocked\napplications from the server.",
@@ -479,6 +522,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Warning for External Protocol Handler (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature indicates whether the user is warned before opening an external application\nfor pre-configured protocols were its behavior is undefined.",
@@ -490,6 +534,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Popups Initiated by Plugins (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature controls popups that are initiated by plugins.",
@@ -501,6 +546,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Extension Auto Update (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature configures Firefox to automatically download and install updates as they are\nmade available.",
@@ -512,6 +558,7 @@
     {
       "Number": "7.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Extension Update (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature configures Firefox to prompt when updates are made available.",
@@ -523,6 +570,7 @@
     {
       "Number": "7.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Extension Update Interval Time Checks (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature sets the amount of time the system waits between checking for updates.",
@@ -534,6 +582,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Virus Scanning for Downloads (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature configures the browser to scan downloads for viruses.",
@@ -545,6 +594,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable JAR from Opening Unsafe File Types (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature gives the user the ability to override the restriction on only loading files with\napplication/java-archive or application/x-jar content types.",
@@ -556,6 +606,7 @@
     {
       "Number": "8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Block Reported Web Forgeries (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature alerts the user if they are visiting a known phishing website.",
@@ -567,6 +618,7 @@
     {
       "Number": "8.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Block Reported Attack Sites (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature alerts the user if they are visiting a known malicious website.",

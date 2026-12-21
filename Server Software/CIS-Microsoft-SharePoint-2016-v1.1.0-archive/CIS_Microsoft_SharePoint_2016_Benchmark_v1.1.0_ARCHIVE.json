@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft SharePoint 2016 Benchmark v1.1.0 (archived)",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to SharePointEmailws.asmx is limited to only the server farm account (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict access to the Microsoft SharePoint Directory Management Service by securing the\nfile associated with this service, which is SharePointEmailws.asmx. Only the SharePoint\nserver farm account requires access.",
@@ -15,6 +17,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the SharePoint Central Administration Site is TLS- enabled (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Transport Layer Security (TLS) provides protection when communicating over the\ninternet. Traffic is encrypted for portions of information transportation. Ensure that the\nCentral Administration site is configured to be used with TLS.",
@@ -26,6 +29,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure specific whitelisted IP addresses, IP address ranges, and/or domains are set (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Access to the SharePoint web application should be restricted to a certain group of users.\nTypically, this is done through restricting IP addresses to selectively allow known and\napproved user populations.",
@@ -37,6 +41,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the underlying Internet Information Services (IIS) Authentication module is set to use Kerberos as its Authentication Provider (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Kerberos protocol is a more secure protocol than NTLM and is based on ticketing. In\nthis scheme, a user provides a valid user name and password to an authentication server.\nThen, the authentication server grants the user a ticket. The ticket can be used on the\nnetwork to request network resources.",
@@ -50,6 +55,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block File Types' is configured to match the enterprise blacklist (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "A common tactic of malware is to identify the type of malicious code protection software\nrunning on the system and deactivate it. Malicious code includes viruses, worms, Trojan\nhorses, and Spyware.",
@@ -61,6 +67,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SharePoint farm service account (database access account) is configured with the minimum privileges for the local server. (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SharePoint farm service account (database access account) must be configured with\nthe minimum privileges for the local server.",
@@ -72,6 +79,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SharePoint setup account is configured with the minimum privileges in Active Directory. (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SharePoint setup account must be configured with the minimum privileges in Active\nDirectory.",
@@ -83,6 +91,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SharePoint provides the ability to prohibit the transfer of unsanctioned information in accordance with security policy. (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "SharePoint must provide the ability to prohibit the transfer of unsanctioned information in\naccordance with security policy.",
@@ -93,6 +102,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SharePoint setup account is configured with the minimum privileges on the SQL server. (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SharePoint setup account must be configured with the minimum privileges on the SQL\nserver.",
@@ -104,6 +114,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SharePoint farm service account (database access account) is configured with the minimum privileges on the SQL server. (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SharePoint farm service account (database access account) must be configured with\nthe minimum privileges on the SQL server",
@@ -115,6 +126,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a separate organizational unit (OU) in Active Directory exists for SharePoint 2016 objects. (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "SharePoint 2016 includes an internal service, the Microsoft SharePoint Directory\nManagement Service, for creating e-mail distribution groups. When you configure e-mail\nintegration, you have the option to enable the Directory Management Service feature,\nwhich lets users create distribution lists. When users create a SharePoint group and they\nselect the option to create a distribution list, the Microsoft SharePoint Directory\nManagement Service creates the corresponding Active Directory distribution list in the\nActive Directory environment.",
@@ -126,6 +138,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SharePoint Central Administration site is not accessible from Extranet or Internet connections (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SharePoint central administration site should be configured so that its ports and\ninterfaces are not accessible to untrusted external or internet connections.",
@@ -137,6 +150,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Dbcreator and Securityadmin roles are only used as needed (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "In certain situations, database administrators (DBAs) may want to operate independently\nfrom SharePoint 2016 administrators and create and manage all the databases. This is\ntypical in IT environments where security requirements and company policies require a\nseparation of administrator roles. The farm administrator provides SharePoint 2016\ndatabase requirements to the DBA, who then creates the necessary databases and sets up\nthe logins that are required for the farm.",
@@ -148,6 +162,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the SharePoint Online Web Part Gallery component is configured with limited access (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "For each SharePoint web application, the platform should be configured to prevent users\nfrom accessing the Online Web Part Gallery.",
@@ -159,6 +174,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a secondary SharePoint site collection administrator has been defined on each site collection. (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "A secondary SharePoint site collection administrator must be defined when creating a new\nsite collection.",
@@ -170,6 +186,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SharePoint implements an information system isolation boundary that minimizes the number of non-security functions included within the boundary containing security functions. (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Review the SharePoint server configuration to ensure an information system isolation\nboundary that minimizes the number of non-security functions included within the\nboundary containing security functions are implemented.",
@@ -180,6 +197,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SharePoint implements security functions as a layered structure minimizing interactions between layers of the design and avoiding any dependence by lower layers on the functionality or correctness of higher layers. (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "SharePoint must implement security functions as a layered structure minimizing\ninteractions between layers of the design and avoiding any dependence by lower layers on\nthe functionality or correctness of higher layers.",
@@ -190,6 +208,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SharePoint identifies data type, specification, and usage when transferring information between different security domains so policy restrictions may be applied. (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "SharePoint must identify data type, specification, and usage when transferring information\nbetween different security domains so policy restrictions may be applied.",
@@ -200,6 +219,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SharePoint specific malware (i.e. anti-virus) protection software is integrated and configured (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "SharePoint-specific malware (i.e. anti-virus) protection software must be integrated and\nconfigured.",
@@ -210,6 +230,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SharePoint is configured with \"Strict\" browser file handling settings (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "SharePoint must prevent the execution of prohibited mobile code.",
@@ -220,6 +241,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SharePoint is set to reject or delay network traffic generated above configurable traffic volume thresholds. (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "SharePoint must reject or delay, as defined by the organization, network traffic generated\nabove configurable traffic volume thresholds.",
@@ -230,6 +252,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that On-Premise SharePoint servers is configured without OneDrive redirection linkages. (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable OneDrive Redirection for On-Premise SharePoint servers",
@@ -240,6 +263,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SharePoint application servers are protected by a reverse proxy (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "A reverse proxy is server component that sits between the internet and the web servers. It\naccepts HTTPS requests, provides various services, and forwards the requests to one or\nmany servers.",
@@ -252,6 +276,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SharePoint database servers are segregated from application server and placed in a secure zone. (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Segregating the SharePoint database server from the application server provides a layered\ndefense architecture.",
@@ -264,6 +289,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the SharePoint Central Administration interface is not hosted in the DMZ. (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SharePoint Central Administration site should not be installed onto the network DMZ,\nwhich is exposed to external internet connections.",
@@ -274,6 +300,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SharePoint displays an approved system use notification message or banner before granting access to the system. (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "SharePoint web applications must display an approved system use notification message or\nbanner before granting access.",
@@ -284,6 +311,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure claims-based authentication is used for all web applications and zones of a SharePoint 2016 farm (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Claims-based authentication enables systems and applications to authenticate a user\nwithout requiring the user to disclose more personal information than necessary.\nSharePoint continues to offer support for both claims and classic authentication modes.\nClaims-based identity is an identity model in SharePoint that includes features such as\nauthentication across users of Windows-based systems and systems that are not Windows-\nbased, multiple authentication types, stronger real-time authentication, a wider set of\nprincipal types, and delegation of user identity between applications.\nWhen a user signs in to SharePoint, the user's token is validated and then used to sign in to\nSharePoint. The user's token is a security token issued by a claims provider. When you\nbuild claims-aware applications, the user presents an identity to the application as a set of\nclaims. One claim could be the user's name, another might be an email address. The\nexternal identity system is configured to give your application all the information that it\nneeds about the user with each request, along with cryptographic assurance that the\nidentity data received by the application comes from a trusted source.",
@@ -296,6 +324,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Windows Authentication uses Kerberos and not the NT Lan Manager (NTLM) authentication protocol (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "If Windows Authentication mechanisms are used on SharePoint, the system should be\nconfigured to use the Kerberos authentication protocol rather than the NT Lan Manager\n(NTLM) equivalent.",
@@ -306,6 +335,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Anonymous authentication is denied (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "SharePoint web applications should be configured to disallow anonymous authentication,\nwhich would allow users to authenticate and use the applications without confirming their\nidentity.",
@@ -316,6 +346,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that auditable events and diagnostic tracking settings within the SharePoint system is consistent with the organization's security plans (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "SharePoint must allow designated organizational personnel to select which auditable\nevents are to be audited by specific components of the system.",
@@ -326,6 +357,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that remote sessions for accessing security functions and security-relevant information are audited (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Remote access to SharePoint security functions (e.g., user management, audit log\nmanagement, etc.) and security relevant information requires the activity be audited by the\norganization.",
@@ -336,6 +368,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the SQL Server component to SharePoint is set to listen on non-default ports, with the defaults (UDP 1434 and TCP 1433) disabled (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The default instance of SQL Server listens for client requests on TCP 1433. By default, client\ncomputers that connect to SQL Server first connect by using TCP 1433. If this\ncommunication is unsuccessful, the client computers query the SQL Server Resolution\nService that is listening on UDP 1434 to determine the port on which the database instance\nis listening.",
@@ -348,6 +381,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SharePoint is configured with HTTPS connections (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "By default, communication between Web servers and service applications within a farm\ntakes place by using HTTP with a binding to TCP 32843. Configurations should be changed\nto enable SSL/TLS based HTTPS connections with a binding to TCP port 32844 instead.",
@@ -359,6 +393,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SharePoint user sessions are terminated upon user logoff and when the idle time limit is exceeded (Not Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SharePoint platform should be configured with a user session idle time limit of 15\nminutes.",
@@ -369,6 +404,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the MaxZoneParts setting for Web Part limits is set to 100. (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Limit the number of web parts in SharePoint to 100.",
@@ -382,6 +418,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the SafeControls list is set to the minimum set of controls needed for your sites (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Safe Controls list contains the names of controls and Web Parts, specific to your\nSharePoint site, that server administrators can designate as safe for use on any .aspx page\nwithin a site. This list is part of the Web.config file in your Web application root.",
@@ -394,6 +431,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure compilation or scripting of database pages via the PageParserPaths elements is not allowed (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Allowing compilation or scripting of database pages via the \"PageParserPaths\" elements\ncan lead to disclosure of compilation error messages containing server info and source\ncode exposed to the user.",
@@ -407,6 +445,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SharePoint CallStack and AllowPageLevelTrace \"SafeMode\" parameters are set to false (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "The CallStack and PageLevelTrace parameters are used when debugging a problem and\ndisplays detailed additional information.",

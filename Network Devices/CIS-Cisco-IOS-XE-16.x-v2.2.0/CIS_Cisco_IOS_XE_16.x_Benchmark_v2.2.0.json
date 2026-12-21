@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Cisco IOS XE 16.x Benchmark v2.2.0",
   "document_version": "2.2.0",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable 'aaa new-model' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This command enables the AAA access control system.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable 'aaa authentication login' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Sets authentication, authorization and accounting (AAA) authentication at login.",
@@ -32,6 +35,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable 'aaa authentication enable default' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Authenticates users who access privileged EXEC mode when they use the enable\ncommand.",
@@ -45,6 +49,7 @@
     {
       "Number": "1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'login authentication for 'line vty' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Authenticates users who access the router or switch remotely through the VTY port.",
@@ -58,6 +63,7 @@
     {
       "Number": "1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'login authentication for 'ip http' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "If account management functions are not automatically enforced, an attacker could gain\nprivileged access to a vital element of the network security architecture",
@@ -71,6 +77,7 @@
     {
       "Number": "1.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'aaa accounting' to log all privileged use commands using 'commands 15' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Runs accounting for all commands at the specified privilege level.",
@@ -84,6 +91,7 @@
     {
       "Number": "1.1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'aaa accounting connection' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Provides information about all outbound connections made from the network access\nserver.",
@@ -97,6 +105,7 @@
     {
       "Number": "1.1.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'aaa accounting exec' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Runs accounting for the EXEC shell session.",
@@ -110,6 +119,7 @@
     {
       "Number": "1.1.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'aaa accounting network' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Runs accounting for all network-related service requests.",
@@ -123,6 +133,7 @@
     {
       "Number": "1.1.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'aaa accounting system' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Performs accounting for all system-level events not associated with users, such as\nreloads.",
@@ -137,6 +148,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'privilege 1' for local users (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Sets the privilege level for the user.",
@@ -149,6 +161,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'transport input ssh' for 'line vty' connections (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Selects the Secure Shell (SSH) protocol.",
@@ -161,6 +174,7 @@
     {
       "Number": "1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'no exec' for 'line aux 0' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The 'no exec' command restricts a line to outgoing connections only.",
@@ -173,6 +187,7 @@
     {
       "Number": "1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create 'access-list' for use with 'line vty' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Access lists control the transmission of packets on an interface, control Virtual Terminal\nLine (VTY) access, and restrict the contents of routing updates. The Cisco IOS software\nstops checking the extended access list after a match occurs.",
@@ -185,6 +200,7 @@
     {
       "Number": "1.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'access-class' for 'line vty' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The 'access-class' setting restricts incoming and outgoing connections between a\nparticular vty (into a Cisco device) and the networking devices associated with\naddresses in an access list.",
@@ -197,6 +213,7 @@
     {
       "Number": "1.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'exec-timeout' to less than or equal to 10 minutes for 'line aux 0' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "If no input is detected during the interval, the EXEC facility resumes the current\nconnection. If no connections exist, the EXEC facility returns the terminal to the idle\nstate and disconnects the incoming session.",
@@ -209,6 +226,7 @@
     {
       "Number": "1.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'exec-timeout' to less than or equal to 10 minutes 'line console 0' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "If no input is detected during the interval, the EXEC facility resumes the current\nconnection. If no connections exist, the EXEC facility returns the terminal to the idle\nstate and disconnects the incoming session.",
@@ -221,6 +239,7 @@
     {
       "Number": "1.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'exec-timeout' to less than or equal to 10 minutes 'line vty' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "If no input is detected during the interval, the EXEC facility resumes the current\nconnection. If no connections exist, the EXEC facility returns the terminal to the idle\nstate and disconnects the incoming session.",
@@ -233,6 +252,7 @@
     {
       "Number": "1.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'transport input none' for 'line aux 0' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "When you want to allow only an outgoing connection on a line, use the no exec\ncommand.",
@@ -245,6 +265,7 @@
     {
       "Number": "1.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'http Secure-server' limit (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Device management includes the ability to control the number of administrators and\nmanagement sessions that manage a device. Limiting the number of allowed\nadministrators and sessions per administrator based on account type, role, or access\ntype is helpful in limiting risks related to denial-of-service (DoS) attacks.",
@@ -256,6 +277,7 @@
     {
       "Number": "1.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'exec-timeout' to less than or equal to 10 min on 'ip http' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "If no input is detected during the interval, the EXEC facility resumes the current\nconnection. If no connections exist, the EXEC facility returns the terminal to the idle\nstate and disconnects the incoming session.",
@@ -268,6 +290,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'banner-text' for 'banner exec' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This command specifies a message to be displayed when an EXEC process is created\n(a line is activated, or an incoming connection is made to a vty). Follow this command\nwith one or more blank spaces and a delimiting character of your choice. Then enter\none or more lines of text, terminating the message with the second occurrence of the\ndelimiting character.\nWhen a user connects to a router, the message-of-the-day (MOTD) banner appears\nfirst, followed by the login banner and prompts. After the user logs in to the router, the\nEXEC banner or incoming banner will be displayed, depending on the type of\nconnection. For a reverse Telnet login, the incoming banner will be displayed. For all\nother connections, the router will display the EXEC banner.",
@@ -282,6 +305,7 @@
     {
       "Number": "1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'banner-text' for 'banner login' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Follow the banner login command with one or more blank spaces and a delimiting\ncharacter of your choice. Then enter one or more lines of text, terminating the message\nwith the second occurrence of the delimiting character.\nWhen a user connects to the router, the message-of-the-day (MOTD) banner (if\nconfigured) appears first, followed by the login banner and prompts. After the user\nsuccessfully logs in to the router, the EXEC banner or incoming banner will be\ndisplayed, depending on the type of connection. For a reverse Telnet login, the\nincoming banner will be displayed. For all other connections, the router will display the\nEXEC banner.",
@@ -295,6 +319,7 @@
     {
       "Number": "1.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'banner-text' for 'banner motd' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This MOTD banner is displayed to all terminals connected and is useful for sending\nmessages that affect all users (such as impending system shutdowns). Use the no\nexec-banner or no motd-banner command to disable the MOTD banner on a line. The\nno exec-banner command also disables the EXEC banner on the line.\nWhen a user connects to the router, the MOTD banner appears before the login prompt.\nAfter the user logs in to the router, the EXEC banner or incoming banner will be\ndisplayed, depending on the type of connection. For a reverse Telnet login, the\nincoming banner will be displayed. For all other connections, the router will display the\nEXEC banner.",
@@ -308,6 +333,7 @@
     {
       "Number": "1.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'banner-text' for 'webauth banner' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This banner is displayed to all terminals connected and is useful for sending messages\nthat affect all users (such as impending system shutdowns). Use the no exec-banner or\nno motd-banner command to disable the banner on a line. The no exec-banner\ncommand also disables the EXEC banner on the line.\nWhen a user connects to the router, the MOTD banner appears before the login prompt.\nAfter the user logs in to the router, the EXEC banner or incoming banner will be\ndisplayed, depending on the type of connection. For a reverse Telnet login, the\nincoming banner will be displayed. For all other connections, the router will display the\nEXEC banner.",
@@ -321,6 +347,7 @@
     {
       "Number": "1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'password' for 'enable secret' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable secret password type 5 and enable secret password type 5 must be migrated to\nthe stronger password type 8 or 9. IF a device is upgraded from IOS XE 16.9 or later\nthe type 5 is auto converted to type 9.\nUse the enable secret command to provide an additional layer of security over the\nenable password. The enable secret command provides better security by storing the\nenable secret password using a nonreversible cryptographic function. The added layer\nof security encryption provides is useful in environments where the password crosses\nthe network or is stored on a TFTP server.",
@@ -335,6 +362,7 @@
     {
       "Number": "1.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable 'service password-encryption' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "When password encryption is enabled, the encrypted form of the passwords is\ndisplayed when a more system:running-config command is entered.",
@@ -349,6 +377,7 @@
     {
       "Number": "1.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'username secret' for all local users (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Username secret password type 5 and enable secret password type 5 must be migrated\nto the stronger password type 8 or 9. IF a device is upgraded from IOS XE 16.9 or later\nthe type 5 is auto converted to type 9.\nThe username secret command provides an additional layer of security over the\nusername password.",
@@ -362,6 +391,7 @@
     {
       "Number": "1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'no snmp-server' to disable SNMP when unused (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "If not in use, disable simple network management protocol (SNMP), read and write\naccess.",
@@ -374,6 +404,7 @@
     {
       "Number": "1.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Unset 'private' for 'snmp-server community' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "An SNMP community string permits read-only access to all objects.",
@@ -386,6 +417,7 @@
     {
       "Number": "1.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Unset 'public' for 'snmp-server community' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "An SNMP community string permits read-only access to all objects.",
@@ -398,6 +430,7 @@
     {
       "Number": "1.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do not set 'RW' for any 'snmp-server community' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specifies read-write access. Authorized management stations can both retrieve and\nmodify MIB objects.",
@@ -410,6 +443,7 @@
     {
       "Number": "1.5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the ACL for each 'snmp-server community' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This feature specifies a list of IP addresses that are allowed to use the community string\nto gain access to the SNMP agent.",
@@ -423,6 +457,7 @@
     {
       "Number": "1.5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create an 'access-list' for use with SNMP (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "You can use access lists to control the transmission of packets on an interface, control\nSimple Network Management Protocol (SNMP) access, and restrict the contents of\nrouting updates. The Cisco IOS software stops checking the extended access list after a\nmatch occurs.",
@@ -435,6 +470,7 @@
     {
       "Number": "1.5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'snmp-server host' when using SNMP (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "SNMP notifications can be sent as traps to authorized management systems.",
@@ -448,6 +484,7 @@
     {
       "Number": "1.5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'snmp-server enable traps snmp' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "SNMP notifications can be sent as traps to authorized management systems.",
@@ -461,6 +498,7 @@
     {
       "Number": "1.5.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'priv' for each 'snmp-server group' using SNMPv3 (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specifies authentication of a packet with encryption when using SNMPv3",
@@ -474,6 +512,7 @@
     {
       "Number": "1.5.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Require 'aes 128' as minimum for 'snmp-server user' when using SNMPv3 (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specify the use of a minimum of 128-bit AES algorithm for encryption when using\nSNMPv3.",
@@ -487,6 +526,7 @@
     {
       "Number": "2.1.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'hostname' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The hostname is used in prompts and default configuration filenames.",
@@ -500,6 +540,7 @@
     {
       "Number": "2.1.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'ip domain-name' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Define a default domain name that the Cisco IOS software uses to complete unqualified\nhostnames",
@@ -513,6 +554,7 @@
     {
       "Number": "2.1.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'modulus' to greater than or equal to 2048 for 'crypto key generate rsa' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use this command to generate RSA key pairs for your Cisco device.\nRSA keys are generated in pairs--one public RSA key and one private RSA key.",
@@ -526,6 +568,7 @@
     {
       "Number": "2.1.1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'seconds' for 'ip ssh timeout' for 60 seconds or less (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The time interval that the router waits for the SSH client to respond before\ndisconnecting an uncompleted login attempt.",
@@ -540,6 +583,7 @@
     {
       "Number": "2.1.1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set maximum value for 'ip ssh authentication-retries' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The number of retries before the SSH login session disconnects.",
@@ -553,6 +597,7 @@
     {
       "Number": "2.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set version 2 for 'ip ssh version' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specify the version of Secure Shell (SSH) to be run on a router",
@@ -566,6 +611,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'no cdp run' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable Cisco Discovery Protocol (CDP) service at device level.",
@@ -579,6 +625,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'no ip bootp server' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable the Bootstrap Protocol (BOOTP) service on your routing device.",
@@ -592,6 +639,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'no service dhcp' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable the Dynamic Host Configuration Protocol (DHCP) server and relay agent\nfeatures on your router.",
@@ -605,6 +653,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'service tcp-keepalives-in' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Generate keepalive packets on idle incoming network connections.",
@@ -618,6 +667,7 @@
     {
       "Number": "2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'service tcp-keepalives-out' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Generate keepalive packets on idle outgoing network connections.",
@@ -631,6 +681,7 @@
     {
       "Number": "2.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'no service pad' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable X.25 Packet Assembler/Disassembler (PAD) service.",
@@ -644,6 +695,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'logging enable' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable logging of system messages.",
@@ -657,6 +709,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'buffer size' for 'logging buffered' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable system message logging to a local buffer.",
@@ -670,6 +723,7 @@
     {
       "Number": "2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'logging console critical' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify logging to device console is enabled and limited to a rational severity level to\navoid impacting system performance and management.",
@@ -683,6 +737,7 @@
     {
       "Number": "2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set IP address for 'logging host' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Log system messages and debug output to a remote host.",
@@ -696,6 +751,7 @@
     {
       "Number": "2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'logging trap informational' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Limit messages logged to the syslog servers based on severity level informational.",
@@ -709,6 +765,7 @@
     {
       "Number": "2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'service timestamps debug datetime' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure the system to apply a time stamp to debugging messages or system logging\nmessages",
@@ -722,6 +779,7 @@
     {
       "Number": "2.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'logging source interface' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Specify the source IPv4 or IPv6 address of system logging packets",
@@ -735,6 +793,7 @@
     {
       "Number": "2.2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'login success/failure logging' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Without generating audit records that are specific to the security and mission needs of\nthe organization, it would be difficult to establish, correlate, and investigate the events\nrelating to an incident or identify those responsible for one.",
@@ -746,6 +805,7 @@
     {
       "Number": "2.3.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'ntp authenticate' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable NTP authentication.",
@@ -759,6 +819,7 @@
     {
       "Number": "2.3.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'ntp authentication-key' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Define an authentication key for Network Time Protocol (NTP).",
@@ -772,6 +833,7 @@
     {
       "Number": "2.3.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set the 'ntp trusted-key' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure you authenticate the identity of a system to which Network Time Protocol (NTP)\nwill synchronize",
@@ -785,6 +847,7 @@
     {
       "Number": "2.3.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'key' for each 'ntp server' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specifies the authentication key for NTP.",
@@ -797,6 +860,7 @@
     {
       "Number": "2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'ip address' for 'ntp server' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use this command if you want to allow the system to synchronize the system software\nclock with the specified NTP server.",
@@ -810,6 +874,7 @@
     {
       "Number": "2.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Create a single 'interface loopback' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configure a single loopback interface.",
@@ -823,6 +888,7 @@
     {
       "Number": "2.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set AAA 'source-interface' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Force AAA to use the IP address of a specified interface for all outgoing AAA packets",
@@ -835,6 +901,7 @@
     {
       "Number": "2.4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'ntp source' to Loopback Interface (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Use a particular source address in Network Time Protocol (NTP) packets.",
@@ -848,6 +915,7 @@
     {
       "Number": "2.4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'ip tftp source-interface' to the Loopback Interface (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specify the IP address of an interface as the source address for TFTP connections.",
@@ -861,6 +929,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'no ip source-route' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable the handling of IP datagrams with source routing header options.",
@@ -874,6 +943,7 @@
     {
       "Number": "3.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'no ip proxy-arp' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Disable proxy ARP on all interfaces.",
@@ -887,6 +957,7 @@
     {
       "Number": "3.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'no interface tunnel' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify no tunnel interfaces are defined.",
@@ -900,6 +971,7 @@
     {
       "Number": "3.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'ip verify unicast source reachable-via' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Examines incoming packets to determine whether the source address is in the\nForwarding Information Base (FIB) and permits the packet only if the source is\nreachable through the interface on which the packet was received (sometimes referred\nto as strict mode).",
@@ -913,6 +985,7 @@
     {
       "Number": "3.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'ip access-list extended' to Forbid Private Source Addresses from External Networks (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "This command places the router in access-list configuration mode, where you must\ndefine the denied or permitted access conditions by using the deny and permit\ncommands.",
@@ -926,6 +999,7 @@
     {
       "Number": "3.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set inbound 'ip access-group' on the External Interface (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "This command places the router in access-list configuration mode, where you must\ndefine the denied or permitted access conditions by using the deny and permit\ncommands.",
@@ -939,6 +1013,7 @@
     {
       "Number": "3.3.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'key chain' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Define an authentication key chain to enable authentication for routing protocols. A key\nchain must have at least one key and can have up to 2,147,483,647 keys.\nNOTE: Only DRP Agent, EIGRP, and RIPv2 use key chains.",
@@ -952,6 +1027,7 @@
     {
       "Number": "3.3.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'key' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configure an authentication key on a key chain.",
@@ -964,6 +1040,7 @@
     {
       "Number": "3.3.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'key-string' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configure the authentication string for a key.",
@@ -977,6 +1054,7 @@
     {
       "Number": "3.3.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'address-family ipv4 autonomous-system' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configure the EIGRP address family.",
@@ -990,6 +1068,7 @@
     {
       "Number": "3.3.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'af-interface default' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Defines user defaults to apply to EIGRP interfaces that belong to an address-family.",
@@ -1003,6 +1082,7 @@
     {
       "Number": "3.3.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'authentication key-chain' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configure the EIGRP address family key chain.",
@@ -1016,6 +1096,7 @@
     {
       "Number": "3.3.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'authentication mode md5' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure authentication to prevent unapproved sources from introducing unauthorized\nor false service messages.",
@@ -1029,6 +1110,7 @@
     {
       "Number": "3.3.1.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'ip authentication key-chain eigrp' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Specify the type of authentication used in Enhanced Interior Gateway Routing Protocol\n(EIGRP) packets per interface.",
@@ -1042,6 +1124,7 @@
     {
       "Number": "3.3.1.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'ip authentication mode eigrp' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configure authentication to prevent unapproved sources from introducing unauthorized\nor false routing messages.",
@@ -1055,6 +1138,7 @@
     {
       "Number": "3.3.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'authentication message-digest' for OSPF area (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable MD5 authentication for OSPF.",
@@ -1069,6 +1153,7 @@
     {
       "Number": "3.3.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'ip ospf message-digest-key md5' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable Open Shortest Path First (OSPF) Message Digest 5 (MD5) authentication.",
@@ -1082,6 +1167,7 @@
     {
       "Number": "3.3.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Set 'neighbor password' (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable message digest5 (MD5) authentication on a TCP connection between two BGP\npeers",

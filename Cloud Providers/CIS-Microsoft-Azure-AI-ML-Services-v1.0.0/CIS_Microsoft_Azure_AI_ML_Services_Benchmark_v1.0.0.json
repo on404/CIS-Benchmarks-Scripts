@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Azure AI ML Services Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "2.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Content Understanding Uses a Managed Identity to Access Connected Storage (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that Azure Content Understanding authenticates to its connected Azure Blob\nStorage - which holds labeled training samples for custom analyzers - using the\naccount's managed identity with an Azure RBAC role assignment, not a shared access\nsignature (SAS) token or storage account key.\nPrerequisites: The account must have a managed identity enabled and hold Storage\nBlob Data Contributor on the connected storage before switching, or the service\nloses read/write access to it.",
@@ -19,6 +21,7 @@
     {
       "Number": "2.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Content Filtering (Guardrails) is Enabled in Blocking Mode on Model Deployments Used by Content Understanding (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Foundry model deployments bound to production Content Understanding analyzers\napply Guardrails content filtering in one of two modes: Block or Annotate only. This\nsetting, together with Prompt Shields indirect-attack detection, determines whether\ninstructions hidden in submitted documents can steer the generative field-extraction\noutput.",
@@ -33,6 +36,7 @@
     {
       "Number": "2.1.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Content Understanding Model Deployments Use a Data-Zone or Geography Deployment Type where Data Residency is Required (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Where data residency is required, Foundry model deployments bound to Content\nUnderstanding analyzers must use a DataZone or regional deployment type, not\nGlobal. The deployment type selects between them and determines where the\ngenerative stage processes document content.",
@@ -46,6 +50,7 @@
     {
       "Number": "2.1.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'processingLocation' is Constrained for Content Understanding Prebuilt-Read and Layout Requests where Residency is Required (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Where data residency is required, Content Understanding prebuilt-read and\nprebuilt-layout requests must set processingLocation to geography or\ndataZone in the required location, not leave it unset (which defaults to global).",
@@ -59,6 +64,7 @@
     {
       "Number": "2.1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Content Understanding Production Analyzers Target the Generally Available API Version (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that production Azure Content Understanding analyzers target the generally\navailable API version (2025-11-01), restricting the 2026-06-01-preview API to\nevaluation, so that production workloads run on a stable, supported version.",
@@ -72,6 +78,7 @@
     {
       "Number": "2.1.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Face Data is Deleted After Processing When the Gated Face Capability is Used (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that when Azure Content Understanding's gated Face capability is used, the\nresulting face groupings and biometric data are explicitly deleted after processing rather\nthan left to the default 48-hour retention, so that biometric identifiers are not retained\nlonger than necessary.",
@@ -85,6 +92,7 @@
     {
       "Number": "2.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Translator Uses a Managed Identity to Access Connected Storage (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Translator's connected Azure Blob Storage - the source and target containers\nDocument Translation uses - can be authorized with the Translator account's managed\nidentity and an Azure RBAC role assignment, or with a shared access signature (SAS)\ntoken or storage account key. Ensure the managed identity method is used.\nPrerequisites: Enable the account's system-assigned managed identity and grant it\nStorage Blob Data Contributor on the connected storage account before\nreconfiguring the Document Translation jobs.",
@@ -99,6 +107,7 @@
     {
       "Number": "2.1.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a Regional Resource and Geographic Endpoints are Used for Azure Translator where Data Residency is Required (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Where data residency is required, the Azure Translator resource's Region must be set\nto an approved regional location rather than Global, and clients must call the matching\nregion-specific (geographic) endpoint so translation traffic stays within that geography.",
@@ -113,6 +122,7 @@
     {
       "Number": "2.1.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Custom Translator Workspaces Restrict Access to Models and Training Data (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Custom Translator workspaces hold a customer's proprietary parallel training\ndocuments and trained domain models. Ensure workspace sharing in the Custom\nTranslator portal is limited to authorized users at the appropriate role (Owner, Editor,\nor Reader), and that Restrict access to workspace models is enabled.",
@@ -126,6 +136,7 @@
     {
       "Number": "2.1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Unneeded Custom Translator Training Data and Models are Deleted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Custom Translator retains uploaded training documents, trained models, and project\nmetadata until explicitly deleted. Delete projects, documents, and models no longer\nrequired for an active workload.",
@@ -140,6 +151,7 @@
     {
       "Number": "2.1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Audio and Transcription Content Logging is Disabled for Azure Speech Unless Explicitly Required (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Speech custom endpoints and client sessions each support content logging,\nindependently enabled or disabled. The endpoint's contentLoggingEnabled property and\nthe session's audio-logging flag (EnableAudioLogging() or storeAudio) control it;\nensure both are disabled unless explicitly required.",
@@ -154,6 +166,7 @@
     {
       "Number": "2.1.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Bring Your Own Storage is Used for Azure Speech Custom Artifacts and Content Logs (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Speech resources storing custom speech/voice artifacts or content logs support\nBring Your Own Storage (BYOS): a customer-owned storage account, reached via the\nresource's managed identity, in place of Microsoft-managed storage. Ensure BYOS is\nconfigured wherever those artifacts or logs are sensitive.\nPrerequisites: Bring Your Own Storage is set only at resource creation, with a system-\nassigned managed identity and a reachable storage account; it cannot be added to an\nexisting resource.",
@@ -167,6 +180,7 @@
     {
       "Number": "2.1.3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Batch Transcription Outputs Specify Customer Storage and a Retention Time-to-Live for Azure Speech (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Speech batch transcription requests set a bounded retention time-to-live\n(timeToLiveHours). Always set it, and on resources without Bring Your Own Storage\n(BYOS) also set a customer-owned destinationContainerUrl; BYOS resources route\nresults to their own storage automatically.",
@@ -180,6 +194,7 @@
     {
       "Number": "2.1.3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Custom Neural Voice, Personal Voice, and Text- to-Speech Avatar Deployments Follow Limited Access Consent and Disclosure Requirements (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure that Azure Speech custom neural voice, personal voice, and text-to-speech\navatar deployments are used only under an approved Microsoft Limited Access\nregistration, with documented approved use cases, verified voice-talent consent, and\nthe required disclosure of synthetic voice, so that the voice-cloning capability is not used\nfor impersonation or fraud.",
@@ -193,6 +208,7 @@
     {
       "Number": "2.1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Enrolled Face and Person-Group Data is Inventoried and Deleted When No Longer Required (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enrolled Azure Vision Face data - person groups, persons, and stored face templates\ncreated by the Face recognition, grouping, and verification features - must be\ninventoried and deleted once no longer required.",
@@ -206,6 +222,7 @@
     {
       "Number": "2.1.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Face Recognition Features are Used Only Under an Approved Limited Access Registration (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure that the Azure Vision Face recognition, verification, identification, grouping, and\nliveness features are used only under an approved Microsoft Limited Access\nregistration with a documented, approved use case. Face detection, which does not\nidentify individuals, does not require registration.",
@@ -219,6 +236,7 @@
     {
       "Number": "2.1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Language Uses a Managed Identity to Access Connected Storage (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Language's connected Blob Storage access authenticates one of two ways: a\nshared access signature (SAS) token or account key, or the account's managed identity\nwith an RBAC role assignment. Ensure the managed identity method is used for\nconnected storage used by custom projects.\nPrerequisites: The Language resource must be regional - a resource whose region is\nGlobal cannot use a managed identity and can only authenticate connected storage\nwith a SAS token.",
@@ -232,6 +250,7 @@
     {
       "Number": "2.1.5.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'LoggingOptOut' is Enabled for Sensitive Text Submitted to Azure Language (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure that requests submitting sensitive text to the Azure Language endpoints that log\nby default - language detection, key phrase extraction, sentiment analysis, and named\nentity recognition - set the LoggingOptOut query parameter to true, so that the\nsubmitted text is not temporarily retained in Microsoft-managed storage for up to 48\nhours.",
@@ -245,6 +264,7 @@
     {
       "Number": "2.1.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Unused Custom Models, Deployments, and Projects are Deleted from Azure Language (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that custom Azure Language models, deployments, and projects that are no\nlonger needed are deleted, so that trained models, their training data, and project\nmetadata are not retained beyond their useful life.",
@@ -258,6 +278,7 @@
     {
       "Number": "2.1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Document Intelligence Uses a Managed Identity to Access Connected Storage (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Document Intelligence's connection to its training-data Azure Blob Storage\ncontainer authenticates one of two ways: a shared access signature (SAS) token or\nstorage account key, or the account's managed identity granted an Azure RBAC role on\nthe storage account. Configure the connection to use the managed identity.\nPrerequisites: Enable the account's system-assigned managed identity and grant it a\nStorage Blob Data role on the connected storage account, and confirm the role works,\nbefore removing the SAS token or key.",
@@ -272,6 +293,7 @@
     {
       "Number": "2.1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Document Intelligence Clients Target a Supported, Non-Retiring API Version (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Applications calling Azure Document Intelligence must target a generally available\nREST API version — v4.0 (2024-11-30) or v3.1 (2023-07-31) — not the retiring v2.1\nor v3.0 (2022-08-31) versions.",
@@ -286,6 +308,7 @@
     {
       "Number": "2.1.6.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Sensitive Analyze Results are Purged with the Delete Analyze Result Operation where the 24-Hour Retention is Unacceptable (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Document Intelligence retains submitted inputs and analyze results in Microsoft-\nmanaged storage for 24 hours after analysis, then auto-deletes them. Workloads\nprocessing sensitive documents can instead call the Delete Analyze Result operation\n(v4.0 2024-11-30) to purge a result immediately after retrieving it.",
@@ -299,6 +322,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Unused Immersive Reader Accounts are Decommissioned (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure Immersive Reader accounts with no active application integration are\ndecommissioned. Each account exposes a public endpoint, a custom subdomain, and\nlong-lived subscription keys, so a stale account persists as unmonitored attack surface;\nconfirming genuine disuse requires operational knowledge only the owning team has.\nPrerequisites: Confirm that no application, backend service, or scheduled process still\nrequests tokens for the account's subdomain, and notify the owning team before\ndeletion.",
@@ -312,6 +336,7 @@
     {
       "Number": "2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Training Images and Model Iterations are Deleted When No Longer Required for Custom Vision Accounts (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Custom Vision retains a project's training images, labels, and model iterations for the\nlifetime of the project, and can also retain prediction images. Delete projects, iterations,\nand training or prediction images that are no longer required so that retained data is\nlimited to what is currently needed.",
@@ -326,6 +351,7 @@
     {
       "Number": "2.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Public Network Access' is 'Disabled' for Azure Machine Learning Workspaces (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure Machine Learning workspace's Public network access setting exposes\nthree states: Disabled, Enabled from selected IP addresses, or Enabled\nfrom all networks. Only Disabled closes the workspace's data-plane endpoints\nto requests from outside its private endpoints. Azure Machine Learning offers no Level 1\ninbound network restriction; at Level 1, access is governed by \"Ensure 'Local\nAuthentication' is 'Disabled' for Azure Machine Learning Compute\".\nPrerequisites: 'Ensure a Private Endpoint is Configured for Azure Machine Learning\nWorkspaces' and 'Ensure Private DNS Zones are Configured for Azure Machine\nLearning Workspace Private Endpoints', tested from each client network.",
@@ -340,6 +366,7 @@
     {
       "Number": "2.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a Private Endpoint is Configured for Azure Machine Learning Workspaces (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure Machine Learning workspace is reachable over its public endpoint or over a\nprivate endpoint connection in a virtual network subnet. A connection in the Approved\nstate provides the private path; a Pending, Rejected or Disconnected connection,\nor none, does not. A private endpoint adds a private path but does not close the public\nendpoint; \"Ensure 'Public Network Access' is 'Disabled' for Azure Machine Learning\nWorkspaces\" closes it, and 'Ensure Private DNS Zones are Configured for Azure\nMachine Learning Workspace Private Endpoints' covers name resolution.",
@@ -353,6 +380,7 @@
     {
       "Number": "2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Local Authentication' is 'Disabled' for Azure Machine Learning Compute (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Machine Learning compute instances and clusters support one of two local (SSH)\nauthentication modes: Enabled, or Disabled. The disableLocalAuth setting\nselects whether the node accepts SSH key or password access in addition to Microsoft\nEntra ID.",
@@ -366,6 +394,7 @@
     {
       "Number": "2.4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure Machine Learning Compute is Deployed in a Virtual Network with 'No Public IP' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure Machine Learning compute instance or cluster is network-isolated when it has\nno public IP (enableNodePublicIp set to false) and runs inside a virtual network: a\nsubnet of a customer virtual network, or the workspace's managed virtual network. A\ncompute with a public IP is directly addressable from the internet. No-public-IP compute\nreaches the workspace only through a workspace private endpoint, covered by 'Ensure\na Private Endpoint is Configured for Azure Machine Learning Workspaces'.",
@@ -379,6 +408,7 @@
     {
       "Number": "2.4.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the Workspace-Managed Virtual Network is Set to 'Allow Only Approved Outbound' for Azure Machine Learning Workspaces (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure Machine Learning workspace uses one of three outbound postures: no\nmanaged virtual network (Public), a managed network set to Allow internet\noutbound, or one set to Allow only approved outbound. The isolation_mode\nsetting selects the posture; only Allow only approved outbound restricts egress\nto approved rules. 'Ensure a Workspace-Managed Virtual Network is Enabled for Azure\nMachine Learning Workspaces' is the Level 1 step.",
@@ -393,6 +423,7 @@
     {
       "Number": "2.4.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure Machine Learning Workspaces are Encrypted with a Customer-Managed Key (CMK) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure Machine Learning workspace encrypts metadata at rest with one of two key\ntypes: a Microsoft-managed key, or a customer-managed key stored in Azure Key\nVault. The encryption configuration set at creation selects between them, and cannot be\nchanged afterward.\nPrerequisites: An Azure Key Vault in the same subscription, with soft delete and purge\nprotection enabled, must exist to hold the encryption key.",
@@ -406,6 +437,7 @@
     {
       "Number": "2.4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Storage Account Access' is set to 'Identity-Based Access' for Azure Machine Learning Workspaces (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "An Azure Machine Learning workspace authenticates to its default (system) datastores\nusing one of two access modes: credential-based access with the storage account's\nshared key, or identity-based access via Microsoft Entra ID and a managed identity.\nThe Storage account access setting selects between them.\nPrerequisites: Grant the users and services that use the default datastores the\nStorage Blob Data Contributor and Storage File Data Privileged\nContributor roles (or the reader equivalents) on the storage account.",
@@ -419,6 +451,7 @@
     {
       "Number": "2.4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Diagnostic Settings are Configured for Azure Machine Learning Workspaces (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "An Azure Machine Learning workspace can route its resource logs to one of several\ndestination types: a Log Analytics workspace, a storage account, or an event hub. A\ndiagnostic setting on the workspace selects the destination; without one, no resource\nlogs are collected.",
@@ -432,6 +465,7 @@
     {
       "Number": "2.4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Idle Shutdown' is Enabled for Azure Machine Learning Compute Instances (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "An Azure Machine Learning compute instance keeps running under one of two\nshutdown behaviors: continuous availability until manually stopped, or automatic\nshutdown after a configured idle period. The Idle shutdown schedule setting,\nbounded between 15 minutes and 3 days, selects between them.",
@@ -445,6 +479,7 @@
     {
       "Number": "2.4.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private Endpoints are Configured for Associated Key Vault, Storage, and Container Registry Resources (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure Machine Learning workspace depends on associated resources: an Azure\nKey Vault, one or more Storage accounts and, for environment images, a Container\nRegistry. Each is reached over its public endpoint, or over an approved private\nendpoint, and workspace-level private networking does not isolate them. Private\nendpoints for Storage accounts and Key Vault are also covered by CIS Microsoft Azure\nStorage Services Benchmark 'Ensure Private Endpoints are used to access Storage\nAccounts' and CIS Microsoft Azure Foundations Benchmark 'Ensure Private Endpoints\nare Used to Access Azure Key Vault'.",
@@ -459,6 +494,7 @@
     {
       "Number": "2.4.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Workspace-Managed Virtual Network is Enabled for Azure Machine Learning Workspaces (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "An Azure Machine Learning workspace runs its managed compute with no managed\nvirtual network, or inside a workspace-managed virtual network. The Workspace\nmanaged outbound access setting selects among Disabled, Allow Internet\nOutbound and Allow Only Approved Outbound. At Level 2, \"Ensure the\nWorkspace-Managed Virtual Network is Set to 'Allow Only Approved Outbound' for\nAzure Machine Learning Workspaces\" extends this recommendation by allowing only\napproved outbound destinations.",
@@ -473,6 +509,7 @@
     {
       "Number": "2.4.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private DNS Zones are Configured for Azure Machine Learning Workspace Private Endpoints (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "A client resolves an Azure Machine Learning workspace's hostnames, including its\nnotebook and managed online endpoint names, to public addresses or to the\nworkspace private endpoint's IP address. The DNS answers its network receives for the\nprivatelink.api.azureml.ms and privatelink.notebooks.azure.net\nzones select between them. 'Ensure a Private Endpoint is Configured for Azure\nMachine Learning Workspaces' depends on this recommendation: consumers reach a\nprivate endpoint only when the service name resolves to its private IP from each client\nnetwork.",
@@ -487,6 +524,7 @@
     {
       "Number": "2.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Prompt Shields is Applied to Generative Workloads that Pass Untrusted Input to a Model (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure AI Content Safety Prompt Shields is a detection API that flags user-prompt\n(jailbreak) attacks and indirect prompt-injection attacks hidden in documents before they\nreach a model. Every generative workload that passes untrusted input to a model must\nscreen it with Prompt Shields and act on a detected attack.",
@@ -500,6 +538,7 @@
     {
       "Number": "2.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Blocklists and Custom Categories are Governed for Domain-Specific Content Moderation (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure AI Content Safety supplements its built-in harm categories with custom blocklists\n(exact-match terms) and custom categories. Ensure an owner reviews and maintains\nthe blocklists and custom categories applied to the moderation workflow, enforcing\nterms specific to the organization's content policy.",
@@ -513,6 +552,7 @@
     {
       "Number": "2.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Managed Identity is Used for Tool and Connected- Resource Access for Foundry Agent Service Accounts (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Microsoft Foundry Agent Service connections to tools and connected resources\nauthenticate using one of two credential types: a stored API key or connection string, or\nMicrosoft Entra ID via managed identity. The connection's authentication method setting\nselects between them.",
@@ -526,6 +566,7 @@
     {
       "Number": "2.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Retention and Deletion Process is Defined and Enforced for Foundry Agent Service Thread and Message Data (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Foundry Agent Service retains thread, message, file, and vector-store data indefinitely\nuntil a customer explicitly deletes it via the Agents Runtime API or SDK; there is no\nbuilt-in automatic expiration. A defined retention and deletion process establishes when\nthis data is removed.",
@@ -539,6 +580,7 @@
     {
       "Number": "2.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Content Filtering (Guardrails) is Enabled in Blocking Mode for Foundry Models Deployments (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "A Foundry Models deployment's content filter enforces one of three actions: block\ncontent at or above a configured severity threshold, Annotate only (label but still\ndeliver), or No filters. The content filter's action setting selects among them, applied\nseparately to prompts and completions.",
@@ -552,6 +594,7 @@
     {
       "Number": "2.8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Server-Side Tracing is Enabled for Azure AI Foundry Projects (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "An Azure AI Foundry project's tracing state is one of two settings: an Application\nInsights resource connected, or none connected. The connected resource selects\nwhether server-side tracing captures the project's LLM calls, tool invocations, and agent\ndecisions.",
@@ -565,6 +608,7 @@
     {
       "Number": "2.8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Risk and Safety Evaluators are Run Before Production Deployment for Azure AI Foundry Projects (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "An Azure AI Foundry application's pre-deployment evaluation state is one of two\nconditions: risk and safety evaluators run against a representative dataset with reviewed\nresults, or no such evaluation performed. This determines whether harmful-output and\njailbreak risks are screened before the application reaches production.",
@@ -578,6 +622,7 @@
     {
       "Number": "2.8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Alerts are Configured for Harmful-Content and Quality-Threshold Findings for Azure AI Foundry Projects (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure AI Foundry project alerting is one of two states: alert rules configured on harmful-\ncontent or quality-threshold signals with an action group, or no such alerts configured.\nThe alert rule's threshold and connected action group determine whether responders\nare notified when a breach occurs.",
@@ -591,6 +636,7 @@
     {
       "Number": "2.8.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access and Retention are Governed for Azure AI Foundry Trace Data (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Access and retention on an Azure AI Foundry project's trace store are one of two\npostures: least-privilege roles with policy-set retention and content recording disabled in\nproduction, or broad access with default or unreviewed retention. This posture\ndetermines who can read prompt and response content and for how long.",
@@ -604,6 +650,7 @@
     {
       "Number": "2.9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Only Approved and Generally Available Models are Deployed on Azure OpenAI in Foundry Models Accounts (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure OpenAI in Foundry Models deployments fall into one of two model classes:\nmodels on the organization's approved, generally available (GA) allow-list, or\nunapproved and preview models. The deployed model name and version on each\ndeployment determines which class applies.",
@@ -618,6 +665,7 @@
     {
       "Number": "2.9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Abuse-Monitoring and Modified-Content- Management Posture is Governed and Justified for Azure OpenAI in Foundry Models Accounts (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure OpenAI in Foundry Models accounts run under one of two abuse-monitoring\npostures: the default (automated detection with limited human review and\nprompt/completion retention), or a Microsoft-approved modified posture with reduced\nreview and retention. Governance records, not a resource property, confirm which\nposture applies.",
@@ -632,6 +680,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Local Authentication' is Disabled for Microsoft Foundry Accounts (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A Microsoft Foundry account accepts data-plane requests authorized by Microsoft Entra\nID and, unless local authentication is disabled, also by shared subscription keys. The\naccount-level 'Local Authentication' setting is enabled or disabled, and it applies to\nevery Microsoft Foundry account of any kind, including services covered by their own\nsections.\nPrerequisites: The account must use a custom subdomain (required for Microsoft\nEntra ID authentication, irreversible once set), and every key-authenticating user and\napplication must hold a suitable Entra ID role and be confirmed working before\nenforcement.",
@@ -646,6 +695,7 @@
     {
       "Number": "2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Default Network Access Rule' is 'Deny' for Microsoft Foundry Accounts (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A Microsoft Foundry account's firewall admits connections from all networks, or only\nfrom explicitly allowed networks, depending on the account's default network access\nrule. The rule takes Allow or Deny and applies to every account kind. At Level 2,\n\"Ensure 'Public Network Access' is 'Disabled' for Microsoft Foundry Accounts\" extends\nthis recommendation by closing the public endpoint.",
@@ -660,6 +710,7 @@
     {
       "Number": "2.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Public Network Access' is 'Disabled' for Microsoft Foundry Accounts (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A Microsoft Foundry account is reachable over its public endpoint, or only over private\nendpoints, depending on its Public Network Access setting. The setting takes\nEnabled or Disabled and applies to every account kind.\nPrerequisites: 'Ensure Private Endpoints are Used for Microsoft Foundry Accounts'\nand 'Ensure Private DNS Zones are Configured for Microsoft Foundry Private\nEndpoints', tested from each client network.",
@@ -674,6 +725,7 @@
     {
       "Number": "2.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private Endpoints are Used for Microsoft Foundry Accounts (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A Microsoft Foundry account is reached over the public internet, or over an Azure\nPrivate Link private endpoint placed in a virtual network subnet, depending on whether\nan approved private endpoint connection exists. This applies to every account kind;\nconfigure at least one approved connection for each. A private endpoint adds a private\npath but does not close the public endpoint; \"Ensure 'Public Network Access' is\n'Disabled' for Microsoft Foundry Accounts\" closes it, and 'Ensure Private DNS Zones\nare Configured for Microsoft Foundry Private Endpoints' covers name resolution.",
@@ -688,6 +740,7 @@
     {
       "Number": "2.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Data is Encrypted with a Customer-Managed Key where Required for Microsoft Foundry Accounts (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A Microsoft Foundry account encrypts data at rest with a Microsoft-managed key, or a\ncustomer-managed key (CMK) in Azure Key Vault, depending on its encryption key\nsource. Configure a CMK where data-classification or compliance requirements call for\ncustomer control of the key; not every account kind supports it.\nPrerequisites: The account needs a managed identity with Get, Wrap, and Unwrap\npermissions on the key, a Key Vault with soft-delete and purge protection enabled, and\na pricing tier that supports customer-managed keys.",
@@ -702,6 +755,7 @@
     {
       "Number": "2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a System-Assigned Managed Identity is Configured for Microsoft Foundry Accounts (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A Microsoft Foundry account authenticates to other Azure resources (a connected\nstorage account, Key Vault) using embedded keys, or using a system-assigned\nmanaged identity. The Identity setting's Status selects between Off and On, and\napplies to every account that integrates with other Azure resources or uses customer-\nmanaged keys.",
@@ -716,6 +770,7 @@
     {
       "Number": "2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Diagnostic Settings are Configured for Microsoft Foundry Accounts (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A Microsoft Foundry account retains no record of its activity, or sends its resource logs\n(Audit, RequestResponse, Trace) to a Log Analytics workspace, storage account,\nor event hub, depending on whether a diagnostic setting exists. This applies to every\nMicrosoft Foundry account of any kind.",
@@ -729,6 +784,7 @@
     {
       "Number": "2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Outbound Network Access is Restricted for Microsoft Foundry Accounts (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A Microsoft Foundry account can send outbound requests to any destination, or only to\nan explicit allowlist of fully qualified domain names, depending on its outbound network\naccess restriction setting. The setting takes true or false and applies to every\naccount kind that supports the data-loss-prevention allowlist. This recommendation\ngoverns the account's own outbound calls; agent egress is governed by 'Ensure Agent\nNetwork Injection is Configured for Microsoft Foundry Accounts that Host Agents'.",
@@ -743,6 +799,7 @@
     {
       "Number": "2.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Microsoft Foundry RBAC Roles Are Assigned at the Lowest Applicable Scope (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Microsoft Foundry roles can be assigned at subscription, resource group, Foundry\nresource, project, or agent scope, and every assignment is inherited by each scope\nbeneath it. Assign each role at the narrowest scope that covers the principal's tasks.\nPrerequisites: Create each replacement assignment at the narrower scope and\nconfirm the principal's workloads still run before removing the broader assignment.",
@@ -757,6 +814,7 @@
     {
       "Number": "2.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Microsoft Foundry Agent Identities Have an Assigned Owner and Sponsor (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "A Microsoft Entra agent identity used by Microsoft Foundry carries two administrative\nrelationships: owners, who manage its configuration and credentials, and sponsors, who\nare accountable for its business purpose and lifecycle decisions. Each Foundry agent\nidentity needs at least one owner and at least one sponsor.",
@@ -771,6 +829,7 @@
     {
       "Number": "2.20",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private DNS Zones are Configured for Microsoft Foundry Private Endpoints (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "A client resolves a Microsoft Foundry account's hostnames to public addresses or to the\naccount private endpoint's IP address. The DNS answers its network receives for the\nprivatelink.cognitiveservices.azure.com,\nprivatelink.openai.azure.com and privatelink.services.ai.azure.com\nzones select between them. 'Ensure Private Endpoints are Used for Microsoft Foundry\nAccounts' depends on this recommendation: consumers reach a private endpoint only\nwhen the service name resolves to its private IP from each client network.",
@@ -785,6 +844,7 @@
     {
       "Number": "2.21",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Agent Network Injection is Configured for Microsoft Foundry Accounts that Host Agents (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Microsoft Foundry agents send traffic from platform compute with public egress, or from\ncompute injected into a customer-delegated subnet or a Microsoft-managed virtual\nnetwork; the account's agent network injection setting selects between them, at creation\nonly. Injection needs 'Ensure Private Endpoints are Used for Microsoft Foundry\nAccounts' and 'Ensure Private DNS Zones are Configured for Microsoft Foundry Private\nEndpoints'. This recommendation governs agent egress; the account's own outbound\ncalls are governed by 'Ensure Outbound Network Access is Restricted for Microsoft\nFoundry Accounts'.",
@@ -799,6 +859,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Local Authentication' is Disabled for Azure AI Bot Service (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure AI Bot Service accepts either Microsoft Entra ID identities or local authentication\nkeys (the bot app ID and password) for channel and management calls. Set Local\nAuthentication to Disabled so only Microsoft Entra ID and managed identity\ncredentials are accepted.\nPrerequisites: Migrate clients, integrations, or automation authenticating with the bot\napp password or a channel key to Microsoft Entra ID or a managed identity before\ndisabling local authentication — those callers stop working once disabled.",
@@ -812,6 +873,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Public Network Access' is Disabled for Azure AI Bot Service (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure AI Bot Service exposes its channel endpoints over the public internet by default.\nThe Public Network Access setting takes Enabled or Disabled; when\nDisabled (isolated mode), every channel except Direct Line is turned off, and Direct\nLine stays reachable only over private endpoints. The private path is the Direct Line App\nService extension with private endpoints for the Bot and Token sub-resources and the\nprivate DNS zones privatelink.directline.botframework.com and\nprivatelink.token.botframework.com; Microsoft advises limiting the extension\nto highly specific scenarios. Azure AI Bot Service offers no Level 1 network restriction;\nat Level 1, access is governed by \"Ensure 'Local Authentication' is Disabled for Azure AI\nBot Service\".\nPrerequisites: The Direct Line App Service extension with its private endpoints and\nDNS records, tested from each client network.",
@@ -826,6 +888,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Diagnostic Settings are Configured for Azure AI Bot Service (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure AI Bot Service produces one resource log category — requests from the\nchannels to the bot — that is not collected until a diagnostic setting routes it to a\ndestination. Configure a diagnostic setting that sends this log to a Log Analytics\nworkspace, storage account, or event hub.",
@@ -840,6 +903,7 @@
     {
       "Number": "3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Data is Encrypted with a Customer-Managed Key for Azure AI Bot Service (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure AI Bot Service encrypts data at rest using Microsoft-managed keys by default.\nSet Encryption type to Customer-Managed Keys, backed by a key in Azure Key\nVault, to control the key's rotation and revocation instead of relying on Microsoft-\nmanaged keys.\nPrerequisites: Enable key-vault soft-delete and purge protection; grant the Bot Service\nCMEK principal key access — Get/Wrap/Unwrap or the Crypto Service Encryption User\nRBAC role — and keep vault and bot in one Microsoft Entra tenant.",
@@ -854,6 +918,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Direct Line and Web Chat Channel Secrets are Stored Securely and Rotated (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Adding the Direct Line or Web Chat channel generates long-lived secret keys that never\nexpire or rotate automatically. Store each secret in a secret store such as Azure Key\nVault, issue clients only short-lived tokens exchanged for the secret, and rotate secrets\non a defined schedule.",
@@ -868,6 +933,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Messaging Endpoint is a Valid HTTPS URI for Azure AI Bot Service (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The Messaging endpoint is the URL the Bot Connector service uses to deliver\nchannel messages to the bot's compute backend. An http URL sends channel traffic\nunencrypted. Set the messaging endpoint to a valid https URI so traffic between the\nservice and the bot is encrypted in transit.",
@@ -881,6 +947,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Local Authentication is Disabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure AI Search supports two data-plane authentication methods: API keys (local\nauthentication) and Microsoft Entra ID role-based access control. Setting\ndisableLocalAuth to true rejects all data-plane requests presenting an API key,\nrequiring every request to authenticate through Microsoft Entra ID and be authorized by\nrole assignment.\nPrerequisites: Assign Microsoft Entra ID data-plane roles to every client before\ndisabling local authentication, or those clients lose access immediately.",
@@ -895,6 +962,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Network Access is Restricted to Selected IP Addresses (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure AI Search has no default action property; inbound access follows the Public\nnetwork access setting, All networks, Selected IP addresses or\nDisabled, together with an IP firewall list. Selected IP addresses denies\nrequests except from listed addresses and CIDR ranges. At Level 2, \"Ensure that\n'Public Network Access' is 'Disabled' for Azure AI Search\" extends this recommendation\nby closing the public endpoint.",
@@ -909,6 +977,7 @@
     {
       "Number": "4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private Endpoints are Used to Access Azure AI Search (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A private endpoint uses Azure Private Link to project an Azure AI Search service into a\nvirtual network subnet through a private IP address, routing inbound data-plane traffic\nover the Microsoft backbone. A private endpoint adds a private path but does not close\nthe public endpoint; \"Ensure that 'Public Network Access' is 'Disabled' for Azure AI\nSearch\" closes it, and 'Ensure Private DNS Zones are Configured for Azure AI Search\nPrivate Endpoints' covers name resolution.",
@@ -923,6 +992,7 @@
     {
       "Number": "4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Public Network Access' is 'Disabled' for Azure AI Search (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "The Public network access setting controls whether an Azure AI Search service is\nreachable over its public endpoint. It takes Enabled, Disabled or\nSecuredByPerimeter; Disabled removes the public endpoint, so the service\naccepts inbound data-plane traffic only through approved private paths such as a\nprivate endpoint.\nPrerequisites: 'Ensure Private Endpoints are Used to Access Azure AI Search' and\n'Ensure Private DNS Zones are Configured for Azure AI Search Private Endpoints',\ntested from each client network.",
@@ -937,6 +1007,7 @@
     {
       "Number": "4.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure AI Search Objects are Encrypted with Customer-Managed Keys where Required (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure AI Search always encrypts data at rest with Microsoft-managed keys. Workloads\nthat must control their own keys can additionally apply a customer-managed key (CMK),\nstored in Azure Key Vault, to individual objects such as indexes and data sources.\nSetting encryptionWithCmk.enforcement to Enabled blocks creation of non-CMK\nobjects.\nPrerequisites: An Azure Key Vault with soft-delete and purge protection, and a\nmanaged identity granted Get, Wrap Key, and Unwrap Key on the key, must exist\nbefore creating a CMK-protected object.",
@@ -951,6 +1022,7 @@
     {
       "Number": "4.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Indexer Data Source Connections Use a Managed Identity Instead of Embedded Credentials (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure AI Search indexer reads from an external data source through a data source\nobject whose credentials connection string can embed an account key, password,\nor shared access signature. Alternatively, the search service's managed identity can\nauthenticate the connection by ResourceId reference, with no secret, through\nMicrosoft Entra ID.",
@@ -965,6 +1037,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Diagnostic Settings are Configured for Azure AI Search (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure AI Search emits resource logs describing operations such as indexing and query\nactivity, but they are not collected until a diagnostic setting routes one or more log\ncategories (OperationLogs, Audit, or allLogs) to a destination — a Log Analytics\nworkspace, a storage account, or an event hub.",
@@ -979,6 +1052,7 @@
     {
       "Number": "4.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a Shared Private Link is Used for Indexer Connections to Network-Restricted Data Sources (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "When an indexer must read from a network-restricted data source, Azure AI Search can\nconnect outbound over a shared private link — a private endpoint the service creates\nand manages, reaching the data source via Azure Private Link. The indexer runs in the\nprivate execution environment (executionEnvironment set to private).",
@@ -993,6 +1067,7 @@
     {
       "Number": "4.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private DNS Zones are Configured for Azure AI Search Private Endpoints (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure AI Search service name resolves to its public endpoint or to its private\nendpoint's IP address, as selected by the DNS serving each client network: a linked\nprivatelink.search.windows.net zone or the organization's own DNS. 'Ensure\nPrivate Endpoints are Used to Access Azure AI Search' depends on this\nrecommendation: consumers reach a private endpoint only when the service name\nresolves to its private IP from each client network.",
@@ -1007,6 +1082,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Azure Databricks is deployed in a customer- managed virtual network (VNet) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "An Azure Databricks workspace runs its classic compute either in a Databricks-\nmanaged virtual network or, with VNet injection, in a customer-managed virtual network.\nVNet injection is chosen when the workspace is created.",
@@ -1020,6 +1096,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Network Security Groups on Azure Databricks Subnets Deny Outbound Internet Traffic (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Databricks attaches a network security group to each subnet of a VNet-injected\nworkspace and manages the rules the workspace requires. Other outbound traffic is\neither allowed by the default AllowInternetOutBound rule or blocked by an\nadministrator-added deny rule. This recommendation governs classic compute;\nserverless compute egress is governed by \"Ensure Serverless Egress Control is Set to\n'Restricted Access' for Azure Databricks Workspaces\".",
@@ -1034,6 +1111,7 @@
     {
       "Number": "5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Traffic is Encrypted Between Cluster Worker Nodes (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "By default, data exchanged between worker nodes in an Azure Databricks cluster is not\nencrypted. To ensure that data is encrypted at all times, whether at rest or in transit, you\ncan create an initialization script that configures your clusters to encrypt traffic between\nworker nodes using AES 256-bit encryption over a TLS 1.3 connection.",
@@ -1048,6 +1126,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Users and Groups are Synced from Microsoft Entra ID to Azure Databricks (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Databricks can obtain its users and groups either from accounts created directly\nin the workspace, or by synchronizing them from Microsoft Entra ID through SCIM\nprovisioning or automatic identity management. The account console's User\nprovisioning configuration selects between manual and synced identity\nmanagement.",
@@ -1062,6 +1141,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Unity Catalog is Configured for Azure Databricks (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Every Azure Databricks workspace is either attached to a Unity Catalog metastore,\nwhich centralizes Microsoft Entra ID-based authorization and auditing for catalogs,\nschemas, tables, and views, or it is not, leaving data access governed only by legacy\nworkspace-level permissions. The workspace's metastore assignment, shown on its\nConfiguration tab, selects between them.\nPrerequisites: Convert any workspace-local groups that need Unity Catalog access to\naccount-level groups before assigning the metastore; workspace-local groups cannot be\ngranted Unity Catalog privileges.",
@@ -1076,6 +1156,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Usage is Restricted and Expiry is Enforced for Databricks Personal Access Tokens (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "By default, any Azure Databricks workspace user or service principal can create a\npersonal access token, and new tokens may remain valid for up to 730 days.\nWorkspace token permissions and the maxTokenLifetimeDays workspace setting\ninstead restrict token creation to permitted principals and cap new tokens to a shorter\nlifetime.",
@@ -1090,6 +1171,7 @@
     {
       "Number": "5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Diagnostic Log Delivery is Configured for Azure Databricks (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Databricks workspaces can operate with or without a diagnostic setting that\nforwards resource logs — for example account, cluster, notebook, and job execution\nevents — to a Log Analytics workspace, Storage account, or Event Hub. The\nworkspace's Diagnostic settings page, under Monitoring, selects whether\nthese logs are captured.",
@@ -1104,6 +1186,7 @@
     {
       "Number": "5.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Critical Data in Azure Databricks is Encrypted with Customer-managed Keys (CMK) (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Customer-managed keys introduce additional depth to security by providing a means to\nmanage access control for encryption keys. Where compliance and security frameworks\nindicate the need, and organizational capacity allows, sensitive data at rest can be\nencrypted using customer-managed keys (CMK) rather than Microsoft-managed keys.",
@@ -1118,6 +1201,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'No Public IP' is Set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Databricks secure cluster connectivity, also called no public IP, assigns cluster\nnodes no public IP address; nodes reach the control plane over an outbound\nconnection. The Deploy Azure Databricks workspace with Secure\nCluster Connectivity (No Public IP) setting takes Enabled or Disabled.\nNote: This recommendation applies to classic workspaces; a serverless workspace\n(compute mode Serverless) runs only serverless compute, which does not use\nsecure cluster connectivity, has no public IP addresses, and does not take this setting.",
@@ -1131,6 +1215,7 @@
     {
       "Number": "5.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow Public Network Access' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure Databricks workspace is reachable from the internet, or only over Private Link,\ndepending on its Allow Public Network Access setting, which takes Enabled or\nDisabled. Disabled requires a Premium workspace with VNet injection, secure\ncluster connectivity and Required NSG Rules set to No Azure Databricks\nRules; users and classic compute then reach it only through front-end and back-end\nPrivate Link.\nPrerequisites: 'Ensure Private Endpoints are used to access Azure Databricks\nworkspaces' and 'Ensure Private DNS Zones are Configured for Azure Databricks\nPrivate Endpoints', tested from each client network.",
@@ -1145,6 +1230,7 @@
     {
       "Number": "5.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private Endpoints are used to access Azure Databricks workspaces (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure Databricks workspace is reached over the public internet, or over Azure\nPrivate Link private endpoints in a virtual network subnet, depending on whether an\napproved private endpoint connection exists. A private endpoint adds a private path but\ndoes not close the public endpoint; \"Ensure 'Allow Public Network Access' is set to\n'Disabled'\" closes it, and 'Ensure Private DNS Zones are Configured for Azure\nDatabricks Private Endpoints' covers name resolution. Private endpoints need a\nPremium workspace with VNet injection and secure cluster connectivity, covered by\n'Ensure that Azure Databricks is deployed in a customer-managed virtual network\n(VNet)' and \"Ensure 'No Public IP' is Set to 'Enabled'\".",
@@ -1159,6 +1245,7 @@
     {
       "Number": "5.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Databricks groups are reviewed periodically (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Access to an Azure Databricks workspace comes from two independent systems: Azure\nrole assignments on the workspace resource, and Databricks groups with their\nentitlements and workspace assignments. Databricks groups have four sources:\naccount, external (synced from Microsoft Entra ID), system (admins, users), and\nworkspace-local; neither system shows the other's grants.",
@@ -1173,6 +1260,7 @@
     {
       "Number": "5.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Required NSG Rules' is not set to 'All Rules' for Azure Databricks Workspaces (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Databricks manages network security group rules on the workspace subnets that\ncarry traffic between classic compute and the control plane. The Required NSG\nRules setting takes All Rules or No Azure Databricks Rules (a third value, No\nAzure Service Rules, is internal to Microsoft): All Rules keeps those rules, so\nthe traffic uses the standard network path, and No Azure Databricks Rules\nremoves them so it uses a back-end Private Link connection. No Azure Databricks\nRules needs a Premium workspace with VNet injection, secure cluster connectivity and\na back-end databricks_ui_api private endpoint in place, or clusters cannot reach\nthe control plane.",
@@ -1186,6 +1274,7 @@
     {
       "Number": "5.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Customer-managed Keys are Configured for Azure Databricks Managed Disks (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Databricks encrypts the Azure managed disks attached to cluster compute nodes\n-- the temporary, local, and shuffle storage used while jobs run. This storage is\nencrypted with a Microsoft-managed key by default. The managed-disk encryption key\nsource can instead be set to a customer-managed key (Microsoft.Keyvault)\nbacked by a key in Azure Key Vault, with optional automatic rotation to the latest key\nversion. Configure a customer-managed key for the workspace's managed disks.\nPrerequisites: This feature requires the Azure Databricks Premium plan; it is not\navailable on the Standard or Trial plan.",
@@ -1200,6 +1289,7 @@
     {
       "Number": "5.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Customer-managed Keys are Configured for Azure Databricks DBFS Root Storage (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "The DBFS root is the storage account provisioned in the workspace's managed\nresource group; it holds files in the DBFS root, job results, Databricks SQL results,\nMLflow models, and notebook-revision system data. Azure Storage encrypts this\naccount with a Microsoft-managed key by default. The workspace storage encryption\nkey source can instead be set to a customer-managed key (Microsoft.Keyvault)\nbacked by a key in Azure Key Vault. Configure a customer-managed key for the DBFS\nroot storage account.\nPrerequisites: This feature requires the Azure Databricks Premium plan, and the Azure\nKey Vault used must be in the same tenant as the workspace with Soft Delete and\nPurge Protection enabled.",
@@ -1214,6 +1304,7 @@
     {
       "Number": "5.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Infrastructure Encryption' is Enabled for Azure Databricks (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Storage encrypts the Azure Databricks workspace storage account (the DBFS\nroot) at the service level with 256-bit AES by default. Infrastructure encryption adds a\nsecond, independent layer of 256-bit AES encryption at the Azure Storage infrastructure\nlevel, using a different algorithm and a different key, so that data is encrypted twice and\nremains protected if one algorithm or key is compromised. This is controlled by the\nworkspace's requireInfrastructureEncryption setting (true or false), which\ncan only be set when the workspace is created. Enable infrastructure encryption for the\nworkspace.\nPrerequisites: This feature requires the Azure Databricks Premium plan; it is not\navailable on the Standard or Trial plan.",
@@ -1228,6 +1319,7 @@
     {
       "Number": "5.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Workspace Admin Capabilities are Restricted in Azure Databricks (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "The RestrictWorkspaceAdmins setting controls whether workspace admins can act\non behalf of other identities. Its status field takes ALLOW_ALL, which lets an admin\ncreate personal access tokens for any service principal and reassign job, query, and\nlegacy-alert ownership to any user, or RESTRICT_TOKENS_AND_JOB_RUN_AS, which\nlimits those actions to the admin's own identity and to service principals on which the\nadmin holds the Service Principal User role. Set status to\nRESTRICT_TOKENS_AND_JOB_RUN_AS.",
@@ -1242,6 +1334,7 @@
     {
       "Number": "5.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Workspace Access for Azure Databricks Personnel is Time-Bound or Disabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The Workspace access for Azure Databricks personnel setting controls\nwhether Databricks support staff can sign in to the workspace to investigate outages,\nsecurity events, or support requests. It can be disabled so no such access is allowed, or\nenabled either for a bounded window of up to 48 hours or to always allow access. Grant\na bounded window only when support requires it; otherwise leave it disabled.",
@@ -1256,6 +1349,7 @@
     {
       "Number": "5.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the 'Allow Unrestricted Cluster Creation' Entitlement is Restricted in Azure Databricks (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The Allow unrestricted cluster creation entitlement lets a user, service\nprincipal, or group create fully configurable classic clusters and SQL warehouses,\nbypassing compute policies. Workspace admins hold it by default and it cannot be\nremoved from them; every other principal either holds it or does not. Grant it only to\nadmins and approved principals, and require all other users to create compute through\nassigned compute policies.\nPrerequisites: Define and grant appropriate compute policies to the affected users\nbefore removing this entitlement, so they retain a way to create compute.",
@@ -1270,6 +1364,7 @@
     {
       "Number": "5.20",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Enforce User Isolation' is Enabled for Azure Databricks Clusters (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "The Enforce user isolation workspace setting prevents creating or starting\nclusters that use the No isolation shared access mode (or an equivalent legacy\nmode), which run code from multiple users in a single shared Spark process. The\nsetting is either enabled, blocking those cluster types, or disabled, allowing them.\nEnable it to require user-isolating cluster access modes.",
@@ -1284,6 +1379,7 @@
     {
       "Number": "5.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Least-Privilege Access Control and Object Ownership are Enforced on Unity Catalog Data Objects (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Unity Catalog controls access to each securable object — catalog, schema, table, view,\nfunction, and volume — through privileges granted to principals (SELECT, MODIFY, USE\nCATALOG, USE SCHEMA, EXECUTE, MANAGE, ALL PRIVILEGES, and others) and\nthrough object ownership, which confers full control of the object. Grant each principal\nonly the privileges its role requires, and assign every object an accountable owner.\nPrerequisites: This control applies only after the workspace is governed by Unity\nCatalog; see the recommendation 'Ensure that Unity Catalog is Configured for Azure\nDatabricks'.",
@@ -1298,6 +1394,7 @@
     {
       "Number": "5.22",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private DNS Zones are Configured for Azure Databricks Private Endpoints (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure Databricks workspace URL and its region's browser authentication name\nresolve to the public control plane or to private endpoint IP addresses, as selected by\nthe DNS serving each client network and the workspace virtual network: a linked\nprivatelink.azuredatabricks.net zone or the organization's own DNS. 'Ensure\nPrivate Endpoints are used to access Azure Databricks workspaces' depends on this\nrecommendation: consumers reach a private endpoint only when the service name\nresolves to its private IP from each client network.",
@@ -1312,6 +1409,7 @@
     {
       "Number": "5.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Public Access to Azure Databricks Workspaces is Restricted to Approved Networks (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "An Azure Databricks workspace with public network access enabled admits public\nrequests from any address or only from approved sources, as selected by its ingress\ncontrols: workspace IP access lists, a context-based ingress policy set to Restrict\naccess based on request context, or both, evaluated together. At Level 2,\n\"Ensure 'Allow Public Network Access' is set to 'Disabled'\" extends this recommendation\nby closing the public endpoint.",
@@ -1326,6 +1424,7 @@
     {
       "Number": "5.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Serverless Egress Control is Set to 'Restricted Access' for Azure Databricks Workspaces (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Serverless compute in an Azure Databricks workspace reaches outbound destinations\nunder one of two egress modes: Full access or Restricted access. The\nworkspace's bound network policy selects between them; workspaces with no explicit\nbinding use default-policy. This recommendation governs serverless compute\negress; classic compute egress in the workspace virtual network is governed by 'Ensure\nthat Network Security Groups on Azure Databricks Subnets Deny Outbound Internet\nTraffic'.",
@@ -1340,6 +1439,7 @@
     {
       "Number": "7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Public Network Access' is 'Disabled' for Azure AI Video Indexer (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure AI Video Indexer accounts expose a public endpoint by default, reachable from\nany network. The Public network access setting is Enabled or Disabled; when\nDisabled, the account is reachable only over a private endpoint. This recommendation\napplies to Azure Resource Manager (ARM) accounts. Azure AI Video Indexer offers no\nLevel 1 network restriction; at Level 1, access is governed by 'Ensure Least-Privilege\nRBAC Roles are Assigned on Azure AI Video Indexer Accounts'.\nPrerequisites: 'Ensure a Private Endpoint is Used to Access Azure AI Video Indexer'\nand 'Ensure Private DNS Zones are Configured for Azure AI Video Indexer Private\nEndpoints', tested from each client network.",
@@ -1354,6 +1454,7 @@
     {
       "Number": "7.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a Private Endpoint is Used to Access Azure AI Video Indexer (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A private endpoint gives an Azure AI Video Indexer account a private IP address in a\nvirtual network subnet, with at least one connection in the Approved state; it is not\navailable in Azure operated by 21Vianet or Azure Government. A private endpoint adds\na private path but does not close the public endpoint; \"Ensure 'Public Network Access'\nis 'Disabled' for Azure AI Video Indexer\" closes it, and 'Ensure Private DNS Zones are\nConfigured for Azure AI Video Indexer Private Endpoints' covers name resolution.",
@@ -1368,6 +1469,7 @@
     {
       "Number": "7.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the Storage Account Linked to Azure AI Video Indexer Uses the Trusted-Service Exception with a Managed Identity (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "The Video Indexer managed identity, not a shared key, accesses its linked Azure\nStorage account. This recommendation confirms the identity holds Storage Blob\nData Owner there, and that the storage account either closes public access or restricts\nit by network rules while allowing the trusted-services exception. Full storage-account\nhardening, including private endpoints (CIS Microsoft Azure Storage Services\nBenchmark 'Ensure Private Endpoints are used to access Storage Accounts'), is\ncovered there.",
@@ -1382,6 +1484,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Least-Privilege RBAC Roles are Assigned on Azure AI Video Indexer Accounts (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure AI Video Indexer ARM accounts use Azure RBAC as their entire access model,\nwith three built-in roles: Owner, Video Indexer Account Contributor, and\nVideo Indexer Restricted Viewer. This recommendation confirms view-only\nusers hold Video Indexer Restricted Viewer, while Owner and Video\nIndexer Account Contributor are limited to administrators.",
@@ -1396,6 +1499,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Diagnostic Settings are Configured for Azure AI Video Indexer (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure AI Video Indexer emits audit-event and indexing-event logs through diagnostic\nsettings; without one, events are not retained beyond the platform's short-lived defaults.\nThis recommendation confirms a diagnostic setting exports the account's log categories,\nor the allLogs category group, to a Log Analytics workspace, storage account, or\nevent hub.",
@@ -1410,6 +1514,7 @@
     {
       "Number": "7.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Indexed Video and Insight Retention is Minimized on Azure AI Video Indexer (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "When Video Indexer indexes a video, the source file, encoded file, transcripts, and\ninsights persist until explicitly deleted. This recommendation confirms content no longer\nneeded is removed, by setting retentionPeriod (1-7 days) to auto-purge indexed\nassets, or by deleting videos and source files via the website or delete APIs.",
@@ -1424,6 +1529,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Video Privacy is Set to Private Unless Public Sharing is an Explicit Business Requirement (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Each video in Azure AI Video Indexer carries a Privacy setting of private or\npublic. A public video and its transcript, metadata, and insights are accessible to\nanyone with the link, including anonymous users. This recommendation confirms videos\nare private unless public sharing is an explicit business requirement.",
@@ -1438,6 +1544,7 @@
     {
       "Number": "7.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Face Identification, Customization, and Celebrity Recognition Comply with Limited Access Registration and Responsible-AI Restrictions (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Face identification, face customization, and celebrity recognition in Video Indexer are\nLimited Access features, usable only by approved Microsoft managed customers or\npartners registered via the Face Recognition intake form, and never by or for a US\npolice department. Plain face detection needs no registration and is out of scope.",
@@ -1452,6 +1559,7 @@
     {
       "Number": "7.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private DNS Zones are Configured for Azure AI Video Indexer Private Endpoints (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure AI Video Indexer account's API name resolves to the public endpoint or to the\nprivate endpoint's IP address, as selected by the DNS serving each client network: a\nlinked privatelink.api.videoindexer.ai zone or the organization's own DNS.\n'Ensure a Private Endpoint is Used to Access Azure AI Video Indexer' depends on this\nrecommendation: consumers reach a private endpoint only when the service name\nresolves to its private IP from each client network.",
@@ -1466,6 +1574,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Microsoft Entra Access Management' is Enabled for Azure Health Bot (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Health Bot governs management-portal access by one of two methods: a legacy\nper-instance user list, or Azure role-based access control (RBAC) through Microsoft\nEntra ID. The Microsoft Entra Access Management setting selects between\nthem.\nPrerequisites: Assign every user on the legacy user list an appropriate Healthcare\nAgent role through Access control (IAM) before enabling the feature, or those\nusers lose management-portal access.",
@@ -1480,6 +1589,7 @@
     {
       "Number": "9.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Customer-Managed Keys are Used to Encrypt Azure Health Bot Data at Rest (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Health Bot encrypts data at rest using one of two key management options:\nMicrosoft Managed Keys, or Customer Managed Keys referencing an Azure\nKey Vault key. The Encryption blade's key management setting selects between\nthem.\nPrerequisites: Enable a managed identity on the instance and grant it access to an\nAzure Key Vault key in a vault with soft-delete and purge protection enabled.",
@@ -1494,6 +1604,7 @@
     {
       "Number": "9.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a Managed Identity is Enabled on Azure Health Bot (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Health Bot can be assigned a managed identity in Microsoft Entra ID through the\nresource identity property, as SystemAssigned, UserAssigned, or both. The\nidentity authorizes the instance to access other resources, such as the Key Vault key\nbacking customer-managed key encryption, without stored credentials.",
@@ -1508,6 +1619,7 @@
     {
       "Number": "9.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Diagnostic Settings are Configured for Azure Health Bot (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Monitor diagnostic settings route an Azure Health Bot instance's platform\nresource logs to a destination: a Log Analytics workspace, a Storage account, or an\nEvent Hub. No diagnostic setting exists until one is created, and resource logs are not\ncollected or retained until then.",
@@ -1522,6 +1634,7 @@
     {
       "Number": "9.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Custom Telemetry Does Not Persist End-User Message Content Unless Required (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Health Bot can send custom telemetry to Application Insights by setting an\ninstrumentation key on the Secrets and Keys page. Enabled custom telemetry\ncaptures the text of end-user messages sent to the instance, in addition to standard\nruntime diagnostics.",
@@ -1536,6 +1649,7 @@
     {
       "Number": "9.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Health Bot Secrets are Rotated on a Defined Schedule and Not Exposed Client-Side (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Health Bot issues three secrets on the Secrets and Keys page:\nWEBCHAT_SECRET and AUTH_JWT_SECRET, which authenticate the Webchat and\nDirectline channels, and API_JWT_SECRET, which authenticates the management API.\nNone rotates automatically and each must be stored server-side, never embedded in\nclient-delivered code.",
@@ -1550,6 +1664,7 @@
     {
       "Number": "9.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure End User Authentication is Enabled for Azure Health Bot Webchat and Directline Channels (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Health Bot can require end users of the Webchat and Directline channels to\nauthenticate via a signed JSON Web Token before starting a session. The End user\nauthentication setting is Enabled or Disabled; enabling it also unlocks the\nprivacy-rights features and records the user identifier in conversation logs.",
@@ -1564,6 +1679,7 @@
     {
       "Number": "9.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure End User Consent is Required Before Interaction with Azure Health Bot (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Health Bot can require end users to accept the organization's terms of service\nand privacy policy before the conversation proceeds. The consent mechanism is\nEnabled or Disabled, and depends on end user authentication being enabled.\nPrerequisites: Enable end user authentication (see 'Ensure End User Authentication is\nEnabled for Azure Health Bot Webchat and Directline Channels') before enabling\nconsent; the consent mechanism does not function without it.",
@@ -1578,6 +1694,7 @@
     {
       "Number": "9.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Conversation Log Retention is Configured for Azure Health Bot Where Required (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Health Bot conversation logs record each end-user utterance, bot response, and,\nfor authenticated sessions, the end-user identifier. Customers can enable automatic\ndeletion of this log data with a configurable retention period between 1 and 180 days.",
@@ -1592,6 +1709,7 @@
     {
       "Number": "9.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Health Bot Audit Trails are Reviewed on a Defined Schedule (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Health Bot maintains an always-on audit trail recording portal-user changes\nacross seven areas: scenarios, configuration, users, channels, localization, backups,\nand skills. Each entry records the change, such as an added or removed user and role,\nor a changed configuration key. No review or alerting is performed automatically.",
@@ -1606,6 +1724,7 @@
     {
       "Number": "9.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Health Bot Data Connections Use an Authentication Provider Where Required (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Health Bot data connections call backend endpoints such as FHIR servers, Azure\nOpenAI, or Azure AI Search. The Authentication provider setting is None,\nOAuth 2.0 server-to-server, or OAuth 2.0 end-user authentication;\nany connection accessing personal or otherwise sensitive backend data must use a\nvalue other than None.",
@@ -1620,6 +1739,7 @@
     {
       "Number": "11.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a User-Assigned Managed Identity is Configured for the GeoCatalog (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A GeoCatalog authenticates to the Azure Blob Storage it ingests from with one of two\ncredentials: a Shared Access Signature, or a managed identity. The GeoCatalog's User\nassigned identity setting either lists one or more user-assigned managed identities or\nis empty.",
@@ -1634,6 +1754,7 @@
     {
       "Number": "11.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure GeoCatalog Blob Storage Ingestion Sources Use a Managed Identity Rather than a Shared Access Signature (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An ingestion source stores the credentials a GeoCatalog uses to read an Azure Blob\nStorage container: either a managed identity or a Shared Access Signature. This\nrecommendation covers that credential-type choice per source; the storage account's\nnetwork, encryption, and access controls are covered by the CIS Azure Storage\nServices Benchmark.",
@@ -1648,6 +1769,7 @@
     {
       "Number": "11.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Diagnostic Settings are Configured to Capture Audit and Ingestion Logs for the GeoCatalog (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Microsoft Planetary Computer Pro emits Audit Logs (catalog operations and API\ncalls) and Ingestion Logs (data-ingestion outcomes) for a GeoCatalog. Both are\nretained only when a diagnostic setting routes them to a destination, for example Log\nAnalytics. This recommendation covers whether such a setting exists and captures both\ncategories.",
@@ -1662,6 +1784,7 @@
     {
       "Number": "11.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure GeoCatalog RBAC Role Assignments Follow Least Privilege (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Microsoft Planetary Computer Pro defines two resource-specific roles: GeoCatalog\nReader (read-only) and GeoCatalog Administrator (read, write, delete), each\nscoped to the whole GeoCatalog resource with no per-collection or per-item grant. This\nrecommendation covers whether assigned identities hold only the role their function\nrequires.",
@@ -1676,6 +1799,7 @@
     {
       "Number": "11.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Cross-Tenant Partner Application Access to the GeoCatalog is Explicitly Authorized and Scoped to Least Privilege (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Microsoft Planetary Computer Pro supports cross-tenant partner integration: a partner's\nservice principal, created in your tenant, is granted a GeoCatalog role to read from or\nwrite to your catalog across the tenant boundary. This recommendation covers whether\neach partner assignment is intended, authorized, and scoped to least privilege.",
@@ -1690,6 +1814,7 @@
     {
       "Number": "12.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Azure SRE Agent Managed Identity Uses the 'Reader' Permission Level Unless Direct Autonomous Remediation Is Required (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure SRE Agent's managed identity uses a permission level chosen at creation:\nReader or Privileged. Reader grants only monitoring/read roles, routing writes\nthrough an Administrator-authorized on-behalf-of flow; Privileged also grants\nContributor roles for direct writes. Select Reader unless a resource group needs direct\nwrites.",
@@ -1704,6 +1829,7 @@
     {
       "Number": "12.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Managed Resource Groups Assigned to Azure SRE Agent Are Explicitly and Minimally Scoped (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure SRE Agent operates only on its explicitly assigned resource groups; with none\nassigned, its managed identity has no permissions. Assign only the resource groups the\nagent must monitor, and avoid subscription-level Reader unless broad read visibility is\na validated requirement -- each added resource group extends the agent's reach.",
@@ -1718,6 +1844,7 @@
     {
       "Number": "12.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure SRE Agent Response Plans and Scheduled Tasks Affecting Production Use 'Review' Run Mode (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Each Azure SRE Agent response plan and scheduled task has an Agent autonomy\nlevel of Review or Autonomous, defaulting to Autonomous. The global run mode\n(Review, ReadOnly or Autonomous) applies only where a plan or task has no level.\nSet Review on each plan and task that can affect production.",
@@ -1732,6 +1859,7 @@
     {
       "Number": "12.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Global Tool Access Policies Deny Destructive Command Patterns (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Tool access policies gate which tools Azure SRE Agent may invoke; only the global\nscope can deny a tool outright, overriding connector approval and run modes.\nConfigure global deny rules matching destructive command patterns -- for example,\nresource-deletion commands -- so the agent cannot execute them regardless of run\nmode.",
@@ -1746,6 +1874,7 @@
     {
       "Number": "12.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'SRE Agent Administrator' Role Is Restricted to a Minimal, Named Set of Users (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure SRE Agent access uses three IAM roles on the agent resource: SRE Agent\nReader, SRE Agent Standard User, and SRE Agent Administrator. Only SRE\nAgent Administrator can approve proposed actions, authorize on-behalf-of\nelevation, manage connectors, delete resources, and create hooks. Grant it to a\nminimal, named set of users.",
@@ -1760,6 +1889,7 @@
     {
       "Number": "13.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Content Safety Is Integrated for Phi Models Deployed via Managed Compute (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure Phi models deployed to a managed online endpoint (managed compute) have\nAzure AI Content Safety integrated into the inference pipeline that serves them.\nManaged-compute deployments include no built-in content filter, unlike the serverless\npath's integrated filters; screening prompts and completions requires explicitly calling\nthe Azure AI Content Safety service.",

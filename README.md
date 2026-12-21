@@ -18,9 +18,9 @@ Benchmarks are grouped by category, with one folder for each benchmark and versi
 | `README.md` | Counts by level, how to run the scripts, and what they leave out |
 | `l1_*.ps1`, `l2_*.ps1` | PowerShell scripts for Windows and Windows apps |
 | `l1_*.sh`, `l2_*.sh` | Shell scripts for Linux, macOS, Unix, containers, databases and cloud command lines |
-| `remediation.md` | Remediation steps to follow by hand |
+| `remediation.md` | Remediation steps to follow by hand, for every recommendation |
 
-Not every benchmark has scripts. Network devices, phones and web consoles have `remediation.md` only.
+Not every benchmark has scripts, and some scripts only list settings to review: those show as **shell script (review only)** in the list. Network devices, phones and web consoles have `remediation.md` only.
 
 ### Script names
 
@@ -44,8 +44,14 @@ Open PowerShell as administrator in the benchmark's folder.
 # Preview: changes nothing
 powershell -ExecutionPolicy Bypass -File .\l1_windows_11_enterprise_v5.ps1 -WhatIf
 
-# Apply
+# Audit: compare with the benchmark and write a CSV report, change nothing
+powershell -ExecutionPolicy Bypass -File .\l1_windows_11_enterprise_v5.ps1 -Audit
+
+# Apply: the old values are saved in a backup file first
 powershell -ExecutionPolicy Bypass -File .\l1_windows_11_enterprise_v5.ps1
+
+# Undo: put back the old values from that backup file
+powershell -ExecutionPolicy Bypass -File .\l1_windows_11_enterprise_v5.ps1 -Undo .\l1_windows_11_enterprise_v5-backup-DATE.json
 ```
 
 - The scripts set registry values. Password policy, user rights and audit policy are not included, and are listed in each benchmark's README.
@@ -58,9 +64,11 @@ powershell -ExecutionPolicy Bypass -File .\l1_windows_11_enterprise_v5.ps1
 ./l1_ubuntu_linux_24_04_lts_v2.sh --show                   # list the settings and their commands
 sudo ./l1_ubuntu_linux_24_04_lts_v2.sh --apply             # run the ready settings
 sudo ./l1_ubuntu_linux_24_04_lts_v2.sh --apply --only ID   # run one setting by its number
+./l1_ubuntu_linux_24_04_lts_v2.sh --check                  # audit: pass, fail or check by hand
+sudo ./l1_ubuntu_linux_24_04_lts_v2.sh --undo l1_ubuntu_linux_24_04_lts_v2-backup-DATE --apply   # undo a run
 ```
 
-Nothing changes without `--apply`. Every setting has one of two labels:
+Nothing changes without `--apply`. `--apply` saves a copy of `/etc` first, so `--undo` can put the files back. Settings that add lines to a file add each line only once, so a second run changes nothing. Every setting has one of two labels:
 
 - **ready**: runs with `--apply`
 - **review**: needs a decision, has a value to fill in, or could lock you out. It runs only when you name it with `--only`.
@@ -70,14 +78,36 @@ Nothing changes without `--apply`. Every setting has one of two labels:
 | `--profile NAME` | Include settings for one kind of computer: `server`, `workstation`, `master`, `worker` or `edge` |
 | `--skip ID` | Leave out one setting |
 | `--force` | Skip the check for the right operating system |
+| `--check` | Audit: test each setting that has a check, write a CSV report, change nothing |
+| `--undo DIR` | List what a backup folder would put back; add `--apply` to put it back |
+| `--no-backup` | Do not save a copy of `/etc` before `--apply` |
+| `--backup-path DIR` | Also back up another folder, such as `/opt/tomcat/conf` |
 
 Each run with `--apply` writes a log in the current folder. Run cloud scripts without `sudo`, signed in to the right account.
+
+## Checks and tools
+
+Every push and pull request runs the checks in `.github/workflows/checks.yml`:
+
+- `tools/check_repo.py`: folders and file names, `BENCHMARKS.md` links and counts, every JSON file against `schema/benchmark.schema.json`, and every script setting for broken commands
+- `tools/check_powershell.ps1`: the syntax of every PowerShell script
+- `tools/test_ubuntu.sh`: on Ubuntu 24.04, runs `--check`, applies one setting twice, checks it, and undoes it
+
+To work with the JSON files:
+
+```bash
+python3 tools/cis_json.py list --search ubuntu                         # benchmarks and their counts
+python3 tools/cis_json.py show "Operating Systems/CIS-Ubuntu-Linux-24.04-LTS-v2.0.0" --level L1 --format csv > l1.csv
+python3 tools/cis_json.py show FOLDER --search ssh --format table      # search titles and text
+python3 tools/cis_json.py validate                                     # check every JSON file against the schema
+```
 
 ## Limits
 
 - The files were extracted from the CIS PDFs automatically. Check anything important against the original PDF.
 - Where CIS accepts a range of values, the PowerShell scripts use the first one. A comment above each rule shows the full range.
-- The scripts have no undo. Use a snapshot or backup to go back.
+- Undo covers files only: registry values on Windows, and files in `/etc` (on macOS also `/Library/Preferences`) plus any `--backup-path` on Linux and macOS. Installed or removed packages, services, kernel settings and cloud settings are not undone, so keep a snapshot as well.
+- `--check` only tests settings with simple commands (files, permissions, services, packages, sysctl, macOS defaults). The rest are listed as "check by hand"; their audit steps are in the JSON and the spreadsheet.
 - Benchmarks marked `archive` are outdated. Use the newest version for real systems.
 
 ## Source and terms

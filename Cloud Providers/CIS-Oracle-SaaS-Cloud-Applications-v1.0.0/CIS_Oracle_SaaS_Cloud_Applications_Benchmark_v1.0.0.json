@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Oracle SaaS Cloud Applications Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Policy Enforces Length and Rotation (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A strong password policy helps protect Oracle Fusion and EPM SaaS environments\nagainst unauthorized access by enforcing minimum standards for password length,\nrotation, and reuse prevention for both user and administrative accounts.\nAdministrators can configure password policies in:\n• Fusion SaaS (pre-upgrade environments): Security Console Administration\nPassword Policy\n• Fusion SaaS (upgraded environments) and Oracle EPM: OCI IAM Identity\nDomain Console\nRecommended Configuration:\n• Require passwords to be at least 14 characters in length.\n• Prevent reuse of the last five passwords.\n• Require administrative passwords to expire and be changed at least every 365\ndays.\n• Lock accounts after five failed login attempts.\nThese parameters are available and enforceable in both pre-upgrade and post-upgrade\nidentity configurations across Oracle Fusion and EPM SaaS applications.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MFA is Enforced for All SaaS Users (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Multi-Factor Authentication (MFA) requires users to present an additional verification\nfactor beyond username and password. In Oracle Fusion environments, native MFA\nenforcement via Identity Domain sign-on policies functions only after the environment’s\nidentity service is upgraded to OCI IAM. For environments not yet upgraded, MFA must\nremain delegated to an external IdP or await the identity upgrade. Where supported,\nphishing-resistant factors (for example, FIDO2/WebAuthn passkeys or hardware\nsecurity keys) are preferred over SMS or email OTP.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Phishing-Resistant MFA Is Enforced for SaaS Administrators and Privileged Accounts (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Multi-Factor Authentication (MFA) requires users to present an additional verification\nfactor beyond username and password. In Oracle Fusion environments, native MFA\nenforcement via Identity Domain sign-on policies functions only after the environment’s\nidentity service is upgraded to OCI IAM or an external IdP. For environments not yet\nupgraded, MFA must be delegated to an external IdP or await the identity upgrade.\nSaaS Administrators and other SaaS privileged accounts must authenticate using\nphishing-resistant MFA methods such as FIDO2/WebAuthn security keys, platform\npasskeys, or passwordless authentication. Weaker factors such as SMS OTP or email\nOTP should be disabled for administrative and privileged accounts.",
@@ -45,6 +49,7 @@
     {
       "Number": "1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Fusion Applications Administrators Have Access Only to Fusion Applications Resources (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that Fusion Applications Administrators are granted Console access only to\nFusion Applications resources. Their IAM policies must be scoped exclusively to the\nfusion-applications-family resource type, without granting access to other OCI services.",
@@ -58,6 +63,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OCI Console Access Is Restricted to Administrative Accounts (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that only designated administrative accounts are allowed to log in to the Oracle\nCloud Infrastructure (OCI) Console. All non-admin user accounts must have the console\npassword capability disabled, and sign-on policies must restrict Console application\naccess to administrative groups only.",
@@ -71,6 +77,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Privileged and Administrative Roles Are Restricted to Known IP Addresses (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "When Location-Based Access Control (LBAC) is enabled in Oracle Fusion Applications,\nadministrative and privileged roles must not be configured for unrestricted access. In the\nFusion Security Console, privileged roles such as IT Security Manager and Application\nImplementation Consultant include the option “Enable Role for Access from All IP\nAddresses.” This setting should remain disabled, ensuring these roles can only be\naccessed from known and approved IP ranges defined within the LBAC configuration or\nassociated network perimeter.",
@@ -84,6 +91,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Privileged Access is Certified Periodically (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that only authorized users retain\nelevated access, by reviewing users' abilities periodically - monthly for IT administrators\nand quarterly for others.",
@@ -97,6 +105,7 @@
     {
       "Number": "1.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Oracle Break Glass for Fusion Cloud Service Is Enabled (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Oracle Break Glass for Fusion Cloud Service provides a customer-controlled workflow\nthat governs Oracle personnel’s emergency access to the Fusion Cloud database and\nmiddleware tiers. When enabled, Oracle cannot access customer data without explicit\napproval from your designated administrators for each one-off service activity.",
@@ -110,6 +119,7 @@
     {
       "Number": "1.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Basic Authentication Is Blocked for SOAP and REST API Integrations (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Organizations must block the use of Basic Authentication for all SOAP and REST API\nintegrations with Oracle SaaS Applications. This can be achieved by disabling Basic\nAuthentication at the Fusion Applications layer and enforcing OAuth 2.0 as the only\nsupported authentication method. Automated monitoring of Fusion audit logs and OCI\nIAM authentication logs should also be configured to detect and alert on attempted\nBasic Authentication use.",
@@ -123,6 +133,7 @@
     {
       "Number": "1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All API Based Integrations Use OAuth Authentication (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "All API based integrations with Oracle SaaS Applications must use OAuth 2.0\nauthentication configured through the Fusion Identity Domain. Basic Authentication,\nlong-lived static passwords, or legacy authentication mechanisms must not be used for\nAPI or integration access. OAuth provides secure, token-based authentication with\nsupport for scopes, expiration, and revocation.",
@@ -136,6 +147,7 @@
     {
       "Number": "1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Integration Account Secrets Are Rotated on a Regular Schedule (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Oracle SaaS environments often integrate with external systems using service\naccounts, OAuth clients, JWT signing keys, and X.509 certificates. These credentials\nare typically long-lived and, if not rotated regularly, may be compromised or reused by\nunauthorized parties. Organizations should enforce a policy to rotate all integration\naccount secrets on a defined schedule, for example every 90 or 180 days, and update\ndependent integrations accordingly.",
@@ -149,6 +161,7 @@
     {
       "Number": "1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure EPM Automate Credentials Are Protected via Secure Storage (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "EPM Automate requires credentials to execute commands such as data load, snapshot\nmanagement, or audit log export. These credentials must never be stored in plaintext\nwithin scripts or configuration files. Instead, credentials must be secured using Oracle’s\nencrypted password file (created with the encrypt command) or by integrating with\nsecure enterprise credential vaults and OS-level key stores.",
@@ -162,6 +175,7 @@
     {
       "Number": "1.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Dormant Accounts and Orphaned Identities Are Automatically Detected and Disabled (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Dormant accounts and orphaned identities should be detected and disabled using\nautomated identity governance capabilities. Policies should be configured in OCI\nIdentity Domains or integrated identity governance platforms to automatically flag and\ndisable accounts that have not logged in within a defined period, or that have no role\nassignments or ownership.",
@@ -175,6 +189,7 @@
     {
       "Number": "1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Dormant Accounts and Orphaned Identities Are Reviewed and Disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Dormant accounts and orphaned identities should be identified and disabled on a\nregular schedule. Dormant accounts are active accounts that have not been used for a\ndefined period, such as 90 days. Orphaned identities are accounts with no associated\nowner or role assignment. Manual reviews of account activity in Fusion Applications and\nOCI Identity Domains should be conducted at least quarterly to detect such accounts.",
@@ -188,6 +203,7 @@
     {
       "Number": "2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Network Perimeters are Configured in IAM or the Identity Provider (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Network Perimeters restrict where users can sign in to Oracle SaaS applications by\nenforcing trusted IP ranges or network sources. For upgraded environments, this is\nconfigured natively in Oracle Identity Domains. For environments that have not yet been\nupgraded, equivalent controls should be configured in the external identity provider\n(IdP).",
@@ -201,6 +217,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OCI Console Access Is Restricted to Trusted Networks (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that access to the Oracle Cloud Infrastructure (OCI) Console is restricted to\ntrusted networks (secure VPNs or private network endpoints) by configuring IAM\nNetwork Sources",
@@ -215,6 +232,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access to Fusion is restricted via Access Control List (ACL) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "An Access Control List (ACL) restricts connections to Oracle Fusion SaaS environments\nby allowing access only from defined public IP addresses, CIDR ranges, or Oracle\nCloud Infrastructure (OCI) Virtual Cloud Networks (VCNs). This ensures that access is\nlimited to approved enterprise networks and private connectivity options such as\nFastConnect or VPN, while blocking all other traffic by default.",
@@ -229,6 +247,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Location-Based Access Control (LBAC) is enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Location-Based Access Control (LBAC) restricts user access to Oracle Fusion SaaS\nproducts based on network location. It applies to both user interface (UI) and API sign-\nins. Access is allowed only from registered IP ranges, such as corporate offices or VPN\ngateways. Users connecting from unregistered networks receive only generic or limited\naccess unless explicitly permitted.",
@@ -243,6 +262,7 @@
     {
       "Number": "2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Geolocation Filtering with WAF for SaaS is enforced (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Geolocation filtering in WAF for Oracle Fusion Applications restricts access based on\nthe source country or region of incoming requests. WAF policies can be configured to\nallow or block traffic from selected geographies, helping organizations limit access to\nregions where legitimate users are located. This control must be enabled and validated\nthrough a Service Request with Oracle SaaS Operations.",
@@ -256,6 +276,7 @@
     {
       "Number": "2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure IP-Based Filtering with WAF for SaaS is Enforced (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "IP-based filtering in WAF for Oracle Fusion Applications restricts access to trusted\npublic IP addresses or CIDR ranges. WAF rules can allow or block specific IP ranges so\nthat only authorized enterprise networks (such as corporate offices, VPN gateways, or\npartner networks) can reach Fusion Applications. This control must be enabled and\nvalidated through a Service Request with Oracle SaaS Operations.",
@@ -269,6 +290,7 @@
     {
       "Number": "2.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Qualified Target Filtering with WAF for SaaS is Enforced (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Qualified Target Filtering in WAF for Oracle Fusion Applications enables differentiated\naccess control at the module or endpoint level. This allows organizations to apply\nstricter policies for sensitive internal modules while permitting broader access to\nexternally facing modules, such as Supplier Portal and Oracle Recruiting Cloud\nCandidate Experience (ORC). Filtering rules can be defined per qualified target to\nseparate external user traffic (e.g., suppliers, applicants) from internal corporate traffic.\nThis control must be enabled and validated through a Service Request with Oracle\nSaaS Operations.",
@@ -282,6 +304,7 @@
     {
       "Number": "3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Fusion Applications Login, Logout and Session Events are Captured, Exported, and Forwarded to Central Logging (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Capture all user authentication lifecycle events (successful and failed logins, logouts,\nsession creation/termination, token refresh, and session invalidation) from Fusion\nApplications and ensure these events are exported to OCI Audit/Logging and forwarded\nto your centralized SIEM or log repository for retention, correlation, and alerting.\nSample alerts/detection rules:\n• Multiple failed logins from same account or IP within short window.\n• Login from new Geo-location or anonymized IP.\n• Successful login immediately after password reset / privilege change.\n• Concurrent sessions from geographically dispersed IPs for same user.",
@@ -295,6 +318,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure EPM Audit Data is Exported and Centrally Stored (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "EPM Cloud Applications generate audit data that records user sign-ins, administrative\nactions, and configuration changes. This audit data should be exported regularly from\nthe EPM environment to ensure it is retained outside of the application. To ensure audit\nintegrity and long-term availability, these audit records should be periodically exported\nfrom the service and stored in a centralized repository for example on Object Storage.",
@@ -308,6 +332,7 @@
     {
       "Number": "3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure to enable Audit on BI Publisher and OTBI Activity (Execution, Modification, and Usage Analytics) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable auditing and monitoring of all BI Publisher (BIP) and Oracle Transactional\nBusiness Intelligence (OTBI) reporting activity within Oracle Fusion Applications. This\nincludes audit of report executions, catalog object creations, deletions, updates, and\naccess control changes, as well as performance and concurrency usage metrics.\nCentralize this audit data for anomaly detection, insider-threat monitoring, and\ncompliance reporting.",
@@ -321,6 +346,7 @@
     {
       "Number": "3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure BPM Approval Rule and Workflow Configuration Changes Are Audited (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable and monitor auditing for changes to BPM (Business Process Management)\napproval rules and SOA workflow configurations within Oracle Fusion Applications.\nThese rules determine the routing and approval hierarchy for critical business\ntransactions (e.g., expense approvals, journal entries, purchase orders, HR changes).\nBy auditing changes, organizations can maintain accountability for modifications that\nmay alter segregation of duties or bypass established approval hierarchies.",
@@ -334,6 +360,7 @@
     {
       "Number": "3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Logging Pipelines are Monitored for Failures to Prevent Silent Loss of Audit Events (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Audit and monitoring data from Oracle SaaS Applications is often exported and ingested\ninto downstream systems such as Centralized Log Management (CLM) or Security\nInformation and Event Management (SIEM) Platforms. If the export or ingestion\npipelines fail, audit data may silently stop flowing, leaving security teams unaware of\nmissing records. Monitoring and alerting should be enabled on all logging pipelines to\ndetect failures and disruptions in log collection or forwarding.\nIn Oracle SaaS Connector Hub is the recommended log routing services. Organizations\nleveraging multi-cloud or hybrid environments may also use third-party log forwarding\nand observability agents to ensure reliable audit data delivery.",
@@ -347,6 +374,7 @@
     {
       "Number": "4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Changes to Audit Policy Settings Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that changes to Audit Policies are\nappropriate. Audit Policies record the changes made to Fusion Application configuration\nsettings, which in turn determine the applications' behaviors. Each Audit Policy records\nchanges to specific settings. Administrators enable each Audit Policy separately. Once\nan Audit Policy is enabled, audit information is stored without any intervention of the\nuser or any explicit user action. Administrators can also disable any Audit Policy\nseparately - i.e., specify that specific settings' changes will no longer be recorded - and\nre-enable them later.",
@@ -360,6 +388,7 @@
     {
       "Number": "4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Configuration Changes to HCM Security Profile Setups Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that changes to HCM security profiles\nare appropriate. Each profile gives users access to specific kinds of HCM data, like\nspecfic People or specific Payroll records. Each user can be assigned one or more\nprofiles.",
@@ -373,6 +402,7 @@
     {
       "Number": "4.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Unused Custom Roles Are Disabled or Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that unused Custom Roles are\ndisabled, or if they cannot or should not be disabled, that the actions they allow are\nmonitored.",
@@ -386,6 +416,7 @@
     {
       "Number": "4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Changes to Payment Setups Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that Payment configuration changes\nare monitored.",
@@ -399,6 +430,7 @@
     {
       "Number": "4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Unused Business Setups Are Disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that unused business setups are\ndisabled, or if they cannot or should not be disabled, that the actions they allow are\nmonitored. Business setups could include ledgers, suppliers, and customers, to name\nonly a few.",
@@ -412,6 +444,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Configuration Changes to Roles Built for IT Superusers Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that pervasive or substantial abilities\nto configure and change Fusion are monitored.",
@@ -424,6 +457,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Uploaded Files Are Scanned for Viruses and Restricted by Extension Policy (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "In Oracle EPM Cloud, you can enable pre-upload virus scanning using the\nsetVirusScanOnFileUploads command so that files with malware are blocked before\nupload. In addition, enforce a file extension policy to restrict potentially dangerous file\ntypes (executables, scripts) from being uploaded.",
@@ -437,6 +471,7 @@
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Transactions Created/Updated by Fusion Administrators Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that creation, update and approval of\ntransactions by administrators are monitored.",
@@ -449,6 +484,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Assignments of Substantial Access to Fusion Users Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that assignments of pervasive or\nsubstantial abilities to configure and change Fusion, create/approve transactions, and\nview sensitive data are monitored.",
@@ -461,6 +497,7 @@
     {
       "Number": "5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Assignments of Substantial Access to EPM Administrators Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that pervasive or substantial abilities\nto view sensitive data are monitored - for example, data about accounts and financial\ndata.",
@@ -473,6 +510,7 @@
     {
       "Number": "5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Assignments of Substantial Access to Business Users Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that pervasive or substantial abilities\nto view sensitive data are monitored - for example, data about employees or their pay,\nsuppliers, customers, or bank accounts.",
@@ -485,6 +523,7 @@
     {
       "Number": "5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SoD Within Fusion Is Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that the ability to perform an\nunwanted combination of actions within Fusion is monitored.",
@@ -497,6 +536,7 @@
     {
       "Number": "5.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SoD Across Fusion and EPM Is Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that the ability to perform an\nunwanted combination of actions in Fusion and EPM is monitored.",
@@ -509,6 +549,7 @@
     {
       "Number": "5.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SoD Across Fusion and OCI Is Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that the ability to perform an\nunwanted combination of actions in Fusion and its OCI environment is monitored.",
@@ -521,6 +562,7 @@
     {
       "Number": "5.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Fusion ERP Transactions Allowed by SoD Violations Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that ERP transactions that violate\nseparation of duties policies (SoD) are monitored.",
@@ -533,6 +575,7 @@
     {
       "Number": "5.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Fusion HCM Transactions Allowed by SoD Violations Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that HCM transactions that violate\nseparation of duties policies (SoD) are monitored.",
@@ -545,6 +588,7 @@
     {
       "Number": "5.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Shared EPM Accounts Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that sharing of EPM user accounts is\nmonitored.",
@@ -557,6 +601,7 @@
     {
       "Number": "5.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Potential Ghost Employees Are Monitored (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The purpose of this recommendation is to ensure that the ability of employees to be\npaid without working is monitored.",

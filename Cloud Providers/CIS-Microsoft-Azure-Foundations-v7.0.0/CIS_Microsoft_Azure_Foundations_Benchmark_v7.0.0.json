@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Azure Foundations Benchmark v7.0.0",
   "document_version": "7.0.0",
   "recommendations": [
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'security defaults' is Enabled in Microsoft Entra ID (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "[IMPORTANT - Please read the section overview: If your organization pays for\nMicrosoft Entra ID licensing (included in Microsoft 365 E3, E5, F5, or Business\nPremium, and EM&S E3 or E5 licenses) and can use Conditional Access, ignore the\nrecommendations in this section and proceed to the Conditional Access section.]\nSecurity defaults in Microsoft Entra ID make it easier to be secure and help protect your\norganization. Security defaults contain preconfigured security settings for common\nattacks.\nSecurity defaults is available to everyone. The goal is to ensure that all organizations\nhave a basic level of security enabled at no extra cost. You may turn on security\ndefaults in the Azure portal.",
@@ -19,6 +21,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Require Multifactor Authentication to register or join devices with Microsoft Entra' is set to 'Yes' (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Note: This recommendation is only relevant if your subscription is using Per-User MFA.\nIf your organization is licensed to use Conditional Access, the preferred method of\nrequiring MFA to join devices to Entra ID is to use a Conditional Access policy (see\nadditional information below for link).\nJoining or registering devices to Microsoft Entra ID should require multi-factor\nauthentication.",
@@ -33,6 +36,7 @@
     {
       "Number": "5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Per-user MFA' Status is 'Enabled' or 'Enforced' for All Users (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "[IMPORTANT - Please read the section overview: If your organization pays for\nMicrosoft Entra ID licensing (included in Microsoft 365 E3, E5, F5, or Business\nPremium, and EM&S E3 or E5 licenses) and can use Conditional Access, ignore the\nrecommendations in this section and proceed to the Conditional Access section.]\nEnable multifactor authentication for all users.\nNote: Since 2024, Azure has been rolling out mandatory multifactor authentication. For\nmore information:\n• https://azure.microsoft.com/en-us/blog/announcing-mandatory-multi-factor-\nauthentication-for-azure-sign-in\n• https://learn.microsoft.com/en-us/entra/identity/authentication/concept-\nmandatory-multifactor-authentication",
@@ -47,6 +51,7 @@
     {
       "Number": "5.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Allow users to remember multifactor authentication on devices they trust' is Disabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "[IMPORTANT - Please read the section overview: If your organization pays for\nMicrosoft Entra ID licensing (included in Microsoft 365 E3, E5, F5, or Business\nPremium, and EM&S E3 or E5 licenses) and can use Conditional Access, ignore the\nrecommendations in this section and proceed to the Conditional Access section.]\nDo not allow users to remember multi-factor authentication on devices.",
@@ -60,6 +65,7 @@
     {
       "Number": "5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Azure Admin Accounts Are Not Used for Daily Operations (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Microsoft Azure admin accounts should not be used for routine, non-administrative\ntasks.",
@@ -72,6 +78,7 @@
     {
       "Number": "5.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Guest Users are Reviewed on a Regular Basis (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Microsoft Entra ID has native and extended identity functionality allowing you to invite\npeople from outside your organization to be guest users in your cloud account and sign\nin with their own work, school, or social identities.\nWhile an automated assessment procedure exists for this recommendation, the\nassessment status remains manual. Evaluating the appropriateness of guest users\nrequires a manual review, as it depends on the specific needs and context of each\norganization and environment.",
@@ -86,6 +93,7 @@
     {
       "Number": "5.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure That Use of the 'User Access Administrator' Role is Restricted (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The User Access Administrator role grants the ability to view all resources and manage\naccess assignments at any subscription or management group level within the tenant.\nDue to its high privilege level, this role assignment should be removed immediately after\ncompleting the necessary changes at the root scope to minimize security risks.",
@@ -99,6 +107,7 @@
     {
       "Number": "5.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that All 'Privileged' Role Assignments are Periodically Reviewed (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodic review of privileged role assignments is performed to ensure that the privileged\nroles assigned to users are accurate and appropriate.",
@@ -110,6 +119,7 @@
     {
       "Number": "5.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Disabled User Accounts do not Have Read, Write, or Owner Permissions (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "When a user account is disabled, any Azure role assignments it holds (including read,\nwrite, or owner permissions) remain in place unless they are explicitly removed, leaving\nlatent access attached to an account that is no longer in active use. Remove read, write,\nand owner role assignments from disabled Azure user accounts. While an automated\nassessment procedure exists for this recommendation, the assessment status remains\nmanual. Removing role assignments from disabled user accounts depends on the\ncontext and requirements of each organization and environment.",
@@ -123,6 +133,7 @@
     {
       "Number": "5.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Tenant Creator' Role Assignments are Periodically Reviewed (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Perform a periodic review of the Tenant Creator role assignment to ensure that the\nassignments are accurate and appropriate.\nThis recommendation should be applied alongside the recommendation Ensure that\n'Restrict non-admin users from creating tenants' is set to 'Yes'.",
@@ -136,6 +147,7 @@
     {
       "Number": "5.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All Non-privileged Role Assignments are Periodically Reviewed (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Perform a periodic review of non-privileged role assignments to ensure that the non-\nprivileged roles assigned to users are appropriate.\nNote: Determining 'appropriate' assignments requires a clear understanding of your\norganization's personnel, systems, policies, and security requirements. This cannot be\neffectively prescribed in a procedure.",
@@ -149,6 +161,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that No Custom Subscription Administrator Roles Exist (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The principle of least privilege should be followed and only necessary privileges should\nbe assigned instead of allowing full administrative access.",
@@ -162,6 +175,7 @@
     {
       "Number": "5.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that a Dedicated Role is Assigned Permissions for Administering Resource Locks (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Resource locks prevent deletion or modification of a subscription, resource group, or\nresource regardless of a user's role. A dedicated role that grants only lock permissions,\neither the built-in Locks Contributor role or a custom role, lets designated administrators\nmanage locks without holding Owner or User Access Administrator.",
@@ -176,6 +190,7 @@
     {
       "Number": "5.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Subscription leaving Microsoft Entra tenant' and 'Subscription entering Microsoft Entra tenant' is set to 'Permit no one' (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Users who are set as subscription owners are able to make administrative changes to\nthe subscriptions and move them into and out of Microsoft Entra ID.",
@@ -189,6 +204,7 @@
     {
       "Number": "5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure there are between 2 and 3 Subscription Owners (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The Owner role in Azure grants full control over all resources in a subscription, including\nthe ability to assign roles to others.",
@@ -202,6 +218,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the default management group for new subscriptions is not the root management group (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A tenant places each new subscription under one of two scopes: the root management\ngroup, or another management group the organization designates. The Default\nmanagement group hierarchy setting selects between them for the whole tenant.\nPrerequisites: Create the management group that will receive new subscriptions and\nassign it the policies and role assignments that new subscriptions must carry.",
@@ -215,6 +232,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure creating management groups requires write permission on the root management group (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A tenant permits management group creation under one of two rules: any user or\nservice principal in the tenant, or only principals granted management group write\npermission on the root management group. The Require write permissions for\ncreating new management groups setting selects between them.\nPrerequisites: Grant management group write permission on the root management\ngroup to every user and pipeline identity that must continue to create management\ngroups.",
@@ -229,6 +247,7 @@
     {
       "Number": "5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Emergency Access Accounts Can Regain Azure Resource Access (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Microsoft Entra ID roles grant no Azure RBAC, so a tenant can lose all ability to manage\nits subscriptions while Global Administrators remain. A Global Administrator restores\naccess by setting Access management for Azure resources to Yes, which\ngrants root-scope access. Maintain emergency access accounts (aka \"break-glass\naccounts\") and a tested recovery procedure.",
@@ -243,6 +262,7 @@
     {
       "Number": "5.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Service Principals Holding Azure Role Assignments Do Not Use Client Secrets (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A service principal that holds an Azure role assignment signs in with a client secret, a\ncertificate, or a federated credential, unless it is a managed identity, which has no\nreadable credential.\nPrerequisites: Move each workload that signs in with a client secret to a managed\nidentity, a federated credential, or a certificate, and confirm it works before removing the\nsecret.",
@@ -257,6 +277,7 @@
     {
       "Number": "5.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Role Assignment Management is Delegated with the 'Role Based Access Control Administrator' Role and Conditions (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Role assignment management is delegated through User Access Administrator,\nor through Role Based Access Control Administrator with or without a role\nassignment condition that limits the roles and principals the delegate can assign. Root-\nscope assignments are covered by 'Ensure That Use of the 'User Access Administrator'\nRole is Restricted'.\nPrerequisites: Identify the roles and principal types each delegate assigns, including\nautomation pipelines, so the condition does not block required assignments.",
@@ -271,6 +292,7 @@
     {
       "Number": "6.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that a 'Diagnostic Setting' Exists for Subscription Activity Logs (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A subscription's activity log is exported only when the subscription has a diagnostic\nsetting that sends it to a Log Analytics workspace, storage account, event hub, or\npartner solution. Diagnostic settings for individual resources are covered by the\nrecommendation Ensure that Azure Monitor Resource Logging is\nEnabled for All Services that Support it.",
@@ -285,6 +307,7 @@
     {
       "Number": "6.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Diagnostic Setting Captures Appropriate Categories (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A subscription's activity log diagnostic setting exports only the categories selected in it,\nfrom eight: Administrative, ServiceHealth, ResourceHealth, Alert,\nAutoscale, Recommendation, Security, and Policy. Four are required:\nAdministrative, Alert, Policy, and Security. The setting's existence is covered\nby Ensure that a 'Diagnostic Setting' Exists for Subscription\nActivity Logs.",
@@ -297,6 +320,7 @@
     {
       "Number": "6.1.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the Storage Account Containing the Container with Activity Logs is Encrypted with Customer-managed Key (CMK) (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Customer-managed keys introduce additional depth to security by providing a means to\nmanage access control for encryption keys. Where compliance and security frameworks\nindicate the need, and organizational capacity allows, sensitive data at rest can be\nencrypted using customer-managed keys (CMK) rather than Microsoft-managed keys.",
@@ -311,6 +335,7 @@
     {
       "Number": "6.1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Logging for Azure Key Vault is 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A key vault exports resource logs only through a diagnostic setting, which captures the\nAuditEvent log of vault requests through the audit category group, the allLogs\ncategory group, or the AuditEvent category. allLogs also adds\nAzurePolicyEvaluationDetails, which is optional because it records Azure Policy\nevaluations rather than vault requests.",
@@ -324,6 +349,7 @@
     {
       "Number": "6.1.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Network Security Group Flow Logs are Captured and Sent to Log Analytics (LEGACY) (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Existing network security group flow logs should stay enabled and send traffic analytics\nto a central Log Analytics workspace until they are migrated to virtual network flow logs.\nWhere a subscription has no network security group flow logs, this recommendation is\nsatisfied by Ensure that Virtual Network Flow Logs are Captured and\nSent to Log Analytics.\nWarning: Network security group flow logs retire on September 30, 2027; new ones\ncannot be created after June 30, 2025, and Azure deletes the remaining flow log\nresources at retirement.",
@@ -337,6 +363,7 @@
     {
       "Number": "6.1.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Virtual Network Flow Logs are Captured and Sent to Log Analytics (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure that virtual network flow logs are captured and fed into a central log analytics\nworkspace.",
@@ -350,6 +377,7 @@
     {
       "Number": "6.1.1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that a Microsoft Entra Diagnostic Setting Exists to Send Microsoft Graph Activity Logs to an Appropriate Destination (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure that a Microsoft Entra diagnostic setting is configured to send Microsoft Graph\nactivity logs to a suitable destination, such as a Log Analytics workspace, storage\naccount, or event hub. This enables centralized monitoring and analysis of all HTTP\nrequests that the Microsoft Graph service receives and processes for a tenant.",
@@ -363,6 +391,7 @@
     {
       "Number": "6.1.1.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that a Microsoft Entra Diagnostic Setting Exists to Send Microsoft Entra Activity Logs to an Appropriate Destination (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure that a Microsoft Entra diagnostic setting is configured to send Microsoft Entra\nactivity logs to a suitable destination, such as a Log Analytics workspace, storage\naccount, or event hub. This enables centralized monitoring and analysis of Microsoft\nEntra activity logs.",
@@ -377,6 +406,7 @@
     {
       "Number": "6.1.1.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Intune Logs are Captured and Sent to Log Analytics (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure that Intune logs are captured and fed into a central log analytics workspace.",
@@ -390,6 +420,7 @@
     {
       "Number": "6.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Create Policy Assignment (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert for the Create Policy Assignment event.",
@@ -404,6 +435,7 @@
     {
       "Number": "6.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert exists for Delete Policy Assignment (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert for the Delete Policy Assignment event.",
@@ -418,6 +450,7 @@
     {
       "Number": "6.1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Create or Update Network Security Group (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an Activity Log Alert for the Create or Update Network Security Group event.",
@@ -431,6 +464,7 @@
     {
       "Number": "6.1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Delete Network Security Group (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert for the Delete Network Security Group event.",
@@ -444,6 +478,7 @@
     {
       "Number": "6.1.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Create or Update Security Solution (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert for the Create or Update Security Solution event.",
@@ -457,6 +492,7 @@
     {
       "Number": "6.1.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Delete Security Solution (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert for the Delete Security Solution event.",
@@ -470,6 +506,7 @@
     {
       "Number": "6.1.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Create or Update SQL Server Firewall Rule (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert for the Create or Update SQL Server Firewall Rule event.",
@@ -483,6 +520,7 @@
     {
       "Number": "6.1.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Delete SQL Server Firewall Rule (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert for the Delete SQL Server Firewall Rule event.",
@@ -496,6 +534,7 @@
     {
       "Number": "6.1.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Create or Update Public IP Address (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert for the Create or Update Public IP Address event.",
@@ -509,6 +548,7 @@
     {
       "Number": "6.1.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Delete Public IP Address (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert for the Delete Public IP Address event.",
@@ -522,6 +562,7 @@
     {
       "Number": "6.1.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that an Activity Log Alert Exists for Service Health (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert for Service Health.",
@@ -535,6 +576,7 @@
     {
       "Number": "6.1.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Create Role Assignment (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert rule that notifies an action group whenever the activity log\nrecords the Create role assignment operation in the Administrative category.\nThe rule covers role assignments made at the subscription scope and at every resource\ngroup and resource beneath it.",
@@ -549,6 +591,7 @@
     {
       "Number": "6.1.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Delete Role Assignment (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert rule that notifies an action group whenever the activity log\nrecords the Delete role assignment operation in the Administrative category.\nThe rule covers role assignments removed at the subscription scope and at every\nresource group and resource beneath it.",
@@ -563,6 +606,7 @@
     {
       "Number": "6.1.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Create or Update Policy Exemption (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert rule that notifies an action group whenever the activity log\nrecords the Create policy exemption operation in the Administrative\ncategory. The operation covers both new exemptions and changes to existing ones at\nor below the subscription scope.",
@@ -577,6 +621,7 @@
     {
       "Number": "6.1.2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Delete Diagnostic Setting (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert rule that notifies an action group whenever the activity log\nrecords the Delete diagnostic setting operation in the Administrative\ncategory. Resource diagnostic settings and the subscription's activity log export setting\nshare this operation name.",
@@ -591,6 +636,7 @@
     {
       "Number": "6.1.2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Delete Resource Lock (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert rule that notifies an action group whenever the activity log\nrecords the Delete management locks operation in the Administrative\ncategory. The operation covers resource locks on the subscription, its resource groups\nand individual resources.",
@@ -605,6 +651,7 @@
     {
       "Number": "6.1.2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Activity Log Alert Exists for Update Key Vault Access Policy (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Create an activity log alert rule that notifies an action group whenever the activity log\nrecords the key vault Update Access Policy operation in the Administrative\ncategory. The alert fires only for vaults that use the vault access policy permission\nmodel.",
@@ -619,6 +666,7 @@
     {
       "Number": "6.1.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Application Insights are Configured (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Application Insights within Azure act as an Application Performance Monitoring solution\nproviding valuable data into how well an application performs and additional information\nwhen performing incident response. The types of log data collected include application\nmetrics, telemetry data, and application trace logging data providing organizations with\ndetailed information about application activity and application transactions. Both data\nsets help organizations adopt a proactive and retroactive means to handle security and\nperformance related metrics within their modern applications.",
@@ -632,6 +680,7 @@
     {
       "Number": "6.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Azure Monitor Resource Logging is Enabled for All Services that Support it (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Resource Logs capture activity to the data access plane while the Activity log is a\nsubscription-level log for the control plane. Resource-level diagnostic logs provide\ninsight into operations that were performed within that resource itself; for example,\nreading or updating a secret from a Key Vault. Currently, 95 Azure resources support\nAzure Monitoring (See the more information section for a complete list), including\nNetwork Security Groups, Load Balancers, Key Vault, AD, Logic Apps, and CosmosDB.\nThe content of these logs varies by resource type.\nA number of back-end services were not configured to log and store Resource Logs for\ncertain activities or for a sufficient length. It is crucial that monitoring is correctly\nconfigured to log all relevant activities and retain those logs for a sufficient length of\ntime. Given that the mean time to detection in an enterprise is 240 days, a minimum\nretention period of two years is recommended.\nWhile an automated assessment procedure exists for this recommendation, the\nassessment status remains manual. Determining whether resource logging should be\nenabled for specific resources depends on the context and requirements of each\norganization and environment.",
@@ -646,6 +695,7 @@
     {
       "Number": "6.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Basic, Free, and Consumption SKUs are not used on Production artifacts requiring monitoring and SLA (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "The use of Basic, Free, or Consumption SKUs in Azure, whilst cost effective, have\nsignificant limitations in terms of what can be monitored and what support can be\nrealized from Microsoft. Typically, these SKUs do not have a service SLA and Microsoft\nmay refuse to provide support for them. Furthermore, they offer reduced or no high\navailability guarantees and have limited observability and diagnostic capabilities. As a\nresult, Microsoft may limit or refuse support for workloads running on these SKUs.\nConsequently Basic, Free, or Consumption SKUs should never be used for\nproduction workloads unless your organization explicitly approved it as an exception.\nWhile an automated assessment procedure exists for this recommendation, the\nassessment status remains manual. Determining appropriate SKUs depends on the\ncontext and requirements of each organization and environment.",
@@ -659,6 +709,7 @@
     {
       "Number": "6.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Public Network Access' for Ingestion and Queries is 'Disabled' for Log Analytics Workspaces (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A Log Analytics workspace accepts ingestion and queries from any network, or only\nfrom networks connected through an Azure Monitor Private Link Scope (AMPLS). The\nAllow public network access for ingestion and Allow public network\naccess for queries settings select between them; each is Enabled (Yes),\nDisabled (No), or SecuredByPerimeter.\nPrerequisites: Link the workspace to an Azure Monitor Private Link Scope reached\nthrough a private endpoint with private DNS from every network whose agents, clients,\nor users send data to or query it.",
@@ -673,6 +724,7 @@
     {
       "Number": "6.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Resource Locks are set for Mission-Critical Azure Resources (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Resource Manager locks restrict deletion or modification of a subscription, resource\ngroup, or resource for all users, regardless of their role assignments. A CanNotDelete\nlock lets authorized users read and modify a resource but not delete it; a ReadOnly\nlock lets them read it but not modify or delete it, similar to the Reader role.\nWhile an automated assessment procedure exists for this recommendation, the\nassessment status remains manual. Determining resources that require resource locks\ndepends on the context and requirements of each organization and environment.",
@@ -686,6 +738,7 @@
     {
       "Number": "7.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RDP Access from the Internet is Evaluated and Restricted (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Network security groups should be periodically evaluated for port misconfigurations.\nWhere RDP is not explicitly required and narrowly configured for resources attached to\na network security group, Internet-level access to Azure resources should be restricted\nor eliminated.",
@@ -698,6 +751,7 @@
     {
       "Number": "7.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that WinRM Access from the Internet is Evaluated and Restricted (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Network security groups should be periodically evaluated for port misconfigurations.\nWhere Windows Remote Management (WinRM) access (TCP ports 5985 and 5986) is\nnot explicitly required and narrowly configured for resources attached to a network\nsecurity group, Internet-level access to Azure resources should be restricted or\neliminated.",
@@ -712,6 +766,7 @@
     {
       "Number": "7.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that HTTP(S) access from the Internet is evaluated and restricted (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Network security groups should be periodically evaluated for port misconfigurations.\nWhere HTTP(S) is not explicitly required and narrowly configured for resources\nattached to a network security group, Internet-level access to Azure resources should\nbe restricted or eliminated.",
@@ -725,6 +780,7 @@
     {
       "Number": "7.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that UDP Port Access from the Internet is Evaluated and Restricted (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Network security groups should be periodically evaluated for port misconfigurations.\nWhere UDP is not explicitly required and narrowly configured for resources attached to\na network security group, Internet-level access to Azure resources should be restricted\nor eliminated.",
@@ -737,6 +793,7 @@
     {
       "Number": "7.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SSH Access from the Internet is Evaluated and Restricted (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Network security groups should be periodically evaluated for port misconfigurations.\nWhere SSH is not explicitly required and narrowly configured for resources attached to\na network security group, Internet-level access to Azure resources should be restricted\nor eliminated.",
@@ -749,6 +806,7 @@
     {
       "Number": "7.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Database Port Access from the Internet is Evaluated and Restricted (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Network security group inbound rules decide whether a database engine on a virtual\nmachine accepts connections from the Internet. In scope are the default ports of SQL\nServer, Oracle, MySQL, PostgreSQL, Redis, and MongoDB; the CIS Microsoft Azure\nDatabase Services Benchmark covers managed database services.",
@@ -763,6 +821,7 @@
     {
       "Number": "7.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTP2' is Set to 'Enabled' on Azure Application Gateway (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable HTTP/2 for improved performance, efficiency, and security.\nHTTP/2 protocol support is available to clients that connect to application gateway\nlisteners only. Communication with backend server pools is always HTTP/1.1.",
@@ -776,6 +835,7 @@
     {
       "Number": "7.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SSL Policy's 'Min protocol version' is Set to 'TLSv1_2' or Higher on Azure Application Gateway (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Application Gateway sets the minimum TLS version for client connections\nthrough its SSL policy, at the gateway and in each SSL profile. The Min protocol\nversion selects TLSv1_0, TLSv1_1, TLSv1_2, or TLSv1_3; Microsoft no longer\nsupports TLS 1.0 or 1.1, but a gateway can carry policies that allow them.",
@@ -790,6 +850,7 @@
     {
       "Number": "7.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the SSL Policy's 'Min protocol version' is Set to 'TLSv1_3' on Azure Application Gateway (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Application Gateway sets the minimum TLS version for client connections\nthrough its SSL policy, at the gateway and in each SSL profile. The Min protocol\nversion selects TLSv1_2 or TLSv1_3 on a supported policy, and only a CustomV2\npolicy can select TLSv1_3.\nPrerequisites: Confirm from the gateway's Client TLS protocol metric that no\nclient that must keep access still connects with TLS 1.2.",
@@ -804,6 +865,7 @@
     {
       "Number": "7.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Bot Protection is Enabled in Azure Web Application Firewall Policy on Azure Application Gateway (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable bot protection on the Web Application Firewall to block or log requests from\nknown malicious IP addresses identified through the Microsoft Threat Intelligence feed.",
@@ -817,6 +879,7 @@
     {
       "Number": "7.2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Request Body Inspection is Enabled in Azure Web Application Firewall policy on Azure Application Gateway (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable request body inspection so that the Web Application Firewall evaluates the\ncontents of HTTP message bodies for potential threats.",
@@ -830,6 +893,7 @@
     {
       "Number": "7.2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure Web Application Firewall (WAF) is Enabled on Azure Application Gateway (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Web Application Firewall helps protect applications from common exploits and\nattacks by inspecting and filtering incoming traffic.",
@@ -843,6 +907,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Public IP Addresses are Evaluated on a Periodic Basis (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Public IP Addresses provide tenant accounts with Internet connectivity for resources\ncontained within the tenant. During the creation of certain resources in Azure, a Public\nIP Address may be created. All Public IP Addresses within the tenant should be\nperiodically reviewed for accuracy and necessity.\nWhile an automated assessment procedure exists for this recommendation, the\nassessment status remains manual. Evaluating the appropriateness of public IP\naddresses requires a manual review, as it depends on the specific needs and context of\neach organization and environment.",
@@ -855,6 +920,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Subnets Are Associated with Network Security Groups (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Each subnet must have an associated network security group to filter its traffic; an\nunassociated subnet's Network security group setting shows None.\nGatewaySubnet, AzureFirewallSubnet, and RouteServerSubnet do not\nsupport a network security group, and Microsoft reserves\nAzureFirewallManagementSubnet for the firewall's management traffic, so all four\nare out of scope.\nPrerequisites: (Only if using Azure Bastion) Before associating a network security\ngroup with AzureBastionSubnet, add every inbound and outbound rule Azure\nBastion requires; Azure rejects the association otherwise, and a later deny rule that\nshadows them breaks Bastion connections.",
@@ -868,6 +934,7 @@
     {
       "Number": "7.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Network Watcher is 'Enabled' for Azure Regions That are in Use (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable Network Watcher for physical regions in Azure subscriptions.",
@@ -881,6 +948,7 @@
     {
       "Number": "7.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Virtual Network Flow Log Retention Days is Set to Greater than or Equal to 90 (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure that virtual network flow logs are retained for greater than or equal to 90 days.",
@@ -895,6 +963,7 @@
     {
       "Number": "7.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Authentication type' is Set to 'Microsoft Entra ID' Only for Azure VPN Gateway Point-to-Site Configuration (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure VPN Gateway point-to-site connections authenticate clients with any combination\nof Azure certificate, RADIUS authentication, and Microsoft Entra ID.\nThe Authentication type setting selects which of these methods the gateway\naccepts.\nPrerequisites: Before removing certificate or RADIUS authentication, add Microsoft\nEntra ID alongside it and deploy the Azure VPN Client profile to every point-to-site user,\nas the first remediation step describes.",
@@ -908,6 +977,7 @@
     {
       "Number": "7.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Network Security Groups override the default 'VirtualNetwork' allow rules (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A network security group filters traffic by security rules evaluated in priority order until\nthe first match. By default, the AllowVnetInBound and AllowVnetOutBound rules\npermit all traffic identified with the VirtualNetwork service tag. A default-deny\nposture adds an explicit rule, evaluated after every allow rule, that denies all other\ntraffic.\nPrerequisites: Identify every required inbound and outbound path, including Azure\nplatform traffic such as load balancer health probes, and create narrowly scoped higher-\npriority allow rules before adding the deny rule.",
@@ -922,6 +992,7 @@
     {
       "Number": "7.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure Network Security Perimeter is Used to Secure Azure Platform-as-a-service Resources (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "A network security perimeter association places a PaaS resource in one of three access\nmodes: Transition (API value Learning), which falls back to the resource's firewall\nwhen no perimeter rule matches; Audit, which logs access decisions; or Enforced,\nwhich applies only perimeter rules. The Access mode setting selects among them.\nNote: Although this recommendation can be audited by command, it is Manual because\nwhich resources belong in which perimeter and profile depends on each organization.\nPrerequisites: Enable the perimeter's diagnostic logs, review them in Transition\nmode, and add access rules for every legitimate caller before setting Enforced, or that\ntraffic is denied.",
@@ -936,6 +1007,7 @@
     {
       "Number": "7.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure Web Application Firewall (WAF) is Enabled on Azure Front Door (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Web Application Firewall (WAF) on Azure Front Door inspects incoming HTTP\nand HTTPS requests at the Microsoft network edge and blocks common exploits before\nthey reach the origin. Ensure every domain served by an Azure Front Door Standard or\nPremium profile is associated with an enabled WAF policy.",
@@ -950,6 +1022,7 @@
     {
       "Number": "7.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Default outbound access' is Set to 'Disabled' for Virtual Network Subnets (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Virtual machines without an explicit outbound method reach public endpoints through\ndefault outbound access, a Microsoft-owned public IP address, unless their subnet is\nprivate. The subnet's Default outbound access setting is Enabled or Disabled\n(private); delegated subnets and the subnets reserved for gateways, Azure Firewall,\nRoute Server, and Bastion are out of scope.\nPrerequisites: Give each virtual machine that needs public endpoints an explicit\noutbound method, such as a NAT gateway, before disabling default outbound access.",
@@ -964,6 +1037,7 @@
     {
       "Number": "7.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Network Security Group Flow Log Retention Days is Set to Greater than or equal to 90 (LEGACY) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Network security group (NSG) flow logs record IP traffic that passes through an NSG to\na storage account. Each flow log's Retention days setting is 0, which keeps records\nindefinitely, or a number of days after which records are deleted.\nWarning: NSG flow logs retire on September 30, 2027, and new NSG flow logs cannot\nbe created after June 30, 2025; migrate to virtual network flow logs and apply the\nrecommendation Ensure that Virtual Network Flow Log Retention Days\nis Set to Greater than or Equal to 90.\nNote: This recommendation applies only to NSG flow logs still in use; an NSG flow log\nleft disabled by migration to virtual network flow logs is out of scope and should be\ndeleted, not re-enabled.",
@@ -977,6 +1051,7 @@
     {
       "Number": "8.1.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Microsoft Defender CSPM is Set to 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable Microsoft Defender CSPM to continuously assess cloud resources for security\nmisconfigurations, compliance risks, and exposure to threats.",
@@ -990,6 +1065,7 @@
     {
       "Number": "8.1.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Microsoft Defender for APIs is Set to 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Microsoft Defender for APIs offers full lifecycle protection, detection, and response\ncoverage for APIs.\nWhile an automated assessment procedure exists for this recommendation, the\nassessment status remains manual. Due to its potentially high cost, Microsoft Defender\nfor APIs may not be suitable for all environments and should be evaluated carefully\nbefore implementation.",
@@ -1003,6 +1079,7 @@
     {
       "Number": "8.1.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Defender for Servers is Set to 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Defender for Servers is a Microsoft Defender for Cloud plan that protects Azure and\nnon-Azure machines. Its Status is On or Off; when On, the subplan is Plan 1, which\nprovides the Defender for Endpoint integration, or Plan 2, which adds agentless\nscanning, file integrity monitoring, and just-in-time VM access.",
@@ -1016,6 +1093,7 @@
     {
       "Number": "8.1.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Vulnerability assessment for machines' Component Status is set to 'On' (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable vulnerability assessment for machines on both Azure and hybrid (Arc enabled)\nmachines.",
@@ -1030,6 +1108,7 @@
     {
       "Number": "8.1.3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Endpoint protection' Component Status is set to 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "The Endpoint protection component enables Microsoft Defender for Endpoint (formerly\n'Advanced Threat Protection' or 'ATP' or 'WDATP' - see additional info) to communicate\nwith Microsoft Defender for Cloud.\nImportant: When enabling integration between DfE & DfC it needs to be taken into\naccount that this will have some side effects that may be undesirable.\n1. For server 2019 & above if defender is installed (default for these server SKUs)\nthis will trigger a deployment of the new unified agent and link to any of the\nextended configuration in the Defender portal.\n2. If the new unified agent is required for server SKUs of Win 2016 or Linux and\nlower there is additional integration that needs to be switched on and agents\nneed to be aligned.",
@@ -1044,6 +1123,7 @@
     {
       "Number": "8.1.3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Agentless scanning for machines' Component Status is Set to 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Using disk snapshots, the agentless scanner scans for installed software,\nvulnerabilities, and plain text secrets.",
@@ -1058,6 +1138,7 @@
     {
       "Number": "8.1.3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'File Integrity Monitoring' Component Status is Set to 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "File Integrity Monitoring (FIM) examines operating system files, Windows registries,\napplication software, and Linux system files for changes that might indicate an attack or\ncompromise.",
@@ -1072,6 +1153,7 @@
     {
       "Number": "8.1.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That Microsoft Defender for Containers Is Set To 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Microsoft Defender for Containers helps improve, monitor, and maintain the security of\ncontainerized assets—including Kubernetes clusters, nodes, workloads, container\nregistries, and images—across multi-cloud and on-premises environments.\nBy default, when enabling the plan through the Azure Portal, Microsoft Defender for\nContainers automatically configures the following components:\n• Agentless scanning for machines\n• Defender sensor for runtime protection\n• Azure Policy for enforcing security best practices\n• K8S API access for monitoring and threat detection\n• Registry access for vulnerability assessment\nNote: Microsoft Defender for Container Registries ('ContainerRegistry') is deprecated\nand has been replaced by Microsoft Defender for Containers ('Containers').",
@@ -1086,6 +1168,7 @@
     {
       "Number": "8.1.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That Microsoft Defender for Storage Is Set To 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Turning on Microsoft Defender for Storage enables threat detection for Storage,\nproviding threat intelligence, anomaly detection, and behavior analytics in the Microsoft\nDefender for Cloud.",
@@ -1099,6 +1182,7 @@
     {
       "Number": "8.1.6.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That Microsoft Defender for App Services Is Set To 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Turning on Microsoft Defender for App Service enables threat detection for App Service,\nproviding threat intelligence, anomaly detection, and behavior analytics in the Microsoft\nDefender for Cloud.",
@@ -1112,6 +1196,7 @@
     {
       "Number": "8.1.7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That Microsoft Defender for Azure Cosmos DB Is Set To 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Microsoft Defender for Azure Cosmos DB detects potential SQL injection attempts,\nknown bad actors, and suspicious access patterns, and identifies potential exploitation\nof Azure Cosmos DB accounts through compromised identities or malicious insiders. It\nraises security alerts in Microsoft Defender for Cloud.",
@@ -1126,6 +1211,7 @@
     {
       "Number": "8.1.7.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That Microsoft Defender for Open-Source Relational Databases Is Set To 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Turning on Microsoft Defender for Open-source relational databases enables threat\ndetection for Open-source relational databases, providing threat intelligence, anomaly\ndetection, and behavior analytics in the Microsoft Defender for Cloud.",
@@ -1139,6 +1225,7 @@
     {
       "Number": "8.1.7.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That Microsoft Defender for (Managed Instance) Azure SQL Databases Is Set To 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Turning on Microsoft Defender for Azure SQL Databases enables vulnerability\nassessment and threat detection for Azure SQL Database and Azure SQL Managed\nInstance, providing threat intelligence, anomaly detection, and behavior analytics in\nMicrosoft Defender for Cloud.",
@@ -1152,6 +1239,7 @@
     {
       "Number": "8.1.7.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That Microsoft Defender for SQL Servers on Machines Is Set To 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Turning on Microsoft Defender for SQL servers on machines enables threat detection\nfor SQL servers on machines, providing threat intelligence, anomaly detection, and\nbehavior analytics in Microsoft Defender for Cloud.",
@@ -1165,6 +1253,7 @@
     {
       "Number": "8.1.8.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That Microsoft Defender for Key Vault Is Set To 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Turning on Microsoft Defender for Key Vault enables threat detection for Key Vault,\nproviding threat intelligence, anomaly detection, and behavior analytics in the Microsoft\nDefender for Cloud.",
@@ -1178,6 +1267,7 @@
     {
       "Number": "8.1.9.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That Microsoft Defender for Resource Manager Is Set To 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Microsoft Defender for Resource Manager scans incoming administrative requests to\nchange your infrastructure from both CLI and the Azure portal.",
@@ -1191,6 +1281,7 @@
     {
       "Number": "8.1.10.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That Microsoft Defender for AI Services Is Set To 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Turning on Microsoft Defender for AI Services enables threat protection for Azure\nOpenAI and Azure AI model inference workloads in Microsoft Foundry, providing\nruntime detection of threats such as prompt injection attacks, data leakage, and\ncredential theft in Microsoft Defender for Cloud.",
@@ -1205,6 +1296,7 @@
     {
       "Number": "8.1.10.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Suspicious prompt evidence' Component Status is Set to 'On' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Microsoft Defender for AI Services alerts either include the suspicious segments of user\nprompts and model responses as evidence, with sensitive data redacted, or mask that\ncontent. The Enable user prompt evidence setting of the plan's suspicious\nprompt evidence component selects between them, with values On and Off.\nPrerequisites: Complete the recommendation Ensure That Microsoft Defender\nfor AI Services Is Set To 'On' first, because this component can be\nconfigured only while the plan is on.",
@@ -1219,6 +1311,7 @@
     {
       "Number": "8.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Microsoft Defender for Cloud is Configured to Check VM Operating Systems for Updates (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Defender for Cloud reports missing operating system updates on machines from Azure\nUpdate Manager assessment data. A machine's periodic assessment setting is\nImageDefault, which runs no scheduled check, or AutomaticByPlatform, which\nchecks for missing updates every 24 hours.",
@@ -1233,6 +1326,7 @@
     {
       "Number": "8.1.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Continuous Export of Microsoft Defender for Cloud alerts is configured to a SIEM (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Configuring an alert monitoring and response process ensures that alerts are actioned\nin a timely manner. Integrate with SIEM solutions like Microsoft Sentinel, or configure\nemail/webhook notifications to security teams.",
@@ -1246,6 +1340,7 @@
     {
       "Number": "8.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that non-deprecated Microsoft Cloud Security Benchmark policies are not set to 'Disabled' (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The Microsoft Cloud Security Benchmark (MCSB) is an Azure Policy initiative\nautomatically assigned to all subscriptions that evaluates resource configurations\nagainst Microsoft security best practice recommendations. Policies set to a Disabled\neffect are not evaluated, removing visibility into the associated recommendation.\nMicrosoft deprecates policies when controls are superseded or no longer applicable;\ndeprecated policies are set to Disabled by default and require no corrective action.\nNon-deprecated policies should not be set to Disabled without a documented\norganizational exception.\nNote: A policy is considered deprecated when its definition name is prefixed with\n[Deprecated]: in the Azure Policy portal and its policyDeprecated metadata\nproperty is true.",
@@ -1259,6 +1354,7 @@
     {
       "Number": "8.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Microsoft Defender for Cloud Sends Security Alert Emails to Users with the 'Owner' Role (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Defender for Cloud alert emails go to the addresses in the subscription's security\ncontact and, optionally, to every holder of selected subscription roles. The All users\nwith the following roles setting selects any of Owner, Contributor,\nServiceAdmin, and AccountAdmin.",
@@ -1273,6 +1369,7 @@
     {
       "Number": "8.1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Additional email addresses' is Configured with a Security Contact Email (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Microsoft Defender for Cloud emails the subscription owners whenever a high-severity\nalert is triggered for their subscription. You should provide a security contact email\naddress as an additional email address.",
@@ -1286,6 +1383,7 @@
     {
       "Number": "8.1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Notify about alerts with the following severity (or higher)' is Enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enables emailing security alerts to the subscription owner or other designated security\ncontact.",
@@ -1300,6 +1398,7 @@
     {
       "Number": "8.1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Notify about attack paths with the following risk level (or higher)' is Enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enables emailing attack paths to the subscription owner or other designated security\ncontact.",
@@ -1312,6 +1411,7 @@
     {
       "Number": "8.1.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Microsoft Defender External Attack Surface Monitoring (EASM) is Enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An organization's attack surface is the collection of assets with a public network\nidentifier or URI that an external threat actor can see or access from outside your cloud.\nIt is the set of points on the boundary of a system, a system element, system\ncomponent, or an environment where an attacker can try to enter, cause an effect on, or\nextract data from, that system, system element, system component, or environment.\nThe larger the attack surface, the harder it is to protect.\nThis tool can be configured to scan your organization's online infrastructure such as\nspecified domains, hosts, CIDR blocks, and SSL certificates, and store them in an\nInventory. Inventory items can be added, reviewed, approved, and removed, and may\ncontain enrichments (\"insights\") and additional information collected from the tool's\ndifferent scan engines and open-source intelligence sources.\nA Defender EASM workspace will generate an Inventory of publicly exposed assets by\ncrawling and scanning the internet using Seeds you provide when setting up the tool.\nSeeds can be FQDNs, IP CIDR blocks, and WHOIS records.\nDefender EASM will generate Insights within 24-48 hours after Seeds are provided, and\nthese insights include vulnerability data (CVEs), ports and protocols, and weak or\nexpired SSL certificates that could be used by an attacker for reconnaissance or\nexploitation.\nResults are classified High/Medium/Low and some of them include proposed\nmitigations.",
@@ -1326,6 +1426,7 @@
     {
       "Number": "8.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That Microsoft Defender for IoT Hub Is Set To 'On' (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Microsoft Defender for IoT acts as a central security hub for IoT devices within your\norganization.",
@@ -1340,6 +1441,7 @@
     {
       "Number": "8.3.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Azure Key Vault Managed HSM is Used when Required (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Key Vault Premium uses multitenant HSMs that Microsoft operates; Managed HSM is a\nsingle-tenant HSM pool with a customer-owned security domain. Managed HSM and\nPremium key versions on HSM Platform 2 are FIPS 140-3 Level 3 validated; Premium\nkey versions on HSM Platform 1 are FIPS 140-2 Level 2.\nNote: Although this recommendation can be audited by command, it is Manual because\nit applies only where a regulatory or contractual requirement mandates a dedicated,\ncustomer-controlled HSM.",
@@ -1354,6 +1456,7 @@
     {
       "Number": "8.3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Logging for Azure Key Vault Managed HSM is 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A Managed HSM keeps its AuditEvent resource log, the record of authenticated\nrequests and key operations, only when a diagnostic setting sends that log category to\na Log Analytics workspace, storage account, or event hub.",
@@ -1368,6 +1471,7 @@
     {
       "Number": "8.3.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Keys in Azure Key Vault Premium are HSM- Protected (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A key in a Premium-tier key vault is software-protected, with key type RSA or EC, or\nHSM-protected, with key type RSA-HSM, EC-HSM, or oct-HSM. The key type chosen\nwhen each key is created selects between them. Keys that back certificates follow the\ncertificate's key type and are out of scope.",
@@ -1382,6 +1486,7 @@
     {
       "Number": "8.3.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Purge protection' is Set to 'Enabled' for Azure Key Vault Managed HSM (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A deleted Managed HSM and its deleted keys stay recoverable for a soft-delete\nretention period of 7 to 90 days. The Purge protection setting, Enabled or\nDisabled, decides whether a deleted HSM or key can be purged, which deletes it\npermanently, before that period ends.",
@@ -1396,6 +1501,7 @@
     {
       "Number": "8.3.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Public Network Access' is 'Disabled' for Azure Key Vault Managed HSM (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A Managed HSM accepts data-plane connections from public networks, or only through\nprivate endpoints and trusted Microsoft services. The Public network access\nsetting, Enabled or Disabled, selects between them.\nPrerequisites: Give every client that needs data-plane access an approved private\nendpoint with private DNS resolution before disabling public network access.",
@@ -1410,6 +1516,7 @@
     {
       "Number": "8.3.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private Endpoints are Used to Access Azure Key Vault Managed HSM (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A Managed HSM is reached through its public endpoint or through private endpoints\nthat connect a virtual network to it over Azure Private Link. Each private endpoint\nconnection is Pending, Approved, Rejected, or Disconnected, and only an\nApproved connection carries traffic.",
@@ -1424,6 +1531,7 @@
     {
       "Number": "8.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Expiration Date is Set for all Keys in Key Vaults using RBAC (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that all Keys in Azure Key Vaults using Role Based Access Control (RBAC)\nhave an expiration date set.\nNote: The audit commands require data-plane access to each Key Vault in addition to\nthe management-plane Reader role. Without data-plane access these commands\nreturn empty results silently.",
@@ -1437,6 +1545,7 @@
     {
       "Number": "8.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Expiration Date is set for All Keys in Key Vaults using access policies (legacy) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that all Keys in Azure Key Vaults with access policies have an expiration date\nset.\nNote: Using access policies is a legacy method. For improved security, use the Role-\nBased Access Control (RBAC) permission model instead of access policies when\nmanaging Azure Key Vault. RBAC restricts permission management to only the Owner\nand User Access Administrator roles, ensuring a clear separation between\nsecurity and administrative tasks. With the Access Policy permission model, users with\nthe Contributor, Key Vault Contributor, or any role that includes\nMicrosoft.KeyVault/vaults/write permissions can grant themselves data plane\naccess by configuring a Key Vault access policy. This can result in unauthorized access\nand management of your key vaults, keys, secrets, and certificates. To reduce this risk,\nlimit Contributor role access to key vaults when using the Access Policy model.",
@@ -1450,6 +1559,7 @@
     {
       "Number": "8.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Expiration Date is set for All Secrets in Key Vaults using RBAC (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that all Secrets in Azure Key Vaults using Role Based Access Control (RBAC)\nhave an expiration date set.\nNote: The audit commands require data-plane access to each Key Vault in addition to\nthe management-plane Reader role. Without data-plane access these commands\nreturn empty results silently.",
@@ -1463,6 +1573,7 @@
     {
       "Number": "8.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Expiration Date is set for All Secrets in Key Vaults using access policies (legacy) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that all Secrets in Azure Key Vaults with access policies have an expiration date\nset.\nNote: Using access policies is a legacy method. For improved security, use the Role-\nBased Access Control (RBAC) permission model instead of access policies when\nmanaging Azure Key Vault. RBAC restricts permission management to only the Owner\nand User Access Administrator roles, ensuring a clear separation between\nsecurity and administrative tasks. With the Access Policy permission model, users with\nthe Contributor, Key Vault Contributor, or any role that includes\nMicrosoft.KeyVault/vaults/write permissions can grant themselves data plane\naccess by configuring a Key Vault access policy. This can result in unauthorized access\nand management of your key vaults, keys, secrets, and certificates. To reduce this risk,\nlimit Contributor role access to key vaults when using the Access Policy model.",
@@ -1476,6 +1587,7 @@
     {
       "Number": "8.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Certificate 'Validity Period (in months)' is Less Than or Equal to '12' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Restrict the validity period of certificates stored in Azure Key Vault to 12 months or less.",
@@ -1489,6 +1601,7 @@
     {
       "Number": "8.3.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Automatic Key Rotation is Enabled within Azure Key Vault (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Automated cryptographic key rotation in Key Vault allows users to configure Key Vault\nto automatically generate a new key version at a specified frequency. A key rotation\npolicy can be defined for each individual key.",
@@ -1502,6 +1615,7 @@
     {
       "Number": "8.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Purge protection' is Set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Key vaults contain object keys, secrets, and certificates. Deletion of a key vault can\ncause immediate data loss or loss of security functions (authentication, validation,\nverification, non-repudiation, etc.) supported by the key vault objects.\nIt is recommended the key vault be made recoverable by enabling the \"purge\nprotection\" function. This is to prevent the loss of encrypted data, including storage\naccounts, SQL databases, and/or dependent services provided by key vault objects\n(keys, secrets, certificates, etc.).\nNote: In February 2025, Microsoft enabled soft delete protection on all key vaults.\nUsers can no longer opt out of or turn off soft delete.\nWarning: A current limitation is that role assignments disappear when a key vault is\ndeleted. All role assignments will need to be recreated after recovery.",
@@ -1515,6 +1629,7 @@
     {
       "Number": "8.3.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Role Based Access Control for Azure Key Vault is Enabled (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "The recommended way to access Key Vaults is to use the Azure Role-Based Access\nControl (RBAC) permissions model.\nAzure RBAC is an authorization system built on Azure Resource Manager that provides\nfine-grained access management of Azure resources. It allows users to manage Key,\nSecret, and Certificate permissions. It provides one place to manage all permissions\nacross all key vaults.",
@@ -1528,6 +1643,7 @@
     {
       "Number": "8.3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Default Network Access Rule for Key Vaults is Set to Deny (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A key vault accepts data-plane connections from all networks, only from allowed virtual\nnetworks and IP addresses, or only through private endpoints. The Allow access\nfrom setting selects between Allow public access from all networks,\nAllow public access from specific virtual networks and IP\naddresses, and Disable public access.\nPrerequisites: Add a virtual network rule, an IP address rule, or a private endpoint for\nevery client that needs data-plane access before setting the default action to deny.",
@@ -1542,6 +1658,7 @@
     {
       "Number": "8.3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Public Network Access is Disabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Disable public network access to prevent exposure to the internet and reduce the risk of\nunauthorized access. Use private endpoints to securely manage access within trusted\nnetworks.\nWhen a private endpoint is configured on a key vault, connections from Azure resources\nwithin the same subnet will use its private IP address. However, network traffic from the\npublic internet can still connect to the key vault's public endpoint\n(mykeyvault.vault.azure.net) using its public IP address unless public network access is\ndisabled.\nDisabling public network access removes the vault's public endpoint from Azure public\nDNS, reducing its exposure to the public internet. With a private endpoint configured,\nnetwork traffic will use the vault's private endpoint IP address for all requests\n(mykeyvault.vault.privatelink.azure.net).",
@@ -1556,6 +1673,7 @@
     {
       "Number": "8.3.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private Endpoints are Used to Access Azure Key Vault (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Use private endpoints to allow clients and services to securely access data located over\na network via an encrypted Private Link. To do this, the private endpoint uses an IP\naddress from the VNet for each service. Network traffic between disparate services\nsecurely traverses encrypted over the VNet. This VNet can also link addressing space,\nextending your network and accessing resources on it. Similarly, it can be a tunnel\nthrough public networks to connect remote infrastructures together. This creates further\nsecurity through segmenting network traffic and preventing outside sources from\naccessing it.\nPrivate endpoints will secure network traffic from Azure Key Vault to the resources\nrequesting secrets and keys.",
@@ -1570,6 +1688,7 @@
     {
       "Number": "8.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure an Azure Bastion Host Exists (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "The Azure Bastion service allows secure remote access to Azure Virtual Machines over\nthe Internet without exposing remote access protocol ports and services directly to the\nInternet. The Azure Bastion service provides this access using TLS over 443/TCP, and\nsubscribes to hardened configurations within an organization's Azure Active Directory\nservice.",
@@ -1583,6 +1702,7 @@
     {
       "Number": "8.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Shareable Link' is Disabled on Azure Bastion Hosts (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Shareable Link lets anyone holding a Bastion-generated URL reach a virtual machine's\nRDP or SSH sign-in without signing in to the Azure portal. Each Standard or Premium\nBastion host has Shareable Link Enabled or Disabled; Basic and Developer\nhosts lack the feature and are out of scope.",
@@ -1597,6 +1717,7 @@
     {
       "Number": "8.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure DDoS Protection is Enabled on Public IP Addresses (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A public IP address is covered by Azure DDoS Protection through IP Protection,\nenabled on the address, or Network Protection, inherited from its virtual network. Its\nprotection mode is Enabled, VirtualNetworkInherited or Disabled. Addresses\nDDoS Protection does not support, such as those on a NAT gateway, are out of scope.",
@@ -1611,6 +1732,7 @@
     {
       "Number": "8.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure DDoS Network Protection is Enabled on Virtual Networks (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure DDoS Network Protection defends resources in virtual networks against\ndistributed denial-of-service (DDoS) attacks.",
@@ -1624,6 +1746,7 @@
     {
       "Number": "9.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure That Soft Delete for Blobs on Azure Blob Storage Storage Accounts is Enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Blob soft delete keeps deleted blobs, snapshots, and versions recoverable for 1 to 365\ndays, and also keeps overwritten blobs on accounts without a hierarchical namespace.\nIt is enabled or disabled per storage account with the Blob service; the compliant state\nis enabled with at least 7 days of retention.",
@@ -1638,6 +1761,7 @@
     {
       "Number": "9.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Public Network Access' is 'Disabled' for Storage Accounts (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Disable public network access to prevent exposure to the internet and reduce the risk of\nunauthorized access. Use private endpoints to securely manage access within trusted\nnetworks.\nDisallowing public network access for a storage account overrides the public access\nsettings for individual containers in that storage account.",
@@ -1652,6 +1776,7 @@
     {
       "Number": "9.2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Default Network Access Rule for Storage Accounts is Set to Deny (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Restricting default network access helps to provide a new layer of security, since\nstorage accounts accept connections from clients on any network. To limit access to\nselected networks, the default action must be changed.",
@@ -1666,6 +1791,7 @@
     {
       "Number": "9.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Default to Microsoft Entra authorization in the Azure portal' is Set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The Azure portal authorizes access to blob, file share, and queue data with either the\naccount access key or the signed-in user's Microsoft Entra account. The Default to\nMicrosoft Entra authorization in the Azure portal setting, Enabled or\nDisabled, selects whether the portal uses Microsoft Entra ID by default.",
@@ -1680,6 +1806,7 @@
     {
       "Number": "9.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Secure transfer required' is Set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A storage account either accepts requests over insecure connections or rejects them.\nThe Secure transfer required setting is Enabled or Disabled; when\nEnabled, it rejects REST API requests over HTTP and, unless a per-protocol\nencryption-in-transit setting is enabled, unencrypted SMB and NFS connections to\nAzure file shares.",
@@ -1693,6 +1820,7 @@
     {
       "Number": "9.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'Minimum TLS version' for Storage Accounts is Set to 'Version 1.2' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A storage account's Minimum TLS version setting defines the lowest Transport\nLayer Security (TLS) version it accepts for requests, and it is either set to a version or\nleft unset. The compliant value is Version 1.2.\nWarning: Azure Storage stopped supporting TLS 1.0 and 1.1 for all storage accounts\non February 3, 2026, so requests that use those versions fail regardless of this setting.",
@@ -1707,6 +1835,7 @@
     {
       "Number": "9.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Allow Blob anonymous access' is Set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A storage account either allows or disallows anonymous read access to its blob data.\nThe Allow Blob anonymous access setting selects between Enabled and\nDisabled; when Disabled, it overrides the anonymous access level of every\ncontainer in the account.",

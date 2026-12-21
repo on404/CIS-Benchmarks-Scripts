@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS BIND 9.x STIG Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001010 A BIND 9.x primary name server must limit the number of concurrent zone transfers between authorized secondary name servers. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x primary name server must limit the number of concurrent zone transfers\nbetween authorized secondary name servers.\nGROUP ID: V-272364\nRULE ID: SV-272364r1082285",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001020 The BIND 9.x secondary name server must limit the number of zones requested from a single primary name server. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x secondary name server must limit the number of zones requested from a\nsingle primary name server.\nGROUP ID: V-272365\nRULE ID: SV-272365r1067934",
@@ -27,6 +30,7 @@
     {
       "Number": "1.3",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001030 The BIND 9.x secondary name server must limit the total number of zones the name server can request at any one time. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x secondary name server must limit the total number of zones the name\nserver can request at any one time.\nGROUP ID: V-272366\nRULE ID: SV-272366r1082287",
@@ -38,6 +42,7 @@
     {
       "Number": "1.4",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001040 The BIND 9.x server implementation must limit the number of concurrent session client connections to the number of allowed dynamic update clients. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server implementation must limit the number of concurrent session client\nconnections to the number of allowed dynamic update clients.\nGROUP ID: V-272367\nRULE ID: SV-272367r1082290",
@@ -49,6 +54,7 @@
     {
       "Number": "1.5",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001050 The print-severity variable for the configuration of BIND 9.x server logs must be configured to produce audit records containing information to establish what type of events occurred. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The print-severity variable for the configuration of BIND 9.x server logs must be\nconfigured to produce audit records containing information to establish what type of\nevents occurred.\nGROUP ID: V-272368\nRULE ID: SV-272368r1082293",
@@ -60,6 +66,7 @@
     {
       "Number": "1.6",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001060 The print-time variable for the configuration of BIND 9.x server logs must be configured to establish when (date and time) the events occurred. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The print-time variable for the configuration of BIND 9.x server logs must be configured\nto establish when (date and time) the events occurred.\nGROUP ID: V-272369\nRULE ID: SV-272369r1082296",
@@ -71,6 +78,7 @@
     {
       "Number": "1.7",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001070 The print-category variable for the configuration of BIND 9.x server logs must be configured to record information indicating which process generated the events. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The print-category variable for the configuration of BIND 9.x server logs must be\nconfigured to record information indicating which process generated the events.\nGROUP ID: V-272370\nRULE ID: SV-272370r1067949",
@@ -82,6 +90,7 @@
     {
       "Number": "1.8",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001110 A BIND 9.x server implementation must be configured to allow DNS administrators to audit all DNS server components based on selectable event criteria (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x server implementation must be configured to allow DNS administrators to\naudit all DNS server components based on selectable event criteria; and produce audit\nrecords within all DNS server components that contain information for failed security\nverification tests, information to establish the outcome and source of the events, any\ninformation necessary to determine cause of failure, and any information necessary to\nreturn to operations with least disruption to mission processes.\nGROUP ID: V-272371\nRULE ID: SV-272371r1082239",
@@ -93,6 +102,7 @@
     {
       "Number": "1.9",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001140 The BIND 9.x server private key corresponding to the zone-signing key (ZSK) pair must be the only DNSSEC key kept on a name server that supports dynamic updates. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server private key corresponding to the zone-signing key (ZSK) pair must\nbe the only DNSSEC key kept on a name server that supports dynamic updates.\nGROUP ID: V-272372\nRULE ID: SV-272372r1082241",
@@ -104,6 +114,7 @@
     {
       "Number": "1.10",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001150 The BIND 9.x server signature generation using the key signing key (KSK) must be done off-line, using the KSK-private key stored offline. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server signature generation using the key signing key (KSK) must be\ndone off-line, using the KSK-private key stored offline.\nGROUP ID: V-272373\nRULE ID: SV-272373r1082243",
@@ -115,6 +126,7 @@
     {
       "Number": "1.11",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001170 The key file used by a BIND 9.x server must be owned by the account under which the name server software is run. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The key file used by a BIND 9.x server must be owned by the account under which the\nname server software is run.\nGROUP ID: V-272374\nRULE ID: SV-272374r1082245",
@@ -126,6 +138,7 @@
     {
       "Number": "1.12",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001180 The read and write access to a TSIG key file used by a BIND 9.x server must be restricted to only the account that runs the name server software. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The read and write access to a TSIG key file used by a BIND 9.x server must be\nrestricted to only the account that runs the name server software.\nGROUP ID: V-272375\nRULE ID: SV-272375r1082247",
@@ -137,6 +150,7 @@
     {
       "Number": "1.13",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001190 A unique TSIG key used by a BIND 9.x server must be generated for each pair of communicating hosts. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A unique TSIG key used by a BIND 9.x server must be generated for each pair of\ncommunicating hosts.\nGROUP ID: V-272376\nRULE ID: SV-272376r1067967",
@@ -148,6 +162,7 @@
     {
       "Number": "1.14",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001200 The TSIG keys used with the BIND 9.x implementation must be owned by a privileged account. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The TSIG keys used with the BIND 9.x implementation must be owned by a privileged\naccount.\nGROUP ID: V-272377\nRULE ID: SV-272377r1067970",
@@ -159,6 +174,7 @@
     {
       "Number": "1.15",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001210 The TSIG keys used with the BIND 9.x implementation must be group owned by a privileged account. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The TSIG keys used with the BIND 9.x implementation must be group owned by a\nprivileged account.\nGROUP ID: V-272378\nRULE ID: SV-272378r1067973",
@@ -170,6 +186,7 @@
     {
       "Number": "1.16",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001220 On a BIND 9.x server for zones split between the external and internal sides of a network, the RRs for the external hosts must be separate from the RRs for the internal hosts. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On a BIND 9.x server for zones split between the external and internal sides of a\nnetwork, the RRs for the external hosts must be separate from the RRs for the internal\nhosts.\nGROUP ID: V-272379\nRULE ID: SV-272379r1067976",
@@ -181,6 +198,7 @@
     {
       "Number": "1.17",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001230 On a BIND 9.x server in a split DNS configuration, where separate name servers are used between the external and internal networks, the internal name server must be configured to not be reachable ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On a BIND 9.x server in a split DNS configuration, where separate name servers are\nused between the external and internal networks, the internal name server must be\nconfigured to not be reachable from outside resolvers.\nGROUP ID: V-272380\nRULE ID: SV-272380r1082248",
@@ -192,6 +210,7 @@
     {
       "Number": "1.18",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001240 On a BIND 9.x server in a split DNS configuration, where separate name servers are used between the external and internal networks, the external name server must be configured to not be reachable ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On a BIND 9.x server in a split DNS configuration, where separate name servers are\nused between the external and internal networks, the external name server must be\nconfigured to not be reachable from inside resolvers.\nGROUP ID: V-272381\nRULE ID: SV-272381r1068944",
@@ -203,6 +222,7 @@
     {
       "Number": "1.19",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001250 A BIND 9.x implementation operating in a split DNS configuration must be approved by the organization's authorizing official (AO). (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x implementation operating in a split DNS configuration must be approved by\nthe organization's authorizing official (AO).\nGROUP ID: V-272382\nRULE ID: SV-272382r1068269",
@@ -214,6 +234,7 @@
     {
       "Number": "1.20",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001260 On the BIND 9.x server the IP address for hidden primary authoritative name servers must not appear in the name servers set in the zone database. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On the BIND 9.x server the IP address for hidden primary authoritative name servers\nmust not appear in the name servers set in the zone database.\nGROUP ID: V-272383\nRULE ID: SV-272383r1067988",
@@ -225,6 +246,7 @@
     {
       "Number": "1.21",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001270 A BIND 9.x server NSEC3 must be used for all internal DNS zones. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x server NSEC3 must be used for all internal DNS zones.\nGROUP ID: V-272384\nRULE ID: SV-272384r1068270",
@@ -236,6 +258,7 @@
     {
       "Number": "1.22",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001280 On the BIND 9.x server the private keys corresponding to both the zone signing key (ZSK) and the key signing key (KSK) must not be kept on the BIND 9.x DNSSEC-aware primary authoritative name server ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On the BIND 9.x server the private keys corresponding to both the zone signing key\n(ZSK) and the key signing key (KSK) must not be kept on the BIND 9.x DNSSEC-aware\nprimary authoritative name server when the name server does not support dynamic\nupdates.\nGROUP ID: V-272385\nRULE ID: SV-272385r1067994",
@@ -247,6 +270,7 @@
     {
       "Number": "1.23",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001290 The two files generated by the BIND 9.x server dnssec-keygen program must be owned by the root account or deleted once they have been copied to the key file in the name server. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The two files generated by the BIND 9.x server dnssec-keygen program must be owned\nby the root account or deleted once they have been copied to the key file in the name\nserver.\nGROUP ID: V-272386\nRULE ID: SV-272386r1082250",
@@ -258,6 +282,7 @@
     {
       "Number": "1.24",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001300 The two files generated by the BIND 9.x server dnssec-keygen program must be group owned by the server administrator account or deleted once they have been copied to the key file in the name server. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The two files generated by the BIND 9.x server dnssec-keygen program must be group\nowned by the server administrator account or deleted once they have been copied to\nthe key file in the name server.\nGROUP ID: V-272387\nRULE ID: SV-272387r1082252",
@@ -269,6 +294,7 @@
     {
       "Number": "1.25",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001310 Permissions assigned to the dnssec-keygen keys used with the BIND 9.x implementation must enforce read-only access to the key owner and deny access to all other users. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Permissions assigned to the dnssec-keygen keys used with the BIND 9.x\nimplementation must enforce read-only access to the key owner and deny access to all\nother users.\nGROUP ID: V-272388\nRULE ID: SV-272388r1082254",
@@ -280,6 +306,7 @@
     {
       "Number": "1.26",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001320 A BIND 9.x server validity period for the RRSIGs covering a zones DNSKEY RRSet must be no less than two days and no more than one week. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x server validity period for the RRSIGs covering a zones DNSKEY RRSet\nmust be no less than two days and no more than one week.\nGROUP ID: V-272389\nRULE ID: SV-272389r1068006",
@@ -291,6 +318,7 @@
     {
       "Number": "1.27",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001340 On the BIND 9.x server the private key corresponding to the zone signing key (ZSK), stored on name servers accepting dynamic updates, must be owned by root. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On the BIND 9.x server the private key corresponding to the zone signing key (ZSK),\nstored on name servers accepting dynamic updates, must be owned by root.\nGROUP ID: V-272390\nRULE ID: SV-272390r1068009",
@@ -302,6 +330,7 @@
     {
       "Number": "1.28",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001350 On the BIND 9.x server the private key corresponding to the zone signing key (ZSK), stored on name servers accepting dynamic updates, must be group owned by root. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On the BIND 9.x server the private key corresponding to the zone signing key (ZSK),\nstored on name servers accepting dynamic updates, must be group owned by root.\nGROUP ID: V-272391\nRULE ID: SV-272391r1068271",
@@ -313,6 +342,7 @@
     {
       "Number": "1.29",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001360 The BIND 9.x server implementation must prohibit the forwarding of queries to servers controlled by organizations outside of the U.S. government. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server implementation must prohibit the forwarding of queries to servers\ncontrolled by organizations outside of the U.S. government.\nGROUP ID: V-272392\nRULE ID: SV-272392r1068015",
@@ -324,6 +354,7 @@
     {
       "Number": "1.30",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001370 The secondary name servers in a BIND 9.x implementation must be configured to initiate zone update notifications to other authoritative zone name servers. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The secondary name servers in a BIND 9.x implementation must be configured to\ninitiate zone update notifications to other authoritative zone name servers.\nGROUP ID: V-272393\nRULE ID: SV-272393r1082256",
@@ -335,6 +366,7 @@
     {
       "Number": "1.31",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001380 A BIND 9.x server implementation must prohibit recursion on authoritative name servers. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x server implementation must prohibit recursion on authoritative name\nservers.\nGROUP ID: V-272394\nRULE ID: SV-272394r1068272",
@@ -346,6 +378,7 @@
     {
       "Number": "1.32",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001390 The primary servers in a BIND 9.x implementation must notify authorized secondary name servers when zone files are updated. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The primary servers in a BIND 9.x implementation must notify authorized secondary\nname servers when zone files are updated.\nGROUP ID: V-272395\nRULE ID: SV-272395r1082259",
@@ -357,6 +390,7 @@
     {
       "Number": "1.33",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001400 On a BIND 9.x server all root name servers listed in the local root zone file hosted on a BIND 9.x authoritative name server must be valid for that zone. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On a BIND 9.x server all root name servers listed in the local root zone file hosted on a\nBIND 9.x authoritative name server must be valid for that zone.\nGROUP ID: V-272396\nRULE ID: SV-272396r1068027",
@@ -368,6 +402,7 @@
     {
       "Number": "1.34",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001410 On a BIND 9.x server all root name servers listed in the local root zone file hosted on a BIND 9.x authoritative name server must be empty or removed. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On a BIND 9.x server all root name servers listed in the local root zone file hosted on a\nBIND 9.x authoritative name server must be empty or removed.\nGROUP ID: V-272397\nRULE ID: SV-272397r1068030",
@@ -379,6 +414,7 @@
     {
       "Number": "1.35",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001420 The BIND 9.x authoritative name servers must be configured to only receive zone transfer requests from specified secondary name servers. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x authoritative name servers must be configured to only receive zone\ntransfer requests from specified secondary name servers.\nGROUP ID: V-272398\nRULE ID: SV-272398r1068033",
@@ -390,6 +426,7 @@
     {
       "Number": "1.36",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001430 The BIND 9.x server implementation must implement internal/external role separation. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server implementation must implement internal/external role separation.\nGROUP ID: V-272399\nRULE ID: SV-272399r1068274",
@@ -401,6 +438,7 @@
     {
       "Number": "1.37",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001470 Every NS record in a zone file on a BIND 9.x server must point to an active name server and that name server must be authoritative for the domain specified in that record. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Every NS record in a zone file on a BIND 9.x server must point to an active name server\nand that name server must be authoritative for the domain specified in that record.\nGROUP ID: V-272400\nRULE ID: SV-272400r1082262",
@@ -412,6 +450,7 @@
     {
       "Number": "1.38",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001480 On a BIND 9.x server all authoritative name servers for a zone must be located on different network segments. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On a BIND 9.x server all authoritative name servers for a zone must be located on\ndifferent network segments.\nGROUP ID: V-272401\nRULE ID: SV-272401r1082264",
@@ -423,6 +462,7 @@
     {
       "Number": "1.39",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001490 On the BIND 9.x server the platform on which the name server software is hosted must be configured to send outgoing DNS messages from a random port. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On the BIND 9.x server the platform on which the name server software is hosted must\nbe configured to send outgoing DNS messages from a random port.\nGROUP ID: V-272402\nRULE ID: SV-272402r1068045",
@@ -434,6 +474,7 @@
     {
       "Number": "1.40",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001500 A BIND 9.x server implementation must be operating on a Current-Stable version as defined by ISC. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x server implementation must be operating on a Current-Stable version as\ndefined by ISC.\nGROUP ID: V-272403\nRULE ID: SV-272403r1068048",
@@ -445,6 +486,7 @@
     {
       "Number": "1.41",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001510 The host running a BIND 9.x implementation must use a dedicated management interface to separate management traffic from DNS specific traffic. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The host running a BIND 9.x implementation must use a dedicated management\ninterface to separate management traffic from DNS specific traffic.\nGROUP ID: V-272404\nRULE ID: SV-272404r1068051",
@@ -456,6 +498,7 @@
     {
       "Number": "1.42",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001520 The host running a BIND 9.x implementation must use an interface that is configured to process only DNS traffic. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The host running a BIND 9.x implementation must use an interface that is configured to\nprocess only DNS traffic.\nGROUP ID: V-272405\nRULE ID: SV-272405r1068054",
@@ -467,6 +510,7 @@
     {
       "Number": "1.43",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001530 The platform on which the name server software is hosted must only run processes and services needed to support the BIND 9.x implementation. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The platform on which the name server software is hosted must only run processes and\nservices needed to support the BIND 9.x implementation.\nGROUP ID: V-272406\nRULE ID: SV-272406r1082266",
@@ -478,6 +522,7 @@
     {
       "Number": "1.44",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001540 The core BIND 9.x server files must be group owned by a group designated for DNS administration only. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The core BIND 9.x server files must be group owned by a group designated for DNS\nadministration only.\nGROUP ID: V-272407\nRULE ID: SV-272407r1068060",
@@ -489,6 +534,7 @@
     {
       "Number": "1.45",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001550 The core BIND 9.x server files must be owned by the root or BIND 9.x process account. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The core BIND 9.x server files must be owned by the root or BIND 9.x process account.\nGROUP ID: V-272408\nRULE ID: SV-272408r1068063",
@@ -500,6 +546,7 @@
     {
       "Number": "1.46",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001560 The BIND 9.x server digital signature algorithm used for DNSSEC-enabled zones must be FIPS-compatible. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server digital signature algorithm used for DNSSEC-enabled zones must\nbe FIPS-compatible.\nGROUP ID: V-272409\nRULE ID: SV-272409r1069909",
@@ -511,6 +558,7 @@
     {
       "Number": "1.47",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001570 On a BIND 9.x server all authoritative name servers for a zone must have the same version of zone information. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On a BIND 9.x server all authoritative name servers for a zone must have the same\nversion of zone information.\nGROUP ID: V-272410\nRULE ID: SV-272410r1068069",
@@ -522,6 +570,7 @@
     {
       "Number": "1.48",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001580 On the BIND 9.x server CNAME records must not point to a zone with lesser security for more than six months. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On the BIND 9.x server CNAME records must not point to a zone with lesser security for\nmore than six months.\nGROUP ID: V-272411\nRULE ID: SV-272411r1069910",
@@ -533,6 +582,7 @@
     {
       "Number": "1.49",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001590 On the BIND 9.x server a zone file must not include resource records that resolve to a fully qualified domain name residing in another zone. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "On the BIND 9.x server a zone file must not include resource records that resolve to a\nfully qualified domain name residing in another zone.\nGROUP ID: V-272412\nRULE ID: SV-272412r1068075",
@@ -544,6 +594,7 @@
     {
       "Number": "1.50",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001600 The BIND 9.x name server software must run with restricted privileges. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x name server software must run with restricted privileges.\nGROUP ID: V-272413\nRULE ID: SV-272413r1068078",
@@ -555,6 +606,7 @@
     {
       "Number": "1.51",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001610 The BIND 9.x implementation must not use a TSIG or DNSSEC key for more than one year. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x implementation must not use a TSIG or DNSSEC key for more than one\nyear.\nGROUP ID: V-272414\nRULE ID: SV-272414r1082268",
@@ -566,6 +618,7 @@
     {
       "Number": "1.52",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001620 The permissions assigned to the core BIND 9.x server files must be set to use the least privilege possible. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The permissions assigned to the core BIND 9.x server files must be set to use the least\nprivilege possible.\nGROUP ID: V-272415\nRULE ID: SV-272415r1068084",
@@ -577,6 +630,7 @@
     {
       "Number": "1.53",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001630 The host running a BIND 9.x implementation must implement a set of firewall rules that restrict traffic on the DNS interface. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The host running a BIND 9.x implementation must implement a set of firewall rules that\nrestrict traffic on the DNS interface.\nGROUP ID: V-272416\nRULE ID: SV-272416r1082270",
@@ -588,6 +642,7 @@
     {
       "Number": "1.54",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "BIND-9X-001650 A BIND 9.x server implementation must maintain the integrity and confidentiality of DNS information while it is being prepared for transmission, in transmission, and in use and must perform integrity ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "A BIND 9.x server implementation must maintain the integrity and confidentiality of DNS\ninformation while it is being prepared for transmission, in transmission, and in use and\nmust perform integrity verification and data origin verification for all DNS information.\nGROUP ID: V-272417\nRULE ID: SV-272417r1082273",
@@ -599,6 +654,7 @@
     {
       "Number": "1.55",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001660 In the event of an error when validating the binding of other DNS servers' identity to the BIND 9.x information, when anomalies in the operation of the signed zone transfers are discovered, for the ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "In the event of an error when validating the binding of other DNS servers' identity to the\nBIND 9.x information, when anomalies in the operation of the signed zone transfers are\ndiscovered, for the success and failure of start and stop of the name server service or\ndaemon, and for the success and failure of all name server events, a BIND 9.x server\nimplementation must generate a log entry.\nGROUP ID: V-272418\nRULE ID: SV-272418r1068281",
@@ -610,6 +666,7 @@
     {
       "Number": "1.56",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001680 The BIND 9.x server implementation must be configured to use only approved ports and protocols. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server implementation must be configured to use only approved ports and\nprotocols.\nGROUP ID: V-272419\nRULE ID: SV-272419r1068096",
@@ -621,6 +678,7 @@
     {
       "Number": "1.57",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001690 The BIND 9.x server implementation must uniquely identify and authenticate the other DNS server before responding to a server-to-server transaction, zone transfer and/or dynamic update request using ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server implementation must uniquely identify and authenticate the other\nDNS server before responding to a server-to-server transaction, zone transfer and/or\ndynamic update request using cryptographically based bidirectional authentication to\nprotect the integrity of the information in transit.\nGROUP ID: V-272420\nRULE ID: SV-272420r1082275",
@@ -632,6 +690,7 @@
     {
       "Number": "1.58",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001700 The BIND 9.x server implementation must use separate TSIG key-pairs when securing server-to-server transactions. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server implementation must use separate TSIG key-pairs when securing\nserver-to-server transactions.\nGROUP ID: V-272421\nRULE ID: SV-272421r1068102",
@@ -643,6 +702,7 @@
     {
       "Number": "1.59",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001720 A BIND 9.x server implementation must be running in a chroot(ed) directory structure. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x server implementation must be running in a chroot(ed) directory structure.\nGROUP ID: V-272422\nRULE ID: SV-272422r1068105",
@@ -654,6 +714,7 @@
     {
       "Number": "1.60",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001740 A BIND 9.x implementation configured as a caching name server must restrict recursive queries to only the IP addresses and IP address ranges of known supported clients. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x implementation configured as a caching name server must restrict recursive\nqueries to only the IP addresses and IP address ranges of known supported clients.\nGROUP ID: V-272423\nRULE ID: SV-272423r1068108",
@@ -665,6 +726,7 @@
     {
       "Number": "1.61",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001750 A BIND 9.x server implementation must manage excess capacity, bandwidth, or other redundancy to limit the effects of information flooding types of denial-of-service (DoS) attacks. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x server implementation must manage excess capacity, bandwidth, or other\nredundancy to limit the effects of information flooding types of denial-of-service (DoS)\nattacks.\nGROUP ID: V-272424\nRULE ID: SV-272424r1069912",
@@ -676,6 +738,7 @@
     {
       "Number": "1.62",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001770 A BIND 9.x server implementation must provide the means to indicate the security status of child zones. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x server implementation must provide the means to indicate the security\nstatus of child zones.\nGROUP ID: V-272425\nRULE ID: SV-272425r1068114",
@@ -687,6 +750,7 @@
     {
       "Number": "1.63",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001780 The BIND 9.x server validity period for the RRSIGs covering the DS RR for zones delegated children must be no less than two days and no more than one week. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server validity period for the RRSIGs covering the DS RR for zones\ndelegated children must be no less than two days and no more than one week.\nGROUP ID: V-272426\nRULE ID: SV-272426r1068117",
@@ -698,6 +762,7 @@
     {
       "Number": "1.64",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001830 Permissions assigned to the DNSSEC keys used with the BIND 9.x implementation must enforce read-only access to the key owner and deny access to all other users. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "Permissions assigned to the DNSSEC keys used with the BIND 9.x implementation\nmust enforce read-only access to the key owner and deny access to all other users.\nGROUP ID: V-272427\nRULE ID: SV-272427r1082277",
@@ -709,6 +774,7 @@
     {
       "Number": "1.65",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001840 The DNSSEC keys used with the BIND 9.x implementation must be owned by a privileged account. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The DNSSEC keys used with the BIND 9.x implementation must be owned by a\nprivileged account.\nGROUP ID: V-272428\nRULE ID: SV-272428r1069913",
@@ -720,6 +786,7 @@
     {
       "Number": "1.66",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001850 The DNSSEC keys used with the BIND 9.x implementation must be group owned by a privileged account. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The DNSSEC keys used with the BIND 9.x implementation must be group owned by a\nprivileged account.\nGROUP ID: V-272429\nRULE ID: SV-272429r1069914",
@@ -731,6 +798,7 @@
     {
       "Number": "1.67",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001890 The BIND 9.x server implementation must maintain at least three file versions of the local log file. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server implementation must maintain at least three file versions of the\nlocal log file.\nGROUP ID: V-272430\nRULE ID: SV-272430r1068129",
@@ -742,6 +810,7 @@
     {
       "Number": "1.68",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001900 The BIND 9.x server implementation must be configured with a channel to send audit records to a local file. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server implementation must be configured with a channel to send audit\nrecords to a local file.\nGROUP ID: V-272431\nRULE ID: SV-272431r1068132",
@@ -753,6 +822,7 @@
     {
       "Number": "1.69",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "BIND-9X-001910 The BIND 9.x server implementation must be configured with a channel to send audit records to a remote syslog. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The BIND 9.x server implementation must be configured with a channel to send audit\nrecords to a remote syslog.\nGROUP ID: V-272432\nRULE ID: SV-272432r1082279",
@@ -764,6 +834,7 @@
     {
       "Number": "1.70",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001920 The BIND 9.x server implementation must not be configured with a channel to send audit records to null. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "The BIND 9.x server implementation must not be configured with a channel to send\naudit records to null.\nGROUP ID: V-272433\nRULE ID: SV-272433r1068138",
@@ -775,6 +846,7 @@
     {
       "Number": "1.71",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-001950 A BIND 9.x server implementation must enforce approved authorizations for controlling the flow of information between authoritative name servers and specified secondary name servers based on DNSSEC ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x server implementation must enforce approved authorizations for controlling\nthe flow of information between authoritative name servers and specified secondary\nname servers based on DNSSEC policies.\nGROUP ID: V-272434\nRULE ID: SV-272434r1068141",
@@ -786,6 +858,7 @@
     {
       "Number": "1.72",
       "Level": "CAT I",
+      "Levels": ["CAT I"],
       "Title": "BIND-9X-002010 The BIND 9.x server implementation must uniquely identify and authenticate the other DNS server before responding to a server-to-server transaction, zone transfer, and/or dynamic update request using ... (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT I",
       "Description": "The BIND 9.x server implementation must uniquely identify and authenticate the other\nDNS server before responding to a server-to-server transaction, zone transfer, and/or\ndynamic update request using cryptographically based bidirectional authentication to\nprotect the integrity of the information in transit.\nGROUP ID: V-272435\nRULE ID: SV-272435r1068144",
@@ -797,6 +870,7 @@
     {
       "Number": "1.73",
       "Level": "CAT II",
+      "Levels": ["CAT II"],
       "Title": "BIND-9X-002050 A BIND 9.x server must implement NIST FIPS-validated cryptography for provisioning digital signatures and generating cryptographic hashes. (Manual)",
       "Profile Applicability": "•  SEVERITY: CAT II",
       "Description": "A BIND 9.x server must implement NIST FIPS-validated cryptography for provisioning\ndigital signatures and generating cryptographic hashes.\nGROUP ID: V-272436\nRULE ID: SV-272436r1082281",

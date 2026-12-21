@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS IBM z OS V2R5 with RACF Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the PASSWORD(INTERVAL) SETROPTS value is set to no longer than 90 days (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "When a user logs on to the system, RACF compares the system password interval\nvalue to the value specified in the user profile. RACF uses the lower of the two values to\ndetermine if the user’s password has expired.\nPASSWORD(INTERVAL(n)) command sets the maximum age of a password. The INTERVAL\nsuboperand specifies the system default for the maximum number “n” of days that each\nuser's password and password phrase remain valid.\nIf you have the SPECIAL attribute, you can specify the INTERVAL of the SETROPTS\nPASSWORD command. The INTERVAL suboperand specifies the system default for the\nmaximum number of days that each user's password and password phrase remain\nvalid.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the PASSWORD(HISTORY) SETROPTS value is set to at least 4 (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "HISTORY specifies the number of previous passwords that RACF saves for each user ID\nand compares with an intended new password. If there is a match with one of the\nprevious passwords, or with the current password, RACF rejects the intended new\npassword. Set the PASSWORD(HISTORY(n)) RACF option “n” value to 4 or more.\nPASSWORD(HISTORY(n)) command enables you to specify the number of previous\npasswords and password phrases (1 - 32) that RACF saves for each user and\ncompares it with an intended new value. For passwords, RACF stores only previous\npasswords in each user's history. For password phrases, RACF saves the user's\ncurrent password phrase in addition to the user's previous password phrases.\nTherefore, for password phrases, RACF saves one fewer previous value than the\nnumber you specify for history.\nExample: If you specify 12 for your HISTORY number using the command SETROPTS\nPASSWORD(HISTORY(12)) RACF saves up to 12 previous passwords and up to 11\nprevious password phrases for each user. Effective immediately, the values when\nexecuting that command are the default values for new users whom you define to\nRACF® through the ADDUSER command.",
@@ -30,6 +33,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the PASSWORD(RULEn) SETROPTS value(s) is set (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS PASSWORD(RULEn(LENGTH(m1:m2) content-keyword(position))) specifies an\nindividual syntax rule for new passwords that users create at logon, on JCL jobcards, or\non the PASSWORD command and for passwords specified on ALTUSER commands that\nhave the NOEXPIRED operand. Eight syntax rules are allowed. Therefore, for the RULEn\nsuboperand, the value of n is 1 - 8.\nAt a minimum require at least 8 characters with a mix of character types.",
@@ -43,6 +47,7 @@
     {
       "Number": "1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the SETROPTS PASSWORD(MINCHANGE(n)) value will specified a value greater the zero (0) (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS PASSWORD(MINCHANGE(nnn) specifies the number of days that must pass\nbetween a user’s password and password phrase changes. Users can not change their\nown passwords and password phrases within the minimum change interval. Permitting\nusers to change their password more than once in a day allows users to quickly cycle\nthrough their password history and maintain the same password indefinitely. The\nSETROPTS PASSWORD(MINCHANGE(nnn) value, either specified or defaulted, is in effect for\nall users. A security administrator may set a password within the MINCHANGE window.",
@@ -55,6 +60,7 @@
     {
       "Number": "1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the PASSWORD(REVOKE) SETROPTS value is specified (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS PASSWORKD(REVOKE(nnn)) enables you to specify how many consecutive\nincorrect password and password phrase attempts RACF permits before it revokes the\nuser ID on the next attempt. If you specify a REVOKE SETROPTS value, ensure INITSTATS\nare in effect.\nIf SETROPTS NOREVOKE is in effect, consecutive incorrect passwords and password\nphrases are ignored.",
@@ -68,6 +74,7 @@
     {
       "Number": "1.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that the KDFAES algorithm is used to protect passwords in the security database (Automated)",
       "Profile Applicability": "  Level 2",
       "Description": "By default passwords stored in RACF are protected using a weak DES based algorithm.\nUsing off the shelf applications and hardware, it is a relatively simple operation to\nreverse engineer the encryption key – RACF user ID’s password – or perform a brute-\nforce offline attack. Any user with access to RACF database may obtain the passwords\nfor all user IDs in the system.",
@@ -80,6 +87,7 @@
     {
       "Number": "1.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the PASSWORD(WARNING) SETROPTS value is set (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "WARNING specifies the number of days before a password expires when RACF is to issue\na warning message to the user.",
@@ -92,6 +100,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Inactive users are revoked (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "PASSWORD(INACTIVE(nnn)) command specifies the number of days (1 - 255) that a user\nID can remain unused and still be considered valid. RACF user verification checks the\nnumber of days since the last successful time the user accessed the system against the\nINACTIVE value and, if the former is larger, revokes the user's right to use the system.\nINACTIVE does not apply to Protected user IDs. Protected user IDs are protected from\nbeing revoked through inactivity. If you specify INACTIVE, INITSTATS must be in effect. If\nthe backup database is needed but does not contain current information, some user IDs\ncan be revoked because they appear to have been unused beyond the number of days\nspecified on the INACTIVE operand.\nNOINACTIVE specifies that RACF user verification is not to check user IDs against an\nunused-userid-interval.\nInactive user IDs are to be revoked after a period of inactivity not to exceed 90 days.",
@@ -104,6 +113,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that STARTED class is used to assign users to Started Tasks (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Started procedures have system generated job statements that do not contain the user,\ngroup, or password statements. To enable the started procedure to access the same\nprotected resources that users and groups access, started procedures must have an\nassociated user ID. If a user ID is not associated with the started procedure, the started\nprocedure will not have access to the resources.\nUser ID can be assigned through the STARTED class or through the ICHRIN03 table. As it\nis easily auditable, does not require assembler knowledge or system IPL we would\nrecommend the usage of the STARTED class.",
@@ -115,6 +125,7 @@
     {
       "Number": "1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure user propagation is protected with the PROPCNTL class (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Batch jobs that are user-submitted to the operating system should inherit the user ID of\nthe submitter. This will identify the batch job with the user for the purpose of accessing\nresources. In some environments, such as CICS jobs submitted without the USER\noperand specified on the JOB statement run under a user ID other than the user\nsubmitting the job, in this case, the CICS user ID. This situation presents a security\nviolation in that the issuer of the job will inherit the authority of the CICS user ID. The\nPROPCNTL Class was designed to prevent this from occurring. Utilize propagation control\n(PROPCNTL) for system-level address spaces that submit jobs on behalf of users.",
@@ -126,6 +137,7 @@
     {
       "Number": "1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Job wait time option is set (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "In SMFPRMxx the JWT(n) parameter specifies the maximum amount of consecutive time\nthat an executing job may spend as ineligible to use any CPU resources before being\ncanceled for inactivity.",
@@ -137,6 +149,7 @@
     {
       "Number": "1.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that started tasks defined with the trusted attribute are justified (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Trusted Started tasks bypass RACF checking. It is vital that this attribute is NOT\ngranted to unauthorized Started Tasks which could then obtain unauthorized access to\nthe system.",
@@ -150,6 +163,7 @@
     {
       "Number": "1.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the OPERCMDS resource class is ACTIVE and RACLISTed (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS CLASSACT(OPERCMDS) specifies that the class OPERCMDS will have RACF\nprotection is to be in effect for it.\nThese values become effective immediately after the command SETROPTS\nCLASSACT(OPERCMDS) is issued.",
@@ -162,6 +176,7 @@
     {
       "Number": "1.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CONSOLE resource class is ACTIVE (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "MCS consoles can be used to issue operator commands. Failure to control access to\nMCS consoles could result in unauthorized personnel issuing sensitive operator\ncommands.",
@@ -174,6 +189,7 @@
     {
       "Number": "1.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that FACILITY resource class is ACTIVE and RACLISTED (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS CLASSACT(FACILITY) specifies that the class FACILITY class is active and that\nRACF protection is to be in effect for it.\nThese values become effective immediately after the command SETROPTS\nCLASSACT(FACILITY) and SETROPTS RACLIST(FACILITY) are issued.",
@@ -187,6 +203,7 @@
     {
       "Number": "1.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that inapplicable PPT entries have been invalidated (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The program properties table (PPT) contains entries for special attributes of programs.\nOne of these entries indicates whether or not the program is allowed to bypass datasets\npassword protection (PPTNOPAS), or access key protected storage.",
@@ -199,6 +216,7 @@
     {
       "Number": "1.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that LNKAUTH=APFTAB is specified in the IEASYSxx member(s) currently active parmlib data set(s) (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Specifying LINKAUTH=APFTAB in the IEASYSxx member(s) currently active parmlib data\nset(s) allows libraries other than those designated as APF to contain authorized modules\nby adding to this list all libraries in the LNKLST concatenation when accessed as part of\nthe linklist concatenation.",
@@ -211,6 +229,7 @@
     {
       "Number": "1.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the CONSOLxx members are configured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "MCS consoles can be used to issue operator commands. This exposure may threaten\nthe integrity and availability of the operating system environment and compromise the\nconfidentiality of customer data.",
@@ -222,6 +241,7 @@
     {
       "Number": "1.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that no expired digital certificates are used (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The longer and more often a key is used, the more susceptible it is to loss or discovery.\nThis weakens the assurance provided to a relying Party that the unique binding is\nsecure.",
@@ -233,6 +253,7 @@
     {
       "Number": "1.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RACF RVARYPW are set to non-default values (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The SETROPTS RVARYPW([SWITCH(switch-pw)][STATUS(status-pw)]) command specifies\nthe passwords that the operator is to use to respond to requests to approve RVARY\ncommand processing, where switch-pw is the response to a request to switch RACF\ndatabases or change the operating mode of RACF, and status-pw is the response to a\nrequest to change RACF or database status from ACTIVE to INACTIVE or from INACTIVE\nto ACTIVE. Different passwords can be specified for each response.\nNote that NO is not a valid password for either SWITCH or STATUS.\nThese values become effective immediately when RACF is activated for the first time.",
@@ -245,6 +266,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the use of RACF SPECIAL Attribute is justified (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SPECIAL user attribute allows full authorization to modify all profiles in RACF\ndatabase and allows the user to perform all RACF functions, except those requiring\nAUDITOR or ROAUDIT attributes. The Group-Special attribute allows decentralized RACF\ncontrol of datasets and resources. In cases where the scope of authority granted to a\nGroup-Special Administrator has an impact on system security, the installation needs to\nbe fully aware and approve its use. This privilege should be limited to the security group\nand administrators because of the extreme control that these users have.",
@@ -257,6 +279,7 @@
     {
       "Number": "1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SYS1.UADS contains only emergency use user IDs (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "SYS1.UADS is a dataset where LOGONIDs will be maintained with applicable password\ninformation when RACF is not functional.",
@@ -269,6 +292,7 @@
     {
       "Number": "1.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that MCS console user ID(s) is protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "MCS consoles can be used to issue operator commands. When using the LOGON(AUTO)\ncontrol, a user with the name of the MCS console will be used for access checking.",
@@ -281,6 +305,7 @@
     {
       "Number": "1.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that all STARTED class profiles specify PROTECTED user IDs (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Started procedures have system generated job statements that do not contain the user,\ngroup, or password statements.",
@@ -292,6 +317,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Maintenance user IDs are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "DASD management user ID require access to backup and restore all files and present a\nhigh degree of risk to the environment.\nUsers are given access to perform necessary functions thru use of the DASDVOL class\n(for non-SMS volumes) and/or thru STGADMIN profiles in the FACILITY class for SMS\nmanaged volumes. Access to individual profiles in the DATASET class should be\ndisallowed.",
@@ -304,6 +330,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to active SMF collection files is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SMF data collection is the system activity journaling facility of the z/OS system. With the\nproper parameter designations, it serves as the basis to ensure individual user\naccountability. SYS1.MANxx datasets should be created once and reused when cleared.\nUpdate and allocate access to SMF collection files (i.e., SYS1.MANx, logger) are limited\nto system programmers and/or batch jobs that perform SMF dump processing. Control\naccess based on type - separate collection as much as possible.",
@@ -315,6 +342,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the WHEN(PROGRAM) SETROPTS value is active (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS WHEN(PROGRAM) activates RACF program control, which includes both access\ncontrol to load modules and program access to data sets.\nTo set up access control to load modules, you must identify your controlled programs by\ncreating a profile for each in the PROGRAM class. To set up program access to data sets,\nyou must add a conditional access list to the profile of each program-accessed data set.\nThen, when program control is active, RACF ensures that each controlled load module\nis executed only by callers with the defined authority. RACF also ensures that each\nprogram-accessed data set is opened only by users who are listed in the conditional\naccess list with the proper authority and who are executing the program specified in the\nconditional access list entry.\nEnsure that RACF will perform program control.",
@@ -328,6 +356,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the ICHDSM00 program is protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "ICHDSM00 is the data security monitor utility. READ authority to this program in the PROGRAM\nclass is one way a user can have authority to run the utility. RACF ships the utility in\nSYS1.LINKLIB. Further, SYS1.LINKLIB is generally one of the code libraries identified in\nthe PROGRAM * or ** profile and is always treated as UACC(READ) , even if the profile\nitself has a more restrictive UACC.\nTherefore, a more specific PROGRAM profile should be defined to protect ICHDSM00.",
@@ -340,6 +369,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the IRRDPI00 program is protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "ICHDPI00 is the program that is used to update the dynamic parse function in RACF,\nand to refresh in-storage custom field data after making updates in the CFIELD class.\nREAD authority to this program in the PROGRAM class is one way a user can have authority\nto run the program. RACF ships the program in SYS1.LINKLIB. Further, SYS1.LINKLIB is\ngenerally one of the code libraries identified in the PROGRAM * or ** profile, and is\nalways treated as UACC(READ). even if the profile itself has a more restrictive UACC.\nTherefore, a more specific PROGRAM profile should be defined to protectIRRDPI00.",
@@ -352,6 +382,7 @@
     {
       "Number": "2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the SETROPTS ERASE value is set to ERASE(ALL) on all systems (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS ERASE(ALL) specifies that data management is to erase all scratched data\nsets including temporary data sets. NOERASE specifies that no DASD data sets are\nerased when deleted.\nThe system-wide options control the default settings for determining how RACF will\nfunction when handling requests for access to the operating system environment,\nRACF, and customer data. RACF provides the ability to set a number of these fields at\nthe subsystem level. If no setting is found, the system-wide defaults will be used.",
@@ -366,6 +397,7 @@
     {
       "Number": "2.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the TEMPDSN class is active (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS CLASSACT(TEMPDSN) provides protection for DFP-managed temporary data\nsets if these data sets are not deleted by the job or session which created them.",
@@ -379,6 +411,7 @@
     {
       "Number": "2.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the RACF security data sets and all copies are protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "RACF database files contain all access control information for the operating system\nenvironment and system resources as well as user registry, user permissions and user\nauthentication data.\nRACF data set rules for RACF security data sets and/or databases restrict READ\naccess to auditors and processes which perform RACF database backup operations.\nRACF data set rules for RACF security data sets and/or databases restrict READ and/or\ngreater access to z/OS systems programming personnel, security personnel, and/or\nbatch jobs that perform RACF maintenance.\nAll (i.e., failures and successes) data set access authorities (i.e. READ, UPDATE, ALTER,\nand CONTROL for RACF security data sets and/or databases are logged.\"\nNote: Active and backup datasets, that may be split across multiple datasets, or any\noffloaded copy must be protected.",
@@ -392,6 +425,7 @@
     {
       "Number": "2.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the RACF remote sharing facility files are protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "When using the RACF remote sharing facility (RRSF) to propagate RACF requests\nacross the network, each node in the configured network has a pair of VSAM files (INMSG\nand OUTMSG) to save queued work until it is sent, and its receipt is confirmed by the\nremote node. These files must be protected.",
@@ -404,6 +438,7 @@
     {
       "Number": "2.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the RACF parameter library file is protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The started procedure in SYS1.PROCLIB that starts the RACF subsystem address space\ncontains an optional RACFPARM DD statement that identifies a file containing commands\nto run during subsystem initialization. This file must be protected with a DATASET profile.",
@@ -415,6 +450,7 @@
     {
       "Number": "2.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RACF remote sharing connections use the TCP/IP protocol (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Each individual RACF remote sharing (RRSF) connection to a remote node can use\neither the original APPC protocol or the newer TCP/IP protocol. TCP/IP allows for much\nstronger protection of the communications using AT-TLS technology, complimented by\ntechnology such as z/OS Encryption Readiness Technology (zERT) that can monitor and\nenforce the sets of cryptographic algorithms used to protect communications.",
@@ -426,6 +462,7 @@
     {
       "Number": "2.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that memory and privileged program dumps are protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Access to memory and privileged program dumps running Trusted Control Block (TCB)\nkey 0-7 may hold passwords, encryption keys, or other sensitive data that must not be\nmade available.",
@@ -439,6 +476,7 @@
     {
       "Number": "2.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to system trace datasets is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SYS1.TRACE is used to trace and debug system problems. It can contain sensitive\ninformation. In fact, this same consideration applies to any sort of trace log, many of\nwhich are application specific.",
@@ -450,6 +488,7 @@
     {
       "Number": "2.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to system backup datasets is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "System backup data sets are necessary for recovery of DASD resident data sets.\nUpdate access to System backup files is limited to system programmers and/or batch\njobs that perform DASD backups.",
@@ -461,6 +500,7 @@
     {
       "Number": "2.1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSTEM DUMP data sets is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "System DUMP data sets are used to record system data areas and virtual storage\nassociated with system task failures.",
@@ -472,6 +512,7 @@
     {
       "Number": "2.1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SMF collection offload datasets is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SMF backup data sets are those data sets to which SMF data has been offloaded to\nensure a historical tracking of individual user accountability. This includes the output of\nthe SMF\nUnload utility (IRRADU00). Unauthorized access could result in the compromise of system\nand customer data.",
@@ -483,6 +524,7 @@
     {
       "Number": "2.1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "ENSURE that Temporary Data Sets are protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS CLASSACT(TEMPDSN) specifies that the class TEMPDSN will be active. When the\nTEMPDSN class is active, access to system-generated temporary data sets is prevented if\na temporary data set is allowed to persist after the job which created it has ended.\nThese values become effective immediately after the command SETROPTS\nCLASSACT(TEMPDSN) is issued.",
@@ -496,6 +538,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the ability to update system dynamic lists are protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Dynamic lists provide a method of making z/OS system changes without interrupting the\navailability of the operating system.",
@@ -509,6 +552,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the GENERIC SETROPTS value is enabled for ACTIVE classes (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "GENERIC controls what classes may have generic profiles. Generic profiles are profiles\nwhich cover zero or more resources. They substantially simplify security administration.\nNote: It is possible to have characters that would be considered \"wildcards\", such as '*',\n'%', '$', and '&' in non-generic profiles. If the class is not in the GENERIC list, then profiles\ncreated with wildcards are not generic profiles.",
@@ -522,6 +566,7 @@
     {
       "Number": "2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that IEASYMUP resource is protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Ensure that the System level symbolic resources are defined to the FACILITY resource\nclass and protected.",
@@ -533,6 +578,7 @@
     {
       "Number": "2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that PASSWORD protection for data sets is not used (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "All protection of system resources must come from RACF.",
@@ -544,6 +590,7 @@
     {
       "Number": "2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to datasets in the PARMLIB concatenation is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The z/OS PARMLIB concatenation contains the parameters which control system IPL,\nconfiguration characteristics, security facilities, and performance.",
@@ -557,6 +604,7 @@
     {
       "Number": "2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to all LPA libraries is controlled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "LPA modules, once loaded into the Link Pack Area, are capable of performing APF-\nauthorized functions.",
@@ -568,6 +616,7 @@
     {
       "Number": "2.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to the System Master Catalog is controlled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "System master catalogs are the basis for locating all files on the system.",
@@ -580,6 +629,7 @@
     {
       "Number": "2.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to all APF-authorized objects is controlled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The Authorized Program List (APF) designates those libraries that can contain program\nmodules which possess a significant level of security bypass capability.\nextattr +a <program-path-name> can grant the same capability in the Unix file system.",
@@ -593,6 +643,7 @@
     {
       "Number": "2.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYS1.SVCLIB is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYS1.SVCLIB data set is automatically APF-authorized, contains system SVCs, and\nmay also contain I/O appendages.",
@@ -605,6 +656,7 @@
     {
       "Number": "2.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYS1.IMAGELIB is controlled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "SYS1.IMAGELIB is a partitioned data set containing universal character set (UCS), forms\ncontrol buffer (FCB), and printer control information. Most IBM standard UCS images\nare included in SYS1.IMAGELIB during system installation. This data set should be\nprotected as a z/OS system data set.",
@@ -617,6 +669,7 @@
     {
       "Number": "2.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to libraries that contain PPT modules is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Specific PPT (Program Properties Table) designated program modules possess\nsignificant security bypass capabilities.",
@@ -629,6 +682,7 @@
     {
       "Number": "2.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYS1.NUCLEUS is controlled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYS1.NUCLEUS data set contains a large portion of the system initialization (IPL)\nprograms and pointers to the master and alternate master catalog.",
@@ -642,6 +696,7 @@
     {
       "Number": "2.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to all system PROCLIB data sets is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Ensure that all WRITE and/or greater access to all PROCLIBs referenced in the Master\nJCL and JES2 or JES3 procedure for started tasks (STCs) and TSO logons are\nrestricted to systems programming personnel only.",
@@ -654,6 +709,7 @@
     {
       "Number": "2.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that System REXX data set is protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Ensure that read access is restricted to security administrators, systems programmers,\nand auditors.",
@@ -667,6 +723,7 @@
     {
       "Number": "2.2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Access to SYS1.LINKLIB is protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYS1.LINKLIB data set is automatically APF-authorized, contains system SVCs and\nthe base PPT.\nMinimizing access to a need-to-know basis maintains the integrity and availability of the\noperating system environment and compromise the confidentiality of customer data.",
@@ -680,6 +737,7 @@
     {
       "Number": "2.2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to all system-level product installation libraries is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "System-level product installation libraries constitute the majority of the systems software\nlibraries.\nLimiting PARMLIB dataset authorization to system programmers only allows a program to\nbypass various levels of security checking.",
@@ -691,6 +749,7 @@
     {
       "Number": "2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the TERMINAL SETROPTS value is set to NONE (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "TERMINAL is used to set the universal access authority (UACC) associated with undefined\nterminals. If you specify TERMINAL, but do not specify read or none, the system will\nprompt you for a value.",
@@ -704,6 +763,7 @@
     {
       "Number": "2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the GENCMD SETROPTS value is enabled for ACTIVE classes (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "GENCMD controls what classes may have RACF commands update generic profiles.",
@@ -716,6 +776,7 @@
     {
       "Number": "2.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the PROTECTALL SETROPTS value is set to FAIL (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "When PROTECTALL processing is active and set to FAIL, the system automatically rejects\nany request to create or access a data set that is not RACF-protected. This includes\nDASD data sets, tape data sets, catalogs, and GDG base names. Temporary data sets\nthat comply with standard MVS temporary data set naming conventions are excluded\nfrom PROTECTALL processing. SETROPTS PROTECTALL(FAILURES) activates PROTECTALL\nprocessing.\nFAILURES Specifies that RACF is to reject any request to create or access a data set that\nis not RACF protected.\nWARNING Specifies that when a user requests creation of, or access to, a data set that is\nnot RACF protected, RACF allows the request and issues warning messages to the\nuser and the security administrator.\nNOPROTECTALL\nSpecifies that a user can create or access a data set that is not protected by a profile.\nNOPROTECTALL is in effect when RACF is using a newly initialized database.\nThese values become effective immediately as after the command SETROPTS\nPROTECTALL(FAILURES) is issued.\nFor PROTECTALL to work effectively, you must specify GENERIC to activate generic profile\nchecking. Otherwise, RACF would allow users to create or access only data sets\nprotected by discrete profiles.\nEnsure that no RACF-protected resources will be created or accessed.",
@@ -730,6 +791,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the assignment of the RACF OPERATIONS attribute is tightly controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "A user possessing the OPERATIONS attribute has authorization to do maintenance\noperations on all RACF-protected data sets, tape volumes, and DASD volumes except\nthose where the access list specifically limits the OPERATIONS user to a lower access\nauthority than the operation requires.\nBecause the OPERATIONS and GROUP-OPERATIONS privileges allow widespread access\nthey should be limited to users documented with a valid requirement. Delegation of\nGROUP-OPERATIONS processing to other personnel by site-defined Group Administrators is\nforbidden.\nGranting individual authorities using STGADMIN profiles in the FACILITY class is the\npreferred method, where applicable. However, there may be cases where OPERATIONS is\nrequired.",
@@ -742,6 +804,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that TSOAUTH resources are restricted to authorized users (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The TSOAUTH resource class controls sensitive privileges, such as OPER, ACCOUNT,\nCONSOLE, TESTAUTH and PARMLIB. Several of these privileges offer the ability, or provide\na facility, to modify sensitive operating system resources.",
@@ -755,6 +818,7 @@
     {
       "Number": "2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access for Surrogate users is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Surrogate users have the ability to submit jobs on behalf of another user (the execution\nuser) without specifying the execution user's password.\nJobs submitted by surrogate users run with the identity of the execution user.",
@@ -767,6 +831,7 @@
     {
       "Number": "2.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that UID 0 is only assigned to PROTECTED STC IDs (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "RACF user IDs, groups, and started tasks that use z/OS UNIX facilities are defined to\nRACF with attributes including UID and GID.",
@@ -779,6 +844,7 @@
     {
       "Number": "2.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that started tasks requiring exceptional access rights use the TRUSTED attribute and (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Some started tasks require access to a broad set of resources, making it impractical to\npermit the started task to each of these resources individually. In these cases, the\nsecurity administrator can choose between assigning the TRUSTED attribute and the\nPRIVILEGED attribute. While both attributes result in all security checks succeeding, the\nTRUSTED attribute allows for logging those accesses, while PRIVILEGED does not. For this\nreason, TRUSTED should be chosen over PRIVILEGED except for specialized cases which\nmust be justified.",
@@ -792,6 +858,7 @@
     {
       "Number": "2.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to Libraries containing EXIT modules is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "System exits have a wide range of uses and capabilities within any system. Exits may\nintroduce security exposures within the system, modify audit trails, and alter individual\nuser capabilities.",
@@ -803,6 +870,7 @@
     {
       "Number": "2.4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to LINKLIST libraries is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The primary function of the LINKLIST is to serve as a single repository for commonly\nused system modules.",
@@ -815,6 +883,7 @@
     {
       "Number": "2.4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYS1.UADS is maintained (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SYS1.UADS is the data set in which emergency user IDs are maintained. This ensures\nthat logon processing can occur even if RACF is not functional.",
@@ -827,6 +896,7 @@
     {
       "Number": "2.4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Access to System page data sets (i.e., PLPA, COMMON, and LOCALx) is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Page data sets hold individual pages of virtual storage when they are paged out of real\nstorage.",
@@ -838,6 +908,7 @@
     {
       "Number": "2.4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that MCS consoles access is protected through CONSOLE CLASS profile (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "MCS consoles can be used to issue operator commands. When MCS consoles are\nconfigured to force a logon in order to be used, the CONSOLE class protect the logon\naccess.",
@@ -849,6 +920,7 @@
     {
       "Number": "2.4.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to CONSOLE resources for users in TSOAUTH resource class is restricted (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The TSO command CONSOLE can be used to establish an extended MCS console\nsession and let the user issue console commands.",
@@ -861,6 +933,7 @@
     {
       "Number": "2.4.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to system user catalogs is controlled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "System catalogs are the basis for locating all files on the system. Software products\nshould be located through specific user catalogs and the user catalogs access should\nbe protected.",
@@ -872,6 +945,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the command violations are being logged (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS CMDVIOL specifies whether RACF is to log violations detected by RACF\ncommands. You must have the AUDITOR attribute to specify these options.\nCMDVIOL\nSpecifies that RACF is to log violations detected by RACF commands (except LISTDSD,\nLISTGRP, LISTUSER, RLIST, and SEARCH) during RACF command processing. A\nviolation might occur because a user is not authorized to modify a particular profile or is\nnot authorized to enter a particular operand on a command.\nThese values become effective immediately as:\nWhen RACF is using a newly initialized database OR when the command SETROPTS\nCMDVIOL is issued.\nEnsure that no RACF-protected resources will be created or accessed.",
@@ -885,6 +959,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that activity of SPECIAL users are being logged (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS SAUDIT specifies whether RACF is to log RACF commands issued by users\nwith the SPECIAL or group SPECIAL attribute. You must have the AUDITOR attribute to\nspecify these operands.\nSAUDIT\nSpecifies that RACF is to log RACF commands (except LISTDSD, LISTGRP, LISTUSER,\nRLIST, and SEARCH) issued by users who either had the SPECIAL attribute or who gained\nauthority to issue the command through the group-SPECIAL attribute.\nThese values become effective immediately when RACF uses a newly initialized\ndatabase OR the command SETROPTS SAUDIT is issued.\nSAUDIT specifies whether RACF is to log all RACF commands issued by users with the\nSPECIAL or group SPECIAL attribute. The system-wide options control the default settings\nfor determining how RACF will function when handling requests for access to the\noperating system environment, RACF, and customer data. RACF provides the ability to\nset a number of these fields at the subsystem level. If no setting is found, the system-\nwide defaults will be used. The improper setting of any of these fields, individually or in\ncombination with another, can compromise the security of the processing environment.\nIn addition, failure to establish standardized settings for RACF control options\nintroduces the possibility of exposure during migration process or contingency plan\nactivation.\nEnsure that RACF is to log commands issued by a user with SPECIAL attribute.",
@@ -898,6 +973,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the AUDIT SETROPTS value is set for all classes (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS AUDIT(xx) specifies the names of the classes for which you want RACF to\nperform auditing. For the classes you specify, RACF logs all uses of the RACROUTE\nREQUEST=DEFINE SVC and all changes made to profiles by RACF commands. When the\nclass specified is USER, RACF logs all password and password phrase changes made\nby RACROUTE REQUEST=VERIFY. (RACF adds the classes you specify to those already\nspecified for auditing.) The valid class names are USER, GROUP, DATASET, and those\ndefined in the class descriptor table.\nIf you specify an asterisk (*), logging occurs for all classes. You must have the AUDITOR\nattribute to enter the AUDIT operand. All of the following classes must be audited:\nAUDIT(DATASET)\nAUDIT(GROUP)\nAUDIT(USER)\nAUDIT(OPERCMDS)\nAUDIT(TSOAUTH)\nAUDIT(SDSF)\nAUDIT(FACILITY)\nAUDIT(UNIXPRIV)\nAUDIT(xxx) for all classes which contain an OSR\nAUDIT(PROCESS)\nThese values become effective immediately as:\nThe command SETROPTS AUDIT(xx) is issued\nEnsure that RACF audits the classes and log their activities.",
@@ -909,6 +985,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that activities of users with the OPERATIONS attribute are logged (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS OPERAUDIT specifies whether RACF is to log all actions allowed only because\na user has the OPERATIONS (or group-OPERATIONS) attribute. To perform these actions the\nAUDITOR attribute must be set.\nOPERAUDIT\nSpecifies that RACF is to log all actions, such as accesses to resources and\ncommands, allowed only because a user has the OPERATIONS or group-OPERATIONS\nattribute.\nOnce the command SETROPTS OPERAUDIT is issued these values become effective\nimmediately.\nEnsure that commands issued by users with OPERATIONS attribute is logged.",
@@ -922,6 +999,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Logon statistics are recorded (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS INITSTATS specifies that statistics available during RACF user verification are\nto be recorded. These statistics include the date and time the user was verified by\nRACF, the number of user verifications that specified a particular group, and the date\nand time of the user last requested verification with a particular group. If you specify\nINACTIVE, REVOKE, or WARNING, INITSTATS must be in effect. For applications that\nspecify the APPL operand on the RACROUTE REQUEST=VERIFY macro, you can define a\nprofile in the APPL class to specify that the application needs only daily statistics\nrecorded for its users. To do this, specify the RACF-INITSTATS(DAILY) string in the\nAPPLDATA field.\nEnsure strong security controls by recording statistics of RACF user verification.",
@@ -933,6 +1011,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RACF AUDITOR or ROAUDIT privilege is assigned only to users with auditing mission. (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "A user having the AUDITOR attribute has the authority to specify logging options, gives\ncontrol of logging SMF data and list auditing information.",
@@ -944,6 +1023,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that effective SMF records collection options are set (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SMF data collection provides a standardized method for recording all system activity to\na recording media (file or logstream). including the audit trails from RACF.\nSome recording options are mandatory to ensure an effective recording of the activity\nand therefore complete audit trails.",
@@ -956,6 +1036,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that an automated process is in place to collect and retain SMF data (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "SMF data collection provides a standardized method for recording all system activity to\na recording media (file or logstream). including the audit trails from RACF.",
@@ -967,6 +1048,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Required SMF data record types is collected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "SMF data collection provides a standardized method for recording all system activity to\na recording media (file or logstream). including the audit trails from RACF.\nAll SMF records are uniquely identified by a type and an optional subtype value. The\ntype and subtype values reside in the header portion of the SMF record. A record type\ncan reside in the Standard SMF record header or in the Extended SMF record header.\nSubtype values always reside in the Standard SMF record header.\nFrom a Security perspective, the following record types are mandatory to be collected30\n- Common address space work.\n80 - Security Product Processing\n81 - RACF Initialization\n100/102- Db2 Statistics Db2 Performance\n119 - TCP/IP Statistics",
@@ -978,6 +1060,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RACF audit logs is reviewed on a regular basis (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Logging, the recording of data about specific events, is the key to auditing the use of\nRACF at your installation. But you also need to ensure the logs are reviewed at least\ndaily.",
@@ -989,6 +1072,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure regular audit of AC=1 modules in APF authorized libraries are conducted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The AC=1 modules that reside in APF authorized libraries should be reviewed annually.\nIt is important maintain documentation identifying the integrity and justification of vendor\nAPF authorized libraries. For non-vendor APF authorized libraries, the source and\ndocumentation identifying the integrity and justification that describes the AC=1 module\nprocess should be maintained.",
@@ -1000,6 +1084,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that only supported (vendor) system software is installed and active on the system (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "When a vendor drops support of System Software, they no longer maintain security\nvulnerability patches to the software.",
@@ -1011,6 +1096,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all software on your system is supported (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Vendors' code may contain vulnerabilities that may be exploited to cause denial of\nservice or to violate the integrity of the system or data on the System. Most vendors do\nnot develop patches to correct these vulnerabilities on unsupported releases of their\nsoftware.",
@@ -1022,6 +1108,7 @@
     {
       "Number": "3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Implement sensitive z/OS datasets monitoring (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "It is important to monitor changes, additions or removal from APF and LPA libraries, as\nwell as changes to SYS1.PARMLIB PDS members. A monitoring tool should be\nimplemented to monitor the modification to the sensitive z/OS datasets modification.",
@@ -1035,6 +1122,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RACF database is backed up on a scheduled basis (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "If backups of the operating environment are not processed, implementation of a\ncontingency plan would not include the data necessary to fully recover from any outage.\nRACF database backups reduce system recovery time.",
@@ -1046,6 +1134,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RACF primary and backup databases are isolated (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "RACF backup and recovery data files provide the only means of recovering RACF\ndatabase in the event of its damage.",
@@ -1058,6 +1147,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sensitive data is encrypted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "In a z/OS environment, the most effective and compliant way to ensure sensitive data is\nprotected is to implement encryption.",
@@ -1070,6 +1160,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that DFSMS is configured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Configuration properties of DFSMS are specified in various members of the system\nparmlib concatenation (e.g., SYS1.PARMLIB). Statements within these PDS members\nprovide the execution, operational, and configuration characteristics of the system-\nmanaged storage environment.\nSYS(x).PARMLIB(IGDSMSxx), SMS parameter settings are specified.",
@@ -1081,6 +1172,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that a very limited number of users can use the Tape Bypass Label Processing (BLP) (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "BLP is extremely sensitive, as it allows the circumvention of security access checking\nfor the data. When BLP is used in z/OS, the only verification that is done is for the data\nset name in the JCL. Any data set name can be used. A user could specify a data set\nname that he has access to, the job would pass the validation check, and the job would\nbe processed, giving access to the data. BLP is typically used for tapes that are external\nto the tape management system used on the processor. BLP should be granted to only\na limited number of people, preferably the tape librarian and a few key people from the\noperations staff. If an unauthorized user possesses BLP authority, they could potentially\nread any restricted tape and modify any information once it has been copied.",
@@ -1093,6 +1185,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Automatic Data Set Protection (ADSP) SETROPTS value is set to NOADSP (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "ADSP indicates that RACF automatically creates discrete data set profiles to protect\ndatasets created by users having this attribute. ADSP specifies that data sets created\nby users who have the ADSP attribute will be RACF protected automatically. NOADSP\ncancels automatic RACF protection for users who have ADSP.",
@@ -1104,6 +1197,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that DFSMS control data sets are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "DFSMS control data sets provide the configuration and operational characteristics of the\nsystem-managed storage environment.",
@@ -1115,6 +1209,7 @@
     {
       "Number": "6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CSSMTP Started Task name is configured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "IBM CSSMTP requires a started task that will be restricted to certain resources,\ndatasets and other system functions. By defining the started task as a user ID to the\nsystem, it allows the SAF to control the access and authorized users that require these\ncapabilities.",
@@ -1127,6 +1222,7 @@
     {
       "Number": "6.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CSSMTP Started task(s) is defined to the STARTED resource class. (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Access to product resources should be restricted to only those individuals responsible\nfor the application connectivity and who have a requirement to access these resources.",
@@ -1138,6 +1234,7 @@
     {
       "Number": "6.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AT-TLS protection is enabled for CSSMTP (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "During the TLS handshake process, mutually acceptable suite of cryptographic\nalgorithms is selected by the server and client. The algorithms specified in the selected\nsuite are used to cryptographically protect the data that subsequently flows between the\ntwo. To apply TLS protection of adequate strength, either the CSSMTP application must\nbe configured to use AT-TLS protection, or the JES batch jobs that send mail through\nCSSMTP must use the STARTTLS command.",
@@ -1150,6 +1247,7 @@
     {
       "Number": "6.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CSSMTP STC data sets are protected. (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The IBM Communications Server Simple Mail Transfer Protocol (CSSMTP) STC uses\nprivileged functions and accesses to sensitive data. The data sets CSSMTP relies upon\nfor its configuration, runtime environment and operation must be properly protected from\nunauthorized modifications or retrieval to ensure system integrity and privacy of\nsensitive data.",
@@ -1161,6 +1259,7 @@
     {
       "Number": "6.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure FTP Server daemon is configured with proper security parameters (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The FTP Server daemon requires special privileges and access to sensitive resources\nto provide its system services. As such, the data sets the FTP Server daemon relies\nupon for its configuration, runtime environment and operation must be properly\nprotected from unauthorized modifications or retrieval to ensure system integrity and\nprivacy of sensitive data.",
@@ -1172,6 +1271,7 @@
     {
       "Number": "6.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure startup parameters for the FTP daemon do not allow ANONYMOUS or INACTIVE keywords (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "During initialization, the FTP daemon reads JCL keywords and configuration files to\ndetermine values for critical operational parameters. Because system security is\nimpacted by some of these parameter settings, controlling these options through the\nconfiguration file only and explicitly specifying the file locations reduces ambiguity,\nenhances security auditing, and ensures proper operations.",
@@ -1183,6 +1283,7 @@
     {
       "Number": "6.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure FTP.DATA configuration statements enforce secure configuration (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The statements in the FTP.DATA configuration file specify the parameters and values\nthat control the operation of the FTP Server components including the use of\nanonymous FTP. Several of the parameters must have specific settings to provide a\nsecure configuration.",
@@ -1196,6 +1297,7 @@
     {
       "Number": "6.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AT-TLS protection is enabled for the FTP daemon (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "During the TLS handshake process, mutually acceptable suite of cryptographic\nalgorithms is selected by the server and client. The algorithms specified in the selected\nsuite are used to cryptographically protect the data that subsequently flows between the\ntwo. To apply TLS protection of adequate strength, the FTP daemon must be configured\nto use AT-TLS protection. Though the FTP daemon was initially implemented to use\nSystem SSL directly, that level of support no longer meets acceptable protection\nstandards and is therefore not adequate. In z/OS V2R5, the native support for System\nSSL was removed from the FTP daemon.",
@@ -1208,6 +1310,7 @@
     {
       "Number": "6.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure User exits for the FTP Server are not used without approval (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Several user exit points in the FTP Server component are available to permit\ncustomization of its operating behavior. These exits can be used to modify functions\nsuch as FTP command usage, client connection controls, post processing tasks, and\nSMF record modifications. Proper review and documentation of these exit programs will\navoid unintentional compromise of FTP and system security, integrity and availability.",
@@ -1220,6 +1323,7 @@
     {
       "Number": "6.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure warning banner for the FTP Server is specified (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "A logon banner can be used to inform users about the environment during the initial\nlogon. Logon banners are used to warn users against unauthorized entry and the\npossibility of legal action for unauthorized users and advise all users that system use\nconstitutes consent to monitoring.",
@@ -1231,6 +1335,7 @@
     {
       "Number": "6.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SMF recording options for the FTP Server are configured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The FTP Server can provide audit data in the form of SMF records. The SMF data\nproduced by the FTP Server provides transaction information for both successful and\nunsuccessful FTP commands.",
@@ -1243,6 +1348,7 @@
     {
       "Number": "6.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permission and user audit bits for FTP Server are configured. (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The FTP Server daemon uses privileged functions and accesses sensitive data. The\nfiles and directories the FTP daemon relies upon for its configuration, runtime\nenvironment and operation must be properly protected from unauthorized modifications\nor retrieval to ensure system integrity and privacy of sensitive data.",
@@ -1254,6 +1360,7 @@
     {
       "Number": "6.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MVS data sets for the FTP Server are protected. (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The FTP Server daemon uses privileged functions and accesses sensitive data. The\ndata sets the FTP daemon relies upon for its configuration, runtime environment and\noperation must be properly protected from unauthorized modifications or retrieval to\nensure system integrity and privacy of sensitive data.",
@@ -1265,6 +1372,7 @@
     {
       "Number": "6.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure FTP Control cards are stored in a secure PDS file (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "FTP control cards carry unencrypted information such as user IDs, passwords and\nremote IP Addresses. This sensitive credential information should be stored separate\nfrom the JCL in a secured PDS.",
@@ -1275,6 +1383,7 @@
     {
       "Number": "6.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSH daemon is configured to only use the SSHv2 protocol (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "SSHv1 has many well-known vulnerability exploits and SSH daemon should only use\nthe SSHv2 protocol.\nNote: Support for SSHv1 was removed from IBM z/OS OpenSSH in z/OS V2R4. This\nbenchmark only applies to z/OS OpenSSH on releases prior to V2R4, or for installations\nthat use a third party SSH implementation on z/OS.",
@@ -1288,6 +1397,7 @@
     {
       "Number": "6.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "(Optional) Ensure SSH daemon is configured to use FIPS 140-2 compliant cryptographic provider where required (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Use of weak or untested encryption algorithms undermines the purposes of utilizing\nencryption to protect data. Cryptographic modules must adhere to the higher standards\napproved by the federal government since this provides assurance they have been\ntested and validated.",
@@ -1300,6 +1410,7 @@
     {
       "Number": "6.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSH daemon is configured with the logon banner (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "A logon banner can be used to inform users about the environment during the initial\nlogon. Logon banners are used to warn users against unauthorized entry and the\npossibility of legal action for unauthorized users and advise all users that system use\nconstitutes consent to monitoring.",
@@ -1311,6 +1422,7 @@
     {
       "Number": "6.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SMF recording options for the SSH daemon are configured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The z/OS OpenSSH daemon can provide audit data in the form of SMF records. The\nSMF data produced by the OpenSSH daemon provides transaction information for both\nsuccessful and unsuccessful SSH commands.",
@@ -1323,6 +1435,7 @@
     {
       "Number": "6.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSH daemon is configured to use SAF keyrings for key storage (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The z/OS OpenSSH daemon supports the storage of asymmetric authentication keys in\nSAF key rings or z/OS Unix file system files. The SSH keys should be stored in SAF key\nrings to ensure their protection and to provide for organization access control over the\nkeys.",
@@ -1334,6 +1447,7 @@
     {
       "Number": "6.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Syslog daemon is started at z/OS initialization (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The Syslog daemon, known as SYSLOGD, is a z/OS UNIX daemon that provides a\ncentral processing point for log messages issued by other z/OS UNIX processes. The\nmessages may be of varying importance levels including general process information,\ndiagnostic information, critical error notification, and audit-class information. It is\nimportant that SYSLOGD be started during the initialization phase of the z/OS system to\nensure that significant messages are not lost. Finally, syslogd should run in non-\nswappable mode and under a sufficiently high WLM service class to allow it to keep up\nwith heavy logging loads. If syslogd falls behind, it can cause system instability.",
@@ -1345,6 +1459,7 @@
     {
       "Number": "6.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Syslog daemon is secured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Syslog daemon, known as syslogd, is a zOS UNIX daemon that provides a central\nprocessing point for log messages issued by other zOS UNIX processes. It is also\npossible to receive log messages from other network-connected hosts. Some of the IBM\nCommunications Server components that may send messages to syslog are the FTP\nand zOS UNIX Telnet servers, AT-TLS and the IKED, NSSD and DMD daemons. The\nmessages may be of varying importance levels including general process information,\ndiagnostic information, critical error notification, and audit-class information. Primarily\nbecause of the potential to use this information in an audit process, there is a security\ninterest in protecting the syslogd process and its associated data. The Syslog daemon\nrequires special privileges and access to sensitive resources to provide its system\nservices.",
@@ -1356,6 +1471,7 @@
     {
       "Number": "6.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permission and user audit bits for Syslog daemon component are configured. (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Directories and files of the Syslog daemon provide the configuration and executable\nproperties of this product. These directories and files must be properly protected from\nunauthorized modifications or retrieval to ensure system integrity and privacy of\nsensitive data.",
@@ -1367,6 +1483,7 @@
     {
       "Number": "6.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure syslogd archive data sets are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Syslogd can be configured to automatically archive log files to sequential or Generation\nData Group (GDG) data sets. These archive data sets contain log information from\nmultiple z/OS system components and must be properly protected from unauthorized\nmodifications or retrieval to ensure system integrity and privacy of sensitive data.",
@@ -1377,6 +1494,7 @@
     {
       "Number": "6.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure configuration files for the TCP/IP stack are explicitly specified (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The TCP/IP stack reads two configuration files to determine values for critical\noperational parameters. These file names are specified in multiple locations and,\ndepending on the process, are referenced differently. Because system security is\nimpacted by some of the parameter settings, specifying the file names explicitly in each\nlocation reduces ambiguity and ensures proper operations.",
@@ -1388,6 +1506,7 @@
     {
       "Number": "6.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TCP/IP stack configuration defined in TCPIP.DATA (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "During the initialization of TCP/IP servers and clients, the TCPIP.DATA configuration file\nprovides information that is essential for proper operations of TCP/IP applications. The\nTCPIP.DATA file acts as the anchor configuration data set for the TCP/IP stack and all\nTCP/IP servers and clients running in z/OS. During the initialization of TCP/IP servers\nand clients, the TCPIP.DATA file provides basic information that is essential for proper\noperation.",
@@ -1399,6 +1518,7 @@
     {
       "Number": "6.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Hosts identified by the NSINTERADDR statement are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "If the hosts identified by NSINTERADDR statement are not properly protected they can be\nstolen, damaged, or disturbed. Without adequate physical security, unauthorized users\ncan access the host and the hosts' components. Therefore, they can interfere with the\nnormal operations of the host.",
@@ -1409,6 +1529,7 @@
     {
       "Number": "6.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure PROFILE.TCPIP configuration statements for the TCP/IP stack are defined (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The PROFILE.TCPIP configuration file provides system operation and configuration\nparameters for the TCP/IP stack. Inappropriate values could result in undesirable\noperations and degraded security.",
@@ -1421,6 +1542,7 @@
     {
       "Number": "6.5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure permission and user audit bits for z/OS Unix file system objects that are part of the Base TCP/IP component are configured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "z/OS Unix directories and files of the Base TCP/IP component provide the configuration,\noperational, and executable properties of IBMs TCP/IP system product",
@@ -1432,6 +1554,7 @@
     {
       "Number": "6.5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to TCP/IP SAF resources (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The Communication Server access authorization is used to protect TCP/IP resources\nsuch as stack, network, port, and other SERVAUTH resources. These resources provide\nadditional security checks for TCP/IP users.",
@@ -1445,6 +1568,7 @@
     {
       "Number": "6.5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RACF SERVAUTH resource class is active for TCP/IP resources (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "IBM Provides the SERVAUTH Class for use in protecting a variety of TCP/IP\nfeatures/functions/products both IBM and third-party. Failure to activate this class will\nresult in unprotected resources.",
@@ -1458,6 +1582,7 @@
     {
       "Number": "6.5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Started tasks for the base TCP/IP component are defined securely in RACF (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The TCP/IP started tasks require special privileges and access to sensitive resources to\nprovide its system services. Failure to properly define and control these TCP/IP started\ntasks could lead to unauthorized access.",
@@ -1468,6 +1593,7 @@
     {
       "Number": "6.5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MVS data sets for the Base TCP/IP component are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "MVS data sets of the Base TCP/IP component provide the configuration, operational,\nand executable properties of IBM's TCP/IP system product. The data sets TCP/IP relies\nupon for its configuration, runtime environment and operation must be properly\nprotected from unauthorized modifications or retrieval to ensure system integrity and\nprivacy of sensitive data.",
@@ -1479,6 +1605,7 @@
     {
       "Number": "6.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure configuration statements for the TN3270E Telnet Server are configured. (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The TN3270E Telnet Server profile (often called the \"Telnet profile\") configuration file\nprovides system operation and configuration parameters for the TN3270E Telnet\nServer. Several of these parameters have potential impact to system security.",
@@ -1491,6 +1618,7 @@
     {
       "Number": "6.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure VTAM session setup controls for the TN3270E Telnet Server are configured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "After a connection from a Telnet client to the TN3270E Telnet Server has been\nestablished, the process of session setup with a VTAM application occurs. A number of\nBEGINVTAM statements must be coded in a specific configuration to ensure adequate\ncontrol to VTAM applications is maintained. The appropriate statements must be coded\nto ensure adequate security of the established SNA sessions.",
@@ -1503,6 +1631,7 @@
     {
       "Number": "6.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Warning banner for the TN3270 Telnet Server is configured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "A logon banner can be used to inform users about the environment during the initial\nlogon. For example, the logon banners can be used to warn users against unauthorized\nentry and the possibility of legal action for unauthorized users and advise all users that\nsystem use constitutes consent to monitoring.",
@@ -1514,6 +1643,7 @@
     {
       "Number": "6.6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AT-TLS protection is enabled for the TN3270 Telnet Server (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "During the TLS handshake process, mutually acceptable suite of cryptographic\nalgorithms is selected by the server and client. The algorithms specified in the selected\nsuite are used to cryptographically protect the data that subsequently flows between the\ntwo. To apply TLS protection of adequate strength, the TN3270 Telnet server must be\nconfigured to use AT-TLS protection. Though the TN3270 Telnet server was initially\nimplemented to use System SSL directly, that level of support no longer meets\nacceptable protection standards and is therefore not adequate. In z/OS V2R5, the\nnative support for System SSL was removed from the TN3270 Telnet server.",
@@ -1527,6 +1657,7 @@
     {
       "Number": "6.6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SMF recording options for the TN3270 Telnet Server are configured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The TN3270 Telnet Server can provide audit data in the form of SMF records. The SMF\ndata produced provides information about individual sessions. This data includes the\nVTAM application, the remote and local IP addresses, and the remote and local IP port\nnumbers.",
@@ -1539,6 +1670,7 @@
     {
       "Number": "6.6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Startup user account for the z/OS UNIX Telnet Server is defined (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The z/OS Unix Telnet Server (i.e., otelnetd) provides remote access to the z/OS Unix\ncommand prompt. otelnetd does not provide any cryptographic protection of user\nconnections. Due to this lack of security, the otelnetd server will not be used. Instead,\nuse SSH for remote z/OS Unix command prompt access.",
@@ -1552,6 +1684,7 @@
     {
       "Number": "6.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure VTAM USSTAB definitions are being used for secured terminals (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "VTAM options and definitions are used to define VTAM operational capabilities. They\nmust be strictly controlled. Unauthorized users could override or change start options or\nnetwork definitions.",
@@ -1563,6 +1696,7 @@
     {
       "Number": "6.7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure System datasets used to support the VTAM network are secured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Ensure that RACF data set rules for all VTAM system data sets restrict access to only\nnetwork systems programming staff. These data sets include libraries containing VTAM\nload modules and exit routines, and VTAM start options and definition statements.",
@@ -1574,6 +1708,7 @@
     {
       "Number": "7.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that all ICSF Installation Datasets are protected. (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The datasets installed by ICSF need to be protected from unauthorized modifications or\ndeletions.",
@@ -1585,6 +1720,7 @@
     {
       "Number": "7.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the ICSF Started Task is protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "ICSF can be started via a started task. On z/OS, a started task should have a protection\nprofile in the STARTED class that has neither the PRIVILEGED nor TRUSTED attribute,\nand the user ID identified in the STDATA field is neither UID(0) nor SPECIAL.",
@@ -1596,6 +1732,7 @@
     {
       "Number": "7.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CSFINPV2 requires signature verification (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Certain z/OS load modules can have an associated signature generated by IBM that is\nverified by the system when the module is loaded into system storage for execution.\nThe way to ensure the signature verification occurs is by defining a profile in the\nPROGRAM class with the SIGVER segment.",
@@ -1607,6 +1744,7 @@
     {
       "Number": "7.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ICSF is configured to start during IPL (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "ICSF can be started in different ways, including manual via a “START” operator\ncommand. To ensure maximum availability of ICSF and crypto services, it is best to\nconfigure ICSF to be started during the z/OS IPL procedures.\nThis can be done by configuring ICSF to start early as described in Chapter 4.\n\"Operating ICSF\", Section \"Starting ICSF during IPL-time\" in the ICSF System\nProgrammer's Guide. The ICSF=xx parameter should be specified in IEASYSxx.",
@@ -1618,6 +1756,7 @@
     {
       "Number": "7.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Crypto Usage Statistics are enabled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "ICSF can be configured to capture statistics related to the use of cryptographic\nresources, for example key material, cryptographic hardware engines, or even specific\ncryptographic algorithms.",
@@ -1630,6 +1769,7 @@
     {
       "Number": "7.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Crypto Key Lifecycle Auditing is enabled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "ICSF can be configured to audit the lifecycle of key material, for example, key creation,\nkey activation, key deletion, etc. The lifecycle events are recording using SMF Type 82\nrecords.",
@@ -1642,6 +1782,7 @@
     {
       "Number": "7.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Crypto Key Usage Auditing is enabled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "ICSF can be configured to audit the use of key material, whether or not the key material\nis stored in an ICSF key data set.",
@@ -1654,6 +1795,7 @@
     {
       "Number": "7.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ICSF Key Data Sets have a system backup (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "ICSF stores key material in data sets known as “Key Data Sets”, KDS. Symmetric keys\n(AES, DES, HMAC) are stored in the CKDS, asymmetric keys (RSA, ECC, QSA) are\nstored in the PKDS, and PKCS#11 tokens and objects are stored in the TKDS. These\ndatasets need to be included in an installation's backup procedure.",
@@ -1664,6 +1806,7 @@
     {
       "Number": "7.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ICSF Master Keys have a backup procedure (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "In the context of ICSF, a “master key” is a key that is loaded and stored on a Crypto\nExpress Coprocessor, whether configured in CCA mode or EP11 mode. This master\nkey is used to encipher key material when it exists outside the boundary of the CEX\ncoprocessor, and thus is required to make the key material usable. It is critical that the\nmaster key values can be recovered if needed.",
@@ -1674,6 +1817,7 @@
     {
       "Number": "7.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all ICSF Key Data Sets are in Common Record Format (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The format of ICSF Key Data Sets have evolved over time. The most recent format,\nreferred to as “Common Record Format” or KDSR, is recommended as it enables\nfeatures such as key reference date tracking.",
@@ -1685,6 +1829,7 @@
     {
       "Number": "7.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all ICSF Key Data Sets are enabled for sysplex sharing (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "For ICSF to share key material across a sysplex, the ICSF Installation Options Dataset\nmust contain the following keywords.\nSYSPLEXCKDS\nSYSPLEXPKDS\nSYSPLEXTKDS",
@@ -1697,6 +1842,7 @@
     {
       "Number": "7.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ICSF is running with FIPSMODE enabled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "If FIPSMODE(YES) is specified in the ICSF Installation Options Dataset, the PKCS#11\nservices that ICSF provides will operate in compliance with Federal Information\nProcessing Standard Security Requirements for Cryptographic Modules, referred to as\nFIPS 140-2.",
@@ -1709,6 +1855,7 @@
     {
       "Number": "7.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CCA Operational Keys Are Created with WRAPENH3 Key Wrapping (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "When the Crypto Express Coprocessor is configured to run in CCA mode, keys\ngenerated by the coprocessor are enciphered using the coprocessor’s master key (e.g.\nDES keys are enciphered by the DES master key). The way the keys are enciphered by\nthe master key is referred to as the wrapping method. The most recent wrapping\nmethod, WRAPENH3, provides the first proprietary TDES key token (also known as a\nkey block) to be independently reviewed and confirmed to be compliant with Payment\nCard Industry (PCI) Security Standard Council (SSC) PIN Security key block\nrequirements as updated Sep 30, 2020.",
@@ -1721,6 +1868,7 @@
     {
       "Number": "7.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CSFSERV class is active (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The CSFSERV SAF class is used to protect access to ICSF callable services and\nutilities.",
@@ -1732,6 +1880,7 @@
     {
       "Number": "7.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CSFKEYS class is active (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The CSFKEYS SAF class is used to protect access to key material stored in an ICSF\nKey Data Set.",
@@ -1743,6 +1892,7 @@
     {
       "Number": "7.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CRYPTOZ class is active (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The CRYPTOZ class is used to protect tokens and objects stored in the ICSF Token Data\nSet (TKDS).",
@@ -1754,6 +1904,7 @@
     {
       "Number": "7.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the XCSFKEY class is active (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "While the CSFKEYS class controls who has access to key material, the XCSFKEY class\nprovides additional controls regarding how the keys can be used. For example, it is\npossible to setup profiles in the XCSFKEY class to restrict a key’s ability to be used as an\nexporter or importer key.",
@@ -1765,6 +1916,7 @@
     {
       "Number": "7.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ICSF Key Store Policy controls are enabled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "ICSF Key Store Policy governs the use of key tokens in callable services. A key token is\njust a control block of key material that can be passed directly as an input parameter to\nan ICSF callable service – as opposed to specifying the label of a key stored in an ICSF\nKey Data Set. The Key Store Policy settings control how permission to use a key token\nis performed.",
@@ -1777,6 +1929,7 @@
     {
       "Number": "7.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ICSF Key Datasets are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "ICSF has three key data sets (KDS) which are used to store cryptographic keys for\napplication use. The three are the CKDS for CCA symmetric keys (AES, DES, HMAC),\nthe PKDS for CCA asymmetric keys (RSA, ECC, QSA), and the TKDS for PKCS#11\ntokens and key objects. These key data sets need to be protected to avoid damage or\ndestruction to critical key material.",
@@ -1788,6 +1941,7 @@
     {
       "Number": "7.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ICSF administrative services are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "ICSF has an extensive ISPF panel architecture which can be used to administer ICSF\nand its resources. The use of these panels should be restricted from unauthorized use.",
@@ -1799,6 +1953,7 @@
     {
       "Number": "7.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ICSF operator commands are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "ICSF has two commands that can be issued at an operator console to display\ninformation about ICSF and ICSF resources or make changes to how ICSF is operating:\nDISPLAY ICSF\nSETICSF",
@@ -1810,6 +1965,7 @@
     {
       "Number": "8.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that JES2 system commands are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "JES2 system commands are used to control JES2 resources and the operating system\nenvironment. Failure to properly control access to JES2 system commands could result\nin unauthorized personnel issuing sensitive JES2 commands.",
@@ -1821,6 +1977,7 @@
     {
       "Number": "8.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that JESSPOOL CLASS is active (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "JESSPOOL resources controls access to data stored on the JES SPOOL data sets.\nThis includes all SYSOUT and instream data set, JCL, SYSLOG, JESTRACE, and\nJESNEWS data sets stored on spool and the control blocks that represent those data\nset. Failure to properly control JES2 spool resources could result in unauthorized\npersonnel accessing job output, system activity logs, and trace data containing user ID\nand password information.",
@@ -1832,6 +1989,7 @@
     {
       "Number": "8.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that JES2 spool resources are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "JESSPOOL resources controls access to data stored on the JES SPOOL data sets.\nThis includes all SYSOUT and instream data set, JCL, SYSLOG, JESTRACE, and\nJESNEWS data sets stored on spool and the control blocks that represent those data\nset. Failure to properly control JES2 spool resources could result in unauthorized\npersonnel accessing job output, system activity logs, and trace data containing user ID\nand password information. This exposure may threaten the integrity and availability of\nthe operating system environment and compromise the confidentiality of customer data.",
@@ -1843,6 +2001,7 @@
     {
       "Number": "8.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that JES2 trace resources are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The JES2 tracing facility can be used to diagnose various problems that can occur in\nJES2. The data being logged may contain sensitive data and could include:\n Data from instream data set\n Data from SYSOUT data sets with PI data\n JCL statements including JOB cards potentially with passwords\n NJE headers including JOB headers potentially with passwords SYSOUT\ncontaining this trace data is associated with the $TRCLOG job and is protected\nby resources in the JESSPOOL class. Failure to protect this resource may\ncompromise the confidentiality of customer data.",
@@ -1854,6 +2013,7 @@
     {
       "Number": "8.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that JESNEWS resources are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "JESNEWS is a spool data set that is added after the job separator when SYSOUT is\nprinted. Installation use this facility to communicate information to their user community.\nEnsure that access authorization for updating JESNEWS is restricted to appropriate\npersonnel (i.e., users responsible for maintaining the JES News data set).\nPrinting the JESNEWS spool data set requires that the owner of the SPOOL data set\nbeing printed have access to the JESSPOOL profile protected the JESSPOOL data set.",
@@ -1865,6 +2025,7 @@
     {
       "Number": "8.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that JESJOBS CLASS is set up (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The JESJOBS class controls access to job level resources. The high-level qualifier for\nentities in this class are used to specify which functions are being controlled. When\ndefining resources in the JESJOBS class, avoid generic high-level qualifiers such as ‘*’\nas these could have impacts beyond the original intended purpose (especially as new\nresources are added to the class).",
@@ -1875,6 +2036,7 @@
     {
       "Number": "8.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CANCEL JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a CANCEL high-level qualifier in the JESJOBS resource class control the\nuse of the cancel SSI 2 (used by the CANCEL TSO command) and the cancel function of\nthe job modify SSI 85. Canceling jobs can cause the job to terminate the current phase\nof processing and optionally purge the job from the system.",
@@ -1885,6 +2047,7 @@
     {
       "Number": "8.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Awareness of the ENCRYPT JESJOBS profiles (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "One way to encrypt data sets on SPOOL is to associate a KeyLabel with a JESJOBS\nresource with a high-level qualifier of ENCRYPT. This profile is not used to protect or audit\nuse of KeyLabels, just to specify what KeyLabel is associated with a SYSOUT or\ninstream data set. More information is available in the section on how to encrypt data\nset on SPOOL.",
@@ -1895,6 +2058,7 @@
     {
       "Number": "8.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure GROUPREG JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "JCL writers can define dependencies between job using a structure called a JOBGROUP. A\nJOBGROUP is a set of JCL that defines the dependencies between jobs and a set of\nJCL jobs streams that are part of the JOBGROUP. JESJOBS resources with a high-\nlevel qualifier of GROUPREG control what jobs can be added to a JOBGROUP when the\nowner of the JOBGROUP is not the same as the owner of the JOB. Failure to protect\nthis resource may allow unauthorized users to add jobs to a JOBGROUP that they do\nnot own.",
@@ -1905,6 +2069,7 @@
     {
       "Number": "8.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure HOLD JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a HOLD high-level qualifier in the JESJOBS resource class control the\nuse of the hold function of the job modify SSI 85. Holding a job delays processing until\nthe job is released.",
@@ -1915,6 +2080,7 @@
     {
       "Number": "8.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure JOBCLASS JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a JOBCLASS high-level qualifier in the JESJOBS resource class control\nthe use of the job classes. Attributes of a job class such as bypass label processing\n(BLP) need to be restricted to appropriate users. Additionally, job classes can be\nassociated with batch initiators that are reserved for appropriate applications.",
@@ -1925,6 +2091,7 @@
     {
       "Number": "8.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure JOBNFY JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a MODIFY high-level qualifier in the JESJOBS resource class control\nthe use of the HTTP post notification of job status. Users of the JOBS REST API (and the\ninternal reader) can specify an address where a HTTP POST notification is sent when\ncertain job transitions occur (such as the job completes).",
@@ -1935,6 +2102,7 @@
     {
       "Number": "8.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MODIFY JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a MODIFY high-level qualifier in the JESJOBS resource class control\nthe use of the modify job function of the job modify SSI 85. Modifying a job can change\nthe attributes of a job such as the job class, service class, system affinity, and priority.",
@@ -1945,6 +2113,7 @@
     {
       "Number": "8.3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure PURGE JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a PURGE high-level qualifier in the JESJOBS resource class control the\nuse of the purge function of the job modify SSI 85. Purging a job removes the job from\nthe system.",
@@ -1955,6 +2124,7 @@
     {
       "Number": "8.3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RELEASE JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a RELEASE high-level qualifier in the JESJOBS resource class control\nthe use of the release function of the job modify SSI 85. Releasing a job could allow a\njob to begin processing prematurely.",
@@ -1965,6 +2135,7 @@
     {
       "Number": "8.3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure REROUTE JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a REROUTE high-level qualifier in the JESJOBS resource class control the\nuse of the reroute function of the job modify SSI 85. Rerouting a job sends a job (with\nany instream data) to another NJE note for execution (or could cause an NJE bound job\nto execute locally).",
@@ -1975,6 +2146,7 @@
     {
       "Number": "8.3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SPIN JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a SPIN high-level qualifier in the JESJOBS resource class control the use\nof the spin function of the job modify SSI 85. Spinning a job caused all SPIN output of a\njob to be made available for immediate processing (rather than waiting for the job to\nend). SPIN output could include logs associated with the running job. Processing could\ninclude purging of the data sets that were spun.",
@@ -1985,6 +2157,7 @@
     {
       "Number": "8.3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SPOOLIO JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a SPOOLIO high-level qualifier in the JESJOBS resource class control the\nuse of the SPOOL I/O function of the job information SSI 71. The SPOOL I/O function is\nintended for application to access data on the JES2 spool for debugging purposes.",
@@ -1995,6 +2168,7 @@
     {
       "Number": "8.3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure START JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a START high-level qualifier in the JESJOBS resource class control the use\nof the start function of the job modify SSI 85. Starting a job causes a job to begin\nprocessing immediately (starting an initiator if required). This could cause a job to begin\nprocessing prematurely.",
@@ -2005,6 +2179,7 @@
     {
       "Number": "8.3.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SUBMIT JESJOBS profiles are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources with a SUBMIT high-level qualifier in the JESJOBS resource class control the\nsubmitting of batch jobs from all sources. By using these resources, you can control the\ncombination of job names, owning user IDs, and submitting user IDs that can be used.",
@@ -2015,6 +2190,7 @@
     {
       "Number": "8.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that data sets on SPOOL are encrypted as required (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Job data sets (instream and SYSOUT data sets) can be encrypted using profiles in the\nJESJOBS class with a high-level qualifier of ENCRYPT. The KeyLabel for encryption is set in\nthe JES segment of the profile.",
@@ -2025,6 +2201,7 @@
     {
       "Number": "8.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Require user identification (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS BATCHALLRACF specifies that JES is to test for the presence of a user ID and\npassword on the job statement or for propagated RACF identification information for all\nbatch JOBS. The system-wide option controls the default settings for determining how\nRACF will function when handling requests for access to the operating system\nenvironment, RACF, and customer data.",
@@ -2036,6 +2213,7 @@
     {
       "Number": "8.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the JES(BATCHALLRACF) SETROPTS value is set to JES(BATCHALLRACF) (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "SETROPTS BATCHALLRACF specifies that JES is to test for the presence of a user ID\nand password on the job statement or for propagated RACF identification information\nfor all batch JOBS. The system-wide option controls the default settings for determining\nhow RACF will function when handling requests for access to the operating system\nenvironment, RACF, and customer data.",
@@ -2047,6 +2225,7 @@
     {
       "Number": "8.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the JES(XBMALLRACF) SETROPTS value is set to JES(XBMALLRACF) (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "XBM (execution batch monitor) is a function that allows jobs to be submitted that only\nprovide instream data to a pre-defined JCL PROC. The classic use of this is to perform\nstudent compiles in an educational environment. Even though the JCL PROC is pre-\ndefined, proper auditing of what the JCL is accessing requires that a RACF identify\nexists for all jobs. XBM is configured by specifying a value for XBM= on a JOBCLASS\nstatement. Use the command $DJOBCLASS(*),XBM!=,XBM to determine if XBM is in\nuse.\nXBMALLRACF ensures that (assuming you have JES configured to support XBM jobs) any\nXBM job submitted by a user must have a RACF identity or the job will fail. This is used\nonly in JES2.",
@@ -2058,6 +2237,7 @@
     {
       "Number": "8.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access (read, update and allocate) to the data sets used by JES2 is controlled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The JES2 System data sets are a common repository for all jobs submitted to the\nsystem and the associated printout and configuration of the JES2 environment.\nInitialization data sets can contain NJE and RJE signon passwords and need to be\nprotected unintended access. These include:\n JES2 initialization parameters\n JES2 checkpoint data sets\n JES2 SPOOL data sets",
@@ -2069,6 +2249,7 @@
     {
       "Number": "8.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to any PROCLIB data sets used by JES2 is protected from unintended updates (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "PROCLIB data sets contain the steps (programs) that a job (or started task) will run.\nThey can also contain instream data that control those programs. Altering the steps in a\nPROC could allow an unintended program to get control under the user authority of the\njob (or started task) using the PROC.\nData sets in a PROCLIB concatenation (specified in the JES2 PROC or using PROCLIB\nstatements) are access using the authority of JES2. Jobs do not require any access to\nthese data sets to use a JCL PROC contained within them.\nData sets accessed via a JCLLIB JCL statement, however, are accessed using the\nowning user ID associated with the job and require READ access to data sets in\nJCLLIB.",
@@ -2080,6 +2261,7 @@
     {
       "Number": "8.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RACF is called for data sets opened by JES2 (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The program property table provides an option to bypass password checking for data\nsets (NOPASS). This causes OPEN processing to bypass the call to RACF data set\naccess authorization for the specified address space. JES2 is defined with the attribute\nPASS which requires that RACF be called for all data set access.",
@@ -2090,6 +2272,7 @@
     {
       "Number": "8.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that JES2 output devices are controlled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "JES2 output devices provide a variety of channels to which output can be processed.\nFailure to properly control these output devices could result in unauthorized personnel\naccessing output.",
@@ -2101,6 +2284,7 @@
     {
       "Number": "8.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that bypass label processing (BLP=) is not set on any JOBCLASS (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "BLP=YES on a JOBCLASS statement allows certain security checks to be skipped when\naccessing certain tape data set. There are other ways to manage this setting than the\nJOBCLASS statement. See https://www.ibm.com/docs/en/zos/2.5.0?topic=tape-racf-\nauthorization-bypass-label-processing-blp for details on how to properly set this.",
@@ -2111,6 +2295,7 @@
     {
       "Number": "8.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that use of JES2 input sources are controlled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "JES2 input sources provide a variety of channels for job submission. Failure to properly\ncontrol the use of these input sources could result in unauthorized submission of work\ninto the operating system.",
@@ -2122,6 +2307,7 @@
     {
       "Number": "8.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RJE workstations and NJE nodes are controlled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "JES2 RJE workstations and NJE nodes provide a method of sending and receiving data\n(e.g., jobs, job output, and commands) from remote locations. Failure to properly\nidentify and control these remote facilities could result in unauthorized sources\ntransmitting data to and from the operating system. This exposure may threaten the\nintegrity and availability of the operating system environment and compromise the\nconfidentiality of customer data.",
@@ -2133,6 +2319,7 @@
     {
       "Number": "8.7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RJE workstations and NJE nodes are controlled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "JES2 RJE workstations and NJE nodes provide a method of sending and receiving data\n(e.g., jobs, job output, and commands) from remote locations. Failure to properly\nidentify and control these remote facilities could result in unauthorized sources\ntransmitting data to and from the operating system.",
@@ -2144,6 +2331,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that z/OS UNIX SURROGAT resources are protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources in the SURROGAT class that start with \"BPX.\" protect the ability to switch to\nanother identity without providing an authenticator. Servers do this programmatically to\nrun under the identity of their clients, and users can issue the shell ‘su’ command to\nswitch to another identity. These are sensitive functions that must be protected and\nlogged, and must be used only by servers, not humans.",
@@ -2157,6 +2345,7 @@
     {
       "Number": "9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that resources protecting superuser capabilities in the UNIXPRIV class are protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Resources in the UNIXPRIV class that start with \"SUPERUSER.\" protect the various\ncapabilities granted to a user with UID(0). By defining profiles in the UNIXPRIV class,\nyou can avoid assigning UID(0) to users by specifically granting certain superuser\nprivileges with a high degree of granularity. This allows you to minimize the number of\nassignments of superuser authority at your installation and reduces your security risk.",
@@ -2170,6 +2359,7 @@
     {
       "Number": "9.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that general users are not allowed to change their file ownership (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "By default, only superusers can change the ownership of any file to any UID or GID on\nthe system, and general users can only change the group ownership of files that they\nown, and only to one of their own associated GIDs. However, by defining a profile called\nCHOWN.UNRESTRICTED in the UNIXPRIV class, selected users can be permitted to\ntransfer ownership of files they own to any UID or GID on the system. This is a less\nsecure configuration.",
@@ -2183,6 +2373,7 @@
     {
       "Number": "9.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RESTRICTED users cannot access UNIX files to which they are not explicitly permitted (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "A user with the RESTRICTED attribute cannot access RACF-protected resources by\ndefault mechanisms: the universal access of a profile, ID(*) in an access list, or the\nglobal access table. However, this restriction does not automatically apply to UNIX files.",
@@ -2195,6 +2386,7 @@
     {
       "Number": "9.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that newly assigned UIDs and GIDs are unique values (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "When users and groups share UIDs and GIDs, respectively, they are essentially the\nsame entity to the UNIX kernel.",
@@ -2208,6 +2400,7 @@
     {
       "Number": "9.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that z/OS UNIX user accounts are defined (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "User IDs, groups, and started tasks that use z/OS UNIX facilities are defined to RACF\nwith an OMVS segment containing attributes such as UID and GID.",
@@ -2221,6 +2414,7 @@
     {
       "Number": "9.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RACF Classes required to secure the z/OS UNIX environment are active (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The FACILITY, SURROGAT, and UNIXPRIV class support profiles used to secure the\nz/OS UNIX (OMVS) environment.\nUNIXPRIV class profiles are used to manage certain system privileges that are typically\nassociated with z/OS UNIX superuser authority. By defining UNIXPRIV class profiles,\ncertain individual superuser privileges can be granted to users who do not have\nsuperuser authority. This reduces the security risks associated with assigning full\nsuperuser authority to users.\nSURROGAT class profiles are only needed if there are servers (e.g., a web server)\nrunning in the z/OS UNIX environment that must be able to act with the security context\nof a client and that client does not supply a password or other authenticator for RACF.\nFACILITY class profiles are used by a variety of IBM components including UNIX\nSystem Services (OMVS). BPX prefixed profiles in this class are critical to the proper\nsecurity of the z/OS UNIX environment.",
@@ -2233,6 +2427,7 @@
     {
       "Number": "9.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RACF Classes required to secure the z/OS UNIX environment are RACLISTed (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "RACF provides the ability to load certain classes of profiles into memory for better\nperformance with the SETROPTS RACLIST command. For some classes, RACLISTing\nis required, but it does not happen automatically.\nUNIXPRIV class profiles are used to manage certain system privileges that are typically\nassociated with z/OS UNIX superuser authority. By defining UNIXPRIV class profiles,\ncertain individual superuser privileges can be granted to users who do not have\nsuperuser authority. This reduces the security risks associated with assigning full\nsuperuser authority to users.\nSURROGAT class profiles are only needed if there are servers (e.g., a web server)\nrunning in the z/OS UNIX environment that must be able to act with the security context\nof a client and that client does not supply a password or other authenticator for RACF.\nFACILITY class profiles are used by a variety of IBM components including UNIX\nSystem Services (OMVS). BPX prefixed profiles in this class are critical to the proper\nsecurity of the z/OS UNIX environment.",
@@ -2245,6 +2440,7 @@
     {
       "Number": "9.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the user account for the z/OS UNIX kernel (OMVS) is defined to the security database (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "User identifiers (RACF user IDs), groups, and started tasks that use z/OS UNIX facilities\nare defined to a RACF with attributes including UID and GID. If these… attributes are\nnot correctly defined, data access or command privilege controls could be\ncompromised.",
@@ -2257,6 +2453,7 @@
     {
       "Number": "9.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that z/OS UNIX automount configuration files are protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Parameter settings in PARMLIB and /etc specify values for z/OS UNIX security controls,\nin particular, the automount facility. . The automount facility can automatically mount file\nsystems at the time they are accessed, and also unmount them later. Undesirable\nvalues can allow users to gain inappropriate privileges that could impact data integrity or\nthe availability of some system services.",
@@ -2268,6 +2465,7 @@
     {
       "Number": "9.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that z/OS UNIX security parameters in /etc/inetd.conf are configured (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Parameter settings in PARMLIB and /etc specify values for z/OS UNIX security controls.\nThe Unix services are controlled in /etc/inetd.conf and non-essential and potentially\nnon-secure services must be disabled. The parameters impact HFS data access and\noperating system services. Undesirable values can allow users to gain inappropriate\nprivileges that could impact data integrity or the availability of some system services.",
@@ -2279,6 +2477,7 @@
     {
       "Number": "9.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that z/OS UNIX OMVS parameters in IEASYSxx are configured (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "This is a setting in IEASYSxx parmlib member to state which BPXPRMxx to use to\nconfigure Unix system services. Parameter settings in PARMLIB and /etc specify values\nfor z/OS UNIX security controls.",
@@ -2290,6 +2489,7 @@
     {
       "Number": "9.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that z/OS UNIX BPXPRMxx parameters in PARMLIB are set for security (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Parameter settings in PARMLIB member BPXPRMxx and /etc specify values for z/OS\nUNIX security controls.",
@@ -2302,6 +2502,7 @@
     {
       "Number": "9.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that z/OS UNIX permission bits and audit bits are configured to audit sensitive file access (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "With z/OS UNIX a file owner or a security auditor can specify if auditing is turned on or\noff, and when audit records should be written for a directory or a file: for successful\naccesses, failed accesses, or for all accesses. Sensitive files or directories access\nshould be audited. The permissions bits also set access permissions for three classes:\nowner, group, and other. Sensitive files access must be restricted.",
@@ -2313,6 +2514,7 @@
     {
       "Number": "9.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that BPX resources are protected (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The RACF FACILITY class profiles starting with BPX are protecting sensitive Unix\nSystem Services capabilities and must be protected.",
@@ -2325,6 +2527,7 @@
     {
       "Number": "9.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that security parameters in etc/profile are configured (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The /etc/profile file is the system-wide profile for the z/OS shell users. It contains\nenvironment variables and commands used by most shell users. Some variables and\ncommands in a secure system.",
@@ -2337,6 +2540,7 @@
     {
       "Number": "9.17",
       "Level": "L1 , L2",
+      "Levels": ["L1", "L2"],
       "Title": "Ensure that security commands in /etc/rc are safe (Automated)",
       "Profile Applicability": "  Level 1\n  Level 2",
       "Description": "The /etc/rc file contains customization commands for z/OS UNIX System Services\nApplication Services. Part of theses commands are changing files authorization bits and\nmight change auditing options.",
@@ -2348,6 +2552,7 @@
     {
       "Number": "9.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the BPXROOT user account is configured (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The z/OS Unix System Services function “\"setuid” can be used to change the UID of the\nprocess. When the UID requested is UID=0, the user set as SUPERUSER in\nBPXPRMxx is used. The default user is BPXROOT.",
@@ -2359,6 +2564,7 @@
     {
       "Number": "9.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that each RACF group for UNIX is defined with a unique GID (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "When groups share GIDs, they are essentially the same entity to the UNIX kernel.",
@@ -2370,6 +2576,7 @@
     {
       "Number": "9.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that data sets used as step libraries in /etc/steplib are configured (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "The STEPLIBLIST parameter specifies the pathname of the HFS file that contains the\nlist of MVS data sets that are used as step libraries for programs that have the set-user-\nid or set group id permission bit set. The use of STEPLIBLIST is at the site’s discretion,\nbut if used the value of STEPLIBLIST should be /etc/steplib. All update and alter access\nto the MVS data sets in the list will be logged and only systems programming personnel\nshould be authorized to update the data sets.",
@@ -2382,6 +2589,7 @@
     {
       "Number": "9.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that ability to switch into superuser mode is restricted (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "When a user switches into superuser mode (for example, by issuing the ‘su’ command\nin the shell) they operate with an effective UID of 0. That is, they are as privileged as if\nthey were assigned UID(0) in their OMVS segment.",
@@ -2393,6 +2601,7 @@
     {
       "Number": "9.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure file permission for universal write is restricted (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "z/OS zFS datasets contains z/OS Unix file systems data. If not protected these datasets\ncan be modified, hindering system security.",
@@ -2403,6 +2612,7 @@
     {
       "Number": "9.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure USS Telnet server is not active (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Running the USS Telnet server is a security concern as telnet data flow is not\nencrypted. SSH is recommended.",
@@ -2413,6 +2623,7 @@
     {
       "Number": "9.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure rlogin is not active (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The rlogin command enables log in to a remote systemand navigate through the remote\nfile system and manipulate its contents, copy files, or execute remote commands.",
@@ -2423,6 +2634,7 @@
     {
       "Number": "9.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure changes to UNIX file security are logged (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "By default, UNIX security attribute (e.g. owner, permission bits) changes are not logged\nin SMF Type 80 records. These changes should be logged, just as changes to RACF\nprofiles should be logged.",
@@ -2435,6 +2647,7 @@
     {
       "Number": "9.26",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that programs cannot execute from the /tmp directory (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "By default, programs and scripts can be run from within any file system in the hierarchy.\nThis ability should be restricted from within the /tmp directory. The FSEXEC class can\nbe used to prevent file execution from an individual file system regardless of permission\nbits, file ownership, or even superuser privilege.",
@@ -2448,6 +2661,7 @@
     {
       "Number": "9.27",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that data sets containing user file systems do not have the user ID as the high-level qualifier (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "A naming convention is generally established when allocating new zFS user file\nsystems for a UNIX user to have as their home directory. If the high-level qualifier for\nthis data set is the user’s RACF user ID, then the user has read and write access to it\noutside of the UNIX environment where UNIX authorization checks are not made.",
@@ -2458,6 +2672,7 @@
     {
       "Number": "9.28",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that daemons are running with z/OS UNIX level security (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Running with z/OS UNIX level security ensures that system programmers with UID(0)\ncannot switch identity to any other z/OS UNIX user without authentication. This\ncapability is restricted to daemon user IDs with READ access to BPX.DAEMON in the\nFACILITY class.",
@@ -2471,6 +2686,7 @@
     {
       "Number": "9.29",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that servers are running with z/OS UNIX level security (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "Running with z/OS UNIX level security ensures that system programmers with UID(0)\ncannot establish thread-level security under any other z/OS UNIX user without\nauthentication. This capability is restricted to server user IDs with READ or UPDATE\naccess to BPX.SERVER in the FACILITY class.",
@@ -2484,6 +2700,7 @@
     {
       "Number": "9.30",
       "Level": "L1 , L2",
+      "Levels": ["L1", "L2"],
       "Title": "Ensure that file systems containing critical data are protected from access using profiles in the FSACCESS class (Manual)",
       "Profile Applicability": "  Level 1\n  Level 2",
       "Description": "Critical data can be stored within zFS file systems. Access to files and directories is\ncontrolled by z/OS UNIX mechanisms such as UID(0), file ownership, file permission\nand access control lists. Using profiles in the FSACCESS class, you can restrict the\nability to cross a mount point into a zFS file system to only those explicitly permitted in\nthe profile. This overrides even UID0) authority. Once you have crossed the mount\npoint, UNIX rules apply when accessing files and directories within that file system.\nFile systems containing critical data should be protected with an FSACCESS profile.",
@@ -2497,6 +2714,7 @@
     {
       "Number": "9.31",
       "Level": "L1 , L2",
+      "Levels": ["L1", "L2"],
       "Title": "Ensure that file systems are mounted read-only wherever possible (Manual)",
       "Profile Applicability": "  Level 1\n  Level 2",
       "Description": "Some zFS file systems contain data that is not expected to change. For example, a file\nsystem may be dedicated to containing the binary executables of a specific application.\nYou generally do not expect this data to change until the next time you apply service.",
@@ -2509,6 +2727,7 @@
     {
       "Number": "9.32",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that file systems are mounted with set-id files disabled wherever possible (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Set-user-ID and set-group-ID files are those containing executables that run under the\nidentity of the file owner rather than the person running the executable. These are often\nthe target of attackers. On the other hand, some applications rely on these types of files\nto operate as expected. Any file system that is not expected to contain set-id files\nshould be mounted in NOSETUID mode. In this mode, the set-user-ID and set-group-ID\nbits in the file mode are ignored.",
@@ -2521,6 +2740,7 @@
     {
       "Number": "9.33",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that no file systems are mounted with security disabled (Automated)",
       "Profile Applicability": "  Level 1",
       "Description": "If a file system is mounted with the NOSECURITY option, everyone has all access to\nevery object in the file system. In a production environment, no file system should be\nmounted with this option.",

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Edge Benchmark v5.0.0",
   "document_version": "5.0.0",
   "recommendations": [
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable Google Cast' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting determines whether Google Cast is available to users.\nThe recommended state for this setting is: Disabled.\nNote: When this setting is set to Disabled the Show the cast icon in the toolbar setting\nis ignored as the icon is removed.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow users to manage installed CA certificates' is set to 'Enabled: Disallow users from managing certificates' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy configures the level of access users have when managing CA certificates in\nMicrosoft Edge.\nThe recommended state for this setting is: Enabled: Disallow users from\nmanaging certificates.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow read access via the File System API on these sites' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting allows organizations to list the URL patterns that specify which sites\ncan ask users to grant them read access to files or directories in the host operating\nsystem´s file system via the File System API.\nThe recommended state for this setting is: Disabled.\nNote: Leaving this policy not configured allows the\nDefaultFileSystemReadGuardSetting (Control use of the File System API for reading) to\napply for all sites. This setting is configured in the Level 2 profile: Ensure 'Control use of\nthe File System API for reading' is set to 'Enabled: Don't allow any site to request read\naccess to files and directories'.\nNote #2: URL patterns can´t conflict with FileSystemReadBlockedForUrls (Block read\naccess via the File System API on these sites). Neither policy takes precedence if a\nURL matches with both.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Choose whether users can receive customized background images and text, suggestions, notifications, and tips for Microsoft services' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting configures whether users can receive customized background\nimages and text, suggestions, and tips for Microsoft services.\nThe recommended state for this setting is: Disabled.",
@@ -57,6 +62,7 @@
     {
       "Number": "1.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Control use of insecure content exceptions' is set to 'Enabled: Do not allow any site to load mixed content' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows for the configuration for users to add exceptions to allow\nmixed content for specific sites.\nThe recommended state for this setting is: Enabled: Do not allow any site to\nload mixed content\nNote: This policy can be overridden for specific URL patterns using the\ninsecurecontentAllowedForUrls) (Allow insecure content on specified sites) and\ninsecurecontentBlockedForUrls (Block insecure content on specified sites) policies.",
@@ -69,6 +75,7 @@
     {
       "Number": "1.4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Control use of JavaScript JIT' is set to 'Enabled: Do not allow any site to run JavaScript JIT' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting specifies whether Microsoft Edge will run the v8 JavaScript engine\nwith JIT (Just In Time) compiler. JIT is a complex pipeline of processes used to optimize\nJavaScript code for performance.\nNote: This policy can be overridden for specific URL patterns using the\nJavaScriptJitAllowedForSites (Allow JavaScript to use JIT on these sites)_ and\nJavaScriptJitBlockedForSites (Block JavaScript from using JIT on these sites) policies.\nThe recommended state for this setting is: Enabled: Do not allow any site to\nrun JavaScript JIT.",
@@ -82,6 +89,7 @@
     {
       "Number": "1.4.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Control use of the File System API for reading' is set to 'Enabled: Don't allow any site to request read access to files and directories via the File System API' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting determines whether websites can ask for read access to the host\noperating system´s file system using the File System API.\nThe recommended state for this setting is: Enabled: Don't allow any site to\nrequest read access to files and directories via the File System\nAPI.",
@@ -95,6 +103,7 @@
     {
       "Number": "1.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Control use of the File System API for writing' is set to 'Enabled: Don't allow any site to request write access to files and directories' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting specifies whether websites can ask for write access to the host\noperating system´s filesystem using the File System API. By default, websites can ask\nfor access. Users can change this setting. By setting this policy to (2), access is denied.\nThe recommended state for this setting is: Enabled: Don't allow any site to\nrequest write access to files and directories.",
@@ -108,6 +117,7 @@
     {
       "Number": "1.4.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Control use of the Web Bluetooth API' is set to 'Enabled: Do not allow any site to request access to Bluetooth devices via the Web Bluetooth API' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether websites can access connected Bluetooth devices.\nThe recommended state for this setting is: Enabled: Do not allow any site to\nrequest access to Bluetooth devices via the Web Bluetooth API.",
@@ -121,6 +131,7 @@
     {
       "Number": "1.4.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Control use of the WebHID API' is set to 'Enabled: Do not allow any site to request access to HID devices via the WebHID API' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting determines whether a website can ask for access to use the WebHID\nAPI. The WebHID API allows websites to access alternative auxiliary keyboards and\nexotic gamepads.\nThe recommended state for this setting is: Enabled: Do not allow any site to\nrequest access to HID devices via the WebHID API.",
@@ -134,6 +145,7 @@
     {
       "Number": "1.4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Default automatic downloads setting' is set to 'Enabled: Prevent all websites from performing multiple downloads, even after a user gesture' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether websites can perform multiple downloads\nsuccessively without user interaction.\nThe recommended state for this setting is: Enabled: Prevent all websites\nfrom performing multiple downloads, even after a user gesture.",
@@ -147,6 +159,7 @@
     {
       "Number": "1.4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Default geolocation setting' is set to 'Enabled: Don't allow any site to track users' physical location' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether a user's physical location can be tracked by\nwebsites.\nThe recommended state for this setting is: Enabled: Don't allow any site to\ntrack users' physical location.",
@@ -160,6 +173,7 @@
     {
       "Number": "1.4.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Default idle detection setting' is set to 'Enabled: Do not allow any site to detect the user's idle state' or 'Enabled: Ask every time a site wants to detect the user's idle state' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether websites can use the Idle Detection API to detect\nwhen the user is idle.\nThe recommended state for this setting is: Enabled: Do not allow any site to\ndetect the user's idle state (BlockIdleDetection) or Enabled: Ask\nevery time a site wants to detect the user's idle state\n(AskIdleDetection).",
@@ -173,6 +187,7 @@
     {
       "Number": "1.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable insecure download warnings' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting configures whether warnings are enabled when potentially dangerous\ncontent is downloaded over HTTP.\nThe recommended state for this setting is: Enabled.",
@@ -186,6 +201,7 @@
     {
       "Number": "1.8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Edge Website Typo Protection' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting configures whether to turn on Edge TyposquattingChecker. The Edge\nTyposquattingChecker provides warning messages to help protect users from potential\ntypo squatting sites. Typo squatting is a type of social engineering attack which targets\ninternet users who incorrectly type a URL into their web browser rather than using a\nsearch engine. Typically, it involves tricking users into visiting malicious websites with\nURLs that are common misspellings of legitimate websites.\nThe recommended state for this setting is: Enabled.",
@@ -199,6 +215,7 @@
     {
       "Number": "1.10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure users ability to override feature flags' is set to 'Enabled: Prevent users from overriding feature flags' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting configures users' ability to override state of feature flags. Feature\nflags are settings a team can define that indicate whether a given set of features is\nvisible in the user experience and/or invoked within the functionality.\nThe recommended state for this setting is: Enabled: Prevent users from\noverriding feature flags.",
@@ -212,6 +229,7 @@
     {
       "Number": "1.11.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Blocks external extensions from being installed' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting determines whether external extensions (an extension that is not\ninstalled from the Chrome Web Store) can be installed.\nThe recommended state for this setting is: Enabled.",
@@ -225,6 +243,7 @@
     {
       "Number": "1.11.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Configure extension management settings' is set to 'Enabled: { \"*\": {\"installation_mode\": \"blocked\" }}' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls extension management settings for Microsoft Edge,\nincluding any controlled by existing extension-related policies. This policy supersedes\nany legacy policies that might be set.\nThe recommended state for this setting is: Enabled: { \"*\":\n{\"installation_mode\": \"blocked\" }}.\nNOTE: This policy maps an extension ID or an update URL to its specific setting only. A\ndefault configuration can be set for the special ID \"*\", which applies to all extensions\nwithout a custom configuration in this policy. With an update URL, configuration applies\nto extensions with the exact update URL stated in the extension manifest. If the\noverride_update_url flag is set to true, the extension is installed and updated using the\nupdate URL specified in the ExtensionInstallForcelist (Control which extensions are\ninstalled silently) policy or in update_url field in this policy. The flag override_update_url\nis ignored if the update_url is the Edge Add-ons website update URL.\nNote #2: For more granular control the ExtensionInstallForcelist and\nExtensionInstallAllowlist (Allow specific extensions to be installed) to allow or force\ninstall of specific extensions even if the store is blocked using the JSON in the example.\n{\"update_url:https://clients2.google.com/service/update2/crx\":{\"installation_mode\":\"block\ned\"}}\nFor more details, check out the detailed guide to ExtensionSettings policy available from\nMicrosoft at Detailed guide to the ExtensionSettings policy | Microsoft Learn.",
@@ -239,6 +258,7 @@
     {
       "Number": "1.14.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Basic authentication for HTTP' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting determines if Basic authentication receives challenges over non-\nsecure HTTP. Basic authentication is a non-secure authentication method that relies on\nsending the username and password to the server in plaintext.\nThe recommended state for this setting is: Disabled.\nNote: This policy setting is ignored (and Basic is always forbidden) if the AuthSchemes\n(Supported authentication schemes) policy is set and does not include Basic.",
@@ -252,6 +272,7 @@
     {
       "Number": "1.14.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow cross-origin HTTP Authentication prompts' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether third-party sub-content can open a HTTP Basic\nAuth dialog and is typically disabled.\nThe recommended state for this setting is: Disabled.",
@@ -265,6 +286,7 @@
     {
       "Number": "1.14.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Supported authentication schemes' is set to 'Enabled: negotiate' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This setting specifies what HTTP authentication methods are supported by Microsoft\nEdge.\nThe recommended setting is: Enabled: negotiate.",
@@ -278,6 +300,7 @@
     {
       "Number": "1.15.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable sign-in to Microsoft Edge using non- Microsoft accounts' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users can sign in to Microsoft Edge using non-\nMicrosoft accounts, such as Google or Apple accounts.\nThe recommended state for this setting is: Disabled.\nNote: Disabling this policy does not prevent users from signing in with Microsoft\naccounts. Users can still sign in to Microsoft Edge with organizational or personal\nMicrosoft accounts.",
@@ -291,6 +314,7 @@
     {
       "Number": "1.15.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Guided Switch Enabled' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows Microsoft Edge to prompt the user to switch to the appropriate\nprofile when Microsoft Edge detects that a link is a personal or work link.\nThe recommended state for this setting is: Disabled.",
@@ -304,6 +328,7 @@
     {
       "Number": "1.22.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable saving passkeys to the password manager' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users can save passkeys in the built-in password\nmanager.\nThe recommended state for this setting is: Disabled.\nNote: If the PasswordManagerEnabled policy is disabled, saving to the built-in\npassword manager is disabled in general, including passkeys. In that case, this policy\nhas no effect.",
@@ -317,6 +342,7 @@
     {
       "Number": "1.22.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable saving passwords to the password manager' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls the ability for users to save their passwords in Microsoft\nEdge.\nThe recommended state for this setting is: Disabled.",
@@ -330,6 +356,7 @@
     {
       "Number": "1.24.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable startup boost' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows Microsoft Edge processes to start at OS sign-in and restart in\nbackground after the last browser window is closed.\nIf Microsoft Edge is running in background mode, the browser might not close when the\nlast window is closed, and the browser won´t be restarted in background when the\nwindow closes. See the BackgroundModeEnabled (Continue running background apps\nafter Microsoft Edge closes) policy for information about what happens after configuring\nMicrosoft Edge background mode behavior.\nThe recommended state for this setting is: Disabled.\nNote: The startup boost policy may initially be configured off or on by the user; the user\ncan configure its behavior in edge://settings/system.",
@@ -343,6 +370,7 @@
     {
       "Number": "1.32.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Microsoft Edge Scareware blocker protection' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Microsoft Edge enables Scareware blocker, an AI-\npowered feature for protecting users from potential tech scams.\nThe recommended state for this setting is: Enabled.\nNote: When this policy is enabled, the policies\nScarewareBlockerBlocksDetectedSitesEnabled,\nScarewareBlockerSendDetectedSitesToSmartScreenEnabled, and\nScarewareBlockerAllowListDomains are used to configure the behavior of the\nScareware blocker feature. Scareware blocker is enabled by default only on devices\nwith more than 2GB of RAM and at least five processor cores.",
@@ -356,6 +384,7 @@
     {
       "Number": "1.32.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Microsoft Edge scareware blocker to block sites detected as potential tech scams' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Microsoft Edge blocks sites that are detected as\npotential tech scams.\nThe recommended state for this setting is: Enabled.\nNote: If the ScarewareBlockerProtectionEnabled policy is disabled, this policy\nhas no effect.",
@@ -369,6 +398,7 @@
     {
       "Number": "1.34.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Microsoft Defender SmartScreen' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows configuration of Microsoft Defender SmartScreen. Microsoft\nDefender SmartScreen helps to identify phishing and malware websites and to make\ninformed decisions about downloads.\nThe recommended state for this setting is: Enabled.",
@@ -382,6 +412,7 @@
     {
       "Number": "1.34.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Microsoft Defender SmartScreen to block potentially unwanted apps' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows configuration of Microsoft Defender SmartScreen and whether\npotentially unwanted apps are blocked.\nThe recommended state for this setting is: Enabled.",
@@ -395,6 +426,7 @@
     {
       "Number": "1.34.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable Microsoft Defender SmartScreen DNS requests' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting configures DNS requests made by Microsoft Defender SmartScreen.\nThe recommended state for this setting is: Enabled.\nNote: This policy is available only on Windows instances that are joined to a Microsoft\nActive Directory domain, Windows 10 Pro or Enterprise instances that are enrolled for\ndevice management, or macOS instances that are that are managed via MDM or joined\nto a domain via MCX.",
@@ -408,6 +440,7 @@
     {
       "Number": "1.34.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Force Microsoft Defender SmartScreen checks on downloads from trusted sources' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Microsoft Defender SmartScreen can check if\ndownloads have been retrieved from a trusted source.\nThe recommended state for this setting is: Enabled.",
@@ -421,6 +454,7 @@
     {
       "Number": "1.34.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prevent bypassing Microsoft Defender SmartScreen prompts for sites' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users may bypass the SmartScreen warning if a site\nis deemed unsafe.\nThe recommended state for this setting is: Enabled.",
@@ -434,6 +468,7 @@
     {
       "Number": "1.34.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prevent bypassing of Microsoft Defender SmartScreen warnings about downloads' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users may override Microsoft Defender\nSmartScreen warnings regarding downloads that are unverified.\nThe recommended state for this setting is: Enabled.",
@@ -447,6 +482,7 @@
     {
       "Number": "1.35.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable Bing chat entry-points on Microsoft Edge Enterprise new tab page' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "By default, there are two Bing Chat entry-points on the new tab page. One is inside the\nnew tab page search box, and one is in the Bing Autosuggest drawer on-click.\nThe recommended state for this setting is: Disabled.",
@@ -460,6 +496,7 @@
     {
       "Number": "1.37",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Ads setting for sites with intrusive ads' is set to 'Enabled: Block ads on sites with intrusive ads. (Default Value)' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This setting controls whether ads are blocked on sites with intrusive ads. Intrusive ads\nare typically ads that push invasive, unwelcomed, and irrelevant ads in front of\nconsumers. These ads can pop up unexpectedly, block the host page, open new pages\nand windows, or play video and audio at inopportune times.\nThe recommended state for this setting is: Enabled: Block ads on sites with\nintrusive ads. (Default Value).",
@@ -472,6 +509,7 @@
     {
       "Number": "1.38",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow download restrictions' is set to 'Enabled: Block malicious downloads' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Microsoft Edge blocks certain types of downloads,\nand prevents users from bypassing security warnings, depending on the classification of\nSafe Browsing.\nThe recommended state for this setting is: Enabled: Block malicious\ndownloads.\nNote: These restrictions only apply to downloads from web page content, as well as the\n'download link...' context menu option. These restrictions don't apply to saving or\ndownloading the currently displayed page, or to the 'Save as PDF' option from the\nprinting options. For more information on Microsoft Defender SmartScreen, please visit\nMicrosoft Defender SmartScreen Frequently Asked Questions.\nNote #2: Microsoft Edge relies on Internet Explorer zones (Local Machine, Local\nIntranet, Trusted, Internet, Restricted) to determine which sites may bypass this policy\nsetting. Please see Security Zones in Edge – text/plain for more information.",
@@ -484,6 +522,7 @@
     {
       "Number": "1.39",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow features to download assets from the Asset Delivery Service' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting configures the Microsoft Edge Asset Delivery Service. The Edge\nAsset Delivery Service is a general pipeline used to deliver assets to Microsoft Edge\nClients. These assets can be configuration files or Machine Learning models that power\nthe features that use this service.\nThe recommended state for this setting is: Disabled.",
@@ -497,6 +536,7 @@
     {
       "Number": "1.40",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow file selection dialogs' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting allows access to local files by allowing file selection dialogs in\nMicrosoft Edge.\nThe recommended state for this setting is: Disabled.",
@@ -510,6 +550,7 @@
     {
       "Number": "1.41",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Google Cast to connect to Cast devices on all IP addresses' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Google Cast can connect to all IP Addresses or only\nprivate IP Addresses as defined in RFC1918 (IPv4) and RFC4193 (IPv6).\nThe recommended state for this setting is: Disabled.\nNote: If the EnabledMediaRouter policy is set to Disabled there is no positive or\nnegative effect for this setting.",
@@ -523,6 +564,7 @@
     {
       "Number": "1.42",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow import of data from other browsers on each Microsoft Edge launch' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls if users will get a prompt following each Microsoft Edge\nlaunch to import their data from other browsers. Microsoft Edge will import data such as\npasswords, bookmarks, cookies, browsing history, and payment information depending\non which browser this data is being imported from. At this time, Microsoft Edge can only\nimport data from Google Chrome, Mozilla Firefox, Internet Explorer, and some third-\nparty Password Managers.\nThe recommended state for this setting is: Disabled.",
@@ -536,6 +578,7 @@
     {
       "Number": "1.43",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow importing of autofill form data' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls the user's ability to import autofill data from other browsers\ninto Microsoft Edge.\nThe recommended state for this setting is: Disabled.",
@@ -549,6 +592,7 @@
     {
       "Number": "1.44",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow importing of browser settings' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users are able to import settings from another\nbrowser into Microsoft Edge.\nThe recommended state for this setting is: Disabled.",
@@ -562,6 +606,7 @@
     {
       "Number": "1.45",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow importing of home page settings' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users can import homepage settings from another\nbrowser into Microsoft Edge as well as whether homepage settings are imported on first\nuse.\nThe recommended state for this setting is: Disabled.",
@@ -575,6 +620,7 @@
     {
       "Number": "1.46",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow importing of payment info' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users can import payment information from another\nbrowser into Microsoft Edge as well as whether payment information is imported on first\nuse.\nThe recommended state for this setting is: Disabled.",
@@ -588,6 +634,7 @@
     {
       "Number": "1.47",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow importing of saved passwords' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users can import saved passwords from another\nbrowser into Microsoft Edge as well as whether passwords are imported on first use.\nThe recommended state for this setting is: Disabled.",
@@ -601,6 +648,7 @@
     {
       "Number": "1.48",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow importing of search engine settings' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users can import search engine settings from\nanother browser into Microsoft Edge as well as whether said setting is imported on first\nuse.\nThe recommended state for this setting is: Disabled.",
@@ -614,6 +662,7 @@
     {
       "Number": "1.49",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow managed extensions to use the Enterprise Hardware Platform API' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows extensions installed by enterprise policies to be allowed to use\nthe Enterprise Hardware Platform API. This API handles requests from extensions for\nthe manufacturer and model of the hardware platform where the browser is running.\nThe recommended state for this setting is: Disabled.",
@@ -627,6 +676,7 @@
     {
       "Number": "1.50",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow or block audio capture' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting configures whether the end-user is prompted for access to audio\ncapture devices.\nThe recommended state for this setting is: Disabled.\nNote: The AudioCaptureAllowedUrls setting will need to be configured along with this\nsetting if this feature is needed for specific websites.",
@@ -640,6 +690,7 @@
     {
       "Number": "1.51",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow or block video capture' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting allows you to set whether the end-user is prompted for access to\naudio capture devices.\nThe recommended state for this setting is: Disabled.\nNote: The VideoCaptureAllowedUrls setting will need to be configured along with this\nsetting if this feature is needed for specific websites.",
@@ -653,6 +704,7 @@
     {
       "Number": "1.52",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow or deny screen capture' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether Microsoft Edge can use screen-share APIs\nincluding web-based online meetings, video, or screen sharing.\nThe recommended state for this setting is: Disabled.",
@@ -666,6 +718,7 @@
     {
       "Number": "1.53",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow personalization of ads, Microsoft Edge, search, news and other Microsoft services by sending browsing history, favorites and collections, usage and other browsing data to Microsoft' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Microsoft is able to collect a user's browsing history\nand searches in Microsoft Edge for the purpose of personalizing searches, news, and\nother Microsoft services.\nThe recommended state for this setting is: Disabled.",
@@ -679,6 +732,7 @@
     {
       "Number": "1.54",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow queries to a Browser Network Time service' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Microsoft Edge can send queries to a network time\nservice for accurate timestamps. This check helps in validation of certificates.\nThe recommended state for this setting is: Enabled.",
@@ -692,6 +746,7 @@
     {
       "Number": "1.55",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow remote debugging' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users may use remote debugging. This feature\nallows remote debugging of live content on a Windows 10 or later device from a\nWindows or macOS computer.\nThe recommended state for this setting is: Disabled.",
@@ -704,6 +759,7 @@
     {
       "Number": "1.56",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow socket pool size randomization for proxies' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Microsoft Edge randomizes socket pool sizes for\nproxy connections. Socket pool size randomization is a security mechanism that\nprevents attackers from using deterministic connection limits to infer cross-site\ninformation.\nThe recommended state for this setting is: Enabled.\nNote: This policy affects the limits configured by the MaxConnectionsPerProxy and\nMaxConnectionsPerProxyForWebSocket policies. When enabled, the effective\nupper limit can be randomized up to 2x the values configured by those policies, though\nthe expected increase is closer to 1.2x in practice.",
@@ -717,6 +773,7 @@
     {
       "Number": "1.57",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow the audio sandbox to run' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether audio processes in Microsoft Edge run in a\nsandbox.\nThe recommended state for this setting is: Enabled.\nNote: Security software setups within your environment might interfere with the\nsandbox.",
@@ -730,6 +787,7 @@
     {
       "Number": "1.58",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow unconfigured sites to be reloaded in Internet Explorer mode' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting allows users to reload unconfigured sites (that are not configured in\nthe Enterprise mode Site List) in Internet Explorer mode when browsing in Microsoft\nEdge for a site that requires Internet Explorer for compatibility.\nAfter a site has been reloaded in Internet Explorer mode, \"in-page\" navigations will stay\nin Internet Explorer mode (for example, a link, script, or form on the page, or a server-\nside redirect from another \"in-page\" navigation). Users can choose to exit from Internet\nExplorer mode, or Microsoft Edge will automatically exit from Internet Explorer mode\nwhen a navigation that isn´t \"in-page\" occurs (for example, using the address bar, the\nback button, or a favorite link). Users can also optionally tell Microsoft Edge to use\nInternet Explorer mode for the site in the future.\nThe recommended state for this setting is: Disabled.\nNote: Enabling this setting takes precedence over how the\nInternetExplorerIntegrationTestingAllowed (Allow internet Explorer mode testing) policy\nis configured, and that policy will be disabled.",
@@ -743,6 +801,7 @@
     {
       "Number": "1.59",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow user feedback' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users are able to utilize the Edge Feedback feature\nto send feedback, suggestions and surveys to Microsoft as well as issue reports.\nThe recommended state for this setting is: Disabled.",
@@ -756,6 +815,7 @@
     {
       "Number": "1.60",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow users to open files using the ClickOnce protocol' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting allows users to use the ClickOnce protocol for opening files via\napplications inside of Microsoft Edge instead of downloading them to their device. The\nClickOnce protocol allows websites to request that the browser open files from a\nspecific URL using the ClickOnce file handler on the user's computer or device.\nThe recommended state for this setting is: Disabled.",
@@ -769,6 +829,7 @@
     {
       "Number": "1.61",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow users to open files using the DirectInvoke protocol' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting allows users to utilize the DirectInvoke protocol for opening files via\napplications inside of Microsoft Edge instead of downloading them to their device.\nThe recommended state for this setting is: Disabled.",
@@ -782,6 +843,7 @@
     {
       "Number": "1.62",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow users to proceed from the HTTPS warning page' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether a user can proceed to a webpage when an invalid\nSSL certificate warning has occurred.\nThe recommended state for this setting is: Disabled.",
@@ -795,6 +857,7 @@
     {
       "Number": "1.63",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Web Authentication requests on sites with broken TLS certificates' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting configures whether Microsoft Edge will allow web authentication\nrequests on websites that have TLS certificates with errors (i.e. Websites considered\nnot secure).\nThe recommended state for this setting is: Disabled.",
@@ -808,6 +871,7 @@
     {
       "Number": "1.64",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow websites to query for available payment methods' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows you to set whether a website can check to see if the user has\npayment methods saved.\nThe recommended state for this setting is: Disabled.",
@@ -821,6 +885,7 @@
     {
       "Number": "1.65",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'AutoLaunch Protocols Component Enabled' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls the AutoLaunch Protocols Component. This component\nallows Microsoft to provide a list similar to the AutoLaunchProtocolsFromOrigins (Define\na list of Protocols that can launch an external application from listed origins without\nprompting the user) policy, which allows certain external Protocols to launch without\nprompt or blocking certain Protocols (on specified origins).\nThe recommended state for this setting is: Disabled.",
@@ -834,6 +899,7 @@
     {
       "Number": "1.66",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Automatically import another browser's data and settings at first run' is set to 'Enabled: Disables automatic import, and the import section of the first-run experience is skipped' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether settings are imported from another browser into\nMicrosoft Edge.\nThe recommended state for this setting is: Enabled: Disables automatic\nimport, and the import section of the first-run experience is\nskipped.\nNote: The browser data from Microsoft Edge Legacy will always be silently migrated at\nthe first run, irrespective of the value of this policy.",
@@ -847,6 +913,7 @@
     {
       "Number": "1.67",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Automatically open downloaded MHT or MHTML files from the web in Internet Explorer mode' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether MHT or MHTML files that are downloaded from the\nweb are automatically opened in Internet Explorer mode. MHTML files are archives of\nHTML code and companion files such as images and audio.\nThe recommended state for this setting is: Disabled.",
@@ -859,6 +926,7 @@
     {
       "Number": "1.68",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Block third party cookies' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy controls whether web page elements from a domain other than that in the\naddress bar can set cookies.\nThe recommended state for this setting is: Enabled.",
@@ -872,6 +940,7 @@
     {
       "Number": "1.69",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block tracking of users' web-browsing activity' is set to 'Enabled: Balanced (Blocks harmful trackers and trackers from sites user has not visited; content and ads will be less personalized)' or higher (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether websites may track user's web-browsing activity.\nThe recommended state for this setting is: Enabled: Balanced (Blocks harmful\ntrackers and trackers from sites user has not visited; content\nand ads will be less personalized).\nConfiguring this setting to Enabled: Strict (blocks harmful trackers and\nmajority of trackers from all sites; content and ads will have\nminimal personalization. Some parts of sites might not work) also\nconforms to the benchmark.",
@@ -885,6 +954,7 @@
     {
       "Number": "1.70",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Browser sign-in settings' is set to 'Enabled: Disable browser sign-in' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether a user can sign into Microsoft Edge with an account\nto use services such as sync and single sign on.\nThe recommended state for this setting is: Enabled: Disable browser sign-in.\nNote: To control the availability of sync, use the SyncDisabled (Disable synchronization\nof data using Microsoft sync services) policy.\nNote #2: This setting works in conjunction with the NonRemovableProfileEnabled\nsetting which will need to be set to Disabled because the setting\nNonRemovableProfileEnabled disables the creation of an automatically signed in\nbrowser profile.",
@@ -898,6 +968,7 @@
     {
       "Number": "1.71",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Clear browsing data when Microsoft Edge closes' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy controls whether web browser data, such as forms, passwords and visited\nsites is deleted each time Microsoft Edge is closed.\nThe Recommended state for this setting is: Disabled.\nNote: If this policy is enabled, the AllowDeletingBrowserHistory policy will take\nprecedence over the ClearBrowsingDataOnExit policy and all data will be deleted when\nMicrosoft Edge closes, regardless of how AllowDeletingBrowserHistory is configured.\nThe AllowDeletingBrowserHistory policy is set to Disabled as a safeguard incase this\npolicy is changed.",
@@ -911,6 +982,7 @@
     {
       "Number": "1.72",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Clear cached images and files when Microsoft Edge closes' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy controls whether cached images and files are deleted each time Microsoft\nEdge closes.\nThe recommended state for this setting is: Disabled.\nNote: If this policy is disabled, do not enable the ClearBrowsingDataOnExit policy,\nbecause it will take precedence over the ClearCachedImagesAndFilesOnExit policy and\nwill delete all browsing data when Microsoft Edge closes, regardless of how the\nClearCachedImagesAndFilesOnExit policy is configured.",
@@ -924,6 +996,7 @@
     {
       "Number": "1.73",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Clear history for IE and IE mode every time you exit' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether history will be cleared for Internet Explorer (IE) and\nIE mode every time a user exits the browser.\nThe recommended state for this setting is: Disabled.",
@@ -937,6 +1010,7 @@
     {
       "Number": "1.74",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure browser process code integrity guard setting' is set to 'Enabled: Enable code integrity guard enforcement in the browser process.' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls the use of code integrity guard in the browser process, which\nonly allows Microsoft signed binaries to load.\nThe recommended state for this setting is: Enabled: Enable code integrity\nguard enforcement in the browser process..",
@@ -950,6 +1024,7 @@
     {
       "Number": "1.75",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure InPrivate mode availability' is set to 'Enabled: InPrivate mode disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Edge InPrivate mode is available or even forced for\nthe user.\nThe recommended state for this setting is: Enabled: InPrivate mode disabled.",
@@ -963,6 +1038,7 @@
     {
       "Number": "1.76",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Configure Online Text To Speech' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting determines whether Online Text to Speech voice fonts which is part\nof Azure Cognitive Services, are available. These voice fonts are higher quality than the\npre-installed system voice fonts.\nThe recommended state for this setting is: Disabled.",
@@ -976,6 +1052,7 @@
     {
       "Number": "1.77",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Configure Speech Recognition' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting specifies whether websites can use the W3C Web speech API to\nrecognize speech from the user. The Microsoft Edge implementation of the Web speech\nAPI uses Azure Cognitive Services, so voice data will leave the machine.\nThe recommended state for this setting is: Disabled.",
@@ -989,6 +1066,7 @@
     {
       "Number": "1.78",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure the list of names that will bypass the HSTS policy check' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows a list of names to be specified that will be exempt from HTTP\nStrict Transport Security (HSTS) policy checks then potentially upgraded from http:// to\nhttps://.\nThe recommended state for this setting is: Disabled.",
@@ -1002,6 +1080,7 @@
     {
       "Number": "1.79",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure the list of types that are excluded from synchronization' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows you to specify data types that will be limited/excluded from\nuploading data to the Microsoft Edge synchronization service.\nThe recommended state for this setting is: Enabled with the following CASE\nSENSITIVE datatype passwords.\nNote: In a High Security/Sensitive Data Environment (L2), this setting should also\ninclude the following options: settings, favorites, addressesAndMore,\nextensions and collections.",
@@ -1015,6 +1094,7 @@
     {
       "Number": "1.80",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure the Share experience' is set to 'Enabled: Don't allow using the Share experience' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows users to be able to access the Share experience from the\nSettings and More menu in Microsoft Edge, which can allow information to be shared\nwith other apps on the system.\nThe recommended state for this setting is: Enabled: Don't allow using the\nShare experience.",
@@ -1028,6 +1108,7 @@
     {
       "Number": "1.81",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Continue running background apps after Microsoft Edge closes' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting determines whether processes from Microsoft Edge may start at\nOperating System sign-in and continue running once an Edge browser window is\nclosed. This allows background apps and the current browsing session to remain active,\nincluding any session cookies. An open background process displays an icon in the\nsystem tray and can always be closed from there.\nThe recommended state for this setting is: Disabled.",
@@ -1041,6 +1122,7 @@
     {
       "Number": "1.82",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Control communication with the Experimentation and Configuration Service' is set to 'Enabled: Disable communication with the Experimentation and Configuration Service' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Microsoft Edge uses the Experimentation and\nConfiguration Service to deploy the Experimentation and Configuration payload which\nconsists of a list of early in development features that Microsoft is enabling for testing\nand feedback.\nThe recommended state for this setting is: Enabled: Disable communication\nwith the Experimentation and Configuration Service.",
@@ -1054,6 +1136,7 @@
     {
       "Number": "1.83",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Control use of the Headless Mode' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether users can launch Microsoft Edge in headless mode.\nA headless browser is a browser that is not configured with a Graphical User Interface\n(GUI) and is executed via command-line or using network communication.\nThe recommended state for this setting is: Disabled.",
@@ -1067,6 +1150,7 @@
     {
       "Number": "1.84",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Control use of the Serial API' is set to 'Enable: Do not allow any site to request access to serial ports via the Serial API' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting configures whether websites can access the systems serial ports.\nThe recommended state for this setting is: Enable: Do not allow any site to\nrequest access to serial ports via the Serial API.\nNote: If more granular control is needed (per website) then this setting can be used in\ncombination with the SerialAllowAllPortsForUrls (Allow the Serial API on specific sites),\nSerialAskForUrls and SerialBlockedForUrls (Block the Serial API on specific sites)\nsettings. For example, SerialAllowAllPortsForUrls can be used to allow serial port\naccess to specific sites. Please see the References Section for more information.",
@@ -1080,6 +1164,7 @@
     {
       "Number": "1.85",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Control where security restrictions on insecure origins apply' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows for a specified list of origins (URLs) or hostname patterns (like\n\"*.contoso.com\") for which security restrictions on insecure origins don´t apply.\nAllowed origins for legacy applications that can´t deploy TLS or set up a staging server\nfor internal web development so that developers can test features requiring secure\ncontexts without having to deploy TLS on the staging server. This policy also prevents\nthe origin from being labeled Not Secure in the omnibox.\nThe recommended state for this setting is: Disabled.",
@@ -1093,6 +1178,7 @@
     {
       "Number": "1.86",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Controls the availability of browsing with Copilot in Microsoft Edge' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls the availability of browsing with Copilot in Microsoft Edge.\nThe recommended state for this setting is: Disabled.",
@@ -1106,6 +1192,7 @@
     {
       "Number": "1.87",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Default sensors setting' is set to 'Enabled: Do not allow any site to access sensors' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting configures whether websites can access and use sensors such as\nmotion and light.\nThe recommended state for this setting is: Enabled: Do not allow any site to\naccess sensors.",
@@ -1118,6 +1205,7 @@
     {
       "Number": "1.88",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Delete old browser data on migration' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy controls whether web browser data is deleted after migration to Microsoft\nEdge, this data includes forms, passwords, and visited sites.\nThe recommended state for this setting is: Disabled.",
@@ -1131,6 +1219,7 @@
     {
       "Number": "1.89",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable saving browser history' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy controls whether browser history is saved and prevents users from changing\nthe policy.\nThe recommended state for this setting is: Disabled.",
@@ -1144,6 +1233,7 @@
     {
       "Number": "1.90",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable synchronization of data using Microsoft sync services' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether data synchronization with Microsoft sync services is\nallowed as well as whether the sync consent prompt appears to users. Examples of\nsynced data include, but are not limited to, history and favorites.\nThe recommended state for this setting is: Enabled.",
@@ -1157,6 +1247,7 @@
     {
       "Number": "1.91",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DNS interception checks enabled' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting determines whether a local switch is configured for DNS interception\nchecks. These checks attempt to discover if the browser is behind a proxy that redirects\nunknown host names.\nThe recommended state for this setting is: Enabled.\nNote: This detection might not be necessary in an enterprise environment where the\nnetwork configuration is known. It can be disabled to avoid additional DNS and HTTP\ntraffic on start-up and each DNS configuration change.",
@@ -1170,6 +1261,7 @@
     {
       "Number": "1.92",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Dynamic Code Settings' is set to 'Enabled: Prevent the browser process from creating dynamic code' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls the Dynamic Code Settings for Microsoft Edge.\nThe recommended state for this setting is: Enabled: Prevent the browser\nprocess from creating dynamic code.",
@@ -1183,6 +1275,7 @@
     {
       "Number": "1.93",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Edge 3P SERP Telemetry Enabled' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls Edge3P Telemetry in Microsoft Edge. Edge3P Telemetry\ncaptures the searches a user does on third-party search providers without identifying\nthe person or the device.\nThe recommended state for this setting is: Disabled.",
@@ -1195,6 +1288,7 @@
     {
       "Number": "1.94",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable Application Bound Encryption' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting configures whether encryption keys used for local data storage are\nbound to Microsoft Edge whenever possible.\nThe recommended state for this setting is: Enabled.",
@@ -1208,6 +1302,7 @@
     {
       "Number": "1.95",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable AutoFill for addresses' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy controls whether the AutoFill feature of Microsoft Edge is enabled for the\nauto-complete feature for addresses and other information in web forms.\nThe recommended state for this setting is: Disabled.",
@@ -1221,6 +1316,7 @@
     {
       "Number": "1.96",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable AutoFill for payment instruments' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users can utilize payment information, such as\ncredit or debit cards in web forms using previously stored information.\nThe recommended state for this setting is: Disabled.",
@@ -1234,6 +1330,7 @@
     {
       "Number": "1.97",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable browser legacy extension point blocking' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting sets the ProcessExtensionPointDisablePolicy on Microsoft Edge´s\nbrowser process to block code injection from legacy third party applications.\nThe recommended state for this setting is: Enabled.\nNote: Per Microsoft, only turn off the policy if there are compatibility issues with third-\nparty software that must run inside Microsoft Edge´s browser process.",
@@ -1246,6 +1343,7 @@
     {
       "Number": "1.98",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable clipboard suggestions in the address bar' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether suggestions based on clipboard content are shown\nin the address bar suggestion dropdown.\nThe recommended state for this setting is: Disabled.",
@@ -1259,6 +1357,7 @@
     {
       "Number": "1.99",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable component updates in Microsoft Edge' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy determines whether updates for Microsoft Edge components are enabled in\nMicrosoft Edge.\nThe recommendation state for this setting is: Enabled.\nNote: Updates that are deemed \"critical for security\" are still applied even if you disable\nthis policy as well as any component that doesn't contain executable code, that doesn't\nsignificantly alter the behavior of the browser.",
@@ -1271,6 +1370,7 @@
     {
       "Number": "1.100",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enable Copilot address bar suggestions' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether Copilot chat suggestions appear in the address bar\nof Microsoft Edge.\nThe recommended state for this setting is: Disabled.",
@@ -1284,6 +1384,7 @@
     {
       "Number": "1.101",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable deleting browser and download history' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy controls whether users can delete browser and download history for\nMicrosoft Edge.\nThe recommended state for this setting is: Disabled.\nNote: Even when this policy is Disabled, the browsing and download history isn't\nguaranteed to be retained. Users can edit or delete the history database files directly,\nand the browser itself may remove (based on expiration period) or archive any or all\nhistory items at any time.",
@@ -1297,6 +1398,7 @@
     {
       "Number": "1.102",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enable Drop feature in Microsoft Edge' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting configures the drop feature in Microsoft Edge. The drop feature lets\nusers send messages or files to themselves.\nThe recommended state for this setting is: Disabled.",
@@ -1310,6 +1412,7 @@
     {
       "Number": "1.103",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable globally scoped HTTP auth cache' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether HTTP auth credentials may be automatically used in\nthe context of another web site visited in Microsoft Edge.\nThe recommended state for this setting is: Disabled.\nNote: This policy is intended to give enterprises a chance to update their login\nprocedures and will be removed in the future.",
@@ -1323,6 +1426,7 @@
     {
       "Number": "1.104",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enable guest mode' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether a user may utilize guest profiles in Microsoft Edge.\nThe recommended state for this setting is: Disabled.",
@@ -1336,6 +1440,7 @@
     {
       "Number": "1.105",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable network prediction' is set to 'Enabled: Don't predict network actions on any network connection' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls the network prediction feature which controls DNS\nprefetching, TCP and SSL pre-connection and pre-rendering of web pages.\nThe recommended state for this setting is: Enabled: Don't predict network\nactions on any network connection.",
@@ -1349,6 +1454,7 @@
     {
       "Number": "1.106",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enable Process Isolation' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls if Microsoft Edge uses Process Isolation. Microsoft Edge\nuses Process Isolation to prevent authorized applications on the device from reading or\nmodifying the contents of Microsoft Edge's running processes. This also helps prevent\nother applications from accessing encrypted data used by Microsoft Edge.\nThe recommended state for this setting is: Enabled.\nNote: This policy is applied when Microsoft Edge starts. If the policy is changed while\nMicrosoft Edge is running, the new setting will take effect on the next restart.",
@@ -1362,6 +1468,7 @@
     {
       "Number": "1.107",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable profile creation from the Identity flyout menu or the Settings page' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users can create new profiles in Microsoft Edge.\nThe recommended state for this setting is: Disabled.",
@@ -1375,6 +1482,7 @@
     {
       "Number": "1.108",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enable QR Code Generator' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "The QR Code Generator feature in Microsoft Edge allows users the ability to generate\nQR codes to internal and external sites.\nThe recommended state for this setting is: Disabled.",
@@ -1388,6 +1496,7 @@
     {
       "Number": "1.109",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable resolution of navigation errors using a web service' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Microsoft Edge can issue a data less connection to\na web service to probe networks, (ex: Hotel and Airport Wi-Fi) for connectivity issues.\nThe recommended state for this setting is: Disabled.\nNote: Except on Windows 8 and later versions of Windows, Microsoft Edge always\nuses native APIs to resolve connectivity issues.",
@@ -1401,6 +1510,7 @@
     {
       "Number": "1.110",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enable search suggestions' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting determines whether web search suggestions are used in Microsoft\nEdge Address bar and Auto-Suggest lists.\nThe recommended state for this setting is: Disabled.",
@@ -1414,6 +1524,7 @@
     {
       "Number": "1.111",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable security warnings for command-line flags' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting prevents Microsoft Edge from showing security warnings that\npotentially dangerous command-line flags are in use at its' launch.\nThe recommended state of this setting is: Enabled.",
@@ -1427,6 +1538,7 @@
     {
       "Number": "1.112",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enable service-based extraction for Reading Mode in Microsoft Edge' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether Microsoft Edge can use the Microsoft online\nextraction service to improve Reading Mode rendering.\nThe recommended state for this setting is: Disabled.\nNote: Disabling this policy does not disable Reading Mode. Reading Mode remains\navailable, but extraction quality may be limited.",
@@ -1440,6 +1552,7 @@
     {
       "Number": "1.113",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable site isolation for every site' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting ensures that each website runs in its own process so that a site will\nnot be able to utilize or take data from another running site.\nThe recommended state for this setting is: Enabled.",
@@ -1453,6 +1566,7 @@
     {
       "Number": "1.114",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable strict MIME type checking for worker scripts' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether strict MIME type checking is used for worker scripts.\nThe recommended state for this setting is: Enabled.\nNote: Microsoft Edge uses strict MIME type checking by default. Enabling this policy\nenforces the default behavior via policy and prevents administrators from disabling it for\ncompatibility purposes.",
@@ -1466,6 +1580,7 @@
     {
       "Number": "1.115",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable tab organization suggestions' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Microsoft Edge can use its tab organization service\nto help name or suggest tab groups.\nThe recommended state for this setting is: Disabled.",
@@ -1478,6 +1593,7 @@
     {
       "Number": "1.116",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable the Copilot new tab page' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting configures the availability of the Copilot new tab page in Microsoft\nEdge for Business.\nThe recommended state for this setting is: Disabled.",
@@ -1491,6 +1607,7 @@
     {
       "Number": "1.117",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable the Search bar' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting configures the use of the search bar. The search bar is used to\nsearch the web from a user's desktop or from an application. The search bar provides a\nsearch box, powered by Edge default search engine, that shows web suggestions and\nopens all web searches in Microsoft Edge.\nThe search bar can be launched from the \"More tools\" menu or jump list in Microsoft\nEdge.\nThe recommended state for this setting is: Disabled.\nNote: The option to enable the search bar at startup will be toggled on if the\n´SearchbarIsEnabledOnStartup´ (Allow the Search bar at Windows startup) policy is\nEnabled. If the ´SearchbarIsEnabledOnStartup´ is Disabled or not configured,\nthe option to enable the search bar at startup will be toggled off.",
@@ -1503,6 +1620,7 @@
     {
       "Number": "1.118",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enable Translate' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting enables Microsoft translation services on Microsoft Edge. Microsoft\nEdge offers translation functionality to the user by showing an integrated translate flyout\nwhen appropriate, and a translate option on the right-click context menu.\nThe recommended setting is: Disabled.",
@@ -1516,6 +1634,7 @@
     {
       "Number": "1.119",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable upload files from mobile in Microsoft Edge desktop' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy settings allows the configuration of the Edge \"Upload from mobile\" feature.\nThe \"Upload from mobile\" feature allows users to select file(s) from a mobile device and\nupload to a via a webpage in Microsoft Edge.\nThe recommended state for this setting is: Disabled.",
@@ -1528,6 +1647,7 @@
     {
       "Number": "1.120",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable use of ephemeral profiles' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether user profiles are switched to ephemeral mode. In\nephemeral mode, profile data is saved on disk for the length of the session and then the\ndata is deleted after the session is over. Therefore, no data is saved to the device.\nThe recommended state for this setting is: Disabled.",
@@ -1541,6 +1661,7 @@
     {
       "Number": "1.121",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enable User Web App Install From Browser' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether users can install web apps through Microsoft Edge.\nThe recommended state for this setting is: Disabled.\nNote: This policy does not affect the WebAppInstallForceList policy. Web apps\nspecified by that policy are installed regardless of this policy setting. This policy does\nnot support dynamic refresh. Changes take effect only after the browser is restarted.",
@@ -1554,6 +1675,7 @@
     {
       "Number": "1.122",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable warnings for insecure forms' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls the handling of insecure forms (forms submitted over HTTP)\nembedded in secure (HTTPS) sites in the browser.\nWhen enabled, a full-page warning will be shown, and autofill will be disabled for those\nforms. When disabled, warnings will not be shown for insecure forms, and autofill will\nwork normally.\nThe recommended state for this setting is: Enabled.",
@@ -1567,6 +1689,7 @@
     {
       "Number": "1.123",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enables DALL-E themes generation' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting configures the use of generated browser themes using DALL-E and\napply them to Microsoft Edge. DALL-E is an open Artificial Intelligence (AI) system that\ncreates realistic images and art from text descriptions (prompts).\nThe recommended state for this setting is: Disabled.",
@@ -1579,6 +1702,7 @@
     {
       "Number": "1.124",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enforce Bing SafeSearch' is set to 'Enabled: Configure moderate search restrictions in Bing' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting ensures that web search results with Bing are presented with the\nSafeSearch settings that can be specified in this setting.\nThe recommended state for this setting is: Enabled: Configure moderate\nsearch restrictions in Bing.",
@@ -1592,6 +1716,7 @@
     {
       "Number": "1.125",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enforce Google SafeSearch' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting ensures that web search results with Google are performed with\nSafeSearch set to active.\nThe recommended state for this setting is: Enabled.",
@@ -1605,6 +1730,7 @@
     {
       "Number": "1.126",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enhance the security state in Microsoft Edge' is set to 'Enabled: Balanced mode' or higher (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting configures \"enhance the security state\" in Microsoft Edge. Enhanced\nsecurity in Microsoft Edge helps safeguard against memory-related vulnerabilities by\ndisabling just-in-time (JIT) JavaScript compilation and enabling additional operating\nsystem protections for the browser. These protections include Hardware-enforced Stack\nProtection and Arbitrary Code Guard (ACG).\nEnhanced security provides two levels of browsing security: Balanced and Strict.\nBalanced mode is an adaptive mode that builds on a user’s behavior on a particular\ndevice. Strict mode applies added security protections for all the sites a user visits.\nUsers may report some challenges accomplishing their usual tasks when in strict mode.\nThe recommended state for this setting is: Enabled: Balanced mode. Configuring\nthis setting to Enabled: Strict mode also conforms to the benchmark.",
@@ -1618,6 +1744,7 @@
     {
       "Number": "1.127",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Enhanced Security Mode configuration for Intranet zone sites' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether Microsoft Edge will apply enhanced security mode\non Intranet zone sites. Enhanced security mode in Microsoft Edge mitigates memory-\nrelated vulnerabilities by disabling just-in-time (JIT) JavaScript compilation and enabling\nadditional operating system protections for the browser.\nThe recommended state for this setting is: Disabled.",
@@ -1631,6 +1758,7 @@
     {
       "Number": "1.128",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Hide the First-run experience and splash screen' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether the First-run experience and splash screen is\npresented to the user the first time Microsoft Edge is opened. Some of the options\npresented to the user include the ability to import data from other web browsers on the\nsystem.\nThe recommended state for this setting is: Enabled.",
@@ -1644,6 +1772,7 @@
     {
       "Number": "1.129",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'In-app support Enabled' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows users to contact in-app Microsoft support agents directly from\nthe Microsoft Edge browser.\nThe recommended state for this setting is: Disabled.",
@@ -1656,6 +1785,7 @@
     {
       "Number": "1.130",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Live captions allowed' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting allows users to turn live captions on or off. Live captions are an\naccessibility feature that converts speech from the audio that plays in Microsoft Edge to\ntext and shows this text in a separate window.\nThe recommended state for this setting is: Disabled.",
@@ -1669,6 +1799,7 @@
     {
       "Number": "1.131",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Manage exposure of local IP addressess by WebRTC' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting specifies a list of URLs or patterns which local IP address will be\nexposed by WebRTC.\nThe recommended state for this setting is: Disabled.\nNote: If this policy is enabled, disabled, or not configured, and edge://flags/#enable-\nwebrtc-hide-local-ips-with-mdns is Disabled, WebRTC will expose local IP addresses.",
@@ -1682,6 +1813,7 @@
     {
       "Number": "1.132",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Notify a user that a browser restart is recommended or required for pending updates' is set to 'Enabled: Required - Show a recurring prompt to the user indicating that a restart is required' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This setting determines whether a notification to restart Microsoft Edge due to an\nupdate is recommended or required.\nThe recommended state for this setting is: Enabled: Required - Show a\nrecurring prompt to the user indicating that a restart is\nrequired.\nNote: If this setting is set as prescribed, the browser will automatically restart based on\nthe RelaunchNotificationPeriod setting which is recommended to be 24 hours.",
@@ -1695,6 +1827,7 @@
     {
       "Number": "1.133",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set disk cache size, in bytes' is set to 'Enabled: 250609664' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This setting controls the size of the cache, in bytes, used to store files on the disk.\nThe recommended state for this setting is: Enabled: 250609664.\nNote: The value specified in this policy isn't a hard boundary but rather a suggestion to\nthe caching system; any value below a few megabytes is too small and will be rounded\nup to a reasonable minimum.\nNote #2: The recommended disk size for cache is 50 - 250MB, according to Microsoft.",
@@ -1708,6 +1841,7 @@
     {
       "Number": "1.134",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Set the time period for update notifications' is set to 'Enabled: 86400000' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This setting does not determine if updates are applied, the policy setting allows setting a\ntime period in which users are notified that Microsoft Edge has been updated and must\nbe closed and re-opened.\nThe recommended state for this setting is: Enabled: 86400000.",
@@ -1721,6 +1855,7 @@
     {
       "Number": "1.135",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Shopping in Microsoft Edge Enabled' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting allows users to compare the prices of products, get coupons or\nrebates from the website, auto-apply coupons, and check out faster using autofill data.\nCoupons for the current retailer and prices from other retailers will be fetched from a\nserver.\nThe recommended state for this setting is: Disabled.\nNote: Starting in Microsoft Edge version 90.0.818.56, the behavior of the messaging\nletting users know that there is a coupon, rebate, price comparison or price history\navailable on shopping domains is also done through a horizontal banner below the\naddress bar.",
@@ -1734,6 +1869,7 @@
     {
       "Number": "1.136",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Show an \"Always open\" checkbox in external protocol dialog' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls if the user is prompted with an \"Always open\" check box\nwhen an external protocol prompt is shown.\nThe recommended state for this setting is: Disabled.",
@@ -1747,6 +1883,7 @@
     {
       "Number": "1.137",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Show Microsoft Rewards experiences' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether the Microsoft Reward experience is available to\nusers and if notifications are received. The Microsoft Rewards experience is a free\nprogram that allows the user to earn points when searching on Bing.com. With these\npoints, the users can buy merchandise from the Microsoft Store online and in Windows\n10.\nThe recommended state for this setting is: Disabled.\nNote: The Bing Rewards experience was merged with the Microsoft Reward experience\nin 2016.",
@@ -1759,6 +1896,7 @@
     {
       "Number": "1.138",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Show the Reload in Internet Explorer mode button in the toolbar' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting shows the Reload in Internet Explorer mode button in the toolbar. IE\nMode in Microsoft Edge allows organizations that still need Internet Explorer 11, (which\nis not supported) for backward compatibility with existing websites.\nThe recommended state for this setting is: Disabled.\nNote: The button will only be shown on the toolbar when the Allow unconfigured sites to\nbe reloaded in Internet Explorer mode policy is Enabled (which is set to Disabled in\nthe benchmark).",
@@ -1772,6 +1910,7 @@
     {
       "Number": "1.139",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Specifies whether SharedArrayBuffers can be used in a non cross-origin-isolated context' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting specifies whether SharedArrayBuffers can be used in a non-cross-\norigin-isolated context. A SharedArrayBuffer is a binary data buffer that can be used to\ncreate views on shared memory. SharedArrayBuffers have a memory access\nvulnerability in several popular CPUs.\nThe recommended state for this setting is: Disabled.",
@@ -1785,6 +1924,7 @@
     {
       "Number": "1.140",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Specify if online OCSP/CRL checks are required for local trust anchors' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether online certificate revocation checks (OCSP/CRL)\nare required and if a check online is not possible the certificate will be treated as though\nit is revoked.\nThe recommended state for this is: Enabled.",
@@ -1798,6 +1938,7 @@
     {
       "Number": "1.141",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Spell checking provided by Microsoft Editor' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether the Microsoft Editor service provides enhanced spell\nand grammar checking for eligible text fields.\nThe recommended state for this setting is: Disabled.",
@@ -1811,6 +1952,7 @@
     {
       "Number": "1.142",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Standalone Sidebar Enabled' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether users will have the ability to activate the standalone\nsidebar. The standalone sidebar is an optional mode for the sidebar in Microsoft Edge\nand uses Bing AI. When this mode is activated by a user, the sidebar appears in a fixed\nposition on the Microsoft Windows desktop and is hidden from the browser application\nframe.\nThe recommended state for this setting is: Disabled.",
@@ -1824,6 +1966,7 @@
     {
       "Number": "1.143",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Suggest similar pages when a webpage can’t be found' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting controls whether Microsoft Edge may connect to a web service to\ngenerate URLs and search suggestions for website connectivity issues. If disabled\nstandard errors will be issued, if enabled errors will be customized with URL\nsuggestions.\nThe recommended state for this setting is: Disabled.",
@@ -1837,6 +1980,7 @@
     {
       "Number": "1.144",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Suppress the unsupported OS warning' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting suppresses the warning that appears when Microsoft Edge is running\non a computer or operating system that is no longer supported. If this policy is disabled\nor unset, the warnings will appear on such unsupported computers or operating\nsystems.\nThe recommended state for this setting is: Disabled.",
@@ -1849,6 +1993,7 @@
     {
       "Number": "1.145",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Text prediction enabled by default' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 (L2) - Limited Functionality",
       "Description": "This policy setting controls whether text predictions will be provided for eligible text\nfields. The Microsoft Turing service uses natural language processing to generate\npredictions for long-form editable text fields on web pages.\nThe recommended state for this setting is: Disabled.",
@@ -1862,6 +2007,7 @@
     {
       "Number": "1.146",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Wait for Internet Explorer mode tabs to completely unload before ending the browser session' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting causes Microsoft Edge to continue running until all Internet Explorer\ntabs have completely finished unloading. This allows Internet Explorer plugins like\nActiveX controls to perform additional critical work even after the browser has been\nclosed.\nThe recommended state for this setting is: Disabled.",
@@ -1875,6 +2021,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Update policy override default' is set to 'Enabled: Automatic silent updates only' or Higher (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy settings sets the default behavior for all channels concerning the way\nMicrosoft Edge Update handles available updates for Microsoft Edge.\nThe recommended state for this setting is: Enabled: Always allow updates\n(recommended) or Enabled: Automatic silent updates only.\nNote: This setting can be overridden for individual channels by specifying the Update\npolicy override policy for those specific channels.\nNote #2: This policy is available only on Windows instances that are joined to a\nMicrosoft® Active Directory® domain.",
@@ -1887,6 +2034,7 @@
     {
       "Number": "3.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Auto-update check period override' is set to any value except '0' (Automated)",
       "Profile Applicability": "• Level 1 (L1) - General Use",
       "Description": "This policy setting configures the minimum number of minutes between automatic\nupdate checks.\nThe recommended state for this setting is: any value except 0.",

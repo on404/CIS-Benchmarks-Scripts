@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Defender Antivirus Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable EDR in block mode' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting controls whether Microsoft Defender Antivirus Endpoint Detection\nand Response (EDR) is enabled in block mode (passive remediation).\nThe recommended state for this setting is: Enabled.\nNote: This setting is available with Microsoft Defender Antivirus platform release\nv4.18.2202.X and newer.",
@@ -19,6 +21,7 @@
     {
       "Number": "1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure local setting override for reporting to Microsoft MAPS' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 - Server\n• Level 1 - Workstation",
       "Description": "This policy setting configures a local override for the configuration to join Microsoft\nActive Protection Service (MAPS), which Microsoft renamed to Windows Defender\nAntivirus Cloud Protection Service and then Microsoft Defender Antivirus Cloud\nProtection Service.\nThe recommended state for this setting is: Disabled.",
@@ -33,6 +36,7 @@
     {
       "Number": "1.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure the 'Block at First Sight' feature' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Server\n• Level 1 - Workstation",
       "Description": "This policy setting configures whether the device checks (in real time) with the Microsoft\nActive Protection Service (MAPS) before allowing certain content to be run or accessed.\nThe block at first sight feature works when Microsoft Defender Antivirus encounters a\nsuspicious but undetected file. It then queries the Microsoft cloud protection backend\nand applies heuristics, machine learning, and automated analysis of the file to\ndetermine whether the files are malicious.\nThe recommended state for this setting is: Enabled.\nWarning: This setting requires at least Microsoft Defender for Endpoint Plan 1\n(Foundational enterprise endpoint protection) to function. If Plan 1 is not in use, an\nexception to this recommendation is required.",
@@ -46,6 +50,7 @@
     {
       "Number": "1.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Join Microsoft MAPS' is set to 'Enabled: Advanced' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures Microsoft Active Protection Service (MAPS). Microsoft\nMAPS is designed to help Microsoft continually update and improve definitions of\nmalware, spyware and other potentially unwanted software and to help Microsoft\nimprove Windows Defender and related technologies.\nThe recommended state for this setting is: Enabled: Advanced.\nNote: In Windows 10 and above, Basic membership is no longer available, so setting\nthe value to 1 Basic, or 2 Advanced, enrolls the device into Advanced membership. For\nmore information, please visit: Turn on cloud protection in Microsoft Defender Antivirus -\nMicrosoft Defender for Endpoint | Microsoft Learn.",
@@ -60,6 +65,7 @@
     {
       "Number": "1.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Send file samples when further analysis is required' is set to 'Enabled: Send safe samples automatically' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures the behavior of samples sent to Microsoft for submission\nwhen opt-in for MAPS telemetry is set.\nThe recommended state for this setting is: Enabled: Send safe samples or\nEnabled: Send all samples.",
@@ -74,6 +80,7 @@
     {
       "Number": "1.6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting controls the state for the Attack Surface Reduction (ASR) rules.\nThe recommended state for this setting is: Enabled.",
@@ -88,6 +95,7 @@
     {
       "Number": "1.6.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to '56a863a9-875e-4185-98a7- b882c64b5ce5:1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule prevents an application from writing a vulnerable signed driver to disk.\nRule ID and name:\n• 56a863a9-875e-4185-98a7-b882c64b5ce5 (Block abuse of exploited\nvulnerable signed drivers)\nThe recommended state for this setting is: 56a863a9-875e-4185-98a7-\nb882c64b5ce5:1 (Block).\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs\nNote #2: The Block abuse of exploited vulnerable signed drivers setting does not block\na driver that already exists on the system from being loaded.",
@@ -102,6 +110,7 @@
     {
       "Number": "1.6.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to '7674ba52-37eb-4a4f-a9a1- f0f9a1619a2c:1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule blocks Adobe Reader from creating processes.\nRule ID and name:\n• 7674ba52-37eb-4a4f-a9a1-f0f9a1619a2c (Block Adobe Reader from\ncreating child processes)\nThe recommended state for this setting is: 7674ba52-37eb-4a4f-a9a1-\nf0f9a1619a2c:1 (Block).\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -116,6 +125,7 @@
     {
       "Number": "1.6.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to 'd4f940ab-401b-4efc-aadc- ad5f3c50688a:2' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule blocks Office apps from creating child processes. Office apps include Word,\nExcel, PowerPoint, OneNote, and Access.\nRule ID and name:\n• d4f940ab-401b-4efc-aadc-ad5f3c50688a (Block all Office applications\nfrom creating child processes)\nThe recommended state for this setting is: d4f940ab-401b-4efc-aadc-\nad5f3c50688a:2 (Audit) or higher. Configuring this setting to d4f940ab-401b-\n4efc-aadc-ad5f3c50688a:1 (Block) also conforms to the benchmark.\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -130,6 +140,7 @@
     {
       "Number": "1.6.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to '9e6c4e1f-7d60-472f-ba1a- a39ef669e4b2:1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule helps prevent credential stealing by locking down Local Security Authority\nSubsystem Service (LSASS).\nRule ID and name:\n• 9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2 (Block credential stealing from\nthe Windows local security authority subsystem (lsass.exe))\nThe recommended state for this setting is: 9e6c4e1f-7d60-472f-ba1a-\na39ef669e4b2:1 (Block).\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -144,6 +155,7 @@
     {
       "Number": "1.6.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to 'be9ba2d9-53ea-4cdc-84e5- 9b1eeee46550:1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule blocks email opened within the Microsoft Outlook application, or Outlook.com\nand other popular webmail providers from propagating the following file types:\n• Executable files (such as .exe, .dll, or .scr)\n• Script files (such as a PowerShell .ps1, Visual Basic .vbs, or JavaScript .js file)\nRule ID and name:\n• be9ba2d9-53ea-4cdc-84e5-9b1eeee46550 (Block executable content from\nemail client and webmail)\nThe recommended state for this setting is: be9ba2d9-53ea-4cdc-84e5-\n9b1eeee46550:1 (Block).\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -158,6 +170,7 @@
     {
       "Number": "1.6.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to '01443614-cd74-433a-b99e- 2ecdc07bfc25:2' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule blocks executable files, such as .exe, .dll, or .scr, from launching.\nRule ID and name:\n• 01443614-cd74-433a-b99e-2ecdc07bfc25 (Block executable files from\nrunning unless they meet a prevalence, age, or trusted list criterion)\nThe recommended state for this setting is: 01443614-cd74-433a-b99e-\n2ecdc07bfc25:2 (Audit) or higher. Configuring this setting to 01443614-cd74-\n433a-b99e-2ecdc07bfc25:1 (Block) also conforms to the benchmark.\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs\nNote #2: Cloud-delivered protection must be enabled to use this rule.",
@@ -172,6 +185,7 @@
     {
       "Number": "1.6.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to '5beb7efe-fd9a-4556-801d- 275e5ffc04cc:2' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule detects suspicious properties within an obfuscated script.\nRule ID and name:\n• 5beb7efe-fd9a-4556-801d-275e5ffc04cc (Block execution of potentially\nobfuscated scripts)\nThe recommended state for this setting is: 5beb7efe-fd9a-4556-801d-\n275e5ffc04cc:2 (Audit). Configuring this setting to 5beb7efe-fd9a-4556-801d-\n275e5ffc04cc:1 (Block) also conforms to the benchmark.\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -186,6 +200,7 @@
     {
       "Number": "1.6.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to 'd3e037e1-3eb8-44c8-a917- 57927947596d:1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule prevents scripts from launching potentially malicious downloaded content.\nRule ID and name:\n• d3e037e1-3eb8-44c8-a917-57927947596d (Block JavaScript or VBScript\nfrom launching downloaded executable content)\nThe recommended state for this setting is: d3e037e1-3eb8-44c8-a917-\n57927947596d:1 (Block).\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -200,6 +215,7 @@
     {
       "Number": "1.6.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to '3b576869-a4ec-4529-8536- b80a7769e899:1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule prevents Office apps, including Word, Excel, and PowerPoint, from being used\nas a vector to persist malicious code on disk.\nRule ID and name:\n• 3b576869-a4ec-4529-8536-b80a7769e899 (Block Office applications from\ncreating executable content)\nThe recommended state for this setting is: 3b576869-a4ec-4529-8536-\nb80a7769e899:1 (Block).\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -214,6 +230,7 @@
     {
       "Number": "1.6.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to '75668c1f-73b5-4cf0-bb93- 3ecf5cb7cc84:1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule blocks Office apps from injecting code into other processes. Office apps\nincluded in this setting are Word, Excel, PowerPoint, and OneNote.\nRule ID and name:\n• 75668c1f-73b5-4cf0-bb93-3ecf5cb7cc84 (Block Office applications from\ninjecting code into other processes)\nThe recommended state for this setting is: 75668c1f-73b5-4cf0-bb93-\n3ecf5cb7cc84:1 (Block).\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -228,6 +245,7 @@
     {
       "Number": "1.6.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to '26190899-1602-49e8-8b27- eb1d0a1ce869:2' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule prevents Outlook from creating child processes, while still allowing legitimate\nOutlook functions.\nRule ID and name:\n• 26190899-1602-49e8-8b27-eb1d0a1ce869 (Block Office communication\napplication from creating child processes)\nThe recommended state for this setting is: 26190899-1602-49e8-8b27-\neb1d0a1ce869:2 (Audit). Configuring this setting to 26190899-1602-49e8-8b27-\neb1d0a1ce869:1 (Block) also conforms to the benchmark.\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -242,6 +260,7 @@
     {
       "Number": "1.6.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to 'e6db77e5-3df2-4cf1-b95a- 636979351e5b:1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule prevents malware from abusing WMI to attain persistence on a device.\nRule ID and name:\n• e6db77e5-3df2-4cf1-b95a-636979351e5b (Block persistence through\nWMI event subscription)\nThe recommended state for this setting is: e6db77e5-3df2-4cf1-b95a-\n636979351e5b:1 (Block).\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs\nNote #2: If CcmExec.exe (SCCM Agent) is detected on the device, the ASR rule is\nclassified as \"not applicable\" in Defender for Endpoint settings in the Microsoft Defender\nportal.",
@@ -256,6 +275,7 @@
     {
       "Number": "1.6.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to '33ddedf1-c6e0-47cb-833e- de6133960387:1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule prevents the execution of certain commands to restart the system in Safe\nMode.\nRule ID and name:\n• 33ddedf1-c6e0-47cb-833e-de6133960387 (Block rebooting machine in\nSafe Mode)\nThe recommended state for this setting is: 33ddedf1-c6e0-47cb-833e-\nde6133960387:1 (Block).\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs\nNote #2: Safe Mode is still accessible manually from the Windows Recovery\nEnvironment.",
@@ -270,6 +290,7 @@
     {
       "Number": "1.6.1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to 'b2b3f03d-6a65-4f7b-a9c7- 1c7ef74a9ba4:1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "With this rule, admins can prevent unsigned or untrusted executable files from running\nfrom USB removable drives, including SD cards. Blocked file types include executable\nfiles (such as .exe, .dll, or .scr).\nRule ID and name:\n• b2b3f03d-6a65-4f7b-a9c7-1c7ef74a9ba4 (Block untrusted and unsigned\nprocesses that run from USB)\nThe recommended state for this setting is: b2b3f03d-6a65-4f7b-a9c7-\n1c7ef74a9ba4:1 (Block).\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -284,6 +305,7 @@
     {
       "Number": "1.6.1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to '92e97fa1-2edf-4476-bdd6- 9dd0b4dddc7b:1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation",
       "Description": "This rule prevents VBA macros from calling Win32 APIs. Office VBA enables Win32 API\ncalls.\nRule ID and name:\n• 92e97fa1-2edf-4476-bdd6-9dd0b4dddc7b (Block Win32 API calls from\nOffice macros)\nThe recommended state for this setting is: 92e97fa1-2edf-4476-bdd6-\n9dd0b4dddc7b:1 (Block).\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -298,6 +320,7 @@
     {
       "Number": "1.6.1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is set to 'c1db55ab-c21a-4637-bb3f- a12568109d35:2' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This rule provides an extra layer of protection against ransomware. It uses both client\nand cloud heuristics to determine whether a file resembles ransomware. This rule\ndoesn't block files that have one or more of the following characteristics:\n• The file has already been found to be unharmful in the Microsoft cloud.\n• The file is a valid signed file.\n• The file is prevalent enough to not be considered as ransomware.\n• The rule tends to err on the side of caution to prevent ransomware.\nRule ID and name:\n• c1db55ab-c21a-4637-bb3f-a12568109d35 (Use advanced protection\nagainst ransomware)\nThe recommended state for this setting is: c1db55ab-c21a-4637-bb3f-\na12568109d35:2 (Audit) or higher. Configuring this setting to c1db55ab-c21a-\n4637-bb3f-a12568109d35:1 (Block) also conforms to the benchmark.\nNote: More information on ASR rules can be found at the following link: Use Attack\nsurface reduction rules to prevent malware infection | Microsoft Docs",
@@ -312,6 +335,7 @@
     {
       "Number": "1.6.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prevent users and apps from accessing dangerous websites' is set to 'Enabled: Block' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation",
       "Description": "This policy setting controls Microsoft Defender Exploit Guard network protection.\nThe recommended state for this setting is: Enabled: Block.",
@@ -326,6 +350,7 @@
     {
       "Number": "1.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable file hash computation feature' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This setting determines whether hash values are computed for files scanned by\nMicrosoft Defender.\nThe recommended state for this setting is: Enabled.",
@@ -340,6 +365,7 @@
     {
       "Number": "1.7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Select cloud protection level' is set to Enabled: Moderate blocking level' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting determines how aggressive Microsoft Defender Antivirus will be in\nblocking and scanning suspicious files. Threat data from this feature is analyzed in real\ntime using, machine learning models, and behavioral analysis.\nOptions for blocking levels are:\n• Default blocking level provides strong detection without increasing the\nrisk of detecting legitimate files.\n• Moderate blocking level provides moderate only for high confidence\ndetections\n• High blocking level applies a strong level of detection while optimizing\nclient performance (but can also give a greater chance of false positives).\n• High + blocking level applies extra protection measures (might affect\nclient performance and increase the chance of false positives).\n• Zero tolerance blocking level blocks all unknown executables.\nThe recommended state for this setting is: Enabled: Moderate blocking level.\nConfiguring this setting to High blocking level, High+ blocking level, or\nZero tolerance blocking level also conforms to the benchmark.",
@@ -354,6 +380,7 @@
     {
       "Number": "1.8.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Convert warn verdict to block' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2 - Workstation\n• Level 2 - Server",
       "Description": "This policy setting controls whether Microsoft Defender Antivirus network protection will\ndisplay a warning, or block network traffic.\nThe recommended state for this setting is: Enabled.",
@@ -368,6 +395,7 @@
     {
       "Number": "1.10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure monitoring for incoming and outgoing file and program activity' is set to 'Enabled: bi-directional (full on access)' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures monitoring for incoming and outgoing files, without having\nto turn off monitoring entirely. This setting only applies to NTFS volumes. For any other\nfile system types, full monitoring of file and program activity will be present on those\nvolumes.\nThe recommended state for this setting is: Enabled: bi-directional (full on\naccess).\nWarning: When configured as recommended, the Group Policy Object (GPO) will\nautomatically appear as Disabled after saving. This behavior is expected and\nindicates the setting was applied correctly.",
@@ -382,6 +410,7 @@
     {
       "Number": "1.10.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure real-time protection and Security Intelligence Updates during OOBE' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures whether Real-time Protection and Security Intelligence\nUpdates are enabled during the Out of Box experience (OOBE).\nThe recommended state for this setting is: Enabled.",
@@ -396,6 +425,7 @@
     {
       "Number": "1.10.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Monitor file and program activity on your computer' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures monitoring for file and program activity.\nThe recommended state for this setting is: Enabled.",
@@ -410,6 +440,7 @@
     {
       "Number": "1.10.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Scan all downloaded files and attachments' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures scanning for all downloaded files and attachments.\nThe recommended state for this setting is: Enabled.",
@@ -424,6 +455,7 @@
     {
       "Number": "1.10.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn off real-time protection' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures real-time protection prompts for known malware detection.\nMicrosoft Defender Antivirus alerts when malware or potentially unwanted software\nattempts to install itself or run on the system.\nThe recommended state for this setting is: Disabled.",
@@ -438,6 +470,7 @@
     {
       "Number": "1.10.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn on behavior monitoring' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting allows you to configure behavior monitoring for Microsoft Defender\nAntivirus.\nThe recommended state for this setting is: Enabled.",
@@ -452,6 +485,7 @@
     {
       "Number": "1.10.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn on process scanning whenever real-time protection is enabled' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures process scanning when real-time protection is turned on.\nThis helps to catch malware which could start when real-time protection is turned off.\nThe recommended state for this setting is: Enabled.",
@@ -466,6 +500,7 @@
     {
       "Number": "1.10.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn on script scanning' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting allows script scanning to be turned on/off. Script scanning intercepts\nscripts then scans them before they are executed on the system.\nThe recommended state for this setting is: Enabled.",
@@ -480,6 +515,7 @@
     {
       "Number": "1.11.1.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Configure Brute-Force Protection aggressiveness' is set to 'Enabled: Medium' or higher (Automated)",
       "Profile Applicability": "• Level 2 - Workstation\n• Level 2 - Server",
       "Description": "This policy setting configures whether Brute-Force Protection in Microsoft Defender\nAntivirus is enabled. Brute-force protection can detect and block attempts to forcibly\nsign in to a system.\nThe recommended state for this setting is: Enabled: Medium. Configuring this setting\nto Enabled: High also conforms to the benchmark.",
@@ -494,6 +530,7 @@
     {
       "Number": "1.11.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Remote Encryption Protection Mode' is set to 'Enabled: Audit' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures the Brute-Force Protection feature in Microsoft Defender\nAntivirus. Brute-Force Protection can detect and block attempts to forcibly initiate sign-\nins and sessions.\nThe recommended state for this setting is: Enabled: Audit. Configuring this setting\nto Enabled: Block also conforms to the benchmark.\nNote: Configuring the value to either Default or Off does not conform to this\nbenchmark.\nNote #2: This setting's name is duplicated in the Remote Encryption Protection section,\nbut they configure two different behaviors.",
@@ -508,6 +545,7 @@
     {
       "Number": "1.11.1.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Configure how aggressively Remote Encryption Protection blocks threats' is set to 'Enabled: Medium' or higher (Automated)",
       "Profile Applicability": "• Level 2 - Workstation\n• Level 2 - Server",
       "Description": "This policy setting configures how aggressively Remote Encryption Prevention\nProtection blocks malicious IP addresses.\nThe recommended state for this setting is: Enabled: Medium or higher. Configuring\nthis setting to Enabled: High also conforms to the benchmark.",
@@ -522,6 +560,7 @@
     {
       "Number": "1.11.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Remote Encryption Protection Mode' is set to 'Enabled: Audit' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting sets the mode for Remote Encryption Protection in Microsoft\nDefender Antivirus, which can detect and block attempts to replace local files with\nencrypted versions from another device.\nThe recommended state for this setting is: Enabled: Audit. Configuring this setting\nto Enabled: Block also conforms to the benchmark.\nNote: Configuring the value to either Default or Off does not conform to this\nbenchmark.\nNote #2: This setting's name is duplicated in the Brute-Force Protection section, but\nthey configure two different behaviors.",
@@ -536,6 +575,7 @@
     {
       "Number": "1.12.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Configure Watson events' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 2 - Workstation\n• Level 2 - Server",
       "Description": "This policy setting determines whether Watson events are sent to Microsoft. Watson\nevents are the reports that get sent to Microsoft when a program or service crashes or\nfails, including the possibility of automatic submission.\nThe recommended state for this setting is: Disabled.",
@@ -550,6 +590,7 @@
     {
       "Number": "1.12.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure whether to report Dynamic Signature dropped events' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures whether to report Dynamic Signature dropped events.\nDynamic Signature events are Microsoft Defender Antivirus log events that relate to\ncloud-delivered, on-demand threat signatures that Microsoft pushes to endpoints\noutside of the normal scheduled signature update cycle.\nThe recommended state for this setting is: Enabled.",
@@ -564,6 +605,7 @@
     {
       "Number": "1.13.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Check for the latest virus and spyware security intelligence before running a scheduled scan' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting controls whether to check for new virus and spyware security\nintelligence before running a scan.\nThe recommended state for this setting is: Enabled.\nNote: This setting applies to scheduled scans and has no effect on scans that are\ninitiated manually from the user interface or to the ones that have been started from the\ncommand line using mpcmdrun -Scan.",
@@ -578,6 +620,7 @@
     {
       "Number": "1.13.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Scan archive files' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures whether Microsoft Defender Antivirus scans for malicious\nsoftware and unwanted software in archive files such as .ZIP or .CAB files.\nThe recommended state for this setting is: Enabled.",
@@ -592,6 +635,7 @@
     {
       "Number": "1.13.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Scan excluded files and directories during quick scans' is set to 'Enabled: 1' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting manages whether Microsoft Defender Antivirus scans excluded files\nand directories when running a Quick Scan.\nThe recommended state for this setting is: Enabled: 1.",
@@ -606,6 +650,7 @@
     {
       "Number": "1.13.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Scan packed executables' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting manages whether Microsoft Defender Antivirus scans packed\nexecutables. Packed executables are executable files that contain compressed code.\nThe recommended state for this setting is: Enabled.",
@@ -620,6 +665,7 @@
     {
       "Number": "1.13.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Scan removable drives' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting manages whether to scan for malicious and unwanted software in the\ncontents of removable drives, such as USB flash drives, when running a full scan.\nThe recommended state for this setting is: Enabled.",
@@ -634,6 +680,7 @@
     {
       "Number": "1.13.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Specify the day of the week to run a scheduled scan' is set to 'Enabled: 0' or higher, but not '8' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures the day of the week to perform a scheduled scan.\nThe recommended state for this setting is: Enabled: 0 or higher, but not 8.\nThis setting can be configured with the following values:\n• (0x0) Every Day\n• (0x1) Sunday\n• (0x2) Monday\n• (0x3) Tuesday\n• (0x4) Wednesday\n• (0x5) Thursday\n• (0x6) Friday\n• (0x7) Saturday\n• (0x8) Never (default)",
@@ -647,6 +694,7 @@
     {
       "Number": "1.13.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Specify the scan type to use for a scheduled scan' is set to 'Enabled: Quick Scan (default)' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures the scan type to use during a scheduled scan.\nThe recommended state for this setting is: Enabled: Quick Scan (default).\nConfiguring this setting to Full Scan also conforms to the benchmark.",
@@ -661,6 +709,7 @@
     {
       "Number": "1.13.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Specify the time for a daily quick scan' is set to 'Enabled: 1' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures the time of day at which to perform a daily quick scan.\nThe recommended state for this setting is: Enabled: 1 or higher.\nNote: The time value is represented as the number of minutes past midnight (00:00).\nFor example, 120 (0x78) is equivalent to 02:00 AM. By default, this setting is set to a\ntime value of 2:00 AM. The schedule is based on local time on the computer where the\nscan is executing.",
@@ -675,6 +724,7 @@
     {
       "Number": "1.13.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Specify the time of day to run a scheduled scan' is set to 'Enabled: 1' or higher (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures the time of day at which to perform a scheduled scan.\nThe recommended state for this setting is: Enabled: 1 or higher.\nNote: The time value is represented as the number of minutes past midnight (00:00).\nFor example, 120 (0x78) is equivalent to 02:00 AM. By default, this setting is set to a\ntime value of 2:00 AM. The schedule is based on local time on the computer where the\nscan is executing.",
@@ -689,6 +739,7 @@
     {
       "Number": "1.13.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Trigger a quick scan after X days without any scans' is set to 'Enabled: 7' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures the number of days after the last scan (of any type) before\nan aggressive Quick Scan is automatically triggered.\nThe recommended state for this setting is: Enabled: 7 days.",
@@ -703,6 +754,7 @@
     {
       "Number": "1.13.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn on e-mail scanning' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures e-mail scanning. When e-mail scanning is enabled, the\nengine will parse the mailbox and mail files, according to their specific format, to\nanalyze the mail bodies and attachments. Several e-mail formats are currently\nsupported, for example: pst (Outlook), dbx, mbx, mime (Outlook Express), binhex\n(Mac).\nThe recommended state for this setting is: Enabled.",
@@ -717,6 +769,7 @@
     {
       "Number": "1.14.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Specify the interval to check for security intelligence updates' is set to 'Enabled: 4' or fewer, but not '0' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures an interval at which to check for security intelligence\nupdates. Security intelligence updates are the continuously updated packages that\nMicrosoft Defender Antivirus uses to recognize, classify, and block the latest malware,\nspyware, unwanted software, and potentially harmful behaviors.\nThe recommended state for this setting is: Enabled: 4 or fewer, but not 0.\nNote: The time value is represented as the number of hours between update checks.\nValid values range from 1 (every hour) to 24 (once per day).",
@@ -731,6 +784,7 @@
     {
       "Number": "1.15.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Specify threat alert levels at which default action should not be taken when detected' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures which automatic remediation action Microsoft Defender\nAntivirus will take for each threat alert level detection.\nThe recommended state for this setting is: Enabled.",
@@ -745,6 +799,7 @@
     {
       "Number": "1.15.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Specify threat alert levels at which default action should not be taken when detected' is set to 'Enabled: Medium: 2 or 3' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures which automatic remediation action Microsoft Defender\nAntivirus will take for each threat alert level detection.\nValid threat alert levels are:\n• 1 = Low\n• 2 = Medium\n• 4 = High\n• 5 = Severe\nValid remediation action values are:\n• 2 = Quarantine\n• 3 = Remove\n• 6 = Ignore\nThreat alert levels are added under \"options\" for this setting. Each entry must be listed\nas a name value pair. The name defines a threat alert level, and the value contains the\naction ID for the remediation action that should be taken.\nThe recommended state for this setting is: Enabled with (value name) 2 and (value) 2.\nConfiguring this setting to Enabled with (value name) 2 and (value) 3 also conforms to\nthe benchmark.",
@@ -759,6 +814,7 @@
     {
       "Number": "1.15.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Specify threat alert levels at which default action should not be taken when detected' is set to 'Enabled: High: 2 or 3' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures which automatic remediation action Microsoft Defender\nAntivirus will take for each threat alert level detection.\nValid threat alert levels are:\n• 1 = Low\n• 2 = Medium\n• 4 = High\n• 5 = Severe\nValid remediation action values are:\n• 2 = Quarantine\n• 3 = Remove\n• 6 = Ignore\nThreat alert levels are added under \"options\" for this setting. Each entry must be listed\nas a name value pair. The name defines a threat alert level, and the value contains the\naction ID for the remediation action that should be taken.\nThe recommended state for this setting is: Enabled with (value name) 4 and (value) 2.\nConfiguring this setting to Enabled with (value name) 4 and (value) 3 also conforms to\nthe benchmark.",
@@ -773,6 +829,7 @@
     {
       "Number": "1.15.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Specify threat alert levels at which default action should not be taken when detected' is set to 'Enabled: Severe: 2 or 3' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures which automatic remediation action Microsoft Defender\nAntivirus will take for each threat alert level detection.\nValid threat alert levels are:\n• 1 = Low\n• 2 = Medium\n• 4 = High\n• 5 = Severe\nValid remediation action values are:\n• 2 = Quarantine\n• 3 = Remove\n• 6 = Ignore\nThreat alert levels are added under \"options\" for this setting. Each entry must be listed\nas a name value pair. The name defines a threat alert level, and the value contains the\naction ID for the remediation action that should be taken.\nThe recommended state for this setting is: Enabled with (value name) 5 and (value) 2.\nConfiguring this setting to Enabled with (value name) 5 and (value) 3 also conforms to\nthe benchmark.",
@@ -787,6 +844,7 @@
     {
       "Number": "1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure detection for potentially unwanted applications' is set to 'Enabled: Block' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting controls detection and action for Potentially Unwanted Applications\n(PUA), which are sneaky unwanted application bundlers or their bundled applications,\nthat can deliver adware or malware.\nThe recommended state for this setting is: Enabled: Block.\nFor more information, see this link: Block potentially unwanted applications with\nMicrosoft Defender Antivirus | Microsoft Docs",
@@ -801,6 +859,7 @@
     {
       "Number": "1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Control whether exclusions are visible to local users' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting controls whether Microsoft Defender Antivirus exclusions are visible\nto local users on the system.\nThe recommended state for this setting is: Enabled.\nWarning: This setting requires at least Microsoft Defender for Endpoint Plan 1\n(Foundational enterprise endpoint protection) to function. If Plan 1 is not in use, an\nexception to this recommendation is required.",
@@ -815,6 +874,7 @@
     {
       "Number": "1.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn off routine remediation' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1 - Workstation\n• Level 1 - Server",
       "Description": "This policy setting configures whether Microsoft Defender Antivirus automatically takes\naction on all detected threats. The action to be taken on a particular threat is determined\nby the combination of the policy-defined action, user-defined action, and the signature-\ndefined action.\nThe recommended state for this setting is: Disabled.",

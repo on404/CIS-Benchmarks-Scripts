@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Office Outlook 2013 Benchmark v1.1.0 (archived)",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Authentication with Exchange server.' is set to 'Enabled:Kerberos/NTLM Password Authentication' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls which authentication method Outlook uses to authenticate\nwith Microsoft Exchange Server. Note - Exchange Server supports the Kerberos\nauthentication protocol and NTLM for authentication. The Kerberos protocol is the more\nsecure authentication method and is supported on Windows 2000 Server and later\nversions. NTLM authentication is supported in pre-Windows 2000 environments. If you\nenable this policy setting, you can choose from three different options for controlling\nhow Outlook authenticates with Microsoft Exchange Server: - Kerberos/NTLM password\nauthentication. Outlook attempts to authenticate using the Kerberos authentication\nprotocol. If this attempt fails, Outlook attempts to authenticate using NTLM. This option\nis the default configuration. - Kerberos password authentication. Outlook attempts to\nauthenticate using the Kerberos protocol only. - NTLM password authentication.\nOutlook attempts to authenticate using NTLM only. If you disable or do not configure\nthis policy setting, Outlook will attempt to authenticate using the Kerberos authentication\nprotocol. If it cannot (because no Windows 2000 or later domain controllers are\navailable), it will authenticate using NTLM. The recommended state for this setting is:\nEnabled:Kerberos/NTLM Password Authentication.\nNOTE: When connecting to Office 365, this setting must be set to Disabled.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Automatically configure profile based on Active Directory Primary SMTP address' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether users who are joined to a domain in an Active\nDirectory environment can change the primary SMTP address used when setting up\naccounts in Outlook. If you enable this policy setting, users cannot change the SMTP\nsettings Outlook retrieves from Active Directory when setting up a new account. If you\ndisable or do not configure this policy setting, if a user is joined to a domain in an Active\nDirectory environment and does not have an e-mail account configured, Outlook\npopulates the e-mail address field of the New Account Wizard with the primary SMTP\naddress of the user who is currently logged on to Active Directory. The user can change\nthe address to configure a different account, or click Next to use the default settings\nfrom Active Directory. The recommended state for this setting is: Enabled.",
@@ -29,6 +32,7 @@
     {
       "Number": "1.1.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not allow users to change permissions on folders' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting prevents users from changing their mail folder permissions. If you\nenable this policy setting, Outlook users cannot change permissions on folders; the\nsettings on the Permissions tab are disabled. Enabling this policy setting does not affect\nexisting permissions, and users can still change permissions by sending a sharing\nmessage. If you disable or do not configure this policy setting, Outlook users can\nchange the permissions for folders under their control by using the Permissions tab of\nthe Properties dialog box for the folder. The recommended state for this setting is:\nEnabled.",
@@ -41,6 +45,7 @@
     {
       "Number": "1.1.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable RPC encryption' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook uses remote procedure call (RPC)\nencryption to communicate with Microsoft Exchange servers. If you enable this policy\nsetting, Outlook uses RPC encryption when communicating with an Exchange server.\nNote - RPC encryption only encrypts the data from the Outlook client computer to the\nExchange server. It does not encrypt the messages themselves as they traverse the\nInternet. If you disable or do not configure this policy setting, RPC encryption is still\nused by default. This setting allows you to override the corresponding per-profile setting.\nThe recommended state for this setting is: Enabled.",
@@ -53,6 +58,7 @@
     {
       "Number": "1.1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Automatically download attachments' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook downloads files attached to Internet\nCalendar appointments. If you enable this policy setting, Outlook automatically\ndownloads all Internet Calendar appointment attachments If you disable or do not\nconfigure this policy setting, Outlook does not download attachments when retrieving\nInternet Calendar appointments. The recommended state for this setting is: Disabled.",
@@ -65,6 +71,7 @@
     {
       "Number": "1.1.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not include Internet Calendar integration in Outlook' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to determine whether or not you want to include Internet\nCalendar integration in Outlook. The Internet Calendar feature in Outlook enables users\nto publish calendars online (using the webcal:// protocol) and subscribe to calendars\nthat others have published. When users subscribe to an Internet calendar, Outlook\nqueries the calendar at regular intervals and downloads any changes as they are\nposted. If you enable this policy setting, all Internet calendar functionality in Outlook is\ndisabled. If you disable or do not configure this policy setting, Outlook allows users to\nsubscribe to Internet calendars. The recommended state for this setting is: Enabled.",
@@ -77,6 +84,7 @@
     {
       "Number": "1.1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Download full text of articles as HTML attachments' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook automatically makes an offline copy of the\nRSS items as HTML attachments. If you enable this policy setting, Outlook\nautomatically makes an offline copy of RSS items as HTML attachments. If you disable\nor do not configure this policy setting, Outlook will not automatically make an offline\ncopy of RSS items as HTML attachments. The recommended state for this setting is:\nDisabled.",
@@ -89,6 +97,7 @@
     {
       "Number": "1.1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Synchronize Outlook RSS Feeds with Common Feed List' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook subscribes to the Common Feed List, which\nis made available to multiple RSS clients. The Common Feed List is a hierarchical set of\nRSS Feeds to which clients such as Outlook, the Feeds list in Internet Explorer 7, and\nthe Feed Headlines Sidebar gadget in Windows Vista can subscribe. If you enable this\npolicy setting, Outlook automatically subscribes to RSS Feeds added in Internet\nExplorer, and Outlook RSS Feeds are synchronized with the Common Feed List so they\nare available in Internet Explorer. Be aware that third-party applications besides Internet\nExplorer can add RSS Feeds to the Common Feed List, and if you enable this setting\nOutlook automatically subscribes to those RSS Feeds as well. If you disable or do not\nconfigure this policy setting, Outlook maintains its own list of RSS Feeds and does not\nautomatically subscribe to RSS Feeds that are added to the Common Feed List. The\nrecommended state for this setting is: Disabled.",
@@ -101,6 +110,7 @@
     {
       "Number": "1.1.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn Off RSS Feature' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether the RSS aggregation feature in Outlook is enabled.\nIf you enable this policy setting, the RSS aggregation feature in Outlook is disabled.\nIf you disable or do not configure this policy setting, users can subscribe to RSS Feeds\nfrom within Outlook and read RSS items like e-mail messages.",
@@ -113,6 +123,7 @@
     {
       "Number": "1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Check to disable users from adding entries to server list' is set to Enabled:Publish default, disallow others (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook users can add entries to the list of\nSharePoint servers when establishing a meeting workspace. If you enable this policy\nsetting, you can choose between two options to determine whether Outlook users can\nadd entries to the published server list:\n• Publish default, allow others. This option is the default configuration in Outlook.\n• Publish default, disallow others. This option prevents users from adding servers\nto the default published server list.\nIf you disable or do not configure this policy setting, when users create a meeting\nworkspace, they can choose a server from a default list provided by administrators or\nmanually enter the address of a server that is not listed. This is the equivalent of\nEnabled -- Publish default, allow others. The recommended state for this setting is:\nEnabled:Publish default, disallow others.",
@@ -125,6 +136,7 @@
     {
       "Number": "1.8.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PST Null Data On Delete' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to force Outlook to fully nullify deleted data in users'\nPersonal Folder files (.pst) at the time that the data is deleted.\nIf you enable this policy setting, data is immediately nullified in PST files when deleted.\nIf you disable or do not configure this policy setting, data remains in PST files until it is\npurged or overwritten by the user. The recommended state for this setting is: Enabled.",
@@ -137,6 +149,7 @@
     {
       "Number": "1.9.4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ' Outlook Rich Text Options' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls how Outlook sends Rich Text Format (RTF) messages to\nInternet recipients.\nIf you enable this policy setting, you may choose from the following for handling RTF\nmessages addressed to recipients on the Internet:\n* Convert to Plain Text format - Outlook converts the message to plain text format in the\ndefault character set. Any message formatting will be lost.\nIf you disable or do not configure this policy setting, Outlook automatically converts RTF\nformatted messages that are sent over the Internet to HTML format, so that the\nmessage formatting is maintained and attachments are received. The recommended\nstate for this setting is: Enabled.",
@@ -148,6 +161,7 @@
     {
       "Number": "1.9.4.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Plain Text Options' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to control how plain text messages are formatted when\nthey are sent from Outlook. If you enable this policy setting, text is automatically\nwrapped in Internet e-mail messages and attachments are encoded in UUENCODE\nformat. If you disable this policy setting, Outlook uses the standard MIME format to\nencode attachments in plain text Outlook messages. Users will not be able to change\nthis configuration. If you do not configure this policy setting, the behavior is the\nequivalent of setting the policy to Disabled, but users can modify plain text options in\nOutlook when required by clicking Tools, clicking Options, clicking the Mail Format tab,\nclicking Internet Format, and changing the values under \"Plain text options\". The\nrecommended state for this setting is: Disabled.",
@@ -160,6 +174,7 @@
     {
       "Number": "1.9.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not allow signatures for e-mail messages' to 'Disabled' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to prevent Outlook users from adding signatures to e-\nmails they create, reply to, or forward. If you enable this policy setting, Outlook users\ncannot manually add signatures to e-mails they create, reply to, or forward, nor will they\nbe able to configure automatic signatures. If you disable or do not configure this policy\nsetting, Outlook users can add signatures to e-mail messages either manually or\nautomatically. The recommended state for this setting is: Disabled.",
@@ -172,6 +187,7 @@
     {
       "Number": "1.9.6.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not allow folders in non-default stores to be set as folder home pages' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "By default, creating folder home pages for folders in non-default stores is blocked; you\ncannot define a folder home page for a folder that is in a non-default store. This setting\nallows you to unblock folder home pages for folders in non-default stores. Note that\nother settings might still prevent folder home pages from functioning. The recommended\nstate for this setting is: Enabled.",
@@ -184,6 +200,7 @@
     {
       "Number": "1.9.6.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not allow Outlook object model scripts to run for public folders' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook executes scripts that are associated with\ncustom forms or folder home pages for public folders. If you enable this policy setting,\nOutlook cannot execute any scripts associated with public folders, overriding any\nconfiguration changes on users' computers. If you disable or do not configure this policy\nsetting Outlook will automatically run any scripts associated with custom forms or folder\nhome pages for public folders. The recommended state for this setting is: Enabled.",
@@ -196,6 +213,7 @@
     {
       "Number": "1.9.6.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not allow Outlook object model scripts to run for shared folders' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook executes scripts associated with custom\nforms or folder home pages for shared folders. If you enable this policy setting, Outlook\ncannot execute any scripts associated with shared folders, overriding any configuration\nchanges on users' computers. If you disable this policy setting, Outlook will\nautomatically run any scripts associated with custom forms or folder home pages for\nshared folders. If you do not configure this policy setting, the behavior is the equivalent\nof setting the policy to Enabled. The recommended state for this setting is: Enabled.",
@@ -208,6 +226,7 @@
     {
       "Number": "1.9.6.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Use Unicode format when dragging e-mail message to file system' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether e-mail messages dragged from Outlook to the file\nsystem are saved in Unicode or ANSI format. If you enable this policy setting, when\nusers drag an e-mail message from Outlook to the file system, Outlook uses the\nUnicode character encoding standard to create the message file, which preserves\nspecial characters in the message. If you disable or do not configure this policy setting,\nwhen users drag an e-mail message from Outlook to the file system, the message file\ncreated is in ANSI format. The recommended state for this setting is: Disabled.",
@@ -220,6 +239,7 @@
     {
       "Number": "1.9.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Make Outlook the default program for E-mail, Contacts, and Calendar' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook is the default program for e-mail, contacts,\nand calendar services. If you enable this policy setting, the \"Make Outlook the default\nprogram for E-mail, Contacts, and Calendar\" check box on the General tab of the Office\nCenter is selected and users cannot change it. If you disable this policy setting, users\ncannot make Outlook the default program for these services. If you do not configure this\npolicy setting, Outlook is made the default program for e-mail, contacts, and calendar\nservices when it is installed, although users can designate other programs as the\ndefault programs for these services. The recommended state for this setting is: Enabled.",
@@ -232,6 +252,7 @@
     {
       "Number": "1.9.8.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Access to published calendars' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines what restrictions apply to users who publish their\ncalendars on Office.com or third-party World Wide Web Distributed Authoring and\nVersioning (WebDAV) servers. If you enable or disable this policy setting, calendars that\nare published on Office.com must have restricted access (users other than the calendar\nowner/publisher who wish to view the calendar can only do so if they receive invitations\nfrom the calendar owner), and users cannot publish their calendars to third-party DAV\nservers. If you do not configure this policy setting, users can share their calendars with\nothers by publishing them to the Office.com Calendar Sharing Services and to a server\nthat supports the World Wide Web Distributed Authoring and Versioning (WebDAV)\nprotocol. Office.com allows users to choose whether to restrict access to their calendars\nto people they invite, or allow unrestricted access to anyone who knows the URL to\nreach the calendar. DAV access restrictions can only be achieved through server and\nfolder permissions, and might require the assistance of a server administrator to set up\nand maintain. The recommended state for this setting is: Enabled.",
@@ -244,6 +265,7 @@
     {
       "Number": "1.9.8.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prevent publishing to a DAV server' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook users can publish their calendars to a DAV\nserver. If you enable this policy setting, Outlook users cannot publish their calendars to\na DAV server. If you disable or do not configure this policy setting, Outlook users can\nshare their calendars with others by publishing them to a server that supports the World\nWide Web Distributed Authoring and Versioning (WebDAV) protocol. The\nrecommended state for this setting is: Enabled.",
@@ -256,6 +278,7 @@
     {
       "Number": "1.9.8.1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prevent publishing to Office.com' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook users can publish their calendars to the\nOffice.com Calendar Sharing Service. If you enable this policy setting, Outlook users\ncannot publish their calendars to Office.com. If you disable do not configure this policy\nsetting, Outlook users can share their calendars with selected others by publishing them\nto the Microsoft Outlook Calendar Sharing Service. Users can control who can view\ntheir calendar and at what level of detail. The recommended state for this setting is:\nEnabled.",
@@ -268,6 +291,7 @@
     {
       "Number": "1.9.8.1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Restrict level of calendar details users can publish' is set to Enabled:Disables 'Full details' and 'Limited details' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls the level of calendar details that Outlook users can publish to\nthe Microsoft Outlook Calendar Sharing Service.\nIf you enable this policy setting, you can choose from three levels of detail:\n* All options are available - This level of detail is the default configuration.\n* Disables 'Full details'\n* Disables 'Full details' and 'Limited details'\nIf you disable or do not configure this policy setting, Outlook users can share their\ncalendars with selected others by publishing them to the Microsoft Outlook Calendar\nSharing Service. Users can choose from three levels of detail:\n* Availability only - Authorized visitors will see the user's time marked as Free, Busy,\nTentative, or Out of Office, but will not be able to see the subjects or details of calendar\nitems.\n* Limited details - Authorized visitors can see the user's availability and the subjects of\ncalendar items only. They will not be able to view the details of calendar items.\nOptionally, users can allow visitors to see the existence of private items.\n* Full details - Authorized visitors can see the full details of calendar items. Optionally,\nusers can allow visitors to see the existence of private items. The recommended state\nfor this setting is: Enabled:Disables 'Full details' and 'Limited details'.",
@@ -280,6 +304,7 @@
     {
       "Number": "1.9.8.1.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Restrict upload method' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook can automatically upload calendar updates\nto Office.com. If you enable this policy setting, Outlook enforces the \"Single Upload:\nUpdates will not be uploaded from the Published Calendar Settings dialog\" option, and\ncalendar updates are not uploaded. Users will not be able to change this setting. If you\ndisable this policy setting Outlook automatically publishes calendar updates to\nOffice.com at regular intervals and users will not be able to change this. If you do not\nconfigure this policy setting, when users publish their calendar to Office.com using the\nMicrosoft Outlook Calendar Sharing Service, Outlook updates the calendars online at\nregular intervals unless they click \"Advanced\" and select \"Single Upload: Updates will\nnot be uploaded from the Published Calendar Settings dialog\". The recommended state\nfor this setting is: Enabled.",
@@ -292,6 +317,7 @@
     {
       "Number": "1.9.8.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Read e-mail as plain text' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines whether Outlook renders all e-mail messages in plain text\nformat for reading. Outlook can display e-mail messages and other items in three\nformats: plain text, Rich Text Format (RTF), and HTML. If you enable this policy setting,\nthe \"Read all standard mail in plain text\" check box option is selected in the \"E-mail\nSecurity\" section of the Trust Center and users cannot change it. This option only\nchanges the way e-mail messages are displayed; the original message is not converted\nto plain text format. If you disable or do not configure this policy setting, Outlook\ndisplays e-mail messages in whatever format they were received in. The recommended\nstate for this setting is: Enabled.",
@@ -304,6 +330,7 @@
     {
       "Number": "1.9.8.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Read signed e-mail as plain text' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines whether Outlook renders all digitally signed e-mail in plain\ntext format for reading. Outlook can display e-mail messages and other items in three\nformats: plain text, Rich Text Format (RTF), and HTML. If you enable this policy setting,\nthe \"Read all standard mail in plain text\" check box option is selected in the \"E-mail\nSecurity\" section of the Trust Center and users cannot change it. This option only\nchanges the way e-mail messages are displayed; the original message is not converted\nto plain text format. If you disable or do not configure this policy setting, Outlook\ndisplays digitally signed e-mail messages in the format they were received in. The\nrecommended state for this setting is: Enabled.",
@@ -316,6 +343,7 @@
     {
       "Number": "1.9.8.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Add e-mail recipients to users' Safe Senders Lists' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether recipients' e-mail addresses are automatically\nadded to the user's Safe Senders List in Microsoft Outlook. Sometimes users will send\ne-mail messages to request that they be taken off a mailing list. If the e-mail recipient is\nthen automatically added to the Safe Senders List, future e-mail messages from that\naddress will no longer be sent to the users Junk E-mail folder, even if it would otherwise\nbe considered junk. If you enable this policy setting, all recipients of outgoing messages\nare automatically added to users' Safe Senders Lists. If users respond to junk e-mail\nsenders while this policy setting is Enabled, all future junk e-mail from the same address\nwill be considered safe. If you disable this policy setting, recipients of outgoing\nmessages are not automatically added to the Safe Senders List. Users must explicitly\nadd addresses to the list. If you do not configure this policy setting, recipients of\noutgoing messages are not added automatically to individual users' Safe Senders Lists.\nHowever, users can change this configuration in the Outlook user interface. The\nrecommended state for this setting is: Disabled.",
@@ -328,6 +356,7 @@
     {
       "Number": "1.9.8.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Hide Junk Mail UI' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether the Junk E-mail Filter is enabled in Outlook. The\nJunk E-mail Filter in Outlook is designed to intercept the most obvious junk e-mail, or\nspam, and send it to users' Junk E-mail folders. The filter evaluates each incoming\nmessage based on several factors, including the time when the message was sent and\nthe content of the message. The filter does not single out any particular sender or\nmessage type, but instead analyzes each message based on its content and structure\nto discover whether or not it is probably spam. If you enable this policy setting, junk e-\nmail filtering in Outlook is turned off entirely, in addition to hiding the filtering controls\nfrom users. In addition, you can use the \"Junk E-mail Protection level\" policy setting to\npreset a filtering level and prevent users from changing it. Note - This policy setting\ndoes not affect the configuration of the Microsoft Exchange Server Intelligent Message\nFilter (IMF), which provides server-level junk e-mail filtering. If you disable or do not\nconfigure this policy setting, the Junk E-mail Filter in Outlook is enabled. The\nrecommended state for this setting is: Disabled.",
@@ -340,6 +369,7 @@
     {
       "Number": "1.9.8.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Junk E-mail protection level: Select level:' is set to Enabled:High (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls your Junk E-mail protection level. The Junk E-mail Filter in\nOutlook helps to prevent junk e-mail messages, also known as spam, from cluttering\nuser's Inbox. The filter evaluates each incoming message based on several factors,\nincluding the time when the message was sent and the content of the message. The\nfilter does not single out any particular sender or message type, but instead analyzes\neach message based on its content and structure to discover whether or not it is\nprobably spam. If you enable this policy setting, you can select one of the four listed\noptions available. After you select an option, users will not be able to change it. If you\ndisable this policy setting, Outlook reverts to the user-defined protection level. If you do\nnot configure this policy setting, users can change their junk e-mail filtering options. The\nrecommended state for this setting is: Enabled:High.",
@@ -352,6 +382,7 @@
     {
       "Number": "1.9.8.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Trust e-mail from contacts' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook analyzes e-mail from users' Contacts when\nfiltering junk e-mail. If you enable this policy setting, the \"Also trust E-mail from my\nContacts\" check box is selected in the Safe Senders tab of the Junk E-mail Options\ndialog and users cannot change it. E-mail addresses in users' Contacts list are treated\nas safe senders for purposes of filtering junk e-mail. If you disable this policy setting, e-\nmail addresses in users' Contacts list are not treated as safe senders for purposes of\nfiltering junk email, and users cannot change this configuration. If you do not configure\nthis policy setting, e-mail messages that are received from people who are listed in\nContacts are considered safe by the Junk E-mail Filter, but users can change this\nconfiguration. The recommended state for this setting is: Enabled.",
@@ -364,6 +395,7 @@
     {
       "Number": "1.9.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Internet and Network Paths into Hyperlinks' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting specifies whether Outlook automatically turns text that represents\nInternet and network paths into hyperlinks. This option can also be configured by\nselecting the \"Internet and network paths with hyperlinks\" check box that is available on\nthe Outlook | File | Options | Mail | Editor Options.... | Proofing | AutoCorrect Options… |\nAutoFormat tab on the user interface (UI).\nIf you enable or do not configure this policy setting, text in Outlook that represents\ninternet and network paths are automatically turned into hyperlinks. This is the default\nbehavior of Outlook.\nIf you disable this policy setting, text in Outlook that represents internet and network\npaths are not automatically turned into hyperlinks. The recommended state for this\nsetting is: Disabled.",
@@ -376,6 +408,7 @@
     {
       "Number": "1.10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do Not Download Photos from Active Directory' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether contact photos are downloaded from the Active\nDirectory.\nIf you enable this policy setting, contact photos are not downloaded.\nIf you disable or you do not configure this policy setting, contact photos are\ndownloaded. The recommended state for this setting is: Enabled",
@@ -387,6 +420,7 @@
     {
       "Number": "1.10.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn Off Outlook Social Connector\" is set to Enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to turn off the Outlook Social Connector.\nIf you enable this policy setting, the Outlook Social Connector is turned off.\nIf you disable or you do not configure this policy setting, the Outlook Social Connector is\nturned on. The recommended state for this setting is: Enabled",
@@ -399,6 +433,7 @@
     {
       "Number": "1.13.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Automatically download content for e-mail from people in Safe Senders and Safe Recipients Lists' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook automatically downloads external content in\ne-mail from senders in the Safe Senders List or Safe Recipients List. If you enable this\npolicy setting, Outlook automatically downloads content for e-mail from people in Safe\nSenders and Safe Recipients lists. If you disable this policy setting, Outlook will not\nautomatically download content from external servers for messages sent by people\nlisted in users' Safe Senders Lists or Safe Recipients Lists. Recipients can choose to\ndownload external content on a message-by-message basis. If you do not configure this\npolicy setting, downloads are permitted when users receive e-mail from people listed in\nthe user's Safe Senders List or Safe Recipients List. The recommended state for this\nsetting is: Disabled.",
@@ -411,6 +446,7 @@
     {
       "Number": "1.13.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Block Trusted Zones' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether pictures from sites in the Trusted Sites security\nzone are automatically downloaded in Outlook e-mail messages and other items. If you\nenable this policy setting, Outlook does not automatically download content from Web\nsites in the Trusted sites zone in Internet Explorer. Recipients can choose to download\nexternal content on a message-by-message basis. If you disable or do not configure this\npolicy setting, Outlook automatically downloads content from Web sites in the Trusted\nsites zone in Internet Explorer. The recommended state for this setting is: Enabled.",
@@ -423,6 +459,7 @@
     {
       "Number": "1.13.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Display pictures and external content in HTML e-mail' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook downloads untrusted pictures and external\ncontent located in HTML e-mail messages without users explicitly choosing to download\nthem. If you enable this policy setting, Outlook will not automatically download content\nfrom external servers unless the sender is included in the Safe Senders list. Recipients\ncan choose to download external content from untrusted senders on a message-by-\nmessage basis. If you disable this policy setting, Outlook does not display pictures and\nexternal content in HTML e-mail. If you do not configure this policy setting, Outlook does\nnot download external content in HTML e-mail and RSS items unless the content is\nconsidered safe. Content that Outlook can be configured to consider safe includes:\n• Content in e-mail messages from senders and to recipients defined in the Safe\nSenders and Safe Recipients lists.\n• Content from Web sites in Internet Explorer's Trusted Sites security zone.\n• Content in RSS items.\n• Content from SharePoint Discussion Boards. Users can control what content is\nconsidered safe by changing the options in the \"Automatic Download\" section of\nthe Trust Center.\nIf Outlook's default blocking configuration is overridden, in the Trust Center or by some\nother method, Outlook will display external content in all HTML e-mail messages,\nincluding any that include Web beacons. The recommended state for this setting is:\nEnabled.",
@@ -435,6 +472,7 @@
     {
       "Number": "1.13.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not permit download of content from safe zones' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook automatically downloads content from safe\nzones when displaying messages. If you enable this policy setting, Outlook will not\nautomatically download content from safe zones. Recipients can choose to download\nexternal content from untrusted senders on a message-by-message basis. If you\ndisable this policy setting, content from safe zones will be downloaded automatically. If\nyou do not configure this policy setting, Outlook automatically downloads content from\nsites that are considered \"safe,\" as defined in the Security tab of the Internet Options\ndialog box in Internet Explorer. Important - Note that this policy setting is \"backward.\"\nDespite the name, disabling the policy setting prevents the download of content from\nsafe zones and enabling the policy setting allows it. The recommended state for this\nsetting is: Disabled.",
@@ -447,6 +485,7 @@
     {
       "Number": "1.13.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Attachment Secure Temporary Folder' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to specify a folder path for the Secure Temporary Files\nfolder rather than using the one that is randomly generated by Outlook. If you enable\nthis policy setting, you can specify a folder path for the Security Temporary Files folder\nrather than using the one that is randomly generated by Outlook. If you disable or do not\nconfigure this policy setting, Outlook will assign the Secure Temporary Files folder a\ndifferent random name for each user. Important - If you must use a specific folder for\nOutlook attachments, it is recommended that you use a local directory (for best\nperformance), that you place the folder under the Temporary Internet Files folder (to\nbenefit from the enhanced security on that folder), and that the folder name is unique\nand difficult to guess. The recommended state for this setting is: Disabled.",
@@ -459,6 +498,7 @@
     {
       "Number": "1.13.2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Missing CRLs' is set to Enabled:Error (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook considers a missing certificate revocation\nlist (CRL) a warning or an error. Digital certificates contain an attribute that shows where\nthe corresponding CRL is located. CRLs contain lists of digital certificates that have\nbeen revoked by their controlling certification authorities (CAs), typically because the\ncertificates were issued improperly or their associated private keys were compromised.\nIf a CRL is missing or unavailable, Outlook cannot determine whether a certificate has\nbeen revoked. Therefore, an improperly issued certificate or one that has been\ncompromised might be used to gain access to data. If you enable this policy setting, you\ncan choose between two options that determine how Outlook functions when a CRL is\nmissing:\n• Warning. This option is the default configuration in Outlook and ensures that\nOutlook displays a warning message when a CRL is missing.\n• Error. This option ensures that Outlook displays an error message when a CRL is\nmissing.\nIf you disable or do not configure this policy setting, Outlook displays a warning\nmessage when a CRL is not available. The recommended state for this setting is:\nEnabled:Error.",
@@ -471,6 +511,7 @@
     {
       "Number": "1.13.2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Missing Root Certificates' is set to Enabled:Warning (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls how Outlook functions when a root certificate is missing. If\nyou enable this policy setting, you can choose from three options that determine how\nOutlook functions when a CRL is missing. - Neither Error nor Warning. This option\ndisplays neither an error nor a warning, and enforces the default configuration in\nOutlook. - Warning. This option ensures that Outlook displays a warning message when\na CRL is missing. - Error. This option ensures that Outlook displays an error message\nwhen a CRL is missing. If you disable or do not configure this policy setting, users are\nnot prompted with a warning or an error when a root certificate cannot be located. The\nrecommended state for this setting is: Enabled:Warning.",
@@ -483,6 +524,7 @@
     {
       "Number": "1.13.2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Promote Level 2 errors as errors, not warnings' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to treat Level 2 errors as warnings instead of errors. Level\n2 errors occur when the message signature appears to be valid, but there are other\nissues with the signature. If you enable this policy setting, Level 2 errors will be treated\nas warnings. If you disable or do not configure this policy setting, Level 2 errors will be\ntreated as errors When you specify a value for PromoteErrorsAsWarnings, note that\npotential Level 2 error conditions include the following:\n• Unknown Signature Algorithm\n• No Signing Certification Found\n• Bad Attribute Sets\n• No Issuer Certificate found\n• No CRL Found\n• Out-of-date CRL\n• Root Trust Problem\n• Out-of-date CTL\nThe recommended state for this setting is: Disabled.",
@@ -495,6 +537,7 @@
     {
       "Number": "1.13.2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Retrieving CRLs (Certificate Revocation Lists)' is set to Enabled:When online always retrieve the CRL (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls how Outlook retrieves Certificate Revocation Lists to verify\nthe validity of certificates. Certificate revocation lists (CRLs) are lists of digital\ncertificates that have been revoked by their controlling certificate authorities (CAs),\ntypically because the certificates were issued improperly or their associated private keys\nwere compromised. If you enable this policy setting, you can choose from three options\nto govern how Outlook uses CRLs:\n• Use system Default. Outlook relies on the CRL download schedule that is\nconfigured for the operating system.\n• When online always retrieve the CRL. This option is the default configuration in\nOutlook.\n• Never retrieve the CRL. Outlook will not attempt to download the CRL for a\ncertificate, even if it is online. This option can reduce security.\nIf you disable or do not configure this policy setting, when Outlook handles a certificate\nthat includes a URL from which a CRL can be downloaded, Outlook will retrieve the\nCRL from the provided URL if Outlook is online. The recommended state for this setting\nis: Enabled:When online always retrieve the CRL.",
@@ -507,6 +550,7 @@
     {
       "Number": "1.13.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not display 'Publish to GAL' button' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook users can publish e-mail certificates to the\nGlobal Address List (GAL). If you enable this policy setting, the \"Publish to GAL\" button\ndoes not display in the \"E-mail Security\" section of the Trust Center. If you disable or do\nnot configure this policy setting, Outlook users can publish their e-mail certificates to the\nGAL through the \"E-mail Security\" section of the Trust Center. The recommended state\nfor this setting is: Enabled.",
@@ -519,6 +563,7 @@
     {
       "Number": "1.13.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not provide Continue option on Encryption warning dialog boxes' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This setting controls whether Outlook users are allowed to send e-mail messages after\nthey see an encryption warning. If you enable this policy setting, encryption warning\ndialog boxes do not contain a Continue button, which means that users must cancel the\nsending operation entirely. If you disable or do not configure this policy setting, if\nOutlook users see an encryption-related dialog box when attempting to send a\nmessage, they can choose to dismiss the warning and send the message anyway. The\nrecommended state for this setting is: Enabled.",
@@ -531,6 +576,7 @@
     {
       "Number": "1.13.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Message Formats' is set to Enabled:S/MIME and Fortezza (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls which message encryption formats Outlook can use. Outlook\nsupports three formats for encrypting and signing messages: S/MIME, Exchange, and\nFortezza. If you enable this policy setting, you can specify whether Outlook can use\nS/MIME (the default), Exchange, or Fortezza encryption, or any combination of any of\nthese options. Users will not be able to change this configuration. If you disable or do\nnot configure this policy setting, Outlook only uses S/MIME to encrypt and sign\nmessages. If you disable this policy setting, users will not be able to change this\nconfiguration. The recommended state for this setting is: Enabled:S/MIME and Fortezza.",
@@ -543,6 +589,7 @@
     {
       "Number": "1.13.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum Encryption Settings:' is set to Enabled:168 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to set the minimum key length for an encrypted e-mail\nmessage. If you enable this policy setting, you may set the minimum key length for an\nencrypted e-mail message. Outlook will display a warning dialog if the user tries to send\na message using an encryption key that is below the minimum encryption key value set.\nThe user can still choose to ignore the warning and send using the encryption key\noriginally chosen. If you disable or do not configure this policy setting, a dialog warning\nwill be shown to the user if the user attempts to send a message using encryption. The\nuser can still choose to ignore the warning and send using the encryption key originally\nchosen. The recommended state for this setting is: Enabled:168.",
@@ -555,6 +602,7 @@
     {
       "Number": "1.13.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'S/MIME interoperability with external clients' is set to Enabled:Handle internally (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook decodes encrypted messages itself or\npasses them to an external program for processing. If you enable this policy setting, you\ncan choose from three options for configuring external S/MIME clients: - Handle\ninternally. Outlook decrypts all S/MIME messages itself. - Handle externally. Outlook\nhands all S/MIME messages off to the configured external program. - Handle if possible.\nOutlook attempts to decrypt all S/MIME messages itself. If it cannot decrypt a message,\nOutlook hands the message off to the configured external program. This option is the\ndefault configuration. If you disable or do not configure this policy setting, the behavior\nis the equivalent of selecting Enabled Handle if possible. The recommended state for\nthis setting is: Enabled:Handle internally.",
@@ -567,6 +615,7 @@
     {
       "Number": "1.13.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'S/MIME receipt requests behavior' is set to Enabled:Never send S/MIME receipts (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls how Outlook handles S/MIME receipt requests. If you enable\nthis policy setting, you can choose from four options for handling S/MIME receipt\nrequests in Outlook: - Open message if receipt can't be sent - Don't open message if\nreceipt can't be sent - Always prompt before sending receipt - Never send S/MIME\nreceipts If you disable or do not configure this policy setting, when users open\nmessages with attached receipt requests, Outlook prompts them to decide whether to\nsend a receipt to the sender with information about the identity of the user who opened\nthe message and the time it was opened. If Outlook cannot send the receipt, the user is\nstill allowed to open the message. The recommended state for this setting is:\nEnabled:Never send S/MIME receipts.",
@@ -579,6 +628,7 @@
     {
       "Number": "1.13.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Send all signed messages as clear signed messages' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook sends signed messages as clear text\nsigned messages. If you enable this policy setting, the \"Send clear text signed message\nwhen sending signed messages\" option is selected in the E-mail Security section of the\nTrust Center. If you disable or do not configure this policy setting, when users sign e-\nmail messages with their digital signature and send them, Outlook uses the signature's\nprivate key to encrypt the digital signature but sends the messages as clear text, unless\nthey are encrypted separately. The recommended state for this setting is: Enabled.",
@@ -591,6 +641,7 @@
     {
       "Number": "1.13.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Signature Warning' is set to Enabled:Always warn about invalid signatures (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls how Outlook warns users about messages with invalid digital\nsignatures. If you enable this policy setting, you can choose from three options for\ncontrolling how Outlook users are warned about invalid signatures: - Let user decide if\nthey want to be warned. This option enforces the default configuration. - Always warn\nabout invalid signatures. - Never warn about invalid signatures. If you disable or do not\nconfigure this policy setting, if users open e-mail messages that include invalid digital\nsignatures, Outlook displays a warning dialog. Users can decide whether they want to\nbe warned about invalid signatures in the future. The recommended state for this setting\nis: Enabled:Always warn about invalid signatures.",
@@ -603,6 +654,7 @@
     {
       "Number": "1.13.3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow users to demote attachments to Level 2' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook users can demote attachments to Level 2\nby using a registry key, which will allow them to save files to disk and open them from\nthat location. Outlook uses two levels of security to restrict access to files attached to e-\nmail messages or other items. Files with specific extensions can be categorized as\nLevel 1 (users cannot view the file) or Level 2 (users can open the file after saving it to\ndisk). Users can freely open files of types that are not categorized as Level 1 or Level 2.\nIf you enable this policy setting, users can create a list of Level 1 file types to demote to\nLevel 2 by adding the file types to the following registry key:\nHKEY_CURRENT_USER\\Software\\Microsoft\\Office\\15.0\\Outlook\\Security\\Level1Remo\nve. If you disable or do not configure this policy setting, users cannot demote level 1\nattachments to level 2, and the\nHKEY_CURRENT_USER\\Software\\Microsoft\\Office\\15.0\\Outlook\\Security\\Level1Remo\nve registry key has no effect. The recommended state for this setting is: Disabled.",
@@ -615,6 +667,7 @@
     {
       "Number": "1.13.3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Display Level 1 attachments' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook blocks potentially dangerous attachments\ndesignated Level 1. To protect users from viruses and other harmful files, Outlook uses\ntwo levels of security, designated Level 1 and Level 2, to restrict access to files attached\nto e-mail messages or other items. Potentially harmful files can be classified into these\ntwo levels by file type extension, with all other file types considered safe.\nThe recommended state for this setting is: Disabled.",
@@ -627,6 +680,7 @@
     {
       "Number": "1.13.3.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not prompt about Level 1 attachments when closing an item' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook displays a warning before closing an item\nthat contains an unsafe attachment that will be blocked when the item is re-opened. To\nprotect users from viruses and other harmful files, Outlook uses two levels of security,\ndesignated Level 1 and Level 2, to restrict users' access to files attached to e-mail\nmessages or other items. Outlook completely blocks access to Level 1 files by default,\nand requires users to save Level 2 files to disk before opening them. Potentially harmful\nfiles can be classified into these two levels by file type extension, with all other file types\nconsidered safe. If you enable this policy setting, Outlook will not display a warning\nwhen users close items with Level 1 attachments, which could cause data loss. If you\ndisable or do not configure this policy setting, when a user closes an item to which a\nlevel 1 file has been attached, Outlook warns the user that the message contains a\npotentially unsafe attachment and that the user might not be able to access the\nattachment when opening the item later. (Such a sequence of events might occur when\na user closes a draft message that they intend to resume editing at some future time.)\nThe recommended state for this setting is: Disabled.",
@@ -639,6 +693,7 @@
     {
       "Number": "1.13.3.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not prompt about Level 1 attachments when sending an item' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook displays a warning before sending an item\nthat contains an unsafe attachment that will be blocked when the item is opened by a\nrecipient. To protect users from viruses and other harmful files, Outlook uses two levels\nof security, designated Level 1 and Level 2, to restrict access to files attached to e-mail\nmessages or other items. Outlook completely blocks access to Level 1 files by default,\nand requires users to save Level 2 files to disk before opening them. Potentially harmful\nfiles can be classified into these two levels by file type extension, with all other file types\nconsidered safe. If you enable this policy setting, Outlook will not display a warning\nwhen a user sends an item with a Level 1 attachment, which can cause users' data to\nbe at risk. If you disable or do not configure this policy setting, when users attempt to\nsend an item to which a level 1 file has been attached, Outlook warns them that the\nmessage contains a potentially unsafe attachment and that the recipient might not be\nable to access it. The recommended state for this setting is: Disabled.",
@@ -651,6 +706,7 @@
     {
       "Number": "1.13.3.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remove file extensions blocked as Level 1' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls which types of attachments (determined by file extension)\nOutlook prevents from being delivered.\nOutlook uses two levels of security to restrict users' access to files attached to e-mail\nmessages or other items. Files with specific extensions can be categorized as Level 1\n(users cannot view the file) or Level 2 (users can open the file after saving it to disk).\nUsers can freely open files of types that are not categorized as Level 1 or Level 2.\nIf you enable this policy setting, you can specify the removal of file type extensions as\nthat Outlook classifies as Level 1--that is, to be blocked from delivery--by entering them\nin the text field provided separated by semicolons.\nIf you disable or do not configure this policy setting, Outlook classifies a number of\npotentially harmful file types (such as those with .exe, .reg, and .vbs extensions) as\nLevel 1 and blocks files with those extensions from being delivered.\nThe recommended state for this setting is: Disabled.",
@@ -663,6 +719,7 @@
     {
       "Number": "1.13.3.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remove file extensions blocked as Level 2' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls which types of attachments (determined by file extension)\nmust be saved to disk before users can open them. Files with specific extensions can\nbe categorized as Level 1 (users cannot view the file) or Level 2 (users can open the file\nafter saving it to disk). Users can freely open files of types that are not categorized as\nLevel 1 or Level 2.\nIf you enable this policy setting, you can specify a list of attachment file types to classify\nas Level 2, which forces users to actively decide to download the attachment to view it.\nIf you disable or do not configure this policy setting, Outlook does not classify any file\ntype extensions as Level 2.\nImportant: This policy setting only applies if the \"Outlook Security Mode\" policy setting\nunder \"Microsoft Outlook \\Security\\Security Form Settings\" is configured to \"Use\nOutlook Security Group Policy.\" The recommended state for this setting is: Disabled.",
@@ -675,6 +732,7 @@
     {
       "Number": "1.13.3.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow scripts in one-off Outlook forms' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether scripts can run in Outlook forms in which the script\nand layout are contained within the message. If you enable this policy setting, scripts\ncan run in one-off Outlook forms. If you disable or do not configure this policy setting,\nOutlook does not run scripts in forms in which the script and the layout are contained\nwithin the message. Important: This policy setting only applies if the \"Outlook Security\nMode\" policy setting under \"Microsoft Outlook \\Security\\Security Form Settings\" is\nconfigured to \"Use Outlook Security Group Policy.\" The recommended state for this\nsetting is: Disabled.",
@@ -687,6 +745,7 @@
     {
       "Number": "1.13.3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Outlook Object Model Custom Actions Execution Prompt' is set to Enabled:Automatically Deny (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook prompts users before executing a custom\naction. Custom actions add functionality to Outlook that can be triggered as part of a\nrule. Among other possible features, custom actions can be created that reply to\nmessages in ways that circumvent the Outlook model's programmatic send protections.\nIf you enable this policy setting, you can choose from four options to control how\nOutlook functions when a custom action is executed that uses the Outlook object model:\n• Prompt User\n• Automatically Approve\n• Automatically Deny\n• Prompt user based on computer security. This option enforces the default\nconfiguration in Outlook.\nIf you disable or do not configure this policy setting, when Outlook or another program\ninitiates a custom action using the Outlook object model, users are prompted to allow or\nreject the action. If this configuration is changed, malicious code can use the Outlook\nobject model to compromise sensitive information or otherwise cause data and\ncomputing resources to be at risk. This is the equivalent of choosing Enabled -- Prompt\nuser based on computer security. The recommended state for this setting is:\nEnabled:Automatically Deny.",
@@ -699,6 +758,7 @@
     {
       "Number": "1.13.3.3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Trusted Add-ins' to 'Disabled' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting can be used to specify a list of trusted add-ins that can be run without\nbeing restricted by the security measures in Outlook.\nIf you enable this policy setting, a list of trusted add-ins and hashes is made available\nthat you can modify by adding and removing entries. The list is empty by default. To\ncreate a new entry, enter a DLL file name in the ''Value Name'' column and the hash\nresult in the ''Value'' column.\nIf you disable or do not configure this policy setting, the list of trusted add-ins is empty\nand unused, so the recommended EC and SSLF settings do not create any usability\nissues. However, users who rely on add-ins that access the Outlook object model might\nbe repeatedly prompted unless administrators enable this setting and add the add-ins to\nthe list.\nNote - You can also configure Exchange Security Form settings by enabling the\n''Outlook Security Mode'' setting in User Configuration\\Administrative\nTemplates\\Microsoft Outlook \\Security\\Security Form Settings\\Microsoft Outlook\nSecurity and selecting ''Use Outlook Security Group Policy'' from the drop-down list. The\nrecommended state for this setting is: Disabled.",
@@ -711,6 +771,7 @@
     {
       "Number": "1.13.3.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt when accessing an address book: Guard behavior:' is set to Enabled:Automatically Deny (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls what happens when an untrusted program attempts to gain\naccess to an Address Book using the Outlook object model.\nIf you enable this policy setting, you can choose from four different options when an\nuntrusted program attempts to programmatically access an Address Book using the\nOutlook object model:\n- Prompt user - Users are prompted to approve every access attempt.\n- Automatically approve - Outlook will automatically grant programmatic access\nrequests from any program. This option can create a significant vulnerability, and is not\nrecommended.\n- Automatically deny - Outlook will automatically deny programmatic access requests\nfrom any program.\n- Prompt user based on computer security - Outlook will rely on the setting in the\n''Programmatic Access'' section of the Trust Center. This is the default behavior.\nIf you disable or do not configure this policy setting, when an untrusted application\nattempts to access the address book programmatically, Outlook relies on the setting\nconfigured in the ''Programmatic Access'' section of the Trust Center. The\nrecommended state for this setting is: Enabled:Automatically Deny.",
@@ -723,6 +784,7 @@
     {
       "Number": "1.13.3.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt When accessing the Formula property of a UserProperty object: Guard behavior:' is set to Enabled:Automatically Deny (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls what happens when a user designs a custom form in\nOutlook and attempts to bind an Address Information field to a combination or formula\ncustom field.\nIf you enable this policy setting, you can choose from four different options when an\nuntrusted program attempts to access address information using the UserProperties.\nFind method of the Outlook object model:\n- Prompt user. The user will be prompted to approve every access attempt.\n- Automatically approve. Outlook will automatically grant programmatic access requests\nfrom any program. This option can create a significant vulnerability, and is not\nrecommended.\n- Automatically deny. Outlook will automatically deny programmatic access requests\nfrom any program.\n- Prompt user based on computer security. Outlook will only prompt users when\nantivirus software is out of date or not running.\nIf you disable or do not configure this policy setting, when a user tries to bind an\naddress information field to a combination or formula custom field in a custom form,\nOutlook relies on the setting configured in the ''Programmatic Access'' section of the\nTrust Center.The recommended state for this setting is: Enabled:Automatically Deny.",
@@ -735,6 +797,7 @@
     {
       "Number": "1.13.3.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt when executing Save As: Guard behavior:' is set to Enabled:Automatically Deny (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls what happens when an untrusted program attempts to use\nthe Save As command to programmatically save an item.\nIf you enable this policy setting, you can choose from four different options when an\nuntrusted program attempts to use the Save As command to programmatically save an\nitem:\n- Prompt user. The user will be prompted to approve every access attempt.\n- Automatically approve. Outlook will automatically grant programmatic access requests\nfrom any program. This option can create a significant vulnerability, and is not\nrecommended.\n- Automatically deny. Outlook will automatically deny programmatic access requests\nfrom any program.\n- Prompt user based on computer security. Outlook will only prompt users when\nantivirus software is out of date or not running. This is the default configuration.\nIf you disable or do not configure this policy setting, when an untrusted application\nattempts to use the Save As command, Outlook relies on the setting configured in the\n''Programmatic Access'' section of the Trust Center. The recommended state for this\nsetting is: Enabled:Automatically Deny.",
@@ -747,6 +810,7 @@
     {
       "Number": "1.13.3.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt when reading address information: Guard behavior:' is set to Enabled:Automatically Deny (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls what happens when an untrusted program attempts to gain\naccess to a recipient field, such as the ''To:'' field, using the Outlook object model.\nIf you enable this policy setting, you can choose from four different options when an\nuntrusted program attempts to access a recipient field using the Outlook object model:\n- Prompt user. The user will be prompted to approve every access attempt.\n- Automatically approve. Outlook will automatically grant programmatic access requests\nfrom any program. This option can create a significant vulnerability, and is not\nrecommended.\n- Automatically deny. Outlook will automatically deny programmatic access requests\nfrom any program.\n- Prompt user based on computer security. Outlook will only prompt users when\nantivirus software is out of date or not running. This is the default configuration.\nIf you disable or do not configure this policy setting, when an untrusted application\nattempts to access recipient fields, Outlook relies on the setting configured in the\n''Programmatic Access'' section of the Trust Center. The recommended state for this\nsetting is: Enabled:Automatically Deny.",
@@ -759,6 +823,7 @@
     {
       "Number": "1.13.3.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt when responding to meeting and task requests: Guard behavior:' is set to Enabled:Automatically Deny (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls what happens when an untrusted program attempts to\nprogrammatically send e-mail in Outlook using the Response method of a task or\nmeeting request.\nIf you enable this policy setting, you can choose from four different options when an\nuntrusted program attempts to programmatically send e-mail using the Response\nmethod of a task or meeting request:\n- Prompt user. The user will be prompted to approve every access attempt.\n- Automatically approve. Outlook will automatically grant programmatic access requests\nfrom any program. This option can create a significant vulnerability, and is not\nrecommended.\n- Automatically deny. Outlook will automatically deny programmatic access requests\nfrom any program.\n- Prompt user based on computer security. Outlook only prompts users when antivirus\nsoftware is out of date or not running. This is the default configuration.\nIf you disable or do not configure this policy setting, when an untrusted application\nattempts to respond to tasks or meeting requests programmatically, Outlook relies on\nthe setting configured in the ''Programmatic Access'' section of the Trust Center. The\nrecommended state for this setting is: Enabled:Automatically Deny.",
@@ -771,6 +836,7 @@
     {
       "Number": "1.13.3.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Outlook object model prompt when sending mail: Guard behavior:' is set to Enabled:Automatically Deny (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls what happens when an untrusted program attempts to send\ne-mail programmatically using the Outlook object model.\nIf you enable this policy setting, you can choose from four different options when an\nuntrusted program attempts to send e-mail programmatically using the Outlook object\nmodel:\n- Prompt user - The user will be prompted to approve every access attempt.\n- Automatically approve - Outlook will automatically grant programmatic access\nrequests from any program. This option can create a significant vulnerability, and is not\nrecommended.\n- Automatically deny - Outlook will automatically deny programmatic access requests\nfrom any program.\n- Prompt user based on computer security. Outlook will only prompt users when\nantivirus software is out of date or not running.\nImportant: This policy setting only applies if the ''Outlook Security Mode'' policy setting\nunder ''Microsoft Outlook \\Security\\Security Form Settings'' is configured to ''Use\nOutlook Security Group Policy.''\nIf you disable or do not configure this policy setting, when an untrusted application\nattempts to send mail programmatically, Outlook relies on the setting configured in the\n''Programmatic Access'' section of the Trust Center. The recommended state for this\nsetting is: Enabled:Automatically Deny.",
@@ -783,6 +849,7 @@
     {
       "Number": "1.13.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Outlook Security Mode' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls which set of security settings are enforced in Outlook.\nIf you enable this policy setting, you can choose from four options for enforcing Outlook\nsecurity settings:\n* Outlook Default Security - This option is the default configuration in Outlook. Users\ncan configure security themselves, and Outlook ignores any security-related settings\nconfigured in Group Policy.\n* Use Security Form from 'Outlook Security Settings' Public Folder - Outlook uses the\nsettings from the security form published in the designated public folder.\n* Use Security Form from 'Outlook 10 Security Settings' Public Folder - Outlook uses\nthe settings from the security form published in the designated public folder.\n* Use Outlook Security Group Policy - Outlook uses security settings from Group Policy.\nImportant - You must enable this policy setting if you want to apply the other Outlook\nsecurity policy settings mentioned in this guide.\nIf you disable or do not configure this policy setting, Outlook users can configure\nsecurity for themselves, and Outlook ignores any security-related settings that are\nconfigured in Group Policy.\nNote - In previous versions of Outlook, when security settings were published in a form\nin Exchange Server public folders, users who needed these settings required the\nHKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Security\\CheckAdminSettings\nregistry key to be set on their computers for the settings to apply. In Outlook, the\nCheckAdminSettings registry key is no longer used to determine users' security\nsettings. Instead, the Outlook Security Mode setting can be used to determine whether\nOutlook security should be controlled directly by Group Policy, by the security form from\nthe Outlook Security Settings Public Folder, or by the settings on users' own computers\nThe recommended state for this setting is: Enabled:Use Outlook Security Group\nPolicy.",
@@ -795,6 +862,7 @@
     {
       "Number": "1.13.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow hyperlinks in suspected phishing e- mail messages' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether hyperlinks in suspected phishing e-mail messages\nin Outlook are allowed. If you enable this policy setting, Outlook will allow hyperlinks in\nsuspected phishing messages that are not also classified as junk e-mail. If you disable\nor do not configure this policy setting, Outlook will not allow hyperlinks in suspected\nphishing messages, even if they are not classified as junk e-mail. The recommended\nstate for this setting is: Disabled.",
@@ -807,6 +875,7 @@
     {
       "Number": "1.13.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Apply macro security settings to macros, add-ins and additional actions' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether Outlook also applies the macro security settings to\ninstalled COM add-ins and additional actions. If you enable this policy setting, the macro\nsecurity settings will also be applied to add-ins and additional actions. If you disable or\ndo not configure this policy setting, Outlook does not use the macro security settings to\ndetermine whether to run macros, installed COM add-ins, and additional actions. The\nrecommended state for this setting is: Enabled.",
@@ -819,6 +888,7 @@
     {
       "Number": "1.13.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Security Ensureting for Macros' is set to Enabled:Never warn, disable all (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls the security level for macros in Outlook. If you enable this\npolicy setting, you can choose from four options for handling macros in Outlook:\n• Always warn. This option corresponds to the \"Warnings for all macros\" option in\nthe \"Macro Security\" section of the Outlook Trust Center. Outlook disables all\nmacros that are not opened from a trusted location, even if the macros are\nsigned by a trusted publisher. For each disabled macro, Outlook displays a\nsecurity alert dialog box with information about the macro and its digital signature\n(if present), and allows users to enable the macro or leave it disabled.\n• Never warn, disable all. This option corresponds to the \"No warnings and disable\nall macros\" option in the Trust Center. Outlook disables all macros that are not\nopened from trusted locations, and does not notify users.\n• Warning for signed, disable unsigned. This option corresponds to the \"Warnings\nfor signed macros; all unsigned macros are disabled\" option in the Trust Center.\nOutlook handles macros as follows:\no If a macro is digitally signed by a trusted publisher, the macro can run if\nthe user has already trusted the publisher.\no If a macro has a valid signature from a publisher that the user has not\ntrusted, the security alert dialog box for the macro lets the user choose\nwhether to enable the macro for the current session, disable the macro for\nthe current session, or to add the publisher to the Trusted Publishers list\nso that it will run without prompting the user in the future.\no If a macro does not have a valid signature, Outlook disables it without\nprompting the user, unless it is opened from a trusted location.\nThis option is the default configuration in Outlook.\n• No security check. This option corresponds to the \"No security check for macros\n(Not recommended)\" option in the Trust Center. Outlook runs all macros without\nprompting users. This configuration makes users' computers vulnerable to\npotentially malicious code and is not recommended.\nIf you disable or do not configure this policy setting, the behavior is the equivalent of\nEnabled -- Warning for signed, disable unsigned. The recommended state for this\nsetting is: Enabled:Never warn, disable all.",
@@ -831,6 +901,7 @@
     {
       "Number": "1.13.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Active X One Off Forms' is set to Enabled:Load only Outlook Controls (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "By default, third-party ActiveX controls are not allowed to run in one-off forms in\nOutlook. You can change this behavior so that Safe Controls (Microsoft Forms 2.0\ncontrols and the Outlook Recipient and Body controls) are allowed in one-off forms, or\nso that all ActiveX controls are allowed to run. The recommended state for this setting\nis: Enabled:Load only Outlook Controls.",
@@ -843,6 +914,7 @@
     {
       "Number": "1.13.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Configure Add-In Trust Level' is set to Enabled:Trust all loaded and installed COM addins (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "All installed trusted COM addins can be trusted. Exchange Settings for the addins still\noverride if present and this option is selected. The recommended state for this setting is:\nEnabled:Trust all loaded and installed COM addins.",
@@ -855,6 +927,7 @@
     {
       "Number": "1.13.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable 'Remember password' for Internet e- mail accounts' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use this option to hide your user's ability to cache passwords locally in the computer's\nregistry. When configured, this policy will hide the 'Remember Password' checkbox and\nnot allow users to have Outlook remember their password. Note that POP3, IMAP, and\nHTTP e-mail accounts are all considered Internet e-mail accounts in Outlook. E-mail\naccount options are listed on the Server Type dialog box when users choose 'New'\nunder Tools | Account Settings. The recommended state for this setting is: Enabled.",
@@ -867,6 +940,7 @@
     {
       "Number": "1.13.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do not automatically sign replies' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to specify whether replies will be automatically signed. If\nyou enable this policy setting, the option to respond automatically to a signed message\nwith a signed response will be overridden, and an unsigned response will be the default\nreply to a signed message. If you disable or do not configure this policy setting, a signed\nresponse will be the default reply to a signed message. The recommended state for this\nsetting is: Enabled.",
@@ -879,6 +953,7 @@
     {
       "Number": "1.13.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prevent users from customizing attachment security settings' is set to Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting prevents users from overriding the set of attachments blocked by\nOutlook. If you enable this policy setting users will be prevented from overriding the set\nof attachments blocked by Outlook. Outlook also checks the \"Level1Remove\" registry\nkey when this setting is specified. If you disable or do not configure this policy setting,\nusers will be allowed to override the set of attachments blocked by Outlook. The\nrecommended state for this setting is: Enabled.",
@@ -891,6 +966,7 @@
     {
       "Number": "1.13.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure \"Prompt User To Choose Security Settings If Default settings Fail' is set to Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Check to prompt the user to choose security settings if default settings fail; uncheck to\nautomatically select. The recommended state for this setting is: Disabled.",

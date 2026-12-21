@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Apple macOS 13.0 Ventura Cloud-tailored Benchmark v1.1.0",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All Apple-provided Software Is Current (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Software vendors release security patches and software updates for their products\nwhen security vulnerabilities are discovered. There is no simple way to complete this\naction without a network connection to an Apple software repository. Please ensure\nappropriate access for this control. This check is only for what Apple provides through\nsoftware update.\nSoftware updates should be run at minimum every 30 days. Run the following command\nto verify when software update was previously run:\n$ /usr/bin/sudo defaults read\n/Library/Preferences/com.apple.SoftwareUpdate | grep -e\nLastFullSuccessfulDate.\nThe response should be in the last 30 days (Example): LastFullSuccessfulDate =\n\"2020-07-30 12:45:25 +0000\";",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Auto Update Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Auto Update verifies that your system has the newest security patches and software\nupdates. If \"Automatically check for updates\" is not selected, background updates for\nnew malware definition files from Apple for XProtect and Gatekeeper will not occur.\nhttp://macops.ca/os-x-admins-your-clients-are-not-getting-background-security-updates/\nhttps://derflounder.wordpress.com/2014/12/17/forcing-xprotect-blacklist-updates-on-\nmavericks-and-yosemite/",
@@ -28,6 +31,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Download New Updates When Available Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "In the GUI, both \"Install macOS updates\" and \"Install app updates from the App Store\"\nare dependent on whether \"Download new updates when available\" is selected.",
@@ -39,6 +43,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Install of macOS Updates Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that macOS updates are installed after they are available from Apple. This\nsetting enables macOS updates to be automatically installed. Some environments will\nwant to approve and test updates before they are delivered. It is best practice to test\nfirst where updates can and have caused disruptions to operations. Automatic updates\nshould be turned off where changes are tightly controlled and there are mature testing\nand approval processes. Automatic updates should not be turned off simply to allow the\nadministrator to contact users in order to verify installation. A dependable, repeatable\nprocess involving a patch agent or remote management tool should be in place before\nauto-updates are turned off.",
@@ -50,6 +55,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Install Application Updates from the App Store Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that application updates are installed after they are available from Apple. These\nupdates do not require reboots or administrator privileges for end users.",
@@ -61,6 +67,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Install Security Responses and System Files Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that system and security updates are installed after they are available from\nApple. This setting enables definition updates for XProtect and Gatekeeper. With this\nsetting in place, new malware and adware that Apple has added to the list of malware or\nuntrusted software will not execute. These updates do not require reboots or end user\nadmin rights.\nApple has introduced a security feature that allows for smaller downloads and the\ninstallation of security updates when a reboot is not required. This feature is only\navailable when the last regular update has already been applied. This feature\nemphasizes that a Mac must be up-to-date on patches so that Apple's security tools can\nbe used to quickly patch when a rapid response is necessary.",
@@ -73,6 +80,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Firewall Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A firewall is a piece of software that blocks unwanted incoming connections to a system.",
@@ -85,6 +93,7 @@
     {
       "Number": "2.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Set Time and Date Automatically Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Correct date and time settings are required for authentication protocols, file creation,\nmodification dates, and log entries.\nNote: If your organization has internal time servers, enter them here. Enterprise mobile\ndevices may need to use a mix of internal and external time servers. If multiple servers\nare required, use the Date & Time System Preference with each server separated by a\nspace.\nAdditional Note: The default Apple time server is time.apple.com. Variations include\ntime.euro.apple.com. While it is certainly more efficient to use internal time servers,\nthere is no reason to block access to global Apple time servers or to add a\ntime.apple.com alias to internal DNS records. There are no reports that Apple gathers\nany information from NTP synchronization, as the computers already phone home to\nApple for Apple services including iCloud use and software updates. Best practice is to\nallow DNS resolution to an authoritative time service for time.apple.com, preferably to\nconnect to Apple servers, but local servers are acceptable as well.",
@@ -97,6 +106,7 @@
     {
       "Number": "2.2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Time Service Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "In macOS 10.14, Apple replace ntp with timed for time services, and is used to ensure\ncorrect time is kept. Correct date and time settings are required for authentication\nprotocols, file creation, modification dates, and log entries.",
@@ -109,6 +119,7 @@
     {
       "Number": "2.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Remote Apple Events Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Apple Events is a technology that allows one program to communicate with other\nprograms. Remote Apple Events allows a program on one computer to communicate\nwith a program on a different computer.",
@@ -120,6 +131,7 @@
     {
       "Number": "2.2.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Content Caching Is Disabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Starting with 10.13 (macOS High Sierra), Apple introduced a service to make it easier to\ndeploy data from Apple, including software updates, where there are bandwidth\nconstraints to the Internet and fewer constraints or greater bandwidth exist on the local\nsubnet. This capability can be very valuable for organizations that have throttled and\npossibly metered Internet connections. In heterogeneous enterprise networks with\nmultiple subnets, the effectiveness of this capability would be determined by how many\nMacs were on each subnet at the time new, large updates were made available\nupstream. This capability requires the use of mac OS clients as P2P nodes for updated\nApple content. Unless there is a business requirement to manage operational Internet\nconnectivity and bandwidth, user endpoints should not store content and act as a\ncluster to provision data.\nContent types supported by Content Caching in macOS",
@@ -132,6 +144,7 @@
     {
       "Number": "2.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Sending Diagnostic and Usage Data to Apple Is Disabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Apple provides a mechanism to send diagnostic and analytics data back to Apple to\nhelp them improve the platform. Information sent to Apple may contain internal\norganizational information that should be controlled and not available for processing by\nApple. Turn off all Analytics and Improvements sharing.\nShare Mac Analytics (Share with App Developers dependent on Mac Analytic sharing)\n• Includes diagnostics, usage and location data\nShare iCloud Analytics\n• Includes iCloud data and usage information",
@@ -143,6 +156,7 @@
     {
       "Number": "2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Limit Ad Tracking Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Apple provides a framework that allows advertisers to target Apple users and end-users\nwith advertisements. While many people prefer to see advertising that is relevant to\nthem and their interests, the detailed information that is collected, correlated, and\navailable to advertisers in repositories via data mining is often disconcerting. This\ninformation is valuable to both advertisers and attackers, and has been used with other\nmetadata to reveal users' identities.\nOrganizations should manage advertising settings on computers rather than allow users\nto configure the settings.\nApple Information\nAd tracking should be limited on 10.15 and prior.",
@@ -154,6 +168,7 @@
     {
       "Number": "2.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Gatekeeper Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Gatekeeper is Apple’s application that utilizes allowlisting to restrict downloaded\napplications from launching. It functions as a control to limit applications from unverified\nsources from running without authorization. In an update to Gatekeeper in macOS 13\nVentura, Gatekeeper checks every application on every launch, not just quarantined\napps.",
@@ -164,6 +179,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an Inactivity Interval of 20 Minutes Or Less for the Screen Saver Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A locking screen saver is one of the standard security controls to limit access to a\ncomputer and the current user's session when the computer is temporarily unused or\nunattended. In macOS, the screen saver starts after a value is selected in the drop-\ndown menu. 20 minutes or less is an acceptable value. Any value can be selected\nthrough the command line or script, but a number that is not reflected in the GUI can be\nproblematic. 20 minutes is the default for new accounts.",
@@ -175,6 +191,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Require Password After Screen Saver Begins or Display Is Turned Off Is Enabled for 5 Seconds or Immediately (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Sleep and screen saver modes are low power modes that reduce electrical\nconsumption while the system is not in use.",
@@ -188,6 +205,7 @@
     {
       "Number": "2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Custom Message for the Login Screen Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "An access warning informs the user that the system is reserved for authorized use only,\nand that the use of the system may be monitored.",
@@ -199,6 +217,7 @@
     {
       "Number": "2.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Login Window Displays as Name and Password Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The login window prompts a user for his/her credentials, verifies their authorization\nlevel, and then allows or denies the user access to the system.",
@@ -209,6 +228,7 @@
     {
       "Number": "2.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Show Password Hints Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Password hints are user-created text displayed when an incorrect password is used for\nan account.",
@@ -220,6 +240,7 @@
     {
       "Number": "2.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Users' Accounts Do Not Have a Password Hint (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Password hints help the user recall their passwords for various systems and/or\naccounts. In most cases, password hints are simple and closely related to the user's\npassword.",
@@ -231,6 +252,7 @@
     {
       "Number": "2.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Guest Account Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The guest account allows users access to the system without having to create an\naccount or password. Guest users are unable to make setting changes and cannot\nremotely login to the system. All files, caches, and passwords created by the guest user\nare deleted upon logging out.",
@@ -243,6 +265,7 @@
     {
       "Number": "2.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Guest Access to Shared Folders Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Allowing guests to connect to shared folders enables users to access selected shared\nfolders and their contents from different computers on a network.",
@@ -254,6 +277,7 @@
     {
       "Number": "2.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Automatic Login Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The automatic login feature saves a user's system access credentials and bypasses the\nlogin screen. Instead, the system automatically loads to the user's desktop screen.",
@@ -265,6 +289,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Security Auditing Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "macOS's audit facility, auditd, receives notifications from the kernel when certain\nsystem calls, such as open, fork, and exit, are made. These notifications are captured\nand written to an audit log.\nApple has deprecated auditd as of macOS 11.0 Big Sur. In macOS 14.0 Sonoma it is\nno longer enabled by default and it is suggested to use an application that integrates\nwith the EndpointSecurity API. These applications are 3rd party and not built into the\nmacOS. Until auditd is removed from macOS completely, running the binary is the best\nway to collect logging in macOS and the only one that is part of the OS.",
@@ -275,6 +300,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Security Auditing Flags For User-Attributable Events Are Configured Per Local Organizational Requirements (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Auditing is the capture and maintenance of information about security-related events.\nAuditable events often depend on differing organizational requirements.",
@@ -287,6 +313,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure install.log Is Retained for 365 or More Days and No Maximum Size (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "macOS writes information pertaining to system-related events to the file\n/var/log/install.log and has a configurable retention policy for this file. The default\nlogging setting limits the file size of the logs and the maximum size for all logs. The\ndefault allows for an errant application to fill the log files and does not enforce sufficient\nlog retention. The Benchmark recommends a value based on standard use cases. The\nvalue should align with local requirements within the organization.\nThe default value has an \"all_max\" file limitation, no reference to a minimum retention,\nand a less precise rotation argument.\nThe all_max flag control will remove old log entries based only on the size of the log\nfiles. Log size can vary widely depending on how verbose installing applications are in\ntheir log entries. The decision here is to ensure that logs go back a year, and depending\non the applications a size restriction could compromise the ability to store a full year.\nWhile this Benchmark is not scoring for a rotation flag, the default rotation is sequential\nrather than using a timestamp. Auditors may prefer timestamps in order to simply review\nspecific dates where event information is desired.\nPlease review the File Rotation section in the man page for more information.\nman asl.conf\n• The maximum file size limitation string should be removed \"all_max=\"\n• An organization-appropriate retention should be added \"ttl=\"\n• The rotation should be set with timestamps \"rotate=utc\" or \"rotate=local\"",
@@ -298,6 +325,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Security Auditing Retention Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The macOS audit capability contains important information to investigate security or\noperational issues. This resource is only completely useful if it is retained long enough\nto allow technical staff to find the root cause of anomalies in the records.\nRetention can be set to respect both size and longevity. To retain as much as possible\nunder a certain size, the recommendation is to use the following:\nexpire-after:60d OR 5G\nThis recomendation is based on minimum storage for review and investigation. When a\nthird party tool is in use to allow remote logging or the store and forwarding of logs, this\nlocal storage requirement is not required.",
@@ -310,6 +338,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access to Audit Records Is Controlled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The audit system on macOS writes important operational and security information that\ncan be both useful for an attacker and a place for an attacker to attempt to obfuscate\nunwanted changes that were recorded. As part of defense-in-depth, the\n/etc/security/audit_control configuration and the files in /var/audit should be owned only\nby root with group wheel with read-only rights and no other access allowed. macOS\nACLs should not be used for these files.\nThe default folder for storing logs is /var/audit, but it can be changed. This\nrecommendation will ensure that any target directory has appropriate access control in\nplace even if the target directory is not the default of /var/audit.",
@@ -322,6 +351,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Firewall Logging Is Enabled and Configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The socketfilter Firewall is what is used when the Firewall is turned on in the Security &\nPrivacy Preference Pane. In order to appropriately monitor what access is allowed and\ndenied, logging must be enabled. The logging level must be set to \"detailed\" to be\nuseful in monitoring connection attempts that the firewall detects. Throttled login is not\nsufficient for examining Firewall connection attempts.\nIn-depth log monitoring on macOS may require changes to the \"Enable-Private-Data\"\nkey in SystemLogging.System to ensure more complete logging.\nReviewing macOS Unified Logs",
@@ -335,6 +365,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Bonjour Advertising Services Is Disabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Bonjour is an auto-discovery mechanism for TCP/IP devices which enumerates devices\nand services within a local subnet. DNS on macOS is integrated with Bonjour and\nshould not be turned off, but the Bonjour advertising service can be disabled.",
@@ -347,6 +378,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure HTTP Server Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "macOS used to have a graphical front-end to the embedded Apache web server in the\nOperating System. Personal web sharing could be enabled to allow someone on\nanother computer to download files or information from the user's computer. Personal\nweb sharing from a user endpoint has long been considered questionable, and Apple\nhas removed that capability from the GUI. Apache, however, is still part of the Operating\nSystem and can be easily turned on to share files and provide remote connectivity to an\nend-user computer. Web sharing should only be done through hardened web servers\nand appropriate cloud services.",
@@ -359,6 +391,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NFS Server Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "macOS can act as an NFS fileserver. NFS sharing could be enabled to allow someone\non another computer to mount shares and gain access to information from the user's\ncomputer. File sharing from a user endpoint has long been considered questionable,\nand Apple has removed that capability from the GUI. NFSD is still part of the Operating\nSystem and can be easily turned on to export shares and provide remote connectivity to\nan end-user computer.\nThe etc/exports file contains the list of NFS shared directories. If the file exists, it is likely\nthat NFS sharing has been enabled in the past or may be available periodically. As an\nadditional check, the audit verifies that there is no /etc/exports file.",
@@ -370,6 +403,7 @@
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Home Folders Are Secure (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "By default, macOS allows all valid users into the top level of every other user's home\nfolder and restricts access to the Apple default folders within. Another user on the same\nsystem can see you have a \"Documents\" folder but cannot see inside it. This\nconfiguration does work for personal file sharing but can expose user files to standard\naccounts on the system.\nThe best parallel for Enterprise environments is that everyone who has a Dropbox\naccount can see everything that is at the top level but can't see your pictures. Similarly\nwith macOS, users can see into every new Directory that is created because of the\ndefault permissions.\nHome folders should be restricted to access only by the user. Sharing should be used\non dedicated servers or cloud instances that are managing access controls. Some\nenvironments may encounter problems if execute rights are removed as well as read\nand write. Either no access or execute only for group or others is acceptable.",
@@ -381,6 +415,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Apple Mobile File Integrity (AMFI) Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Apple Mobile File Integrity (AMFI) was first released in macOS 10.12. The daemon and\nservice block attempts to run unsigned code. AMFI uses launchd, code signatures,\ncertificates, entitlements, and provisioning profiles to create a filtered entitlement\ndictionary for an app. AMFI is the macOS kernel module that enforces code-signing and\nlibrary validation.",
@@ -393,6 +428,7 @@
     {
       "Number": "5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Signed System Volume (SSV) Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Signed System Volume is a security feature introduced in macOS 11.0 Big Sur.\nDuring system installation, a SHA-256 cryptographic hash is calculated for all immutable\nsystem files and stored in a Merkle tree which itself is hashed as the Seal. Both are\nstored in the metadata of the snapshot created of the System volume.\nThe seal is verified by the boot loader at startup. macOS will not boot if system files\nhave been tampered with. If validation fails, the user will be instructed to reinstall the\noperating system.\nDuring read operations for files located in the Signed System Volume, a hash is\ncalculated and compared to the value stored in the Merkle tree.",
@@ -405,6 +441,7 @@
     {
       "Number": "5.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Appropriate Permissions Are Enabled for System Wide Applications (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Applications in the System Applications Directory (/Applications) should be world-\nexecutable since that is their reason to be on the system. They should not be world-\nwritable and allow any process or user to alter them for other processes or users to then\nexecute modified versions.",
@@ -416,6 +453,7 @@
     {
       "Number": "5.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No World Writable Folders Exist in the System Folder (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Software sometimes insists on being installed in the /System/Volumes/Data/System\nDirectory and has inappropriate world-writable permissions.\nMacs with writable files in System should be investigated forensically. A file with open\nwritable permissions is a sign of at best a rogue application. It could also be a sign of a\ncomputer compromise and a persistent presence on the system.",
@@ -427,6 +465,7 @@
     {
       "Number": "5.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure No World Writable Folders Exist in the Library Folder (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Software sometimes insists on being installed in the /System/Volumes/Data/Library\nDirectory and has inappropriate world-writable permissions.",
@@ -437,6 +476,7 @@
     {
       "Number": "5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Account Lockout Threshold Is Configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The account lockout threshold specifies the amount of times a user can enter an\nincorrect password before a lockout will occur.\nEnsure that a lockout threshold is part of the password policy on the computer.",
@@ -449,6 +489,7 @@
     {
       "Number": "5.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Minimum Length Is Configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A minimum password length is the fewest number of characters a password can contain\nto meet a system's requirements.\nEnsure that a minimum of a 15-character password is part of the password policy on the\ncomputer.\nWhere the confidentiality of encrypted information in FileVault is more of a concern,\nrequiring a longer password or passphrase may be sufficient rather than imposing\nadditional complexity requirements that may be self-defeating.",
@@ -460,6 +501,7 @@
     {
       "Number": "5.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Complex Password Must Contain Alphabetic Characters Is Configured (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Complex passwords contain one character from each of the following classes: English\nuppercase letters, English lowercase letters, Westernized Arabic numerals, and non-\nalphanumeric characters.\nEnsure that an Alphabetic character is part of the password policy on the computer.",
@@ -472,6 +514,7 @@
     {
       "Number": "5.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Complex Password Must Contain Numeric Character Is Configured (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Complex passwords contain one character from each of the following classes: English\nuppercase letters, English lowercase letters, Westernized Arabic numerals, and non-\nalphanumeric characters.\nEnsure that a number or numeric value is part of the password policy on the computer.",
@@ -484,6 +527,7 @@
     {
       "Number": "5.2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Complex Password Must Contain Special Character Is Configured (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Complex passwords contain one character from each of the following classes: English\nuppercase letters, English lowercase letters, Westernized Arabic numerals, and non-\nalphanumeric characters. Ensure that a special character is part of the password policy\non the computer.",
@@ -496,6 +540,7 @@
     {
       "Number": "5.2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Complex Password Must Contain Uppercase and Lowercase Characters Is Configured (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Complex passwords contain one character from each of the following classes: English\nuppercase letters, English lowercase letters, Westernized Arabic numerals, and non-\nalphanumeric characters.\nEnsure that both uppercase and lowercase letters are part of the password policy on the\ncomputer.",
@@ -508,6 +553,7 @@
     {
       "Number": "5.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Age Is Configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Over time, passwords can be captured by third parties through mistakes, phishing\nattacks, third-party breaches, or merely brute-force attacks. To reduce the risk of\nexposure and to decrease the incentives of password reuse (passwords that are not\nforced to be changed periodically generally are not ever changed), users should reset\npasswords periodically. This control uses 365 days as the acceptable value. Some\norganizations may be more or less restrictive. This control mainly exists to mitigate\nagainst password reuse of the macOS account password in other realms that may be\nmore prone to compromise. Attackers take advantage of exposed information to attack\nother accounts.",
@@ -519,6 +565,7 @@
     {
       "Number": "5.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password History Is Configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Over time, passwords can be captured by third parties through mistakes, phishing\nattacks, third-party breaches, or merely brute-force attacks. To reduce the risk of\nexposure and to decrease the incentives of password reuse (passwords that are not\nforced to be changed periodically generally are not ever changed), users must reset\npasswords periodically. This control ensures that previous passwords are not reused\nimmediately by keeping a history of previous password hashes. Ensure that password\nhistory checks are part of the password policy on the computer. This control checks\nwhether a new password is different than the previous 15. The latest NIST guidance\nbased on exploit research referenced in this section details how one of the greatest\nrisks is password exposure rather than password cracking. Passwords should be\nchanged to a new unique value whenever a password might have been exposed to\nanyone other than the account holder. Attackers have maintained persistent control\nbased on predictable password change patterns and substantially different patterns\nshould be used in case of a leak.",
@@ -530,6 +577,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Sudo Timeout Period Is Set to Zero (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The sudo command allows the user to run programs as the root user. Working as the\nroot user allows the user an extremely high level of configurability within the system.\nThis control, along with the control to use a separate timestamp for each tty, limits the\nwindow where an unauthorized user, process, or attacker could utilize legitimate\ncredentials that are valid for longer than required.",
@@ -542,6 +590,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Separate Timestamp Is Enabled for Each User/tty Combo (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Using tty tickets ensures that a user must enter the sudo password in each Terminal\nsession.\nWith sudo versions 1.8 and higher, introduced in 10.12, the default value is to have tty\ntickets for each interface so that root access is limited to a specific terminal. The default\nconfiguration can be overwritten or not configured correctly on earlier versions of\nmacOS.",
@@ -556,6 +605,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the \"root\" Account Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The root account is a superuser account that has access privileges to perform any\nactions and read/write to any file on the computer. With some versions of Linux, the\nsystem administrator may commonly use the root account to perform administrative\nfunctions.",
@@ -567,6 +617,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an Administrator Account Cannot Login to Another User's Active and Locked Session (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "macOS has a privilege that can be granted to any user that will allow that user to unlock\nactive users' sessions.",
@@ -579,6 +630,7 @@
     {
       "Number": "5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a Login Window Banner Exists (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "A Login window banner warning informs the user that the system is reserved for\nauthorized use only. It enforces an acknowledgment by the user that they have been\ninformed of the use policy in the banner if required. The system recognizes either the\n.txt and the .rtf formats.",
@@ -591,6 +643,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Guest Home Folder Does Not Exist (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "In the previous two controls, the guest account login has been disabled and sharing to\nguests has been disabled, as well. There is no need for the legacy Guest home folder to\nremain in the file system. When normal user accounts are removed, you have the option\nto archive it, leave it in place, or delete. In the case of the guest folder, the folder\nremains in place without a GUI option to remove it. If at some point in the future a Guest\naccount is needed, it will be re-created. The presence of the Guest home folder can\ncause automated audits to fail when looking for compliant settings within all User\nfolders, as well. Rather than ignoring the folder's continued existence, it is best\nremoved.",
@@ -602,6 +655,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure XProtect Is Running and Updated (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "XProtect is Apple's native signature-based antivirus technology. XProtect both finds and\nblocks the execution of known malware. There are many AV and Endpoint Threat\nDetection and Response (ETDR) tools available for Mac OS. The native Apple\nprovisioned tool looks for specific known malware and is completely integrated into the\nOS. No matter what other tools are being used, XProtect should have the latest\nsignatures available.",
@@ -615,6 +669,7 @@
     {
       "Number": "5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Secure Keyboard Entry Terminal.app Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Secure Keyboard Entry prevents other applications on the system and/or network from\ndetecting and recording what is typed into Terminal. Unauthorized applications and\nmalicious code could intercept keystrokes entered in the Terminal.",
@@ -627,6 +682,7 @@
     {
       "Number": "5.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Show All Filename Extensions Setting is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A filename extension is a suffix added to a base filename that indicates the base\nfilename's file format.",

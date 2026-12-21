@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft SQL Server 2012 Database Engine Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Install the Latest SQL Server Service Packs and Hotfixes (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "SQL Server patches contain program updates that fix security and product functionality\nissues found in the software. These patches can be installed with a hotfix which is a single\npatch, a cumulative update which is a small group of patches or a service pack which is a\nlarge collection of patches.\nThe SQL Server version and patch levels should be the most recent compatible with the\norganizations' operational needs",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Install on dedicated single-function member servers (Not Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "It is recommended that SQL Server software be installed on a dedicated server.  This\narchitectural consideration affords security flexibility in that the database server can be\nplaced on a separate subnet allowing access only from particular hosts and over particular\nprotocols.  Degrees of availability are easier to achieve as well - over time, an enterprise\ncan move from a single database server to a failover to a cluster using load balancing or to\nsome combination thereof.",
@@ -28,6 +31,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'Ad Hoc Distributed Queries' Server Configuration Option to 0 (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Ad Hoc Distributed Queries Allow users to query data and execute statements on external\ndata sources. This functionality should be disabled.",
@@ -40,6 +44,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'CLR Enabled' Server Configuration Option to 0 (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "The CLR enabled option specifies whether user assemblies can be run by SQL Server.",
@@ -51,6 +56,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'Cross DB Ownership Chaining' Server Configuration Option to 0 (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "This option allows controlling cross-database ownership chaining across all databases.",
@@ -63,6 +69,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'Database Mail XPs' Server Configuration Option to 0 (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Enables the generation and transmission of email messages from SQL Server.",
@@ -74,6 +81,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'Ole Automation Procedures' Server Configuration Option to 0 (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Extended stored procedures that allow SQL Server users to execute functions external to\nSQL Server.",
@@ -86,6 +94,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'Remote Access' Server Configuration Option to 0 (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Enables the execution of local stored procedures on remote servers or remote stored\nprocedures on local server.",
@@ -98,6 +107,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'Remote Admin Connections' Server Configuration Option to 0 (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "This option defines whether the Dedicated Admin Connection (DAC) is listening on\nlocalhost only or on the SQL Server IP address.",
@@ -110,6 +120,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'Scan For Startup Procs' Server Configuration Option to 0 (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "This option causes SQL Server to scan for and automatically run all stored procedures that\nare set to execute upon service startup.",
@@ -123,6 +134,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'Trustworthy' Database Property to Off (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "The TRUSTWORTHY option allows database objects to access objects in other database\nunder certain circumstances.",
@@ -135,6 +147,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Unnecessary SQL Server Protocols (Not Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "SQL Server supports Shared Memory, Named Pipes, TCP/IP and VIA protocols. However,\nSQL Server should be configured to use the bare minimum required based on the\norganization's needs.",
@@ -148,6 +161,7 @@
     {
       "Number": "2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure SQL Server to use non-standard ports (Not Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "If enabled, the default SQL Server instance will be assigned a default port of TCP:1433 for\nTCP/IP communication.  Administrators can also configure named instances to use\nTCP:1433 for communication.  TCP:1433 is a widely known SQL Server port and this port\nassignment should be changed.",
@@ -161,6 +175,7 @@
     {
       "Number": "2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'Hide Instance' option to 'Yes' for Production SQL Server instances (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "SQL Server instances within production environments should be designated as hidden to\nprevent advertisement by the SQL Server Browser service.",
@@ -173,6 +188,7 @@
     {
       "Number": "2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable the 'sa' Login Account (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "The sa account is a widely known and often widely used SQL Server account with\nsysadmin privileges.",
@@ -186,6 +202,7 @@
     {
       "Number": "2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Rename the 'sa' Login Account (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "The sa account is a widely known and often widely used SQL Server account with\nsysadmin privileges.",
@@ -199,6 +216,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_availablemedia' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Lists all available storage devices that may be written to.",
@@ -211,6 +229,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'xp_cmdshell' option to disabled (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "The xp_cmdshell procedure allows an authenticated SQL Server user to execute operating-\nsystem command shell commands and return results as rows within the SQL client.",
@@ -223,6 +242,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_dirtree' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Returns a result set of the directory tree for a given directory path.",
@@ -234,6 +254,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_enumgroups' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "This procedure provides a list of local Microsoft Windows groups or a list of global groups\nthat are defined in a specified Windows machine.",
@@ -245,6 +266,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_fixeddrives' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Returns a list of all hard drives on the machine and the space free in megabytes for each\ndrive.",
@@ -256,6 +278,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_servicecontrol' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Can be used to start and stop windows services running on the SQL Server machine.",
@@ -268,6 +291,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_subdirs' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Lists all subdirectories listed for a given folder path.",
@@ -280,6 +304,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_regaddmultistring' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Adds multiple strings to the server's registry.",
@@ -292,6 +317,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_regdeletekey' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Deletes registry keys from the server's registry.",
@@ -304,6 +330,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_regdeletevalue' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Deletes values from the server's registry.",
@@ -316,6 +343,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_regenumvalues' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Enumerates a set of values from a provided registry path.",
@@ -328,6 +356,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_regremovemultistring' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Removes multiple strings from the server's registry.",
@@ -340,6 +369,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_regwrite' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Writes key values to the server's registry.",
@@ -352,6 +382,7 @@
     {
       "Number": "3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke Execute on 'xp_regread' to PUBLIC (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Reads key values from the server's registry.",
@@ -364,6 +395,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set The 'Server Authentication' Property To Windows Authentication mode (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Uses Windows Authentication to validate attempted connections.",
@@ -376,6 +408,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Revoke CONNECT permissions on the 'guest user' within all SQL Server databases excluding the master, msdb and tempdb (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Removes the right of guest users to connect to SQL Server user databases.",
@@ -388,6 +421,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Drop Orphaned Users From SQL Server Databases (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "A database user for which the corresponding SQL Server login is undefined or is incorrectly\ndefined on a server instance cannot log in to the instance and is referred to as orphaned\nand should be removed.",
@@ -399,6 +433,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'MUST_CHANGE' Option to ON for All SQL Authenticated Logins (Not Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "SQL Server will prompt for an updated password the first time the altered login is used.",
@@ -412,6 +447,7 @@
     {
       "Number": "5.2",
       "Level": "",
+      "Levels": [],
       "Title": "Set the 'CHECK_EXPIRATION' Option to ON for All SQL Authenticated Logins Within the Sysadmin Role (Scored)",
       "Profile Applicability": "",
       "Description": "Applies the same password expiration policy used in Windows to passwords used inside\nSQL Server.",
@@ -424,6 +460,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'CHECK_POLICY' Option to ON for All SQL Authenticated Logins (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Applies the same password complexity policy used in Windows to passwords used inside\nSQL Server.",
@@ -436,6 +473,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'Maximum number of error log files' setting to greater than or equal to 12 (Not Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "SQL Server errorlog files must be protected from loss. The log files must be backed up\nbefore they are overwritten.",
@@ -448,6 +486,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'Default Trace Enabled' Server Configuration Option to 1 (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "The default trace provides audit logging of database activity including account creations,\nprivilege elevation and execution of DBCC commands.",
@@ -460,6 +499,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set 'Login Auditing' to Both failed and successful logins (Not Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Setting logs both successful and failed login SQL Server authentication attempts.",
@@ -472,6 +512,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Sanitize Database and Application User Input (Not Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Always validate user input received from a database client or application by testing type,\nlength, format, and range prior to transmitting it to the database server.",
@@ -484,6 +525,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the 'CLR Assembly Permission Set' to SAFE_ACCESS for All CLR Assemblies (Scored)",
       "Profile Applicability": " Level 1 - Database Engine",
       "Description": "Setting CLR Assembly Permission Sets to SAFE_ACCESS will prevent assemblies\nfrom accessing external system resources such as files, the network, environment\nvariables, or the registry.",

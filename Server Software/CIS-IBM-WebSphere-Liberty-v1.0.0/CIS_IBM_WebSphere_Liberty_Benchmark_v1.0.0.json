@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS IBM WebSphere Liberty Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root does not have ownership of Websphere Liberty binaries (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Preventing the root user from owning files in the ${wlp.install.dir} directory prevents\nunauthorized commands or files from being run.",
@@ -15,6 +17,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure extraneous files and directories are removed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The installation might provide example applications, documentation, and other\ndirectories which may not serve a production use.",
@@ -25,6 +28,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only defined users have access to the file system (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "In Linux systems, there is a category of permission as others. These users are the ones\nwho are not neither owner nor in a group associated with the file/folder. Since these\nusers are anyone else than users defined, they should not have any access at all on\nWebsphere Liberty file system.",
@@ -35,6 +39,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that only one user ID has write access to the WebSphere Liberty configuration files (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that only one user ID has write access to the WebSphere Liberty configuration\nfiles. If there are multiple administrators, they can use sudo and the /etc/sudoers file to\nelevate their privilege when write access is required.",
@@ -45,6 +50,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Websphere Liberty Server Output is not set to the default value (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The user ID that the WebSphere Liberty server process runs under should not have\nwrite access to its own configuration files. The WebSphere Liberty server process\nrequires write access to certain runtime files such as temporary caches and logs, but\nthose files can be written to a different location than the configuration files, and\npermissions can be set separately for those two locations.",
@@ -55,6 +61,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure automated configuration updates are disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "WebSphere Liberty provides the ability to automatically update the server runtime when\nthe configuration changes, without requiring a server restart.",
@@ -67,6 +74,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the WebSphere Liberty Installation is Validated (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that all WebSphere Liberty binaries were installed successfully and that you are\nrunning the latest fix pack version.",
@@ -77,6 +85,7 @@
     {
       "Number": "1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Websphere Liberty file system access is Restricted (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The permissions of files and directories underneath ${wlp.install.dir} should follow\nthe principle of least privilege.",
@@ -88,6 +97,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the 'onConflict attribute' is set to 'IGNORE' to restrict config file overwrites (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "WebSphere Liberty allows additional configuration files to be included in the main\nconfiguration file. Using included files in the main configuration file provides\norganization, separation, update controls and file access restriction.",
@@ -100,6 +110,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'displayAuthenticationRealm' is set to 'false' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configuring displayAuthenticationRealm will ensure that the registry information is not\ndisplayed in the login prompt. This will restrict the potential leak of security realm\ninformation.",
@@ -112,6 +123,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Basic Registry and Quick Start security Registry are Removed (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Basic Registry and Quick Start Security user registries are indented for developing\nand testing environments.",
@@ -123,6 +135,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the LDAP connection uses TLS (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "TLS (Transport Layer Security) provides secure communication over a network.",
@@ -135,6 +148,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that automatic applications updates are disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Automatic application updates will dynamically update the runtime behavior of the\napplications of any changes to the application.",
@@ -147,6 +161,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure JDK Security Manager is Enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The JDK's security manager allows applications to implement a security policy. It allows\nan application to permit or deny operations defined by the security policy.",
@@ -160,6 +175,7 @@
     {
       "Number": "4.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'cookieSameSite' SameSite attribute is set to 'Strict' for session cookies (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SameSite attribute is used by web browsers to determine if a particular cookie\nshould be sent with a request. Setting this attribute can help protect against Cross Site\nRequest Forgery (CSRF) attacks. It is recommended to set the SameSite attribute to\nStrict. A Strict value for the SameSite attribute ensures the cookie is only sent by the\nweb browser if the site for the cookie matches the site in the address bar, for example.",
@@ -172,6 +188,7 @@
     {
       "Number": "4.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'cookieHttpOnly' HttpOnly attribute is set to 'true' for session cookies (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The HttpOnly attribute on a cookie prevents the cookie from being accessed by the\nclient side scripts.",
@@ -184,6 +201,7 @@
     {
       "Number": "4.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'cookieDomain' cookie domain name attribute is set for the session cookies. (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The domain name attribute in a cookie specifies which hosts can receive the cookie.",
@@ -195,6 +213,7 @@
     {
       "Number": "4.1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'cookieSecure' secure attribute is set to 'true' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The secure flag on a cookie will restrict the browser to send the cookies only on\nencrypted channels like HTTPS.",
@@ -207,6 +226,7 @@
     {
       "Number": "4.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'sameSiteCookie' attribute is set to 'Strict' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SameSite attribute is used by web browsers to determine if a particular cookie\nshould be sent with a request. Setting this attribute can help protect against Cross Site\nRequest Forgery (CSRF) attacks. It is recommended to set the SameSite attribute to\nStrict. A Strict value for the SameSite attribute ensures the cookie is only sent by the\nweb browser if the site for the cookie matches the site in the address bar, for example.",
@@ -219,6 +239,7 @@
     {
       "Number": "4.1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ssoDomainNames' attribute is configured for the authentication cookies. (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The domain name attribute in a cookie specifies which hosts can receive the cookie.",
@@ -230,6 +251,7 @@
     {
       "Number": "4.1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'setCookieSecureFlag' secure attribute is set to 'true' for the `JWT` cookie. (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The secure flag on a cookie will restrict the browser to send the cookies only on\nencrypted channels like HTTPS.",
@@ -242,6 +264,7 @@
     {
       "Number": "4.1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ssoRequiresSSL' secure attribute is set to 'true' for the LTPA Cookies (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Cookies with the secure flag will only be sent over encrypted HTTPS requests.",
@@ -253,6 +276,7 @@
     {
       "Number": "4.1.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ssoCookieName' LTPA cookie name is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The server will authenticate only the LTPA cookie name that is configured. When the\nrequest contains other LTPA cookie names, they will be ignored.",
@@ -265,6 +289,7 @@
     {
       "Number": "4.1.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'httpOnlyCookies' HttpOnly attribute is set to 'True' for the authentication cookies (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The HttpOnly attribute on a cookie prevents the cookie from being accessed by the\nclient side scripts.",
@@ -276,6 +301,7 @@
     {
       "Number": "4.1.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'trackLoggedOutSSOCookies' is set to 'true' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The trackLoggedOutSSOCookies attribute keeps track of the LTPA cookies that are\nlogged out in a running server.",
@@ -288,6 +314,7 @@
     {
       "Number": "4.1.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'cookieName' JWT (JSON Web Token) cookie name is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The server will authenticate only the JWT cookie name that is configured. When the\nrequest contains other JWT cookie names, they will be ignored.",
@@ -300,6 +327,7 @@
     {
       "Number": "4.1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'samesite' SameSite attribute is set to 'Strict' for additional cookies (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SameSite attribute is used by web browsers to determine if a particular cookie\nshould be sent with a request. Setting this attribute can help protect against Cross Site\nRequest Forgery (CSRF) attacks. It is recommended to set the SameSite attribute to\nStrict. A Strict value for the SameSite attribute ensures the cookie is only sent by the\nweb browser if the site for the cookie matches the site in the address bar for example.",
@@ -311,6 +339,7 @@
     {
       "Number": "4.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'trustDefaultCerts' is set to 'false' (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The default certificates from the Java runtime are trusted by the server in addition to the\ncertificates configured in the SSL/TLS configurations in the server.",
@@ -323,6 +352,7 @@
     {
       "Number": "4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'sslProtocol' is set to the latest versions of TLS (Transport Layer Security) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The latest versions of TLS provide drop support for less secure cryptographic features\nand add support for more advanced cryptographic algorithms.",
@@ -335,6 +365,7 @@
     {
       "Number": "4.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure HSTS (HTTP Strict Transport Security) is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The HSTS response header informs browsers that the site should only be accessed\nusing HTTPS, and that any future attempts to access it using HTTP should\nautomatically be converted to HTTPS.",
@@ -346,6 +377,7 @@
     {
       "Number": "4.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that outbound TLS configurations are specified (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "If there are no specific SSL/TLS configurations configured for outbound TLS\nconnections the common TLS configurations are used by both the inbound and\noutbound connections.",
@@ -357,6 +389,7 @@
     {
       "Number": "4.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that secure ciphers suites are configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A cipher suite includes a set of algorithms used when making secure TLS connections.\nStrong cipher suites contain more secure algorithms.",
@@ -369,6 +402,7 @@
     {
       "Number": "4.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'transport-guarantee' is set to 'CONFIDENTIAL' for all web applications (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The transport-guarantee setting of CONFIDENTIAL will enforce that the application can\nonly be accessed through HTTPS secure connection. HTTPS protocol protects the\nintegrity and confidentiality of data between the client and the server.",
@@ -381,6 +415,7 @@
     {
       "Number": "4.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Hostname verification for TLS communication is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Hostname verification is a server identity check that is used to ensure that a client is\ntalking to the correct server. The check is performed on the client side of an SSL\ncommunication and involves looking at the server’s certificate Subject Alternative Name\n(or the SubjectDN) to see if it matches the host part of the URL that was used to make\nthe outbound request.",
@@ -393,6 +428,7 @@
     {
       "Number": "4.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CA (Certificate Authority) certificates are used (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "SSL/TLS certificates are used to establish trust during the secure communications.\nCertificates can be a simple self-signed cert or can be from a well established or known\nCA authority.",
@@ -403,6 +439,7 @@
     {
       "Number": "4.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ocsp.enable' certificate revocation is set to 'true' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Certificate revocation is the process of canceling the digital certificate of the revoked\nuser and keeping track of them.",
@@ -414,6 +451,7 @@
     {
       "Number": "4.2.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure mutual TLS authentication is enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Mutual TLS authentication requires that both the server and the client authenticate to\nthe other during SSL/TLS handshake.",
@@ -425,6 +463,7 @@
     {
       "Number": "4.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that strong algorithms are used for TLS certificates. (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Certificates created with stronger algorithms use stronger hashes which is more secure.\nAlso, some browsers warn when using weak certificates.",
@@ -435,6 +474,7 @@
     {
       "Number": "4.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure `httpPort` attribute set to `-1` (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disabling the http port in the server configuration ensures that only the secure https\nprotocol will be used to access the web applications. HTTPS protocol protects the\nintegrity and confidentiality of data between the client and the server.",
@@ -446,6 +486,7 @@
     {
       "Number": "4.2.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that hardware crypto cards/modules (HSM) are used to store SSL/TLS certificates (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Hardware security modules (HSMs) are hardened, tamper-resistant hardware devices\nthat secure cryptographic processes by generating, protecting, and managing keys\nused for encrypting and decrypting data and creating digital signatures and certificates.",
@@ -458,6 +499,7 @@
     {
       "Number": "4.2.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure SP800-131a recommendation is used for stronger cryptographic keys and more robust algorithms. (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The National Institute of Standards and Technology (NIST) SP800-131a\nrecommendation enforces stronger cryptographic keys and more robust algorithms.",
@@ -469,6 +511,7 @@
     {
       "Number": "4.2.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that the Federal Information Processing Standards (FIPS) are used for the cryptographic modules (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The National Institute of Standards and Technology (NIST) issues the FIPS 140\nPublication Series to coordinate the requirements and standards for cryptography\nmodules that include both hardware and software components. Protection of a\ncryptographic module within a security system is necessary to maintain the\nconfidentiality and integrity of the information protected by the module. This standard\nspecifies the security requirements that will be satisfied by a cryptographic module.",
@@ -480,6 +523,7 @@
     {
       "Number": "4.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'signatureAlgorithm' asymmetric key algorithm is set for encrypting the JSON Web Tokens (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The signatureAlgorithm is used to sign the JWT and can be configured to use different\nalgorithms like HS256 (symmetric), RS256 (asymmetric).",
@@ -492,6 +536,7 @@
     {
       "Number": "4.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that constrained delegation is configured for SPNEGO (Simple and Protected GSSAPI Negotiation Mechanism) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "SPNEGO authentication supports both constrained and unconstrained delegation.\nConstrained delegation provides the ability to specify and enforce application trust\nboundaries on a user's behalf by limiting the flow of the SPENGO tokens only to trusted\nservers.",
@@ -504,6 +549,7 @@
     {
       "Number": "4.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'tokenReuse' is set to 'false' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The \"jti\" claim in the JWT token can be made unique to prevent the JWT tokens from\nbeing replayed.",
@@ -516,6 +562,7 @@
     {
       "Number": "4.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'disableIssChecking' issuer claim is set to 'false' in the RP (Relying Party) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The issuer claim in the JWT token is used by the RP (relying party) to verify the OP\n(OIDC provider) token issuer.",
@@ -528,6 +575,7 @@
     {
       "Number": "4.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'hostNameVerificationEnabled' is set to 'true' in OIDC Relying Party (RP) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Hostname verification is a server identity check that is used to ensure that a client is\ntalking to the correct server. The check is performed on the client side of an SSL\ncommunication and involves looking at the server’s certificate Subject Alternative Name\n(or the SubjectDN) to see if it matches the host part of the URL that was used to make\nthe outbound request.",
@@ -540,6 +588,7 @@
     {
       "Number": "4.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'signatureAlgorithm' is set to a secure algorithm in OIDC Relying Party (RP) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The signatureAlgorithm is used by the RP to verify the signed ID tokens sent by the OP.",
@@ -552,6 +601,7 @@
     {
       "Number": "4.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'signatureAlgorithm' is set to a secure algorithm in OIDC Provider (OP) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The signatureAlgorithm is used by the OP to sign the ID tokens.",
@@ -564,6 +614,7 @@
     {
       "Number": "4.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'httpsRequired' is set to 'true' in OIDC Relying Party (RP) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "HTTPS protocol protects the integrity and confidentiality of data between the client and\nthe server.",
@@ -576,6 +627,7 @@
     {
       "Number": "4.3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'tokenEndpointAuthMethodsSupported' is set to a valid authentication method in OIDC Provider (OP) (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The tokenEndpoint is used to verify the authenticity of the RP (relying party).",
@@ -588,6 +640,7 @@
     {
       "Number": "4.3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'accessTokenEncoding' is set to a strong hash algorithm in OAuth 2.0 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The OAuth access token contains sensitive data and should be hashed to protect it.",
@@ -600,6 +653,7 @@
     {
       "Number": "4.3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'allowPublicClients' is set to 'false' in OAuth 2.0 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Public clients can be blocked to access OAuth applications for better control.",
@@ -612,6 +666,7 @@
     {
       "Number": "4.3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'clientSecretEncoding' is set to a strong encoding type in OAuth 2.0 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The OAuth client secret is encoded using the 'clientSecretEncoding' attribute.",
@@ -624,6 +679,7 @@
     {
       "Number": "4.3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'httpsRequired' is set to 'true' in OAuth 2.0 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "HTTPS protocol protects the integrity and confidentiality of data between the client and\nthe server.",
@@ -636,6 +692,7 @@
     {
       "Number": "4.3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'skipResourceOwnerValidation' is set to 'false' in OAuth 2.0 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Resource owner validation check validates the resource owner credentials.",
@@ -648,6 +705,7 @@
     {
       "Number": "4.3.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'httpsRequired' is set to 'true' in SAML (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "HTTPS protocol protects the integrity and confidentiality of data between the client and\nthe server.",
@@ -660,6 +718,7 @@
     {
       "Number": "4.3.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enforce 'wantAssertionsSigned' to 'true' in SAML (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A SAML (Security Assertions Markup Language) authentication assertion is issued as\nproof of an authentication event and can be signed.",
@@ -672,6 +731,7 @@
     {
       "Number": "4.3.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'authnRequestsSigned' is set to 'true' in SAML (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "SAML providers can sign the request messages for authenticity.",
@@ -684,6 +744,7 @@
     {
       "Number": "4.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'disableXPoweredBy' is set to 'true' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The disableXPoweredBy setting can reveal the server's identity.",
@@ -696,6 +757,7 @@
     {
       "Number": "4.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'preserveFullyQualifiedReferrerUrl' is set to 'false' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Setting the preserveFullyQualifiedReferrerUrl attribute to false ensures that the host for\nthe referrer URL is removed, and that the redirect is to localhost.",
@@ -708,6 +770,7 @@
     {
       "Number": "4.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logoutPageRedirectDomainNames' is set to relevant domain names for logout page redirects (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "For logout page redirects, explicit domain names can be listed.",
@@ -719,6 +782,7 @@
     {
       "Number": "4.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'hostNameExcludeList' is set to the hostnames to be excluded for web traffic (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Host names can be allowed or blocked from creating inbound TCP connections to\ndifferent HTTP endpoints.",
@@ -730,6 +794,7 @@
     {
       "Number": "4.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logoutOnHttpSessionExpire' is set to 'true' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Logout users after the HTTP session timer expires.",
@@ -742,6 +807,7 @@
     {
       "Number": "4.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'hostNameIncludeList' is set to the host names that will be allowed for web traffic (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Host names can be allowed or blocked from creating inbound TCP connections to\ndifferent HTTP endpoints.",
@@ -753,6 +819,7 @@
     {
       "Number": "4.4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'addressIncludeList' is set to the IP addresses that will be allowed for web traffic (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "IP addresses can be allowed or blocked from creating inbound TCP connections to\ndifferent HTTP endpoints.",
@@ -764,6 +831,7 @@
     {
       "Number": "4.4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'addressExcludeList' is set to the IP addresses to be excluded for web traffic (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "IP addresses can be allowed or blocked from creating inbound TCP connections to\ndifferent HTTP endpoints.",
@@ -775,6 +843,7 @@
     {
       "Number": "4.4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ''trustedSensitiveHeaderOrigin'' is set to trusted host names and IP addresses for sensitive data (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The web server plug-in uses private headers to provide information about the original\nrequest. A subset of these headers is considered sensitive. Incoming sensitive private\nheaders are not trusted from any source. To allow sensitive private header processing\nfor specific trusted sources, specify a comma-separated list of IP addresses and\nhostnames.",
@@ -787,6 +856,7 @@
     {
       "Number": "4.4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'trustedHeaderOrigin' is set to trusted host names and IP addresses (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The web server plug-in uses private headers to provide information about the original\nrequest. These headers take precedence over the HTTP host header and are used to\nselect a virtual host to service a request. To restrict private header processing to\nspecific trusted sources, specify a comma-separated list of IP addresses and\nhostnames.",
@@ -799,6 +869,7 @@
     {
       "Number": "4.4.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'logoutPageRedirectDomainNames' is set to valid host names to redirect after logout (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Once a user is logged out, the logout page redirects can be controlled to be redirected\nto a specific set of trusted domains instead of just localhost.",
@@ -810,6 +881,7 @@
     {
       "Number": "4.4.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure security constraints are specified to protect web applications (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Protect web applications by configuring security constraints for all web resources using\neither deployment descriptor and/or annotations.",
@@ -821,6 +893,7 @@
     {
       "Number": "4.4.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure application security feature is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The app security features (any of the appSecurity-* versions) enable basic features like\nauthentication, authorization and transport security. Depending on the resources in the\nservers and the security configuration needed additional security features also need to\nbe enabled.",
@@ -832,6 +905,7 @@
     {
       "Number": "4.4.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'invalidateOnUnauthorizedSessionRequestException' is set to 'false' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "When a user tries to access a session owned by another user, the\nUnauthorizedSessionRequestException is raised so the user cannot continue.",
@@ -844,6 +918,7 @@
     {
       "Number": "4.4.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Web Server Document Root does not contain information that should be private (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "WAR files contain servable content. The Web container will serve any files found in the\nroot(Web Server Document Root) of the WAR file. This is fine as long as you place only\nservable content in the root. Thus, you should never place content that shouldn't be\nshown to users in the root of the WAR. For example, don't put property files, class files,\nor other important information there. If you must place such information in the WAR file,\nplace it within the WEB-INF directory, as permitted by the servlet specification.\nInformation there is never served by the Web.",
@@ -854,6 +929,7 @@
     {
       "Number": "4.4.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure HTTP session overflow is 'disabled' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Applications that use in-memory HTTP sessions can configure if overflow is allowed and\nthe number of sessions that can be created.",
@@ -866,6 +942,7 @@
     {
       "Number": "4.4.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure uncovered http methods are denied (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Servlets are secured by URL and each URL that is to be secured must be specified in\nthe web.xml file describing the application.",
@@ -878,6 +955,7 @@
     {
       "Number": "4.4.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'disallowServeServletsByClassName' is 'disabled' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Servlets can be served by class name or via a normal URL alias.",
@@ -890,6 +968,7 @@
     {
       "Number": "4.4.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server headers on requests are removed (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "A server header contains information about the software used by the server to handle\nthe request. This information can be returned to browsers or web clients in certain\nsituations.",
@@ -902,6 +981,7 @@
     {
       "Number": "4.4.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'directoryBrowsingEnabled' is set to 'false' for web applications (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable directory browsing for your web applications. Directory browsing automatically\nlist the contents of directories that do not have an index page or welcome page present.",
@@ -914,6 +994,7 @@
     {
       "Number": "4.4.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'default-error-page' is set for web applications (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "When errors occur in a Web application or before the application dispatch, an error\nmessage is displayed to the user. By default, the app server displays an exception stack\ndump of the error. A default error handler or page should be defined for all applications.",
@@ -926,6 +1007,7 @@
     {
       "Number": "4.4.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure virtual hosts are defined to isolate applications (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Isolate applications by configuring separate virtual hosts.",
@@ -938,6 +1020,7 @@
     {
       "Number": "4.4.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure virtual hosts are Defined to isolate JMX communication and application traffic (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Isolate JMX communication and application traffic using separate virtual hosts for\napplications.",
@@ -950,6 +1033,7 @@
     {
       "Number": "4.4.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure whitelisting of virtual hosts to validate access based on originating endpoint (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict access to default and system applications based on originating endpoint.",
@@ -962,6 +1046,7 @@
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'sslEnabled' is set to 'true' within the CSIv2 Transport Layer (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The CSIv2 Transport policy configures security at the transport layer when accessing\nEJB applications using RMI/IIOP.",
@@ -974,6 +1059,7 @@
     {
       "Number": "5.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'establishTrustInClient' is set to 'required' within the CSIv2 Authentication Layer (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The CSIv2 Authentication policy configures security at the Authentication layer when\naccessing EJB applications using RMI/IIOP.",
@@ -986,6 +1072,7 @@
     {
       "Number": "5.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'identityAssertionEnabled' is set to 'true' within the CSIv2 Attribute Layer (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The CSIv2 Attribute policy configures security at the Attribute layer when accessing EJB\napplications using RMI/IIOP.",
@@ -997,6 +1084,7 @@
     {
       "Number": "5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'sslEnabled' is set to 'true' within the CSIv2 TransportLayer - needsReview/Zech (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The CSIv2 Transport policy configures security at the transport layer when accessing\nEJB applications using RMI/IIOP.",
@@ -1009,6 +1097,7 @@
     {
       "Number": "5.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'establishTrustInClient' is 'Required' for the CSIv2 Authentication Layer - needsReview/Zech (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The CSIv2 Authentication policy configures security at the Authentication layer when\naccessing EJB applications using RMI/IIOP.",
@@ -1020,6 +1109,7 @@
     {
       "Number": "5.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'identityAssertionTypes' is specified to the correct identity tokens in CSIv2 Attribute Layer - review/Zech (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The CSIv2 Attribute policy configures security at the Attribute layer when accessing EJB\napplications using RMI/IIOP.",
@@ -1031,6 +1121,7 @@
     {
       "Number": "5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure filters are configured for Java serialization (JEP 290) (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Java provides configuration to allow incoming streams of object-serialization data to be\nfiltered in order to improve both security and robustness. This allows",
@@ -1043,6 +1134,7 @@
     {
       "Number": "5.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that all appropriate EJB methods are protected (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Access to the EJB methods should be protected appropriately using roles in deployment\ndescriptor or annotations.",
@@ -1053,6 +1145,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HttpsToken' is set in WS-Security policy (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Protect JAX-WS Web services applications by enabling HTTPS secure transport in WS-\nSecurity policy. Enabling HTTPS secure transport in WS-Security policy protects JAX-\nWS web services. Enable HTTPS for secure communications.",
@@ -1064,6 +1157,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensured 'HashPassword' is set in UsernameToken WS- Security policy (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Hashing passwords in the Username token of WS-Security policy obfuscates the\npassword which is more secure.",
@@ -1075,6 +1169,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CallbackHandler is used to access private keys in keystore files (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use CallbackHandler to retrieve user password and for accessing private keys in\nkeystore files. Using the CallbackHandler method to retrieve a user's password and\naccess private keys in keystore files ___ (state benefit). Do not use plain text passwords\nin user and keystore fields for WebServices security.",
@@ -1086,6 +1181,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SOAP messages are Signed and encrypted with WS- Security policy (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Signing and encrypting SOAP messages protects JAX-WS web services.",
@@ -1097,6 +1193,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 2048 bit keys are used for signing and encrypting SOAP messages with WS-Security policy (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Using keys with at least 2048 bits in length when signing and encrypting SOAP\nmessages using WS-Security policy is more secure.",
@@ -1107,6 +1204,7 @@
     {
       "Number": "6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'AlgorithmSuite' is set to that strong algorithms for signing and encrypting messages with WS-Security policy (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Using strong signature and encryption algorithms when signing and encrypting SOAP\nmessages using WS-Security policy increases security. Using strong signature and\nencryption algorithms when signing and encrypting SOAP messages using WS-Security\npolicy is more secure.",
@@ -1118,6 +1216,7 @@
     {
       "Number": "6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'http.conduit.tlsClientParameters.disableCNCheck' is set to 'false' to enable hostname verification for JAX-WS applications (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable hostname verification in JAX-WS applications by setting the\nhttp.conduit.tlsClientParameters.diableCNCheck HTTP conduit property to false. or\nDo not disable hostname verification in JAX-WS applications by setting the\nhttp.conduit.tlsClientParameters.diableCNCheck HTTP conduit property to true. or\nEnable hostname verification in JAX-WS applications. or Do not disable hostname\nverification in JAX-WS applications.\nDisabling hostname verification in JAX-WS applications by setting the\nhttp.conduit.tlsClientParameters.diableCNCheck HTTP conduit property to false.\nDisable hostname verification in JAX-WS applications by setting the http conduit\nproperty http.conduit.tlsClientParameters.disableCNCheck to false.",
@@ -1130,6 +1229,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'hostNameExcludeList' attribute is set to a whitelist of host names (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Host names can be allowed or blocked from creating inbound TCP connections to\ndifferent HTTP endpoints.",
@@ -1141,6 +1241,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'hostNameIncludeList attribute' is set to a whitelist of host names (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Host names can be allowed or blocked from creating inbound TCP connections to\ndifferent HTTP endpoints.",
@@ -1152,6 +1253,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'addressExcludeList' attribute is set to a whitelist of hostnames (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "IP addresses can be allowed or blocked from creating inbound TCP connections to\ndifferent HTTP endpoints.",
@@ -1163,6 +1265,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'addressIncludeList' attribute is set to a whitelist of IP addresses (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "IP addresses can be allowed or blocked from creating inbound TCP connections to\ndifferent HTTP endpoints.",
@@ -1174,6 +1277,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the `useSSL` attribute is set to `true` for TLS Transport (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configuring TLS provides secure communication for JmsOutbound connections.",
@@ -1186,6 +1290,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'authentication' is set to 'true' to protect the metrics end point (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Protect access to the metrics end point in the MicroProfile feature so that only valid\nusers are allowed to access it.",
@@ -1198,6 +1303,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'zosSecurity-1.0' feature is 'enabled' for SAF authorization (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SAF role mapper should be used to perform SAF authorization checks when\naccessing applications.",
@@ -1209,6 +1315,7 @@
     {
       "Number": "9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the location attribute in the SSL configurations points to a valid SAF Keyring containing SSL/TLS certificates (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SAF Keyrings is a z/OS facility to hold the certificates that are used during the\nSSL/TLS communication.",
@@ -1220,6 +1327,7 @@
     {
       "Number": "9.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'safkeyringhw:' is set to use a hardware crypto card (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Use hardware crypto card to store to store cryptographic keys and certificates.",
@@ -1231,6 +1339,7 @@
     {
       "Number": "9.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'safRegistry' is configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SAF user registry in the z/OS Operating System is robust and secure.",
@@ -1242,6 +1351,7 @@
     {
       "Number": "10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Unused Features are Removed (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Websphere Liberty architecture provides developers with the option to tune their\nserver to only the features that they need. For example, the JDBC feature only needs to\nbe added if database access is required. If you did not want any remote administrative\naccess to the REST interface, you would remove the REST feature.",
@@ -1254,6 +1364,7 @@
     {
       "Number": "10.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Passwords are Encrypted (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Sensitive information is stored in the Liberty configuration and can be in clear text\nunless encrypted or hashed.",
@@ -1266,6 +1377,7 @@
     {
       "Number": "10.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'enableWelcomePage' is set to 'false' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The WebSphere Liberty welcome page is enabled by default and is displayed when the\nroot context “/” is accessed.",
@@ -1278,6 +1390,7 @@
     {
       "Number": "10.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'keysPassword' is set to a custom password for ltpa keys (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The LTPA keys are generated using a password, if a password is not provided, then a\ndefault password is used.",
@@ -1290,6 +1403,7 @@
     {
       "Number": "10.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'security-role' is defined for role based authorization checks for Web and EJB applications (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configuring authorization for your application is to verify whether a user or group\nbelongs to a specified role, and whether this role has the privilege to access a resource.",

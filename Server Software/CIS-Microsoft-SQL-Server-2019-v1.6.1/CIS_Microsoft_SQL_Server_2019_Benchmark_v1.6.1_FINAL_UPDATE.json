@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft SQL Server 2019 Benchmark v1.6.1",
   "document_version": "1.6.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Latest SQL Server Cumulative and Security Updates are Installed (Manual)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "SQL Server patches contain program updates that fix security and product functionality\nissues found in the software. These patches can be installed with a security update,\nwhich is a single patch, or a cumulative update which is a group of patches. The SQL\nServer version and patch levels should be the most recent compatible with the\norganizations' operational needs.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Single-Function Member Servers are Used (Manual)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "It is recommended that SQL Server software be installed on a dedicated server. This\narchitectural consideration affords security flexibility in that the database server can be\nplaced on a separate subnet allowing access only from particular hosts and over\nparticular protocols. Degrees of availability are easier to achieve as well - over time, an\nenterprise can move from a single database server to a failover to a cluster using load\nbalancing or to some combination thereof.",
@@ -29,6 +32,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Ad Hoc Distributed Queries' Server Configuration Option is set to '0' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "Enabling Ad Hoc Distributed Queries allows users to query data and execute\nstatements on external data sources. This functionality should be disabled.",
@@ -41,6 +45,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CLR Enabled' Server Configuration Option is set to '0' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "The clr enabled option specifies whether user assemblies can be run by SQL\nServer.",
@@ -55,6 +60,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Cross DB Ownership Chaining' Server Configuration Option is set to '0' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "The cross db ownership chaining option controls cross-database ownership\nchaining across all databases at the instance (or server) level.",
@@ -67,6 +73,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Database Mail XPs' Server Configuration Option is set to '0' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "The Database Mail XPs option controls the ability to generate and transmit email\nmessages from SQL Server.",
@@ -79,6 +86,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Ole Automation Procedures' Server Configuration Option is set to '0' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "The Ole Automation Procedures option controls whether OLE Automation objects\ncan be instantiated within Transact-SQL batches. These are extended stored\nprocedures that allow SQL Server users to execute functions external to SQL Server.",
@@ -91,6 +99,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remote Access' Server Configuration Option is set to '0' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "The remote access option controls the execution of local stored procedures on\nremote servers or remote stored procedures on local server.",
@@ -104,6 +113,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remote Admin Connections' Server Configuration Option is set to '0' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "The remote admin connections option controls whether a client application on a\nremote computer can use the Dedicated Administrator Connection (DAC).",
@@ -117,6 +127,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Scan For Startup Procs' Server Configuration Option is set to '0' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "The scan for startup procs option, if enabled, causes SQL Server to scan for\nand automatically run all stored procedures that are set to execute upon service startup.",
@@ -130,6 +141,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Trustworthy' Database Property is set to 'Off' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "The TRUSTWORTHY database option allows database objects to access objects in other\ndatabases under certain circumstances.",
@@ -141,6 +153,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Unnecessary SQL Server Protocols are set to 'Disabled' (Manual)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "SQL Server supports Shared Memory, Named Pipes, and TCP/IP protocols. However,\nSQL Server should be configured to use the bare minimum required based on the\norganization's needs.",
@@ -154,6 +167,7 @@
     {
       "Number": "2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SQL Server is configured to use non-standard ports (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "If installed, a default SQL Server instance will be assigned a default port of TCP:1433\nfor TCP/IP communication. Administrators can also manually configure named\ninstances to use TCP:1433 for communication. TCP:1433 is a widely known SQL\nServer port and this port assignment should be changed. In a multi-instance scenario,\neach instance must be assigned its own dedicated TCP/IP port.",
@@ -168,6 +182,7 @@
     {
       "Number": "2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Hide Instance' option is set to 'Yes' for Production SQL Server instances (Automated)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "Non-clustered SQL Server instances within production environments should be\ndesignated as hidden to prevent advertisement by the SQL Server Browser service.",
@@ -181,6 +196,7 @@
     {
       "Number": "2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'sa' Login Account is set to 'Disabled' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "The sa account is a widely known and often widely used SQL Server account with\nsysadmin privileges. This is the original login created during installation and always has\nthe principal_id=1 and sid=0x01.",
@@ -195,6 +211,7 @@
     {
       "Number": "2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'sa' Login Account has been renamed (Automated)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "The sa account is a widely known and often widely used SQL Server login with\nsysadmin privileges. The sa login is the original login created during installation and\nalways has principal_id=1 and sid=0x01.",
@@ -209,6 +226,7 @@
     {
       "Number": "2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'AUTO_CLOSE' is set to 'OFF' on contained databases (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "AUTO_CLOSE determines if a given database is closed or not after a connection\nterminates. If enabled, subsequent connections to the given database will require the\ndatabase to be reopened and relevant procedure caches to be rebuilt.",
@@ -221,6 +239,7 @@
     {
       "Number": "2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no login exists with the name 'sa' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "The sa login (e.g. principal) is a widely known and often widely used SQL Server\naccount. Therefore, there should not be a login called sa even when the original sa\nlogin (principal_id = 1) has been renamed.",
@@ -234,6 +253,7 @@
     {
       "Number": "2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'clr strict security' Server Configuration Option is set to '1' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "The clr strict security option specifies whether the engine applies the\nPERMISSION_SET on the assemblies.",
@@ -247,6 +267,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Server Authentication' Property is set to 'Windows Authentication Mode' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "Uses Windows Authentication to validate attempted connections.",
@@ -260,6 +281,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CONNECT permissions on the 'guest' user is Revoked within all SQL Server databases (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "Remove the right of the guest user to connect to SQL Server databases, except for\nmaster, msdb, tempdb, and, on AWS RDS instances, rdsadmin.",
@@ -274,6 +296,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Orphaned Users' are Dropped From SQL Server Databases (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "A database user for which the corresponding SQL Server login is undefined or is\nincorrectly defined on a server instance cannot log in to the instance and is referred to\nas orphaned and should be removed.",
@@ -285,6 +308,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SQL Authentication is not used in contained databases (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "Contained databases do not enforce password complexity rules for SQL Authenticated\nusers.",
@@ -298,6 +322,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SQL Server’s MSSQL Service Account is Not an Administrator (Manual)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "The service account and/or service SID used by the MSSQLSERVER service for a default\ninstance or <InstanceName> service for a named instance should not be a member of\nthe Windows Administrator group either directly or indirectly (via a group). This also\nmeans that the account known as LocalSystem (aka NT AUTHORITY\\SYSTEM)\nshould not be used for the MSSQL service as this account has higher privileges than the\nSQL Server service requires.",
@@ -311,6 +336,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SQL Server’s SQLAgent Service Account is Not an Administrator (Manual)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "The service account and/or service SID used by the SQLSERVERAGENT service for a\ndefault instance or SQLAGENT$<InstanceName> service for a named instance should\nnot be a member of the Windows Administrator group either directly or indirectly (via a\ngroup). This also means that the account known as LocalSystem (AKA NT\nAUTHORITY\\SYSTEM) should not be used for the SQLAGENT service as this account\nhas higher privileges than the SQL Server service requires.",
@@ -324,6 +350,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the SQL Server’s Full-Text Service Account is Not an Administrator (Manual)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "The service account and/or service SID used by the MSSQLFDLauncher service for a\ndefault instance or MSSQLFDLauncher$<InstanceName> service for a named\ninstance should not be a member of the Windows Administrator group either directly or\nindirectly (via a group). This also means that the account known as LocalSystem (aka\nNT AUTHORITY\\SYSTEM) should not be used for the Full-Text service as this account\nhas higher privileges than the SQL Server service requires.",
@@ -337,6 +364,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only the default permissions specified by Microsoft are granted to the public server role (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "public is a special fixed server role containing all logins. Unlike other fixed server\nroles, permissions can be changed for the public role. In keeping with the principle of\nleast privileges, the public server role should not be used to grant permissions at the\nserver scope as these would be inherited by all users.",
@@ -350,6 +378,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Windows BUILTIN groups are not SQL Logins (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "Prior to SQL Server 2008, the BUILTIN\\Administrators group was added as a SQL\nServer login with sysadmin privileges during installation by default. Best practices\npromote creating an Active Directory level group containing approved DBA staff\naccounts and using this controlled AD group as the login with sysadmin privileges. The\nAD group should be specified during SQL Server installation and the\nBUILTIN\\Administrators group would therefore have no need to be a login.",
@@ -364,6 +393,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Windows local groups are not SQL Logins (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "Local Windows groups should not be used as logins for SQL Server instances.",
@@ -377,6 +407,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the public role in the msdb database is not granted access to SQL Agent proxies (Automated)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "The public database role contains every user in the msdb database. SQL Agent\nproxies define a security context in which a job step can run.",
@@ -390,6 +421,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'SYSADMIN' Role is Limited to Administrative or Built-in Accounts (Manual)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "The SYSADMIN role is the highest privileged server-level role in SQL Server database\nengine. Moreover, by design built-in accounts by default are granted permission to this\nserver-level role by Microsoft design so database engine works as expected. The\nfollowing virtual accounts / Service SIDs are default members of SYSADMIN: NT\nSERVICE\\SQLWriter NT SERVICE\\Winmgmt NT SERVICE\\MSSQLSERVER (Used by\nthe SQL database engine service) NT SERVICE\\SQLSERVERAGENT(Used by the\nSQL Agent service) This means that the service accounts for the SQL Database Engine\nand SQL Agent does not need to, and should not have , their specific service accounts\nadded to the SYSADMIN group seperately, as it is not needed.\nThe built-in database sa account and service accounts are automatically created during\nSQL Server installation are required to be granted SYSADMIN role. DBA’s can create\naccounts with SYSADMIN role for support and administration. Such accounts should be\nlimited as well as protected using strict access and authorization restrictions.",
@@ -401,6 +433,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no admin role membership in MSDB database (Automated)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "Based on Microsoft design an account with DB_OWNER can elevate permissions to\nSYSADMIN",
@@ -413,6 +446,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'MUST_CHANGE' Option is set to 'ON' for All SQL Authenticated Logins (Manual)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "Whenever this option is set to ON, SQL Server will prompt for an updated password the\nfirst time the new or altered login is used.",
@@ -426,6 +460,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CHECK_EXPIRATION' Option is set to 'ON' for All SQL Authenticated Logins Within the Sysadmin Role (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "Applies the same password expiration policy used in Windows to passwords used\ninside SQL Server.",
@@ -440,6 +475,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CHECK_POLICY' Option is set to 'ON' for All SQL Authenticated Logins (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "Applies the same password complexity policy used in Windows to passwords used\ninside SQL Server.",
@@ -453,6 +489,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Maximum number of error log files' is set to greater than or equal to '12' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "SQL Server error log files must be protected from loss. The log files must be backed up\nbefore they are overwritten. Retaining more error logs helps prevent loss from frequent\nrecycling before backups can occur.",
@@ -466,6 +503,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Default Trace Enabled' Server Configuration Option is set to '1' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "The default trace provides audit logging of database activity including account creations,\nprivilege elevation and execution of DBCC commands.",
@@ -478,6 +516,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Login Auditing' is set to 'failed logins' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "This setting will record failed authentication attempts for SQL Server logins to the SQL\nServer Errorlog. This is the default setting for SQL Server.\nHistorically, this setting has been available in all versions and editions of SQL Server.\nPrior to the availability of SQL Server Audit, this was the only provided mechanism for\ncapturing logins (successful or failed).",
@@ -491,6 +530,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQL Server Audit' is set to capture both 'failed' and 'successful logins' (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "SQL Server Audit is capable of capturing both failed and successful logins and writing\nthem to one of three places: the application event log, the security event log, or the file\nsystem. We will use it to capture any login attempt to SQL Server, as well as any\nattempts to change audit policy, changes in privileged role memberships and changes\nto server settings. This will also serve to be a second source to record failed login\nattempts.",
@@ -505,6 +545,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database and Application User Input is Sanitized (Manual)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "Always validate user input received from a database client or application by testing type,\nlength, format, and range prior to transmitting it to the database server.",
@@ -517,6 +558,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CLR Assembly Permission Set' is set to 'SAFE_ACCESS' for All CLR Assemblies (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "Setting CLR Assembly Permission Sets to SAFE_ACCESS will hinder assemblies from\naccessing external system resources such as files, the network, environment variables,\nor the registry.",
@@ -531,6 +573,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Symmetric Key encryption algorithm' is set to 'AES_128' or higher in non-system databases (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "Per the Microsoft Best Practices, only the SQL Server AES algorithm options, AES_128,\nAES_192, and AES_256, should be used for a symmetric key encryption algorithm.",
@@ -544,6 +587,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Asymmetric Key Size is set to 'greater than or equal to 2048' in non-system databases (Automated)",
       "Profile Applicability": "Level 1 - Database Engine\nLevel 1 - AWS RDS",
       "Description": "Microsoft Best Practices recommend to use at least a 2048-bit encryption algorithm for\nasymmetric keys.",
@@ -557,6 +601,7 @@
     {
       "Number": "7.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Database Backups are Encrypted (Automated)",
       "Profile Applicability": "Level 2 - Database Engine",
       "Description": "Ensure Database Backups are Encrypted",
@@ -569,6 +614,7 @@
     {
       "Number": "7.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Network Encryption is Configured and Enabled (Automated)",
       "Profile Applicability": "Level 2 - Database Engine",
       "Description": "Configuring and enabling network encryption ensures traffic between the application\nand the database system is encrypted. This will ensure compliance to security\nstandards such as PCI DSS, which is required if connections are through a public\nnetwork.\nNetwork encryption can be configured in SQL Server either with self-signed certificates\nor TLS certificates.",
@@ -580,6 +626,7 @@
     {
       "Number": "7.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Databases are Encrypted with TDE (Automated)",
       "Profile Applicability": "Level 2 - Database Engine",
       "Description": "Ensure user databases are encrypted using Transparent Data Encryption (TDE).\nBackups of databases encrypted with TDE are automatically encrypted as well.",
@@ -592,6 +639,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQL Server Browser Service' is configured correctly (Manual)",
       "Profile Applicability": "Level 1 - Database Engine",
       "Description": "No recommendation is being given on disabling the SQL Server Browser service.",

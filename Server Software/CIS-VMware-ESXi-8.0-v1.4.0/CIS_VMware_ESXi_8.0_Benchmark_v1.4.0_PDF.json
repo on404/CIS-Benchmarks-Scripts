@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS VMware ESXi 8.0 Benchmark v1.4.0",
   "document_version": "1.4.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host hardware must have auditable, authentic, and up to date system & device firmware (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Hardware firmware is not immune to serious issues affecting confidentiality, integrity, or\navailability. Vulnerable system management controllers & management engines can\nprovide places for attackers to establish persistence, in order to re-infect and re-\ncompromise hosts after reboots and updates.\nEnsure that the latest firmware updates are applied to all components of your systems\nand that the firmware is authentic and supplied by your hardware manufacturer.",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host hardware must enable UEFI Secure Boot (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "UEFI Secure Boot is a security feature of the Unified Extensible Firmware Interface\n(UEFI) specification. Its primary purpose is to ensure that only signed and trusted boot\nloaders and operating system kernels are allowed to execute during the system startup.\nThis helps protect systems from malware and unauthorized software that might try to\nrun before the operating system loads. By verifying the digital signatures of bootable\napplications and drivers, Secure Boot prevents potentially harmful code from\ncompromising the boot process.",
@@ -28,6 +31,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host hardware must enable Intel TXT, if available (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Intel Xeon Scalable Processor platforms have Trusted Execution Technology, or TXT,\nthat help harden systems against malware, rootkits, BIOS & firmware attacks, and\nmore. When enabled, ESXi will take advantage of security benefits offered by this\ntechnology.",
@@ -40,6 +44,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host hardware must enable and configure a TPM 2.0 (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "ESXi can use Trusted Platform Modules (TPM) 2.0 to enable advanced security\nfeatures that prevent malware, remove dependencies, and secure hardware lifecycle\noperations.",
@@ -52,6 +57,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host integrated hardware management controller must be secure (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Many servers have integrated hardware management controllers that can be extremely\nhelpful when monitoring and updating hardware, settings, and firmware. These\ncontrollers should be checked to ensure that ALL unused functionality is disabled, ALL\nunused access methods are disabled, passwords and password controls are set, and\nfirewalling and access control is in place so that the only access is from authorized\naccess workstations for the virtualization administration team.\nAll \"first boot\" configuration options should be disabled, especially ones that reconfigure\nthe system from USB devices that are inserted. Disable or protect USB ports attached\nto the management controllers. Where possible, USB ports should be set to only permit\nkeyboards.\nDefault passwords for accounts should be changed.\nExternal information displays should be secured to prevent information leakage. Power\nand information buttons should be secured against unauthorized use.\nMany hardware management controllers provide mechanisms for alerting when\nhardware faults & configuration changes occur. You should consider those if you are not\nusing another method for hardware monitoring.",
@@ -64,6 +70,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host integrated hardware management controller must enable time synchronization (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Cryptography, audit logging, cluster operations, and incident response/forensics depend\ndeeply on synchronized time. This recommendation extends to all devices in\ninfrastructure. The recommendation for NTP is to have at least four sources.",
@@ -76,6 +83,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host integrated hardware management controller must enable remote logging of events (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The host's integrated hardware management controller provides critical out-of-band\nserver oversight. For enhanced security, it is essential to configure this controller to log\nevents remotely. This practice ensures that hardware-related logs are sent to an off-site\nlocation, protecting them from potential tampering and offering a centralized record of\nserver health and activities.",
@@ -87,6 +95,7 @@
     {
       "Number": "1.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Host integrated hardware management controller must secure authentication (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Connections to centralized authentication sources, like Active Directory, should be\ndisabled or carefully considered as attack vectors and dependency loops (for\nauthentication, authorization, DNS, DHCP, and time). Consider managing local\naccounts on these devices through the APIs and CLI interfaces provided. If Active\nDirectory must be used for authentication do authorization locally so that an attacker\nwith access to Active Directory cannot promote themselves through group membership.",
@@ -99,6 +108,7 @@
     {
       "Number": "1.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Host hardware must enable AMD SEV-ES, if available (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "AMD EPYC platforms support SEV-ES, a technology to encrypt memory and CPU\nregister state, and limit visibility to the hypervisor, in order to increase workload security\nand decrease exposure to certain types of attacks. When configured properly, vSphere\nsupports the use of SEV-ES inside guest virtual machines and containers under\nvSphere and vSphere with Tanzu. Enabling SEV-ES in system firmware eases future\nenablement inside virtual machines, containers, and guest OSes.",
@@ -111,6 +121,7 @@
     {
       "Number": "1.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Host hardware must enable Intel SGX, if available (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Intel Xeon Scalable Processor platforms have Software Guard Extensions, or SGX, a\ntechnology that helps applications protect data in system memory. When configured\nproperly, vSphere supports the use of SGX inside guest virtual machines. Enabling\nSGX in system firmware eases future enablement inside virtual machines and guest\nOSes.",
@@ -123,6 +134,7 @@
     {
       "Number": "1.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Host hardware must secure unused external hardware ports (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Unused ports, especially USB, can be used by attackers to attach storage, networking,\nand keyboards. Take reasonable steps to control access to these ports through\ndisablement, access control, and/or with other means such as solid rack doors, rack\nside panels, and flooring that makes the ports inaccessible from outside the rack when\nthe rack door is closed. Cables fit easily through many gaps in and around racks and\nrack doors, and stiff wires can be used to push them into sockets from outside the rack,\nas well as to dislodge cables to create a service disruption.\nWhere possible, USB ports should also be set to only permit keyboards.\nWhen disabling functionality like this please consider that you may need to access the\nserver using a USB keyboard during an outage or as part of lifecycle operations, and\nplan accordingly.",
@@ -135,6 +147,7 @@
     {
       "Number": "1.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Host integrated hardware management controller must deactivate internal networking (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Many servers have integrated hardware management controllers with the ability to\npresent virtual network interfaces to ESXi as a management interface. These\napproaches create potential backdoors for access and are used by adversaries to\ncircumvent network-based/perimeter firewalls, in either direction, and avoid observation\nby IDS/IPS/threat analysis tools. In many cases this functionality is not strictly\nnecessary to manage hosts.",
@@ -146,6 +159,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must run software that has not reached End of General Support status (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The \"End of General Support\" (EOGS) status indicates that the software version has\nexceeded its primary support lifecycle, during which VMware provides new security\npatches, bug fixes, and technical assistance. When a product reaches this status,\nVMware no longer releases security updates for that version for customers outside of an\nextended support contract. Thus, systems still running software past its EOGS are\npotentially exposed to unpatched vulnerabilities and other security risks.",
@@ -158,6 +172,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must have all software updates installed (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Applying updates in a timely manner according to the severity of issues contributes\ngreatly to the resilience of an environment. When applying updates, it is recommended\nto update vCenter Server first, if an update is available, and then proceed with updating\nESXi. This sequence ensures that the management layer is updated before updating\nthe ESXi hosts.\nVMware publishes advisories on security vulnerabilities; for proactive notifications\nplease subscribe to the mailing list at https://www.vmware.com/security/advisories.html",
@@ -171,6 +186,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must enable Secure Boot enforcement (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Enabling Secure Boot enforcement ensures that the host only loads UEFI drivers and\napplications with valid digital signatures, as part of the UEFI firmware standard. It\nrequires support from the server's BIOS and hypervisor boot loader, and mandates that\nall ESXi kernel modules, drivers, and VIBs be signed by VMware or a trusted partner\nsubordinate.",
@@ -183,6 +199,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "(Host image profile acceptance level must be PartnerSupported or higher (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The acceptance level on ESXi regulates the type of software that can be installed on the\nsystem, with four distinct levels: VMwareCertified, VMwareAccepted, PartnerSupported,\nand CommunitySupported. It's advised to set the acceptance level to PartnerSupported\nor higher to ensure that only tested and digitally signed vSphere Installation Bundles\n(VIBs) are allowed for installation.",
@@ -196,6 +213,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must only run binaries delivered via signed VIB (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The ESXi host is configured to only execute binaries originating from a valid, signed\nvSphere Installable Bundle (VIB) to enhance the integrity of the system. This measure\nthwarts attackers' attempts to use prebuilt toolkits on the host. The parameter governing\nthis behavior is VMkernel.Boot.execInstalledOnly with a recommended setting of True.",
@@ -208,6 +226,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must have reliable time synchronization sources (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensuring reliable time synchronization is crucial as various functions like cryptography,\naudit logging, cluster operations, and incident response/forensics are heavily dependent\non synchronized time. Utilizing at least four NTP sources is recommended for achieving\nreliable time synchronization. Alternatively, PTP can be employed for sub-millisecond\ntime accuracy, with NTP configured as a backup to maintain time synchronization\nresilience in case of primary server failure.",
@@ -221,6 +240,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must have time synchronization services enabled and running (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensure the host has time synchronization services enabled and operational as many\nfunctions such as cryptography, audit logging, cluster operations, and incident\nresponse/forensics depend on synchronized time. Services like NTP or PTP should be\nconfigured to start with the host and remain running to maintain time synchronization.",
@@ -233,6 +253,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must require TPM-based configuration encryption (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The host should enforce TPM-based configuration encryption to secure its configuration\nfiles, notably within the /etc/ directory or other namespaces. From vSphere 7.0 Update 2\nonwards, configuration files archived are encrypted, leveraging a Trusted Platform\nModule (TPM) to \"seal\" the configuration to the host, thereby enhancing security against\noffline attacks. This encryption, once enabled, is irreversible and utilizes the physical\nTPM present during installation or upgrade.",
@@ -245,6 +266,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must not suppress warnings about unmitigated hyperthreading vulnerabilities (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "It is imperative to retain hyperthreading security warnings as they indicate unmitigated\nCPU vulnerabilities. The parameter governing this behavior is\nUserVars.SuppressHyperthreadWarning, with a recommended setting of 0.",
@@ -257,6 +279,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must restrict inter-VM transparent page sharing (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Transparent Page Sharing (TPS) aids in optimizing memory usage among virtual\nmachines but under certain circumstances can be exploited to access data on adjacent\nvirtual machines unauthorizedly. By configuring the Mem.ShareForceSalting parameter,\ninter-VM TPS is restricted, enhancing isolation and security. The parameter governing\nthis behavior is Mem.ShareForceSalting with a recommended setting of 2.",
@@ -269,6 +292,7 @@
     {
       "Number": "2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must use sufficient entropy for cryptographic operations (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Starting with vSphere 8.0, ESXi has enhanced its entropy implementation to align with\nFIPS 140-3 and EAL4 certifications, ensuring a robust foundation for cryptographic\noperations. Kernel boot options dictate the activation of entropy sources on an ESXi\nhost. The parameter governing this behavior is disableHwrng = FALSE and\nentropySources = 0.",
@@ -281,6 +305,7 @@
     {
       "Number": "2.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Host must enable volatile key destruction (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "By default, ESXi ensures that pages allocated for virtual machines (VMs), userspace\napplications, and kernel threads are zeroed out at the time of allocation, to prevent the\nexposure of sensitive data like cryptographic keys to other clients. However, these keys\ncan remain in host memory for an extended period if the memory is not reused. The\nMem.MemEagerZero parameter can be configured to enforce the zeroing out of\nuserworld and guest memory pages when a userworld process or guest exits, and for\nkernel threads, memory spaces holding keys are zeroed out as soon as the secret is no\nlonger needed. This practice adheres to the NIAP Virtualization Protection Profile and\nServer Virtualization Extended Package requirements of zeroing memory that may\ncontain cryptographic keys upon process exit. The parameter governing this behavior is\nMem.MemEagerZero with a recommended setting of 1.",
@@ -293,6 +318,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host should deactivate SSH (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Secure Shell (SSH) provides remote access to the ESXi shell, enabling direct host\nconsole access or remote connectivity. Deactivating SSH is a security measure aimed\nat minimizing remote access channels to the ESXi host, restricting it to essential\nconnections only through vSphere Client, vCLI/PowerCLI, or published APIs. The\nservice status should be set to \"Stopped\", allowing manual start and stop for\ntroubleshooting or diagnostic activities when necessary.",
@@ -305,6 +331,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must deactivate the ESXi shell (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The ESXi shell is an interactive command line environment available from the Direct\nConsole User Interface (DCUI) or remotely via SSH. Activities performed from the ESXi\nShell bypass all access controls, but are logged. The recommended setting for the ESXi\nshell is to be stopped and only started manually when needed, such as when running\ndiagnostics or troubleshooting.",
@@ -317,6 +344,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must deactivate the ESXi Managed Object Browser (MOB) (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Managed Object Browser (MOB) is a web-based server application that lets you\nexamine and change system objects and configurations. It is a prudent security\nmeasure to deactivate the MOB unless it's essential for operations. The parameter\ngoverning this behavior is Config.HostAgent.plugins.solo.enableMob with a\nrecommended setting of False.",
@@ -330,6 +358,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must deactivate SLP (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Service Location Protocol (SLP) is used for the discovery and selection of network\nservices in local area networks, which simplifies configuration by allowing computers to\nfind necessary services automatically. The practice of deactivating SLP when not in use\naligns with the principle of minimizing the attack surface by shutting down non-essential\nservices. The recommended setting is to have the SLP service stopped, with the ability\nto start and stop it manually as required.",
@@ -342,6 +371,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must deactivate CIM (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Deactivating the Common Information Model (CIM) service, when not in use, aligns with\nthe principle of minimizing the attack surface by disabling non-essential services. This\naction helps in reducing the potential vectors of attack, thus bolstering the host's\nsecurity posture.",
@@ -354,6 +384,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host should deactivate SNMP (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Simple Network Management Protocol (SNMP) facilitates the management of\nnetworked devices. Minimize attack surface by disabling non-essential services. The\nrecommended setting is to have the SNMP service stopped unless required and\nconfigured securely.",
@@ -366,6 +397,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must automatically terminate idle DCUI sessions (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "By configuring a session timeout, unattended console sessions are automatically\nterminated, thereby reducing the potential security risks associated with lingering active\nsessions. The parameter governing this behavior is UserVars.DcuiTimeOut, with a\nrecommended setting of 600 (10 minutes).",
@@ -377,6 +409,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must automatically terminate idle shells (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The host should be configured to automatically terminate idle shell sessions to prevent\npotential unauthorized access due to forgotten logouts. Setting a timeout for idle SSH\nconnections ensures that any unattended sessions are closed, thereby reducing the\nsecurity risk. The parameter governing this behavior is UserVars.",
@@ -390,6 +423,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must automatically deactivate shell services (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Enabling the automatic deactivation of shell services minimizes the attack surface on\nthe host. The time window for the ESXi Shell and SSH services' availability is defined by\nUserVars.ESXiShellTimeOut, after which these services are terminated. The\nrecommended setting for this parameter is 3600.",
@@ -403,6 +437,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must not suppress warnings that the shell is enabled (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Having warnings for enabled SSH or ESXi Shell provides insight into potential security\nrisks. Disabling such warnings can mask ongoing attacks. The parameter governing this\nbehavior is UserVars.SuppressShellWarning with a recommended value of 0.",
@@ -415,6 +450,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must enforce password complexity (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The enforcement of password complexity is managed through the\nSecurity.PasswordQualityControl parameter, allowing configuration of password length,\ncharacter set requirements, and failed logon attempt restrictions. The recommended\nsetting is \"retry=3 min=disabled,15,15,15,15 max=64 similar=deny passphrase=3\".",
@@ -427,6 +463,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must lock an account after a specified number of failed login attempts (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The security control involves restricting account access following a specified number of\nfailed login attempts, acting as a deterrent against brute-force attacks. This control is\napplicable for SSH and vSphere Web Services SDK access, though not for the Direct\nConsole Interface (DCUI) and the ESXi Shell. A default setting allows five failed\nattempts before account lockout, with automatic unlock after 15 minutes. The parameter\ngoverning this behavior is Security.AccountLockFailures with a recommended setting of\n5.",
@@ -439,6 +476,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must unlock accounts after a specified timeout period (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensuring that user accounts on the ESXi host are automatically unlocked after a\nspecified period contributes to a balance between security and operational usability.\nThis mechanism reactivates idle accounts promptly while mitigating potential\nunauthorized access risks. It's configured through a specific parameter which, when\nadjusted, defines the duration of the lockout period. The parameter governing this\nbehavior is Security.AccountUnlockTime with a recommended setting of 900 seconds.",
@@ -451,6 +489,7 @@
     {
       "Number": "3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must configure the password history setting to restrict the reuse of passwords (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The goal is to inhibit the reuse of past passwords, acting as a deterrent against potential\nsecurity breaches stemming from the exploitation of old, compromised credentials. This\nis achieved by configuring the Security.PasswordHistory parameter, which specifies the\nnumber of unique passwords a user must cycle through before a previous password\ncan be reused. The recommended setting for this parameter is 5.",
@@ -464,6 +503,7 @@
     {
       "Number": "3.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must be configured with an appropriate maximum password age (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Implementing a maximum password age, as determined by the\nSecurity.PasswordMaxDays parameter, is aligned with modern password policies\noutlined in NIST 800-63B Section 5.1.1.2, which argue against forced periodic password\nchanges provided that passwords have sufficient complexity. The parameter governing\nthis behavior is Security.PasswordMaxDays with a recommended setting of 99999.",
@@ -476,6 +516,7 @@
     {
       "Number": "3.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must configure a session timeout for the API (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "A designated timeout ensures that sessions are not left open indefinitely, thereby\nreducing the exposure window for potential security threats. The parameter governing\nthis behavior is Config.HostAgent.vmacore.soap.sessionTimeout with a recommended\nsetting of 30 seconds.",
@@ -488,6 +529,7 @@
     {
       "Number": "3.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must automatically terminate idle host client sessions (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Configuring the host to automatically terminate idle host client sessions helps mitigate\nsecurity risks associated with unattended sessions, which could potentially be exploited.\nThe recommended setting for this control is a timeout value of 900. The parameter\ngoverning this behavior is UserVars.HostClientSessionTimeout.",
@@ -500,6 +542,7 @@
     {
       "Number": "3.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must have an accurate DCUI.Access list (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The DCUI.Access parameter in VMware ESXi is used to specify a list of users who are\npermitted to access the Direct Console User Interface (DCUI) of the ESXi host,\nespecially when Lockdown Mode is enabled. This parameter helps in controlling and\nsecuring access to the ESXi host by allowing only authorized users to override\nLockdown Mode and access the DCUI, particularly in scenarios where the host\nbecomes isolated from vCenter. The parameter governing this behavior is\nDCUI.Access.",
@@ -513,6 +556,7 @@
     {
       "Number": "3.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must have an accurate Exception Users list (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Establishing an accurate Exception Users list is essential for managing user privileges\nduring lockdown mode. Users on this list retain their privileges, making it imperative to\ninclude only those necessary for direct host access like service accounts for third-party\nsolutions. Ensuring a well-maintained list mitigates the risk associated with unauthorized\nactions, especially during host isolation scenarios in lockdown mode.",
@@ -525,6 +569,7 @@
     {
       "Number": "3.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must enable lockdown mode (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Implementing lockdown mode restricts direct access to ESXi hosts, mandating\nmanagement via vCenter Server to uphold defined roles and access controls, mitigating\nrisks associated with unauthorized or insufficiently audited activities. Exception Users\nlist serves as an override mechanism, permitting specified users direct access even in\nlockdown mode. This mode offers a balanced approach between security and\noperational flexibility compared to the stricter lockdown mode which, if connectivity to\nvCenter Server is lost, necessitates host rebuilding.",
@@ -537,6 +582,7 @@
     {
       "Number": "3.21",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Host should enable strict lockdown mode (Automated)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Enabling lockdown mode disables direct local access to an ESXi host, requiring the host\nbe managed remotely from vCenter Server.\nThere are some operations, such as backup and troubleshooting, that require direct\naccess to the host. In these cases, lockdown mode can be disabled on a temporary\nbasis for specific hosts as needed, and then re-enabled when the task is completed.\nNote: Lockdown mode does not apply to users who log in using authorized keys. Also,\nusers in the DCUI.Access list for each host are allowed to override lockdown mode and\nlog in to the DCUI. By default, the \"root\" user is the only user listed in the DCUI.Access\nlist.",
@@ -549,6 +595,7 @@
     {
       "Number": "3.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must deny shell access for the dcui account (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The dcui account, utilized for process isolation for the Direct Console User Interface\n(DCUI), possesses shell access which, when deactivated, minimizes the attack surface.\nThis action is a proactive measure to enhance system security.",
@@ -561,6 +608,7 @@
     {
       "Number": "3.23",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Host must deny shell access for the vpxuser account (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Deactivating shell access for the vpxuser account enhances security by enforcing an\n\"API only\" stance for predefined non-root ESXi users such as vpxuser and dcui.",
@@ -573,6 +621,7 @@
     {
       "Number": "3.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must display a login banner for the DCUI and Host Client (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Enabling a login banner on the Direct Console User Interface (DCUI) and the Host\nClient interfaces provides a mechanism to display legal notices or organizational\nannouncements at login. The parameter governing this behavior is\nAnnotations.WelcomeMessage, with the recommended value being a text string aligned\nwith organizational or legal advisories.",
@@ -584,6 +633,7 @@
     {
       "Number": "3.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must display a login banner for SSH connections (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "ESXi facilitates the display of a login message, primarily aimed to deter unauthorized\naccess and inform legitimate users regarding system usage obligations, particularly\nduring SSH connections. The text for this display is defined by a specific parameter,\nwhich is advisable to be configured, especially when SSH is active, albeit it's\nrecommended to keep SSH in a stopped state barring troubleshooting scenarios. The\nparameter governing this behavior is Config.Etc.Issue.",
@@ -596,6 +646,7 @@
     {
       "Number": "3.26",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must enable the highest version of TLS supported (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The host should be configured to operate using the highest version of TLS supported to\nensure secure communications. ESXi 8, by default, comes with TLS 1.2 enabled,\nalthough re-enabling other protocols is possible if required. Employing the highest\nversion of TLS aids in protecting against known vulnerabilities present in older versions.\nThe parameter governing this behavior is UserVars.ESXiVPsDisabledProtocols with the\nrecommended setting of \"sslv3,tlsv1,tlsv1.1\".",
@@ -608,6 +659,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must configure a persistent log location for all locally stored system logs (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Configure the Syslog.global.logDir parameter to specify a persistent directory for system\nlogs, ensuring they are retained across reboots. This can be set to a directory on\nmounted NFS or VMFS volumes, other than the default which is an in-memory\nfilesystem that retains only a single day's worth of logs.",
@@ -621,6 +673,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must transmit system logs to a remote log collector (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Transmitting system logs to a remote log collector ensures that ESXi logs are stored in\na secure and centralized manner. This centralization not only allows for the streamlined\nmonitoring of all hosts through a single tool but also facilitates aggregate analysis and\nsearching capabilities.",
@@ -633,6 +686,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must log sufficient information for events (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Set the Syslog.global.logLevel parameter to \"info\" to ensure that audit logs capture\nsufficient information for diagnosing issues and investigating security events. This\nsetting strikes a balance between log verbosity and storage utilization. The parameter\ngoverning this behavior is Syslog.global.logLevel with a recommended setting of info.",
@@ -644,6 +698,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must set the logging informational level to info (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Set the logging informational level to \"info\" via the Config.HostAgent.log.level parameter\nto ensure audit logs contain adequate data for diagnostics and forensics. This level\nprovides a balanced amount of detail, suitable for routine analysis and investigation.\nThe parameter governing this behavior is Config.HostAgent.log.level with a\nrecommended setting of info.",
@@ -655,6 +710,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must deactivate log filtering (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Log filtering can be employed to diminish the frequency of repetitive log entries and to\npreclude specific log events entirely. By employing the Syslog.global.logFilters\nconfiguration parameter, one can stipulate filtering criteria, which when met, will cause\nthe designated log events to be excluded from the system logs. The control aids in\nmaintaining a clean, informative logging environment by filtering out unwanted or\nredundant log entries. The parameter governing this behavior is\nSyslog.global.logFiltersEnable with a recommended setting of FALSE.",
@@ -666,6 +722,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must enable audit record logging (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Enabling audit record logging on ESXi hosts ensures the local storage of audit records,\nproviding a trail of activities performed on the host. This measure is pivotal for\naccountability, troubleshooting, and security investigations. The parameter governing\nthis behavior is Syslog.global.auditRecord.storageEnable with a recommended setting\nof TRUE.",
@@ -677,6 +734,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must configure a persistent log location for all locally stored audit records (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Configuring a persistent log location for locally stored audit records on ESXi hosts is\ncritical to ensure audit continuity. When the \"/scratch\" directory is linked to\n\"/tmp/scratch\", only a day's worth of records are retained, and they are reinitialized upon\neach reboot, creating a security risk. A persistent datastore, except a vSAN datastore,\nshould be designated for audit record logging to preserve records across reboots. The\nparameter governing this behavior is Syslog.global.auditRecord.storageDirectory.",
@@ -688,6 +746,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must store one week of audit records (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensuring a local storage capacity for a week's worth of audit records is imperative,\nespecially when a remote audit record storage facility is used. This provision is critical\nduring anticipated interruptions in record delivery to the remote facility, preventing loss\nor overwriting of audit records. The parameter governing this behavior is\nSyslog.global.auditRecord.storageCapacity with a recommended setting of 100.",
@@ -699,6 +758,7 @@
     {
       "Number": "4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must transmit audit records to a remote log collector (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This control enables the forwarding of audit records from the ESXi host to a designated\nlog collector, aiding in real-time monitoring and analysis. The parameter governing this\nbehavior is Syslog.global.auditRecord.remoteEnable with a recommended setting of\nTRUE.",
@@ -710,6 +770,7 @@
     {
       "Number": "4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must verify certificates for TLS remote logging endpoints (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "When engaging in remote logging activities, it is of utmost importance to ensure that the\nlogging endpoint is genuine and secure. To achieve this, hosts should verify the TLS\ncertificates of these endpoints. This verification provides assurance that the endpoint is\nboth authentic and trustworthy, mitigating the risk of transmitting logs to potentially\nmalicious or untrusted entities. The parameter governing this behavior is\nSyslog.global.certificate.checkSSLCerts with a recommended setting of TRUE.",
@@ -721,6 +782,7 @@
     {
       "Number": "4.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must use strict x509 verification for TLS-enabled remote logging endpoints (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "When employing remote logging with TLS-enabled endpoints, it is essential to ensure\nthe utmost integrity and authenticity of the certificates in use. The \"x509-strict\" option\nprovides a higher level of security by performing additional validity checks on CA root\ncertificates during the verification process. This increased scrutiny ensures that only\ngenuinely authenticated and trusted certificates are accepted, minimizing potential\nvulnerabilities. The parameter governing this behavior is\nSyslog.global.certificate.strictX509Compliance with a recommended setting of TRUE.",
@@ -732,6 +794,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host firewall must only allow traffic from authorized networks (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The host's firewall is designed to block all incoming and outgoing network traffic by\ndefault, unless exceptions are explicitly made, thus minimizing the attack surface and\nbarring unauthorized access. The firewall settings, while simplistic, are akin to router\nACLs, and might require reflexive rules to be configured for certain network scenarios.\nThrough the VMware Host Client, restrictions can be placed on a per-IP basis to only\nallow traffic from authorized networks, aligning with the security control's recommended\nvalue of permitting connections solely from authorized infrastructure and administration\nworkstations.",
@@ -744,6 +807,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must block network traffic by default (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "By default, the host is configured to block all incoming and outgoing network traffic,\nexcept for the traffic pertaining to services enabled in the host security profile. This\nconfiguration is pivotal in reducing the attack surface and averting unauthorized access\nto the host. Even though there isn't a specific configuration parameter provided, the\nfirewall settings are manageable through the VMware Host Client, wherein rules can be\nspecified to allow or deny traffic for each service on a per-IP basis, ensuring only\nauthorized networks have access.",
@@ -755,6 +819,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must restrict use of the dvFilter network API (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Net.DVFilterBindIpAddress parameter controls the use of the dvFilter network API,\nallowing network information to be sent to a specified IP address. If enabled with a\ncompromised IP address, unauthorized network access to other virtual machines on the\nhost could occur. It's essential to keep this parameter unconfigured, unless required by\na product like VMware NSX. The parameter governing this behavior is\nNet.DVFilterBindIpAddress with a recommended setting of \"\".",
@@ -768,6 +833,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must filter Bridge Protocol Data Unit (BPDU) packets (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "To prevent cascading lockout of uplink interfaces from the ESXi host, the\nNet.BlockGuestBPDU parameter can be set to 1, enabling BPDU Filter to drop BPDU\npackets sent from virtual machines to the physical switch. This is crucial as ESXi's\nStandard and Distributed Virtual Switches do not support STP, making them prone to\nnetwork loops if BPDUs are unfiltered. The parameter governing this behavior is\nNet.BlockGuestBPDU with a recommended setting of 1.",
@@ -779,6 +845,7 @@
     {
       "Number": "5.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Host should deactivate virtual hardware management network interfaces (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Hardware management controllers may present virtual or USB NICs to the host,\npotentially serving as backdoors if left active. It's recommended to deactivate these\ninterfaces both in the hardware configuration and within ESXi to prevent unauthorized\naccess. The parameter governing this behavior is Net.BMCNetworkEnable with a\nrecommended value of 0.",
@@ -790,6 +857,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host should reject forged transmits on standard virtual switches and port groups (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Setting the \"Forged transmits\" option to \"Reject\" helps prevent MAC impersonation by\ncomparing the source MAC address from the guest operating system with the effective\nMAC address of its virtual machine adapter. If there's a mismatch, the packet is\ndropped, preventing potential malicious activities through impersonated MAC\naddresses.",
@@ -802,6 +870,7 @@
     {
       "Number": "5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host should reject MAC address changes on standard virtual switches and port groups (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Enforcing MAC address stability on standard virtual switches and port groups prevents\nMAC impersonation by disallowing changes to the MAC address by virtual machines.\nThis mitigates the risk of malicious activities initiated by impersonating authorized\nnetwork adapters.",
@@ -814,6 +883,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host should reject promiscuous mode requests on standard virtual switches and port groups (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Enabling promiscuous mode allows all virtual machines in a port group to read all\npackets transmitted across it, regardless of the intended recipient. Rejecting\npromiscuous mode requests on standard virtual switches and port groups prevents\nunauthorized packet inspection, enhancing network isolation and data privacy.",
@@ -827,6 +897,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must restrict access to a default or native VLAN on standard virtual switches (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "ESXi does not use the concept of native VLAN, so do not configure port groups to use\nthe native VLAN ID. If the default value of 1 for the native VLAN is being used, the ESXi\nServer virtual switch port groups should be configured with any value between 2 and\n4094. Otherwise, ensure that the port group is not configured to use whatever value is\nset for the native VLAN.",
@@ -838,6 +909,7 @@
     {
       "Number": "5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must restrict the use of Virtual Guest Tagging (VGT) on standard virtual switches (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "When a port group is set to VLAN 4095 on standard virtual switches, it enables Virtual\nGuest Tagging (VGT), letting all network frames pass to the attached virtual machines\n(VMs) without altering the VLAN tags. This requires VMs to process VLAN information\nthemselves via an 802.1Q driver. Only authorized and capable VMs should be allowed\nto use VGT to prevent potential network issues like denial of service or unauthorized\nVLAN traffic interaction.",
@@ -850,6 +922,7 @@
     {
       "Number": "5.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must isolate management communications (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensure that only vmk interfaces designated for management purposes have\nmanagement services enabled to uphold network isolation and security. Incorrect\nconfiguration may undermine security efforts by breaching network isolation principles.",
@@ -861,6 +934,7 @@
     {
       "Number": "6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host CIM services, if enabled, must limit access (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Common Information Model (CIM) system allows for hardware-level management\nfrom remote applications through standard APIs. Ensuring only minimal access\nnecessary to these applications is imperative to prevent potential security compromises.\nA dedicated service account, specific to each CIM application, should be created to limit\naccess and privileges.",
@@ -873,6 +947,7 @@
     {
       "Number": "6.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must isolate storage communications (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Isolating storage communications through zoning and Logical Unit Number (LUN)\nmasking is instrumental in segregating Storage Area Network (SAN) activity. Zoning\ndefines the connections between host bus adapters (HBAs) and targets, ensuring\ndevices outside a zone remain invisible to the devices within, thus facilitating the\nindependent management of zones such as testing and production. On the other hand,\nLUN masking controls the visibility and accessibility of LUNs to different hosts, further\nenhancing the granularity of access control within the storage network. By implementing\nthese measures, the attack surface of the SAN is reduced, non-ESXi systems are\nprevented from accessing the SAN, and separation of environments like test and\nproduction is achieved.",
@@ -885,6 +960,7 @@
     {
       "Number": "6.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host must ensure all datastores have unique names (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensuring unique naming for datastores is crucial to avoid potential errors that could\naffect the integrity and availability of data. A descriptive and unique name for each\ndatastore facilitates better identification and management. Although there's no specific\nparameter to enforce this, manual or automated naming conventions should be adhered\nto.",
@@ -896,6 +972,7 @@
     {
       "Number": "6.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host iSCSI client, if enabled, must employ bidirectional/mutual CHAP authentication (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Implementing bidirectional CHAP authentication for iSCSI connections elevates security\nby necessitating mutual verification between the initiator (client) and target (server),\nensuring data integrity during transmission. Configuration involves setting the iSCSI\nstorage adapter authentication to \"Use bidirectional CHAP\" and providing the requisite\ncredentials. This setup ensures that all communication between the client and server\nremains secure and unaltered, significantly reducing the risk of data interception by\nunauthorized entities. The parameter governing this behavior is set iSCSI storage\nadapter authentication to \"Use bidirectional CHAP\" with a recommended setting of\nEnabled.",
@@ -909,6 +986,7 @@
     {
       "Number": "6.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host iSCSI client, if enabled, must employ unique CHAP authentication secrets (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Challenge-Handshake Authentication Protocol (CHAP) requires both client and host to\nknow a secret to establish a connection. It is essential to employ unique CHAP\nauthentication secrets for each iSCSI session to ensure secure communications. The\nparameter governing this behavior is outlined in the iSCSI or iSER storage adapter\nconfiguration under CHAP settings.",
@@ -922,6 +1000,7 @@
     {
       "Number": "6.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SNMP services, if enabled, must limit access (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "To manage hosts securely, if SNMP is enabled, access must be restricted. Preferably,\nSNMPv3 should be employed as it offers superior security through key authentication\nand encryption compared to SNMPv1 or SNMPv2. Configuring the destination for\nSNMP traps is essential for ensuring monitoring data is directed to a legitimate and\nsecure host.",
@@ -934,6 +1013,7 @@
     {
       "Number": "6.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must use FIPS 140-2/140-3 validated ciphers (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "For enhanced security, if the SSH daemon is enabled on the host, it must utilize FIPS\n140-2/140-3 validated ciphers. This requirement ensures the encryption standards are\nrobust and compliant with regulatory mandates.",
@@ -945,6 +1025,7 @@
     {
       "Number": "6.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must use FIPS 140-2/140-3 validated cryptographic modules (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "When enabled, the SSH daemon on the host should employ FIPS 140-2/140-3\nvalidated cryptographic modules provided by OpenSSH. Although these modules are\nenabled by default, they can be deactivated for backward compatibility, thus auditing\nand ensuring the correct setting is crucial for maintaining security standards.",
@@ -956,6 +1037,7 @@
     {
       "Number": "6.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must not allow use of gateway ports (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "When enabled, the SSH daemon on the host should have the gateway ports feature\ndisabled to prevent remote hosts from forwarding connections. This is a hardening\nmeasure to ensure that the SSH service is securely configured against potential\nforwarding misuses.",
@@ -967,6 +1049,7 @@
     {
       "Number": "6.5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must not allow host-based authentication (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensuring the SSH daemon on the host disallows host-based authentication is a crucial\nstep towards hardening system services. This prevents a host from authenticating on\nbehalf of the users, thereby enforcing individual accountability and minimizing the risk of\nunauthorized access.",
@@ -978,6 +1061,7 @@
     {
       "Number": "6.5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must set a timeout count on idle sessions (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Setting a timeout count on idle SSH sessions ensures that inactive sessions are\nautomatically disconnected after a specified period. This period is calculated by\nmultiplying the timeout count with the idle timeout interval. Automatic disconnection of\nidle sessions reduces the window of opportunity for unauthorized access.",
@@ -989,6 +1073,7 @@
     {
       "Number": "6.5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must set a timeout interval on idle sessions (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Implementing a timeout interval on idle SSH sessions ensures that any inactive session\ngets disconnected after a certain period, improving the security posture. The total\ntimeout duration is calculated by multiplying the timeout count by the idle timeout\ninterval.",
@@ -1000,6 +1085,7 @@
     {
       "Number": "6.5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must display the system login banner before granting access (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Implementing a system login banner before granting SSH access ensures that crucial\ninformation or notices are conveyed to users attempting to login. The banner text is set\nthrough the host's Config.Etc.Issue advanced parameter.",
@@ -1011,6 +1097,7 @@
     {
       "Number": "6.5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must ignore .rhosts files (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ignoring .rhosts files is crucial in hardening the SSH daemon on the host, ensuring that\ntrust relationships are explicitly defined and not implicitly accepted, thereby reducing the\nattack surface.",
@@ -1023,6 +1110,7 @@
     {
       "Number": "6.5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must disable stream local forwarding (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Disabling stream local forwarding on the SSH daemon ensures that no Unix domain\nsockets are forwarded, thus enforcing a security boundary. This measure aids in\nmaintaining the integrity and confidentiality of the system.",
@@ -1034,6 +1122,7 @@
     {
       "Number": "6.5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must disable TCP forwarding (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Disabling TCP forwarding in the SSH daemon is a measure to prevent potential\nunauthorized tunneling and forwarding activities that could lead to data leaks or\nunauthorized data access. This measure adds a layer of security to the SSH service\nwhen enabled, making the system more resilient against certain types of network\nattacks.",
@@ -1046,6 +1135,7 @@
     {
       "Number": "6.5.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must not permit tunnels (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Preventing tunnel creation in the SSH daemon is a security measure aimed at thwarting\nunauthorized network tunneling through the host. This control, when enforced, helps\nmitigate the risks associated with potential data exfiltration or unauthorized network\naccess that could occur via SSH tunnels.",
@@ -1058,6 +1148,7 @@
     {
       "Number": "6.5.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Host SSH daemon, if enabled, must not permit user environment settings (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Preventing user environment settings in the SSH daemon ensures a consistent and\ncontrolled environment, reducing the attack surface by limiting the customization of the\nSSH environment by users.",
@@ -1070,6 +1161,7 @@
     {
       "Number": "7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Virtual machines must enable Secure Boot (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Enable Secure Boot on virtual machines to ensure that only authenticated code runs\nfrom the firmware up through the operating system, thus providing a fundamental\nsecurity measure against boot-time malware and unauthorized code execution.\nSupported by all modern guest operating systems, Secure Boot employs public key\ncryptography to validate the firmware, boot loader, drivers, and OS kernel at boot time.",
@@ -1082,6 +1174,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must require encryption for vMotion (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Requiring encryption for vMotion ensures the secure transfer of data among virtual\nmachines. While the default 'opportunistic' encryption setting generally provides\nencryption due to prevalent AES-NI support, enforcing 'required' encryption eradicates\nthe possibility of unencrypted transfers. The parameter governing this behavior is VM\nConfiguration with the recommended setting being required.",
@@ -1094,6 +1187,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must require encryption for Fault Tolerance (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Requiring encryption for Fault Tolerance in virtual machines is critical for ensuring\nsecure data transmission between primary and secondary VMs, especially in\nenvironments where sensitive data is processed. While the default setting 'opportunistic'\nmay result in encryption due to widespread AES-NI support in vSphere-compatible\nhardware, enforcing the 'required' setting for encryption guarantees that no unencrypted\noperations occur. The parameter governing this behavior is VM Configuration with a\nrecommended setting of ftEncryptionRequired.",
@@ -1106,6 +1200,7 @@
     {
       "Number": "7.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Virtual machines should deactivate 3D graphics features when not required (Automated)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Due to performance reasons, modern graphic rendering is done within a dedicated\ngraphic processing unit (GPU). Virtual machines can use the host-based GPU for such\noperations as well. Such dedicated hardware is typically accessed by using complex\nAPIs like OpenGL and DirectX. This hardware-based 3D acceleration should be\ndisabled if it is not needed.",
@@ -1118,6 +1213,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must be configured to lock when the last console connection is closed (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Configuring virtual machines to lock upon closing the last console connection enhances\nsecurity by mitigating the risk of unauthorized access via open console sessions. This\nconfiguration is particularly useful in environments where multiple users have access to\nthe console. The parameter governing this behavior is tools.guest.desktop.autolock with\nthe recommended setting being TRUE.",
@@ -1130,6 +1226,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must limit console sharing. (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "By default, remote console sessions can be connected to by more than one user at a\ntime. Permit only one remote console connection to a VM at a time. Other attempts will\nbe rejected until the first connection disconnects.",
@@ -1141,6 +1238,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must limit PCI/PCIe device passthrough functionality (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "DirectPath I/O features provide virtual machines the ability to directly access system\nhardware, which while advantageous for performance, can impact risk mitigation tools\nlike vMotion, DRS, and High Availability. It also opens up a potential attack vector for\nprivileged hardware access. It is crucial to ensure that only necessary VMs have this\nprivilege and that compensatory measures are taken within the guest OS to enhance\nsecurity.",
@@ -1153,6 +1251,7 @@
     {
       "Number": "7.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unauthorized modification and disconnection of devices is disabled (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "In a virtual machine, users and processes without root or administrator privileges can\ndisconnect devices, such as network adapters and CD-ROM drives, and modify device\nsettings within the guest operating system. These actions should be prevented.",
@@ -1164,6 +1263,7 @@
     {
       "Number": "7.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must prevent unauthorized connection of devices (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "In a virtual machine, users and processes without root or administrator privileges can\nconnect devices, such as network adapters and CD-ROM drives. This should be\nprevented.",
@@ -1175,6 +1275,7 @@
     {
       "Number": "7.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must remove unnecessary audio devices (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Removing unnecessary devices from virtual machines minimizes the attack surface and\nreduces potential pathways for data exfiltration or unauthorized data capture. This\npractice aligns with the principle of least functionality, ensuring that VMs have only the\nessential components required to perform their designated functions.",
@@ -1187,6 +1288,7 @@
     {
       "Number": "7.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must remove unnecessary AHCI devices (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Removing unnecessary devices from virtual machines minimizes the attack surface and\nreduces potential pathways for data exfiltration or unauthorized data capture. This\npractice aligns with the principle of least functionality, ensuring that VMs have only the\nessential components required to perform their designated functions.",
@@ -1199,6 +1301,7 @@
     {
       "Number": "7.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must remove unnecessary USB/XHCI devices (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Removing unnecessary devices from virtual machines minimizes the attack surface and\nreduces potential pathways for data exfiltration or unauthorized data capture. This\npractice aligns with the principle of least functionality, ensuring that VMs have only the\nessential components required to perform their designated functions.",
@@ -1211,6 +1314,7 @@
     {
       "Number": "7.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must remove unnecessary serial port devices (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Removing unnecessary devices from virtual machines minimizes the attack surface and\nreduces potential pathways for data exfiltration or unauthorized data capture. This\npractice aligns with the principle of least functionality, ensuring that VMs have only the\nessential components required to perform their designated functions.",
@@ -1222,6 +1326,7 @@
     {
       "Number": "7.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must remove unnecessary parallel port devices (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Removing unnecessary devices from virtual machines minimizes the attack surface and\nreduces potential pathways for data exfiltration or unauthorized data capture. This\npractice aligns with the principle of least functionality, ensuring that VMs have only the\nessential components required to perform their designated functions.",
@@ -1234,6 +1339,7 @@
     {
       "Number": "7.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Virtual machines must remove unnecessary CD/DVD devices (Automated)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Removing unnecessary devices from virtual machines minimizes the attack surface and\nreduces potential pathways for data exfiltration or unauthorized data capture. This\npractice aligns with the principle of least functionality, ensuring that VMs have only the\nessential components required to perform their designated functions.",
@@ -1246,6 +1352,7 @@
     {
       "Number": "7.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must remove unnecessary floppy devices (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Removing unnecessary devices from virtual machines minimizes the attack surface and\nreduces potential pathways for data exfiltration or unauthorized data capture. This\npractice aligns with the principle of least functionality, ensuring that VMs have only the\nessential components required to perform their designated functions.",
@@ -1258,6 +1365,7 @@
     {
       "Number": "7.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must deactivate console drag and drop operations (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "VM console drag and drop operations should be disabled.",
@@ -1269,6 +1377,7 @@
     {
       "Number": "7.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must deactivate console copy operations (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Deactivating console copy operations is critical for preventing data transfer between the\nvirtual machine and the local client, irrespective of the access method, whether via Web\nConsole, VMRC, or others. The parameter governing this behavior is\nisolation.tools.copy.disable with a recommended setting of TRUE or Undefined.",
@@ -1282,6 +1391,7 @@
     {
       "Number": "7.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must deactivate console paste operations (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Disabling console paste operations on virtual machines obstructs data transfer from the\nlocal client to the VM, irrespective of the access method - be it Web Console, VMRC, or\nanother console. This security measure aims to curtail potential avenues for\nunauthorized data transfer into the virtual environment. The parameter governing this\nbehavior is isolation.tools.paste.disable with a recommended setting of TRUE or\nUndefined.",
@@ -1295,6 +1405,7 @@
     {
       "Number": "7.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must limit access through the \"dvfilter\" network API (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The dvFilter interface facilitates network traffic filtering and inspection, predominantly via\ntools like NSX. It's vital to allow only authorized tools to access this interface to uphold\nnetwork security. Unauthorized access could lead to illicit network traffic inspection or\nmisuse. The parameter governing this behavior is ethernet*.filter*.name with a\nrecommended setting of Not Present.",
@@ -1307,6 +1418,7 @@
     {
       "Number": "7.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must deactivate virtual disk shrinking operations (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Disabling virtual disk shrinking on virtual machines prevents potential disk unavailability\nissues. This operation is usually restricted for non-administrative users within the guest\nenvironment. The parameter governing this behavior is isolation.tools.diskShrink.disable\nwith a recommended setting of TRUE or Undefined.",
@@ -1320,6 +1432,7 @@
     {
       "Number": "7.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must deactivate virtual disk wiping operations (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Wiping a virtual disk reclaims all unused space in it. If there is empty space in the disk,\nthis process reduces the amount of space the virtual disk occupies on the host drive. If\nvirtual disk wiping is done repeatedly, it can cause the virtual disk to become\nunavailable while wiping occurs. In most datacenter environments, disk wiping is not\nneeded, but normal users and processes--without administrative privileges--can issue\ndisk wipes unless the feature is disabled.",
@@ -1332,6 +1445,7 @@
     {
       "Number": "7.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must restrict sharing of memory pages with other VMs (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Configuring virtual machines with the sched.mem.pshare.salt option restricts\nTransparent Page Sharing (TPS) among different VMs, mitigating the risk of\nunauthorized data access under certain conditions. By doing so, each VM operates with\na distinct memory sharing pool, thereby enhancing isolation and security. The\nparameter governing this behavior is sched.mem.pshare.salt.",
@@ -1344,6 +1458,7 @@
     {
       "Number": "7.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must not be able to obtain host information from the hypervisor (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Configure VMware Tools to disable host information from being sent to guests unless a\nparticular VM requires this information for performance monitoring purposes.",
@@ -1356,6 +1471,7 @@
     {
       "Number": "7.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must enable diagnostic logging (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Enabling diagnostic logging on virtual machines facilitates forensic analysis and\ntroubleshooting by collecting necessary operational data. The parameter governing this\nbehavior is Enable Logging with a recommended setting of TRUE.",
@@ -1368,6 +1484,7 @@
     {
       "Number": "7.26",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must limit the number of retained diagnostic logs (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Limiting the number of retained diagnostic logs in virtual machines helps in managing\ndatastore space effectively without hampering diagnostic capabilities. The parameter\ngoverning this behavior is log.keepOld with a recommended setting of 10 or Undefined.",
@@ -1379,6 +1496,7 @@
     {
       "Number": "7.27",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must limit the size of diagnostic logs (Automated)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Limiting the size of diagnostic logs on virtual machines ensures efficient utilization of\ndatastore space, particularly beneficial for long-running VMs. This control assists in\nmaintaining an optimal balance between diagnostic capabilities and storage resources.\nThe parameter governing this behavior is log.rotateSize.",
@@ -1391,6 +1509,7 @@
     {
       "Number": "7.28",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Virtual machines must limit informational messages from the virtual machine to the VMX file (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Limit the number of informational messages from the virtual machine to the VMX file to\nprevent the file from exceeding its default size of 1MB, thereby avoiding potential denial\nof service situations due to a full datastore. The parameter governing this behavior is\ntools.setInfo.sizeLimit with a recommended setting of 1048576 or Undefined.",
@@ -1403,6 +1522,7 @@
     {
       "Number": "7.29",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Virtual machines should have virtual machine hardware version 19 or newer (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Upgrade to hardware version 19 or newer to access enhanced features and better\nperformance. Test the upgrades and ensure compatibility across all operational\nlandscapes.",
@@ -1415,6 +1535,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "VMware Tools must be a version that has not reached End of General Support status (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensuring VMware Tools is running a version that has not reached its End of General\nSupport (EOGS) status is imperative for maintaining a secure and supported\nenvironment. A version within its support period guarantees regular updates, security\npatches, and vendor support. It's advisable to have a procedure in place for regular\nchecking and updating of VMware Tools to a supported version.",
@@ -1427,6 +1548,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "VMware Tools must have all software updates installed (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensuring that all software updates are installed on VMware Tools is crucial for\nmaintaining a healthy and secure virtual environment. These updates provide essential\ndrivers, enable effective management of guest operating systems, and offer features\nnecessary for VM deployment and customization. It's vital to run a supported version\ncompatible with the guest OS, be it Linux or Microsoft Windows, and keep it updated to\nbenefit from the latest enhancements and security patches.",
@@ -1439,6 +1561,7 @@
     {
       "Number": "8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "VMware Tools should configure automatic upgrades as appropriate for the environment (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Automatic upgrades of VMware Tools can be managed via vSphere, ensuring VMware\nTools versions remain current. This functionality is advisable unless alternative\nmanagement and update mechanisms are in place. It is recommended to have\nautomatic updates enabled to minimize administrative overhead and maintain up-to-\ndate features and security patches. The parameter governing this behavior is\nautoupgrade allow-upgrade with a recommended setting of true.",
@@ -1451,6 +1574,7 @@
     {
       "Number": "8.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "VMware Tools on deployed virtual machines must prevent being recustomized (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Preventing re-customization of deployed virtual machines is essential to mitigate the risk\nof adversarial access through cloning and subsequent customization. Once a VM is\ndeployed, it should be safeguarded against further customization to maintain the\nintegrity of its configurations and data. The parameter governing this behavior is\ndeployPkg enable-customization with a recommended setting of false.",
@@ -1463,6 +1587,7 @@
     {
       "Number": "8.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "VMware Tools must limit the automatic addition of features (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Limit the automatic addition of features during VMware Tools upgrade processes to\nmaintain the desired security profile of the guest operating system from vSphere. This\ncontrol can be managed by setting the configuration parameter to a specified value. The\nparameter governing this behavior is autoupgrade allow-add-feature with a\nrecommended setting of false.",
@@ -1475,6 +1600,7 @@
     {
       "Number": "8.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "VMware Tools must limit the automatic removal of features (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Limiting the automatic removal of features by VMware Tools during upgrade processes\nis crucial to maintain the intended security profile of the guest OS from vSphere. The\nautomatic upgrade could potentially remove essential features, impacting the security\nposture inadvertently. The parameter governing this behavior is autoupgrade allow-\nremove-feature with a recommended setting of false.",
@@ -1487,6 +1613,7 @@
     {
       "Number": "8.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "VMware Tools must deactivate GlobalConf unless required (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The GlobalConf feature within VMware Tools facilitates the delivery of tools.conf\nconfigurations to virtual machines, simplifying configuration management. However, if\nnot necessary, it's advisable to deactivate this feature to reduce potential security risks.\nThe parameter governing this behavior is globalconf enabled with a recommended\nsetting of false.",
@@ -1499,6 +1626,7 @@
     {
       "Number": "8.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "VMware Tools must deactivate ContainerInfo unless required (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Deactivating the ContainerInfo plugin within VMware Tools is advised unless its\nfunctionality is required. This plugin collects data on running containers within a Linux\nguest operating system. The parameter governing this behavior is containerinfo poll-\ninterval with a recommended setting of 0.",
@@ -1510,6 +1638,7 @@
     {
       "Number": "8.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "VMware Tools must deactivate Appinfo information gathering unless required (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Deactivating the Appinfo module, unless necessary, through VMware Tools is a prudent\nmeasure to minimize the attack surface. This module is designed for application\ndiscovery, but if not in use, it should be disabled. The parameter governing this behavior\nis appinfo disabled with a recommended setting of true.",
@@ -1522,6 +1651,7 @@
     {
       "Number": "8.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "VMware Tools must deactivate Guest Store Upgrade operations unless required (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The GuestStore feature facilitates the distribution of specific content to multiple guests.\nIf not required, it is advisable to disable this plugin to minimize potential attack vectors.\nThe parameter governing this behavior is gueststoreupgrade policy with a\nrecommended setting of off.",
@@ -1534,6 +1664,7 @@
     {
       "Number": "8.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "VMware Tools must deactivate Service Discovery unless required (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The VMware Tools Service Discovery plugin is designed to connect to Aria Operations,\nfurnishing it with additional data concerning guests and workloads. Disabling this plugin,\nwhen not in use, is a prudent step to diminish the attack surface. The parameter\ngoverning this behavior is servicediscovery disabled with a recommended setting of\ntrue.",
@@ -1546,6 +1677,7 @@
     {
       "Number": "8.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "VMware Tools must limit the use of MSI transforms when reconfiguring VMware Tools (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Limiting the use of MSI transforms during VMware Tools reconfiguration is crucial to\nprevent unintended alterations to the installation database on Microsoft Windows guest\noperating systems from vSphere. This control is managed through a specific\nconfiguration parameter. The parameter governing this behavior is autoupgrade allow-\nmsi-transforms with a recommended setting of false.",
@@ -1557,6 +1689,7 @@
     {
       "Number": "8.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "VMware Tools must enable VMware Tools logging (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Enable logging within VMware Tools to ensure the collection of pertinent information,\nfacilitating diagnostic or forensic activities. Logging within VMware Tools is highly\ncustomizable, allowing for tailored logging setups. The parameter governing this\nbehavior is logging log with a recommended setting of true.",
@@ -1568,6 +1701,7 @@
     {
       "Number": "8.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "VMware Tools must send VMware Tools logs to the system log service (Manual)",
       "Profile Applicability": "•  Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Adjusting the logging destination in VMware Tools from the default file on disk to system\nlog services streamlines log management. It redirects logs to syslog on Linux guests\nand the Windows Event Service on Microsoft Windows guests for centralized\nmonitoring, management, and archiving. The parameter governing this behavior is\nlogging vmsvc.handler with a recommended setting of syslog.",
@@ -1580,6 +1714,7 @@
     {
       "Number": "8.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "VMware Tools must deactivate Guest Operations unless required (Manual)",
       "Profile Applicability": "•  Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Guest Operations are a set of functions that underpin most host-to-guest interaction.\nDeactivating them reduces attack surface but also drastically reduces functionality.\nEnsure that your environment does not require these functions. Do not do this on\ntemplate VMs. For a list of functions see:\nhttps://vdc-download.vmware.com/vmwb-repository/dcr-public/fe08899f-1eec-4d8d-\nb3bc-a6664c168c2c/7fdf97a1-4c0d-4be0-9d43-\n2ceebbc174d9/doc/vim.vm.guest.GuestOperationsManager.html",

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS AWS Compute Services Benchmark v2.0.1",
   "document_version": "2.0.1",
   "recommendations": [
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Consistent Naming Convention is used for Organizational AMI (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The naming convention for AMIs (Amazon Machine Images) should be documented and\nfollowed for any AMIs created.",
@@ -18,6 +20,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Amazon Machine Images (AMIs) are encrypted (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon Machine Images (AMIs) should utilize EBS encrypted snapshots",
@@ -31,6 +34,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Only Approved Amazon Machine Images (AMIs) are Used (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that all base AMIs utilized are approved for use by your organization.",
@@ -44,6 +48,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Images (AMI) are not older than 90 days (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that your AMIs are not older than 90 days.",
@@ -55,6 +60,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Images are not Publicly Available (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "EC2 allows you to make an AMI public, sharing it with all AWS accounts.",
@@ -66,6 +72,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure EBS volume encryption is enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Elastic Compute Cloud (EC2) supports encryption at rest when using the Elastic Block\nStore (EBS) service. While disabled by default, forcing encryption at EBS volume\ncreation is supported.",
@@ -77,6 +84,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Public Access to EBS Snapshots is Disabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "To protect your data disable the public mode of EBS snapshots.",
@@ -89,6 +97,7 @@
     {
       "Number": "2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure EBS volume snapshots are encrypted (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Elastic Compute Cloud (EC2) supports encryption at rest when using the Elastic Block\nStore (EBS) service.",
@@ -100,6 +109,7 @@
     {
       "Number": "2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unused EBS volumes are removed (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Identify any unused Elastic Block Store (EBS) volumes in your AWS account and\nremove them.",
@@ -112,6 +122,7 @@
     {
       "Number": "2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure attached EBS volumes are encrypted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The account level encryption by default setting only applies to volumes created after it is\nenabled and the existing snapshot encryption control only addresses snapshots. Neither\nchecks whether volumes currently attached to running EC2 instances are encrypted, so\na volume created before encryption by default was enabled, or created with encryption\nexplicitly disabled, can remain unencrypted indefinitely without being flagged.",
@@ -125,6 +136,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Tag Policies are Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Tag policies help you standardize tags on all tagged resources across your\norganization.",
@@ -136,6 +148,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an Organizational EC2 Tag Policy has been Created (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "A tag policy enables you to define tag compliance rules to help you maintain\nconsistency in the tags attached to your organization's resources.",
@@ -147,6 +160,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no AWS EC2 Instances are Older than 180 days (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Identify any running AWS EC2 instances older than 180 days.",
@@ -158,6 +172,7 @@
     {
       "Number": "2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure detailed monitoring is enable for production EC2 Instances (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Amazon CloudWatch provides two categories of monitoring: basic monitoring and\ndetailed monitoring. By default, your instance is configured for basic monitoring. You\ncan enable detailed monitoring to receive the default instance metrics in 1-minute\nperiods. You can also associate metric categories with an instance to publish additional\nmetrics.\nEnsure that detailed monitoring is enabled for your Amazon EC2 instances.",
@@ -171,6 +186,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Default EC2 Security groups are not being used. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "When an EC2 instance is launched a specified custom security group should be\nassigned to the instance.",
@@ -182,6 +198,7 @@
     {
       "Number": "2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the Use of IMDSv2 is Enforced on All Existing Instances (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure the Instance Metadata Service Version 2 (IMDSv2) method is enabled on all\nrunning instances.",
@@ -194,6 +211,7 @@
     {
       "Number": "2.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure use of AWS Systems Manager to manage EC2 instances (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An inventory and management of Amazon Elastic Compute Cloud (Amazon EC2)\ninstances is made possible with AWS Systems Manager.",
@@ -205,6 +223,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unused ENIs are removed (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Identify and delete any unused Amazon AWS Elastic Network Interfaces in order to\nadhere to best practices and to avoid reaching the service limit. An AWS Elastic\nNetwork Interface (ENI) is pronounced unused when is not attached anymore to an EC2\ninstance.",
@@ -215,6 +234,7 @@
     {
       "Number": "2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure instances stopped for over 90 days are removed (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable this rule to help with the baseline configuration of Amazon Elastic Compute\nCloud (Amazon EC2) instances by checking whether Amazon EC2 instances have been\nstopped for more than the allowed number of days, according to your organization’s\nstandards.",
@@ -225,6 +245,7 @@
     {
       "Number": "2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure EBS volumes attached to an EC2 instance is marked for deletion upon instance termination (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "This rule ensures that Amazon Elastic Block Store volumes that are attached to\nAmazon Elastic Compute Cloud (Amazon EC2) instances are marked for deletion when\nan instance is terminated. If an Amazon EBS volume isn’t deleted when the instance\nthat it’s attached to is terminated, it may violate the concept of least functionality.",
@@ -235,6 +256,7 @@
     {
       "Number": "2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Secrets and Sensitive Data are not stored directly in EC2 User Data (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "User Data can be specified when launching an ec2 instance. Examples include\nspecifying parameters for configuring the instance or including a simple script.",
@@ -247,6 +269,7 @@
     {
       "Number": "2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure EC2 Auto Scaling Groups Propagate Tags to EC2 Instances that it launches (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Tags can help with managing, identifying, organizing, searching for, and filtering\nresources. Additionally, tags can help with security and compliance. Tags can be\npropagated from an Auto Scaling group to the EC2 instances that it launches.",
@@ -259,6 +282,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Amazon ECS task definitions using 'host' network mode do not allow privileged or root user access to the host (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that Amazon ECS task definitions using host network mode do not allow\nprivileged or root user access. This protects the host container instance from\nunauthorized access and privilege escalation.\nNote: This recommendation assumes that only the latest active revision of a task\ndefinition is in use. If older revisions are in use, apply the audit and remediation\nprocedures to those revisions as needed.",
@@ -273,6 +297,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'assignPublicIp' is set to 'DISABLED' for Amazon ECS services (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that assignPublicIp is set to DISABLED for Amazon ECS services, to restrict\ndirect exposure of containers to the public internet.",
@@ -286,6 +311,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Amazon ECS task definitions do not have 'pidMode' set to 'host' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A process ID (PID) namespace isolates processes, preventing system processes from\nbeing visible to containers and allowing for PID reuse. Ensure that Amazon ECS task\ndefinitions are not configured to share a host's process namespace with their\ncontainers.\nNote: This recommendation assumes that only the latest active revision of a task\ndefinition is in use. If older revisions are in use, apply the audit and remediation\nprocedures to those revisions as needed.",
@@ -298,6 +324,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Amazon ECS task definitions do not have 'privileged' set to 'true' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that Amazon ECS task definitions do not grant privileged access to the host\ncontainer instance.\nNote: This recommendation assumes that only the latest active revision of a task\ndefinition is in use. If older revisions are in use, apply the audit and remediation\nprocedures to those revisions as needed.",
@@ -311,6 +338,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'readonlyRootFilesystem' is set to 'true' for Amazon ECS task definitions (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure the readonlyRootFilesystem parameter is enabled in Amazon ECS task\ndefinitions to restrict write access to the filesystem.\nNote: This recommendation assumes that only the latest active revision of a task\ndefinition is in use. If older revisions are in use, apply the audit and remediation\nprocedures to those revisions as needed.",
@@ -323,6 +351,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure secrets are not passed as container environment variables in Amazon ECS task definitions (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that sensitive secrets, such as AWS_ACCESS_KEY_ID, are not passed as\nenvironment variables in Amazon ECS task definitions. Use more secure methods, such\nas secrets management services like AWS Secrets Manager or AWS Systems Manager\nParameter Store, to inject these credentials into containers.\nNote: This recommendation assumes that only the latest active revision of a task\ndefinition is in use. If older revisions are in use, apply the audit and remediation\nprocedures to those revisions as needed.",
@@ -336,6 +365,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure logging is configured for Amazon ECS task definitions (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Configure logging for Amazon ECS task definitions to capture detailed application and\ncontainer activity.\nNote: This recommendation assumes that only the latest active revision of a task\ndefinition is in use. If older revisions are in use, apply the audit and remediation\nprocedures to those revisions as needed.",
@@ -349,6 +379,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Amazon ECS Fargate services are using the latest Fargate platform version (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that Amazon ECS Fargate services use the latest Fargate platform version to\nbenefit from the latest security enhancements, performance improvements, and feature\nupdates.",
@@ -362,6 +393,7 @@
     {
       "Number": "3.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure monitoring is enabled for Amazon ECS clusters (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable AWS CloudWatch Container Insights for Amazon ECS clusters to monitor\nresource usage, performance, and application health through metrics and logs.",
@@ -375,6 +407,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Amazon ECS services are tagged (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure all Amazon ECS services have resource tags to facilitate asset management,\ntracking, and compliance.",
@@ -388,6 +421,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Amazon ECS clusters are tagged (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure all Amazon ECS clusters have resource tags to facilitate asset management,\ntracking, and compliance.",
@@ -401,6 +435,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Amazon ECS task definitions are tagged (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure all Amazon ECS task definitions have resource tags to facilitate asset\nmanagement, tracking, and compliance.\nNote: This recommendation assumes that only the latest active revision of a task\ndefinition is in use. If older revisions are in use, apply the audit and remediation\nprocedures to those revisions as needed.",
@@ -414,6 +449,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only trusted images are used with Amazon ECS (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that only trusted container images from verified sources or private repositories\nare used with Amazon ECS to maintain the integrity and security of workloads.\nNote: This recommendation assumes that only the latest active revision of a task\ndefinition is in use. If older revisions are in use, apply the audit and remediation\nprocedures to those revisions as needed.",
@@ -426,6 +462,7 @@
     {
       "Number": "3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'assignPublicIp' is set to 'DISABLED' for Amazon ECS task sets (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that assignPublicIp is set to DISABLED for Amazon ECS task sets, to\nprevent task sets from being publicly accessible.",
@@ -438,6 +475,7 @@
     {
       "Number": "3.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure ECS task definitions use awsvpc network mode (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "ECS task definitions support four network modes: awsvpc, bridge, host, and none.\nIn awsvpc mode, each task gets its own elastic network interface (ENI) with a private IP\naddress, providing network-level isolation between tasks. In bridge and host modes,\ncontainers share the host's network namespace and can communicate with other\ncontainers on the same instance directly. Tasks using the Fargate launch type are\nalways awsvpc and are inherently compliant; this control applies to EC2 launch-type\ntasks.",
@@ -450,6 +488,7 @@
     {
       "Number": "3.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ECS Exec sessions have audit logging enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "When ECS Exec is enabled, users with appropriate IAM permissions can open\ninteractive shell sessions to running containers using the aws ecs execute-\ncommand CLI. ECS supports three session-logging modes via the cluster's\nexecuteCommandConfiguration.logging property:\n• NONE — session logging is turned off entirely.\n• DEFAULT — session output is sent to whatever awslogs driver is configured on\nthe task definition. If the task has no awslogs driver, no log is saved.\n• OVERRIDE — session output is sent to a dedicated CloudWatch Logs log group,\nan S3 bucket, or both, specified in logConfiguration.\nOnly OVERRIDE provides a dedicated, organization-controlled audit destination.",
@@ -461,6 +500,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Apply updates to any apps running in Lightsail (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon Lightsail is a virtual private server (VPS) provider and is the easiest way to get\nstarted with AWS for developers, small businesses, students, and other users who need\na solution to build and host their applications on cloud.",
@@ -472,6 +512,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Change default Administrator login names and passwords for applications (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Change the default settings for the administrator login names and passwords of the\napplication software that you install on Lightsail instances.",
@@ -483,6 +524,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable SSH and RDP ports for Lightsail instances when not needed. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Any ports enable within Lightsail by default are open and exposed to the world. For SSH\nand RDP access you should remove and disable these ports when not is use.",
@@ -494,6 +536,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSH is restricted to only IP address that should have this access. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Any ports enable within Lightsail by default are open and exposed to the world. For SSH\nand RDP access you should identify which IP address need access.",
@@ -505,6 +548,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RDP is restricted to only IP address that should have this access. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Any ports enable within Lightsail by default are open and exposed to the world. For SSH\nand RDP access you should identify which IP address need access.",
@@ -516,6 +560,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable IPv6 Networking if not in use within your organization. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Any protocols enable within Lightsail by default that aren't being used should be\ndisabled.",
@@ -527,6 +572,7 @@
     {
       "Number": "5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure you are using an IAM policy to manage access to buckets in Lightsail. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The following policy grants a user access to manage a specific bucket in the Amazon\nLightsail object storage service.",
@@ -539,6 +585,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Lightsail instances are attached to the buckets (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Attaching an Amazon Lightsail instance to a Lightsail storage bucket gives it full\nprogrammatic access to the bucket and its objects.",
@@ -551,6 +598,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that your Lightsail buckets are not publicly accessible (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "You can make all objects private, public (read-only) or private while making individual\nobjects public (read-only). By default when creating a bucket the permissions are set to\n\"All objects are private\".",
@@ -562,6 +610,7 @@
     {
       "Number": "5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable storage bucket access logging (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Access logging provides detailed records for the requests that are made to this bucket.\nThis information can include the request type, the resources that are specified in the\nrequest, and the time and date that the request was processed. Access logs are useful\nfor many applications.",
@@ -573,6 +622,7 @@
     {
       "Number": "5.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure your Windows Server based lightsail instances are updated with the latest security patches. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Windows server based Lightsail instances are still managed by the consumer and any\nsecurity updates or patches have to be installed and maintained by the user.",
@@ -584,6 +634,7 @@
     {
       "Number": "5.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Change the auto-generated password for Windows based instances. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "When you create a Windows Server-based instance, Lightsail randomly generates a\nlong password that is hard to guess. You use this password uniquely with your new\ninstance. You can use the default password to connect quickly to your instance using\nremote desktop (RDP). You are always logged in as the Administrator on your Lightsail\ninstance.",
@@ -597,6 +648,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure you are using VPC Endpoints for source code access (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "App Runner needs access to your application source, so it can't be encrypted.\nTherefore, be sure to secure the connection between your development or deployment\nenvironment and App Runner.",
@@ -608,6 +660,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AWS Batch is configured with AWS Cloudwatch Logs. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "You can configure Batch jobs to send log information to CloudWatch Logs.",
@@ -619,6 +672,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Batch roles are configured for cross-service confused deputy prevention (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The Cross-service confused deputy problem is a security issue where an entity that\ndoesn't have permission to perform an action can coerce a more-privileged entity to\nperform the action.",
@@ -632,6 +686,7 @@
     {
       "Number": "10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Managed Platform updates is configured (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "AWS Elastic Beanstalk regularly releases platform updates to provide fixes, software\nupdates, and new features. With managed platform updates, you can configure your\nenvironment to automatically upgrade to the latest version of a platform during a\nscheduled maintenance window.",
@@ -643,6 +698,7 @@
     {
       "Number": "10.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Persistent logs is setup and configured to S3 (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Elastic Beanstalk can be configured to automatically stream logs to the CloudWatch\nservice.",
@@ -654,6 +710,7 @@
     {
       "Number": "10.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access logs are enabled. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "When you enable load balancing, your AWS Elastic Beanstalk environment is equipped\nwith an Elastic Load Balancing load balancer to distribute traffic among the instances in\nyour environment",
@@ -665,6 +722,7 @@
     {
       "Number": "10.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that HTTPS is enabled on load balancer (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The simplest way to use HTTPS with an Elastic Beanstalk environment is to assign a\nserver certificate to your environment's load balancer.",
@@ -676,6 +734,7 @@
     {
       "Number": "11.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure customer-managed keys are used to encrypt AWS Fargate ephemeral storage data for Amazon ECS (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Use customer-managed AWS KMS keys to encrypt AWS Fargate ephemeral storage\ndata for on Amazon ECS, ensuring that sensitive data remains protected during task\nexecution.",
@@ -689,6 +748,7 @@
     {
       "Number": "12.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure AWS Config is Enabled for Lambda and Serverless (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "With AWS Config, you can track configuration changes to the Lambda functions\n(including deleted functions), runtime environments, tags, handler name, code size,\nmemory allocation, timeout settings, and concurrency settings, along with Lambda IAM\nexecution role, subnet, and security group associations.",
@@ -700,6 +760,7 @@
     {
       "Number": "12.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Cloudwatch Lambda insights is enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that Amazon CloudWatch Lambda Insights is enabled for your Amazon Lambda\nfunctions for enhanced monitoring.",
@@ -711,6 +772,7 @@
     {
       "Number": "12.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AWS Secrets manager is configured and being used by Lambda for databases (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Lambda functions often have to access a database or other services within your\nenvironment.",
@@ -723,6 +785,7 @@
     {
       "Number": "12.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure least privilege is used with Lambda function access (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Lambda is fully integrated with IAM, allowing you to control precisely what each Lambda\nfunction can do within the AWS Cloud. As you develop a Lambda function, you expand\nthe scope of this policy to enable access to other resources. For example, for a function\nthat processes objects put into an S3 bucket, it requires read access to objects stored in\nthat bucket. Do not grant the function broader permissions to write or delete data, or\noperate in other buckets.",
@@ -734,6 +797,7 @@
     {
       "Number": "12.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure every Lambda function has its own IAM Role (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Every Lambda function should have a one to one IAM execution role and the roles\nshould not be shared between functions.",
@@ -745,6 +809,7 @@
     {
       "Number": "12.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Lambda functions are not exposed to everyone. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "A publicly accessible Amazon Lambda function is open to the public and can be\nreviewed by anyone. To protect against unauthorized users that are sending requests to\ninvoke these functions they need to be changed so they are not exposed to the public.",
@@ -756,6 +821,7 @@
     {
       "Number": "12.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Lambda functions are referencing active execution roles. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "In order to have the necessary permissions to access the AWS cloud services and\nresources Amazon Lambda functions should be associated with active(available)\nexecution roles.",
@@ -767,6 +833,7 @@
     {
       "Number": "12.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Code Signing is enabled for Lambda functions. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that all your Amazon Lambda functions are configured to use the Code Signing\nfeature in order to restrict the deployment of unverified code.",
@@ -778,6 +845,7 @@
     {
       "Number": "12.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure there are no Lambda functions with admin privileges within your AWS account (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that your Amazon Lambda functions don't have administrative permissions\npotentially giving the function access to all AWS cloud services and resources.",
@@ -789,6 +857,7 @@
     {
       "Number": "12.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Lambda functions do not allow unknown cross account access via permission policies. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that all your Amazon Lambda functions are configured to allow access only to\ntrusted AWS accounts in order to protect against unauthorized cross-account access.",
@@ -800,6 +869,7 @@
     {
       "Number": "12.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the runtime environment versions used for your Lambda functions do not have end of support dates. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Always using a recent version of the execution environment configured for your Amazon\nLambda functions adheres to best practices for the newest software features, the latest\nsecurity patches and bug fixes, and performance and reliability.",
@@ -811,6 +881,7 @@
     {
       "Number": "12.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure encryption in transit is enabled for Lambda environment variables (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "As you can set your own environmental variables for Lambda it is important to also\nencrypt them for in transit protection.",
@@ -822,6 +893,7 @@
     {
       "Number": "12.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Lambda layers are not shared publicly (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Lambda layer version permissions control which AWS accounts can use or download a\nlayer. A layer permission policy with Principal: \"*\" makes the layer publicly accessible to\nall AWS accounts. This exposes the layer's code, libraries, and configuration to anyone\nwho knows or discovers the layer ARN.",
@@ -834,6 +906,7 @@
     {
       "Number": "12.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Lambda recursive invocation detection is enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Lambda functions triggered by event sources such as S3 or SQS can create recursive\ninvocation loops when they write back to the same resource that triggers them. AWS\nLambda supports recursive loop detection at the account level which automatically\nstops recursive invocations after approximately 16 loops. This feature should remain\nenabled and be supplemented with reserved concurrency limits on functions with\nrecursive risk.",
@@ -846,6 +919,7 @@
     {
       "Number": "12.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Lambda function URLs do not use wildcard CORS origins (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Lambda function URLs support an optional CORS configuration including AllowOrigins,\nAllowCredentials, AllowMethods, and AllowHeaders. This recommendation applies only\nwhen CORS is configured on the function URL; function URLs without a CORS block\nare out of scope and pass automatically. When CORS is configured, AllowOrigins must\nnot be set to * (wildcard), which would allow any website to make cross-origin requests\nto the function URL. Combined with AllowCredentials: true, this enables credential-\nbearing cross-origin requests from any origin.",
@@ -858,6 +932,7 @@
     {
       "Number": "12.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AWS Lambda Function URLs are configured to use AWS IAM authentication (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "AWS Lambda Function URLs provide dedicated HTTPS endpoints for Lambda\nfunctions. The AuthType setting determines how requests are authenticated.\nWhen AuthType is configured as NONE, requests can be accepted without AWS IAM\nauthentication, potentially exposing the function to unauthenticated internet access if the\nassociated resource policy permits public invocation. Publicly accessible Lambda\nFunction URLs can increase the attack surface and may be abused for unauthorized\naccess, denial-of-service activity, data exfiltration, command-and-control infrastructure,\nor other malicious purposes.\nConfiguring Lambda Function URLs to use AWS_IAM ensures that requests are\nauthenticated and authorized through AWS Identity and Access Management before the\nfunction is invoked.",
@@ -871,6 +946,7 @@
     {
       "Number": "12.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Lambda functions accessing private resources or sensitive data are deployed within a customer managed VPC (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "By default, Lambda functions run in an AWS managed VPC with unrestricted outbound\ninternet access. Functions that access private resources, such as RDS or internal APIs\nor that process sensitive data such as PII, should instead be deployed within a\ncustomer managed VPC to enforce network boundary controls through security groups\nand network ACLs.",
@@ -885,6 +961,7 @@
     {
       "Number": "16.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure communications between your applications and clients is encrypted. (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "SimSpace Weaver doesn't manage communications between your apps and the clients.",
@@ -896,6 +973,7 @@
     {
       "Number": "17.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Image Builder distribution configurations do not publicly share AMIs (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "EC2 Image Builder pipelines reference a distribution configuration that controls how the\nAMI produced by each pipeline run is shared. The distribution config's\nAmiDistributionConfiguration.LaunchPermission field can grant public access\n({\"UserGroups\":[\"all\"]}) so that every AMI built by the pipeline is published publicly on\ncreation. This control audits Image Builder distribution configurations directly to catch\nmisconfigured pipelines before they produce public AMIs on their next run.",
@@ -908,6 +986,7 @@
     {
       "Number": "17.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Image Builder pipelines do not disable the built-in security cleanup script (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Before producing the final AMI snapshot, EC2 Image Builder runs a built-in security\ncleanup script on the build instance that securely removes cloud-init artifacts, SSH host\nkeys and authorized_keys, instance log files, package manager logs, Task\nOrchestrator/Executor (TOE) working files, and SSM agent logs. This cleanup is\nenabled by default and runs automatically. However, AWS allows the cleanup to be\npartially or wholly disabled in two ways: (1) the recipe's components can create\nskip_cleanup_* flag files that suppress individual sections of the cleanup, or (2) the\nrecipe can specify additionalInstanceConfiguration.userDataOverride, which disables\nthe entire cleanup script unless that user data explicitly creates the perform_cleanup\nflag file.",
@@ -920,6 +999,7 @@
     {
       "Number": "18.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ECR repositories have image scanning enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon ECR supports image scanning to identify known software vulnerabilities\n(CVEs) in container images. Two scan types are available: Basic scanning (Clair-based,\nfree) provides OS package vulnerability detection, while Enhanced scanning (powered\nby Amazon Inspector) provides continuous monitoring of both OS packages and\nprogramming language libraries. Scan-on-push ensures every image is assessed\nbefore deployment.",
@@ -932,6 +1012,7 @@
     {
       "Number": "18.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure ECR repositories have lifecycle policies configured (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "ECR lifecycle policies automatically expire old or untagged images based on age or\ncount rules. Without lifecycle policies, repositories accumulate unlimited image versions\nover time, including untagged intermediate builds, old releases with known\nvulnerabilities, and images containing previously hardcoded secrets that have since\nbeen rotated.",
@@ -944,6 +1025,7 @@
     {
       "Number": "18.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ECR repositories use immutable image tags (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "ECR repositories can be configured with either MUTABLE (default) or IMMUTABLE\nimage tag mutability. When set to MUTABLE, an image tag can be overwritten by\npushing a new image with the same tag. When set to IMMUTABLE, once a tag is\nassigned to an image, it cannot be reassigned to a different image.",
@@ -956,6 +1038,7 @@
     {
       "Number": "18.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure private ECR repositories do not allow public access via resource policies (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Amazon ECR private repositories support resource-based IAM policies that grant other\nprincipals permission to pull, push, or describe images. A repository policy that grants\nECR actions to Principal: \"*\" or AWS: \"*\" without a restrictive Condition makes\nthe repository's images effectively public — any AWS account, and in some cases any\nunauthenticated caller, can read or modify them. This recommendation requires that no\nprivate ECR repository have a resource-based policy that grants ECR read or write\nactions to all principals without a Condition that limits access to specific accounts or\norganizations.",

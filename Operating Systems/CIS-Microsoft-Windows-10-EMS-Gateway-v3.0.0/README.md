@@ -9,6 +9,7 @@ Working files for the CIS Microsoft Windows 10 EMS Gateway Benchmark v3.0.0.
 | `CIS_Microsoft_Windows_10_EMS_Gateway_Benchmark_v3.0.0.xlsx` | All 542 recommendations with their audit and remediation details |
 | `CIS_Microsoft_Windows_10_EMS_Gateway_Benchmark_v3.0.0.json` | The same recommendations as JSON |
 | `l1_windows_10_ems_gateway_v3.ps1` | PowerShell script with 439 recommendations |
+| `remediation.md` | Remediation steps for every recommendation, also those the scripts leave out |
 
 ## Recommendations by level
 
@@ -35,6 +36,8 @@ Test on a virtual machine or take a backup first. Some settings can block remote
 ```powershell
 .\l1_windows_10_ems_gateway_v3.ps1 -WhatIf   # preview
 .\l1_windows_10_ems_gateway_v3.ps1
+.\l1_windows_10_ems_gateway_v3.ps1 -Audit   # compare with the benchmark, write a CSV report, change nothing
+.\l1_windows_10_ems_gateway_v3.ps1 -Undo .\l1_windows_10_ems_gateway_v3-backup-DATE.json   # put back the old values
 ```
 
 Each script holds only its own level.

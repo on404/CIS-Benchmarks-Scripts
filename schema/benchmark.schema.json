@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/on404/CIS-Controls/schema/benchmark.schema.json",
+  "title": "CIS benchmark",
+  "description": "One CIS benchmark: its title, version and recommendations, as extracted from the CIS PDF.",
+  "type": "object",
+  "required": ["schema_version", "document_title", "document_version", "recommendations"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1, "description": "Version of this file format." },
+    "document_title": { "type": "string", "minLength": 1, "description": "Title of the benchmark, for example \"CIS Ubuntu Linux 24.04 LTS Benchmark v2.0.0\"." },
+    "document_version": { "type": "string", "pattern": "^(\\d+(\\.\\d+)*)?$", "description": "Version of the benchmark; empty when the PDF has none." },
+    "recommendations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/recommendation" }
+    }
+  },
+  "$defs": {
+    "recommendation": {
+      "type": "object",
+      "required": ["Number", "Level", "Levels", "Title"],
+      "additionalProperties": false,
+      "properties": {
+        "Number": { "type": "string", "description": "Recommendation number, such as 1.1.1.1." },
+        "Level": { "type": "string", "description": "Level or profiles as printed in the PDF, such as \"L1\" or \"L1 Server , L2 Workstation\"." },
+        "Levels": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "The same as Level, split into a list: [\"L1 Server\", \"L2 Workstation\"], [\"DC CAT II\", \"MS CAT II\"]."
+        },
+        "Title": { "type": "string" },
+        "Profile Applicability": { "type": "string" },
+        "Description": { "type": "string" },
+        "Rationale": { "type": "string" },
+        "Impact": { "type": "string" },
+        "Audit": { "type": "string", "description": "How to check the setting." },
+        "Remediation": { "type": "string", "description": "How to apply the setting." },
+        "Default Value": { "type": "string" },
+        "References": { "type": "string" },
+        "Additional Information": { "type": "string" }
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@ Working files for the CIS SUSE Linux Enterprise 15 Benchmark v3.0.0.
 | --- | --- |
 | `CIS_SUSE_Linux_Enterprise_15_Benchmark_v3.0.0.xlsx` | All 325 recommendations with their audit and remediation details |
 | `CIS_SUSE_Linux_Enterprise_15_Benchmark_v3.0.0.json` | The same recommendations as JSON |
-| `l1_suse_linux_enterprise_15_v3.sh` | Shell script: 67 ready to run, 137 to review first |
+| `l1_suse_linux_enterprise_15_v3.sh` | Shell script: 66 ready to run, 138 to review first |
 | `l2_suse_linux_enterprise_15_v3.sh` | Shell script: 16 ready to run, 53 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
@@ -34,15 +34,17 @@ Test on a virtual machine or take a backup first. Without `--apply` nothing is c
 ./l1_suse_linux_enterprise_15_v3.sh --show                 # list the settings and their commands
 sudo ./l1_suse_linux_enterprise_15_v3.sh --apply           # run the ready settings
 sudo ./l1_suse_linux_enterprise_15_v3.sh --apply --only ID # run one setting, also a review one
+./l1_suse_linux_enterprise_15_v3.sh --check                 # audit: what passes and fails, nothing changed
+sudo ./l1_suse_linux_enterprise_15_v3.sh --undo BACKUP --apply # undo a run from its backup folder
 ```
 
 Each script holds only its own level, so for Level 2 run the Level 1 script as well.
 Some settings are only for one kind of computer. Choose it with `--profile server` or `--profile workstation`.
 `remediation.md` has the full steps, including those done in a console or a settings file.
 
-**Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
+`--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (185)
+## Review first (186)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
@@ -231,6 +233,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 7.2.2 | Ensure /etc/shadow password fields are not empty (Automated) | it has a placeholder to fill in; it has alternatives or conditions; a mistake can block sign-in or start-up |
 | 7.2.8 | Ensure local interactive user home directories are configured (Automated) | a long script had wrapped lines; it has alternatives or conditions; a file has to be edited; a mistake can block sign-in or start-up |
 | 7.2.9 | Ensure local interactive user dot files access is configured (Automated) | a long script had wrapped lines; a mistake can block sign-in or start-up |
+| 5.1.2 | Ensure access to SSH private host key files is configured (Automated) | the commands were damaged when copied from the PDF |
 
 ## Not in the scripts (58)
 

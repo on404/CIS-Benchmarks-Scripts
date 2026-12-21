@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS IBM Db2 13 for z OS Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Db2 system data sets are protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The Db2 data sets that contain system and configuration information, and log data must\nbe protected from unauthorized modifications or deletions. These data sets can be\naccessed outside of Db2.\nIt is recommended that the following Db2 data sets are protected in RACF:\n- HLQ.SDSNLOAD\n- HLQ.SDSNLOD2\n- HLQ.SDSNEXIT\n- HLQ.DSNDBC.*\n- HLQ.DSNDBD.*\n- HLQ.BSDS*\n- HLQ.LOGCOPY*\n- HLQ.ARCHLOG*\n- SYS1.PROCLIB\nNote: HLQ is the high-level qualifier.\nThe RACF protection profile must have the following characteristics:\n- UACC(NONE)\n- No ID(*) on the access list\n- Not in WARNING mode\n- READ access permitted only to users who are required to have access",
@@ -15,6 +17,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Db2 USS file system is protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The USS file system that contains Db2 product code, such as the IBM Data Server\nDriver for JDBC and SQLJ, Db2 supplied Java classes, Db2 Java stored procedures\nsupport code, and native DLL libraries must be protected from unauthorized\nmodifications or deletions.\nThe Db2 product code files are installed and stored under the default pathname,\n/usr/lpp/db2x10, where ‘x’ is the release indicator.",
@@ -25,6 +28,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure installation process (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The installation SYSOPR authority can be used for the installation and migration of a\nDb2 subsystem. The installation SYSOPR authority is not allowed access to non-\nsystem objects or user data in the subsystem.",
@@ -36,6 +40,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RACF changes are accepted immediately (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The AUTHEXIT_CACHEREFRESH subsystem parameter refreshes the global authentication\ncache entries for user profile changes in RACF and authorization cache entries for\nexternal security users for resource and user profile changes. It is recommended that\nthis security subsystem parameter is set to ALL.",
@@ -48,6 +53,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that authorization is enabled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The AUTH subsystem parameter controls authorization checking in Db2. It is\nrecommended that this parameter is set to YES.",
@@ -60,6 +66,7 @@
     {
       "Number": "1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the default authorization IDs are changed from the installation defined (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The following subsystem parameters specify default authorization IDs. It Is\nrecommended to change the installation-specified default values and ensure the\nauthorization IDs are defined in RACF.\n SYSTEM ADMIN 1 – Specifies the first of two authorization IDs to which installation\nSYSADM authority is assigned.\n SYSTEM ADMIN 2 - Specifies the second of two authorization IDs to which\ninstallation SYSADM authority is assigned.\n SYSTEM OPERATOR 1 - Specifies the first of two authorization IDs to which\ninstallation SYSOPR authority is assigned.\n SYSTEM OPERATOR 2 - Specifies the second of two authorization IDs to which\ninstallation SYSOPR authority is assigned.\n SECURITY ADMIN 1 - Specifies the first of two authorization IDs or roles to which\nsecurity administrator authority is assigned.\n SECURITY ADMIN 2 - Specifies the second of two authorization IDs or roles to\nwhich security administrator authority is assigned.\n UNKNOWN AUTHID – Specifies the authorization ID that is to be used if RACF is not\navailable for batch access and USER= is not specified in the JOB statement.",
@@ -72,6 +79,7 @@
     {
       "Number": "1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that generic error codes are returned for remote security errors (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The EXTSEC subsystem parameter specifies whether detailed reason codes are returned\nto a DRDA client when a DDF connection request fails due to security errors. It is\nrecommended to set the value to NO to return generic error codes to the clients.",
@@ -84,6 +92,7 @@
     {
       "Number": "1.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Separate security administration from system administration (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SEPARATE_SECURITY subsystem parameter allows you to separate security\nadministrator duties from the Db2 system administrator duties when using native Db2\nauthorization. It is recommended to set SEPARATE_SECURITY=YES. When\nSEPARATE_SECURITY is set to YES, SECADM authority is required for security\nadministration.\nDb2 authorization that uses an external security mechanism for access control\nseparates security administration from Db2 system administration.",
@@ -96,6 +105,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure subsystem access is protected (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The profiles specified in the DSNR RACF resource class control access to a Db2 for\nz/OS subsystem from another environment. It is recommended that you activate the\nDSNR class and define a profile with a name in the form of subsystem.environment for\neach subsystem and environment combination that you want to use. Permit profile\naccess only to the users who are allowed to access Db2 from a specific environment.",
@@ -107,6 +117,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure secure authentication is enabled for remote access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The TCPALVER subsystem parameter specifies the type of security credentials to accept\nfor TCP/IP connection requests. It is recommended that you set the parameter to\nSERVER_ENCRYPT and require encrypted security credentials. With the required\npermissions to use the RACF passticket service, you can use RACF passticket to\nconnect to Db2.",
@@ -119,6 +130,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure access by using Multi-Factor Authentication (MFA) (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "A multi-factor authentication system requires that multiple authentication factors be\npresented during logon to verify a user's identity. Each authentication factor must be\nfrom a separate category of credential types. Requiring multiple authentication factors\nimproves the security of the user account.\nYou can set AUTHEXIT_CACHEREFRESH, MFA_AUTHCACHE_UNUSED_TIME system parameters\nto enable MFA for distributed clients that require multiple connections to perform a task\nin Db2.\nIt is recommended that you configure MFA for administrator access.",
@@ -130,6 +142,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure all remote connections by using SSL (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The z/OS communications server for TCP/IP supports the Application Transport\nTransparent Layer Security (AT-TLS) function. AT-TLS performs TLS on behalf of Db2.\nIt invokes the z/OS system SSL in the TCP layer of the TCP/IP stack and protects the\ntransmission of data. It is recommended to configure AT-TLS to use SSL connections to\nsecure all Db2 remote access.\nTo ensure that all access to Db2 uses SSL communications, set the TCP/IP PORT field to\nthe same value as the SECURE PORT field. Also, set the static and dynamic subsetting\nlocation aliases to the same value as the PORT and SECPORT fields.",
@@ -141,6 +154,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure remote connections by using TCP/IP Network Access control with the RACF SERVAUTH class (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The z/OS communications server TCP/IP network access control provides the ability to\ncontrol access to Db2 from a range of IP addresses that are defined as a security zone.\nWhen these controls are enabled, Db2 requires that the z/OS user ID of each Db2 client\nbe permitted access to the RACF SERVAUTH class resource that represents the\nnetwork security zone from which the client is connecting. If the user ID does not have\nthe permission, then its login to Db2 will fail. It is recommended that you configure\nTCP/IP network access control with RACF SERVAUTH class to protect Db2 from\nunauthorized access.",
@@ -153,6 +167,7 @@
     {
       "Number": "2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure connections by using trusted contexts (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Trusted context provides the capability to enforce the security attributes for a\nconnection, switch users in the connection with optional authentication, and acquire one\nor more privileges that are not available outside of the trusted context. It is\nrecommended that you enable trusted context for connections that use shared IDs.",
@@ -164,6 +179,7 @@
     {
       "Number": "2.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure object ownership by using Db2 roles (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Db2 roles can be used to control access to enterprise objects in a way that parallels the\nstructure of the enterprise. It is recommended that you use roles to separate object\nownership from individual users and manage context-specific access outside of user\nprivileges.",
@@ -175,6 +191,7 @@
     {
       "Number": "2.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure application access by using package controls (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The BIND options, ENABLE and DISABLE determine the connection types for a specific\nplan or package. It is recommended that you use these options to control the\nconnection types for applications.",
@@ -187,6 +204,7 @@
     {
       "Number": "2.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that grant authorization IDs are defined in RACF (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "When Db2 native security is used for access control, you can grant privileges to users\nor groups using the SQL GRANT statement. If privileges are granted to an authorization-\nname, it is recommended that you also define the grantee users or groups in RACF.",
@@ -198,6 +216,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to the catalog tables in the communications database (CDB) is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The communications database (CDB) is a set of Db2 catalog tables that can be\nconfigured to control aspects of outbound and inbound connection requests. The\nSYSIBM.LOCATIONS table and SYSIBM.USERNAMES table are configured for using\nTCP/IP or SNA protocol. The following tables are configured specifically to use TCP/IP\nprotocol:\n SYSIBM.IPLIST\n SYSIBM.IPNAMES\nThe following tables are configured specifically to use SNA protocol:\n SYSIBM.LULIST\n SYSIBM.LUMODES\n SYSIBM.LUNAMES\n SYSIBM.MODESELECT\nPUBLIC should be restricted from inserting, updating, deleting, or accessing these tables.\nNote: VTAM (SNA connection) is deprecated. You can disable SNA connections by\nsetting IPNAMES in the bootstrap data set (BSDS).",
@@ -209,6 +228,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSAUDITPOLICIES is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSAUDITPOLICIES table contains all audit policies. PUBLIC should be\nrestricted from accessing this table.",
@@ -220,6 +240,7 @@
     {
       "Number": "2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSCOLAUTH is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSCOLAUTH table records the UPDATE or REFERENCES privileges\nthat are held by users on individual columns of a table or view. PUBLIC should be\nrestricted from accessing this table.",
@@ -231,6 +252,7 @@
     {
       "Number": "2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSCOLUMNS is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSCOLUMNS table contains one row for every column of each table and\nview. PUBLIC should be restricted from accessing this table.",
@@ -242,6 +264,7 @@
     {
       "Number": "2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to trusted context tables is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The following tables are related to trusted context and contain details about trusted\ncontext, attributes for trusted context, and the authids that are allowed to use the trusted\ncontext.\n SYSIBM.SYSCONTEXT\n SYSIBM.SYSCONTEXTAUTHIDS\n SYSIBM.SYSCTXTTRUSTATTRS\nPUBLIC should be restricted from accessing these tables.",
@@ -253,6 +276,7 @@
     {
       "Number": "2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSCONTROLS is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSCONTROLS table contains row permissions and column masks.\nPUBLIC should be restricted from accessing this table.",
@@ -264,6 +288,7 @@
     {
       "Number": "2.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSDATABASE is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSDATABASE table records database information. PUBLIC should be\nrestricted from accessing this table.",
@@ -275,6 +300,7 @@
     {
       "Number": "2.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSDBAUTH is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSDBAUTH table records the privileges that are held by users over\ndatabases. PUBLIC should be restricted from accessing this table.",
@@ -286,6 +312,7 @@
     {
       "Number": "2.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to dynamic query-related tables is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The following tables contain information related to the stabilization of access paths for\ndynamic SQL statements and dependencies for dynamic query packages:\n SYSIBM.SYSDYNQRY\n SYSIBM.SYSDYNQRYDEP\n SYSIBM.SYSDYNQRY_TXTL\nPUBLIC should be restricted from accessing these tables.",
@@ -297,6 +324,7 @@
     {
       "Number": "2.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSINDEXES is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSINDEXES table records one row for every index. PUBLIC should be\nrestricted from accessing this table.",
@@ -308,6 +336,7 @@
     {
       "Number": "2.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSOBJROLEDEP is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSOBJROLEDEP table lists the dependent objects for each role. PUBLIC\nshould be restricted from accessing this table.",
@@ -319,6 +348,7 @@
     {
       "Number": "2.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to package-related tables is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The following tables contain information related to packages, dependencies of\npackages on objects, and statements in the packages:\n SYSIBM.SYSPACKAGE\n SYSIBM.SYSPACKCOPY\n SYSIBM.SYSPACKDEP\n SYSIBM.SYSPACKLIST\n SYSIBM.SYSPACKSTMT\n SYSIBM.SYSPACKSTMT_STMB\n SYSIBM.SYSPACKSTMT_STMT\nPUBLIC should be restricted from accessing these tables.",
@@ -330,6 +360,7 @@
     {
       "Number": "2.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSPACKAUTH is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSPACKAUTH table contains the package privileges that are granted to\nan authorization ID or a role. PUBLIC should be restricted from accessing this table.",
@@ -341,6 +372,7 @@
     {
       "Number": "2.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSPARMS is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSPARMS table contains a row for each parameter of a routine or\nmultiple rows for table parameters (one for each column of the table). PUBLIC should be\nrestricted from accessing this table.",
@@ -352,6 +384,7 @@
     {
       "Number": "2.2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSPLAN is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSPLAN table contains each application plan. PUBLIC should be\nrestricted from accessing this table.",
@@ -363,6 +396,7 @@
     {
       "Number": "2.2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSPLANAUTH is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSPLANAUTH table records the privileges that are held by users over\napplication plans. PUBLIC should be restricted from accessing this table.",
@@ -374,6 +408,7 @@
     {
       "Number": "2.2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSQUERY is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSQUERY table identifies an SQL statement. PUBLIC should be\nrestricted from accessing this table.",
@@ -385,6 +420,7 @@
     {
       "Number": "2.2.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSRESAUTH is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSRESAUTH table contains a list of all users that have various\nprivileges on an object (collections, distinct types, etc.). PUBLIC should be restricted from\naccessing this table.",
@@ -396,6 +432,7 @@
     {
       "Number": "2.2.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSROLES is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSROLES table contains all available roles. PUBLIC should be restricted\nfrom accessing this table.",
@@ -407,6 +444,7 @@
     {
       "Number": "2.2.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSROUTINEAUTH is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSROUTINEAUTH table records the privileges that are held by users on\nroutines (function or stored procedure). PUBLIC should be restricted from accessing this\ntable.",
@@ -418,6 +456,7 @@
     {
       "Number": "2.2.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSROUTINES is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSROUTINES table contains routines (user-defined function, cast\nfunction, or stored procedure). PUBLIC should be restricted from accessing this table.",
@@ -429,6 +468,7 @@
     {
       "Number": "2.2.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSROUTINESTEXT is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSROUTINESTEXT table is an auxiliary table for the TEXT column of\nthe SYSIBM.SYSROUTINES table and is required to hold the LOB data. PUBLIC should\nbe restricted from accessing this table.",
@@ -440,6 +480,7 @@
     {
       "Number": "2.2.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSSCHEMAAUTH is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSSCHEMAAUTH table contains a list of all users who have one or\nmore privileges or access to a particular schema. PUBLIC should be restricted from\naccessing this table.",
@@ -451,6 +492,7 @@
     {
       "Number": "2.2.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSSEQUENCEAUTH is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSSEQUENCEAUTH table contains users, groups, or roles that have\nbeen granted one or more privileges on a sequence. PUBLIC should be restricted from\naccessing this table.",
@@ -462,6 +504,7 @@
     {
       "Number": "2.2.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSSEQUENCES is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSSEQUENCES table contains sequence definition. PUBLIC should be\nrestricted from accessing this table.",
@@ -473,6 +516,7 @@
     {
       "Number": "2.2.26",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSSTMT is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSSTMT table contains all SQL statements for each DBRM. PUBLIC\nshould be restricted from accessing this table.",
@@ -484,6 +528,7 @@
     {
       "Number": "2.2.27",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSSTOGROUP is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSSTOGROUP table contains one row for each storage group. PUBLIC\nshould be restricted from accessing this table.",
@@ -495,6 +540,7 @@
     {
       "Number": "2.2.28",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSTABAUTH is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSTABAUTH table contains users or groups that have been granted one\nor more privileges on a table or view. PUBLIC should be restricted from accessing this\ntable.",
@@ -506,6 +552,7 @@
     {
       "Number": "2.2.29",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSTABLES is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSTABLES table contains definition for each table, view, or alias. PUBLIC\nshould be restricted from accessing this table.",
@@ -517,6 +564,7 @@
     {
       "Number": "2.2.30",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSTABLESPACE is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSTABLESPACE table contains one row for each table space. PUBLIC\nshould be restricted from accessing this table.",
@@ -528,6 +576,7 @@
     {
       "Number": "2.2.31",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSTRIGGERS is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSTRIGGERS table contains one row for each trigger. PUBLIC should be\nrestricted from accessing this table.",
@@ -539,6 +588,7 @@
     {
       "Number": "2.2.32",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSUSERAUTH is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSUSERAUTH table records the system privileges that are held by\nusers. PUBLIC should be restricted from accessing this table.",
@@ -550,6 +600,7 @@
     {
       "Number": "2.2.33",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to variable-related tables is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The following tables contain information related to global variables:\n SYSIBM.SYSVARIABLES\n SYSIBM.SYSVARIABLES_DESC\n SYSIBM.SYSVARIABLES_TEXT\nPUBLIC should be restricted from accessing these tables.",
@@ -561,6 +612,7 @@
     {
       "Number": "2.2.34",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSVARIABLEAUTH is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSVARIABLEAUTH table contains the granted privileges on a global\nvariable for users, groups, or roles. PUBLIC should be restricted from accessing this\ntable.",
@@ -572,6 +624,7 @@
     {
       "Number": "2.2.35",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SYSIBM.SYSVIEWS is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSIBM.SYSVIEWS table contains one or more rows for each view, materialized\nquery table, or user-defined SQL function. PUBLIC should be restricted from accessing\nthis table.",
@@ -583,6 +636,7 @@
     {
       "Number": "2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to the program authorization table is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "When program authorization is used, the SYSIBM.DSNPROGAUTH table controls\nwhether a program can use a plan for execution.\nPUBLIC should be restricted from accessing this table.",
@@ -594,6 +648,7 @@
     {
       "Number": "2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to the REST services definition table is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "When Db2 REST services are used, the SYSIBM.DSNSERVICE table is used to\ndescribe REST services and to associate them with corresponding packages.\nPUBLIC should be restricted from accessing this table.",
@@ -605,6 +660,7 @@
     {
       "Number": "2.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to the query accelerator tables is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "When a query accelerator is used, the following tables are used by Db2 to control the\nacceleration behavior:\n SYSACCEL.SYSACCELERATORS\n SYSACCEL.SYSACCELERATEDTABLES\n SYSACCEL.SYSACCELERATEDPACKAGES\n SYSACCEL.SYSACCELERATEDTABLESAUTH\nPUBLIC should be restricted from accessing these tables.",
@@ -616,6 +672,7 @@
     {
       "Number": "2.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to profile tables is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "When profiles are used for monitoring and controlling Db2 in specific application\ncontexts, the following tables are used to define the profiles, provide the filtering criteria,\nand specify the action that Db2 takes for the processes that meet the filtering criteria:\n SYSIBM.DSN_PROFILE_TABLE\n SYSIBM.DSN_PROFILE_HISTORY\n SYSIBM.DSN_PROFILE_ATTRIBUTES\n SYSIBM.DSN_PROFILE_ATTRIBUTES_HISTORY\nPUBLIC should be restricted from accessing these tables.",
@@ -627,6 +684,7 @@
     {
       "Number": "2.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to SQL Data Insights tables is restricted (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "SQL Data Insights (DI) brings deep learning AI capabilities into Db2. When SQL Data\nInsights capability is used, the following tables are used to define and store the\nmetadata for AI objects, object models, and tables:\n SYSAIDB.SYSAIOBJECTS\n SYSAIDB.SYSAICONFIGURATIONS\n SYSAIDB.SYSAICOLUMNCONFIG\n SYSAIDB.SYSAIMODELS\n SYSAIDB.SYSAIDCOLUMNCENTERS\n SYSAIDB.SYSAITRAININGJOBS\nPUBLIC should be restricted from accessing these tables.",
@@ -638,6 +696,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure SYSADM authority access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSADM authority defines the system administrator authority. It is recommended\nthat the SYSADM authority be granted to an authorization ID or a role.",
@@ -649,6 +708,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure SYSCTRL authority access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSCTRL authority defines the system control authority. It is recommended that\nthe SYSCTRL authority be granted to an authorization ID or a role.",
@@ -660,6 +720,7 @@
     {
       "Number": "2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure SYSOPR authority access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SYSOPR authority defines the system operator authority that allows its holder to\nissue most of the Db2 commands. It is recommended that the SYSOPR authority be\ngranted to an authorization ID or a role.",
@@ -671,6 +732,7 @@
     {
       "Number": "2.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure system DBADM authority access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The system DBADM authority defines privileges on databases in the Db2 system. It\nallows an administrator to manage databases across a Db2 subsystem. It is\nrecommended that the system DBADM authority be granted to an authorized ID or a\nrole.",
@@ -682,6 +744,7 @@
     {
       "Number": "2.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure DATAACCESS authority access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The DATAACCESS authority defines the data access authority. It allows its holder to\naccess and update data in user tables, views, and materialized query tables in a Db2\nsubsystem. It also allows its holder to execute plans, packages, functions, and\nprocedures. It is recommended that the DATAACCESS authority be granted to an\nauthorized ID or a role.",
@@ -693,6 +756,7 @@
     {
       "Number": "2.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure ACCESSCTRL authority access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The ACCESSCTRL authority defines the access control authority. It allows its holder to\ngrant explicit privileges to authorization IDs or roles by issuing SQL GRANT statements. It\nenables its holder to grant privileges on most objects and resources. It is recommended\nthat the ACCESSCTRL authority be granted to an authorized ID or a role.",
@@ -704,6 +768,7 @@
     {
       "Number": "2.4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure PACKADM authority access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The PACKADM authority defines certain privileges on collections and packages. It has\nthe package privileges on all packages in specific collections and the CREATE IN\nprivilege on these collections. It is recommended that the PACKADM authority be\ngranted to an authorized ID or a role.",
@@ -715,6 +780,7 @@
     {
       "Number": "2.4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure SQLADM authority access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The SQLADM authority includes certain system privileges that allow its holder to issue\nSQL EXPLAIN statements, execute the PROFILE commands, run the RUNSTATS and MODIFY\nSTATISTICS utilities on all user databases, and execute stored procedures or functions\nand any packages that are executed within the routines. It is recommended that the\nSQLADM authority be granted to an authorized ID or a role.",
@@ -726,6 +792,7 @@
     {
       "Number": "2.4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure database DBADM authority access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The DBADM authority defines privileges on a database. Its holder can access any\ntables in a specific database by using SQL statements. It is recommended that the\nDBADM authority be granted to an authorized ID or a role.",
@@ -737,6 +804,7 @@
     {
       "Number": "2.4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure database DBCTRL authority access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The DBCTRL authority defines privileges on a database. It includes the DBMAINT\nprivileges on a specific database. A user with the DBCTRL authority can run utilities that\ncan change the data. It is recommended that the DBCTRL authority be granted to an\nauthorized ID or a role.",
@@ -748,6 +816,7 @@
     {
       "Number": "2.4.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure database DBMAINT authority access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The DBMAINT authority defines certain privileges on a database. Its holder can grant\nthe privileges on a specific database to an ID and can perform actions such as creating\nobjects within that database. It is recommended that the DBMAINT authority be granted\nto an authorized ID or a role.",
@@ -759,6 +828,7 @@
     {
       "Number": "2.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that data is encrypted at rest and in-flight (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Db2 for z/OS uses z/OS DFSMS data set encryption to transparently encrypt Db2 data\nsets. DFSMS data set encryption can be used to encrypt various types of Db2 data sets\nincluding Db2-managed table space and index space data sets, log data sets, and data\nsets that are used by Db2 utilities.\nDFSMS data set encryption uses a key label to encrypt and decrypt the data. A key\nlabel identifies a protected data key in the Integrated Cryptographic Service Facility\n(ICSF) key repository.\nEncrypting the data sets can help with certain compliance regulations and can also\nprotect against insider threats from within the operating system.",
@@ -769,6 +839,7 @@
     {
       "Number": "2.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure sensitive data in memory (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "The ENCRYPT_DATAKEY built-in function can be used to encrypt data at the column level.\nThe DECRYPT_DATAKEY_datatype built-in functions can be used to decrypt data. It is\nrecommended to encrypt sensitive data at the column level.",
@@ -780,6 +851,7 @@
     {
       "Number": "2.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure row access using row permission (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "A row permission defines a row access control rule that specifies the conditions under\nwhich a user, group, or role can access rows of data in a table. It is recommended to\nenable row permission for tables that contain sensitive data and allow access to users\naccording to your organization’s security and database access policies. Also, review the\naccess control rule regularly for gaps.",
@@ -791,6 +863,7 @@
     {
       "Number": "2.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure column values using column mask (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "A column mask defines a column access control rule that specifies the conditions under\nwhich a user, group, or role can receive the masked values that are returned for a\ncolumn. Enabling column masking is recommended for tables that contain sensitive\ndata to mask out column values that are returned, according to your organization’s\nsecurity and database access policies. Also, review the access control rule regularly for\ngaps.",
@@ -802,6 +875,7 @@
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that audit tracing is enabled during Db2 start up (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "It is recommended that audit traces that are critical for protecting the security of the\nsystem and data should be specified to start during Db2 start up. You can specify that\naudit traces are started during Db2 start up by using either of the following options:\n Specifying the audit classes by using the AUDIT TRACE subsystem parameter\n Defining audit policies by specifying a SYSAUDITPOLICIES – DB2START column\nvalue of ‘Y’, ‘S’, or ‘T’",
@@ -813,6 +887,7 @@
     {
       "Number": "3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that critical audit traces are always enabled (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Audit traces that are critical for protecting the security of the system and data should not\nbe stopped without special permission from an external security product such as RACF\nor without using security administrator authority.\nTamper-proof audit policies, which require special authorization from an external\nsecurity product such as RACF to modify or stop, are provided for this purpose. They\nare identified as having the DB2START column as 'T' in the SYSAUDITPOLICIES table.\nSecure audit policies are another type of audit policy that can be stopped only by the\nSECADM authority. They are identified as having the DB2START column as 'S' in the\nSYSAUDITPOLICIES table.\nBoth the tamper-proof and secure policies are started automatically during Db2 start up.",
@@ -824,6 +899,7 @@
     {
       "Number": "3.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that authorization failures are audited (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Audit trace CLASS 1 (IFCID140) audits access attempts that were denied due to\ninadequate authorization. If this audit traces is not enabled, issues can go\nundiscovered, and compromises and other incidents can occur without being quickly\ndetected.",
@@ -835,6 +911,7 @@
     {
       "Number": "3.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable audit policies to audit installation system administrator and system operator access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Installation system administrators and installation system operators perform Db2\ninstallation and migration. The installation system administrator role also includes most\nof the administrative authority, which can perform important tasks such as starting and\nstopping Db2, controlling traces, accessing all data, and granting and revoking\nprivileges from other users.",
@@ -846,6 +923,7 @@
     {
       "Number": "3.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable auditing of system administrator access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "System administrator authorities perform system administrator tasks and include\nadministrative authorities such as SYSADM, SYSCTRL, and SYSOPR. The SYSADM\nauthority has access to all data.",
@@ -857,6 +935,7 @@
     {
       "Number": "3.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable auditing of database administrator access (Manual)",
       "Profile Applicability": "  Level 1",
       "Description": "Database administrators manage databases and objects in a database or all databases\nin the system. Security administrators manage security objects and access control.",

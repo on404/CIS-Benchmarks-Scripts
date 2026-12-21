@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS F5 Networks Benchmark v1.0.0 (archived)",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default password of root is not allowed (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "To assist users in changing default password for \"root\" account",
@@ -17,6 +19,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default password of admin is not used (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "To assist users in changing default password for 'admin' account",
@@ -29,6 +32,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Secure Password Policy (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To assist users in maintaining strong passwords, ensure that passwords are changed at\nappropriate intervals and new passwords to be used",
@@ -41,6 +45,7 @@
     {
       "Number": "2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Remote Radius is used for Authentication Only (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "To specify the authentication mechanism that F5 systems use for external (remote) users",
@@ -52,6 +57,7 @@
     {
       "Number": "2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure redundant remote authentication servers are configured (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Having multiple points of authentication is important in the event that the primary remote\nauthentication source goes down.",
@@ -64,6 +70,7 @@
     {
       "Number": "2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that \"Fallback to local\" option is disabled for Remote Authentication Settings (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "To prevent the system from checking local DB for remote users authentication",
@@ -76,6 +83,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure External Users' role is set to \"No Access\" (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "To set a default role for remote users Authentication and authorization for remote users\nare handled by third party system",
@@ -87,6 +95,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure External Users' has access to needed Partitions only (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "To limit access for remote users to needed partitions only granting a user access to \"All\nPartitions\" might provide the users unauthorized access.",
@@ -98,6 +107,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure External Users' Terminal Access is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "To prevent remote users from gaining terminal access",
@@ -108,6 +118,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Idle timeout' is less than or equal to 10 minutes for Configuration utility sessions (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "To set an idle timeout for GUI sessions",
@@ -121,6 +132,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to Configuration utility by clients using TLS version 1.2 or later (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "TLSv1.2 should be used for GUI connections",
@@ -134,6 +146,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to Configuration utility is restricted to needed IP addresses only (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is recommended to maintain secure access to the GUI by allowing only trusted IP\naddresses or range of IP addresses",
@@ -147,6 +160,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Prelogin 'Login Banner' is set (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "",
@@ -159,6 +173,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Idle timeout' is less than or equal to 10 minutes for SSH connections (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To set an idle timeout for SSH sessions",
@@ -171,6 +186,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Idle timeout' is less than or equal to 10 minutes for tmsh sessions (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To set an idle timeout for tmsh sessions",
@@ -183,6 +199,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Idle timeout' is less than or equal to 10 minutes for serial console sessions (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To set an idle timeout for serial console sessions.",
@@ -195,6 +212,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minimum SSH Encryption algorithm is set to aes128-cbc (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To set strong SSH Encryption algorithm.",
@@ -207,6 +225,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to set SSH MAC algorithm to hmac-sha2-256 (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To set strong Hashing algorithm",
@@ -219,6 +238,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to set Strong SSH KEY Exchange algorithm (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To set strong Key Exchange algorithm",
@@ -231,6 +251,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access SSH to CLI interface is restricted to needed IP addresses only (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To limit ssh access to trusted IPs only",
@@ -243,6 +264,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure redundant NTP servers are configured appropriately (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To ensure redundant NTP servers are configured.",
@@ -254,6 +276,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to exclude inode information from ETags HTTP Header (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To prevent the disclosure of inode information when accessing Configuration utility (GUI).",
@@ -266,6 +289,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure port lockdown for self IP is set (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "to secure the BIG-IP system from unwanted connection attempts on self-IP.",
@@ -278,6 +302,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to disable unused services in BIG-IP configuration (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To disable unused BIG-IP system daemons",
@@ -290,6 +315,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that SNMP access is allowed to trusted agents IPs only (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To limit access to trusted SNMP agents only",
@@ -302,6 +328,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minimum SNMP version is set to V3 for agent access (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To disable the usage of weak SNMP protocols",
@@ -314,6 +341,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure to lockdown access logs to \"Administrator , Resource Administrator and Auditor \" roles only (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To restrict access to the system logs.",
@@ -324,6 +352,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that audit logging for \"MCP, tmsh and GUI\" is set to enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To enable audit logging on configuration changes that users or services make to the BIG-IP\nsystem.",
@@ -336,6 +365,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Remote Syslog Servers are configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "To ensure that logs are sent to external servers",

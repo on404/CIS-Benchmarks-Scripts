@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Oracle Database 18c Benchmark v1.1.0 (archived)",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Appropriate Version/Patches for Oracle Software Is Installed (Manual)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle installation version and patches should be the most recent that are\ncompatible with the organization's operational needs.",
@@ -16,6 +18,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SECURE_CONTROL_' Is Set In 'listener.ora' (Automated)",
       "Profile Applicability": "•  Level 1 - Linux Host OS using Traditional Auditing\n•  Level 1 - Windows Server Host OS using Traditional Auditing\n•  Level 1 - Linux Host OS using Unified Auditing\n•  Level 1 - Windows Server Host OS using Unified Auditing",
       "Description": "The SECURE_CONTROL_<listener_name> setting determines the type of control connection\nthe Oracle server requires for remote configuration of the listener.",
@@ -27,6 +30,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'extproc' Is Not Present in 'listener.ora' (Automated)",
       "Profile Applicability": "•  Level 1 - Linux Host OS using Traditional Auditing\n•  Level 1 - Windows Server Host OS using Traditional Auditing\n•  Level 1 - Linux Host OS using Unified Auditing\n•  Level 1 - Windows Server Host OS using Unified Auditing",
       "Description": "extproc should be removed from the listener.ora to mitigate the risk that OS libraries\ncan be invoked by the Oracle instance.",
@@ -38,6 +42,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ADMIN_RESTRICTIONS_' Is Set to 'ON' (Automated)",
       "Profile Applicability": "•  Level 1 - Linux Host OS using Traditional Auditing\n•  Level 1 - Windows Server Host OS using Traditional Auditing\n•  Level 1 - Linux Host OS using Unified Auditing\n•  Level 1 - Windows Server Host OS using Unified Auditing",
       "Description": "The admin_restrictions_<listener_name> setting in the listener.ora file can require\nthat any attempted real-time alteration of the parameters in the listener via the set\ncommand file be refused unless the listener.ora file is manually altered, then restarted\nby a privileged user.",
@@ -50,6 +55,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SECURE_REGISTER_' Is Set to 'TCPS' or 'IPC' (Automated)",
       "Profile Applicability": "•  Level 1 - Linux Host OS using Traditional Auditing\n•  Level 1 - Windows Server Host OS using Traditional Auditing\n•  Level 1 - Linux Host OS using Unified Auditing\n•  Level 1 - Windows Server Host OS using Unified Auditing",
       "Description": "The SECURE_REGISTER_<listener_name> setting specifies the protocols used to connect\nto the TNS listener. Each setting should have a value of either TCPS or IPC based on\nthe needs for its protocol.",
@@ -62,6 +68,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'AUDIT_SYS_OPERATIONS' Is Set to 'TRUE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The AUDIT_SYS_OPERATIONS setting provides for the auditing of all user activities\nconducted under the SYSOPER and SYSDBA accounts. The setting should be set to TRUE to\nenable this auditing.",
@@ -74,6 +81,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'AUDIT_TRAIL' Is Set to 'DB', 'XML', 'OS', 'DB,EXTENDED', or 'XML,EXTENDED' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The audit_trail setting determines whether or not Oracle's basic audit features are\nenabled. It can be set to \"Operating System\"(OS); DB; DB,EXTENDED; XML; or\nXML,EXTENDED. The value should be set according to the needs of the organization.",
@@ -85,6 +93,7 @@
     {
       "Number": "2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'GLOBAL_NAMES' Is Set to 'TRUE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The global_names setting requires that the name of a database link matches that of the\nremote database it will connect to. This setting should have a value of TRUE.",
@@ -96,6 +105,7 @@
     {
       "Number": "2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'OS_ROLES' Is Set to 'FALSE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The os_roles setting permits externally created groups to be applied to database\nmanagement.",
@@ -107,6 +117,7 @@
     {
       "Number": "2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'REMOTE_LISTENER' Is Empty (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The remote_listener setting determines whether or not a valid listener can be\nestablished on a system separate from the database instance. This setting should be\nempty unless the organization specifically needs a valid listener on a separate system\nor on nodes running Oracle RAC instances.",
@@ -119,6 +130,7 @@
     {
       "Number": "2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'REMOTE_LOGIN_PASSWORDFILE' Is Set to 'NONE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The remote_login_passwordfile setting specifies whether or not Oracle checks for a\npassword file during login and how many databases can use the password file. The\nsetting should have a value of NONE or in the event you are running DR/Data Guard,\nEXCLUSIVE is an allowable value.",
@@ -130,6 +142,7 @@
     {
       "Number": "2.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'REMOTE_OS_AUTHENT' Is Set to 'FALSE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The remote_os_authent setting determines whether or not OS 'roles' with the attendant\nprivileges are allowed for remote client connections. This setting should have a value of\nFALSE.\nNote: This parameter has been deprecated in 12.1 and higher versions.",
@@ -141,6 +154,7 @@
     {
       "Number": "2.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'REMOTE_OS_ROLES' Is Set to 'FALSE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The remote_os_roles setting permits remote users' OS roles to be applied to database\nmanagement. This setting should have a value of FALSE.",
@@ -152,6 +166,7 @@
     {
       "Number": "2.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SEC_CASE_SENSITIVE_LOGON' Is Set to 'TRUE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The SEC_CASE_SENSITIVE_LOGON information determines whether or not case-sensitivity\nis required for passwords during login.\nNote: This parameter has been deprecated in 12.1 and higher versions.",
@@ -163,6 +178,7 @@
     {
       "Number": "2.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SEC_MAX_FAILED_LOGIN_ATTEMPTS' Is '3' or Less (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The SEC_MAX_FAILED_LOGIN_ATTEMPTS parameter determines how many failed login\nattempts are allowed before Oracle closes the login connection.",
@@ -174,6 +190,7 @@
     {
       "Number": "2.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SEC_PROTOCOL_ERROR_FURTHER_ACTION' Is Set to '(DROP,3)' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The SEC_PROTOCOL_ERROR_FURTHER_ACTION setting determines the Oracle server's\nresponse to bad/malformed packets received from the client. This setting should have a\nvalue of (DROP,3) or (DROP, 3), which will cause a connection to be dropped after three\nbad/malformed packets.",
@@ -185,6 +202,7 @@
     {
       "Number": "2.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SEC_PROTOCOL_ERROR_TRACE_ACTION' Is Set to 'LOG' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The SEC_PROTOCOL_ERROR_TRACE_ACTION setting determines the Oracle's server's logging\nresponse level to bad/malformed packets received from the client by generating ALERT,\nLOG, or TRACE levels of detail in the log files. This setting should have a value of LOG\nunless the organization has a compelling reason to use a different value because LOG\nshould cause the necessary information to be logged. Setting the value as TRACE can\ngenerate an enormous amount of log output and should be reserved for debugging only.",
@@ -196,6 +214,7 @@
     {
       "Number": "2.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SEC_RETURN_SERVER_RELEASE_BANNER' Is Set to 'FALSE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The information about patch/update release number provides information about the\nexact patch/update release that is currently running on the database. This is sensitive\ninformation that should not be revealed to anyone who requests it.",
@@ -207,6 +226,7 @@
     {
       "Number": "2.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQL92_SECURITY' Is Set to 'TRUE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The SQL92_SECURITY parameter setting TRUE requires that a user must also be granted\nthe SELECT object privilege before being able to perform UPDATE or DELETE operations on\ntables that have WHERE or SET clauses. The setting should have a value of TRUE.",
@@ -219,6 +239,7 @@
     {
       "Number": "2.2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure '_trace_files_public' Is Set to 'FALSE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The _trace_files_public setting determines whether or not the system's trace file is\nworld readable. This setting should have a value of FALSE to restrict trace file access.",
@@ -230,6 +251,7 @@
     {
       "Number": "2.2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'RESOURCE_LIMIT' Is Set to 'TRUE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "RESOURCE_LIMIT determines whether resource limits are enforced in database profiles.\nThis setting should have a value of TRUE.",
@@ -242,6 +264,7 @@
     {
       "Number": "2.2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PDB_OS_CREDENTIAL' is NOT null (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The pdb_os_credential setting determines what OS user will be utilized to run jobs at\nthe OS level from within the Oracle database.",
@@ -252,6 +275,7 @@
     {
       "Number": "2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ENCRYPTION_SERVER' Is Set to 'REQUIRED' (Automated)",
       "Profile Applicability": "•  Level 1 - Linux Host OS using Traditional Auditing\n•  Level 1 - Windows Server Host OS using Traditional Auditing\n•  Level 1 - Linux Host OS using Unified Auditing\n•  Level 1 - Windows Server Host OS using Unified Auditing",
       "Description": "The setting sqlnet.encryption_server=required requires that the connections to the\ndatabase are encrypted through Oracle SQL*Net native encryption. The encryption\nsetting implements data-in-transit encryption for the Oracle database connections. This\nsetting is configured in the sqlnet.ora file on the database server.",
@@ -264,6 +288,7 @@
     {
       "Number": "2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SQLNET.CRYPTO_CHECKSUM_SERVER' Is Set to 'REQUIRED' (Automated)",
       "Profile Applicability": "•  Level 1 - Linux Host OS using Traditional Auditing\n•  Level 1 - Linux Host OS using Unified Auditing\n•  Level 1 - Windows Server Host OS using Traditional Auditing\n•  Level 1 - Windows Server Host OS using Unified Auditing",
       "Description": "The setting sqlnet.crypto_checksum_server=required requires that the connections to\nthe database are encrypted through Oracle SQL*Net native encryption. The encryption\nsetting implements data-in-transit encryption for the Oracle database connections. This\nsetting is configured in the sqlnet.ora file on the database server.",
@@ -276,6 +301,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'FAILED_LOGIN_ATTEMPTS' Is Less than or Equal to '5' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The FAILED_LOGIN_ATTEMPTS setting determines how many failed login attempts are\npermitted before the system locks the user's account. While different profiles can have\ndifferent and more restrictive settings, such as USERS and APPS, the minimum(s)\nrecommended here should be set on the DEFAULT profile.",
@@ -289,6 +315,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_LOCK_TIME' Is Greater than or Equal to '1' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The PASSWORD_LOCK_TIME setting determines how many days must pass for the user's\naccount to be unlocked after the set number of failed login attempts has occurred. The\nsuggested value for this is one day or greater.",
@@ -300,6 +327,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_LIFE_TIME' Is Less than or Equal to '90' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The PASSWORD_LIFE_TIME setting determines how long a password may be used before\nthe user is required to be change it. The suggested value for this is 90 days or less.",
@@ -311,6 +339,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_REUSE_MAX' Is Greater than or Equal to '20' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The PASSWORD_REUSE_MAX setting determines how many different passwords must be\nused before the user is allowed to reuse a prior password. The suggested value for this\nis 20 passwords or greater.",
@@ -323,6 +352,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_REUSE_TIME' Is Greater than or Equal to '365' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The PASSWORD_REUSE_TIME setting determines the amount of time in days that must pass\nbefore the same password may be reused. The suggested value for this is 365 days or\ngreater.",
@@ -335,6 +365,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_GRACE_TIME' Is Less than or Equal to '5' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The PASSWORD_GRACE_TIME setting determines how many days can pass after the user's\npassword expires before the user's login capability is automatically locked out. The\nsuggested value for this is five days or less.",
@@ -346,6 +377,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PASSWORD_VERIFY_FUNCTION' Is Set for All Profiles (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The PASSWORD_VERIFY_FUNCTION determines password settings requirements when a\nuser password is changed at the SQL command prompt. It should be set for all profiles.\nNote that this setting does not apply for users managed by the Oracle password file.",
@@ -357,6 +389,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SESSIONS_PER_USER' Is Less than or Equal to '10' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The SESSIONS_PER_USER setting determines the maximum number of user sessions that\nare allowed to be open concurrently. The suggested value for this is 10 or less.",
@@ -369,6 +402,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'INACTIVE_ACCOUNT_TIME' Is Less than or Equal to '120' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The INACTIVE_ACCOUNT_TIME setting determines the maximum number of days of\ninactivity (no logins at all) after which the account will be locked. The suggested value\nfor this is 120 or less.",
@@ -381,6 +415,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All Default Passwords Are Changed (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Default passwords should not be used by Oracle database users.",
@@ -392,6 +427,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All Sample Data And Users Have Been Removed (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle sample schemas can be used to create sample users (BI,HR,IX,OE,PM,SCOTT,SH),\nwith well-known default passwords, particular views, and procedures/functions, in\naddition to tables and fictitious data. The sample schemas should be removed.",
@@ -404,6 +440,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DBA_USERS.AUTHENTICATION_TYPE' Is Not Set to 'EXTERNAL' for Any User (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The authentication_type='EXTERNAL' setting determines whether or not a user can be\nauthenticated by a remote OS to allow access to the database with full authorization.\nThis setting should not be used.",
@@ -416,6 +453,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No Users Are Assigned the 'DEFAULT' Profile (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Upon creation database users are assigned to the DEFAULT profile unless otherwise\nspecified. No users should be assigned to that profile.",
@@ -426,6 +464,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SYS.USER$MIG' Has Been Dropped (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The table sys.user$mig is created during migration and contains the Oracle password\nhashes before the migration starts. This table should be dropped.",
@@ -436,6 +475,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No Public Database Links Exist (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "Public Database links are used to allow connections between databases.",
@@ -446,6 +486,7 @@
     {
       "Number": "5.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE' is revoked from 'PUBLIC' on \"Network\" Packages (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "As described below, Oracle Database PL/SQL \"Network\" packages - DBMS_LDAP,\nUTL_INADDR, UTL_TCP, UTL_MAIL, UTL_SMTP, UTL_DBWS, UTL_ORAMTS, UTL_HTTP and type\nHTTPURITYPE – provide PL/SQL APIs to interact or access remote servers. The PUBLIC\nshould not be able to execute these packages.\n• The Oracle database DBMS_LDAP package contains functions and procedures that\nenable programmers to access data from LDAP servers.\n• The Oracle database UTL_INADDR package provides an API to retrieve host\nnames and IP addresses of local and remote hosts.\n• The Oracle database UTL_TCP package can be used to read/write file to TCP\nsockets on the server where the Oracle instance is installed.\n• The Oracle database UTL_MAIL package can be used to send email from the\nserver where the Oracle instance is installed.\n• The Oracle database UTL_SMTP package can be used to send email from the\nserver where the Oracle instance is installed. The user PUBLIC should not be able\nto execute UTL_SMTP.\n• The Oracle database UTL_DBWS package can be used to read/write file to web-\nbased applications on the server where the Oracle instance is installed. This\npackage is not automatically installed for security reasons.\n• The Oracle database UTL_ORAMTS package can be used to perform HTTP\nrequests. This could be used to send information to the outside.\n• The Oracle database UTL_HTTP package can be used to perform HTTP requests.\nThis could be used to send information to the outside.\n• The Oracle database HTTPURITYPE object type can be used to perform HTTP\nrequests.",
@@ -456,6 +497,7 @@
     {
       "Number": "5.1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE' is revoked from 'PUBLIC' on \"File System\" Packages (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "As described below, Oracle Database PL/SQL \"File System\" packages - DBMS_ADVISOR,\nDBMS_LOB and UTL_FILE – provide PL/SQL APIs to access files on the servers. The user\nPUBLIC should not be able to execute these packages.\n• The Oracle database DBMS_ADVISOR package can be used to write files located on\nthe server where the Oracle instance is installed. The user PUBLIC should not be\nable to execute DBMS_ADVISOR.\n• The Oracle database DBMS_LOB package provides subprograms that can\nmanipulate and read/write on BLOB's, CLOB's, NCLOB's, BFILE's, and temporary\nLOB's. The user PUBLIC should not be able to execute DBMS_LOB.\n• The Oracle database UTL_FILE package can be used to read/write files located\non the server where the Oracle instance is installed. The user PUBLIC should not\nbe able to execute UTL_FILE.",
@@ -466,6 +508,7 @@
     {
       "Number": "5.1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE' is revoked from 'PUBLIC' on \"Encryption\" Packages (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "As described below, Oracle Database PL/SQL \"Encryption\" packages - DBMS_CRYPTO,\nDBMS_OBFUSCATION_TOOLKIT and DBMS_RANDOM – provide PL/SQL APIs to perform\nfunctions related to cryptography. The PUBLIC should not be able to execute these\npackages.\n• The DBMS_CRYPTO settings provide a toolset that determines the strength of the\nencryption algorithm used to encrypt application data and is part of the SYS\nschema. The DES (56-bit key), 3DES (168-bit key), 3DES-2KEY (112-bit key), AES\n(128/192/256-bit keys), and RC4 are available.\n• The DBMS_OBFUSCATION_TOOLKIT provides one of the tools that determine the\nstrength of the encryption algorithm used to encrypt application data and is part\nof the SYS schema. The DES (56-bit key) and 3DES (168-bit key) are the only two\ntypes available.\n• The Oracle database DBMS_RANDOM package is used for generating random\nnumbers but should not be used for cryptographic purposes.",
@@ -476,6 +519,7 @@
     {
       "Number": "5.1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE' is revoked from 'PUBLIC' on \"Java\" Packages (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "As described below, Oracle Database PL/SQL \"Java\" packages - DBMS_JAVA and\nDBMS_JAVA_TEST – provide APIs to run Java classes or grant Java packages. The user\nPUBLIC should not be able to execute these packages.\n• The Oracle database DBMS_JAVA package can run Java classes (e.g. OS\ncommands) or grant Java privileges. The user PUBLIC should not be able to\nexecute DBMS_JAVA.\n• The Oracle database DBMS_JAVA_TEST package can run Java classes (e.g. OS\ncommands) or grant Java privileges. The user PUBLIC should not be able to\nexecute DBMS_JAVA_TEST.",
@@ -486,6 +530,7 @@
     {
       "Number": "5.1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE' is revoked from 'PUBLIC' on \"Job Scheduler\" Packages (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "As described below, Oracle Database PL/SQL \"Job Scheduler\" packages -\nDBMS_SCHEDULER and DBMS_JOB – provide APIs to schedule jobs. The user PUBLIC should\nnot be able to execute these packages.\n• The Oracle database DBMS_SCHEDULER package schedules and manages the\ndatabase and operating system jobs. The user PUBLIC should not be able to\nexecute DBMS_SCHEDULER.\n• The Oracle database DBMS_JOB package schedules and manages the jobs sent to\nthe job queue and has been superseded by the DBMS_SCHEDULER package, even\nthough DBMS_JOB has been retained for backwards compatibility. The user PUBLIC\nshould not be able to execute DBMS_JOB.",
@@ -496,6 +541,7 @@
     {
       "Number": "5.1.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE' is revoked from 'PUBLIC' on \"SQL Injection Helper\" Packages (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "As described below, Oracle Database PL/SQL \"SQL Injection Helper Packages\"\npackages - DBMS_SQL, DBMS_XMLGEN, DBMS_XMLQUERY, DBMS_XLMSTORE, DBMS_XLMSAVE and\nDBMS_REDACT – provide APIs to schedule jobs. The user PUBLIC should not be able to\nexecute these packages.\n• The Oracle database DBMS_SQL package is used for running dynamic SQL\nstatements.\n• The DBMS_XMLGEN package takes an arbitrary SQL query as input, converts it to\nXML format, and returns the result as a CLOB.\n• The Oracle package DBMS_XMLQUERY takes an arbitrary SQL query, converts it to\nXML format, and returns the result. This package is similar to DBMS_XMLGEN.\n• The DBMS_XLMSTORE package provides XML functionality. It accepts a table name\nand XML as input to perform DML operations against the table.\n• The DBMS_XLMSAVE package provides XML functionality. It accepts a table name\nand XML as input and then inserts into or updates that table.\n• The DBMS_REDACT package provides an interface to Oracle Data Redaction,\nwhich enables you to mask (redact) data that is returned from queries issued by\nlow-privileged users or an application.",
@@ -506,6 +552,7 @@
     {
       "Number": "5.1.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE' is revoked from 'PUBLIC' on \"DBMS_CREDENTIAL\" Package (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "As described below, Oracle Database PL/SQL \"DBMS_CREDENTIAL\" package –\nshould not be granted to PUBLIC.\n• Use of the DBMS_CREDENTIAL package could allow an unauthorized user to add,\ncreate, drop, enable and update credentials allowing jobs to run on the operating\nsystem.",
@@ -516,6 +563,7 @@
     {
       "Number": "5.1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE' is not granted to 'PUBLIC' on \"Non- default\" Packages (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The packages described in this control are not granted to PUBLIC by default (\"Non-\ndefault\" packages). These packages should not be granted to PUBLIC.\n• The Oracle database DBMS_BACKUP_RESTORE package is used for applying PL/SQL\ncommands to the native RMAN sequences.\n• The Oracle database DBMS_FILE_TRANSFER package allows a user to transfer files\nfrom one database server to another.\n• The Oracle database DBMS_SYS_SQL,DBMS_REPCAT_SQL_UTL, INITJVMAUX,\nDBMS_AQADM_SYS, DBMS_STREAMS_RPC, DBMS_PRVTAQIM, LTADM and DBMS_IJOB\npackages are shipped as undocumented.",
@@ -526,6 +574,7 @@
     {
       "Number": "5.1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ALL' Is Revoked from Unauthorized 'GRANTEE' on 'AUD$' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database SYS.AUD$ table contains all the audit records for the database of\nthe non-Data Manipulation Language (DML) events, such as ALTER, DROP, and CREATE,\nand so forth. (DML changes need trigger-based audit events to record data alterations.)\nUnauthorized grantees should not have full access to that table.",
@@ -537,6 +586,7 @@
     {
       "Number": "5.1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ALL' Is Revoked from Unauthorized 'GRANTEE' on 'DBA_%' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database DBA_ views show all information which is relevant to administrative\naccounts. Unauthorized grantees should not have full access to those views.",
@@ -548,6 +598,7 @@
     {
       "Number": "5.1.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ALL' Is Revoked on 'Sensitive' Tables (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database tables listed below may contain sensitive information, and should\nnot be accessible to unauthorized users.\n• USER$, USER_HISTORY$, XS$VERIFIERS and DEFAULT_PWD$ may contain password\nhashes.\n• CDB_LOCAL_ADMINAUTH$ and PDB_SYNC$ may contain DDLs.\n• LINK$ and SCHEDULER$_CREDENTIAL may contain encrypted passwords.\n• ENC$ may contains encryption keys.\n• HISTGRM$ and HIST_HEAD$ may contain sensitive data.",
@@ -558,6 +609,7 @@
     {
       "Number": "5.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure '%ANY%' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database ANY keyword provides the user the capability to alter any item in\nthe catalog of the database. Unauthorized grantees should not have that keyword\nassigned to them.",
@@ -569,6 +621,7 @@
     {
       "Number": "5.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DBA_SYS_PRIVS.%' Is Revoked from Unauthorized 'GRANTEE' with 'ADMIN_OPTION' Set to 'YES' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database WITH_ADMIN privilege allows the designated user to grant another\nuser the same privileges. Unauthorized grantees should not have that privilege.",
@@ -579,6 +632,7 @@
     {
       "Number": "5.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE ANY PROCEDURE' Is Revoked from 'OUTLN' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Remove unneeded EXECUTE ANY PROCEDURE privileges from OUTLN.",
@@ -589,6 +643,7 @@
     {
       "Number": "5.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE ANY PROCEDURE' Is Revoked from 'DBSNMP' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Remove unneeded EXECUTE ANY PROCEDURE privileges from DBSNMP.",
@@ -599,6 +654,7 @@
     {
       "Number": "5.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SELECT ANY DICTIONARY' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database SELECT ANY DICTIONARY privilege allows the designated user to\naccess SYS schema objects. Unauthorized grantees should not have that privilege.",
@@ -610,6 +666,7 @@
     {
       "Number": "5.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SELECT ANY TABLE' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database SELECT ANY TABLE privilege allows the designated user to open\nany table, except SYS, to view it. Unauthorized grantees should not have that privilege.",
@@ -622,6 +679,7 @@
     {
       "Number": "5.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'AUDIT SYSTEM' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database AUDIT SYSTEM privilege allows changes to auditing activities on the\nsystem. Unauthorized grantees should not have that privilege.",
@@ -633,6 +691,7 @@
     {
       "Number": "5.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXEMPT ACCESS POLICY' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database EXEMPT ACCESS POLICY keyword provides the user the capability to\naccess all the table rows regardless of row-level security lockouts. Unauthorized\ngrantees should not have that keyword assigned to them.",
@@ -644,6 +703,7 @@
     {
       "Number": "5.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'BECOME USER' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database BECOME USER privilege allows the designated user to inherit the\nrights of another user. Unauthorized grantees should not have that privilege.",
@@ -655,6 +715,7 @@
     {
       "Number": "5.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CREATE PROCEDURE' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database CREATE PROCEDURE privilege allows the designated user to create a\nstored procedure that will fire when given the correct command sequence. Unauthorized\ngrantees should not have that privilege.",
@@ -666,6 +727,7 @@
     {
       "Number": "5.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ALTER SYSTEM' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database ALTER SYSTEM privilege allows the designated user to dynamically\nalter the instance's running operations. Unauthorized grantees should not have that\nprivilege.",
@@ -677,6 +739,7 @@
     {
       "Number": "5.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CREATE ANY LIBRARY' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database CREATE ANY LIBRARY privilege allows the designated user to create\nobjects that are associated to the shared libraries. Unauthorized grantees should not\nhave that privilege.",
@@ -689,6 +752,7 @@
     {
       "Number": "5.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'CREATE LIBRARY' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database CREATE LIBRARY privilege allows the designated user to create\nobjects that are associated to the shared libraries. Unauthorized grantees should not\nhave that privilege.",
@@ -701,6 +765,7 @@
     {
       "Number": "5.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'GRANT ANY OBJECT PRIVILEGE' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database GRANT ANY OBJECT PRIVILEGE keyword provides the grantee the\ncapability to grant access to any single or multiple combinations of objects to any\ngrantee in the catalog of the database. Unauthorized grantees should not have that\nkeyword assigned to them.",
@@ -712,6 +777,7 @@
     {
       "Number": "5.2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'GRANT ANY ROLE' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database GRANT ANY ROLE keyword provides the grantee the capability to\ngrant any single role to any grantee in the catalog of the database. Unauthorized\ngrantees should not have that keyword assigned to them.",
@@ -723,6 +789,7 @@
     {
       "Number": "5.2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'GRANT ANY PRIVILEGE' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database GRANT ANY PRIVILEGE keyword provides the grantee the capability\nto grant any single privilege to any item in the catalog of the database. Unauthorized\ngrantees should not have that privilege.",
@@ -734,6 +801,7 @@
     {
       "Number": "5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SELECT_CATALOG_ROLE' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database SELECT_CATALOG_ROLE provides SELECT privileges on all data\ndictionary views held in the SYS schema. Unauthorized grantees should not have that\nrole.",
@@ -745,6 +813,7 @@
     {
       "Number": "5.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'EXECUTE_CATALOG_ROLE' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database EXECUTE_CATALOG_ROLE provides EXECUTE privileges for a number\nof packages and procedures in the data dictionary in the SYS schema. Unauthorized\ngrantees should not have that role.",
@@ -756,6 +825,7 @@
     {
       "Number": "5.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'DBA' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database DBA role is the default database administrator role provided for the\nallocation of administrative privileges. Unauthorized grantees should not have that role.",
@@ -767,6 +837,7 @@
     {
       "Number": "5.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AUDIT_ADMIN' Is Revoked from Unauthorized 'GRANTEE' (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing\n•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The Oracle database AUDIT_ADMIN enables you to create unified and fine-grained audit\npolicies, use the AUDIT and NOAUDIT SQL statements, view audit data, and manage\nthe audit trail administration. Grant this role only to trusted users. Unauthorized\ngrantees should not have this role.",
@@ -778,6 +849,7 @@
     {
       "Number": "6.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'USER' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The USER object allows for creating accounts that can interact with the database\naccording to the roles and privileges allotted to the account. It may also own database\nobjects. Enabling the audit option causes auditing of all activities and requests to create,\ndrop or alter a user, including a user changing their own password. (The latter is not\naudited by audit ALTER USER.)",
@@ -788,6 +860,7 @@
     {
       "Number": "6.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'ROLE' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The ROLE object allows for the creation of a set of privileges that can be granted to users\nor other roles. Enabling the audit option causes auditing of all attempts, successful or\nnot, to create, drop, alter or set roles.",
@@ -799,6 +872,7 @@
     {
       "Number": "6.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'SYSTEM GRANT' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "Enabling the audit option for the SYSTEM GRANT object causes auditing of any attempt,\nsuccessful or not, to grant or revoke any system privilege or role, regardless of privilege\nheld by the user attempting the operation.",
@@ -809,6 +883,7 @@
     {
       "Number": "6.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'PROFILE' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The PROFILE object allows for the creation of a set of database resource limits that can\nbe assigned to a user, so that that user cannot exceed those resource limitations.\nEnabling the audit option causes auditing of all attempts, successful or not, to create,\ndrop or alter any profile.",
@@ -820,6 +895,7 @@
     {
       "Number": "6.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'DATABASE LINK' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "Enabling the audit option for the DATABASE LINK object causes all activities on\ndatabase links to be audited.",
@@ -831,6 +907,7 @@
     {
       "Number": "6.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'PUBLIC DATABASE LINK' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The PUBLIC DATABASE LINK object allows for the creation of a public link for an\napplication-based \"user\" to access the database for connections/session creation.\nEnabling the audit option causes all user activities involving the creation, alteration, or\ndropping of public links to be audited.",
@@ -841,6 +918,7 @@
     {
       "Number": "6.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'PUBLIC SYNONYM' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The PUBLIC SYNONYM object allows for the creation of an alternate description of an\nobject. Public synonyms are accessible by all users that have the appropriate privileges\nto the underlying object. Enabling the audit option causes all user activities involving the\ncreation or dropping of public synonyms to be audited.",
@@ -851,6 +929,7 @@
     {
       "Number": "6.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'SYNONYM' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The SYNONYM operation allows for the creation of an alternative name for a database\nobject such as a Java class schema object, materialized view, operator, package,\nprocedure, sequence, stored function, table, view, user-defined object type, or even\nanother synonym. This synonym puts a dependency on its target and is rendered invalid\nif the target object is changed/dropped. Enabling the audit option causes all user\nactivities involving the creation or dropping of synonyms to be audited.",
@@ -862,6 +941,7 @@
     {
       "Number": "6.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'DIRECTORY' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The DIRECTORY object allows for the creation of a directory object that specifies an alias\nfor a directory on the server file system, where the external binary file LOBs (BFILEs)/\ntable data are located. Enabling this audit option causes all user activities involving the\ncreation or dropping of a directory alias to be audited.",
@@ -873,6 +953,7 @@
     {
       "Number": "6.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'SELECT ANY DICTIONARY' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The SELECT ANY DICTIONARY capability allows the user to view the definitions of all\nschema objects in the database. Enabling the audit option causes all user activities\ninvolving this capability to be audited.",
@@ -884,6 +965,7 @@
     {
       "Number": "6.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'GRANT ANY OBJECT PRIVILEGE' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "GRANT ANY OBJECT PRIVILEGE allows the user to grant or revoke any object privilege,\nwhich includes privileges on tables, directories, mining models, etc. Enabling this audit\noption causes auditing of all uses of that privilege.",
@@ -895,6 +977,7 @@
     {
       "Number": "6.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'GRANT ANY PRIVILEGE' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "GRANT ANY PRIVILEGE allows a user to grant any system privilege, including the most\npowerful privileges typically available only to administrators - to change the security\ninfrastructure, to drop/add/modify users and more.",
@@ -906,6 +989,7 @@
     {
       "Number": "6.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'DROP ANY PROCEDURE' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The AUDIT DROP ANY PROCEDURE command is auditing the dropping of procedures.\nEnabling the option causes auditing of all such activities.",
@@ -916,6 +1000,7 @@
     {
       "Number": "6.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'ALL' Audit Option on 'SYS.AUD$' Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "The logging of attempts to alter the audit trail in the SYS.AUD$ table (open for\nread/update/delete/view) will provide a record of any activities that may indicate\nunauthorized attempts to access the audit trail. Enabling the audit option will cause\nthese activities to be audited.",
@@ -926,6 +1011,7 @@
     {
       "Number": "6.1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'PROCEDURE' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "In this statement audit, PROCEDURE means any procedure, function, package or library.\nEnabling this audit option causes any attempt, successful or not, to create or drop any\nof these types of objects to be audited, regardless of privilege or lack thereof. Java\nschema objects (sources, classes, and resources) are considered the same as\nprocedures for the purposes of auditing SQL statements.",
@@ -937,6 +1023,7 @@
     {
       "Number": "6.1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'ALTER SYSTEM' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "ALTER SYSTEM allows one to change instance settings, including security settings and\nauditing options. Additionally, ALTER SYSTEM can be used to run operating system\ncommands using undocumented Oracle functionality. Enabling the audit option will audit\nall attempts to perform ALTER SYSTEM, whether successful or not and regardless of\nwhether or not the ALTER SYSTEM privilege is held by the user attempting the action.",
@@ -947,6 +1034,7 @@
     {
       "Number": "6.1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'TRIGGER' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "A TRIGGER may be used to modify DML actions or invoke other (recursive) actions when\nsome types of user-initiated actions occur. Enabling this audit option will cause auditing\nof any attempt, successful or not, to create, drop, enable or disable any schema trigger\nin any schema regardless of privilege or lack thereof. For enabling and disabling a\ntrigger, it covers both ALTER TRIGGER and ALTER TABLE.",
@@ -958,6 +1046,7 @@
     {
       "Number": "6.1.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'CREATE SESSION' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Traditional Auditing",
       "Description": "Enabling this audit option will cause auditing of all attempts to connect to the database,\nwhether successful or not, as well as audit session disconnects/logoffs. The commands\nto audit SESSION, CONNECT or CREATE SESSION all accomplish the same thing - they initiate\nstatement auditing of the connect statement used to create a database session.",
@@ -969,6 +1058,7 @@
     {
       "Number": "6.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'CREATE USER' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The CREATE USER statement is used to create Oracle database accounts and assign\ndatabase properties to them. Enabling this unified action audit causes logging of all\nCREATE USER statements, whether successful or unsuccessful, issued by the users\nregardless of the privileges held by the users to issue such statements.",
@@ -979,6 +1069,7 @@
     {
       "Number": "6.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'ALTER USER' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The ALTER USER statement is used to change database users’ password, lock accounts,\nand expire passwords. In addition, this statement is used to change database properties\nof user accounts such as database profiles, default and temporary tablespaces, and\ntablespace quotas. This unified audit action enables logging of all ALTER USER\nstatements, whether successful or unsuccessful, issued by the users regardless of the\nprivileges held by the users to issue such statements.",
@@ -989,6 +1080,7 @@
     {
       "Number": "6.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'DROP USER' Audit Option Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The DROP USER statement is used to drop Oracle database accounts and schemas\nassociated with them. Enabling this unified action audit enables logging of all DROP USER\nstatements, whether successful or unsuccessful, issued by the users regardless of the\nprivileges held by the users to issue such statements.",
@@ -999,6 +1091,7 @@
     {
       "Number": "6.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'CREATE ROLE' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "An Oracle database role is a collection or set of privileges that can be granted to users\nor other roles. Roles may include system privileges, object privileges or other roles.\nEnabling this unified audit action enables logging of all CREATE ROLE statements,\nwhether successful or unsuccessful, issued by the users regardless of the privileges\nheld by the users to issue such statements.",
@@ -1009,6 +1102,7 @@
     {
       "Number": "6.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'ALTER ROLE' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "An Oracle database role is a collection or set of privileges that can be granted to users\nor other roles. Roles may include system privileges, object privileges or other roles. The\nALTER ROLE statement is used to change the authorization needed to enable a role.\nEnabling this unified action audit causes logging of all ALTER ROLE statements, whether\nsuccessful or unsuccessful, issued by the users regardless of the privileges held by the\nusers to issue such statements.",
@@ -1019,6 +1113,7 @@
     {
       "Number": "6.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'DROP ROLE' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "An Oracle database role is a collection or set of privileges that can be granted to users\nor other roles. Roles may include system privileges, object privileges or other roles.\nEnabling this unified audit action enables logging of all DROP ROLE statements,\nsuccessful or unsuccessful, issued by the users regardless of the privileges held by the\nusers to issue such statements.",
@@ -1029,6 +1124,7 @@
     {
       "Number": "6.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'GRANT' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "GRANT statements are used to grant privileges to Oracle database users and roles,\nincluding the most powerful privileges and roles typically available to the database\nadministrators. Enabling this unified action audit enables logging of all GRANT\nstatements, whether successful or unsuccessful, issued by the users regardless of the\nprivileges held by the users to issue such statements.",
@@ -1039,6 +1135,7 @@
     {
       "Number": "6.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'REVOKE' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "REVOKE statements are used to revoke privileges from Oracle database users and roles.\nEnabling this unified action audit enables logging of all REVOKE statements, successful or\nunsuccessful, issued by the users regardless of the privileges held by the users to issue\nsuch statements.",
@@ -1049,6 +1146,7 @@
     {
       "Number": "6.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'CREATE PROFILE' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database profiles are used to enforce resource usage limits and implement\npassword policies such as password complexity rules and reuse restrictions. Enabling\nthis unified action audit enables logging of all CREATE PROFILE statements, whether\nsuccessful or unsuccessful, issued by the users regardless of the privileges held by the\nusers to issue such statements.",
@@ -1059,6 +1157,7 @@
     {
       "Number": "6.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'ALTER PROFILE' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database profiles are used to enforce resource usage limits and implement\npassword policies such as password complexity rules and reuse restrictions. Enabling\nthis unified action audit enables logging of all ALTER PROFILE statements, whether\nsuccessful or unsuccessful, issued by the users regardless of the privileges held by the\nusers to issue such statements.",
@@ -1069,6 +1168,7 @@
     {
       "Number": "6.2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'DROP PROFILE' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database profiles are used to enforce resource usage limits and implement\npassword policies such as password complexity rules and reuse restrictions. Enabling\nthis unified action audit enables logging of all DROP PROFILE statements, whether\nsuccessful or unsuccessful, issued by the users regardless of the privileges held by the\nusers to issue such statements.",
@@ -1079,6 +1179,7 @@
     {
       "Number": "6.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'CREATE DATABASE LINK' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database links are used to establish database-to-database connections to other\ndatabases. These connections are available without further authentication once the link\nis established. Enabling this unified action audit causes logging of all CREATE DATABASE\nand CREATE PUBLIC DATABASE statements, whether successful or unsuccessful, issued\nby the users regardless of the privileges held by the users to issue such statements.",
@@ -1089,6 +1190,7 @@
     {
       "Number": "6.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'ALTER DATABASE LINK' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database links are used to establish database-to-database connections to other\ndatabases. These connections are always available without further authentication once\nthe link is established. Enabling this unified action audit causes logging of all ALTER\nDATABASE and ALTER PUBLIC DATABASE statements, whether successful or unsuccessful,\nissued by the users regardless of the privileges held by the users to issue such\nstatements.",
@@ -1099,6 +1201,7 @@
     {
       "Number": "6.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'DROP DATABASE LINK' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database links are used to establish database-to-database connections to other\ndatabases. These connections are always available without further authentication once\nthe link is established. Enabling this unified action audit causes logging of all DROP\nDATABASE and DROP PUBLIC DATABASE, whether successful or unsuccessful, statements\nissued by the users regardless of the privileges held by the users to issue such\nstatements.",
@@ -1109,6 +1212,7 @@
     {
       "Number": "6.2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'CREATE SYNONYM' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "An Oracle database synonym is used to create an alternative name for a database\nobject such as table, view, procedure, java object or even another synonym, etc.\nEnabling this unified action audit causes logging of all CREATE SYNONYM and CREATE\nPUBLIC SYNONYM statements, whether successful or unsuccessful, issued by the users\nregardless of the privileges held by the users to issue such statements.",
@@ -1119,6 +1223,7 @@
     {
       "Number": "6.2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'ALTER SYNONYM' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "An Oracle database synonym is used to create an alternative name for a database\nobject such as table, view, procedure, or java object, or even another synonym.\nEnabling this unified action audit causes logging of all ALTER SYNONYM and ALTER PUBLIC\nSYNONYM statements, whether successful or unsuccessful, issued by the users\nregardless of the privileges held by the users to issue such statements.",
@@ -1129,6 +1234,7 @@
     {
       "Number": "6.2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'DROP SYNONYM' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "An Oracle database synonym is used to create an alternative name for a database\nobject such as table, view, procedure, or java object, or even another synonym.\nEnabling his unified action audit causes logging of all DROP SYNONYM and DROP PUBLIC\nSYNONYM statements, whether successful or unsuccessful, issued by the users\nregardless of the privileges held by the users to issue such statements.",
@@ -1139,6 +1245,7 @@
     {
       "Number": "6.2.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'SELECT ANY DICTIONARY' Privilege Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The SELECT ANY DICTIONARY system privilege allows the user to view the definition of all\nschema objects in the database. It grants SELECT privileges on the data dictionary\nobjects to the grantees, including SELECT on DBA_ views, V$ views, X$ views and\nunderlying SYS tables such as TAB$ and OBJ$. This privilege also allows grantees to\ncreate stored objects such as procedures, packages and views on the underlying data\ndictionary objects. Please note that this privilege does not grant SELECT on tables with\npassword hashes such as USER$, DEFAULT_PWD$, LINK$, and USER_HISTORY$. Enabling\nthis audit causes logging of activities that exercise this privilege.",
@@ -1149,6 +1256,7 @@
     {
       "Number": "6.2.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'AUDSYS.AUD$UNIFIED' Access Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The AUDSYS.AUD$UNIFIED holds audit trail records generated by the database. Enabling\nthis audit action causes logging of all access attempts to the AUDSYS.AUD$UNIFIED,\nwhether successful or unsuccessful, regardless of the privileges held by the users to\nissue such statements.",
@@ -1159,6 +1267,7 @@
     {
       "Number": "6.2.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'CREATE PROCEDURE/FUNCTION/PACKAGE/PACKAGE BODY' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database procedures, function, packages, and package bodies, which are stored\nwithin the database, are created to perform business functions and access database as\ndefined by PL/SQL code and SQL statements contained within these objects. Enabling\nthis unified action audit causes logging of all CREATE PROCEDURE, CREATE FUNCTION,\nCREATE PACKAGE and CREATE PACKAGE BODY statements, successful or unsuccessful,\nstatements issued by the users regardless of the privileges held by the users to issue\nsuch statements.",
@@ -1169,6 +1278,7 @@
     {
       "Number": "6.2.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'ALTER PROCEDURE/FUNCTION/PACKAGE/PACKAGE BODY' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database procedures, functions, packages, and package bodies, which are\nstored within the database, are created to carry out business functions and access\ndatabase as defined by PL/SQL code and SQL statements contained within these\nobjects. Enabling this unified action audit causes logging of all ALTER PROCEDURE, ALTER\nFUNCTION, ALTER PACKAGE and ALTER PACKAGE BODY statements, successful or\nunsuccessful, issued by the users regardless of the privileges held by the users to issue\nsuch statements.",
@@ -1179,6 +1289,7 @@
     {
       "Number": "6.2.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'DROP PROCEDURE/FUNCTION/PACKAGE/PACKAGE BODY' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database procedures, functions, packages, and package bodies, which are\nstored within the database, are created to carry out business functions and access\ndatabase as defined by PL/SQL code and SQL statements contained within these\nobjects. Enabling this unified action audit causes logging of all DROP PROCEDURE, DROP\nFUNCTION, DROP PACKAGE or DROP PACKAGE BODY statements, successful or unsuccessful,\nissued by the users regardless of the privileges held by the users to issue such\nstatements.",
@@ -1189,6 +1300,7 @@
     {
       "Number": "6.2.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'ALTER SYSTEM' Action Audit is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "The ALTER SYSTEM privilege allows the user to change instance settings which could\nimpact security posture, performance or normal operation of the database. Additionally,\nthe ALTER SYSTEM privilege may be used to run operating system commands using\nundocumented Oracle functionality. Enabling this unified audit action causes logging of\nactivities that involve the exercise of this privilege, whether successful or unsuccessful,\nissued by the users regardless of the privileges held by the users to issue such\nstatements.",
@@ -1199,6 +1311,7 @@
     {
       "Number": "6.2.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'CREATE TRIGGER' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database triggers are executed automatically when specified conditions on the\nunderlying objects occur. Trigger bodies contain the code, quite often to perform data\nvalidation, ensure data integrity/security or enforce critical constraints on allowable\nactions on data. Enabling this unified audit causes logging of all CREATE TRIGGER\nstatements, whether successful or unsuccessful, issued by the users regardless of the\nprivileges held by the users to issue such statements.",
@@ -1209,6 +1322,7 @@
     {
       "Number": "6.2.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'ALTER TRIGGER' Action Audit IS Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database triggers are executed automatically when specified conditions on the\nunderlying objects occur. Trigger bodies contain the code, quite often to perform data\nvalidation, ensure data integrity/security or enforce critical constraints on allowable\nactions on data. Enabling this unified audit causes logging of all ALTER TRIGGER\nstatements, whether successful or unsuccessful, issued by the users regardless of the\nprivileges held by the users to issue such statements.",
@@ -1219,6 +1333,7 @@
     {
       "Number": "6.2.26",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'DROP TRIGGER' Action Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database triggers are executed automatically when specified conditions on the\nunderlying objects occur. Trigger bodies contain the code, quite often to perform data\nvalidation, ensure data integrity/security or enforce critical constraints on allowable\nactions on data. Enabling this unified audit causes logging of all DROP TRIGGER\nstatements, whether successful or unsuccessful, issued by the users regardless of the\nprivileges held by the users to issue such statements.",
@@ -1229,6 +1344,7 @@
     {
       "Number": "6.2.27",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'LOGON' AND 'LOGOFF' Actions Audit Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1 - RDBMS using Unified Auditing",
       "Description": "Oracle database users log on to the database to perform their work. Enabling this\nunified audit causes logging of all LOGON actions, whether successful or unsuccessful,\nissued by the users regardless of the privileges held by the users to log into the\ndatabase. In addition, LOGOFF action audit captures logoff activities. This audit action\nalso captures logon/logoff to the open database by SYSDBA and SYSOPER.",

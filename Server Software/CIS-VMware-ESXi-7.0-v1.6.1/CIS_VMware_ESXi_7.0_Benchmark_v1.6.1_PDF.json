@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS VMware ESXi 7.0 Benchmark v1.6.1",
   "document_version": "1.6.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ESXi is properly patched (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "VMware Lifecycle Manager is a tool which may be utilized to automate patch\nmanagement for vSphere hosts and virtual machines. Creating a baseline for patches is\na good way to ensure all hosts are at the same patch level. VMware also publishes\nadvisories on security patches and offers a way to subscribe to email alerts for them.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Image Profile VIB acceptance level is configured properly (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "A VIB (vSphere Installation Bundle) is a collection of files that are packaged into an\narchive. The VIB contains a signature file that is used to verify the level of trust. The\nESXi Image Profile supports four VIB acceptance levels:\n1. VMware Certified - VIBs created, tested, and signed by VMware\n2. VMware Accepted - VIBs created by a VMware partner but tested and signed by\nVMware\n3. Partner Supported - VIBs created, tested, and signed by a certified VMware\npartner\n4. Community Supported - VIBs that have not been tested by VMware or a VMware\npartner",
@@ -30,6 +33,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no unauthorized kernel modules are loaded on the host (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "ESXi hosts by default do not permit the loading of kernel modules that lack valid digital\nsignatures. This feature can be overridden, which would allow unauthorized kernel\nmodules to be loaded.",
@@ -42,6 +46,7 @@
     {
       "Number": "1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the default value of individual salt per vm is configured (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The concept of salting has been introduced to help address concerns system\nadministrators may have over the security implications of Transparent Page Sharing\notherwise known as TPS. As per the original TPS implementation, multiple virtual\nmachines could share pages when the contents of the pages were same. With the new\nsalting settings, the virtual machines can share pages only if the salt value and contents\nof the pages are identical. A new host config option Mem.ShareForceSalting is\nintroduced to enable or disable salting.\nBy default, salting is enabled (Mem.ShareForceSalting=2) and each virtual machine has\na different salt. This means page sharing does not occur across the virtual machines\n(inter-VM TPS) and only happens inside a virtual machine (intra VM).",
@@ -54,6 +59,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NTP time synchronization is configured properly (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Network Time Protocol (NTP) synchronization should be configured correctly and\nenabled on each VMware ESXi host to ensure accurate time for system event logs. The\ntime sources used by the ESXi hosts should be in sync with an agreed-upon time\nstandard such as Coordinated Universal Time (UTC). There should be at minimum two\nNTP sources in place, and they should sync whenever possible.",
@@ -66,6 +72,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the ESXi host firewall is configured to restrict access to services running on the host (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The ESXi firewall is enabled by default and allows ping (ICMP) and communication with\nDHCP/DNS clients. Access to services should only be allowed by authorized IP\naddresses/networks.",
@@ -78,6 +85,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Managed Object Browser (MOB) is disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Managed Object Browser (MOB) is a web-based server application that lets you\nexamine objects that exist on the server side, explore the object model used by the VM\nkernel to manage the host, and change configurations. It is installed and started\nautomatically when vCenter is installed.",
@@ -91,6 +99,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure default self-signed certificate for ESXi communication is not used (Manual)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The default certificate is self-signed, not signed by a trusted certificate authority (CA). It\nshould be replaced with a valid certificate issued by a trusted CA. It should be noted\nthat certificates are generated at time of install differing slightly from some self-signed\ncertificate solutions.",
@@ -103,6 +112,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SNMP is configured properly (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Simple Network Management Protocol (SNMP) can be used to help manage hosts.\nMany organizations have other means in place of managing hosts and do not need\nSNMP enabled. If SNMP is needed, it should be configured properly to reduce the risk\nof misuse or compromise. For example, ESXi supports SNMPv3, which provides\nstronger security than SNMPv1 or SNMPv2, including key authentication and\nencryption. It is also important to configure the destination for SNMP traps.",
@@ -114,6 +124,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure dvfilter API is not configured if not used (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The dvfilter network API is used by some products (e.g., VMSafe). If it is not in use, it\nshould not be configured to send network information to a VM.",
@@ -127,6 +138,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure expired and revoked SSL certificates are removed from the ESXi server (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "By default, ESXi hosts do not have Certificate Revocation List (CRL) checking available,\nso expired and revoked SSL certificates must be checked and removed manually.",
@@ -138,6 +150,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure vSphere Authentication Proxy is used when adding hosts to Active Directory (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "vSphere Authentication Proxy enables ESXi hosts to join a domain without using Active\nDirectory credentials. vSphere Authentication Proxy enhances security for PXE-booted\nhosts and hosts that are provisioned using Auto Deploy and Host profiles, by removing\nthe need to store Active Directory credentials in the host configuration.\nThe vSphere Authentication Proxy service binds to an IPv4 address for communication\nwith vCenter Server, and does not support IPv6. The vCenter Server can be on a host\nmachine in an IPv4-only, IPv4/IPv6 mixed-mode, or IPv6-only network environment, but\nthe machine that connects to the vCenter Server through the vSphere Client must have\nan IPv4 address for the vSphere Authentication Proxy service to work.",
@@ -150,6 +163,7 @@
     {
       "Number": "2.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure VDS health check is disabled (Manual)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The health check support in VDS helps you identify and troubleshoot configuration\nerrors in a vSphere Distributed Switch. It is recommended that health check be turned\noff by default and confirmed that it is turned off when troubleshooting is finished.",
@@ -162,6 +176,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a centralized location is configured to collect ESXi host core dumps (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The VMware vSphere Network Dump Collector service allows for collecting diagnostic\ninformation from a host that experiences a critical fault. This service provides a\ncentralized location for collecting ESXi host core dumps.",
@@ -173,6 +188,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure persistent logging is configured for all ESXi hosts (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "ESXi can be configured to store log files on an in-memory file system. This occurs when\nthe host's Syslog.global.LogDir property is set to a non-persistent location, such\nas /scratch. When this is done, only a single day's worth of logs are stored at any\ntime. Additionally, log files will be reinitialized upon each reboot.",
@@ -185,6 +201,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure remote logging is configured for ESXi hosts (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "By default, ESXI logs are stored on a local scratch volume or ramdisk. To preserve logs,\nalso configure remote logging to a central log host for the ESXI hosts.",
@@ -196,6 +213,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a non-root user account exists for local admin access (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "By default, each ESXi host has a single \"root\" admin account that is used for local\nadministration and to connect the host to vCenter Server. Use of this shared account\nshould be limited, and named (non-root) user accounts with admin privileges should be\nused instead.",
@@ -207,6 +225,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure passwords are required to be complex (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "ESXi uses the pam_passwdqc.so plug-in to set password strength and complexity.\nOptions include setting minimum password length, requiring password characters to\ncome from particular character sets, and restricting the number of consecutive failed\nlogon attempts permitted. The settings should enforce the organization's password\npolicies.\nNote that an uppercase character that begins a password does not count toward the\nnumber of character classes used, and neither does a number that ends a password.",
@@ -219,6 +238,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the maximum failed login attempts is set to 5 (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Authentication should be configured so there is a maximum number of consecutive\nfailed login attempts for each account, at which point the account at risk will be locked\nout.",
@@ -231,6 +251,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure account lockout is set to 15 minutes (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "An account is automatically locked after the maximum number of failed consecutive\nlogin attempts is reached. The account should be automatically unlocked after 15\nminutes, otherwise administrators will need to manually unlock accounts on request by\nauthorized users.",
@@ -242,6 +263,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure previous 5 passwords are prohibited (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This setting prevents users from utilizing previously used passwords.",
@@ -255,6 +277,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Active Directory is used for local user authentication (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "ESXi can be configured to use a directory service such as Active Directory to manage\nusers and groups. It is recommended that a directory service be used.\nNote: If the AD group \"ESX Admins\" (default) is created, all users and groups that are\nmembers of this group will have full administrative access to all ESXi hosts in the\ndomain.",
@@ -267,6 +290,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only authorized users and groups belong to the esxAdminsGroup group (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The AD group used by vSphere is defined by the esxAdminsGroup attribute. By\ndefault, this attribute is set to \"ESX Admins\". All members of the group are granted full\nadministrative access to all ESXi hosts in the domain. Monitor AD for the creation of this\ngroup, and limit membership to highly trusted users and groups.",
@@ -279,6 +303,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Exception Users list is properly configured (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Users who are added to the \"Exception Users\" list do not lose their permissions when\nthe host enters lockdown mode. Usually you may want to add some service accounts,\nsuch as a backup agent, to the Exception Users list.",
@@ -291,6 +316,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the DCUI timeout is set to 600 seconds or less (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Direct Console User Interface (DCUI) is used for directly logging into an ESXi host\nand carrying out host management tasks. This setting terminates an idle DCUI session\nafter the specified number of seconds has elapsed.",
@@ -302,6 +328,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the ESXi shell is disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The ESXi shell is an interactive command line environment available from the Direct\nConsole User Interface (DCUI) or remotely via SSH. The ESXi shell should only be\nenabled on a host when running diagnostics or troubleshooting.",
@@ -313,6 +340,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSH is disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The ESXi shell, when enabled, can be accessed directly from the host console through\nthe DCUI or remotely using SSH. Disable Secure Shell (SSH) for each ESXi host to\nprevent remote access to the ESXi shell, and only enable SSH when needed for\ntroubleshooting or diagnostics.",
@@ -325,6 +353,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CIM access is limited (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The Common Information Model (CIM) system provides an interface that enables\nhardware-level management from remote applications using a set of standard APIs.\nProvide only the minimum access necessary to applications. Do not provision CIM-\nbased hardware monitoring tools and other third-party applications to run as root or as\nanother administrator account. Instead, create a dedicated service account specific to\neach CIM application with the minimal access and privileges needed for that application.",
@@ -337,6 +366,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Normal Lockdown mode is enabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Enabling lockdown mode disables direct local access to an ESXi host, requiring the host\nbe managed remotely from vCenter Server.\nThere are some operations, such as backup and troubleshooting, that require direct\naccess to the host. In these cases, lockdown mode can be disabled on a temporary\nbasis for specific hosts as needed, and then re-enabled when the task is completed.\nNote: Lockdown mode does not apply to users who log in using authorized keys. Also,\nusers in the DCUI.Access list for each host are allowed to override lockdown mode and\nlog in to the DCUI. By default, the \"root\" user is the only user listed in the DCUI.Access\nlist.",
@@ -349,6 +379,7 @@
     {
       "Number": "5.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Strict Lockdown mode is enabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Enabling lockdown mode disables direct local access to an ESXi host, requiring the host\nbe managed remotely from vCenter Server.\nThere are some operations, such as backup and troubleshooting, that require direct\naccess to the host. In these cases, lockdown mode can be disabled on a temporary\nbasis for specific hosts as needed, and then re-enabled when the task is completed.\nNote: Lockdown mode does not apply to users who log in using authorized keys. Also,\nusers in the DCUI.Access list for each host are allowed to override lockdown mode and\nlog in to the DCUI. By default, the \"root\" user is the only user listed in the DCUI.Access\nlist.",
@@ -361,6 +392,7 @@
     {
       "Number": "5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the SSH authorized_keys file is empty (Manual)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "ESXi hosts come with Secure Shell (SSH), which can be configured to authenticate\nremote users using public key authentication. For day-to-day operations, the ESXi host\nshould be in lockdown mode with the SSH service disabled. Lockdown mode does not\nprevent root users from logging in using keys. The presence of a remote user's public\nkey in the /etc/ssh/keys-root/authorized_keys file on an ESXi host identifies\nthe user as trusted, meaning the user is granted access to the host without providing a\npassword.\nDisabling authorized_keys access may limit your ability to run unattended remote\nscripts.",
@@ -373,6 +405,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure idle ESXi shell and SSH sessions time out after 300 seconds or less (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The ESXiShellInteractiveTimeOut allows you to automatically terminate idle\nESXi shell and SSH sessions. The permitted idle time should be 300 seconds or less.",
@@ -385,6 +418,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the shell services timeout is set to 1 hour or less (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "When the ESXi shell or SSH services are enabled on a host, they will run indefinitely.\nTo avoid this, set the ESXiShellTimeOut, which defines a window of time after which\nthe ESXi shell and SSH services will automatically be terminated.\nIt is recommended to set the ESXiShellInteractiveTimeOut together with\nESXiShellTimeOut.",
@@ -397,6 +431,7 @@
     {
       "Number": "5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DCUI has a trusted users list for lockdown mode (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Lockdown mode disables direct host access, requiring admins to manage hosts from\nvCenter. Set DCUI.Access to a list of highly trusted users who would be able to override\nlockdown mode and access the DCUI in the event an ESXi host became isolated from\nvCenter.\nNOTE: If you disable lockdown mode using the DCUI, all users with the DCUI.Access\nprivilege will be granted the Administrator role on the host.",
@@ -409,6 +444,7 @@
     {
       "Number": "5.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure contents of exposed configuration files have not been modified (Manual)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Although most configurations on ESXi are controlled via an API, there are a limited set\nof configuration files that are used directly to govern host behavior. These files are\nexposed via the vSphere HTTPS-based file transfer API. These files should be\nmonitored for modifications.\nWARNING: Do not attempt to monitor files that are NOT exposed via this file transfer\nAPI, since this can result in a destabilized system.",
@@ -421,6 +457,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure bidirectional CHAP authentication for iSCSI traffic is enabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "vSphere allows for the use of bidirectional authentication of both the iSCSI target and\nhost. Bidirectional Challenge-Handshake Authentication Protocol (CHAP), also known\nas Mutual CHAP, should be enabled to provide bidirectional authentication.",
@@ -433,6 +470,7 @@
     {
       "Number": "6.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the uniqueness of CHAP authentication secrets for iSCSI traffic (Manual)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Challenge-Handshake Authentication Protocol (CHAP) requires both client and host to\nknow the secret (password) to establish a connection. Each mutual authentication\nsecret should be unique.",
@@ -445,6 +483,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure storage area network (SAN) resources are segregated properly (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Use zoning and logical unit number (LUN) masking to segregate storage area network\n(SAN) activity.\nZoning provides access control in the SAN topology. Zoning defines which host bus\nadapters (HBAs) can connect to which targets. The devices outside a zone are not\nvisible to the devices inside the zone when SAN zoning is configured. For example,\nzones defined for testing should be managed independently within the SAN so they do\nnot interfere with activity in the production zones. Similarly, you can set up different\nzones for different departments. Zoning must take into account any host groups that\nhave been set up on the SAN device.\nLUN masking is a process that makes a LUN available to some hosts and unavailable\nto other hosts.",
@@ -456,6 +495,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the vSwitch Forged Transmits policy is set to reject (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This recommendation is intended to address configuring a standard switch. Set the\nvSwitch Forged Transmits policy to reject for each vSwitch. Reject Forged Transmit can\nbe set at the vSwitch and/or the Portgroup level. You can override switch-level settings\nat the Portgroup level.",
@@ -468,6 +508,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the vSwitch MAC Address Change policy is set to reject (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This recommendation is intended to address configuring a standard switch. Ensure the\nMAC Address Change policy within the vSwitch is set to reject. Reject MAC Changes\ncan be set at the vSwitch and/or the Portgroup level. You can override switch-level\nsettings at the Portgroup level.",
@@ -480,6 +521,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the vSwitch Promiscuous Mode policy is set to reject (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This recommendation is intended to address configuring a standard switch. Ensure the\nPromiscuous Mode Policy within the vSwitch is set to reject. Promiscuous mode can be\nset at the vSwitch and/or the Portgroup level. You can override switch-level settings at\nthe Portgroup level.",
@@ -493,6 +535,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure port groups are not configured to the value of the native VLAN (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This recommendation is intended to address configuring pyrtgroups for a standard\nswitch. ESXi does not use the concept of native VLAN, so do not configure port groups\nto use the native VLAN ID. If the default value of 1 for the native VLAN is being used,\nthe ESXi Server virtual switch port groups should be configured with any value between\n2 and 4094. Otherwise, ensure that the port group is not configured to use whatever\nvalue is set for the native VLAN.",
@@ -504,6 +547,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure port groups are not configured to VLAN values reserved by upstream physical switches (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This recommendation is intended to address configuring pyrtgroups for a standard\nswitch. Ensure that port groups are not configured to VLAN values reserved by\nupstream physical switches. Certain physical switches reserve certain VLAN IDs for\ninternal purposes and often disallow traffic configured to these values. For example,\nCisco Catalyst switches typically reserve VLANs 1001 through 1024 and 4094, while\nNexus switches typically reserve 3968 through 4047 and 4094. Check the\ndocumentation for your specific switch.",
@@ -515,6 +559,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure port groups are not configured to VLAN 4095 and 0 except for Virtual Guest Tagging (VGT) (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "This recommendation is intended to address configuring portgroups for a standard\nswitch. Port groups should not be configured to VLAN 4095 or 0 except for Virtual Guest\nTagging (VGT). When a port group is set to VLAN 4095, this activates VGT mode. In\nthis mode, the vSwitch passes all network frames to the guest virtual machine without\nmodifying the VLAN tags, leaving it up to the guest to deal with them. VLAN 4095\nshould be used only if the guest has been specifically configured to manage VLAN tags\nitself.",
@@ -526,6 +571,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Virtual Distributed Switch Netflow traffic is sent to an authorized collector (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The vSphere VDS can export Netflow information about traffic crossing the VDS. These\nexports are not encrypted and can contain information about the virtual network making\nit easier for a Man in the Middle attack to be executed successfully.\nNOTE: This is only valid if utilizing VMware vCenter",
@@ -537,6 +583,7 @@
     {
       "Number": "8.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure only one remote console connection is permitted to a VM at any time (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "By default, remote console sessions can be connected to by more than one user at a\ntime. Permit only one remote console connection to a VM at a time. Other attempts will\nbe rejected until the first connection disconnects.",
@@ -548,6 +595,7 @@
     {
       "Number": "8.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unnecessary floppy devices are disconnected (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensure that no floppy device is connected to a virtual machine unless required. For a\nfloppy device to be disconnected, the floppyX.present parameter should either not be\npresent or have a value of FALSE.",
@@ -559,6 +607,7 @@
     {
       "Number": "8.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure unnecessary CD/DVD devices are disconnected (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Ensure that no CD/DVD device is connected to a virtual machine unless required. For a\nCD/DVD device to be disconnected, the ideX:Y.present parameter should either not be\npresent or have a value of FALSE.",
@@ -570,6 +619,7 @@
     {
       "Number": "8.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unnecessary parallel ports are disconnected (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensure that no parallel port is connected to a virtual machine unless required. For a\nparallel port to be disconnected, the parallelX.present parameter should either not be\npresent or have a value of FALSE.",
@@ -581,6 +631,7 @@
     {
       "Number": "8.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unnecessary serial ports are disconnected (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensure that no serial port is connected to a virtual machine unless required. For a serial\nport to be disconnected, the serialX.present parameter should either not be present or\nhave a value of FALSE.",
@@ -592,6 +643,7 @@
     {
       "Number": "8.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unnecessary USB devices are disconnected (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Ensure that no USB device is connected to a virtual machine unless required. For a\nUSB device to be disconnected, the usb.present parameter should either not be present\nor have a value of FALSE.",
@@ -603,6 +655,7 @@
     {
       "Number": "8.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unauthorized modification and disconnection of devices is disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "In a virtual machine, users and processes without root or administrator privileges can\ndisconnect devices, such as network adapters and CD-ROM drives, and modify device\nsettings within the guest operating system. These actions should be prevented.",
@@ -614,6 +667,7 @@
     {
       "Number": "8.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unauthorized connection of devices is disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "In a virtual machine, users and processes without root or administrator privileges can\nconnect devices, such as network adapters and CD-ROM drives. This should be\nprevented.",
@@ -625,6 +679,7 @@
     {
       "Number": "8.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure PCI and PCIe device passthrough is disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Using the VMware DirectPath I/O feature to pass through a PCI or PCIe device to a\nvirtual machine can result in a potential security vulnerability.",
@@ -636,6 +691,7 @@
     {
       "Number": "8.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure unnecessary or superfluous functions inside VMs are disabled (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Disable all system components that are not needed to support the application or service\nrunning on the VM. VMs often don't require as many functions as ordinary physical\nservers, so when virtualizing, you should evaluate whether a particular function is truly\nneeded.",
@@ -647,6 +703,7 @@
     {
       "Number": "8.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure use of the VM console is limited (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "The VM console enables you to connect to the console of a VM, in effect seeing what a\nmonitor on a physical server would show. The VM console also provides power\nmanagement and removable device connectivity controls. Instead of the VM console,\nuse native remote management services, such as terminal services and ssh, to interact\nwith VMs. Grant access to the VM console only when needed, and use custom roles to\nprovide fine-grained permissions for those people who do need access. By default, the\nvCenter roles \"Virtual Machine Power User\" and \"Virtual Machine Administrator\" have\nthe \"Virtual Machine.Interaction.Console Interaction\" privilege.",
@@ -659,6 +716,7 @@
     {
       "Number": "8.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure secure protocols are used for virtual serial port access (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Serial ports are interfaces for connecting peripherals to the VM. They are often used on\nphysical systems to provide a direct, low-level connection to the console of a server.\nVirtual serial ports allow VMs to communicate with serial ports over networks. If virtual\nserial ports are needed, they should be configured to use secure protocols.",
@@ -670,6 +728,7 @@
     {
       "Number": "8.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure standard processes are used for VM deployment (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Have a standard process for VM deployment whether this is a VMware template or\nanother means to ensure Operating Systems have the appropriate security controls.\nRefer to CIS Benchmarks for information in regards to specific Operating System\nhardening.",
@@ -681,6 +740,7 @@
     {
       "Number": "8.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to VMs through the dvfilter network APIs is configured correctly (Manual)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "A VM must be configured explicitly to accept access by the dvfilter network API. Only\nVMs that need to be accessed by that API should be configured to accept such access.",
@@ -692,6 +752,7 @@
     {
       "Number": "8.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Autologon is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Autologon should be disabled if it is not needed.",
@@ -703,6 +764,7 @@
     {
       "Number": "8.4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure BIOS BBS is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "BIOS BBS should be disabled if it is not needed.",
@@ -714,6 +776,7 @@
     {
       "Number": "8.4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Guest Host Interaction Protocol Handler is set to disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Guest Host Interaction Protocol Handle should be disabled if it is not needed.",
@@ -726,6 +789,7 @@
     {
       "Number": "8.4.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Unity Taskbar is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Unity Taskbar feature should be disabled if it is not needed.",
@@ -738,6 +802,7 @@
     {
       "Number": "8.4.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Unity Active is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Unity Active feature should be disabled if it is not needed.",
@@ -750,6 +815,7 @@
     {
       "Number": "8.4.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Unity Window Contents is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Unity Window Contents feature should be disabled if it is not needed.",
@@ -762,6 +828,7 @@
     {
       "Number": "8.4.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Unity Push Update is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Unity Push Update feature should be disabled if it is not needed.",
@@ -774,6 +841,7 @@
     {
       "Number": "8.4.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Drag and Drop Version Get is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Drag and Drop Version Get feature should be disabled if it is not needed.",
@@ -786,6 +854,7 @@
     {
       "Number": "8.4.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Drag and Drop Version Set is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Drag and Drop Version Set feature should be disabled if it is not needed.",
@@ -798,6 +867,7 @@
     {
       "Number": "8.4.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Shell Action is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Shell Action feature should be disabled if it is not needed.",
@@ -810,6 +880,7 @@
     {
       "Number": "8.4.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Request Disk Topology is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Request Disk Topology feature should be disabled if it is not needed.",
@@ -822,6 +893,7 @@
     {
       "Number": "8.4.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Trash Folder State is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Trash Folder State feature should be disabled if it is not needed.",
@@ -835,6 +907,7 @@
     {
       "Number": "8.4.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Guest Host Interaction Tray Icon is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Guest Host Interaction Tray Icon feature should be disabled if it is not needed.",
@@ -848,6 +921,7 @@
     {
       "Number": "8.4.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Unity is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Unity feature should be disabled if it is not needed.",
@@ -861,6 +935,7 @@
     {
       "Number": "8.4.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Unity Interlock is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Unity Interlock feature should be disabled if it is not needed.",
@@ -873,6 +948,7 @@
     {
       "Number": "8.4.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure GetCreds is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The GetCreds feature should be disabled if it is not needed.",
@@ -885,6 +961,7 @@
     {
       "Number": "8.4.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Host Guest File System Server is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Host Guest File System Server should be disabled if it is not needed.",
@@ -897,6 +974,7 @@
     {
       "Number": "8.4.19",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Guest Host Interaction Launch Menu is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The Guest Host Interaction Launch Menu feature should be disabled if it is not needed.",
@@ -909,6 +987,7 @@
     {
       "Number": "8.4.20",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure memSchedFakeSampleStats is disabled (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "The memSchedFakeSampleStats feature should be disabled if it is not needed.",
@@ -921,6 +1000,7 @@
     {
       "Number": "8.4.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure VM Console Copy operations are disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "VM console copy operations should be disabled.",
@@ -933,6 +1013,7 @@
     {
       "Number": "8.4.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure VM Console Drag and Drop operations is disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "VM console drag and drop operations should be disabled.",
@@ -946,6 +1027,7 @@
     {
       "Number": "8.4.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure VM Console GUI Options is disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "VM console and paste GUI options should be disabled.",
@@ -959,6 +1041,7 @@
     {
       "Number": "8.4.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure VM Console Paste operations are disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "VM console paste operations should be disabled.",
@@ -971,6 +1054,7 @@
     {
       "Number": "8.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure VM limits are configured correctly (Manual)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "By default, all virtual machines on an ESXi host share the resources equally. By using\nthe resource management capabilities of ESXi, such as limits with reservations, shares,\nand/or resource pools, you can control the server resources a virtual machine\nconsumes.",
@@ -982,6 +1066,7 @@
     {
       "Number": "8.5.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure hardware-based 3D acceleration is disabled and mks.enable3d is set to \"False\" (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Due to performance reasons, modern graphic rendering is done within a dedicated\ngraphic processing unit (GPU). Virtual machines can use the host-based GPU for such\noperations as well. Such dedicated hardware is typically accessed by using complex\nAPIs like OpenGL and DirectX. This hardware-based 3D acceleration should be\ndisabled if it is not needed.",
@@ -993,6 +1078,7 @@
     {
       "Number": "8.6.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure nonpersistent disks are limited (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "By default, VM disks use dependent mode, which means they are affected by\nsnapshots. To avoid this, VM disks can use independent mode instead. Independent\nmode can be configured as persistent (data is written permanently to the disk) or\nnonpersistent (all changes made to disk are lost when the system is rebooted). Use of\nnonpersistent mode should be avoided unless the data is not needed (e.g., already\nduplicated elsewhere).",
@@ -1004,6 +1090,7 @@
     {
       "Number": "8.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure virtual disk shrinking is disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "If Virtual disk shrinking is done repeatedly it will cause the virtual disk to become\nunavailable resulting in a denial of service. You can prevent virtual disk shrinking by\ndisabling it.",
@@ -1017,6 +1104,7 @@
     {
       "Number": "8.6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure virtual disk wiping is disabled (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Wiping a virtual disk reclaims all unused space in it. If there is empty space in the disk,\nthis process reduces the amount of space the virtual disk occupies on the host drive. If\nvirtual disk wiping is done repeatedly, it can cause the virtual disk to become\nunavailable while wiping occurs. In most datacenter environments, disk wiping is not\nneeded, but normal users and processes--without administrative privileges--can issue\ndisk wipes unless the feature is disabled.",
@@ -1028,6 +1116,7 @@
     {
       "Number": "8.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the number of VM log files is configured properly (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Normally a new log file is created only when a host is rebooted, so the file can grow to\nbe quite large. You can ensure that new log files are created more frequently by limiting\nthe maximum size of the log files. If you want to restrict the total size of logging data,\nVMware recommends saving 10 log files, each one limited to 1 MB. Each time an entry\nis written to the log, the size of the log is checked; if it is over the limit, the next entry is\nwritten to a new log. If the maximum number of log files already exists, when a new one\nis created, the oldest log file is deleted.",
@@ -1040,6 +1129,7 @@
     {
       "Number": "8.7.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure host information is not sent to guests (Automated)",
       "Profile Applicability": "• Level 2 (L2) - High Security/Sensitive Data Environment (limited functionality)",
       "Description": "Configure VMware Tools to disable host information from being sent to guests unless a\nparticular VM requires this information for performance monitoring purposes.",
@@ -1052,6 +1142,7 @@
     {
       "Number": "8.7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure VM log file size is limited (Automated)",
       "Profile Applicability": "• Level 1 (L1) - Corporate/Enterprise Environment (general use)",
       "Description": "Normally a new log file is created only when a host is rebooted, so the file can grow to\nbe quite large. You can ensure that new log files are created more frequently by limiting\nthe maximum size of the log files. If you want to restrict the total size of logging data,\nVMware recommends saving 10 log files, each one limited to 1 MB. If the maximum\nnumber of log files already exists, when a new one is created, the oldest log file is\ndeleted.",

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Alibaba Cloud Foundation Benchmark v2.0.1",
   "document_version": "2.0.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Avoid the use of the \"root\" account (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "An Alibaba Cloud account can be viewed as a “root” account. The \"root\" account has\nfull control permissions to all cloud products and resources under such account. It is\nhighly recommended that the use of this account should be avoided.",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no root account access key exists (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Access keys provide programmatic access to a given Alibaba Cloud account. It is\nrecommended that all access keys associated with the root account be removed.",
@@ -29,6 +32,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MFA is enabled for the \"root\" account (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "With MFA enabled, anytime the “root” account logs on to Alibaba Cloud, it will be\nprompted for username and password followed by an authentication code from the\nvirtual MFA device. It is recommended that MFA be enabled for the “root” user.",
@@ -40,6 +44,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that multi-factor authentication is enabled for all RAM users that have a console password (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Multi-Factor Authentication (MFA) adds an extra layer of protection on top of a\nusername and password. With MFA enabled, when a user logs on to Alibaba Cloud,\nthey will be prompted for their user name and password followed by an authentication\ncode from their virtual MFA device. It is recommended that MFA be enabled for all users\nthat have a console password.",
@@ -52,6 +57,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure users not logged on for 90 days or longer are disabled for console logon (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Alibaba Cloud RAM users can logon to Alibaba Cloud console by using their user name\nand password. If a user has not logged on for 90 days or longer, it is recommended to\ndisable the console access of the user.",
@@ -64,6 +70,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access keys are rotated every 90 days or less (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "An access key consists of an access key ID and a secret, which are used to sign\nprogrammatic requests that you make to Alibaba Cloud. RAM users need their own\naccess keys to make programmatic calls to Alibaba Cloud from the Alibaba Cloud\nSDKs, CLIs, or direct HTTP/HTTPS calls using the APIs for individual Alibaba Cloud\nservices. It is recommended that all access keys be regularly rotated.",
@@ -75,6 +82,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RAM password policy requires at least one uppercase letter (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "RAM password policies can be used to ensure password complexity. It is recommended\nthat the password policy require at least one uppercase letter.",
@@ -87,6 +95,7 @@
     {
       "Number": "1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RAM password policy requires at least one lowercase letter (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "RAM password policies can be used to ensure password complexity. It is recommended\nthat the password policy require at least one lowercase letter.",
@@ -99,6 +108,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RAM password policy require at least one symbol (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "RAM password policies can be used to ensure password complexity. It is recommended\nthat the password policy require at least one symbol.",
@@ -111,6 +121,7 @@
     {
       "Number": "1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RAM password policy require at least one number (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "RAM password policies can be used to ensure password complexity. It is recommended\nthat the password policy require at least one number.",
@@ -123,6 +134,7 @@
     {
       "Number": "1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RAM password policy requires minimum length of 14 or greater (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "RAM password policies can be used to ensure password complexity. It is recommended\nthat the password policy require a minimum of 14 or greater characters for any\npassword.",
@@ -136,6 +148,7 @@
     {
       "Number": "1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RAM password policy prevents password reuse (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "It is recommended that the password policy prevent the reuse of passwords.",
@@ -149,6 +162,7 @@
     {
       "Number": "1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RAM password policy expires passwords in 365 days or greater (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "RAM password policies can require passwords to be expired after a given number of\ndays. It is recommended that the password policy expire passwords after 365 days or\ngreater.",
@@ -161,6 +175,7 @@
     {
       "Number": "1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RAM password policy temporarily blocks logon after 5 incorrect logon attempts within an hour (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "RAM password policies can temporarily block logon after several incorrect logon\nattempts within an hour. It is recommended that the password policy is set to\ntemporarily block logon after 5 incorrect logon attempts within an hour.",
@@ -173,6 +188,7 @@
     {
       "Number": "1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RAM policies that allow full \"*:*\" administrative privileges are not created (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "RAM policies represent permissions that can be granted to users, groups, or roles. It is\nrecommended and considered a standard security advice to grant least privilege—that\nis, granting only the permissions required to perform tasks. Determine what users need\nto do and then create policies with permissions only fits those tasks, instead of allowing\nfull administrative privileges.",
@@ -186,6 +202,7 @@
     {
       "Number": "1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RAM policies are attached only to groups or roles (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "By default, RAM users, groups, and roles have no access to Alibaba Cloud resources.\nRAM policies are the means by which privileges are granted to users, groups, or roles.\nIt is recommended that RAM policies be applied directly to groups and roles but not\nusers.",
@@ -198,6 +215,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that ActionTrail are configured to export copies of all Log entries (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "ActionTrail is a web service that records API calls for your account and delivers log files\nto you. The recorded information includes the identity of the API caller, the time of the\nAPI call, the source IP address of the API caller, the request parameters, and the\nresponse elements returned by the Alibaba Cloud service. ActionTrail provides a history\nof API calls for an account, including API calls made via the Management Console,\nSDKs, command line tools.",
@@ -211,6 +229,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the OSS used to store ActionTrail logs is not publicly accessible (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "ActionTrail logs a record of every API call made in your Alibaba Cloud account. These\nlogs file are stored in an OSS bucket. It is recommended that the access control list\n(ACL) of the OSS bucket, which ActionTrail logs to, shall prevent public access to the\nActionTrail logs.",
@@ -223,6 +242,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure audit logs for multiple cloud resources are integrated with Log Service (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Log Service provides functions of log collection and analysis in real time across multiple\ncloud resources under the authorized resource owners. This enable the large-scale\ncorporate for security governance over all resources owned by multiple accounts by\nintegrating the log from different sources and monitoring. For example, Log Service\nsupports the integration to collect logs from the following sources:\n• ActionTrail is a cloud service that records API calls made in a given Alibaba\nCloud account.\n• ApsaraDB RDS and DRDS audit records all data manipulation language (DML)\nand data definition language (DDL) operations through network protocol analysis\nand only consumes a small amount of CPU resources. The Trial Edition of SQL\nExplorer retains SQL log data generated within up to one day free of charge.\n• Object Storage Service (OSS) support recording every changes to its resources\nincluding bucket, ACL, replications, and files, as well as file access logs.\n• The access log feature of SLB can be applied to HTTP- and HTTPS-based Layer\n7 load balancing. Access logs can contain about 30 fields such as the time when\na request is received, the IP address of the client, processing latency, request\nURI, backend server (ECS instance) address, and returned status code. As an\nInternet access point, SLB needs to distribute a large number of access requests.\n• Alibaba Cloud API Gateway provides API hosting service to facilitate micro-\nservice aggregation, frontend and backend isolation, and system integration.\nEach API request corresponds to an access record, which contains information\nsuch as the IP address of the API caller, requested URL, response latency,\nreturned status code, and number of bytes for each request and response. With\nthe preceding information, you can understand the operating status of your web\nservices.\n• NAS audit and access log support to record each request to Network File System\n(NFS) file system including file changes and access, details of the access\nrequest, such as the operation type, target object, and response status of the\ncurrent user. Log Service also provides rich functions such as real-time query\nand analysis, and dashboard presentation for this part of logs.",
@@ -237,6 +257,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Log Service is enabled for Container Service for Kubernetes (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Log Service shall be connected with Kubernetes clusters of Alibaba Cloud Container\nService to collect the audit log for central monitoring and analysis. You can simply\nenable Log Service when creating a cluster for log collection.",
@@ -250,6 +271,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure virtual network flow log service is enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The flow log can be used to capture the traffic of an Elastic Network Interface (ENI),\nVirtual Private Cloud (VPC) or Virtual Switch (VSwitch). The flow log of a VPC or\nVSwitch shall be integrated with Log Service to capture the traffic of all ENIs in the VPC\nor VSwtich including the ENIs created after the flow log function is enabled. The traffic\ndata captured by flow logs is stored in Log Service for real-time monitoring and analysis.\nA capture window is about 10 minutes, during which the traffic data is aggregated and\nthen released to flow log record.",
@@ -262,6 +284,7 @@
     {
       "Number": "2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Anti-DDoS access and security log service is enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Alibaba Cloud Anti-DDoS Pro supports integration with Log Service for website access\nlog (including HTTP flood attack logs) to enable the real-time analysis and reporting\ncenter features. The log collected can be monitored on a central dashboard on Log\nService.",
@@ -275,6 +298,7 @@
     {
       "Number": "2.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Web Application Firewall access and security log service is enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Log Service collects log entries that record visits to and attacks on websites that are\nprotected by Alibaba Cloud Web Application Firewall (WAF), and supports real-time log\nquery and analysis. The query results are centrally displayed in dashboards.",
@@ -288,6 +312,7 @@
     {
       "Number": "2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Cloud Firewall access and security log analysis is enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Log Service collects log entries of internet traffic that are protected by Cloud Firewall,\nand supports real-time log query and analysis. The query results are centrally displayed\nin dashboards.",
@@ -301,6 +326,7 @@
     {
       "Number": "2.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Security Center Network, Host and Security log analysis is enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Log Service collects log entries of Security Center for security logs, network logs, and\nhost logs, with 14 subtypes, including\n1. Security logs\na. Vulnerability logs\nb. Baseline logs\nc. Security alerting logs\n2. Security logs\na. Vulnerability logs\nb. Baseline logs\nc. Security alerting logs\n3. Network logs\na. DNS logs\nb. Local DNS logs\nc. Network session logs\nd. Web logs\n4. Server logs\na. Process initiation logs\nb. Network connection logs\nc. System logon logs\nd. Brute-force cracking logs\ne. Process snapshots\nf. Account snapshots\ng. Port listening snapshots\nThe Log Service supports real-time log query and analysis over the logs mentioned\nabove. The query results are centrally displayed in dashboards.",
@@ -315,6 +341,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure log monitoring and alerts are set up for RAM Role changes (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "It is recommended that a query and alarm should be established for RAM Role creation,\ndeletion and updating activities.",
@@ -327,6 +354,7 @@
     {
       "Number": "2.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure log monitoring and alerts are set up for Cloud Firewall changes (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "It is recommended that a metric filter and alarm be established for Cloud Firewall rule\nchanges.",
@@ -339,6 +367,7 @@
     {
       "Number": "2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure log monitoring and alerts are set up for VPC network route changes (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "It is recommended that a metric filter and alarm be established for VPC network route\nchanges.",
@@ -351,6 +380,7 @@
     {
       "Number": "2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure log monitoring and alerts are set up for VPC changes (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "It is recommended that a log search/analysis query and alarm be established for VPC\nchanges.",
@@ -363,6 +393,7 @@
     {
       "Number": "2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure log monitoring and alerts are set up for OSS permission changes (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "It is recommended that a metric filter and alarm be established for OSS Bucket RAM\nchanges.",
@@ -375,6 +406,7 @@
     {
       "Number": "2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure log monitoring and alerts are set up for RDS instance configuration changes (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "It is recommended that a metric filter and alarm be established for RDS Instance\nconfiguration changes.",
@@ -387,6 +419,7 @@
     {
       "Number": "2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a log monitoring and alerts are set up for unauthorized API calls (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Real-time monitoring of API calls can be achieved by directing ActionTrail Logs to\nLogService and establishing corresponding query and alarms. It is recommended that a\nquery and alarm be established for unauthorized API calls.",
@@ -399,6 +432,7 @@
     {
       "Number": "2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a log monitoring and alerts are set up for Management Console sign-in without MFA (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Real-time monitoring of API calls can be achieved by directing ActionTrail Logs to Log\nService and establishing corresponding query and alarms. It is recommended that a\nquery and alarm be established for console logins that are not protected by multi-factor\nauthentication (MFA).",
@@ -411,6 +445,7 @@
     {
       "Number": "2.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a log monitoring and alerts are set up for usage of \"root\" account (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Real-time monitoring of API calls can be achieved by directing ActionTrail Logs to Log\nService and establishing corresponding query and alarms. It is recommended that a\nquery and alarm be established for console logins that are not protected by root login\nattempts.",
@@ -423,6 +458,7 @@
     {
       "Number": "2.19",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a log monitoring and alerts are set up for Management Console authentication failures (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Real-time monitoring of API calls can be achieved by directing ActionTrail Logs to Log\nService and establishing corresponding query and alarms. It is recommended that a\nquery and alarm be established for failed console authentication attempts.",
@@ -435,6 +471,7 @@
     {
       "Number": "2.20",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a log monitoring and alerts are set up for disabling or deletion of customer created CMKs (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Real-time monitoring of API calls can be achieved by directing ActionTrail Logs to Log\nService and establishing corresponding query and alarms. It is recommended that a\nquery and alarm be established for customer created KMSs which have changed state\nto disabled or deletion.",
@@ -447,6 +484,7 @@
     {
       "Number": "2.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a log monitoring and alerts are set up for OSS bucket policy changes (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Real-time monitoring of API calls can be achieved by directing ActionTrail Logs to Log\nService and establishing corresponding query and alarms. It is recommended that a\nquery and alarm be established for changes to OSS bucket policies.",
@@ -459,6 +497,7 @@
     {
       "Number": "2.22",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a log monitoring and alerts are set up for security group changes (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Real-time monitoring of API calls can be achieved by directing ActionTrail Logs to Log\nService and establishing corresponding query and alarms. Security Groups are a\nstateful packet filter that controls ingress and egress traffic within a VPC. It is\nrecommended that a query and alarm be established changes to Security Groups.",
@@ -471,6 +510,7 @@
     {
       "Number": "2.23",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Logstore data retention period is set 365 days or greater (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure Activity Log Retention is set for 365 days or greater",
@@ -483,6 +523,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure legacy networks does not exist (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "In order to prevent use of legacy networks, ECS instances should not have a legacy\nnetwork configured.",
@@ -495,6 +536,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that SSH access is restricted from the internet (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Security groups provide stateful filtering of ingress/egress network traffic to Alibaba\nCloud resources. It is recommended that no security group allows unrestricted ingress\naccess to port 22 or port 3389.",
@@ -508,6 +550,7 @@
     {
       "Number": "3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure VPC flow logging is enabled in all VPCs (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "You can use the flow log function to monitor the IP traffic information for an ENI, a\nVSwitch or a VPC. If you create a flow log for a VSwitch or a VPC, all the Elastic\nNetwork Interfaces, including the newly created Elastic Network Interfaces, are\nmonitored. Such flow log data is stored in Log Service, where you can view and analyze\nIP traffic information. It is recommended that VPC Flow Logs be enabled for packet\n\"Rejects\" for VPCs.",
@@ -521,6 +564,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure routing tables for VPC peering are \"least access\" (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Once a VPC peering connection is established, routing tables must be updated to\nestablish any connections between the peered VPCs. These routes can be as specific\nas desired, even peering a VPC to only a single host on the other side of the\nconnection.",
@@ -533,6 +577,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the security group are configured with fine grained rules (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Security groups provide stateful filtering of ingress/egress network traffic to Alibaba\nCloud resources. It is recommended that all security group configured with fine grained\nrules.",
@@ -544,6 +589,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Unattached disks' are encrypted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that unattached disks in a subscription are encrypted.",
@@ -557,6 +603,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that ‘Virtual Machine’s disk’ are encrypted (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that disk are encrypted when it is created with the creation of VM instance.",
@@ -570,6 +617,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no security groups allow ingress from 0.0.0.0/0 to port 22 (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Security groups provide stateful filtering of ingress/egress network traffic to Alibaba\nCloud resources. It is recommended that no security group allows unrestricted ingress\naccess to port 22.",
@@ -583,6 +631,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no security groups allow ingress from 0.0.0.0/0 to port 3389 (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Security groups provide filtering of ingress/egress network traffic to Aliyun resources. It\nis recommended that no security group allows unrestricted ingress access to port 3389.",
@@ -596,6 +645,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the latest OS Patches for all Virtual Machines are applied (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that the latest OS patches for all virtual machines are applied.",
@@ -608,6 +658,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the endpoint protection for all Virtual Machines is installed (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Install endpoint protection for all virtual machines.",
@@ -620,6 +671,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that OSS bucket is not anonymously or publicly accessible (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A bucket is a container used to store objects in Object Storage Service (OSS). All\nobjects in OSS are stored in buckets.\nIt is recommended that the access policy on OSS bucket does not allows anonymous\nand/or public access.",
@@ -634,6 +686,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that there are no publicly accessible objects in storage buckets (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "A bucket is a container used to store objects in Object Storage Service (OSS). All\nobjects in OSS are stored in buckets.\nIt is recommended that storage object ACL should not grant public access.",
@@ -647,6 +700,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that logging is enabled for OSS buckets (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "OSS Bucket Access Logging generates a log that contains access records for each\nrequest made to your OSS bucket. An access log record contains details about the\nrequest, such as the request type, the resources specified in the request worked, and\nthe time and date the request was processed. It is recommended that bucket access\nlogging be enabled on the OSS bucket.",
@@ -660,6 +714,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Secure transfer required' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable the data encryption in transit.",
@@ -672,6 +727,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the shared URL signature expires within an hour (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Expire the shared URL signature within an hour.",
@@ -684,6 +740,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that URL signature is allowed only over https (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "URL signature is a URL that grants access rights to OSS. You can add signature\ninformation to a URL so that you can forward the URL to the third party for authorized\naccess.A URL signature can be provided to the third party for authorized access.",
@@ -696,6 +753,7 @@
     {
       "Number": "5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure network access rule for storage bucket is not set to publicly accessible (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Restricting default network access helps to provide a new layer of security, since OSS\naccept connections from clients on any network. To limit access to selected networks,\nthe default action must be changed.",
@@ -708,6 +766,7 @@
     {
       "Number": "5.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure server-side encryption is set to ‘Encrypt with Service Key’ (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable server-side encryption (Encrypt with Service Key) for objects.",
@@ -721,6 +780,7 @@
     {
       "Number": "5.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure server-side encryption is set to ‘Encrypt with BYOK’ (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable server-side encryption (Encrypt with BYOK) for objects.",
@@ -734,6 +794,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RDS instance requires all incoming connections to use SSL (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "It is recommended to enforce all incoming connections to SQL database instance to use\nSSL.",
@@ -747,6 +808,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that RDS Instances are not open to the world (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Database Server should accept connections only from trusted Network(s)/IP(s) and\nrestrict access from the world.",
@@ -760,6 +822,7 @@
     {
       "Number": "6.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Auditing' is set to 'On' for applicable database instances (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable SQL auditing on all RDS except SQL Server 2012/2016/2017 and MariaDB TX.",
@@ -773,6 +836,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Auditing' Retention is 'greater than 6 months' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Database SQL Audit Retention should be configured to be greater than 90 days.",
@@ -785,6 +849,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'TDE' is set to 'Enabled' on for applicable database instance (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable Transparent Data Encryption on every RDS instance.",
@@ -798,6 +863,7 @@
     {
       "Number": "6.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure RDS instance TDE protector is encrypted with BYOK (Use your own key) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "TDE with BYOK support provides increased transparency and control, increased\nsecurity with an HSM-backed KMS service, and promotion of separation of duties. With\nTDE, data is encrypted at rest with a symmetric key (called the database encryption\nkey). With BYOK support for TDE, the DEK can be protected with an asymmetric key\nthat is stored in the KMS. Based on business needs or criticality of data, it is\nrecommended that the TDE protector is encrypted by a key that is managed by the data\nowner (BYOK).",
@@ -811,6 +877,7 @@
     {
       "Number": "6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure parameter 'log_connections' is set to 'ON' for PostgreSQL Database (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable log_connections on PostgreSQL Servers.",
@@ -823,6 +890,7 @@
     {
       "Number": "6.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server parameter 'log_disconnections' is set to 'ON' for PostgreSQL Database Server (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable log_disconnections on PostgreSQL Servers.",
@@ -835,6 +903,7 @@
     {
       "Number": "6.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server parameter 'log_duration is set to 'ON' for PostgreSQL Database Server (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable log_duration on PostgreSQL Servers.",
@@ -847,6 +916,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Log Service is set to ‘Enabled’ on Kubernetes Engine Clusters (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Log Service is a complete real-time data logging service on Alibaba Cloud to support\ncollection, shipping, search, storage and analysis for logs. It includes a user interface to\ncall the Log Viewer and an API to management logs pragmatically. Log Service could\nautomatically collect, process, and store your container and audit logs in a dedicated,\npersistent datastore. Container logs are collected from your containers. Audit logs are\ncollected from the kube-apiserver or the deployed ingress. Events are logs about\nactivity in the cluster, such as the deleting of Pods or Secrets.",
@@ -859,6 +929,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CloudMonitor is set to Enabled on Kubernetes Engine Clusters (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The monitoring service in Kubernetes Engine clusters depends on the Alibaba Cloud\nCloudMonitor agent to access additional system resources and application services in\nvirtual machine instances. The monitor can access metrics about CPU utilization, some\ndisk traffic metrics, network traffic, and disk IO information, which help to monitor\nsignals and build operations in your Kubernetes Engine clusters.",
@@ -871,6 +942,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure role-based access control (RBAC) authorization is Enabled on Kubernetes Engine Clusters (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "In Kubernetes, authorizers interact by granting a permission if any authorizer grants the\npermission. The legacy authorizer in Kubernetes Engine grants broad, statically defined\npermissions. To ensure that RBAC limits permissions correctly, you must disable the\nlegacy authorizer. RBAC has significant security advantages, can help you ensure that\nusers only have access to specific cluster resources within their own namespace and is\nnow stable in Kubernetes.",
@@ -883,6 +955,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Cluster Check triggered at least once per week for Kubernetes Clusters (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Kubernetes Engine's cluster check feature helps you verify the system nodes and\ncomponents healthy status. When you trigger the checking, the process would check on\nthe health state of each node in your cluster and also the cluster configuration as\nkubelet\\docker daemon\\kernel and network iptables configuration, if there are fails\nconsecutive health checks, the diagnose would report to admin for further repair.",
@@ -895,6 +968,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Kubernetes web UI / Dashboard is not enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Dashboard is a web-based Kubernetes user interface. It can be used to deploy\ncontainerized applications to a Kubernetes cluster, troubleshoot your containerized\napplication, and manage the cluster itself along with its attendant resources. You can\nuse Dashboard to get an overview of applications running on your cluster, as well as for\ncreating or modifying individual Kubernetes resources (such as Deployments, Jobs,\nDaemonSets, etc). For example, you can scale a Deployment, initiate a rolling update,\nrestart a pod or deploy new applications using a deploy wizard.",
@@ -907,6 +981,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Basic Authentication is not enabled on Kubernetes Engine Clusters (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Basic authentication allows a user to authenticate to the cluster with a username and\npassword and it is stored in plain text without any encryption. Disabling Basic\nauthentication will prevent attacks like brute force. Its recommended to use either client\ncertificate or RAM for authentication.",
@@ -919,6 +994,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Network policy is enabled on Kubernetes Engine Clusters (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A network policy is a specification of how groups of pods are allowed to communicate\nwith each other and other network endpoints. NetworkPolicy resources use labels to\nselect pods and define rules which specify what traffic is allowed to the selected pods.\nThe Kubernetes Network Policy API allows the cluster administrator to specify what\npods are allowed to communicate with each other.",
@@ -931,6 +1007,7 @@
     {
       "Number": "7.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ENI multiple IP mode support for Kubernetes Cluster (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Alibaba Cloud ENI (Elastic Network Interface) has supported assign ranges of internal\nIP addresses as aliases to a single virtual machine's ENI network interfaces. This is\nuseful if you have lots of services running on a VM and you want to assign each service\na different IP address without quota limitation.",
@@ -943,6 +1020,7 @@
     {
       "Number": "7.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Kubernetes Cluster is created with Private cluster enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "A private cluster is a cluster that makes your master inaccessible from the public\ninternet. In a private cluster, nodes do not have public IP addresses, so your workloads\nrun in an environment that is isolated from the internet. Nodes have addresses only in\nthe private address space. Nodes and masters communicate with each other privately\nusing VPC peering.",
@@ -955,6 +1033,7 @@
     {
       "Number": "8.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Security Center is Advanced or Enterprise Edition (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "The Advanced or Enterprise Edition enables threat detection for network and endpoints,\nproviding malware detection, webshell detection and anomaly detection in Security\nCenter.",
@@ -968,6 +1047,7 @@
     {
       "Number": "8.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that all assets are installed with security agent (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable protection on all endpoints.",
@@ -981,6 +1061,7 @@
     {
       "Number": "8.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Automatic Quarantine is enabled (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable automatic quarantine in Security Center may 1ncure additional cost.",
@@ -994,6 +1075,7 @@
     {
       "Number": "8.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Webshell detection is enabled on all web servers (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable webshell detection on all web servers to scans periodically the Web directories\nfor detecting webshells on servers.",
@@ -1006,6 +1088,7 @@
     {
       "Number": "8.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that notification is enabled on all high risk items (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable all risk item notification in Vulnerability, Baseline Risks, Alerts and Accesskey\nLeak event detection categories.",
@@ -1018,6 +1101,7 @@
     {
       "Number": "8.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Config Assessment is granted with privilege (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Grant Security Center’s Cloud Platform Configuration Assessment the privilege to\naccess other cloud product.",
@@ -1030,6 +1114,7 @@
     {
       "Number": "8.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that scheduled vulnerability scan is enabled on all servers (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that scheduled vulnerability scan is enabled on all servers.",
@@ -1042,6 +1127,7 @@
     {
       "Number": "8.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Asset Fingerprint automatically collects asset fingerprint data (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The Enterprise Edition enables asset fingerprint collection for endpoints providing a\ncollection of port, software, processes, scheduled tasks and middleware in Security\nCenter.",

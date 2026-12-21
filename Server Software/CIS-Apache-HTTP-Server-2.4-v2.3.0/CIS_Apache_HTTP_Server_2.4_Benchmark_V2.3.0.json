@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Apache HTTP Server 2.4 Benchmark v2.3.0",
   "document_version": "2.3.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Pre-Installation Planning Checklist Has Been Implemented (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Review and implement the following items as appropriate:\n• Reviewed and implemented company's security policies as they relate to web\nsecurity.\n• Implemented a secure network infrastructure by controlling access to/from your\nweb server by using firewalls, routers and switches.\n• Harden the underlying Operating System of the web server, by minimizing\nlistening network services, applying proper patches and hardening the\nconfigurations as recommended in the appropriate Center for Internet Security\nbenchmark for the platform.\n• Implement central log monitoring processes.\n• Implemented a disk space monitoring process and log rotation mechanism.\n• Educate developers, architects and testers about developing secure applications,\nand integrate security into the software development lifecycle.\nhttps://www.owasp.org/ http://www.webappsec.org/\n• Ensure the WHOIS Domain information registered for our web presence does not\nreveal sensitive personnel information, which may be leveraged for Social\nEngineering (Individual POC Names), War Dialing (Phone Numbers) and Brute\nForce Attacks (Email addresses matching actual system usernames).\n• Ensure your Domain Name Service (DNS) servers have been properly secured\nto prevent attacks, as recommended in the CIS BIND DNS Benchmark.\n• Implemented a Network Intrusion Detection System to monitor attacks against\nthe web server.",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Server Is Not a Multi-Use System (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Default server configurations often expose a wide variety of services unnecessarily\nincreasing the risk to the system. Just because a server can perform many services\ndoesn't mean it is wise to do so. The number of services and daemons executing on the\nApache Web server should be limited to those necessary, with the Web server being\nthe only primary function of the server.",
@@ -27,6 +30,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Apache Is Installed From the Appropriate Binaries (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The CIS Apache Benchmark recommends using the Apache binary provided by your\nvendor for most situations in order to reduce the effort and increase the effectiveness of\nmaintenance and security patches. However, to keep the benchmark as generic and\napplicable to all Unix/Linux platforms as possible, a default source build has been used\nfor this benchmark.\nImportant Note: There is a major difference between source builds and most vendor\npackages that is very important to highlight. The default source build of Apache is fairly\nconservative and minimalist in the modules included and therefore starts off in a fairly\nstrong security state, while most vendor binaries are typically very well loaded with most\nof the functionality that one may be looking for. Therefore, it is important that you\ndon't assume the default value shown in the benchmark will match default values\nin your installation. You should always test any new installation in your environment\nbefore putting it into production. Also keep in mind you can install and run a new version\nalongside the old one by using a different Apache prefix and a different IP address or\nport number in the Listen directive.",
@@ -38,6 +42,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Only Necessary Authentication and Authorization Modules Are Enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache 2.4 modules for authentication and authorization are grouped and named\nto provide both granularity and a consistent naming convention to simplify configuration.\nThe authn_* modules provide authentication, while the authz_* modules provide\nauthorization. Apache provides two types of authentication - basic and digest. Review\nthe Apache Authentication and Authorization how-to documentation\nhttps://httpd.apache.org/docs/2.4/howto/auth.html and enable only the modules that are\nrequired.",
@@ -50,6 +55,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Log Config Module Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The log_config module provides for flexible logging of client requests, and provides\nfor the configuration of the information in each log.",
@@ -62,6 +68,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the WebDAV Modules Are Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache mod_dav and mod_dav_fs modules support WebDAV ('Web-based\nDistributed Authoring and Versioning') functionality for Apache. WebDAV is an\nextension to the HTTP protocol which allows clients to create, move, and delete files\nand resources on the web server.",
@@ -74,6 +81,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Status Module Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache mod_status module provides current server performance statistics.",
@@ -86,6 +94,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Autoindex Module Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache autoindex module automatically generates web page listing the contents\nof directories on the server, typically used so that an index.html does not have to be\ngenerated.",
@@ -98,6 +107,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Proxy Modules Are Disabled if not in use (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache proxy modules allow the server to act as a proxy (either forward or reverse\nproxy) of HTTP and other protocols with additional proxy modules loaded. If the Apache\ninstallation is not intended to proxy requests to or from another network then the proxy\nmodule should not be loaded.",
@@ -110,6 +120,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the User Directories Module Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The UserDir directive must be disabled so that user home directories are not accessed\nvia the web site with a tilde (~) preceding the username. The directive also sets the path\nname of the directory that will be accessed. For example:\n• http://example.com/~ralph/ might access a public_html sub-directory of\nralph user's home directory.\n• The directive UserDir ./ might map /~root to the root directory (/).",
@@ -122,6 +133,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Info Module Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache mod_info module provides information on the server configuration via\naccess to a /server-info URL location.",
@@ -134,6 +146,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Basic and Digest Authentication Modules are Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache mod_auth_basic and mod_auth_digest modules support HTTP Basic\nAuthentication and HTTP Digest Authentication respectively. The two authentication\nprotocols are used to restrict access to users who provide a valid user name and\npassword.",
@@ -146,6 +159,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Apache Web Server Runs As a Non-Root User (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Although Apache is typically started with root privileges in order to listen on port 80 and\n443, it can and should run as another non-root user in order to perform the web\nservices. The Apache User and Group directives are used to designate the user and\ngroup that the Apache worker processes will assume.",
@@ -157,6 +171,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Apache User Account Has an Invalid Shell (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The apache account must not be used as a regular login account, and should be\nassigned an invalid or nologin shell to ensure that the account cannot be used to login.",
@@ -168,6 +183,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Apache User Account Is Locked (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The user account under which Apache runs should not have a valid password, but\nshould be locked.",
@@ -179,6 +195,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Apache Directories and Files Are Owned By Root (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache directories and files should be owned by root. This applies to all of the\nApache software directories and files installed.",
@@ -190,6 +207,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Group Is Set Correctly on Apache Directories and Files (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache directories and files should be set to have a group Id of root, (or a root\nequivalent) group. This applies to all of the Apache software directories and files\ninstalled. The only expected exception is that the Apache web document root\n($APACHE_PREFIX/htdocs) is likely to need a designated group to allow web content to\nbe updated (such as webupdate) through a change management process.",
@@ -201,6 +219,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Other Write Access on Apache Directories and Files Is Restricted (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Permissions on Apache directories should generally be rwxr-xr-x (755) and file\npermissions should be similar except not executable unless appropriate. This applies to\nall of the Apache software directories and files installed with the possible exception of\nthe web document root $APACHE_PREFIX/htdocs. The directories and files in the web\ndocument root may have a designated group with write access to allow web content to\nbe updated. In summary, the minimum recommendation is to not allow write access by\nother.",
@@ -211,6 +230,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Core Dump Directory Is Secured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The CoreDumpDirectory directive is used to specify the directory Apache attempts to\nswitch to before creating the core dump. Core dumps will be disabled if the directory is\nnot writable by the Apache user. Also, core dumps will be disabled if the server is\nstarted as root and switches to a non-root user, as is typical. It is recommended that\nthe CoreDumpDirectory directive be set to a directory that is owned by the root user,\nowned by the group the Apache HTTPD process executes as, and be inaccessible to\nother users.",
@@ -223,6 +243,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Lock File Is Secured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Mutex directive sets the locking mechanism used to serialize access to resources.\nIt may be used to specify that a lock file is to be used as a mutex mechanism and may\nprovide the path to the lock file to be used with the fcntl(2) or flock(2) system calls.\nMost Linux systems will default to using semaphores instead, so the directive may not\napply. However, in the event a lock file is used, it is important for the lock file to be in a\nlocal directory that is not writable by other users.",
@@ -235,6 +256,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Pid File Is Secured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The PidFile directive sets the file path to the process ID file to which the server\nrecords the process id of the server, which is useful for sending a signal to the server\nprocess or for checking on the health of the process.",
@@ -247,6 +269,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the ScoreBoard File Is Secured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The ScoreBoardFile directive sets a file path which the server will use for inter-\nprocess communication (IPC) among the Apache processes. On most Linux platforms,\nshared memory will be used instead of a file in the file system, so this directive is not\ngenerally needed and does not need to be specified. However, if the directive is\nspecified, then Apache will use the configured file for the inter-process communication.\nTherefore, if it is specified, it needs to be located in a secure directory.",
@@ -259,6 +282,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Group Write Access for the Apache Directories and Files Is Properly Restricted (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Group permissions on Apache directories should generally be r-x and file permissions\nshould be similar except not executable if executable is not appropriate. This applies to\nall of the Apache software directories and files installed with the possible exception of\nthe web document root $DOCROOT defined by Apache DocumentRoot and defaults to\n$APACHE_PREFIX/htdocs. The directories and files in the web document root may have\na designated web development group with write access to allow web content to be\nupdated.",
@@ -269,6 +293,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Group Write Access for the Document Root Directories and Files Is Properly Restricted (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Group permissions on Apache Document Root directories $DOCROOT may need to be\nwritable by an authorized group such as development, support, or a production content\nmanagement tool. However, it is important that the Apache group used to run the server\ndoes not have write access to any directories or files in the document root.",
@@ -279,6 +304,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access to Special Purpose Application Writable Directories is Properly Restricted (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "When the Apache webserver includes application software such as PHP, Java and\nmany others, it is common for the application to require a writable directory. The\nwritable directory may be needed for file uploads, application data, user session state\ninformation or many other purposes. It is important such directories have a single\npurpose, and have access properly secured to prevent a variety of possible exploits.\nThe directory should be:\n• Single Purpose Directory\n• Outside the Configured Web DocumentRoot\n• Owned by the root User or an Administrator Account\n• Not writable by Other",
@@ -289,6 +315,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access to OS Root Directory Is Denied By Default (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache Directory directive allows for directory specific configuration of access\ncontrols and many other features and options. One important usage is to create a\ndefault deny policy that does not allow access to operating system directories and files,\nexcept for those specifically allowed. This is done by denying access to the OS root\ndirectory.",
@@ -301,6 +328,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Appropriate Access to Web Content Is Allowed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "In order to serve Web content, either the Apache Allow directive or the Require\ndirective will need to be used to allow for appropriate access to directories, locations\nand virtual hosts that contain web content.",
@@ -313,6 +341,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OverRide Is Disabled for the OS Root Directory (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache AllowOverRide directive and the new AllowOverrideList directive allow\nfor .htaccess files to be used to override much of the configuration, including\nauthentication, handling of document types, auto generated indexes, access control,\nand options. When the server finds an .htaccess file (as specified by\nAccessFileName) it needs to know which directives declared in that file can override\nearlier access information. When this directive is set to None, then .htaccess files are\ncompletely ignored. In this case, the server will not even attempt to read .htaccess\nfiles in the filesystem. When this directive is set to All, then any directive which has the\n.htaccess Context is allowed in the .htaccess files.",
@@ -325,6 +354,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OverRide Is Disabled for All Directories (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache AllowOverride directive and the new AllowOverrideList directive allow\nfor .htaccess files to be used to override much of the configuration, including\nauthentication, handling of document types, auto generated indexes, access control,\nand options. When the server finds an .htaccess file (as specified by\nAccessFileName) it needs to know which directives declared in that file can override\nearlier access information. When this directive is set to None, then .htaccess files are\ncompletely ignored. In this case, the server will not even attempt to read .htaccess\nfiles in the filesystem. When this directive is set to All, then any directive which has the\n.htaccess context is allowed in .htaccess files.",
@@ -336,6 +366,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Options for the OS Root Directory Are Restricted (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache Options directive allows for specific configuration of options, including\nexecution of CGI, following symbolic links, server side includes, and content negotiation.",
@@ -348,6 +379,7 @@
     {
       "Number": "5.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Options for the Web Root Directory Are Restricted (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Apache Options directive allows for specific configuration of options, including:\n• Execution of CGI\n• Following symbolic links\n• Server side includes\n• Content negotiation",
@@ -360,6 +392,7 @@
     {
       "Number": "5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Options for Other Directories Are Minimized (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Apache Options directive allows for specific configuration of options, including\nexecution of CGI, following symbolic links, server side includes, and content negotiation.",
@@ -371,6 +404,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Default HTML Content Is Removed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Apache installations have default content that is not needed or appropriate for\nproduction use. The primary function for this sample content is to provide a default web\nsite, provide user manuals or to demonstrate special features of the web server. All\ncontent that is not needed should be removed.",
@@ -382,6 +416,7 @@
     {
       "Number": "5.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the Default CGI Content printenv Script Is Removed (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Most Web Servers, including Apache installations have default CGI content which is not\nneeded or appropriate for production use. The primary function for these sample\nprograms is to demonstrate the capabilities of the web server. One common default CGI\ncontent for Apache installations is the script printenv. This script will print back to the\nrequester all of the CGI environment variables which includes many server configuration\ndetails and system paths.",
@@ -394,6 +429,7 @@
     {
       "Number": "5.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the Default CGI Content test-cgi Script Is Removed (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Most Web Servers, including Apache installations have default CGI content which is not\nneeded or appropriate for production use. The primary function for these sample\nprograms is to demonstrate the capabilities of the web server. A common default CGI\ncontent for Apache installations is the script test-cgi. This script will print back to the\nrequester CGI environment variables which includes many server configuration details.",
@@ -406,6 +442,7 @@
     {
       "Number": "5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure HTTP Request Methods Are Restricted (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Use the Apache <LimitExcept> directive to restrict unnecessary HTTP request\nmethods of the web server to only accept and process the GET, HEAD, POST and\nOPTIONS HTTP request methods.",
@@ -418,6 +455,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the HTTP TRACE Method Is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Use the Apache TraceEnable directive to disable the HTTP TRACE request method.",
@@ -430,6 +468,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Old HTTP Protocol Versions Are Disallowed (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The Apache modules mod_rewrite or mod_security can be used to disallow old and\ninvalid HTTP protocols versions. The HTTP version 1.1 RFC is dated June 1999 and\nhas been supported by Apache since version 1.2. It should no longer be necessary to\nallow ancient versions of HTTP such as 1.0 and prior.",
@@ -442,6 +481,7 @@
     {
       "Number": "5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access to .ht* Files Is Restricted (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict access to any files beginning with .ht using the FilesMatch directive.",
@@ -454,6 +494,7 @@
     {
       "Number": "5.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access to .git Files Is Restricted (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict access to any files beginning with .git using the FilesMatch directive.",
@@ -467,6 +508,7 @@
     {
       "Number": "5.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access to .svn Files Is Restricted (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict access to any files beginning with .svn using the FilesMatch directive.",
@@ -480,6 +522,7 @@
     {
       "Number": "5.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Access to Inappropriate File Extensions Is Restricted (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Restrict access to inappropriate file extensions that are not expected to be a legitimate\npart of web sites using the FilesMatch directive.",
@@ -492,6 +535,7 @@
     {
       "Number": "5.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure IP Address Based Requests Are Disallowed (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Apache module mod_rewrite can be used to disallow access for requests that use\nan IP address instead of a host name for the URL. Most normal access to the website\nfrom browsers and automated software will use a host name which will therefore include\nthe host name in the HTTP HOST header.",
@@ -504,6 +548,7 @@
     {
       "Number": "5.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the IP Addresses for Listening for Requests Are Specified (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Apache Listen directive specifies the IP addresses and port numbers the Apache\nweb server will listen for requests. Rather than be unrestricted to listen on all IP\naddresses available to the system, the specific IP address or addresses intended\nshould be explicitly specified. Specifically, a Listen directive with no IP address\nspecified, or with an IP address of zeros should not be used.",
@@ -516,6 +561,7 @@
     {
       "Number": "5.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Browser Framing Is Restricted (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "To prevent Clickjacking or UI Redressing attacks, it’s important for the server to include\nan HTTP header which instructs browsers to restrict the content from being framed.\nThere are two headers that may be used. The Content-Security-Policy header, or the X-\nFrame-Options header. The Header directive allows server HTTP response headers to\nbe added, replaced or merged. We will use the directive to add a server HTTP response\nheader to tell browsers to restrict all of the web pages from being framed by other web\nsites.",
@@ -528,6 +574,7 @@
     {
       "Number": "5.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure HTTP Header Referrer-Policy is set appropriately (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The server now allows for controlling the amount of \"referrer\" information being sent\nwith requests. Limiting information to only what is needed is security best practice.",
@@ -541,6 +588,7 @@
     {
       "Number": "5.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure HTTP Header Permissions-Policy is set appropriately (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The HTTP Permissions-Policy is a control that provides a way to allow or deny the use\nof certain browser features within a document or within any element in the document.",
@@ -554,6 +602,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Error Log Filename and Severity Level Are Configured Correctly (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The LogLevel directive is used to configure the severity level for the error logs. While\nthe ErrorLog directive configures the error log file name. The log level values are the\nstandard syslog levels of emerg, alert, crit, error, warn, notice, info and debug.\nThe recommended level is notice for most modules, so that all errors from the emerg\nlevel through notice level will be logged. The recommended setting for the core\nmodule is info so that any not found requests will be included in the error logs.",
@@ -566,6 +615,7 @@
     {
       "Number": "6.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a Syslog Facility Is Configured for Error Logging (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The ErrorLog directive should be configured to send logs to a syslog facility so that\nthe logs can be processed and monitored along with the system logs.",
@@ -578,6 +628,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Server Access Log Is Configured Correctly (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The LogFormat directive defines a nickname for a log format and information to be\nincluded in the access log entries. The CustomLog directive specifies the log file, syslog\nfacility or piped logging utility.",
@@ -590,6 +641,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Log Storage and Rotation Is Configured Correctly (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is important that there is adequate disk space on the partition that will hold all the log\nfiles, and that log rotation is configured to retain at least 3 months or 13 weeks if central\nlogging is not used for storage.",
@@ -601,6 +653,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Applicable Patches Are Applied (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Apply available Apache patches within 1 month of availability.",
@@ -613,6 +666,7 @@
     {
       "Number": "6.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure ModSecurity Is Installed and Enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "ModSecurity is an open source web application firewall (WAF) for real-time web\napplication monitoring, logging, and access control. It enables but does not include a\npowerful customizable rule set, which may be used to detect and block common web\napplication attacks. Installation of ModSecurity without a rule set does not provide\nadditional security for the protected web applications. Refer to the benchmark\nrecommendation \"Install and Enable OWASP ModSecurity Core Rule Set\" for details on\na recommended rule set.\nNote: Like other application security/application firewall systems, ModSecurity requires\na significant commitment of staff resources for initial tuning of the rules and handling\nalerts. In some cases, this may require additional time working with application\ndevelopers/maintainers to modify applications based on analysis of the results of tuning\nand monitoring logs. After setup, an ongoing commitment of staff is required for\nmonitoring logs and ongoing tuning, especially after upgrades/patches. Without this\ncommitment to tuning and monitoring, installing ModSecurity may NOT be effective and\nmay provide a false sense of security.",
@@ -625,6 +679,7 @@
     {
       "Number": "6.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the OWASP ModSecurity Core Rule Set Is Installed and Enabled (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The OWASP ModSecurity Core Rules Set (CRS) is a set of open source web\napplication defensive rules for the ModSecurity web application firewall (WAF). The\nOWASP ModSecurity CRS provides baseline protections in the following attack/threat\ncategories:\n• HTTP Protection - detecting violations of the HTTP protocol and a locally defined\nusage policy.\n• Real-time Blacklist Lookups - utilizes 3rd Party IP Reputation\n• HTTP Denial of Service Protections - defense against HTTP Flooding and Slow\nHTTP DoS Attacks.\n• Common Web Attacks Protection - detecting common web application security\nattack.\n• Automation Detection - detecting bots, crawlers, scanners and other surface\nmalicious activity.\n• Integration with AV Scanning for File Uploads - detects malicious files uploaded\nthrough the web application.\n• Tracking Sensitive Data - tracks credit card usage and blocks leakages.\n• Trojan Protection - detecting access to trojan horses.\n• Identification of Application Defects - alerts on application misconfigurations.\n• Error Detection and Hiding - disguising error messages sent by the server.\nNote: Like other application security/application firewall systems, ModSecurity requires\na significant commitment of staff resources for initial tuning of the rules and handling\nalerts. In some cases, this may require additional time working with application\ndevelopers/maintainers to modify applications based on analysis of the results of tuning\nand monitoring logs. After setup, an ongoing commitment of staff is required for\nmonitoring logs and ongoing tuning, especially after upgrades/patches. Without this\ncommitment to tuning and monitoring, installing ModSecurity may NOT be effective and\nmay provide a false sense of security.",
@@ -637,6 +692,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure mod_ssl and/or mod_nss Is Installed (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Secure Sockets Layer (SSL) was developed by Netscape and turned into an open\nstandard and was renamed Transport Layer Security (TLS) as part of the process. TLS\nis important for protecting communication and can provide authentication of the server\nand even the client. However, contrary to vendor claims, implementing SSL does NOT\ndirectly make your web server more secure! SSL is used to encrypt traffic and therefore\ndoes provide confidentiality of private information and users credentials. Keep in mind,\nhowever that just because you have encrypted the data in transit does not mean that\nthe data provided by the client is secure while it is on the server. Also, SSL does not\nprotect the web server, as attackers will easily target SSL-Enabled web servers, and the\nattack will be hidden in the encrypted channel.\nThe mod_ssl module is the standard, most used module that implements SSL/TLS for\nApache. A newer module found on Red Hat systems can be a compliment or\nreplacement for mod_ssl and provides the same functionality plus additional security\nservices. The mod_nss is an Apache module implementation of the Network Security\nServices (NSS) software from Mozilla, which implements a wide range of cryptographic\nfunctions in addition to TLS.",
@@ -649,6 +705,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Valid Trusted Certificate Is Installed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The default SSL certificate is self-signed and is not trusted. Install a valid certificate\nsigned by a commonly trusted certificate authority. To be valid, the certificate must be:\n• Signed by a trusted certificate authority\n• Not be expired, and\n• Have a common name that matches the host name of the web server, such as\nwww.example.com.\nNote: Some previously \"Trusted\" Certificate Authority certificates had been signed with\na weak hash algorithm such as MD5, or SHA1. These signature algorithms are known\nto be vulnerable to collision attacks. Note that it’s not the just the signature on the\nserver's certificate, but any signature up the certificate chain. Such CA certificates are\nconsidered no longer trusted as of January 1, 2017.",
@@ -660,6 +717,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Server's Private Key Is Protected (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is critical to protect the server's private key. The server's private key is encrypted by\ndefault as a means of protecting it. However, having it encrypted means that the\npassphrase is required each time the server is started up, and now it is necessary to\nprotect the passphrase as well. The passphrase may be typed in when it is manually\nstarted up or provided by an automated program. To summarize, the options are:\n1. Use SSLPassPhraseDialog builtin, - requires a passphrase to be manually\nentered.\n2. Use SSLPassPhraseDialog |/path/to/program to provide the passphrase.\n3. Use SSLPassPhraseDialog exec:/path/to/program to provide the\npassphrase,\n4. Store the private key in clear text so that a passphrase is not required.\nAny of the above options 1-4 are acceptable as long as the key and passphrase are\nprotected as described below. Option 1 has the additional security benefit of not storing\nthe passphrase, but is not generally acceptable for most production web servers, since\nit requires the web server to be manually started. Options 2 and 3 can provide additional\nsecurity if the programs providing them are secure. Option 4 is the simplest, is widely\nused and is acceptable as long as the private key is appropriately protected.",
@@ -671,6 +729,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the TLSv1.0 and TLSv1.1 Protocols are Disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The TLSv1.0 and TLSv1.1 protocols should be disabled via the SSLProtocol directive.\nThe TLSv1.0 protocol is vulnerable to information disclosure and both protocols lack\nsupport for modern cryptographic algorithms including authenticated encryption. The\nonly SSL/TLS protocols that should be allowed is TLSv1.2 along with the newer\nTLSv1.3 protocol.",
@@ -683,6 +742,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Weak SSL/TLS Ciphers Are Disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable weak SSL ciphers using the SSLCipherSuite, and SSLHonorCipherOrder\ndirectives. The SSLCipherSuite directive specifies which ciphers are allowed in the\nnegotiation with the client. While the SSLHonorCipherOrder causes the server's\npreferred ciphers to be used instead of the clients' specified preferences.",
@@ -695,6 +755,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Insecure SSL Renegotiation Is Not Enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A man-in-the-middle renegotiation attack was discovered in SSLv3 and TLSv1 in\nNovember, 2009 (CVE-2009-3555). First, a work around and then a fix was approved\nas an Internet Standard as RFC 574, Feb 2010. The work around, which removes the\nrenegotiation, is available from OpenSSL as of version 0.9.8l and newer versions. For\ndetails: https://www.openssl.org/news/secadv_20091111.txt The\nSSLInsecureRenegotiation directive was added in Apache 2.2.15, for web servers\nlinked with OpenSSL version 0.9.8m or later, to provide backward compatibility to\nclients with the older, unpatched SSL implementations.",
@@ -707,6 +768,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSL Compression is not Enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SSLCompression directive controls whether SSL compression is used by Apache\nwhen serving content over HTTPS. It is recommended that the SSLCompression\ndirective be set to off.",
@@ -719,6 +781,7 @@
     {
       "Number": "7.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Medium Strength SSL/TLS Ciphers Are Disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The SSLCipherSuite directive specifies which ciphers are allowed in the negotiation with\nthe client. Disable the medium strength ciphers such as Triple DES (3DES) and IDEA\nby adding !3DES and !IDEA in the SSLCipherSuite directive.",
@@ -731,6 +794,7 @@
     {
       "Number": "7.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All Web Content is Accessed via HTTPS (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "All of the website content should be served via HTTPS rather than HTTP. A redirect\nfrom the HTTP website to the HTTPS content is often useful and is recommended, but\nall significant content should be accessed via HTTPS so that it is authenticated and\nencrypted.",
@@ -743,6 +807,7 @@
     {
       "Number": "7.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure OCSP Stapling Is Enabled (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The OCSP (Online Certificate Status Protocol) provides the current revocation status of\nan X.509 certificate and allows for a certificate authority to revoke the validity of a\nsigned certificate before its expiration date. The URI for the OCSP server is included in\nthe certificate and verified by the browser. The Apache SSLUseStapling directive along\nwith the SSLStaplingCache directive are recommended to enable OCSP Stapling by\nthe web server. If the client requests OCSP stapling, then the web server can include\nthe OCSP server response along with the web server's X.509 certificate.",
@@ -755,6 +820,7 @@
     {
       "Number": "7.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure HTTP Strict Transport Security Is Enabled (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "HTTP Strict Transport Security (HSTS) is an optional web server security policy\nmechanism specified by an HTTP Server header. The HSTS header allows a server\ndeclaration that only HTTPS communication should be used rather than clear text HTTP\ncommunication.",
@@ -767,6 +833,7 @@
     {
       "Number": "7.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Only Cipher Suites That Provide Forward Secrecy Are Enabled (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "In cryptography, forward secrecy (FS), which is also known as perfect forward secrecy\n(PFS), is a feature of specific key exchange protocols that give assurance that your\nsession keys will not be compromised even if the private key of the server is\ncompromised. Protocols such as RSA do not provide the forward secrecy, while the\nprotocols ECDHE (Elliptic-Curve Diffie-Hellman Ephemeral) and the DHE (Diffie-Hellman\nEphemeral) will provide forward secrecy. The ECDHE is the stronger protocol and should\nbe preferred, while the DHE may be allowed for greater compatibility with older clients.\nThe TLS ciphers should be configured to require either the ECDHE or the DHE ephemeral\nkey exchange, while not allowing other cipher suites.",
@@ -779,6 +846,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ServerTokens is Set to 'Prod' or 'ProductOnly' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure the Apache ServerTokens directive to provide minimal information. By\nsetting the value to Prod or ProductOnly. The only version information given in the\nserver HTTP response header will be Apache rather than details on modules and\nversions installed.",
@@ -791,6 +859,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ServerSignature Is Not Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable the server signatures which generates a signature line as a trailing footer at the\nbottom of server generated documents such as error pages.",
@@ -803,6 +872,7 @@
     {
       "Number": "8.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure All Default Apache Content Is Removed (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "In previous recommendations, we have removed default content such as the Apache\nmanuals and default CGI programs. However, if you want to further restrict information\nleakage about the web server, it is important that default content such as icons are not\nleft on the web server.",
@@ -814,6 +884,7 @@
     {
       "Number": "8.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure ETag Response Header Fields Do Not Include Inodes (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The FileETag directive configures the file attributes that are used to create the ETag\n(entity tag) response header field when the document is based on a static file. The ETag\nvalue is used in cache management to save network bandwidth. The value returned\nmay be based on combinations of the file inode, the modification time, and the file size.",
@@ -826,6 +897,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the TimeOut Is Set to 10 or Less (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Denial of Service (DoS) is an attack technique with the intent of preventing a web site\nfrom serving normal user activity. DoS attacks, which are normally applied to the\nnetwork layer, are also possible at the application layer. These malicious attacks can\nsucceed by starving a system of critical resources, vulnerability exploit, or abuse of\nfunctionality. Although there is no 100% solution for preventing DoS attacks, the\nfollowing recommendation uses the Timeout directive to mitigate some of the risk, by\nrequiring more effort for a successful DoS attack. Of course, DoS attacks can happen in\nrather unintentional ways as well as intentional and these directives will help in many of\nthose situations as well.",
@@ -839,6 +911,7 @@
     {
       "Number": "9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure KeepAlive Is Enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The KeepAlive directive controls whether Apache will reuse the same TCP connection\nper client to process subsequent HTTP requests from that client. It is recommended that\nthe KeepAlive directive be set to On.",
@@ -852,6 +925,7 @@
     {
       "Number": "9.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MaxKeepAliveRequests is Set to a Value of 100 or Greater (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The MaxKeepAliveRequests directive limits the number of requests allowed per\nconnection when KeepAlive is on. If it is set to 0, unlimited requests will be allowed.",
@@ -864,6 +938,7 @@
     {
       "Number": "9.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure KeepAliveTimeout is Set to a Value of 15 or Less (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The KeepAliveTimeout directive specifies the number of seconds Apache will wait for\na subsequent request before closing a connection that is being kept alive.",
@@ -876,6 +951,7 @@
     {
       "Number": "9.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Timeout Limits for Request Headers is Set to 40 or Less (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The RequestReadTimeout directive allows configuration of timeout limits for client\nrequests. The header portion of the directive provides for an initial timeout value, a\nmaximum timeout and a minimum rate. The minimum rate specifies that after the initial\ntimeout, the server will wait an additional 1 second for each N bytes received. The\nrecommended setting is to have a maximum timeout of 40 seconds or less. Keep in\nmind that for SSL/TLS virtual hosts the time for the TLS handshake must fit within the\ntimeout.",
@@ -888,6 +964,7 @@
     {
       "Number": "9.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Timeout Limits for the Request Body is Set to 20 or Less (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The RequestReadTimeout directive also allows setting timeout values for the body\nportion of a request. The directive provides for an initial timeout value, and a maximum\ntimeout and minimum rate. The minimum rate specifies that after the initial timeout, the\nserver will wait an additional 1 second for each N bytes received. The recommended\nsetting is to have a maximum timeout of 20 seconds or less. The default value is\nbody=20,MinRate=500.",
@@ -900,6 +977,7 @@
     {
       "Number": "10.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the LimitRequestLine directive is Set to 8190 or less but not 0 (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Buffer Overflow attacks attempt to exploit an application by providing more data than\nthe application buffer can contain. If the application allows copying data to the buffer to\noverflow the boundaries of the buffer, then the application is vulnerable to a buffer\noverflow. The results of Buffer overflow vulnerabilities vary, and may result in the\napplication crashing, or may allow the attacker to execute instructions provided in the\ndata. The Apache LimitRequest* directives allow the Apache web server to limit the\nsizes of requests and request fields and can be used to help protect programs and\napplications processing those requests.\nSpecifically, the LimitRequestLine directive limits the allowed size of a client's HTTP\nrequest-line, which consists of the HTTP method, URI, and protocol version.",
@@ -912,6 +990,7 @@
     {
       "Number": "10.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the LimitRequestFields Directive is Set to 100 or Less but not 0 (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The LimitRequestFields directive limits the number of fields allowed in an HTTP\nrequest.",
@@ -924,6 +1003,7 @@
     {
       "Number": "10.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the LimitRequestFieldsize Directive is Set to 8190 or Less (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The LimitRequestFieldSize limits the number of bytes that will be allowed in an\nHTTP request header. It is recommended that the LimitRequestFieldSize directive\nbe set to the default value of 8190 or less.",
@@ -936,6 +1016,7 @@
     {
       "Number": "10.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the LimitRequestBody Directive is Set to 102400 or Less but not 0 (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The LimitRequestBody directive limits the number of bytes that are allowed in a\nrequest body. Size of requests may vary greatly; for example, during a file upload the\nsize of the file must fit within this limit.",
@@ -948,6 +1029,7 @@
     {
       "Number": "11.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure SELinux Is Enabled in Enforcing Mode (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "SELinux (Security-Enhanced Linux) is a Linux kernel security module that provides\nmandatory access control security policies with type enforcement that are checked after\nthe traditional discretionary access controls. It was created by the US National Security\nAgency and can enforce rules on files and processes in a Linux system, and restrict\nactions, based on defined policies.",
@@ -960,6 +1042,7 @@
     {
       "Number": "11.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Apache Processes Run in the httpd_t Confined Context (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "SELinux includes customizable targeted policies that may be used to confine the\nApache httpd server to enforce least privileges so that the httpd server has only the\nminimal access to specified directories, files and network ports. Access is controlled by\nprocess types (domains) defined for the httpd process. There are over a hundred\nindividual httpd related types defined in a default Apache SELinux policy which includes\nmany of the common Apache add-ons and applications such as PHP, Nagios,\nSmokePing and many others. The default SELinux policies work well for a default\nApache installation, but implementation of SELinux targeted polices on a complex or\nhighly customized web server requires a rather significant development and testing\neffort which comprehends both the workings of SELinux and the detailed operations and\nrequirements of the web application.\nAll directories and files to be accessed by the web server process must have security\nlabels with appropriate types. The following types are a sample of the most commonly\nused:\n• http_port_t - Network ports allowed for listening\n• httpd_sys_content_t - Read access to directories and files with web content\n• httpd_log_t - Directories and files to be used for writable log data\n• httpd_sys_script_exec_t - Directories and files for executable content.",
@@ -972,6 +1055,7 @@
     {
       "Number": "11.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the httpd_t Type is Not in Permissive Mode (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "In addition to setting the entire SELinux configuration in permissive mode, it is possible\nto set individual process types (domains) such as httpd_t into a permissive mode as\nwell. The permissive mode will not prevent any access or actions, instead, any actions\nthat would have been denied are simply logged.",
@@ -984,6 +1068,7 @@
     {
       "Number": "11.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Only the Necessary SELinux Booleans are Enabled (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "SELinux booleans allow or disallow behavior specific to the Apache web server.\nCommon examples include whether CGI execution is allowed, or if the httpd server is\nallowed to communicate with the current terminal (tty). Communication with the\nterminal, may be necessary for entering a passphrase during start up to decrypt a\nprivate key.",
@@ -996,6 +1081,7 @@
     {
       "Number": "12.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the AppArmor Framework Is Enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "AppArmor is a Linux kernel security module that provides a named based mandatory\naccess control with security policies. AppArmor can enforce rules on programs for file\naccess and network connections and restrict actions based on defined policies.",
@@ -1008,6 +1094,7 @@
     {
       "Number": "12.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the Apache AppArmor Profile Is Configured Properly (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "AppArmor includes customizable profiles that may be used to confine the Apache web\nserver to enforce least privileges so that the server has only the minimal access to\nspecified directories, files and network ports. Access is controlled by a profile defined for\nthe apache2 process. The default AppArmor profile is typically a very permissive profile\nthat allows read-write access to all system files. Therefore, it's important that the default\nprofile be customized to enforce least privileges. The AppArmor utilities such as aa-\nautodep, aa-complain, and aa-logprof can be used to generate an initial profile\nbased on actual usage. However thorough testing, review and customization will be\nnecessary to ensure that the Apache profile restrictions allow necessary functionality\nwhile implementing least privilege.",
@@ -1020,6 +1107,7 @@
     {
       "Number": "12.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Apache AppArmor Profile is in Enforce Mode (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "AppArmor profiles may be in one of three modes: disabled, complain or enforce. In the\ncomplain mode, any violations of the access controls are logged but the restrictions are\nnot enforced. Also, once a profile mode has been changed, it is recommended to restart\nthe Apache server, otherwise the currently running process may not be confined by the\npolicy.",

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Apache Casandra 4.0 Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a separate user and group exist for Cassandra (Manual)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "Create separate userid and group for Cassandra.",
@@ -15,6 +17,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the latest version of Java is installed (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "A prerequisite to installing Cassandra is the installation of Java. The version of Java\ninstalled should be the most recent that is compatible with the organization's operational\nneeds.",
@@ -26,6 +29,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the latest version of Python is installed (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "A prerequisite to installing Cassandra is the installation of Python. The version of\nPython installed should be the most recent that is compatible with the organizations'\noperational needs.",
@@ -37,6 +41,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure latest version of Cassandra is installed (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "The Cassandra installation version, along with the patches, should be the most recent\nthat is compatible with organization's operational needs. When obtaining and installing\nsoftware packages (typically via apt-get or you can compile the source code), it's\nimperative that packages (or the source code, tarball) are sourced only from valid and\nauthorized repositories.\nFor Cassandra, a short list of valid repositories may include:\n• The official apache cassandra website: http://cassandra.apache.org/\n• DataStax Enterprise: https://www.datastax.com/",
@@ -48,6 +53,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Cassandra service is run as a non-root user (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "Though Cassandra database may be run as root, it should run as another non-root\nuser.",
@@ -58,6 +64,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure clocks are synchronized on all nodes (Manual)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "Enabling Network Time Protocol (NTP), or some equivalent way, to keep clocks on all\nnodes in sync is critical.",
@@ -68,6 +75,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that authentication is enabled for Cassandra databases (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "Authentication is pluggable in Cassandra and is configured using the authenticator\nsetting in cassandra.yaml. Cassandra ships with two options included in the default\ndistribution, AllowAllAuthenticator and PasswordAuthenticator. The default,\nAllowAllAuthenticator, performs no authentication checks and therefore requires no\ncredentials. It is used to disable authentication completely. The second option,\nPasswordAuthenticator, stores encrypted credentials in a system table. This can be\nused to enable simple username/password authentication.",
@@ -80,6 +88,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that authorization is enabled for Cassandra databases (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "Authorization is pluggable in Cassandra and is configured using the authorizer setting\nin cassandra.yaml. Cassandra ships with two options included in the default distribution,\nAllowAllAuthenticator and CassandraAuthorizer. The default, AllowAllAuthenticator\nperforms no checking which grants all permissions to all roles. The second option,\nCassandraAuthorizer, implements full permissions management functionality and stores\nits data in Cassandra system tables.",
@@ -93,6 +102,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the cassandra and superuser roles are separate (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra\n•  Level 1 - Cassandra on Linux",
       "Description": "The default installation of Cassandra includes a superuser role named cassandra. This\nnecessitates the creation of a separate role to be the superuser role.",
@@ -104,6 +114,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the default password is changed for the cassandra role (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra\n•  Level 1 - Cassandra on Linux",
       "Description": "The cassandra role has a default password which must be changed.",
@@ -116,6 +127,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure there are no unnecessary roles or excessive privileges (Manual)",
       "Profile Applicability": "•  Level 1 - Cassandra\n•  Level 1 - Cassandra on Linux",
       "Description": "Verify each role is require and has only the privileges needed to do its job.",
@@ -127,6 +139,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Cassandra is run using a non-privileged, dedicated service account (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "As with any service installed on a host, it can be provided with its own user context.\nProviding a dedicated user to the service provides the ability to precisely constrain the\nservice within the larger host context.",
@@ -137,6 +150,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Cassandra only listens for network connections on authorized interfaces (Manual)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "When listen_address is blank and listen_interface is commented out, this will be set\nautomatically by InetAddress.getLocalHost(). Presuming the node is configured\ncorrectly, e.g. hostname, name resolution, etc., this will configure the node to use the\naddress associated with the hostname. The listen_address must not be set to 0.0.0.0.",
@@ -149,6 +163,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Data Center Authorizations is activated (Manual)",
       "Profile Applicability": "•  Level 1 - Cassandra\n•  Level 1 - Cassandra on Linux",
       "Description": "Authorization at Data Center level is pluggable in Cassandra and is configured using the\nnetwork_authorizer setting in cassandra.yaml. Cassandra ships with\nAllowAllNetworkAuthorizer which allows any role to access any datacenter effectively\ndisabling datacenter authorization; which is the current behavior.\nIt should be set to CassandraNetworkAuthorizer which allows the ability to store\npermissions which restrict role access to specific datacenters.",
@@ -160,6 +175,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review User-Defined Roles (Manual)",
       "Profile Applicability": "•  Level 1 - Cassandra\n•  Level 1 - Cassandra on Linux",
       "Description": "The MEMBER_OF column found in the system_auth.roles table shows roles granted to\nroles.",
@@ -170,6 +186,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Review Superuser/Admin Roles (Manual)",
       "Profile Applicability": "•  Level 1 - Cassandra\n•  Level 1 - Cassandra on Linux",
       "Description": "The IS_SUPERUSER privilege found in the system_auth.roles table governs who can\ncontrol the entire Cassandra database and all of its data contained within.",
@@ -180,6 +197,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that logging is enabled. (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra\n•  Level 1 - Cassandra on Linux",
       "Description": "Apache Cassandra uses Logback for logging functionality. While this can be set using\nnodetool setlogginglevel changes made using this method will be reverted to the\nlevel specified in the logback.xml file the next time the process restarts.\nThe configurable logging levels are:\n• OFF\n• TRACE\n• DEBUG\n• INFO (Default)\n• WARN\n• ERROR",
@@ -192,6 +210,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that auditing is enabled (Manual)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "Audit logging in Cassandra logs every incoming CQL command request, Authentication\n(successful as well as unsuccessful login) to C* node. Currently, there are two\nimplementations provided, the custom logger can be implemented and injected with the\nclass name as a parameter in cassandra.yaml.",
@@ -203,6 +222,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Inter-node Encryption (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "Cassandra offers the option to encrypt data in transit between nodes on the cluster. By\ndefault, inter-node encryption is turned off.",
@@ -215,6 +235,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Client Encryption (Automated)",
       "Profile Applicability": "•  Level 1 - Cassandra on Linux",
       "Description": "Cassandra offers the option to encrypt data in transit between the client and nodes on\nthe cluster. By default client encryption is turned off.",

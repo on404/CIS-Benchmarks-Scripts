@@ -11,6 +11,7 @@ Working files for the CIS Microsoft Windows 11 STIG Benchmark v1.2.0.
 | `cat1_windows_11_stig_v1.ps1` | PowerShell script with 13 recommendations |
 | `cat2_windows_11_stig_v1.ps1` | PowerShell script with 74 recommendations |
 | `cat3_windows_11_stig_v1.ps1` | PowerShell script with 10 recommendations |
+| `remediation.md` | Remediation steps for every recommendation, also those the scripts leave out |
 
 ## Recommendations by level
 
@@ -39,6 +40,8 @@ Test on a virtual machine or take a backup first. Some settings can block remote
 ```powershell
 .\cat1_windows_11_stig_v1.ps1 -WhatIf   # preview
 .\cat1_windows_11_stig_v1.ps1
+.\cat1_windows_11_stig_v1.ps1 -Audit   # compare with the benchmark, write a CSV report, change nothing
+.\cat1_windows_11_stig_v1.ps1 -Undo .\cat1_windows_11_stig_v1-backup-DATE.json   # put back the old values
 ```
 
 Each script holds only its own level.

@@ -6,8 +6,8 @@ Working files for the CIS Apache Tomcat Application Server 9 STIG - Ver3, Rel 2 
 
 | File | What it is |
 | --- | --- |
-| `CIS Apache Tomcat Application Server 9 STIG - Ver3, Rel 2 benchmark V1.1.0 PDF.xlsx` | All 82 recommendations with their audit and remediation details |
-| `CIS Apache Tomcat Application Server 9 STIG - Ver3, Rel 2 benchmark V1.1.0 PDF.json` | The same recommendations as JSON |
+| `CIS_Apache_Tomcat_Application_Server_9_STIG_Ver3_Rel_2_Benchmark_v1.1.0.xlsx` | All 82 recommendations with their audit and remediation details |
+| `CIS_Apache_Tomcat_Application_Server_9_STIG_Ver3_Rel_2_Benchmark_v1.1.0.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

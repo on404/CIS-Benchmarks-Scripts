@@ -6,8 +6,8 @@ Working files for the CIS BottleRocket Benchmark v1.0.0.
 
 | File | What it is |
 | --- | --- |
-| `CIS BottleRocket Benchmark V1.0.0 PDF.xlsx` | All 28 recommendations with their audit and remediation details |
-| `CIS BottleRocket Benchmark V1.0.0 PDF.json` | The same recommendations as JSON |
+| `CIS_BottleRocket_Benchmark_v1.0.0.xlsx` | All 28 recommendations with their audit and remediation details |
+| `CIS_BottleRocket_Benchmark_v1.0.0.json` | The same recommendations as JSON |
 | `l1_bottlerocket_v1.sh` | Shell script: 1 ready to run, 8 to review first |
 | `l2_bottlerocket_v1.sh` | Shell script: 3 ready to run, 12 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
@@ -32,13 +32,15 @@ Test on a virtual machine or take a backup first. Without `--apply` nothing is c
 ./l1_bottlerocket_v1.sh --show                 # list the settings and their commands
 sudo ./l1_bottlerocket_v1.sh --apply           # run the ready settings
 sudo ./l1_bottlerocket_v1.sh --apply --only ID # run one setting, also a review one
+./l1_bottlerocket_v1.sh --check                 # audit: what passes and fails, nothing changed
+sudo ./l1_bottlerocket_v1.sh --undo BACKUP --apply # undo a run from its backup folder
 ```
 
 Each script holds only its own level, so for Level 2 run the Level 1 script as well.
 Some settings are only for one kind of computer. Choose it with `--profile server`.
 `remediation.md` has the full steps, including those done in a console or a settings file.
 
-**Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
+`--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
 ## Review first (20)
 

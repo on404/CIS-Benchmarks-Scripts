@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS PostgreSQL 9.5 Benchmark v1.1.0 (archived)",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure packages are obtained from authorized repositories (Not Scored)",
       "Profile Applicability": "• Level 1 - PostgreSQL on Linux",
       "Description": "When obtaining and installing software packages (typically via yum), it's imperative that\npackages are sourced only from valid and authorized repositories. For PostgreSQL, a short\nlist of valid repositories would include CentOS (www.centos.org) and the official\nPostgreSQL website (yum.postgresql.org).",
@@ -16,6 +18,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Installation of Binary Packages (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "The PostgreSQL package(s) are installed on the Operating System from valid source.",
@@ -27,6 +30,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Installation of Community Packages (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "Adding, and installing, the PostgreSQL community packages to the host's package\nrepository.",
@@ -38,6 +42,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Service Runlevel Is Registered And Set Correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "Confirm, and set if necessary, the PostgreSQL runlevel on system-V operating systems.",
@@ -49,6 +54,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data Cluster Initialized Successfully (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "First time installs of PostgreSQL requires the instantiation of the database cluster. A\ndatabase cluster is a collection of databases that are managed by a single server instance.",
@@ -59,6 +65,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the file permissions mask is correct (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "Files are always created using a default set of permissions. File permissions can be\nrestricted by applying a permissions mask called the umask. The postgres user account\nshould use a umask of 077 to deny file access to all user accounts except the owner.",
@@ -70,6 +77,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the PostgreSQL pg_wheel group membership is correct (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "The group pg_wheel is explicitly created on a host where the PostgreSQL server is installed.\nMembership in this group enables an ordinary user account to gain 'superuser' access to a\ndatabase cluster by using the sudo command (See 'Ensure sudo is configured correctly'\nlater in this benchmark). Only user accounts authorized to have superuser access should be\nmembers of the pg_wheel group.",
@@ -81,6 +89,7 @@
     {
       "Number": "3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the log destinations are set correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "PostgreSQL supports several methods for logging server messages, including stderr,\ncsvlog and syslog. On Windows, eventlog is also supported. One or more of these\ndestinations should be set for server log output.",
@@ -93,6 +102,7 @@
     {
       "Number": "3.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the logging collector is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The logging collector is a background process that captures log messages sent to stderr\nand redirects them into log files. The logging_collector setting must be enabled in order\nfor this process to run. It can only be set at server start.",
@@ -105,6 +115,7 @@
     {
       "Number": "3.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the log file destination directory is set correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_directory setting specifies the destination directory for log files when\nlog_destination is stderr or csvlog. It can be specified as relative to the cluster data\ndirectory ($PGDATA) or as an absolute path. log_directory should be set according to your\norganization's logging policy.",
@@ -117,6 +128,7 @@
     {
       "Number": "3.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the filename pattern for log files is set correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_filename setting specifies the filename pattern for log files. The value for\nlog_filename should match your organization's logging policy.\nThe value is treated as a strftime pattern, so %-escapes can be used to specify time-\nvarying filenames. The supported %-escapes are similar to those listed in the Open Group's\nstrftime specification. If you specify a filename without escapes, you should plan to use a\nlog rotation utility to avoid eventually filling the partition that contains log_directory. If\nthere are any time-zone-dependent %-escapes, the computation is done in the zone\nspecified by log_timezone. Also, the system's strftime is not used directly, so platform-\nspecific (nonstandard) extensions do not work.\nIf CSV-format output is enabled in log_destination, .csv will be appended to the log\nfilename. (If log_filename ends in .log, the suffix is replaced instead.)",
@@ -129,6 +141,7 @@
     {
       "Number": "3.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the log file permissions are set correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_file_mode setting determines the file permissions for log files when\nlogging_collector is enabled. The parameter value is expected to be a numeric mode\nspecification in the form accepted by the chmod and umask system calls. (To use the\ncustomary octal format, the number must start with a 0 (zero).)\nThe permissions should be set to allow only the necessary access to authorized personnel.\nIn most cases the best setting is 0600, so that only the server owner can read or write the\nlog files. The other commonly useful setting is 0640, allowing members of the owner's\ngroup to read the files, although to make use of that, you will need to alter the\nlog_directory setting to store the log files outside the cluster data directory.",
@@ -141,6 +154,7 @@
     {
       "Number": "3.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_truncate_on_rotation' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Enabling the log_truncate_on_rotation setting when logging_collector is enabled\ncauses PostgreSQL to truncate (overwrite) existing log files with the same name during log\nrotation instead of appending to them. For example, using this setting in combination with\na log_filename setting value like postgresql-%H.log would result in generating 24 hourly\nlog files and then cyclically overwriting them:\npostgresql-00.log\npostgresql-01.log\n[...]\npostgresql-23.log\nNote: Truncation will occur only when a new file is being opened due to time-based\nrotation, not during server startup or size-based rotation (see later in this benchmark for\nsize-based rotation details).",
@@ -153,6 +167,7 @@
     {
       "Number": "3.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the maximum log file lifetime is set correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "When logging_collector is enabled, the log_rotation_age parameter determines the\nmaximum lifetime of an individual log file (depending on the value of log_filename). After\nthat many minutes have elapsed, a new log file will be created via automatic log file\nrotation. Current best practices advise log rotation at least daily, but your organization's\nlogging policy should dictate your rotation schedule.",
@@ -165,6 +180,7 @@
     {
       "Number": "3.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the maximum log file size is set correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_rotation_size setting determines the maximum size of an individual log file.\nOnce the maximum size is reached, automatic log file rotation will occur.",
@@ -177,6 +193,7 @@
     {
       "Number": "3.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the correct syslog facility is selected (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The syslog_facility setting specifies the syslog \"facility\" to be used when logging to\nsyslog is enabled. You can choose from any of the 'local' facilities:\n• LOCAL0\n• LOCAL1\n• LOCAL2\n• LOCAL3\n• LOCAL4\n• LOCAL5\n• LOCAL6\n• LOCAL7\nYour organization's logging policy should dictate which facility to use based on the syslog\ndaemon in use.",
@@ -189,6 +206,7 @@
     {
       "Number": "3.1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the program name for PostgreSQL syslog messages is correct (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The syslog_ident setting specifies the program name used to identify PostgreSQL\nmessages in syslog logs. An example of a possible program name is \"postgres\".",
@@ -201,6 +219,7 @@
     {
       "Number": "3.1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the correct messages are sent to the database client (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The client_min_messages setting specifies the message levels that are sent to the database\nclient (not the logs). Each level includes all the levels that follow it. The later the level, the\nfewer messages are sent. notice is generally accepted as the best practice for this setting.\nValid values are:\n• DEBUG5\n• DEBUG4\n• DEBUG3\n• DEBUG2\n• DEBUG1\n• LOG\n• NOTICE\n• WARNING\n• ERROR\n• FATAL\n• PANIC\nNote: LOG has a different rank here than in log_min_messages.",
@@ -213,6 +232,7 @@
     {
       "Number": "3.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the correct messages are written to the server log (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_min_messages setting specifies the message levels that are written to the server\nlog. Each level includes all the levels that follow it. The later the level, the fewer messages\nare sent.\nValid values are:\n• DEBUG5\n• DEBUG4\n• DEBUG3\n• DEBUG2\n• DEBUG1\n• INFO\n• NOTICE\n• WARNING\n• ERROR\n• LOG\n• FATAL\n• PANIC\nWARNING is considered the best practice unless indicated otherwise by your organization's\nlogging policy.",
@@ -225,6 +245,7 @@
     {
       "Number": "3.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the correct SQL statements generating errors are recorded (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_min_error_statement setting causes all SQL statements generating errors at or\nabove the specified severity level to be recorded in the server log. Each level includes all\nthe levels that follow it. The later the level, the fewer messages are recorded. Valid values\nare:\n• DEBUG5\n• DEBUG4\n• DEBUG3\n• DEBUG2\n• DEBUG1\n• INFO\n• NOTICE\n• WARNING\n• ERROR\n• LOG\n• FATAL\n• PANIC\nNote: To effectively turn off logging of failing statements, set this parameter to PANIC.\nERROR is considered the best practice setting. Changes should only be made in accordance\nwith your organization's logging policy.",
@@ -237,6 +258,7 @@
     {
       "Number": "3.1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_min_duration_statement' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_min_duration_statement setting specifies the minimum execution time for a\nstatement at which the statement will be logged. For example, if you set it to 250ms, then all\nSQL statements that run 250ms or longer will be logged. Setting it to -1 disables this feature,\nwhich is recommended. Setting it to 0 records all statements regardless of duration.",
@@ -249,6 +271,7 @@
     {
       "Number": "3.1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'debug_print_parse' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The debug_print_parse setting enables printing the resulting parse tree for each executed\nquery. These messages are emitted at the LOG message level. Unless directed otherwise by\nyour organization's logging policy, it is recommended this setting be disabled by setting it\nto off.",
@@ -261,6 +284,7 @@
     {
       "Number": "3.1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'debug_print_rewritten' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The debug_print_rewritten setting enables printing the query rewriter output for each\nexecuted query. These messages are emitted at the LOG message level. Unless directed\notherwise by your organization's logging policy, it is recommended this setting be disabled\nby setting it to off.",
@@ -273,6 +297,7 @@
     {
       "Number": "3.1.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'debug_print_plan' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The debug_print_plan setting enables printing the execution plan for each executed query.\nThese messages are emitted at the LOG message level. Unless directed otherwise by your\norganization's logging policy, it is recommended this setting be disabled by setting it to off.",
@@ -285,6 +310,7 @@
     {
       "Number": "3.1.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'debug_pretty_print' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Enabling debug_pretty_print indents the messages produced by debug_print_parse,\ndebug_print_rewritten, or debug_print_plan making them significantly easier to read.",
@@ -298,6 +324,7 @@
     {
       "Number": "3.1.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_checkpoints' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Enabling the log_checkpoints setting causes checkpoints and restartpoints to be logged\nin the server log. Some statistics are included in the log messages, including the number of\nbuffers written and the time spent writing them.",
@@ -310,6 +337,7 @@
     {
       "Number": "3.1.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_connections' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Enabling the log_connections setting causes each attempted connection to the server to\nbe logged, as well as successful completion of client authentication. This parameter cannot\nbe changed after session start.",
@@ -322,6 +350,7 @@
     {
       "Number": "3.1.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_disconnections' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Enabling the log_disconnections setting logs the end of each session, including session\nduration. This parameter cannot be changed after session start.",
@@ -334,6 +363,7 @@
     {
       "Number": "3.1.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_duration' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Enabling the log_duration setting causes the duration of each completed SQL statement to\nbe logged. For clients using the extended query protocol, durations of the Parse, Bind, and\nExecute steps are logged independently.",
@@ -346,6 +376,7 @@
     {
       "Number": "3.1.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_error_verbosity' is set correctly (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_error_verbosity setting specifies the verbosity (amount of detail) of logged\nmessages. Valid values are:\n• TERSE\n• DEFAULT\n• VERBOSE\nwith each containing the fields of the level above it as well as additional fields.\nTERSE excludes the logging of DETAIL, HINT, QUERY, and CONTEXT error information.\nVERBOSE output includes the SQLSTATE error code and the source code file name, function\nname, and line number that generated the error.\nThe appropriate value should be set based on your organization's logging policy.",
@@ -358,6 +389,7 @@
     {
       "Number": "3.1.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_hostname' is set correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Enabling the log_hostname setting causes the hostname of the connecting host to be logged\nin addition to the host's IP address for connection log messages. Disabling the setting\ncauses only the connecting host's IP address to be logged, and not the hostname. Unless\nyour organization's logging policy requires hostname logging, it is best to disable this\nsetting so as not to incur the overhead of DNS resolution for each statement that is logged.",
@@ -370,6 +402,7 @@
     {
       "Number": "3.1.26",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_line_prefix' is set correctly (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_line_prefix setting specifies a printf-style string that is prefixed to each log line.\nIf blank, no prefix is used. You should configure this as recommended by the pgBadger\ndevelopment team unless directed otherwise by your organization's logging policy. The\ndefault value is < %m >.\n% characters begin \"escape sequences\" that are replaced with status information as\noutlined below. Unrecognized escapes are ignored. Other characters are copied straight to\nthe log line. Some escapes are only recognized by session processes and will be treated as\nempty by background processes such as the main server process. Status information may\nbe aligned either left or right by specifying a numeric literal after the % and before the\noption. A negative value will cause the status information to be padded on the right with\nspaces to give it a minimum width, whereas a positive value will pad on the left. Padding\ncan be useful to aid human readability in log files.\nThe default is < %m >, but any of the following escape sequences can be used:\nEscape  Effect                                            Session only\n%a      Application name                                  yes\n%u      User name                                         yes\n%d      Database name                                     yes\n%r      Remote host name or IP address, and remote port   yes\n%h      Remote host name or IP address                    yes\n%p      Process ID                                        no\n%t      Time stamp without milliseconds                   no\n%m      Time stamp with milliseconds                      no\n%i      Command tag: type of session's current command    yes\n%e      SQLSTATE error code                               no\n%c      Session ID: see below                             no\n%l      Number of the log line for each session\n        or process, starting at 1                         no\n%s      Process start time stamp                          no\n%v      Virtual transaction ID (backendID/localXID)       no\n%x      Transaction ID (0 if none is assigned)            no\n%q      Produces no output, but tells non-session\n        processes to stop at this point in the string;\n        ignored by session processes                      no\n%%      Literal %",
@@ -382,6 +415,7 @@
     {
       "Number": "3.1.27",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_lock_waits' is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_lock_waits setting specifies whether a log message is produced when a session\nwaits longer than deadlock_timeout to acquire a lock. The setting should be enabled (set\nto on) unless otherwise directed by your organization's logging policy.",
@@ -394,6 +428,7 @@
     {
       "Number": "3.1.28",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_statement' is set correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_statement setting specifies the types of SQL statements that are logged. Valid\nvalues are:\n• none (off)\n• ddl\n• mod\n• all (all statements)\nIt is recommended this be set to ddl unless otherwise directed by your organization's\nlogging policy.\nddl logs all data definition statements:\n• CREATE\n• ALTER\n• DROP\nmod logs all ddl statements, plus data-modifying statements:\n• INSERT\n• UPDATE\n• DELETE\n• TRUNCATE\n• COPY FROM\n(PREPARE, EXECUTE, and EXPLAIN ANALYZE statements are also logged if their contained\ncommand is of an appropriate type.)\nFor clients using extended query protocol, logging occurs when an Execute message is\nreceived, and values of the Bind parameters are included (with any embedded single-quote\nmarks doubled).",
@@ -406,6 +441,7 @@
     {
       "Number": "3.1.29",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all temporary files are logged (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Temporary files are created for sorts, hashes, and temporary query results when these\noperations exceed work_mem. A log entry is made for each temporary file when it is deleted.\nSetting log_temp_files to 0 causes all temporary file information to be logged, while\npositive values log only files whose size is greater than or equal to the specified number of\nkilobytes. A value of -1 disables temporary file information logging.\nUnless directed otherwise by your organization's logging policy, you should set this to 0.",
@@ -418,6 +454,7 @@
     {
       "Number": "3.1.30",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_timezone' is set correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The log_timezone setting specifies the time zone to use in timestamps within log messages.\nThis value is cluster-wide, so that all sessions will report timestamps consistently. Unless\ndirected otherwise by your organization's logging policy, set this to either GMT or UTC.",
@@ -430,6 +467,7 @@
     {
       "Number": "3.1.31",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_parser_stats' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Enabling the log_parser_stats setting causes parser performance statistics to be written\nto the server log. This is a crude profiling instrument, similar to the Unix getrusage()\noperating system facility. This module reports per-module statistics. The parser\nperformance statistics logging is disabled (off) by default and should only be enabled if\ndirected to do so by your organization's logging policy.",
@@ -442,6 +480,7 @@
     {
       "Number": "3.1.32",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_planner_stats' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Enabling the log_planner_stats setting causes planner performance statistics to be\nwritten to the server log. This is a crude profiling instrument, similar to the Unix\ngetrusage() operating system facility. This module reports per-module statistics. The\nplanner performance statistics logging is disabled (off) by default and should only be\nenabled if directed to do so by your organization's logging policy.",
@@ -454,6 +493,7 @@
     {
       "Number": "3.1.33",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_executor_stats' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Enabling the log_executor_stats setting causes executor performance statistics to be\nwritten to the server log. This is a crude profiling instrument, similar to the Unix\ngetrusage() operating system facility. This module reports per-module statistics. The\nexecutor performance statistics logging is disabled (off) by default and should only be\nenabled if directed to do so by your organization's logging policy.",
@@ -466,6 +506,7 @@
     {
       "Number": "3.1.34",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'log_statement_stats' is disabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Enabling the log_statement_stats setting causes cumulative performance statistics to be\nwritten to the server log for each query. This is a crude profiling instrument, similar to the\nUnix getrusage() operating system facility. This reports total statement statistics.\nCumulative performance statistics logging is disabled (off) by default and should only be\nenabled if directed to do so by your organization's logging policy.\nNote: log_statement_stats cannot be enabled together with any of the per-module\noptions.",
@@ -478,6 +519,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the PostgreSQL Audit Extension (pgAudit) is enabled (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The PostgreSQL Audit Extension (pgAudit) provides detailed session and/or object audit\nlogging via the standard PostgreSQL logging facility. The goal of pgAudit is to provide\nPostgreSQL users with the capability to produce audit logs often required to comply with\ngovernment, financial, or ISO certifications.",
@@ -490,6 +532,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sudo is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "It is common to have more than one authorized individual administrating the PostgreSQL\nservice at the Operating System level. It is also quite common to permit login privileges to\nindividuals on a PostgreSQL host who otherwise are not authorized to access the server's\ndata cluster and files. Administering the PostgreSQL data cluster, as opposed to its data, is\nto be accomplished via a localhost login of a regular UNIX user account. Access to the\npostgres superuser account is restricted in such a manner as to interdict unauthorized\naccess. sudo satisfies the requirements by escalating ordinary user account privileges as\nthe PostgreSQL RDBMS superuser.",
@@ -501,6 +544,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure valid public keys are installed (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "Valid SSH public/private key pairs should be installed.",
@@ -512,6 +556,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure excessive administrative privileges are revoked (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "With respect to PostgreSQL administrative SQL commands, only superusers should have\nelevated privileges. PostgreSQL regular, or application, users should not possess the ability\nto create roles, create new databases, manage replication, or perform any other action\ndeemed privileged . Typically, regular users should only be granted the minimal set of\nprivileges commensurate with managing the application:\n• DDL (create table, create view, create index, etc.)\n• DML (select, insert, update, delete)\nFurther, it has become best practice to create separate roles for DDL and DML. Given an\napplication called 'payroll', one would create the following users:\n• payroll_owner\n• payroll_user\nAny DDL privileges would be granted to the 'payroll_owner' account only, while DML\nprivileges would be given to the 'payroll_user' account only. This prevents accidental\ncreation/altering/dropping of database objects by application code that run as the\n'payroll_user' account.",
@@ -523,6 +568,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure excessive function privileges are revoked (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "In certain situations, to provide required functionality, PostgreSQL needs to execute\ninternal logic (stored procedures, functions, triggers, etc.) and/or external code modules\nwith elevated privileges. However, if the privileges required for execution are at a higher\nlevel than the privileges assigned to organizational users invoking the functionality\napplications/programs, those users are indirectly provided with greater privileges than\nassigned by their organization. This is known as privilege elevation. Privilege elevation\nmust be utilized only where necessary. Execute privileges for application functions should\nbe restricted to authorized users only.",
@@ -534,6 +580,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure excessive DML privileges are revoked (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "DML (insert, update, delete) operations at the table level should be restricted to only\nauthorized users. PostgreSQL manages table level DML permissions via the GRANT\nstatement.",
@@ -546,6 +593,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Row Level Security (RLS) is configured correctly (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "In addition to the SQL-standard privilege system available through GRANT, tables can have\nrow security policies that restrict, on a per-user basis, which individual rows can be\nreturned by normal queries or inserted, updated, or deleted by data modification\ncommands. This feature is also known as Row Level Security (RLS).\nBy default, tables do not have any policies, so if a user has access privileges to a table\naccording to the SQL privilege system, all rows within it are equally available for querying\nor updating. Row security policies can be specific to commands, to roles, or to both. A\npolicy can be specified to apply to ALL commands, or to any combination of SELECT, INSERT,\nUPDATE, or DELETE. Multiple roles can be assigned to a given policy, and normal role\nmembership and inheritance rules apply.\nIf you use RLS and apply restrictive policies to certain users, it is important that the Bypass\nRLS privilege not be granted to any unauthorized users. This privilege overrides RLS-\nenabled tables and associated policies. Generally, only superusers and elevated users\nshould possess this privilege.",
@@ -557,6 +605,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the set_user extension is installed (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "PostgreSQL access to the superuser database role must be controlled and audited to\nprevent unauthorized access.",
@@ -569,6 +618,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure login via \"local\" UNIX Domain Socket is configured correctly (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "A remote host login, via ssh, is arguably the most secure means of remotely accessing and\nadministering the PostgreSQL server. Connecting with the psql client, via UNIX DOMAIN\nSOCKETS, using the peer authentication method is the most secure mechanism available\nfor local connections. Provided a database user account of the same name of the UNIX\naccount has already been defined in the database, even ordinary user accounts can access\nthe cluster in a similarly highly secure manner.",
@@ -579,6 +629,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure login via \"host\" TCP/IP Socket is configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "A large number of authentication METHODs are available for hosts connecting using\nTCP/IP sockets, including:\n• trust\n• reject\n• md5\n• password\n• gss\n• sspi\n• ident\n• pam\n• ldap\n• radius\n• cert\nMETHODs trust, password, and ident are not to be used for remote logins. METHOD md5 is\nthe most popular and can be used in both encrypted and unencrypted sessions.\nUse of the gss, sspi, pam, ldap, radius, and cert METHODs, while more secure than md5,\nare dependent upon the availability of external authenticating processes/services and thus\nare not covered in this benchmark.",
@@ -590,6 +641,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Attack Vectors' Runtime Parameters are Configured (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Understanding the vulnerability of PostgreSQL runtime parameters by the particular\ndelivery method, or attack vector.",
@@ -602,6 +654,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'backend' runtime parameters are configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "In order to serve multiple clients efficiently, the PostgreSQL server launches a new\n\"backend\" process for each client. The runtime parameters in this benchmark section are\ncontrolled by the backend process. The server's performance, in the form of slow queries\ncausing a denial of service, and the RDBM's auditing abilities for determining root cause\nanalysis can be compromised via these parameters.",
@@ -614,6 +667,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Postmaster' Runtime Parameters are Configured (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "PostgreSQL runtime parameters that are executed by the postmaster process.",
@@ -626,6 +680,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SIGHUP' Runtime Parameters are Configured (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "PostgreSQL runtime parameters that are executed by the SIGHUP signal.",
@@ -638,6 +693,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Superuser' Runtime Parameters are Configured (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "PostgreSQL runtime parameters that can only be executed by the server's superuser, which\nis traditionally postgres.",
@@ -650,6 +706,7 @@
     {
       "Number": "6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'User' Runtime Parameters are Configured (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "These PostgreSQL runtime parameters are managed at the user account (ROLE) level.",
@@ -662,6 +719,7 @@
     {
       "Number": "6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure FIPS 140-2 OpenSSL Cryptography Is Used (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "Install, configure, and use OpenSSL on a platform that has a NIST certified FIPS 140-2\ninstallation of OpenSSL. This provides PostgreSQL instances the ability to generate and\nvalidate cryptographic hashes to protect unclassified information requiring confidentiality\nand cryptographic protection, in accordance with the data owner's requirements.",
@@ -673,6 +731,7 @@
     {
       "Number": "6.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSL is enabled and configured correctly (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "SSL on a PostgreSQL server should be enabled (set to on) and configured to encrypt TCP\ntraffic to and from the server.",
@@ -685,6 +744,7 @@
     {
       "Number": "6.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the pgcrypto extension is installed and configured correctly (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "PostgreSQL must implement cryptographic mechanisms to prevent unauthorized\ndisclosure or modification of organization-defined information at rest (to include, at a\nminimum, PII and classified information) on organization-defined information system\ncomponents.",
@@ -697,6 +757,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSL Certificates are Configured For Replication (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Creating and managing SSL certificates on the PRIMARY and STANDBY host(s).",
@@ -708,6 +769,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a replication-only user is created and used for streaming replication (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Create a new user specifically for use by streaming replication instead of using the\nsuperuser account.",
@@ -719,6 +781,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure base backups are configured and functional (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "A 'base backup' is a copy of the PRIMARY host's data cluster ($PGDATA) and is used to\ncreate STANDBY hosts and for Point In Time Recovery (PITR) mechanisms. Base backups\nshould be copied across networks in a secure manner using an encrypted transport\nmechanism. CLI examples includes scp, sftp and rsync -e ssh. Alternatively, the CLI cp\ncan be used with an SSL-enabled implementation of an NFS mount point, or the PostgreSQL\nCLI pg_basebackup can be used. However, SSL encryption should be enabled on the server.\nBeware it is possible to use this utility without SSL encryption enabled.",
@@ -730,6 +793,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure WAL archiving is configured and functional (Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "Write Ahead Log (WAL) Archiving, or Log Shipping, is the process of sending transaction\nlog files from the PRIMARY host either to one or more STANDBY hosts or to be archived on\na remote storage device for later use, e.g. PITR. There are several utilities that can copy\nWALs including, but not limited to, cp, scp, sftp, and rynsc. Basically, the server follows a\nset of runtime parameters which defines when the WAL should be copied using one of the\naforementioned utilities.",
@@ -741,6 +805,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure streaming replication parameters are configured correctly (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "Streaming replication from a PRIMARY host transmits DDL, DML, passwords, and other\npotentially sensitive activities and data. These connections should be protected with Secure\nSockets Layer (SSL).",
@@ -752,6 +817,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure PostgreSQL configuration files are outside the data cluster (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "PostgreSQL configuration files within the data cluster's directory tree can be changed by\nanyone logging into the data cluster as the superuser, i.e. postgres. As a matter of default\npolicy, configuration files such as postgresql.conf, pg_hba.conf, and pg_ident, are placed\nin the data cluster's directory, $PGDATA. PostgreSQL can be configured to relocate these files\nto locations outside the data cluster which cannot then be accessed by an ordinary\nsuperuser login session.\nConsideration should also be given to \"include directives\"; these are cluster subdirectories\nwhere one can locate files containing additional configuration parameters. Include\ndirectives are meant to add more flexibility for unique installs or large network\nenvironments while maintaining order and consistent architectural design.",
@@ -764,6 +830,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure PostgreSQL subdirectory locations are outside the data cluster (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "The PostgreSQL cluster is organized to carry out specific tasks in subdirectories. For the\npurposes of performance, reliability, and security these subdirectories should be relocated\noutside the data cluster.",
@@ -776,6 +843,7 @@
     {
       "Number": "8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the backup and restore tool, 'pgBackRest', is installed and configured (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL on Linux",
       "Description": "pgBackRest aims to be a simple, reliable backup and restore system that can seamlessly\nscale up to the largest databases and workloads. Instead of relying on traditional backup\ntools like tar and rsync, pgBackRest implements all backup features internally and uses a\ncustom protocol for communicating with remote systems. Removing reliance on tar and\nrsync allows for better solutions to database-specific backup challenges. The custom\nremote protocol allows for more flexibility and limits the types of connections that are\nrequired to perform a backup which increases security.",
@@ -787,6 +855,7 @@
     {
       "Number": "8.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure miscellaneous configuration settings are correct (Not Scored)",
       "Profile Applicability": "•  Level 1 - PostgreSQL",
       "Description": "This recommendation covers non-regular, special files, and dynamic libraries.\nPostgreSQL permits local logins via the UNIX DOMAIN SOCKET and, for the most part,\nanyone with a legitimate Unix login account can make the attempt. Limiting PostgreSQL\nlogin attempts can be made by relocating the UNIX DOMAIN SOCKET to a subdirectory with\nrestricted permissions.\nThe creation and implementation of user-defined dynamic libraries is an extraordinary\npowerful capability. In the hands of an experienced DBA/programmer, it can significantly\nenhance the power and flexibility of the RDBMS. But new and unexpected behavior can also\nbe assigned to the RDBMS, resulting in a very dangerous environment in what should\notherwise be trusted.",

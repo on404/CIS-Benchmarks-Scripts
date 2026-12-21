@@ -6,8 +6,8 @@ Working files for the CIS Apple macOS 15 (Sequoia) STIG Benchmark v1.1.0.
 
 | File | What it is |
 | --- | --- |
-| `CIS_Apple_macOS_15_(Sequoia)_STIG_Benchmark_v1.1.0.xlsx` | All 160 recommendations with their audit and remediation details |
-| `CIS_Apple_macOS_15_(Sequoia)_STIG_Benchmark_v1.1.0.json` | The same recommendations as JSON |
+| `CIS_Apple_macOS_15_Sequoia_STIG_Benchmark_v1.1.0.xlsx` | All 160 recommendations with their audit and remediation details |
+| `CIS_Apple_macOS_15_Sequoia_STIG_Benchmark_v1.1.0.json` | The same recommendations as JSON |
 | `cat1_apple_macos_15_sequoia_stig_v1.sh` | Shell script: 1 ready to run, 3 to review first |
 | `cat2_apple_macos_15_sequoia_stig_v1.sh` | Shell script: 16 ready to run, 22 to review first |
 | `cat3_apple_macos_15_sequoia_stig_v1.sh` | Shell script: 0 ready to run, 2 to review first |
@@ -34,12 +34,14 @@ Test on a virtual machine or take a backup first. Without `--apply` nothing is c
 ./cat1_apple_macos_15_sequoia_stig_v1.sh --show                 # list the settings and their commands
 sudo ./cat1_apple_macos_15_sequoia_stig_v1.sh --apply           # run the ready settings
 sudo ./cat1_apple_macos_15_sequoia_stig_v1.sh --apply --only ID # run one setting, also a review one
+./cat1_apple_macos_15_sequoia_stig_v1.sh --check                 # audit: what passes and fails, nothing changed
+sudo ./cat1_apple_macos_15_sequoia_stig_v1.sh --undo BACKUP --apply # undo a run from its backup folder
 ```
 
 Each script holds only its own level.
 `remediation.md` has the full steps, including those done in a console or a settings file.
 
-**Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
+`--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
 ## Review first (27)
 

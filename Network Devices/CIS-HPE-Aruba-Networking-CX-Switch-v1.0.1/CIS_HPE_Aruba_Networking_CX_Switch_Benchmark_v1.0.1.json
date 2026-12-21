@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS HPE Aruba Networking CX Switch Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create security user group (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sequence creates a new local user group which can be used for security\nadministrators.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Securing Password Entry (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This section describes a method of obfuscating or masking password or shared secret\nentry.",
@@ -30,6 +33,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Hardening Password Rules (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is critical that customers set good, strong passwords for their local user accounts. The\npassword complexity feature can aid customers in ensuring that users are following\ncompany password policies.",
@@ -42,6 +46,7 @@
     {
       "Number": "1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set an Export Password (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "All AOS-CX switches ship with a default password that's used to export any customer\nsecrets contained with the switch configuration. Display of secrets through 'show'\ncommands or exporting the entire switch configuration will have its secrets encrypted\nwith this password prior to being displayed. AOS-CX allows customers to set their own\npassword to ensure that their switch secrets cannot be loaded onto another AOS-CX\nswitch.",
@@ -54,6 +59,7 @@
     {
       "Number": "1.1.5",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Enable Enhanced Secure Mode (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "This sequence describes enabling enhanced secure mode",
@@ -67,6 +73,7 @@
     {
       "Number": "1.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Default admin account password (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The AOS-CX switches ship with a built-in, default user account named 'admin'. In\naccordance with the 2020 California password law, AOS-CX switches require that\ncustomers set the password for this built-in user account at first login.",
@@ -79,6 +86,7 @@
     {
       "Number": "1.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "RBAC - Customer defined local user groups (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "AOS-CX switches include three different built-in local user groups: administrators,\noperators, auditors. Administrators have full read-write access, operators have read-\nonly access, and auditors can read the logs. There may be scenarios where customers\nneed a a local user group with a different set of permissions. User-defined local user\ngroups allow customers to create their own user group with specific CLI commands\nallowed for members of that group.",
@@ -91,6 +99,7 @@
     {
       "Number": "1.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Session Management (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sequence describes enabling CLI session limits",
@@ -104,6 +113,7 @@
     {
       "Number": "1.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verifying Telnet Server is Disabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "AOS-CX system includes a telnet server. Telnet is considered insecure primarily\nbecause it transmits all data, including usernames and passwords, in plaintext, meaning\nit's not encrypted. This leaves it vulnerable to several security risks:\nEavesdropping: Anyone with access to the network traffic can intercept and read the\ndata transmitted during a Telnet session, including sensitive information like login\ncredentials.\nCredential Sniffing: Attackers can easily capture plaintext usernames and passwords by\nobserving Telnet traffic.\nMan-in-the-Middle (MitM) Attacks: Attackers can position themselves between the client\nand server, intercepting, reading, and potentially modifying the data being transmitted,\naccording to Kelvin Zero.\nSession Hijacking: With intercepted credentials, attackers can hijack ongoing Telnet\nsessions, gaining unauthorized access to systems and data.\nLack of Authentication: Many Telnet implementations lack proper authentication\nmechanisms, making them vulnerable to attacks like brute-force attacks.\nIn summary, Telnet's fundamental design, which involves unencrypted data\ntransmission, makes it highly insecure and unsuitable for modern remote access,\nespecially over public networks like the internet. Instead of Telnet, it is recommended to\nuse Secure Shell (SSH), which provides encryption for data transmission and strong\nauthentication mechanisms, ensuring a much higher level of security for remote access.",
@@ -117,6 +127,7 @@
     {
       "Number": "1.1.10",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Using Local RBAC to Limit User Access to Shell (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "AOS-CX switches include three different built-in local user groups: administrators,\noperators, auditors. Administrators have full read-write access, operators have read-\nonly access, and auditors can read the logs. There may be scenarios where customers\nneed a local administrator user with a different set of permissions. User-defined local\nuser groups allow customers to create their own user group with specific CLI commands\nallowed for members of that group, including access to the underlying OS shell.",
@@ -130,6 +141,7 @@
     {
       "Number": "1.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "SSH Public Key Authentication (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "This sequence describes configuring public-key authentication",
@@ -143,6 +155,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "SSH Allow List (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sequence describes configuring SSH access control list",
@@ -156,6 +169,7 @@
     {
       "Number": "1.2.3",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "SSH Server Port Customization (Automated)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "This sequence describes configuring which IP port SSH server listens on",
@@ -169,6 +183,7 @@
     {
       "Number": "1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Recommended Ciphers, MACs, and Algorithms (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sequence describes configuring SSH server ciphers, MACs, and algorithms",
@@ -182,6 +197,7 @@
     {
       "Number": "1.2.5",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Two-factor authentication with the SSH server (Automated)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Two-factor authentication provides an additional level of security by requiring\nadministrators to perform X.509 certificate-based authentication with the AOS-CX SSH\nserver. The two factors are possession of the certificate private key and knowledge of\nthe password associated with the certificate private key.\nThe switch must be configured with the corresponding CA certificate which issued the\nadministrator's certificate.",
@@ -194,6 +210,7 @@
     {
       "Number": "1.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "SSH Server Key (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sequence describes configuring the SSH server keys.",
@@ -207,6 +224,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "NTP Authentication (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sequence describes configuring NTP authentication.",
@@ -220,6 +238,7 @@
     {
       "Number": "1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configuring Time Services (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sequence describes configuring time services. AOS-CX supports both NTP client\nand NTP server functionality NTP client can be configured manually or via DHCP option\n42.",
@@ -233,6 +252,7 @@
     {
       "Number": "1.4.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Non Default Community Names, Access Rights & ACL (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The default SNMP community name is public, a common setting for SNMP-capable\ndevices.",
@@ -244,6 +264,7 @@
     {
       "Number": "1.4.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "SNMP V3 (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "SNMPv3, offers support for different users, authentication, and strong encryption. AOS-\nCX supports stronger authentication protocols (SHA224, SHA256, SHA384, and SHA\n512) and privacy protocols (AES192 and AES256).",
@@ -255,6 +276,7 @@
     {
       "Number": "1.4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "SNMP Traps (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configuring SNMP (Simple Network Management Protocol) traps in AOS-CX switches\nenables proactive monitoring and management capabilities within the network\ninfrastructure. SNMP traps act as automated notifications that are sent from the\nswitches to a designated management system whenever specific events or thresholds\noccur, such as high cpu utilization, port status changes, or aaa server unreachability.\nThis ensures real-time visibility into the health and performance of the switches. AOS-\nCX switches support multiple SNMP traps, which are either enabled by default or\nthrough configuration.",
@@ -268,6 +290,7 @@
     {
       "Number": "1.5.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Radius Server Configuration (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Remote AAA with RADIUS provides the following for your Aruba CX switch:\n• Authentication using remote RADIUS AAA servers.\n• Command authorization is not supported by RADIUS servers, however, user-\ndefined local user\ngroups can be configured with command-authorization rules, providing locally\nconfigured per command authorization for members of such groups. See User-\ndefined user groups . In the switch default state (without user-defined local\ngroups), basic role-based authorization is available with the three built-in roles\n(administrators, operators, auditors).\n• Transmission of locally collected accounting information to remote RADIUS\nservers.",
@@ -280,6 +303,7 @@
     {
       "Number": "1.5.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "TACACS Server Configuration (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "TACACS+ is a centralized authentication, authorization, and accounting protocol that\nprovides granular control over user access and command-level authorization for AOS-\nCX switches. It separates authentication, authorization, and accounting processes for\nenhanced flexibility.",
@@ -292,6 +316,7 @@
     {
       "Number": "1.5.1.3",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "RadSec Server Configuration (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "RadSec Server: RadSec (RADIUS over TLS) is a secure extension of RADIUS that\nencrypts RADIUS communication using TLS. It provides secure authentication,\nauthorization (through RBAC) and accounting for AOS-CX switches over untrusted\nnetworks like the WANs.",
@@ -304,6 +329,7 @@
     {
       "Number": "1.5.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Default & Fallback Local Authentication (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Local user names and passwords are configured on a per-switch basis and provide the\nmost basic form of authentication. Enabled by default for all management access\nconnection types - console, SSH, and https-server (REST).Local authentication is also\noften used as the fallback login method. Local authentication can provide a minimum-\nsecurity level should the primary method fail, but does not completely disable\nmanagement access to the switch",
@@ -316,6 +342,7 @@
     {
       "Number": "1.5.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Limit Login Attempts (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The \"Limiting Login Attempts\" feature on Aruba AOS-CX switches is designed to\nenhance the security of the system by restricting the number of consecutive failed login\nattempts allowed for user accounts. Once the maximum number of failed attempts is\nreached, the account is blocked for a predetermined period - lockout-time. This local\nlogin attempt limiting feature is only available when not using remote authentication\nthrough AAA servers (TACACS+ or RADIUS) on any interface. Remote authentication\nthrough AAA servers (TACACS+ or RADIUS) is not possible when limit login attempts is\nconfigured on any interface.",
@@ -328,6 +355,7 @@
     {
       "Number": "1.5.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Remote Authentication - RADIUS/RadSec/TACACS+ (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Remote Authentication involves the use of remote RADIUS , RadSec and TACACS+\nservers for authenticating the management users. Remote AAA servers are used as\nsingle point of management to configure and store user accounts. They are often\ncoupled with directories and management repositories, simplifying the setup and\nmaintenance of the end-user accounts.",
@@ -340,6 +368,7 @@
     {
       "Number": "1.5.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Local Authorization (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Authorization controls authenticated users command execution and switch interaction\nprivileges. Local authorization uses role-based access control (RBAC) to provide role-\nbased privilege levels plus optional user-defined local user groups with command\nexecution rules. Authorization occurs only after successful authentication.\n• Administrators have full command execution and switch interaction privilege.\n• Operators are limited to the use of several nonsensitive show commands.\n• Auditors are limited to a few auditing-related commands.\nOptional per-command authorization is available through configuration of user-defined\nlocal user groups with command authorization rules applied to respective group\nmembers.",
@@ -351,6 +380,7 @@
     {
       "Number": "1.5.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Remote Authorization (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Remote authorization on CX switches leverages centralized servers like TACACS+ to\nmanage and authorize user access, ensuring consistent enforcement of policies across\nthe network.",
@@ -363,6 +393,7 @@
     {
       "Number": "1.5.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Local Accounting (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Local Accounting records all the CLI and REST access activities by users from all\nchannels. It logs and helps to track all the configuration changes and show command\nexecutions happened at the switch for auditing or accounting purposes. This accounting\ninformation is captured and made available locally (Enabled by default and always\nactive) and, if desired, for sending to remote AAA servers:\n• Exec Accounting: user login/logout events.\n• Command accounting: commands executed by users.\n• System accounting: remote accounting On/Off events.\n• Interactions on the non-CLI interfaces: REST and WebUI.\nThe following is not captured or made available as accounting information:\n• CLI commands that reboot the switch.\n• Interactions in the bash shell. ( On the other hand, logging of “start-shell” CLI is\nsupported . It helps in auditing)",
@@ -375,6 +406,7 @@
     {
       "Number": "1.5.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Remote Accounting (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "For remote accounting, the information is sent to the first reachable remote server that\nwas configured with this command for remote accounting. If no remote server is\nreachable, local accounting remains available by default",
@@ -387,6 +419,7 @@
     {
       "Number": "1.5.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Per User Management Interface Enablement (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, authenticated users are enabled for accessing the switch through all these\navailable management interfaces: ssh, telnet, https-server, console. Additionally fine-\ngrained command authorization can be performed using RBAC , but it is applicable only\nfor the CLIs not for Web-UI/REST API requests . Hence it is recommended to enable\nthe specific management interfaces for the users based on the user type using below\nways -\n1. Local Per-User Management interface Enablement using CLI\n2. Remote AAA Servers (Radius/ RadSec/ TACACS+) using VSA",
@@ -399,6 +432,7 @@
     {
       "Number": "1.5.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Login Privilege Elevation for Administrators (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, the AOS-CX switches only allow the administrator user to perform the\n\"enable\" command and when executed, the user is elevated in privilege without\nprompting for a password. To increase the security, login privilege elevation feature can\nbe enabled. Configuration provided to enable/disable the privilege-elevation feature &\nwill be disabled by default. The customer will have to enable this feature & then re-login\nfor the privilege-elevation feature to take effect.. Upon successful login into the switch,\nthe administrator user will be first provided with lower privilege access (the operator\nlevel access ‘>’ prompt) and upon executing the ‘enable’ command, will be prompted to\nenter a password. The user will have to enter the same password and will be re-\nauthenticated to elevate the privilege to administrator (the administrator level access\nwith ‘#’ prompt). Executing a disable will bring back the access to the ‘>’ prompt\n• Supported for Local/Radius/TACACS+ login authentications .\n• Applicable to only users in administrator group and same password for both\nlevels.",
@@ -411,6 +445,7 @@
     {
       "Number": "1.6.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "TLS Check Key Usage (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "This sequence describes configuring TLS to enforce key usage checking",
@@ -422,6 +457,7 @@
     {
       "Number": "1.6.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "TLS Minimum Version (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "The switch supports TLS version 1.2 and 1.3 and secure cipher suites for each TLS\nversion supported.",
@@ -433,6 +469,7 @@
     {
       "Number": "1.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Firmware Validation (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "All AOS-CX switch firmware is signed by HPE at the time the firmware is created. The\nfirmware signature is verified at the time of download and verified at every boot. The\npublic keys used to verify the firmware is stored within the bootloader and firmware. The\nfirmware is digitally signed with RSA-3072 and SHA-256. If the switch firmware\nvalidation fails at boot, the switch will fail to boot with one of the following error\nmessages and drop the user into the ServiceOS login screen:\nError: Signature verification failed\nError: Signature not found\nError: Invalid signature",
@@ -444,6 +481,7 @@
     {
       "Number": "1.8.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "SFTP and SCP (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The copy command is widely used in AOS-CX switches to transfer files, configurations\nand log messages. The commonly used file transfer protocol TFTP transfers files in\nplaintext, so attackers can easily capture and view the contents of transferred packets.\nSecure copy protocols encrypt the copy payload to prevent unwanted access to the\ntransferred data",
@@ -457,6 +495,7 @@
     {
       "Number": "1.9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "https-server default enablement (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "On AOS-CX, the https-server is enabled by default allowing customers to access the\ndevice via its REST API or Web interface (WebUI). On campus products, the https-\nserver is enabled on the default VRF. Products with an OOBM interface also have the\nhttps-server enabled on the mgmt VRF.",
@@ -470,6 +509,7 @@
     {
       "Number": "1.9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "https-server idle session management (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "https-server sessions are used by both the REST API and Web management interface\n(WebUI). By default, an https-server session will remain open for 20 minutes while idle.\nCustomers should be setting the idle session timeout to the lowest value that can be\ntolerated.",
@@ -483,6 +523,7 @@
     {
       "Number": "1.9.3",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Two-factor authentication with the https-server server (Automated)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Two-factor authentication provides an additional level of security by requiring\nadministrators to perform X.509 certificate-based authentication with the AOS-CX https-\nserver. The two factors are possession of the certificate private key and knowledge of\nthe password associated with the certificate private key.\nThe switch must be configured with the corresponding CA certificate which issued the\nadministrator's certificate.",
@@ -496,6 +537,7 @@
     {
       "Number": "1.9.4",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Assign a custom certificate to the https-server (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "The https-server is enabled by default and is assigned the \"local-cert\" as its server\ncertificate. The \"local-cert\" is a self-signed certificate generated internally by the switch\nat first boot. Self-signed certificates generally aren't trusted by browsers and shouldn't\nbe used in normal operation. It is recommended that customers add their own server\ncertificate to the switch and assign it to the https-server.",
@@ -509,6 +551,7 @@
     {
       "Number": "1.10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "ServiceOS Password (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sequence descries enabling password authentication for ServiceOS login.",
@@ -522,6 +565,7 @@
     {
       "Number": "1.11.1",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Assign a custom certificate to syslog-client (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Syslog-client will default to using the \"local-cert\". The \"local-cert\" is a self-signed\ncertificate generated internally by the switch at first boot.",
@@ -534,6 +578,7 @@
     {
       "Number": "1.11.2",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Configure syslog-client to log using TLS (Automated)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Logging to a remote syslog server should be configured to use TLS and include\nauditable events.",
@@ -546,6 +591,7 @@
     {
       "Number": "1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Login Banner (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Setting a banner to be displayed during the login process notifies users that\nunauthorized use is prohibited, and that access to and use of the system may be\nmonitored and logged.",
@@ -558,6 +604,7 @@
     {
       "Number": "1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Schedule Configuration Backup Job (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Create a job to periodically backup the configuration to a remote server.\nStatus                 : waiting\nNumber of commands     : 1\nTotal execution count  : 0\nFailed execution count : 0\nJob CLI commands\n----------------\n1 cli copy running-config tftp://192.168.0.100/switch.cfg cli vrf mgmt\nCheck schedule of jobs:\nswitch# show schedule\nSchedule Name: backup_config\n    Schedule config\n    ---------------\n    Enabled             : Yes\n    Trigger type        : periodic\n    Transient           : No\n    Max trigger count   : indefinite\n    Trigger start date  : 2025-12-01 10:00\n    Schedule Status\n    ---------------\n    Trigger status      : active\n    Next trigger time   : Mon Dec  1 10:00:00 2025\n    Scheduled Jobs\n    --------------\n    1  : backup_config",
@@ -570,6 +617,7 @@
     {
       "Number": "1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create Hostname (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The host-name property should be set up to be unique name on the management\nnetwork. This enables the switch to be resolved with a unique FQDN.",
@@ -580,6 +628,7 @@
     {
       "Number": "2.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable USB and Bluetooth on Device (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Disable USB Auxiliary port",
@@ -593,6 +642,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Front Panel Security (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sequence describes auditing the front panel reset button status",
@@ -606,6 +656,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Unused Physical Interfaces (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Disable unused physical interfaces.",
@@ -618,6 +669,7 @@
     {
       "Number": "2.2",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Traffic Control - Rate limiting (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Configuring rate-limiting on Aruba CX switches allows administrators to control the\nmaximum amount of traffic (bandwidth) that can pass through specific interfaces or for\nspecific traffic types. This ensures that no single device or application can consume\nexcessive network resources. Specifies the type of ingress traffic to which the rate limit\napplies: broadcast, multicast, unknown-unicast, or ICMP. The multicast rate limit affects\nmulticast and broadcast traffic. The broadcast rate limit only affects broadcast traffic.\nWhen both types are applied to the same interface, broadcast packets are limited to the\nlower of the two rate values. Layer 2 BPDU packets, like spanning tree, are also\nincluded in the multicast rate limit. The ICMP rate limit can be configured to apply to\nIPv4, IPv6, or all IP traffic. Only one ICMP rate-limit can be configured at a time.\nApplying a new ICMP rate-limit replaces any previous ICMP rate-limit.\nSpecifies the rate limit in kilobits per second, packets per second, or as a percentage of\nlink bandwidth. Range: 64 to 100000000 kbps (in steps of 64 kbps), 64 to 209090910\npps (in steps of 64 pps), or 1-100 percent. The actual rate limit will be approximately\nequivalent to the minimum of the two step values that are closest to the configured rate\n(or for percent mode, the kbps-converted rate).\nHardware: Ethernet, MAC Address: 08:97:34:b1:20:00\nMTU 1500\nType 1000BT\nqos trust none\nrate-limit broadcast 2000 pps (2000 actual)\nrate-limit icmp ip-all 10000 kbps (10000 actual)\nSpeed 1000 Mb/s\nL3 Counters: Rx Disabled, Tx Disabled\nAuto-Negotiation is on\nFlow-control: off\nRx\n           0 input packets              0 bytes\n           0 input error                0 dropped\n           0 CRC/FCS\n      L3:\n           0 packets, 0 bytes\nTx\n         127 output packets         16510 bytes\n           0 input error                0 dropped\n           0 collision\n      L3:\n           0 packets, 0 bytes",
@@ -630,6 +682,7 @@
     {
       "Number": "2.3",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Proxy ARP (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Proxy ARP is a technique by which a device on a given network answers the ARP\nqueries for a network address that is not on that network. The ARP proxy is aware of\nthe location of the traffic's destination, and offers its own MAC address as the final\ndestination. Proxy ARP is supported on L3 physical and VLAN interfaces. It is disabled\nby default. Disabling Proxy ARP on unused interfaces in AOS-CX switches prevents the\nswitch from responding to ARP requests on behalf of other devices, ensuring that it\ndoes not act as a proxy for IP address resolution on inactive ports.",
@@ -643,6 +696,7 @@
     {
       "Number": "2.4",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "IP Directed Broadcast (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "IP Directed Broadcast is a feature by which remote administration tasks such as\nbackups and wake-on-LAN (WOL) application can be achieved by sending directed\nbroadcast packets for hosts and servers residing on a different subnets. IP Directed\nBroadcast is supported on ROP, SVI and L3LAG interfaces. It is disabled by default.\nDisabling IP directed broadcast on unused interfaces in AOS-CX switches prevents the\nswitch from converting directed broadcast packets into Layer 2 broadcasts on a\ndestination subnet. This configuration ensures that such traffic is dropped rather than\npropagated further into the network.",
@@ -655,6 +709,7 @@
     {
       "Number": "3.1.1.1",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "OSPF Passive Interfaces (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Enable OSPF Passive Interfaces",
@@ -668,6 +723,7 @@
     {
       "Number": "3.1.1.2",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "OSPF Neighbor Authentication (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Enable OSPF Neighbor Authentication",
@@ -681,6 +737,7 @@
     {
       "Number": "3.1.1.3",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "OSPFv3 Area Authentication and Encryption with IPsec (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "OSPFv3 neighbors may use interface-level authentication. An alternative method might\nbe used to provide encryption, or authentication, or both for an entire OSPFv3 area\nusing the IPsec protocol, which automatically applies the configured methods to all\nmember interfaces. There are two IPsec encapsulation types supported on AOS-CX to\nsecure OSPFv3 areas:\n• IPv6 authentication header (AH), which adds an IPv6 authentication header to\nOSPFv3 packets.\n• Encrypted Security Payload (ESP), which provides both authentication and\nencryption for OSPFv3 packets.",
@@ -694,6 +751,7 @@
     {
       "Number": "3.1.2.1",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Control Plane ACL for BGP Peering Sessions (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Utilizing the control-place ACL functionality to limit BGP communication to configured\nBGP peers",
@@ -707,6 +765,7 @@
     {
       "Number": "3.1.2.2",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Authenticate BGP Peers Using MD5 (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "The TCP sessions between the two peers can be secured by adding MD5 protection to\nthe TCP session header",
@@ -720,6 +779,7 @@
     {
       "Number": "3.1.2.3",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "BGP TTL Security (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Enables BGP to establish connection with external peers residing on networks that are\nnot directly connected",
@@ -733,6 +793,7 @@
     {
       "Number": "3.2.1.1",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "DHCPv4 & DHCPv6 Snooping Enablement (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "DHCP snooping protects the network from common DHCP attacks, including address\nspoofing resulting from a rogue DHCP server operating on the network or exhaustion of\naddresses on a DHCP server caused by mass address requests by an attacker on the\nnetwork. DHCP snooping designates trusted DHCP servers and ports on which DHCP\nrequests and responses are accepted.",
@@ -745,6 +806,7 @@
     {
       "Number": "3.2.1.2",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "DHCPv6 Guard (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "DHCPv6 guard is an extension of DHCPv6 snooping. When the DHCPv6 snooping\nfeature is configured globally and on the VLAN, the ports are configured as trusted and\nuntrusted ports. DHCPv6 guard enhances this by creating a policy and applying it on a\nport and on the VLAN. This policy contains multiple attributes which are compared\nagainst the packet that is received on trusted ports. If the packet complies with the\nattributes of the policy, it is forwarded to the destination port; otherwise the packet is\ndropped.",
@@ -757,6 +819,7 @@
     {
       "Number": "3.3.1.1",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "PIM Accept-Register (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "PIM Accept-register is a security feature designed to control which sources and groups\nare allowed to register with the Rendezvous Point (RP). This feature works alongside\nthe RP configuration and includes an access list (ACL) option to filter sources and\ngroups. The ACL specifies rules for permitting or denying traffic based on source and\ngroup addresses. When configured, this functionality ensures that only authorized\nmulticast sources and groups are registered with the RP, enhancing security and\npreventing unauthorized multicast traffic.",
@@ -769,6 +832,7 @@
     {
       "Number": "3.3.1.2",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "PIM Accept-RP (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "PIM Accept-RP allows administrators to restrict which multicast groups a rendezvous\npoint (RP) serves in a PIM sparse mode domain. By default, an RP accepts all multicast\ngroups in the 224.0.0.0/4 range. Using an access list (ACL), this feature limits join/prune\nmessage processing to specific multicast groups, enhancing control and reducing\nunnecessary traffic.",
@@ -781,6 +845,7 @@
     {
       "Number": "3.3.1.3",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "PIM SSM (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Protocol Independent Multicast - Source-Specific Multicast (PIM-SSM) is a specialized\nsubset of PIM sparse mode that enables efficient delivery of multicast traffic from\nspecific sources to receivers. It relies on IGMP version 3 (IGMPv3) for IPv4 and MLD\nversion 2 (MLDv2) for IPv6 to allow receivers to explicitly specify the source from which\nthey wish to receive multicast traffic. By default, PIM-SSM operates within the group\nrange 232.0.0.0/8 for IPv4 and FF3x::/32 for IPv6. The feature also allows\nadministrators to customize this range using an access list (ACL) to define valid\nmulticast group addresses.",
@@ -793,6 +858,7 @@
     {
       "Number": "3.3.2",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "SSDP (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "The Simple Service Discovery Protocol (SSDP) is an application layer protocol and one\nof the key protocols that implement Universal Plug and Play (UPnP). SSDP enables\nnetwork devices to discover and advertise network services by sending multicast\ndiscovery and advertisement messages to multicast IPv4 group address\n239.255.255.250:1900 or multicast IPv6 group address FF0x::C.",
@@ -805,6 +871,7 @@
     {
       "Number": "3.3.3",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "IGMP Snooping ACL (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "IGMP snooping operates on a Layer 2 device as a multicast constraining mechanism\ndesigned to enhance multicast forwarding efficiency. It creates Layer 2 multicast\nforwarding entries by processing IGMP packets exchanged between hosts and routers.\nWithout IGMP snooping, the switch would flood multicast packets to all hosts within a\nVLAN. By enabling IGMP snooping, the Layer 2 device forwards multicast packets\nassociated with known multicast groups only to the receivers that have expressed\ninterest, thereby conserving bandwidth on segments of the network where no hosts\nhave requested the multicast traffic.",
@@ -817,6 +884,7 @@
     {
       "Number": "3.3.4",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "MLD Snooping ACL (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Multicast Listener Discovery (MLD) snooping is a feature designed to optimize multicast\ntraffic across the network by preventing multicast flooding within a VLAN. MLD snooping\nforwards multicast traffic only to ports that have initiated an MLD request for the\nmulticast group. Additionally, MLD snooping supports configuration to drop packets that\ndo not match the configured version and allows blocking multicast traffic on specific\nports. This mechanism reduces unnecessary multicast traffic and improves network\nefficiency.",
@@ -829,6 +897,7 @@
     {
       "Number": "3.3.5",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "MSDP Authentication & SA Filtering (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "The Multicast Source Discovery Protocol (MSDP) connects multiple PIM-SM domains,\nenabling RPs to share multicast source information using SA messages over TCP. It\nsimplifies interdomain multicast routing by supporting an interdomain source tree\ninstead of a shared tree.",
@@ -841,6 +910,7 @@
     {
       "Number": "3.3.6",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "MSDP SA Cache limit (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "By default, the MSDP SA has no limit configured per peer. All (S, G) entries within the\nsystem capacities are allowed. If there is a reboot or HA switchover, the (S, G) cache\nallocation occurs based on first come first served basis. The (S, G) entries are allocated\nuntil they reach the system capacity or peer limit based on whichever is reached first\nand new sets of (S, G) requests are discarded.",
@@ -853,6 +923,7 @@
     {
       "Number": "3.3.7",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Multicast Boundary ACL (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "A multicast boundary ACL (Access Control List) is a configuration mechanism that filters\nmulticast traffic at specified interfaces to control the routing of multicast packets. This\nfeature works on Point-to-Point links, including ROP/L3 LAG or Point-to-Point SVI, and\ncan manage both multicast data and control packets, such as IGMP joins and PIM\njoin/prune messages. The ACL rules can match multicast group entries (*,G) and use\nsubnet masks to define address ranges, supporting IP, IGMP, and PIM protocols. While\nMSDP (Multicast Source Discovery Protocol) continues to forward source\nannouncements (SA messages) across boundaries regardless of ACL configurations,\nmulticast boundary ACLs play a crucial role in defining which multicast traffic is\npermitted or denied between different domains. The feature is IPv4-specific and does\nnot support Anycast RP with MSDP mesh groups across boundaries. For filtering PIM\nbootstrap messages, a separate pim bsr-boundary configuration is required",
@@ -865,6 +936,7 @@
     {
       "Number": "3.3.8",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Multicast BSR Boundary (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "PIM Bootstrap messages (BSMs) play a crucial role in electing a Rendezvous Point\n(RP) for multicast routing within a domain. However, exchanging these messages\nacross different multicast domains is undesirable, as it can result in the unintended\nelection of an RP in a domain where it does not belong, disrupting multicast operations.\nTo address this, the bsr-boundary configuration can be applied to boundary interfaces,\nensuring that PIM BSMs originating from external domains are dropped and that\ninternally generated BSMs are confined to their domain.",
@@ -877,6 +949,7 @@
     {
       "Number": "3.4",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "IP Source Lockdown (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "IP source lockdown provides added security by preventing IP source address spoofing\non a per-port basis. Every packet is inspected for this purpose in hardware. When IP\nsource lockdown is enabled, IP traffic received on an interface (port) is forwarded only if\nthe VLAN, IP address, MAC address, and interface (port) match the IP binding\ndatabase entry. To use IP source lockdown, the IP binding database must be\npopulated. The binding database is dynamically populated by DHCP snooping that\nlearns and saves the binding information. Alternatively, the IP binding database can be\nstatically populated with the iP source-binding command.",
@@ -889,6 +962,7 @@
     {
       "Number": "3.5",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "Dynamic ARP Inspection (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "Dynamic ARP Inspection (DAI) is a security feature available in AOS-CX switches that\nvalidates ARP packets on the network to prevent ARP spoofing and ARP-based man-in-\nthe-middle attacks. It verifies ARP requests and responses against trusted sources,\nsuch as DHCP snooping and static ARP entries.",
@@ -901,6 +975,7 @@
     {
       "Number": "3.6",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "ND Snooping (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "ND (Neighbor Discovery) Snooping is a security feature that enhances IPv6 network\nintegrity by monitoring and validating IPv6 neighbor discovery messages. It prevents\nmalicious activities such as ND spoofing and rogue advertisements. ND snooping drops\ninvalid ND packets, and combined with IPv6 Source Lockdown, blocks data traffic from\ninvalid hosts. ND snooping learns the source MAC addresses, source IPv6 addresses,\ninput interfaces and VLANs of incoming ND messages and data packets to build IP\nbinding entries. ND snooping drops ND packets for the following reasons:\n• If the Ethernet source MAC address does not match the address in the ICMPv6\nTarget link layer address field of the ND packet.\n• If the global IPv6 address in the source address field does not match the ND\nsnooping prefix filter table.\n• If the global IPv6 address or the link-local IPv6 address in the source IP address\nfield does not match\nthe ND snooping binding table.",
@@ -913,6 +988,7 @@
     {
       "Number": "3.7",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "RA Guard (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "RA (Router Advertisement) Guard is a security feature in AOS-CX switches that\nmonitors and filters IPv6 Router Advertisement messages, allowing only authorized RAs\nto propagate. It helps prevent rogue or malicious routers from disrupting network\noperations. When RA guard policy is enabled (with ipv6 nd-snooping ra-guard policy),\nRA packets received on trusted ports are validated against a set of parameters\nconfigured on the policy and assigned to a port or VLAN. RA Guard policy options\ninclude:\n• Hop Limit\n• Managed Config Flag\n• Other Config Flag\n• Router Preference\n• ACL\n• Advertised Prefix Lists",
@@ -925,6 +1001,7 @@
     {
       "Number": "3.8",
       "Level": "Optional Security Recommendations",
+      "Levels": ["Optional Security Recommendations"],
       "Title": "IPv6 Destination Guard (Manual)",
       "Profile Applicability": "•  Optional Security Recommendations",
       "Description": "The IPv6 Destination Guard feature in AOS-CX switches provides security by validating\nIPv6 traffic against a known database of allowed destinations. It ensures only\nauthorized destination IP addresses are reachable, mitigating risks of unauthorized\naccess or malicious activity within the network.This feature requires the binding table to\nbe populated with the help of DHCPv6 snooping, ND snooping, or static-ip-bindings.\nDestination guard enables the destination address based filtering of IPv6 traffic and\nblocks the Neighbor Discovery (ND) protocol resolution for destination addresses that\nare not found in the binding table.",
@@ -937,6 +1014,7 @@
     {
       "Number": "4.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Control Plane Policing (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "This sequence describes configuring Control plane policing (COPP)",
@@ -950,6 +1028,7 @@
     {
       "Number": "4.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Spaning Tree BPDU Protect (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sequence describes configuring Spanning Tree's BPDU Protect feature",
@@ -963,6 +1042,7 @@
     {
       "Number": "4.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Spanning Tree Root Protect (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This sequence describes configuring Spanning Tree's Root Protect feature",
@@ -976,6 +1056,7 @@
     {
       "Number": "4.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Control Plane ACL Management (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Restrict Management Access to trusted management devices",

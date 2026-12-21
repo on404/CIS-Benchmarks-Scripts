@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Azure Database Services Benchmark v2.0.1",
   "document_version": "2.0.1",
   "recommendations": [
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Microsoft Entra Authentication' is 'Enabled' (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensuring that Microsoft Entra Authentication is ‘Enabled’ provides a natively integrated\nuse of identities already defined with Microsoft Entra ID.",
@@ -18,6 +20,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Allow access only via SSL' is set to 'Yes' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Setting ‘Allow access only via SSL’ to ‘Yes’ ensures that data in transit to and from\nAzure Cache for Redis is encrypted using TLS.",
@@ -31,6 +34,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Minimum TLS version' is set to TLS v1.2 (or higher) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Setting the 'Minimum TLS version' helps reduce (but not eliminate) TLS protocol\nvulnerabilities by preventing the use of significantly outdated versions of TLS.",
@@ -43,6 +47,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Access Policies' are Implemented and Reviewed Periodically (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Access Policies provide an Access Control List (ACL) functionality allowing\nadministrators to define which identities or identity groups have access to what data and\ncommands. This is an implementation of the Role Based Access Control (RBAC)\nconcept and will require careful consideration to deploy and maintain.",
@@ -56,6 +61,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'System Assigned Managed Identity' is set to 'On' (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "System Assigned Managed Identities provide the Azure Cache for Redis instance with a\nunique account like a service principle but automatically assigned and managed by\nAzure. These identities are unique to the resource instance they are created for, and\nremoved when the resource is deleted.",
@@ -68,6 +74,7 @@
     {
       "Number": "2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Public Network Access' is 'Disabled' (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Disabling public network access restricts the service from accessing public networks.",
@@ -82,6 +89,7 @@
     {
       "Number": "2.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure Cache for Redis is Using a Private Link (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Private links make resources available via a private endpoint to a network you select.\nTunneling between subscriptions, resource groups, without the need for traditional\nnetwork routing.",
@@ -95,6 +103,7 @@
     {
       "Number": "2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Azure Cache for Redis is Using Customer- Managed Keys (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Customer Managed Keys allow you more granular control over the encryption of your\ninformation.",
@@ -109,6 +118,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Access Keys Authentication' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure access key authentication is disabled for Azure Cache for Redis instances. Use\nMicrosoft Entra for secure cache authentication.",
@@ -122,6 +132,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Update Channel' is set to 'Stable' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure all Azure Cache for Redis instances are configured to use the stable update\nchannel.",
@@ -135,6 +146,7 @@
     {
       "Number": "3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure That 'Firewalls & Networks' Is Limited to Use Selected Networks Instead of All Networks (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Limiting your Cosmos DB to only communicate on whitelisted networks lowers its attack\nfootprint.",
@@ -148,6 +160,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Cosmos DB uses Private Endpoints where possible (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Private endpoints limit network traffic to approved sources.",
@@ -161,6 +174,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'disableLocalAuth' is set to 'true' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that key-based authentication (including resource owner password credential\nauthentication) is disabled for Azure Cosmos DB accounts by setting\ndisableLocalAuth to true. Instead, use Microsoft Entra ID for authentication, as it\nprovides stronger security through managed credentials, multi-factor authentication\n(MFA), centralized access control, and seamless integration with Azure RBAC.",
@@ -174,6 +188,7 @@
     {
       "Number": "3.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure `Public Network Access` is `Disabled` (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Setting public networks to disabled prevents requests from the public internet.",
@@ -187,6 +202,7 @@
     {
       "Number": "3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure critical data is encrypted with customer-managed keys (CMK) (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Customer-managed keys introduce additional depth to security by providing control over\nencryption keys. Where required, and organizational capacity allows, sensitive data at\nrest can be encrypted using customer-managed keys.\nWhile it is possible to automate the assessment of this recommendation, the\nassessment status remains \"Manual\" due to ideally limited scope. The scope of\napplication should be carefully considered to account for organizational capacity, and\ntargeted to workloads with specific need for CMK.",
@@ -200,6 +216,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the firewall does not allow all network traffic (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Do not allow all network traffic. Restrict access to specific IP addresses or ranges.",
@@ -214,6 +231,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Cosmos DB Logging is Enabled (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Cosmos DB logs should be captured to track events relevant to auditing and\ndiagnostics.",
@@ -227,6 +245,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Data Factory is encrypted using Customer Managed Keys (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Customer-managed keys introduce additional depth to security by providing a means to\nmanage access control for encryption keys. Where compliance and security frameworks\nindicate the need, and organizational capacity allows, sensitive data at rest can be\nencrypted using customer-managed keys (CMK) rather than Microsoft-managed keys.",
@@ -240,6 +259,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Data Factory is using Managed Identities (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Managed identities are the roles that Azure services assume to access other services or\nresources. Access and permissions may be set on these roles to set the scope and\nreach of what a service can access. Setting a service to use a managed identity also\nprevents the need to store credentials in code or other less secure options.",
@@ -253,6 +273,7 @@
     {
       "Number": "4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Data Factory is using Azure Key Vault to store Credentials and Secrets (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Key Vault is a way to securely store secrets and keys, and create role based\naccess control permissions to services and users to access them.",
@@ -266,6 +287,7 @@
     {
       "Number": "4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Data Factory is using RBAC to manage privilege assignment (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Role Based Access Control (RBAC) is setting permissions to the role that a user\noccupies. Often the user is added to a group which the account inherits permissions\nfrom. This is different than Access Policies which are used on an individual case by\ncase basis for each user.",
@@ -279,6 +301,7 @@
     {
       "Number": "5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure Database for MySQL uses Customer Managed Keys for Encryption at Rest (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable sensitive data encryption at rest using Customer Managed Keys (CMK) rather\nthan Microsoft Managed keys (MMK).",
@@ -292,6 +315,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Database for MySQL uses only Microsoft Entra Authentication (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensuring that Microsoft Entra Authentication is the only authentication method prevents\nthe local MySQL authentication from being used.",
@@ -304,6 +328,7 @@
     {
       "Number": "5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure `Public Network Access` is `Disabled` for Azure Database for MySQL (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Setting public networks to disabled prevents requests from the public internet.",
@@ -317,6 +342,7 @@
     {
       "Number": "5.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private Endpoints Are Used for Azure MySQL Databases (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Private links make resources available via a private endpoint to a network you select.\nTunneling between subscriptions, resource groups, without the need for traditional\nnetwork routing.",
@@ -330,6 +356,7 @@
     {
       "Number": "5.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure server parameter 'audit_log_enabled' is set to 'ON' for MySQL flexible server (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable audit_log_enabled on MySQL flexible servers.",
@@ -343,6 +370,7 @@
     {
       "Number": "5.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure server parameter 'audit_log_events' has 'CONNECTION' set for MySQL flexible server (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Set audit_log_events to include CONNECTION on MySQL flexible servers.",
@@ -356,6 +384,7 @@
     {
       "Number": "5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure server parameter 'error_server_log_file' is Enabled for MySQL Database Server (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable error logs on MySQL flexible servers.",
@@ -369,6 +398,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server parameter 'require_secure_transport' is set to 'ON' for MySQL Server (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable require_secure_transport on MySQL flexible servers.",
@@ -381,6 +411,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server parameter 'tls_version' is set to 'TLSv1.2' (or higher) for MySQL flexible server (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure tls_version on MySQL flexible servers is set to use TLS version 1.2 or\nhigher.",
@@ -393,6 +424,7 @@
     {
       "Number": "6.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure Database for PostgreSQL uses Customer Managed Keys for Encryption at Rest (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable sensitive data encryption at rest using Customer Managed Keys (CMK) rather\nthan Microsoft Managed keys (MMK).",
@@ -406,6 +438,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Database for PostgreSQL uses only Microsoft Entra Authentication (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensuring that Microsoft Entra Authentication is the only authentication method prevents\nthe local PostgreSQL authentication from being used.",
@@ -419,6 +452,7 @@
     {
       "Number": "6.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure `Public Network Access` is `Disabled` for Azure Database for PostgreSQL (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Setting public networks to disabled prevents requests from the public internet.",
@@ -432,6 +466,7 @@
     {
       "Number": "6.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private Endpoints Are Used for Azure Database for PostgreSQL (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Private links make resources available via a private endpoint to a network you select.\nTunneling between subscriptions, resource groups, without the need for traditional\nnetwork routing.",
@@ -445,6 +480,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server parameter 'connection_throttle.enable' is set to 'ON' for PostgreSQL server (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable connection_throttling on PostgreSQL flexible servers.",
@@ -457,6 +493,7 @@
     {
       "Number": "6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server parameter 'logfiles.retention_days' is greater than 3 days for PostgreSQL server (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure logfiles.retention_days on PostgreSQL flexible servers is set to\nan appropriate value.",
@@ -470,6 +507,7 @@
     {
       "Number": "6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL server (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable log_checkpoints on PostgreSQL flexible servers.",
@@ -482,6 +520,7 @@
     {
       "Number": "6.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server parameter 'log_disconnections' is set to 'ON' for PostgreSQL servers (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable log_disconnections on PostgreSQL servers.",
@@ -495,6 +534,7 @@
     {
       "Number": "6.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server parameter 'log_connections' is set to 'ON' for PostgreSQL servers (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable log_connections on PostgreSQL servers.",
@@ -507,6 +547,7 @@
     {
       "Number": "6.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server parameter 'require_secure_transport' is set to 'ON' for PostgreSQL server (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable require_secure_transport on PostgreSQL flexible servers.",
@@ -519,6 +560,7 @@
     {
       "Number": "6.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure server parameter 'ssl_min_protocol_version' is set to 'TLSv1.2' or higher for PostgreSQL server (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Note: It is not possible to set the minimal TLS version on PostgreSQL flexible server to\nlower than 1.2. Incoming connections which try to encrypt the traffic using TLS 1.0 and\nTLS 1.1 are denied.\nSetting 'ssl_min_protocol_version' to 'TLSv1.2' or higher reduces TLS protocol\nvulnerabilities by preventing the use of significantly outdated versions of TLS.",
@@ -532,6 +574,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Auditing' is set to 'On' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable auditing on SQL Servers.",
@@ -545,6 +588,7 @@
     {
       "Number": "9.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Public Network Access' is set to 'Disable' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Disabling public network access restricts the service from accessing public networks.",
@@ -558,6 +602,7 @@
     {
       "Number": "9.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure no Azure SQL Database firewall rule is overly permissive (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure that no SQL Databases have overly permissive firewall rules (e.g. rule allowing\ntraffic with start IP address of 0.0.0.0 and end IP address of 255.255.255.255, or other\ncombinations allowing large swathes of IP addresses).",
@@ -572,6 +617,7 @@
     {
       "Number": "9.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure SQL server's Transparent Data Encryption (TDE) protector is encrypted with Customer-managed key (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Transparent Data Encryption (TDE) with Customer-managed key support provides\nincreased transparency and control over the TDE Protector, increased security with an\nHSM-backed external service, and promotion of separation of duties.\nWith TDE, data is encrypted at rest with a symmetric key (called the database\nencryption key) stored in the database or data warehouse distribution. To protect this\ndata encryption key (DEK) in the past, only a certificate that the Azure SQL Service\nmanaged could be used. Now, with Customer-managed key support for TDE, the DEK\ncan be protected with an asymmetric key that is stored in the Azure Key Vault. The\nAzure Key Vault is a highly available and scalable cloud-based key store which offers\ncentral key management, leverages FIPS 140-2 Level 2 validated hardware security\nmodules (HSMs), and allows separation of management of keys and data for additional\nsecurity.\nBased on business needs or criticality of data/databases hosted on a SQL server, it is\nrecommended that the TDE protector is encrypted by a key that is managed by the data\nowner (Customer-managed key).",
@@ -586,6 +632,7 @@
     {
       "Number": "9.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Microsoft Entra authentication is Configured for SQL Servers (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Use Microsoft Entra authentication for authentication with SQL Database to manage\ncredentials in a single place.",
@@ -600,6 +647,7 @@
     {
       "Number": "9.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Data encryption' is set to 'On' on a SQL Database (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable Transparent Data Encryption on every SQL server.",
@@ -613,6 +661,7 @@
     {
       "Number": "9.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Auditing' Retention is 'greater than 90 days' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "SQL Server Audit Retention should be configured to be greater than 90 days.",
@@ -625,6 +674,7 @@
     {
       "Number": "9.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum TLS Version' is set to 'TLS 1.2' or higher (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Note: It is no longer possible to set the minimal TLS version of SQL server to lower than\n1.2. Azure ended support for TLS 1.0 and 1.1 in August 2025.\nSetting the 'Minimum TLS version' to 'TLS 1.2' or higher reduces TLS protocol\nvulnerabilities by preventing the use of significantly outdated versions of TLS.",
@@ -637,6 +687,7 @@
     {
       "Number": "9.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that local authentication is 'Disabled' for Azure SQL Databases (Manual)",
       "Profile Applicability": "• Level 1",
       "References": "1. NIST SP 800-53:rev5:IA-13\n2. NIST CSF 2.0: PR.AA-01"

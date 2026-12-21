@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Azure Compute Services Benchmark v2.0.1",
   "document_version": "2.0.1",
   "recommendations": [
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Java version' is currently supported (if in use) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, older versions of Java may be deprecated and no longer supported. Using\na supported version of Java for App Service apps is recommended to avoid potential\nunpatched vulnerabilities.",
@@ -18,6 +20,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Python version' is currently supported (if in use) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, older versions of Python may be deprecated and no longer supported.\nUsing a supported version of Python for App Service apps is recommended to avoid\npotential unpatched vulnerabilities.",
@@ -31,6 +34,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PHP version' is currently supported (if in use) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, older versions of PHP may be deprecated and no longer supported. Using\na supported version of PHP for App Service apps is recommended to avoid potential\nunpatched vulnerabilities.",
@@ -44,6 +48,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Basic Authentication Publishing Credentials' are 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Basic Authentication Publishing Credentials provides the ability to publish—or deploy\nto—an App Service app without a centralized Identity Provider. For a more effective,\ncapable, and secure solution for Identity, Authentication, Authorization, and\nAccountability, a centralized Identity Provider such as Entra ID is strongly advised.",
@@ -57,6 +62,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'FTP State' is set to 'FTPS only' or 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "By default, App Service supports deployment over FTP. If FTP is essential for a\ndeployment workflow, FTPS should be enforced for all App Service apps.\nIf FTPS is not explicitly required, the recommended setting is Disabled.",
@@ -70,6 +76,7 @@
     {
       "Number": "2.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTP version' is set to '2.0' (if in use) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, newer versions are released for HTTP, either due to security flaws or to\ninclude additional functionalities. Using the latest HTTP version allows apps to take\nadvantage of security fixes, if any, and/or new functionalities of the newer version.",
@@ -83,6 +90,7 @@
     {
       "Number": "2.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTPS Only' is set to 'On' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure App Service allows apps to run under both HTTP and HTTPS by default. Apps\ncan be accessed by anyone using non-secure HTTP links by default. Non-secure HTTP\nrequests can be restricted and all HTTP requests redirected to the secure HTTPS port.\nIt is recommended to enforce HTTPS-only traffic.",
@@ -96,6 +104,7 @@
     {
       "Number": "2.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum Inbound TLS Version' is set to '1.2' or higher (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The TLS (Transport Layer Security) protocol secures the transmission of data over the\ninternet using standard encryption technology. App Service apps use TLS 1.2 for the\nMinimum Inbound TLS Version by default and allow for the use of TLS versions\n1.0, 1.1, and 1.3. NIST strongly suggests the use of TLS 1.2 and recommends the\nadoption of TLS 1.3.",
@@ -109,6 +118,7 @@
     {
       "Number": "2.1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure end-to-end TLS encryption is enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "End-to-end (E2E) TLS encryption ensures that front-end to worker communication\nwithin App Service apps is encrypted using TLS. Without this feature, while incoming\nHTTPS requests are encrypted to the front ends, the traffic from front ends to workers\nrunning the application workloads would travel unencrypted inside Azure’s\ninfrastructure.",
@@ -122,6 +132,7 @@
     {
       "Number": "2.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remote debugging' is set to 'Off' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Remote debugging allows an App Service app to be debugged in real-time directly in\nthe Azure environment. When remote debugging is enabled, it opens a communication\nchannel that could potentially be exploited by unauthorized users if not properly\nsecured.",
@@ -135,6 +146,7 @@
     {
       "Number": "2.1.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure incoming client certificates are enabled and required (if in use) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Client certificates allow for the app to request a certificate for incoming requests. Only\nclients that have a valid certificate will be able to reach the app.",
@@ -148,6 +160,7 @@
     {
       "Number": "2.1.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'App Service authentication' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "App Service authentication can prevent anonymous HTTP requests from reaching an\napp, or authenticate those with tokens before they reach the app. If an anonymous\nrequest is received from a browser, App Service will redirect to a login page. To handle\nthe login process, a choice from a set of identity providers can be made, or a custom\nauthentication mechanism can be implemented.",
@@ -162,6 +175,7 @@
     {
       "Number": "2.1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure managed identities are configured (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Managed identities from Microsoft Entra ID allow App Service apps to securely access\nother Azure services without the need to provision or rotate any secrets.",
@@ -175,6 +189,7 @@
     {
       "Number": "2.1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure public network access is disabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Disable public network access to prevent exposure to the internet and reduce the risk of\nunauthorized access. Use private endpoints to securely manage access within trusted\nnetworks.",
@@ -188,6 +203,7 @@
     {
       "Number": "2.1.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure App Service plan SKU supports private endpoints (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure that your App Service plan SKU supports private endpoints. Private endpoints\nprovide secure access over Azure Private Link, which keeps traffic on the Microsoft\nbackbone network and eliminates exposure to the public internet. Note that not all SKUs\nsupport private endpoints.",
@@ -201,6 +217,7 @@
     {
       "Number": "2.1.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure private endpoints are used to access App Service apps (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Use private endpoints to allow clients and services to securely access data located over\na network via an encrypted Private Link. To do this, the private endpoint uses an IP\naddress from the VNet for each service. Network traffic between disparate services\nsecurely traverses encrypted over the VNet. This VNet can also link addressing space,\nextending your network and accessing resources on it. Similarly, it can be a tunnel\nthrough public networks to connect remote infrastructures together. This creates further\nsecurity through segmenting network traffic and preventing outside sources from\naccessing it.",
@@ -214,6 +231,7 @@
     {
       "Number": "2.1.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure private endpoints used to access App Service apps use private DNS zones (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Use private DNS zones to override DNS resolution for a private endpoint. A private DNS\nzone links a virtual network to an App Service app.\nThis recommendation assumes application of, and should be applied in conjunction\nwith, the recommendation titled \"Ensure private endpoints are used to access App\nService apps.\"",
@@ -226,6 +244,7 @@
     {
       "Number": "2.1.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure app is integrated with a virtual network (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Integrate App Service apps with a virtual network to enable access to resources in or\nthrough a non-internet-routable virtual network.",
@@ -239,6 +258,7 @@
     {
       "Number": "2.1.19",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure configuration is routed through the virtual network integration (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "By default, configuration traffic for App Service apps goes directly over the public route.\nContainer image pulls and content sharing can be routed through the virtual network\nintegration.\nThis recommendation should be applied after integrating an App Service app with a\nvirtual network.",
@@ -253,6 +273,7 @@
     {
       "Number": "2.1.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all traffic is routed through the virtual network (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable vnetRouteAllEnabled to ensure all outbound traffic is routed through the\nintegrated virtual network.\nThis recommendation should be applied after integrating an App Service app with a\nvirtual network.",
@@ -266,6 +287,7 @@
     {
       "Number": "2.1.21",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure cross-origin resource sharing does not allow all origins (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Cross-origin resource sharing (CORS) is a security feature that controls how\napplications interact with resources hosted on different domains.",
@@ -279,6 +301,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Java version' is currently supported (if in use) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, older versions of Java may be deprecated and no longer supported. Using\na supported version of Java for App Service deployment slots is recommended to avoid\npotential unpatched vulnerabilities.",
@@ -292,6 +315,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Python version' is currently supported (if in use) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, older versions of Python may be deprecated and no longer supported.\nUsing a supported version of Python for App Service deployment slots is recommended\nto avoid potential unpatched vulnerabilities.",
@@ -305,6 +329,7 @@
     {
       "Number": "2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'PHP version' is currently supported (if in use) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, older versions of PHP may be deprecated and no longer supported. Using\na supported version of PHP for App Service deployment slots is recommended to avoid\npotential unpatched vulnerabilities.",
@@ -318,6 +343,7 @@
     {
       "Number": "2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Basic Authentication Publishing Credentials' are 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Basic Authentication Publishing Credentials provides the ability to publish—or deploy\nto—an App Service deployment slot without a centralized Identity Provider. For a more\neffective, capable, and secure solution for Identity, Authentication, Authorization, and\nAccountability, a centralized Identity Provider such as Entra ID is strongly advised.",
@@ -331,6 +357,7 @@
     {
       "Number": "2.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'FTP state' is set to 'FTPS only' or 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "By default, App Service supports deployment over FTP. If FTP is essential for a\ndeployment workflow, FTPS should be enforced for all App Service deployment slots.\nIf FTPS is not explicitly required, the recommended setting is Disabled.",
@@ -344,6 +371,7 @@
     {
       "Number": "2.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTP version' is set to '2.0' (if in use) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, newer versions are released for HTTP, either due to security flaws or to\ninclude additional functionalities. Using the latest HTTP version allows apps to take\nadvantage of security fixes, if any, and/or new functionalities of the newer version.",
@@ -357,6 +385,7 @@
     {
       "Number": "2.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTPS Only' is set to 'On' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure App Service allows deployment slots to run under both HTTP and HTTPS by\ndefault. Deployment slots can be accessed by anyone using non-secure HTTP links by\ndefault. Non-secure HTTP requests can be restricted and all HTTP requests redirected\nto the secure HTTPS port. It is recommended to enforce HTTPS-only traffic.",
@@ -370,6 +399,7 @@
     {
       "Number": "2.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum Inbound TLS Version' is set to '1.2' or higher (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The TLS (Transport Layer Security) protocol secures the transmission of data over the\ninternet using standard encryption technology. App Service deployment slots use TLS\n1.2 for the Minimum Inbound TLS Version by default and allow for the use of TLS\nversions 1.0, 1.1, and 1.3. NIST strongly suggests the use of TLS 1.2 and recommends\nthe adoption of TLS 1.3.",
@@ -383,6 +413,7 @@
     {
       "Number": "2.2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure end-to-end TLS encryption is enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "End-to-end (E2E) TLS encryption ensures that front-end to worker communication\nwithin App Service deployment slots is encrypted using TLS. Without this feature, while\nincoming HTTPS requests are encrypted to the front ends, the traffic from front ends to\nworkers running the application workloads would travel unencrypted inside Azure’s\ninfrastructure.",
@@ -396,6 +427,7 @@
     {
       "Number": "2.2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remote debugging' is set to 'Off' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Remote debugging allows an App Service deployment slot to be debugged in real-time\ndirectly in the Azure environment. When remote debugging is enabled, it opens a\ncommunication channel that could potentially be exploited by unauthorized users if not\nproperly secured.",
@@ -409,6 +441,7 @@
     {
       "Number": "2.2.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure incoming client certificates are enabled and required (if in use) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Client certificates allow for the deployment slot to request a certificate for incoming\nrequests. Only clients that have a valid certificate will be able to reach the deployment\nslot.",
@@ -422,6 +455,7 @@
     {
       "Number": "2.2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure managed identities are configured (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Managed identities from Microsoft Entra ID allow App Service deployment slots to\nsecurely access other Azure services without the need to provision or rotate any\nsecrets.",
@@ -435,6 +469,7 @@
     {
       "Number": "2.2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure public network access is disabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Disable public network access to prevent exposure to the internet and reduce the risk of\nunauthorized access. Use private endpoints to securely manage access within trusted\nnetworks.",
@@ -448,6 +483,7 @@
     {
       "Number": "2.2.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure deployment slot is integrated with a virtual network (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Integrate App Service deployment slots with a virtual network to enable access to\nresources in or through a non-internet-routable virtual network.",
@@ -461,6 +497,7 @@
     {
       "Number": "2.2.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure configuration is routed through the virtual network integration (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "By default, configuration traffic for App Service deployment slots goes directly over the\npublic route. Container image pulls and content sharing can be routed through the\nvirtual network integration.\nThis recommendation should be applied after integrating an App Service deployment\nslot with a virtual network.",
@@ -475,6 +512,7 @@
     {
       "Number": "2.2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all traffic is routed through the virtual network (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable vnetRouteAllEnabled to ensure all outbound traffic is routed through the\nintegrated virtual network.\nThis recommendation should be applied after integrating an App Service deployment\nslot with a virtual network.",
@@ -488,6 +526,7 @@
     {
       "Number": "2.2.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure cross-origin resource sharing does not allow all origins (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Cross-origin resource sharing (CORS) is a security feature that controls how\napplications interact with resources hosted on different domains.",
@@ -501,6 +540,7 @@
     {
       "Number": "2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Java version' is currently supported (if in use) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, older versions of Java may be deprecated and no longer supported. Using\na supported version of Java for function apps is recommended to avoid potential\nunpatched vulnerabilities.",
@@ -514,6 +554,7 @@
     {
       "Number": "2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Python version' is currently supported (if in use) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, older versions of Python may be deprecated and no longer supported.\nUsing a supported version of Python for function apps is recommended to avoid\npotential unpatched vulnerabilities.",
@@ -527,6 +568,7 @@
     {
       "Number": "2.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Basic Authentication Publishing Credentials' are 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Basic Authentication Publishing Credentials provides the ability to publish—or deploy\nto—a function app without a centralized Identity Provider. For a more effective, capable,\nand secure solution for Identity, Authentication, Authorization, and Accountability, a\ncentralized Identity Provider such as Entra ID is strongly advised.",
@@ -540,6 +582,7 @@
     {
       "Number": "2.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'FTP state' is set to 'FTPS only' or 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "By default, App Service supports deployment over FTP. If FTP is essential for a\ndeployment workflow, FTPS should be enforced for all function apps.\nIf FTPS is not explicitly required, the recommended setting is Disabled.",
@@ -553,6 +596,7 @@
     {
       "Number": "2.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTP version' is set to '2.0' (if in use) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, newer versions are released for HTTP, either due to security flaws or to\ninclude additional functionalities. Using the latest HTTP version allows apps to take\nadvantage of security fixes, if any, and/or new functionalities of the newer version.",
@@ -566,6 +610,7 @@
     {
       "Number": "2.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTPS Only' is set to 'On' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure App Service allows function apps to run under both HTTP and HTTPS by default.\nFunction apps can be accessed by anyone using non-secure HTTP links by default.\nNon-secure HTTP requests can be restricted and all HTTP requests redirected to the\nsecure HTTPS port. It is recommended to enforce HTTPS-only traffic.",
@@ -579,6 +624,7 @@
     {
       "Number": "2.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum Inbound TLS Version' is set to '1.2' or higher (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The TLS (Transport Layer Security) protocol secures the transmission of data over the\ninternet using standard encryption technology. Function apps use TLS 1.2 for the\nMinimum Inbound TLS Version by default and allow for the use of TLS versions\n1.0, 1.1, and 1.3. NIST strongly suggests the use of TLS 1.2 and recommends the\nadoption of TLS 1.3.",
@@ -592,6 +638,7 @@
     {
       "Number": "2.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure end-to-end TLS encryption is enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "End-to-end (E2E) TLS encryption ensures that front-end to worker communication\nwithin function apps is encrypted using TLS. Without this feature, while incoming\nHTTPS requests are encrypted to the front ends, the traffic from front ends to workers\nrunning the application workloads would travel unencrypted inside Azure’s\ninfrastructure.",
@@ -605,6 +652,7 @@
     {
       "Number": "2.3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remote debugging' is set to 'Off' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Remote debugging allows a function app to be debugged in real-time directly in the\nAzure environment. When remote debugging is enabled, it opens a communication\nchannel that could potentially be exploited by unauthorized users if not properly\nsecured.",
@@ -618,6 +666,7 @@
     {
       "Number": "2.3.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure incoming client certificates are enabled and required (if in use) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Client certificates allow for the function app to request a certificate for incoming\nrequests. Only clients that have a valid certificate will be able to reach the app.",
@@ -631,6 +680,7 @@
     {
       "Number": "2.3.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'App Service authentication' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "App Service authentication can prevent anonymous HTTP requests from reaching an\napp, or authenticate those with tokens before they reach the app. If an anonymous\nrequest is received from a browser, App Service will redirect to a login page. To handle\nthe login process, a choice from a set of identity providers can be made, or a custom\nauthentication mechanism can be implemented.",
@@ -645,6 +695,7 @@
     {
       "Number": "2.3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure managed identities are configured (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Managed identities from Microsoft Entra ID allow function apps to securely access other\nAzure services without the need to provision or rotate any secrets.",
@@ -658,6 +709,7 @@
     {
       "Number": "2.3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure public network access is disabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Disable public network access to prevent exposure to the internet and reduce the risk of\nunauthorized access. Use private endpoints to securely manage access within trusted\nnetworks.",
@@ -671,6 +723,7 @@
     {
       "Number": "2.3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure function app is integrated with a virtual network (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Integrate function apps with a virtual network to enable access to resources in or\nthrough a non-internet-routable virtual network.\nThis recommendation does not apply to function apps created on the consumption\nhosting plan, which does not support virtual networking.",
@@ -684,6 +737,7 @@
     {
       "Number": "2.3.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure configuration is routed through the virtual network integration (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "By default, configuration traffic for function apps goes directly over the public route.\nContainer image pulls and content sharing can be routed through the virtual network\nintegration.\nThis recommendation should be applied after integrating a function app with a virtual\nnetwork.",
@@ -698,6 +752,7 @@
     {
       "Number": "2.3.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all traffic is routed through the virtual network (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable vnetRouteAllEnabled to ensure all outbound traffic is routed through the\nintegrated virtual network.\nThis recommendation should be applied after integrating a function app with a virtual\nnetwork.",
@@ -711,6 +766,7 @@
     {
       "Number": "2.3.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure cross-origin resource sharing does not allow all origins (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Cross-origin resource sharing (CORS) is a security feature that controls how\napplications interact with resources hosted on different domains.",
@@ -724,6 +780,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Java version' is currently supported (if in use) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, older versions of Java may be deprecated and no longer supported. Using\na supported version of Java for function app deployment slots is recommended to avoid\npotential unpatched vulnerabilities.",
@@ -737,6 +794,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Python version' is currently supported (if in use) (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, older versions of Python may be deprecated and no longer supported.\nUsing a supported version of Python for function app deployment slots is recommended\nto avoid potential unpatched vulnerabilities.",
@@ -750,6 +808,7 @@
     {
       "Number": "2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Basic Authentication Publishing Credentials' are 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Basic Authentication Publishing Credentials provides the ability to publish—or deploy\nto—a function app deployment slot without a centralized Identity Provider. For a more\neffective, capable, and secure solution for Identity, Authentication, Authorization, and\nAccountability, a centralized Identity Provider such as Entra ID is strongly advised.\nThis recommendation applies to function apps using the Consumption, Premium, or\nDedicated (App Service) plans, which support deployment slots.",
@@ -763,6 +822,7 @@
     {
       "Number": "2.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'FTP state' is set to 'FTPS only' or 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "By default, App Service supports deployment over FTP. If FTP is essential for a\ndeployment workflow, FTPS should be enforced for all function app deployment slots.\nIf FTPS is not explicitly required, the recommended setting is Disabled.",
@@ -776,6 +836,7 @@
     {
       "Number": "2.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTP version' is set to '2.0' (if in use) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Periodically, newer versions are released for HTTP, either due to security flaws or to\ninclude additional functionalities. Using the latest HTTP version allows apps to take\nadvantage of security fixes, if any, and/or new functionalities of the newer version.",
@@ -789,6 +850,7 @@
     {
       "Number": "2.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTPS Only' is set to 'On' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure App Service allows function app deployment slots to run under both HTTP and\nHTTPS by default. Function app deployment slots can be accessed by anyone using\nnon-secure HTTP links by default. Non-secure HTTP requests can be restricted and all\nHTTP requests redirected to the secure HTTPS port. It is recommended to enforce\nHTTPS-only traffic.\nThis recommendation applies to function apps using the Consumption, Premium, or\nDedicated (App Service) plans, which support deployment slots.",
@@ -802,6 +864,7 @@
     {
       "Number": "2.4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum Inbound TLS Version' is set to '1.2' or higher (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The TLS (Transport Layer Security) protocol secures the transmission of data over the\ninternet using standard encryption technology. Function app deployment slots use TLS\n1.2 for the Minimum Inbound TLS Version by default and allow for the use of TLS\nversions 1.0, 1.1, and 1.3. NIST strongly suggests the use of TLS 1.2 and recommends\nthe adoption of TLS 1.3.",
@@ -815,6 +878,7 @@
     {
       "Number": "2.4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure end-to-end TLS encryption is enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "End-to-end (E2E) TLS encryption ensures that front-end to worker communication\nwithin function app deployment slots is encrypted using TLS. Without this feature, while\nincoming HTTPS requests are encrypted to the front ends, the traffic from front ends to\nworkers running the application workloads would travel unencrypted inside Azure’s\ninfrastructure.\nThis recommendation applies to function apps using the Consumption, Premium, or\nDedicated (App Service) plans, which support deployment slots.",
@@ -828,6 +892,7 @@
     {
       "Number": "2.4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Remote debugging' is set to 'Off' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Remote debugging allows a function app deployment slot to be debugged in real-time\ndirectly in the Azure environment. When remote debugging is enabled, it opens a\ncommunication channel that could potentially be exploited by unauthorized users if not\nproperly secured.",
@@ -841,6 +906,7 @@
     {
       "Number": "2.4.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure incoming client certificates are enabled and required (if in use) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Client certificates allow for the deployment slot to request a certificate for incoming\nrequests. Only clients that have a valid certificate will be able to reach the deployment\nslot.\nThis recommendation applies to function apps using the Consumption, Premium, or\nDedicated (App Service) plans, which support deployment slots.",
@@ -854,6 +920,7 @@
     {
       "Number": "2.4.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure managed identities are configured (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Managed identities from Microsoft Entra ID allow function app deployment slots to\nsecurely access other Azure services without the need to provision or rotate any\nsecrets.\nThis recommendation applies to function apps using the Consumption, Premium, or\nDedicated (App Service) plans, which support deployment slots.",
@@ -867,6 +934,7 @@
     {
       "Number": "2.4.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure public network access is disabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Disable public network access to prevent exposure to the internet and reduce the risk of\nunauthorized access. Use private endpoints to securely manage access within trusted\nnetworks.\nThis recommendation applies to function apps using the Consumption, Premium, or\nDedicated (App Service) plans, which support deployment slots.",
@@ -880,6 +948,7 @@
     {
       "Number": "2.4.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure deployment slot is integrated with a virtual network (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Integrate function app deployment slots with a virtual network to enable access to\nresources in or through a non-internet-routable virtual network.\nThis recommendation applies to function apps using the Premium or Dedicated (App\nService) plans, which support deployment slots and virtual networking.",
@@ -893,6 +962,7 @@
     {
       "Number": "2.4.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure configuration is routed through the virtual network integration (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "By default, configuration traffic for function app deployment slots goes directly over the\npublic route. Container image pulls and content sharing can be routed through the\nvirtual network integration.\nThis recommendation applies to function apps using the Premium or Dedicated (App\nService) plans, which support deployment slots and virtual networking.\nThis recommendation should be applied after integrating a function app deployment slot\nwith a virtual network.",
@@ -907,6 +977,7 @@
     {
       "Number": "2.4.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all traffic is routed through the virtual network (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable vnetRouteAllEnabled to ensure all outbound traffic is routed through the\nintegrated virtual network.\nThis recommendation should be applied after integrating a function app deployment slot\nwith a virtual network.",
@@ -920,6 +991,7 @@
     {
       "Number": "2.4.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure cross-origin resource sharing does not allow all origins (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Cross-origin resource sharing (CORS) is a security feature that controls how\napplications interact with resources hosted on different domains.\nThis recommendation applies to function apps using the Consumption, Premium, or\nDedicated (App Service) plans, which support deployment slots.",
@@ -933,6 +1005,7 @@
     {
       "Number": "2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure Key Vaults are Used to Store Secrets (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Key Vault will store multiple types of sensitive information such as encryption\nkeys, certificate thumbprints, and Managed Identity Credentials. Access to these\n'Secrets' can be controlled through granular permissions.",
@@ -946,6 +1019,7 @@
     {
       "Number": "2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure App Service Environment is deployed with an internal load balancer (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "App Service Environment apps should not be reachable over public internet. To ensure\napps deployed in an App Service Environment are not accessible over public internet,\none should deploy App Service Environment with an IP address in virtual network. To\nset the IP address to a virtual network IP, the App Service Environment must be\ndeployed with an internal load balancer.",
@@ -959,6 +1033,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure App Service Environment is provisioned with v3 or higher (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure App Service Environment is provisioned with v3 or higher to benefit from the\nlatest enhancements.",
@@ -973,6 +1048,7 @@
     {
       "Number": "2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure App Service Environment has internal encryption enabled (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "The App Service Environment operates as a black box system where you cannot see\nthe internal components or the communication within the system. To enable higher\nthroughput, encryption is not enabled by default between internal components. The\nsystem is secure as the traffic is inaccessible to being monitored or accessed.\nHowever, if you have a compliance requirement that requires complete encryption of the\ndata path from end to end, you can enable encryption of the complete data path with a\nclusterSetting.",
@@ -986,6 +1062,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure App Service Environment has TLS 1.0 and 1.1 disabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The TLS (Transport Layer Security) protocol secures the transmission of data over the\ninternet using standard encryption technology. TLS versions 1.0 and 1.1 have been\ndeprecated, and their use is generally discouraged. Disable all inbound TLS 1.0 and\nTLS 1.1 traffic for all the apps in an App Service Environment.",
@@ -999,6 +1076,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure App Service Environment has TLS cipher suite ordering configured (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "App Service Environment supports changing the cipher suite from the default. The\ndefault set of ciphers is the same set that is used in the multi-tenant App Service.\nChanging the cipher suite is only possible with App Service Environment, the single-\ntenant offering, not the multi-tenant offering, because changing it affects the entire App\nService deployment.\nThere are two cipher suites that are required for an App Service Environment:\nTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 and\nTLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256. Additionally, you should include the\nfollowing cipher suites, which are required for TLS 1.3: TLS_AES_256_GCM_SHA384\nand TLS_AES_128_GCM_SHA256.",
@@ -1012,6 +1090,7 @@
     {
       "Number": "2.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Logging for Azure AppService 'HTTP logs' is Enabled (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable AppServiceHTTPLogs diagnostic log category for Azure App Service instances\nto ensure all http requests are captured and centrally logged.",
@@ -1025,6 +1104,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Private Virtual Networks are used for Container Instances (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Private Virtual Networks (vNets) ensure that services and hosts within the subscription\nenvironment are appropriately segmented in private subnets. Public IP addressing for\ncontainer instances should be handled through a NAT gateway and/or Firewall. In\naddition to the use of a private vNet for container instances, ensure that a Network\nSecurity Group (NSG) is configured and applied to your container instance vNet. The\nNSG will need to be configured with inbound and outbound TCP/UDP traffic rules which\nreflect the needs of the services running in your container instance.",
@@ -1038,6 +1118,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Managed Identity is used for interactions with other Azure services (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "For containers that require access to other resources, or other resources accessing a\ncontainer, an identity/credential may be required. The Managed Identity prevents\nneeding to store credentials in code within the Container Instance. There are two types\nof Managed Identities for Container Instances:\n1. System Assigned: System Assigned Managed Identities provide an\ninfrastructure integrated identity which is unique to the resource. It assigned to\nthe Container Instance and persists for the lifecycle of the resource. Permissions\ncan be assigned, revoked, and tuned using Azure role-based access control.\n2. User Assigned: User Assigned Managed Identities are not unique to the\nresource, and exist as independent Azure resources with their own lifecycle. If a\nContainer Identity is decommissioned, the User Assigned Managed Identity will\nneed to be decommissioned separately. User Assigned Managed Identities are\nnot necessarily unique, and can be used across multiple resources.",
@@ -1051,6 +1132,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the principle of least privilege is used when assigning roles to a Managed Identity (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "When using either a user-assigned or system-assigned managed identity, those\nidentities may require a role or privilege assignment to perform a desired function. The\nroles or privileges assigned to that identity should be assigned with the principle of least\nprivilege in mind - the identity is given the minimum levels of access or permissions\nneeded to perform the job.",
@@ -1063,6 +1145,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSL is configured for CycleCloud (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "The use of SSL ensures that data in transit to and from the Azure CycleCloud server is\nencrypted.",
@@ -1076,6 +1159,7 @@
     {
       "Number": "15.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Batch account is set to use customer-managed keys to encrypt data (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Customer-managed keys introduce additional depth to security by providing a means to\nmanage access control for encryption keys. Where compliance and security frameworks\nindicate the need, and organizational capacity allows, sensitive data at rest can be\nencrypted using customer-managed keys (CMK) rather than Microsoft-managed keys.",
@@ -1089,6 +1173,7 @@
     {
       "Number": "15.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Batch pools disk encryption is set enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Batch pools must have disk encryption enabled to protect data at rest on both OS\nand temporary disks, using Azure-managed encryption keys by default.",
@@ -1102,6 +1187,7 @@
     {
       "Number": "15.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure local authentication methods for accounts are disabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "This recommendation disables local authentication and ensures that a centralized\nidentity provider is used.",
@@ -1114,6 +1200,7 @@
     {
       "Number": "15.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private endpoints are considered for Batch accounts (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Private endpoints for Azure Batch accounts ensure all network communication occurs\nover private networks rather than the public internet.",
@@ -1127,6 +1214,7 @@
     {
       "Number": "15.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure public network access is disabled for Batch accounts (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Disabling public network access ensures all connectivity occurs through private\nendpoints or approved virtual networks.",
@@ -1140,6 +1228,7 @@
     {
       "Number": "15.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure private DNS zones for private endpoints that connect to Batch accounts are configured. (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Private DNS zones for Azure Batch private endpoints provide secure internal name\nresolution, preventing public internet exposure. When a private endpoint is created for a\nBatch account, Azure requires a private DNS zone\n(privatelink.<region>.batch.azure.com) to map the Batch service’s domain name to a\nprivate IP address within your virtual network (VNet).",
@@ -1154,6 +1243,7 @@
     {
       "Number": "15.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Diagnostics settings logs for Batch accounts are enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Batch resource logs give important operational data such as job scheduling, pool\nmanagement, and node communication. Having these logs enabled is necessary for\nmonitoring, troubleshooting, and compliance auditing.",
@@ -1167,6 +1257,7 @@
     {
       "Number": "20.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Virtual Machines are utilizing Managed Disks (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Migrate blob-based VHDs to Managed Disks on Virtual Machines to exploit the default\nfeatures of this configuration. The features include:\n1. Default Disk Encryption\n2. Resilience, as Microsoft will managed the disk storage and move around if\nunderlying hardware goes faulty\n3. Reduction of costs over storage accounts",
@@ -1180,6 +1271,7 @@
     {
       "Number": "20.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'OS and Data' disks are encrypted with Customer Managed Key (CMK) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure that OS disks (boot volumes) and data disks (non-boot volumes) are encrypted\nwith CMK (Customer Managed Keys). Customer Managed keys can be either ADE or\nServer Side Encryption (SSE).",
@@ -1193,6 +1285,7 @@
     {
       "Number": "20.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Unattached disks' are encrypted with 'Customer Managed Key' (CMK) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Ensure that unattached disks in a subscription are encrypted with a Customer Managed\nKey (CMK).",
@@ -1206,6 +1299,7 @@
     {
       "Number": "20.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Disk Network Access' is NOT set to 'Enable public access from all networks' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Virtual Machine Disks and snapshots can be configured to allow access from different\nnetwork resources.",
@@ -1219,6 +1313,7 @@
     {
       "Number": "20.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Enable Data Access Authentication Mode' is 'Checked' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Data Access Authentication Mode provides a method of uploading or exporting Virtual\nMachine Disks.",
@@ -1232,6 +1327,7 @@
     {
       "Number": "20.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Only Approved Extensions Are Installed (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "For added security, only install organization-approved extensions on VMs.",
@@ -1245,6 +1341,7 @@
     {
       "Number": "20.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Endpoint Protection for all Virtual Machines is installed (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Install endpoint protection for all virtual machines.",
@@ -1258,6 +1355,7 @@
     {
       "Number": "20.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "[Legacy] Ensure that VHDs are Encrypted (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "NOTE: This is a legacy recommendation. Managed Disks are encrypted by default\nand recommended for all new VM implementations.\nVHD (Virtual Hard Disks) are stored in blob storage and are the old-style disks that were\nattached to Virtual Machines. The blob VHD was then leased to the VM. By default,\nstorage accounts are not encrypted, and Microsoft Defender will then recommend that\nthe OS disks should be encrypted. Storage accounts can be encrypted as a whole using\nPMK or CMK. This should be turned on for storage accounts containing VHDs.",
@@ -1271,6 +1369,7 @@
     {
       "Number": "20.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure only MFA enabled identities can access privileged Virtual Machine (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Verify identities without MFA that can log in to a privileged virtual machine using\nseparate login credentials. An adversary can leverage the access to move laterally and\nperform actions with the virtual machine's managed identity. Make sure the virtual\nmachine only has necessary permissions, and revoke the admin-level permissions\naccording to the least privileges principal",
@@ -1283,6 +1382,7 @@
     {
       "Number": "20.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Trusted Launch is enabled on Virtual Machines (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "When Secure Boot and vTPM are enabled together, they provide a strong foundation\nfor protecting your VM from boot attacks. For example, if an attacker attempts to replace\nthe bootloader with a malicious version, Secure Boot will prevent the VM from booting. If\nthe attacker is able to bypass Secure Boot and install a malicious bootloader, vTPM can\nbe used to detect the intrusion and alert you.",
@@ -1296,6 +1396,7 @@
     {
       "Number": "20.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that encryption at host is enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Encryption at host enhances Azure Disk Storage Server-Side Encryption to ensure that\nall temporary disks and disk caches are encrypted at rest and flow encrypted to the\nstorage clusters.",

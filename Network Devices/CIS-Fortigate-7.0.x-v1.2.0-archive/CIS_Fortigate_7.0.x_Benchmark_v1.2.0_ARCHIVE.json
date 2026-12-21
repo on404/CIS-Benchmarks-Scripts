@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Fortigate 7.0.x Benchmark v1.2.0 (archived)",
   "document_version": "1.2.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DNS server is configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Fortinet uses the Domain Name Service (DNS) to translate host names into IP\naddresses. To enable DNS lookups, you must specify the primary DNS server for your\nsystem. You can also specify secondary and tertiary DNS servers. When resolving host\nnames, the system consults the primary name server. If a failure or time-out occurs, the\nsystem consults the secondary name server.\nFor security purpose, trusted DNS servers should be configured to prevent man-in-the-\nmiddle attacks.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure intra-zone traffic is not always allowed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "This is to make sure that only specific, authorized traffic is allowed between networks in\nthe same zone.",
@@ -29,6 +32,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable all management related services on WAN port (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enabling any management related services on WAN interface is high risk. Management\nrelated services such as HTTPS, HTTP, ping, SSH, SNMP, and Radius should be\ndisabled on WAN.",
@@ -40,6 +44,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Pre-Login Banner' is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure a pre-login banner, ideally approved by the organization’s legal team. This\nbanner should, at minimum, prohibit unauthorized access, provide notice of logging or\nmonitoring, and avoid using the word “welcome” or similar words of invitation.",
@@ -53,6 +58,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Post-Login-Banner' is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Sets the banner after users successfully log in. This is equivalent to Message of the Day\n(MOTD) in some other systems.",
@@ -66,6 +72,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure timezone is properly configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Sets the local time zone information so that the time displayed by the device is more\nrelevant to those who are viewing it.",
@@ -80,6 +87,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure correct system time is configured through NTP (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "You can either manually set the FortiOS system time, or configure the device to\nautomatically keep its system time correct by synchronizing with a Network Time\nProtocol (NTP) server.\nThese settings enable the use of primary and secondary NTP servers to provide\nredundancy in case of a failure involving the primary NTP server.",
@@ -94,6 +102,7 @@
     {
       "Number": "2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure hostname is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Changes the device default hostname.",
@@ -106,6 +115,7 @@
     {
       "Number": "2.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the latest firmware is installed (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Check against the Fortinet website to make sure that the latest stable firmware is\ninstalled.",
@@ -118,6 +128,7 @@
     {
       "Number": "2.1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable USB Firmware and configuration installation (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Disable USB port auto install feature for config and firmware.",
@@ -129,6 +140,7 @@
     {
       "Number": "2.1.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Disable static keys for TLS (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Disable support for static keys on TLS sessions terminating on the FortiGate",
@@ -140,6 +152,7 @@
     {
       "Number": "2.1.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable Global Strong Encryption (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable FortiOS to only use strong encryption and allow only strong ciphers for\ncommunication",
@@ -151,6 +164,7 @@
     {
       "Number": "2.1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure management GUI listens on secure TLS version (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "As we move towards better encryption capabilities, we need to also ensure GUI access\nis properly secured. TLS 1.3 is currently the most secure SSL/TLS supported version for\nSSL-encrypted administrator access (at this time of writing).",
@@ -163,6 +177,7 @@
     {
       "Number": "2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Password Policy' is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is important to use secure and complex passwords for preventing unauthorized\naccess to the FortiGate device.",
@@ -177,6 +192,7 @@
     {
       "Number": "2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure administrator password retries and lockout time are configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Failed login attempts can indicate malicious attempts to gain access to your network. To\nprevent this security risk, FortiGate is preconfigured to limit the number of failed\nadministrator login attempts. After the maximum number of failed login attempts is\nreached, access to the account is blocked for the configured lockout period.",
@@ -191,6 +207,7 @@
     {
       "Number": "2.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure only SNMPv3 is enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensuring that only SNMPv3 service is enabled and SNMPv1, SNMPv2c are disabled.",
@@ -204,6 +221,7 @@
     {
       "Number": "2.3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Allow only trusted hosts in SNMPv3 (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensuring that only certain hosts are able to conduct SNMP GET or receive SNMP Trap.",
@@ -215,6 +233,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default 'admin' password is changed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Before deploying any new FortiGate, it is important to change the password of the\ndefault admin account.\nIt is also recommended that you change even the user name of the default admin\naccount, However, since you cannot change the user name of an account that is\ncurrently in use, a second administrator account must be created in order to do this.",
@@ -229,6 +248,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all the login accounts having specific trusted hosts enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure an administrative account to be accessible only to someone who is using a\ntrusted host. You can set a specific IP address for the trusted host or use a subnet.",
@@ -242,6 +262,7 @@
     {
       "Number": "2.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure admin accounts with different privileges have their correct profiles assigned (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Verify that users with access to the Fortinet should only have the minimum privileges\nrequired for that particular user.",
@@ -255,6 +276,7 @@
     {
       "Number": "2.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure idle timeout time is configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The idle timeout period is the amount of time that an administrator will stay logged in to\nthe GUI without any activity.",
@@ -269,6 +291,7 @@
     {
       "Number": "2.4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only encrypted access channels are enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Allow only HTTPS access to the GUI and SSH access to the CLI.",
@@ -281,6 +304,7 @@
     {
       "Number": "2.4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Apply Local-in Policies (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure Local-in Policies to control inbound traffic that is destined to a FortiGate\ninterface.",
@@ -293,6 +317,7 @@
     {
       "Number": "2.4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure default Admin ports are changed (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "FortiGate admin ports listen on the common ports of 80 and 443. This is default\nbehavior. While interface access is controlled by configuring network interfaces, the\nFortiGate still listens on the admin ports that have been configured, which can also\ncause a conflict should 80 or 443 be needed as part of additional configuration later on.",
@@ -307,6 +332,7 @@
     {
       "Number": "2.5.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure High Availability configuration is enabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure that FortiGate devices are configured for High Availability (HA).",
@@ -320,6 +346,7 @@
     {
       "Number": "2.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure \"Monitor Interfaces\" for High Availability devices is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure Interface Monitoring within High Availability settings. Interface Monitoring\nshould be enabled on all critical interfaces.",
@@ -333,6 +360,7 @@
     {
       "Number": "2.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure HA Reserved Management Interface is configured (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure Reserved Management Interfaces are configured on HA devices.",
@@ -345,6 +373,7 @@
     {
       "Number": "3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that unused policies are reviewed regularly (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "All firewall policies should be reviewed regularly to verify the business purpose. Unused\npolicies should be disabled and logged.\nRecommendation to review twice per year or inline with BCP practice (Business\nContinuity Plan). Some of the firewall policies will only be used during BCP, hence, the\nhit count might show 0 if the review is done too often.",
@@ -358,6 +387,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that policies do not use \"ALL\" as Service (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that all security policies in effect clearly state which protocols / services they are\nallowing.",
@@ -369,6 +399,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure firewall policy denying all traffic to/from Tor, malicious server, or scanner IP addresses using ISDB (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Firewall policies should include a deny rule for traffic going to/from Tor, malicious\nserver, or scanner IP addresses using ISDB (Internet Service Database).",
@@ -379,6 +410,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure logging is enabled on all firewall policies (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Logging should be enabled for all firewall policies including the default implicit deny\npolicy.",
@@ -391,6 +423,7 @@
     {
       "Number": "4.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Detect Botnet connections (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Interfaces which are classified as \"WAN\" and are used by a policy should use an IPS\nsensor which blocks or monitors outgoing connections to botnet sites.",
@@ -402,6 +435,7 @@
     {
       "Number": "4.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Apply IPS Security Profile to Policies (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensuring that traffic traversing between networks on the FortiGate have an IPS security\nprofile inspecting it.",
@@ -414,6 +448,7 @@
     {
       "Number": "4.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Antivirus Definition Push Updates are Configured (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure FortiGate is configured to accept antivirus definition push updates.",
@@ -426,6 +461,7 @@
     {
       "Number": "4.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Apply Antivirus Security Profile to Policies (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensuring that traffic traversing between networks on the FortiGate has an Antivirus\nSecurity profile inspecting it.",
@@ -437,6 +473,7 @@
     {
       "Number": "4.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable Outbreak Prevention Database (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure FortiGate AV inspection uses outbreak prevention database as an added layer\nof protection on top of antivirus' signature-based detection.",
@@ -449,6 +486,7 @@
     {
       "Number": "4.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable AI /heuristic based malware detection (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "AI /heuristic based detection should be enabled.",
@@ -461,6 +499,7 @@
     {
       "Number": "4.2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable grayware detection on antivirus (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Grayware detection should be enabled.",
@@ -473,6 +512,7 @@
     {
       "Number": "4.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable Botnet C&C Domain Blocking DNS Filter (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable Botnet C&C domain blocking to block botnet access at the DNS name resolving\nstage.",
@@ -484,6 +524,7 @@
     {
       "Number": "4.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DNS Filter logs all DNS queries and responses (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "DNS filter should log all DNS queries and responses.",
@@ -497,6 +538,7 @@
     {
       "Number": "4.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Apply DNS Filter Security Profile to Policies (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensuring that traffic traversing to the Internet on the FortiGate has a DNS Filter security\nprofile inspecting it.",
@@ -509,6 +551,7 @@
     {
       "Number": "4.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Block high risk categories on Application Control (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure FortiGate Application Control blocks high risk applications to reduce attack\nsurface.",
@@ -520,6 +563,7 @@
     {
       "Number": "4.4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Block applications running on non-default ports (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure FortiGate Application Control blocks applications running on non-default ports.",
@@ -532,6 +576,7 @@
     {
       "Number": "4.4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all Application Control related traffic is logged (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure no category is set to \"Allow\" on FortiGate Application Control.",
@@ -544,6 +589,7 @@
     {
       "Number": "4.4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Apply Application Control Security Profile to Policies (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensuring that traffic traversing between networks on the FortiGate have an Application\nControl security profile inspecting it.",
@@ -556,6 +602,7 @@
     {
       "Number": "5.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Compromised Host Quarantine (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Default automation trigger configuration for when a high severity compromised host is\ndetected.",
@@ -567,6 +614,7 @@
     {
       "Number": "5.2.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Security Fabric is Configured (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Ensure Root FortiGate is configured as security fabric root.",
@@ -579,6 +627,7 @@
     {
       "Number": "6.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Apply a Trusted Signed Certificate for VPN Portal (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Apply a signed certificate from a trusted Certificate Authority (CA) to the SSL VPN portal\nto allow users to connect securely with confidence.",
@@ -590,6 +639,7 @@
     {
       "Number": "6.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable Limited TLS Versions for SSL VPN (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable and disable TLS versions and Cipher suites for more granular control of SSL\nVPN connections and enforcing more secure connections.",
@@ -601,6 +651,7 @@
     {
       "Number": "7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Configuring the maximum login attempts and lockout period (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configure maximum user login attempts and lockout period.",
@@ -612,6 +663,7 @@
     {
       "Number": "8.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable Event Logging (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enabling event logging to allow for log generation and review.",
@@ -623,6 +675,7 @@
     {
       "Number": "8.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Encrypt Log Transmission to FortiAnalyzer / FortiManager (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable encryption for logs that are sent to FortiAnalyzer or FortiManager.",
@@ -633,6 +686,7 @@
     {
       "Number": "8.3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Centralized Logging and Reporting (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Device logs should be sent to a centralized device for log collection, retention, and\nreporting. This could be a SIEM. syslog device, FortiAnalyzer, FortiManager, etc.",

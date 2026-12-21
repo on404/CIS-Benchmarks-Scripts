@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Arista EOS Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Management VRF Exists (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that the mgmt vrf exists and is assigned to the interface that connects to the\nmanagement network for out of band access. The switch has a dedicated management\ninterface that should be assigned to this vrf.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Control Plane ACL (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A default control plane ACL is provided and applied to the system control-plane. The\ndefault control-place ACL is read-only, but you can create and assign a different ACL to\nthe system control-plane if customization is needed. However, it is strongly\nrecommended to use the default control-plane ACL as a template for any custom ACL\nthat you may apply to ensure protocol and management operations function correctly.",
@@ -30,6 +33,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Control Plane Policy Map (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The default configuration comes with a pre-configured policy map to ensure adequate\nrate limiting for most traffic types punted to the CPU.",
@@ -42,6 +46,7 @@
     {
       "Number": "1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Network Time Protocol (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "EOS enables Network Time Protocol (ntp) on the switch by default, and time settings\nfrom any properly configured ntp server override the manual setting of the system clock.\nntp servers synchronize time settings of systems running an ntp client. The switch\nsupports ntp versions 1 through 4, and uses version 4 by default.",
@@ -54,6 +59,7 @@
     {
       "Number": "1.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "NTP authentication (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "NTP authentication verifies that time updates come from a trusted server, preventing\nbad actors from spoofing time or altering your clock.\nThe NTP authentication model is the opposite of the typical client-server authentication\nmodel. NTP authentication enables an NTP client or peer to authenticate time received\nfrom their servers and peers. It’s not used to authenticate NTP clients because NTP\nservers don’t care about the authenticity of their clients as they never accept any time\nfrom them.",
@@ -67,6 +73,7 @@
     {
       "Number": "1.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "DNS Configuration (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "It is recommended that a DNS server be defined for client resolver. This allows for the\nuse of hostnames when configuring services such as ntp or syslog.",
@@ -79,6 +86,7 @@
     {
       "Number": "1.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Logging (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Logging is a critical part of network security. Maintaining an audit trail of system activity\nlogs (syslog) can help identify configuration errors, understand past intrusions,\ntroubleshoot service disruptions, and react to probes and scans of the network.",
@@ -91,6 +99,7 @@
     {
       "Number": "1.1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "VLAN Management (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "VLAN 1 is a special VLAN that tags and handles most of the control plane traffic. VLAN\n1 is enabled on all trunks and ports by default. Ensure VLAN1 is pruned from all trunk\nand access ports that do not require it.",
@@ -103,6 +112,7 @@
     {
       "Number": "1.1.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Syslog with TLS support (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Syslog over TLS is a secure standard (RFC 5425) that encrypts log messages in transit\nusing Transport Layer Security. It protects sensitive operational and security data from\ninterception and tampering",
@@ -115,6 +125,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable AES-GCM Encryption of EOS Secrets (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "AES-GCM has been added as a method for storing symmetric secrets in EOS. This\napplies to secrets that must be used to remote systems, as found in NTP, TACACS+,\nand other places.\nA new secret type “8a”, which stands for AES-256-GCM encryption type, has been\nintroduced. Secrets can either be entered in type 0, plaintext, and automatically\nconverted or entered directly as type 8a. Upon accepting a value which is encrypted\nusing the new type “8a”, the CLI will validate the encrypted value to ensure that it is\ncorrectly encoded.",
@@ -127,6 +138,7 @@
     {
       "Number": "2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do not allow remote login without a password (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The default switch configuration allows usernames that are not password-protected to\nlog in only from the console. It is possible to configure the switch to allow unprotected\nusernames to log in from any port.",
@@ -139,6 +151,7 @@
     {
       "Number": "2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure an enable password (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The enable command controls access to Privileged EXEC and all configuration\ncommand modes. The enable password authorizes users to execute the enable\ncommand. When the enable password is set, the CLI displays a password prompt when\na user attempts to enter Privileged EXEC mode.",
@@ -151,6 +164,7 @@
     {
       "Number": "2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create a password complexity policy (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A password policy can be used to mandate password requirements",
@@ -164,6 +178,7 @@
     {
       "Number": "2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify root login is disabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "EOS can be configured to allow logging in as root directly by using the aaa root secret\nconfig command. This should be not be enabled. An authenticated, authorized user can\nobtain superuser access after logging in by accessing the bash shell if permitted.",
@@ -175,6 +190,7 @@
     {
       "Number": "2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Roles (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A role consists of rules that permit or deny access to a set of commands within specified\ncommand modes.",
@@ -188,6 +204,7 @@
     {
       "Number": "2.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Idle Timeout (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Tine out access to the console after a period of inactivity.",
@@ -199,6 +216,7 @@
     {
       "Number": "2.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Emergency Console Access (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Authentication for administrative access to the device should be required at all times. A\nsingle account should be created on the device's local database for use in an\nemergency such as when the authentication server is down or connectivity between the\ndevice and the authentication server is not operable. The console or emergency\naccount logon credentials should be stored in a secure location. SHA512 password\nhash should always be used and is the default in EOS.",
@@ -210,6 +228,7 @@
     {
       "Number": "2.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure TACACS+/RADIUS server (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The switch defines a TACACS+ server connection by its address and port. It is\nrecommended to use two or more authentication servers for the purpose of granting\nadministrative access.",
@@ -221,6 +240,7 @@
     {
       "Number": "2.5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Server Groups (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "A server group is a collection of servers associated with a single group name.\nSubsequent authorization and authentication commands can access all servers in a\ngroup by invoking the group name. The switch supports TACACS+ and RADIUS server\ngroups.",
@@ -233,6 +253,7 @@
     {
       "Number": "2.5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Authentication, Authorization, and Accounting (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The use of Authentication, Authorization, and Accounting (AAA) affords the best\nmethods for controlling user access, authorization levels, and activity logging. By\nenabling AAA on the switches in conjunction with an authentication server such as\nTACACS+ or RADIUS the administrators can easily add or remove user accounts, add\nor remove command authorizations, and maintain a log of user activity.",
@@ -246,6 +267,7 @@
     {
       "Number": "2.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Limit SSH Access Only To The Network Management Segment (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The network element should only allow management connections for administrative\naccess from hosts residing in the management network. It is recommended to review\nthe configuration and verify management access to the device is allowed only from\nhosts within the management network.",
@@ -258,6 +280,7 @@
     {
       "Number": "2.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Idle Timeout for SSH to 10 Minutes or Less (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Idle ssh sessions can be re-used by unathorized users who have access to an unlocked\nworkstation where a network admin has connected to network devices via ssh and has\nstepped away.",
@@ -269,6 +292,7 @@
     {
       "Number": "2.6.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Remove cryptographically weak algorithms (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Outdated and insecure ciphers and algorithms should not be used.",
@@ -281,6 +305,7 @@
     {
       "Number": "2.7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Limit SNMP Access To Management VRF (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "SNMP access should be restricted to the management vrf.",
@@ -293,6 +318,7 @@
     {
       "Number": "2.7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SNMP Community (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Only allow SNMP read access and ensure that the default or well-known SNMP\ncommunity strings public and private are not used. An ACL should be used to further\nrestrict which remote hosts can query the switch.",
@@ -306,6 +332,7 @@
     {
       "Number": "2.7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use SNMPv3 Instead of Earlier Versions (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The network element should use SNMP Version 3 for any SNMP agent configured on\nthe device.",
@@ -319,6 +346,7 @@
     {
       "Number": "2.9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Login Banner (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "The login banner precedes the login prompt. Use a login banner to warn against\nunauthorized network access attempts or other messages to users.",
@@ -331,6 +359,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Telnet access (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Telnet transmits credentials and data in cleartext. It is disabled by default and should\nnot be enabled.",
@@ -343,6 +372,7 @@
     {
       "Number": "2.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "API access using https (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The Arista Command eAPI is a simple and complete API that allows you to configure\nand monitor your Arista switches. Once the API is enabled, the switch accepts HTTPS\nrequests containing a list of industry standard CLI commands, and responds with\nmachine-readable output and errors serialized in JSON (served over HTTP or HTTPS).\nHTTP can be enabled but should be left disabled.",
@@ -355,6 +385,7 @@
     {
       "Number": "3.1.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "OSPF Interface Authentication (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "OSPF authentication secures routing updates by verifying the identity of neighboring\nrouters, preventing malicious devices from injecting false routing information.\nThe OSPFv2 Secure Hash Algorithms (SHA) Authentication support as defined in RFC\n5709 supports the configuration of SHA1, SHA256, SHA384 and SHA512 Message-\nDigest authentication as an alternative to the MD5 Message-Digest authentication.",
@@ -367,6 +398,7 @@
     {
       "Number": "3.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "ISIS Interface and Instance Authentication (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable authentication of ISIS hellos on interfaces and LSPs, CSNPs, and PSNPs for\nthe protocol instance.",
@@ -378,6 +410,7 @@
     {
       "Number": "3.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "BGP Authentication (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "The neighbor password command enables authentication on a TCP connection with a\nBGP peer",
@@ -390,6 +423,7 @@
     {
       "Number": "3.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "BGP TCP Authentication Option (TCP-AO) (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "BGP TCP Authentication Option (TCP-AO) (RFC 5925) support adds a new option for\nBGP message and TCP segments authentication using superior hashing algorithms\nsuch as HMACs and CMACs as an improvement over TCP MD5, with stronger hashing\nalgorithms providing higher security and protection against replays attacks. It also\nprovides better key management by coordinating between the endpoints to rotate to a\nnew secret key or the master key tuple (MKT) without resetting the TCP connection.",

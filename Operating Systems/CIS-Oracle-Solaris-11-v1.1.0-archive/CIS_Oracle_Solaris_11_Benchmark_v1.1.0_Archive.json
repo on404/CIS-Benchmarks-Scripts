@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Oracle Solaris 11 Benchmark v1.1.0 (archived)",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Use the Latest Package Updates (Not Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The Solaris 11 OS should be periodically updated to install or upgrade software packages\nthat will enhance the security, reliability, and performance of the system.",
@@ -15,6 +17,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Local-only Graphical Login Environment (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The graphical login service provides the capability of logging into the system using an X-\nwindows type interface from the console. If graphical login access for the console is\nrequired, leave the service in local-only mode.",
@@ -25,6 +28,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure sendmail Service for Local-Only Mode (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "In Solaris 11, the sendmail service is set to local only mode by default. This means that\nusers on remote systems cannot connect to the sendmail service, eliminating the\npossibility of a remote exploit attack against some future sendmail vulnerability. Leaving\nsendmail in local-only mode permits mail to be sent out from the local system. If the local\nsystem will not be processing or sending any mail, this service can be disabled.\nHowever, if sendmail is disabled completely, email messages sent to the root account\n(such as cron job output or audit service warnings) will fail to be delivered.\nAn alternative approach is to disable the sendmail service and create a cron job to\nprocess all mail that is queued on the local system, sending it to a relay host defined in the\nsendmail.cf file. It is recommended that sendmail be left in local-only mode unless there\nis a specific requirement to completely disable it.",
@@ -35,6 +39,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable RPC Encryption Key (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The keyserv service is only required for sites that are using the Secure RPC mechanism.\nThe most common use for Secure RPC on Solaris machines is \"secure NFS\", which uses the\nSecure RPC mechanism to provide higher levels of security than the standard NFS\nprotocols. (\"Secure NFS\" is unrelated to Kerberos authentication as a mechanism for\nproviding higher levels of NFS security. \"Kerberized\" NFS does not require the keyserv\nservice to be running.)",
@@ -45,6 +50,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable NIS Server Services (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The NIS server software is not installed by default and is only required on systems that are\nacting as an NIS server for the local site. Typically there are only a small number of NIS\nservers on any given network. These services are disabled by default unless the system has\nbeen previously configured to act as a NIS server.",
@@ -55,6 +61,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable NIS Client Services (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "If the local site is not using the NIS naming service to distribute system and user\nconfiguration information, this service may be disabled. This service is disabled by default\nunless the NIS service has been installed and configured on the system.",
@@ -65,6 +72,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Kerberos TGT Expiration Warning (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The Kerberos TGT warning service is used to warn users when their Kerberos tickets are\nabout expire or to renew those tickets before they expire. This service is not used if\nKerberos has not been configured. This service is configured to be \"local only\" by default.",
@@ -75,6 +83,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Generic Security Services (GSS) (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The GSS API is a security abstraction layer that is designed to make it easier for developers\nto integrate with different authentication schemes. It is most commonly used in\napplications for sites that use Kerberos for network authentication, though it can also allow\napplications to interoperate with other authentication schemes.",
@@ -85,6 +94,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Removable Volume Manager (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The HAL-aware removable volume manager in the Solaris 11 OS automatically mounts\nexternal devices for users whenever the device is attached to the system. These devices\ninclude CD-R, CD-RW, floppies, DVD, USB and 1394 mass storage devices. See the\nrmvolmgr(1M) manual page for more details.",
@@ -95,6 +105,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable automount Service (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The automount daemon is normally used to automatically mount NFS file systems from\nremote file servers when needed. However, the automount daemon can also be configured\nto mount local (loopback) file systems as well, which may include local user home\ndirectories, depending on the system configuration.",
@@ -105,6 +116,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Apache Service (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The Apache service provides an instance of the Apache web server.",
@@ -116,6 +128,7 @@
     {
       "Number": "2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Local-only RPC Port Mapping Service (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Remote Procedure Call (RPC) is used by many services within the Solaris 11 operating\nsystem. Some of these services allow external connections to use the service (e.g. NFS, NIS).\nBy default, the Solaris 11 OS configures this service to be local only.",
@@ -126,6 +139,7 @@
     {
       "Number": "2.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure TCP Wrappers (Not Scored)",
       "Profile Applicability": " Level 1",
       "Description": "TCP Wrappers is a host-based access control system that allows administrators to control\nwho has access to various network services based on the IP address of the remote end of\nthe connection. TCP Wrappers also provide logging information via syslog about both\nsuccessful and unsuccessful connections.",
@@ -136,6 +150,7 @@
     {
       "Number": "2.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Telnet Service (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The telnet daemon, which accepts connections from users from other systems via the\ntelnet protocol and can be used for remote shell access.",
@@ -146,6 +161,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict Core Dumps to Protected Directory (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The action described in this section creates a protected directory to store core dumps and\nalso causes the system to create a log entry whenever a regular process dumps core.",
@@ -156,6 +172,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Stack Protection (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Buffer overflow exploits have been the basis for many highly publicized compromises and\ndefacements of large numbers of Internet connected systems. Many of the automated tools\nin use by system attackers exploit well-known buffer overflow problems in vendor-\nsupplied and third party software.",
@@ -166,6 +183,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Strong TCP Sequence Number Generation (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The variable TCP_STRONG_ISS defines the mechanism used for TCP initial sequence\nnumber generation. If an attacker can predict the next sequence number, it is possible to\ninject fraudulent packets into the data stream to hijack the session.",
@@ -176,6 +194,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Source Packet Forwarding (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "This setting controls whether the IPv4 or IPv6 configuration will forward packets with IPv4\nrouting options or IPv6 routing headers.",
@@ -186,6 +205,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Directed Broadcast Packet Forwarding (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "This setting controls whether Solaris forwards broadcast packets for a specific network if it\nis directly connected to the machine.",
@@ -196,6 +216,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Response to ICMP Timestamp Requests (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "This setting controls whether Solaris will respond to ICMP timestamp requests.",
@@ -207,6 +228,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Response to ICMP Broadcast Timestamp Requests (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "This setting controls whether Solaris will respond to ICMP broadcast timestamp requests.",
@@ -218,6 +240,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Response to ICMP Broadcast Netmask Requests (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "This setting controls whether Solaris will respond to ICMP broadcast netmask requests.",
@@ -228,6 +251,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Response to Broadcast ICMPv4 Echo Request (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "This setting controls whether Solaris responds to broadcast ICMPv4 echo requests.",
@@ -238,6 +262,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Response to Multicast Echo Request (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "These settings control whether Solaris responds to multicast IPv4 and IPv6 echo requests.",
@@ -248,6 +273,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ignore ICMP Redirect Messages (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "These settings control whether Solaris will ignore ICMP redirect messages.",
@@ -258,6 +284,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Strict Multihoming (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "These settings control whether a packet arriving on a non-forwarding interface can be\naccepted for an IP address that is not explicitly configured on that interface.",
@@ -268,6 +295,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable ICMP Redirect Messages (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "These setting controls whether Solaris sends ICMPv4 and ICMPv6 redirect messages.",
@@ -278,6 +306,7 @@
     {
       "Number": "3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable TCP Reverse IP Source Routing (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "This setting controls whether TCP reverses the IP source routing option for incoming\nconnections.",
@@ -288,6 +317,7 @@
     {
       "Number": "3.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Maximum Number of Half-open TCP Connections (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "This setting controls how many half-open connections can exist for a TCP port.",
@@ -298,6 +328,7 @@
     {
       "Number": "3.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Maximum Number of Incoming Connections (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "This setting controls the maximum number of incoming connections that can be accepted\non a TCP port.",
@@ -308,6 +339,7 @@
     {
       "Number": "3.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Network Routing (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The network routing daemon, in.routed, manages network routing tables. If enabled, it\nperiodically supplies copies of the system's routing tables to any directly connected hosts\nand networks and picks up routes supplied to it from other networks and hosts.",
@@ -318,6 +350,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create CIS Audit Class (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "To group a set of related audit events, the Solaris Audit service provides the ability for sites\nto define their own audit classes that contain just those events that the site wants to audit.",
@@ -328,6 +361,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Auditing of Incoming Network Connections (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The Solaris Audit service can be configured to record incoming network connections to any\nlistening service running on the system.",
@@ -338,6 +372,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Auditing of File Metadata Modification Events (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The Solaris Audit service can be configured to record file metadata modification events for\nevery process running on the system. This will allow the auditing service to determine\nwhen file ownership, permissions and related information is changed.",
@@ -348,6 +383,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable Auditing of Process and Privilege Events (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The Solaris Audit service can be configured to record the use of privileges by processes\nrunning on the system. This will capture events such as the setting of UID and GID values,\nsetting of privileges, as well as the use of functionality such as chroot(2).",
@@ -358,6 +394,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Solaris Auditing (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Solaris auditing service keeps a record of how a system is being used. Solaris auditing can\nbe configured to record different classes of events based upon site policy. This\nrecommendation will set and verify a consensus-developed auditing policy. That said, all\norganizations are encouraged to tailor this policy based upon their specific needs. For more\ninformation on the Solaris auditing service including how to filter and view events, see the\nOracle Solaris product documentation.\nThe \"cis\" class is a \"custom class\" that CIS recommends creating that includes specifically\nthose events that are of interest (defined in the sections above). In addition to those events,\nthis recommendation also includes auditing of login and logout (lo) events, administrative\n(ad) events, file transfer (ft) events, and command execution (ex) events.\nThis recommendation also configures the Solaris auditing service to capture and report\ncommand line arguments (for command execution events) and the zone name in which a\ncommand was executed (for global and non-global zones). Further, this recommendation\nsets a disk utilization threshold of 1%. If this threshold is crossed (for the volume that\nincludes /var/audit), then a warning e-mail will be sent to advise the system\nadministrators that audit events may be lost if the disk becomes full. Finally, this\nrecommendation will also ensure that new audit trails are created at the start of each new\nday (to help keep the size of the files small to facilitate analysis).",
@@ -368,6 +405,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Default Service File Creation Mask (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The default system file creation mask applies to processes that are started by init -\nincluding most system services. To ensure that files are not created with write access to\nanyone other than their owner, the default file creation mask should be set to 022. Some\nsites with more stringent security requirements may prefer to set this value to 077 to\neliminate all permissions for group and world. Note that changing this value from the\nSolaris default of 022 may negatively impact services that may not be able to operate with\na stricter setting.",
@@ -378,6 +416,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Sticky Bit on World Writable Directories (Not Scored)",
       "Profile Applicability": " Level 1",
       "Description": "When the so-called sticky bit (set with chmod +t) is set on a directory, then only the owner\nof a file may remove that file from the directory (as opposed to the usual behavior where\nanybody with write access to that directory may remove the file).",
@@ -388,6 +427,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable login: Services on Serial Ports (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The svccfg command provides service administration for the lower level of the Service\nAccess Facility hierarchy and can be used to disable the ability to login on a particular port.",
@@ -398,6 +438,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable \"nobody\" Access for RPC Encryption Key Storage Service (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "This action listed prevents keyserv from using default keys for the nobody user, effectively\nstopping the nobody user from accessing information via Secure RPC.",
@@ -408,6 +449,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable X11 Forwarding for SSH (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The 'X11 Forwarding' parameter defined within the /etc/ssh/sshd_config file specifies\nwhether or not X11 Forwarding via SSH is enabled on the server: The Secure Shell service\nprovides an encrypted 'tunnel' for the data traffic passing through it. While commonly used\nto substitute for clear-text, CLI-based remote connections such as telnet, Secure Shell can\nbe used to forward an 'X Window' session through the encrypted tunnel, allowing the\nremote user to have a GUI interface.",
@@ -418,6 +460,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Limit Consecutive Login Attempts for SSH (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The 'MaxAuthTries' parameter in the /etc/ssh/sshd_config file specifies the maximum\nnumber of authentication attempts permitted per connection. By restricting the number of\nfailed authentication attempts before the server terminates the connection, malicious users\nare blocked from gaining access to the host by using repetitive brute-force login exploits.",
@@ -428,6 +471,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Rhost-based Authentication for SSH (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The IgnoreRhosts parameter specifies that existing .rhosts and .shosts files, which\nmay apply to application rather than user logins, will not be used in\nRhostsRSAAuthentication or HostbasedAuthentication.",
@@ -438,6 +482,7 @@
     {
       "Number": "6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable root login for SSH (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The PermitRootLogin value (in /etc/ssh/sshd_config) allows for direct root login by a\nremote user/application to resources on the local host.",
@@ -448,6 +493,7 @@
     {
       "Number": "6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Blocking Authentication Using Empty/Null Passwords for SSH (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The PermitEmptyPasswords value allows for direct login through SSH without a password\nby a remote user/application to resources on the local host in the same way a standard\nremote login would.",
@@ -458,6 +504,7 @@
     {
       "Number": "6.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Host-based Authentication for Login-based Services (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The .rhosts files are used for automatic login to remote hosts and contain username and\nhostname combinations. The .rhosts files are unencrypted (usually group- or world-\nreadable) and present a serious risk in that a malicious user could use the information\nwithin to gain access to a remote host with the privileges of the original application or user.",
@@ -468,6 +515,7 @@
     {
       "Number": "6.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict FTP Use (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "If FTP is permitted to be used on the system, the file /etc/ftpd/ftpusers is used to\nspecify a list of users who are not allowed to access the system via FTP.",
@@ -478,6 +526,7 @@
     {
       "Number": "6.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Delay between Failed Login Attempts to 4 (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The SLEEPTIME variable in the /etc/default/login file controls the number of seconds to\nwait before printing the \"login incorrect\" message when a bad password is provided.",
@@ -488,6 +537,7 @@
     {
       "Number": "6.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Remove Autologin Capabilities from the GNOME desktop (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The GNOME Display Manager is used for login session management. See the manual page\ngdm(1) for more information. By default, GNOME automatic login is defined in pam.conf(4)\nto allow users to access the system without a password.",
@@ -498,6 +548,7 @@
     {
       "Number": "6.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Default Screen Lock for GNOME Users (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The timeout parameter dictates the invocation of a password-protected screen saver after\na specified time of keyboard and mouse inactivity, specific to the xscreensaver application\nused in the GNOME windowing environment.",
@@ -508,6 +559,7 @@
     {
       "Number": "6.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict at/cron to Authorized Users (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The cron.allow and at.allow files contain a list of users who are allowed to run the\ncrontab and at commands to submit jobs to be run at scheduled intervals.",
@@ -518,6 +570,7 @@
     {
       "Number": "6.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict root Login to System Console (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Privileged access to the system via root must be accountable to a particular user.",
@@ -528,6 +581,7 @@
     {
       "Number": "6.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Retry Limit for Account Lockout (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The RETRIES parameter is the number of failed login attempts a user is allowed before\nbeing disconnected from the system and forced to reconnect. When LOCK_AFTER_RETRIES\nis set in /etc/security/policy.conf, then the user's account is locked after this many\nfailed retries (the account can only be unlocked by the administrator using the command:\npasswd -u <username>). The account lockout threshold (RETRIES parameter) restricts the\nnumber of failed login attempts allowed before requiring the offending account be locked.\nThe lockout requirement will help block malicious users from gaining access to the host via\nautomated, repetitive brute-force login exploits--trying different passwords until one fits a\nuser name.",
@@ -538,6 +592,7 @@
     {
       "Number": "6.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set EEPROM Security Mode and Log Failed Access (SPARC) (Not Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Oracle SPARC systems support the use of a EEPROM password for the console.",
@@ -548,6 +603,7 @@
     {
       "Number": "6.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the GRUB Menu (Intel) (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "GRUB is a boot loader for x64 based systems that permits loading an OS image from any\nlocation. Oracle x64 systems support the use of a GRUB Menu password for the console.",
@@ -558,6 +614,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Password Expiration Parameters on Active Accounts (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The characteristics of an operating system that make 'user identification' via password a\nsecure and workable solution is the combination of settings chosen. By requiring that a\nseries of password-choices be security-centric, it reduces the risk of a malicious user\nbreaking the password through dictionary/brute force attacks or fortuitous guessing based\nupon 'social engineering.' A basic password security strategy is requiring a new password\nto be chosen every 45-90 days, so that repeated attempts to gain entry by brute-force\ntactics will fail when a new password is chosen, which requires starting over again to break\nthe new password.",
@@ -568,6 +625,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Strong Password Creation Policies (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The variables in the /etc/default/passwd file indicate various strategies for creating\ndifferences required between an old and a new password. As requiring users to select a\nspecific numbers of differences between the characters in the existing password and the\nnew one can strengthen the password by increasing the symbol-set space, to further\nincrease the difficulty of breaking any password by brute-force attacks, these values should\nbe set as appropriate to the needs of the user.",
@@ -578,6 +636,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Default umask for users (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The default umask(1) determines the permissions of files created by users. The user\ncreating the file has the discretion of making their files and directories readable by others\nvia the chmod(1) command. Users who wish to allow their files and directories to be\nreadable by others by default may choose a different default umask by inserting the umask\ncommand into the standard shell configuration files (.profile, .cshrc, etc.) in their home\ndirectories.",
@@ -588,6 +647,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set Default File Creation Mask for FTP Users (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "If FTP is permitted, set a strong, default file creation mask to apply to files created by the\nFTP server.",
@@ -598,6 +658,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set \"mesg n\" as Default for All Users (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The \"mesg n\" command blocks attempts to use the write or talk commands to contact\nusers at their terminals, but has the side effect of slightly strengthening permissions on the\nuser's tty device.",
@@ -608,6 +669,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Lock Inactive User Accounts (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Guidelines published by the U.S. Department of Defense specify that user accounts must be\nlocked out after 35 days of inactivity. This number may vary based on the particular site's\npolicy.",
@@ -618,6 +680,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Create Warnings for Standard Login Services (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The contents of the /etc/issue file are displayed prior to the login prompt on the system's\nconsole and serial devices and also prior to logins via telnet and Secure Shell. The\ncontents of the /etc/motd file are generally displayed after all successful logins, regardless\nfrom where the user is logging in.",
@@ -628,6 +691,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable a Warning Banner for the SSH Service (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The contents of the Banner string in the /etc/ssh/sshd_config file are sent to the remote\nuser before authentication is allowed, requiring that the user read the legal caution.",
@@ -638,6 +702,7 @@
     {
       "Number": "8.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable a Warning Banner for the GNOME Service (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The GNOME Display Manager is used for login session management. See the manual page\ngdm(1) for more information on configuration of the settings, which can be user- or group\nspecific.",
@@ -648,6 +713,7 @@
     {
       "Number": "8.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Enable a Warning Banner for the FTP service (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The action for this item sets a warning message for FTP users before they log in.",
@@ -658,6 +724,7 @@
     {
       "Number": "8.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check that the Banner Setting for telnet is Null (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The BANNER variable in the file /etc/default/telnetd can be used to display text before\nthe telnet login prompt. Traditionally, it has been used to display the OS level of the target\nsystem.",
@@ -668,6 +735,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Remote Consoles (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The consadm command can be used to select or display alternate console devices.",
@@ -678,6 +746,7 @@
     {
       "Number": "9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify System File Permissions (Not Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The pkg verify and command checks the accuracy of installed directory structures and\nfiles.",
@@ -688,6 +757,7 @@
     {
       "Number": "9.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify System Account Default Passwords (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "There are a number of accounts provided with the Solaris OS that are used to manage\napplications and are not intended to provide an interactive shell. These accounts are\ndelivered either in a locked or non-login state. Oracle does not support nor recommend\nchanging the passwords associated with these accounts.",
@@ -698,6 +768,7 @@
     {
       "Number": "9.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Password Fields are Not Empty (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "An account with an empty password field means that anybody may log in as that user\nwithout providing a password at all (assuming that the value PASSREQ=NO is set in\n/etc/default/login).",
@@ -708,6 +779,7 @@
     {
       "Number": "9.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Verify No UID 0 Accounts Exist Other than root (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Any account with UID 0 has superuser rights on the system.",
@@ -718,6 +790,7 @@
     {
       "Number": "9.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root PATH Integrity (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The root user can execute any command on the system and could be tricked into executing\nprograms if the PATH is not set correctly.",
@@ -728,6 +801,7 @@
     {
       "Number": "9.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check Permissions on User Home Directories (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "While the system administrator can establish secure permissions for users' home\ndirectories, the users can easily override these.",
@@ -738,6 +812,7 @@
     {
       "Number": "9.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check Permissions on User \".\" (Hidden) Files (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "While the system administrator can establish secure permissions for users' \"dot\" files, the\nusers can easily override these.",
@@ -748,6 +823,7 @@
     {
       "Number": "9.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check Permissions on User .netrc Files (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "While the system administrator can establish secure permissions for users' .netrc files,\nthe users can easily override these.",
@@ -758,6 +834,7 @@
     {
       "Number": "9.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Presence of User .rhosts Files (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "While no .rhosts files are shipped with Solaris, users can easily create them.",
@@ -768,6 +845,7 @@
     {
       "Number": "9.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check Groups in passwd(4) (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Over time, system administration errors and changes can lead to groups being defined in\npasswd(4) but not in group(4).",
@@ -778,6 +856,7 @@
     {
       "Number": "9.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check That Users Are Assigned Home Directories (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "passwd(4) defines a home directory that each user is placed in upon login. If there is no\ndefined home directory, a user will be placed in / and will not be able to write any files or\nhave local environment variables set.",
@@ -788,6 +867,7 @@
     {
       "Number": "9.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check That Defined Home Directories Exist (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Users can be defined to have a home directory in passwd(4), even if the directory does not\nactually exist.",
@@ -798,6 +878,7 @@
     {
       "Number": "9.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check User Home Directory Ownership (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The user home directory is space defined for the particular user to set local environment\nvariables and to store personal files.",
@@ -808,6 +889,7 @@
     {
       "Number": "9.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Duplicate UIDs (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Although the useradd program will not let you create a duplicate User ID (UID), it is\npossible for an administrator to manually modify passwd(4) and change the UID field.",
@@ -818,6 +900,7 @@
     {
       "Number": "9.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Duplicate GIDs (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Although the groupadd program will not let you create a duplicate Group ID (GID), it is\npossible for an administrator to manually modify group(4) and change the GID field.",
@@ -828,6 +911,7 @@
     {
       "Number": "9.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check That Reserved UIDs Are Assigned to System Accounts (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Traditionally, Unix systems have established \"reserved\" UIDs (0-99 range) intended for\nsystem accounts.",
@@ -838,6 +922,7 @@
     {
       "Number": "9.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Duplicate User Names (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Although the useradd program will not let you create a duplicate user name, it is possible\nfor an administrator to manually modify passwd(4) and change the user name.",
@@ -848,6 +933,7 @@
     {
       "Number": "9.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Duplicate Group Names (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Although the groupadd program will not let you create a duplicate group name, it is\npossible for an administrator to manually modify group(4) and change the group name.",
@@ -858,6 +944,7 @@
     {
       "Number": "9.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Presence of User .netrc Files (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The .netrc file contains data for logging into a remote host for file transfers via FTP.",
@@ -868,6 +955,7 @@
     {
       "Number": "9.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Check for Presence of User .forward Files (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The .forward file specifies an email address to which a user's mail is forwarded.",
@@ -878,6 +966,7 @@
     {
       "Number": "9.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Find World Writable Files (Not Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Unix-based systems support variable settings to control access to files. World-writable files\nare the least secure. See the chmod(2) man page for more information.",
@@ -888,6 +977,7 @@
     {
       "Number": "9.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Find SUID/SGID System Executables (Not Scored)",
       "Profile Applicability": " Level 1",
       "Description": "The owner of a file can set the file's permissions to run with the owner's or group's\npermissions, even if the user running the program is not the owner or a member of the\ngroup. The most common reason for a SUID/SGID program is to enable users to perform\nfunctions (such as changing their password), which requires root privileges.",
@@ -898,6 +988,7 @@
     {
       "Number": "9.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Find Un-owned Files and Directories (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Sometimes when administrators delete users from the password file they neglect to\nremove all files owned by those users from the system.",
@@ -908,6 +999,7 @@
     {
       "Number": "9.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Find Files and Directories with Extended Attributes (Scored)",
       "Profile Applicability": " Level 1",
       "Description": "Extended attributes are implemented as files in a \"shadow\" file system that is not generally\nvisible via normal administration commands without special arguments.",
@@ -918,6 +1010,7 @@
     {
       "Number": "10.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "SN.1 Restrict access to suspend feature (Not Scored)",
       "Profile Applicability": " Level 2",
       "Description": "Solaris 11 does not enable the suspend capability by default and now uses the poweradm\ncommand to suspend the system.",
@@ -928,6 +1021,7 @@
     {
       "Number": "10.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "SN.2 Remove Support for Internet Services (inetd) (Not Scored)",
       "Profile Applicability": " Level 2",
       "Description": "If the actions in this section result in disabling all inetd-based services, then there is no\npoint in running inetd at boot time.",

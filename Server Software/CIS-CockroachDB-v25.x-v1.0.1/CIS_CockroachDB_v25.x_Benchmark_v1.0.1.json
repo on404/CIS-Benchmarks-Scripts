@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS CockroachDB v25.x Benchmark v1.0.1",
   "document_version": "1.0.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Obtain the binary from an official and trusted source and verify the SHA-256 sum after downloading. (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB server binaries and supporting tools must be obtained only from official\nCockroach Labs release sources and verified using the published SHA‑256 checksum\nbefore installation.\nThe canonical sources for CockroachDB self‑hosted binaries are:\nThe CockroachDB Releases pages, which link to official versioned binaries.\nhttps://binaries.cockroachdb.com/(binary distribution site), which hosts\nrelease artifacts such as full binaries and associated checksum files.\nFor FIPS‑ready runtimes, Cockroach Labs publishes per‑version download links and\ncorresponding SHA‑256 checksum files (e.g., cockroach-v25.4.0.linux-amd64-\nfips.tgz and cockroach-v25.4.0.linux-amd64-fips.tgz.sha256sum) on the\nofficial documentation site and serves them from binaries.cockroachdb.com.\nAdministrators must verify that the locally computed SHA‑256 checksum of any\ndownloaded CockroachDB binary matches the corresponding checksum value\npublished by Cockroach Labs before using it for installation or upgrade.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CockroachDB systemd Service Files Are Enabled (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Confirm, and correct if necessary, that the CockroachDB systemd service is enabled on\nLinux-based systems.\nThis ensures CockroachDB starts automatically at system boot, recovers gracefully\nfrom crashes, and is consistently managed under a dedicated non-root service account.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CockroachDB Cluster is Initialized Securely with TLS (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB clusters must be initialized and operated in secure mode so that all inter-\nnode and client-node communication uses TLS with certificates signed by a trusted CA.\nCockroachDB's production documentation strongly recommends running secure\nclusters (with --certs-dir and valid certificates) instead of using --insecure,\nwhich disables all encryption and authentication.\nNodes must:\nStart with valid TLS certificates in a --certs-dir directory: ca.crt,\nnode.crt, node.key.\nUse mutual TLS between nodes and TLS between clients and nodes.\nAvoid --insecure in all production deployments.\nThe controls in this section establish the baseline secure configuration for\nCockroachDB using TLS-encrypted TCP/IP communication. Additional hardening\noptions, such as using UNIX domain sockets for local connections, may be\nintroduced in later controls. These options do not replace or invalidate the secure\nconfiguration defined here, instead they provide complementary, defense-in-\ndepth enhancements where applicable.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do Not Use the --insecure Flag in Production Environments Under Any Circumstances (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB supports an --insecure startup option that disables all node-to-node\nand client-to-node encryption, authentication, and certificate validation. When started in\nthis mode, the cluster operates entirely without Transport Layer Security (TLS), allowing\nunauthenticated and unencrypted connections.\nThis option exists only for initial testing or ephemeral local development. It must never\nbe used in production or multi-node environments, where it exposes the cluster to\ninterception, tampering, or unauthorized node participation.",
@@ -57,6 +62,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure All Cluster Nodes Are Running the Exact Same Version, Including the Patch Release Number (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "All CockroachDB nodes in a self‑hosted cluster must run the same major, minor, and\npatch version of the CockroachDB binary. The docs explicitly recommend that \"all\ncluster nodes are running exactly the same CockroachDB version, including the patch\nrelease version number,\" and call out version mismatch as an essential alert condition.\nMixed versions usually occur when:\nA rolling upgrade was started but not completed.\nSome nodes were missed during upgrade or restarted with an outdated\nbinary.\nManual differences in binaries were introduced.\nCockroachDB supports rolling upgrades by updating one node at a time, but the\nexpectation is that after the upgrade is complete, all nodes are on the same patch\nversion.",
@@ -70,6 +76,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Establish a Process for Rolling Upgrades to Apply Security Patches Without Downtime (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB supports rolling upgrades, allowing administrators to apply security\npatches, minor version updates, and configuration changes without cluster downtime. A\nrolling upgrade updates one node at a time, while the remaining nodes continue serving\ntraffic and maintaining quorum.\nEstablishing a formal, documented rolling upgrade process ensures consistent patch\napplication, reduces service disruption, and maintains the cluster's integrity and\navailability. This process must include pre-upgrade validation, stepwise node restarts,\nhealth verification, and post-upgrade finalization.",
@@ -83,6 +90,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Encryption at Rest Keys Are Managed by an External KMS and Retrieved at Startup (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB supports the use of external key management systems (KMS), such as\nHashiCorp Vault, to securely manage and deliver encryption keys used for encryption at\nrest. External key managers provide a centralized and auditable way to store and rotate\nkeys and supply them dynamically to CockroachDB at startup.\nBy retrieving keys securely at runtime instead of storing them on local disks or in\nconfiguration files, administrators can reduce the risk of key exposure and strengthen\ncompliance with data protection standards.",
@@ -96,6 +104,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Network Time Protocol (NTP) Service Is Configured for Cluster Clock Synchronization (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB requires moderate levels of clock synchronization to preserve data\nconsistency. When a node detects that its clock is out of sync with at least half of the\nother nodes in the cluster by 80% of the maximum offset allowed (500 ms by default), it\nwill spontaneously shut down to avoid consistency anomalies.\nAdministrators must run clock synchronization software (for example, NTP or chrony) on\neach node and use compatible time sources (e.g. Google Public NTP, Amazon Time\nSync Service) that implement leap-second smearing consistently across the cluster.\nCockroachDB does not install or configure NTP automatically, this must be done at the\nOS or platform level.",
@@ -108,6 +117,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Each CockroachDB Node Runs as a Dedicated Process on a Separate Host (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "For all self-hosted VM or bare-metal production deployments (on-premises or on cloud\nproviders like AWS, GCP, Azure), each CockroachDB node must run as a single,\ndedicated cockroach start process on its own physical or virtual machine (VM).\nIt is a critical violation of best practices to co-locate multiple CockroachDB node\nprocesses on the same host, as this undermines the database's high-availability design\nand fault tolerance. Additionally, the data directory/storage volume for each node must\nbe unique and not shared across any other node.",
@@ -121,6 +131,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Do Not Grant Sudo Privileges to the CockroachDB Process User (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB should run under a dedicated, non-root operating system account that\nhas only the permissions required to read and write CockroachDB's data, log, and\ncertificate directories. This dedicated service user (commonly cockroach) must not be\ngranted sudo privileges or be included in any privileged system groups (such as\nwheel, sudo, or adm).\nAllowing the CockroachDB service account to escalate privileges could enable an\nattacker who compromises the database process to gain full control of the underlying\nhost. This violates the principle of least privilege and undermines system isolation.",
@@ -134,6 +145,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database Servers Are Isolated in a Separate Subnet with Restricted Ingress and Egress (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The core requirement is to deploy CockroachDB nodes on private, non-public networks\n(subnets, VLANs, or VPC private segments) and to use strict firewall or security group\nrules to control access to the required ports. This ensures the database is shielded from\nthe public internet and enforces least-privilege access.\nFor enhanced security, it is a best practice to separate the listen address for inter-\nnode communication from the listen address used for client SQL connections.\nThe three critical TCP ports to control are:\n26257 (SQL Traffic): Must be accessible only to application servers, and\nauthorized load balancers.\n8080 (DB Console): Must be highly restricted, ideally accessible only by\nadministrator networks or via secure tunneling (e.g., SSH).\nOther Port (e.g. 26357): Must be accessible only by other CockroachDB nodes.",
@@ -147,6 +159,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Disable Linux Memory Swapping to Prevent Performance and Stability Issues (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "For production CockroachDB deployments on Linux VMs or bare-metal, it is a critical\nrequirement to disable Linux memory swapping or ensure the system has adequate\nRAM to prevent swap usage. Swapping database memory pages to slow disk I/O\nintroduces severe and unpredictable latency, compromising the database's performance\nand stability.\nThe core strategy is to:\nProvision sufficient physical RAM (minimum 4 GiB RAM per vCPU in\nproduction).\nConfigure CockroachDB's memory limits (--cache and --max-sql-memory)\nconservatively to prevent the process from exceeding available RAM.",
@@ -160,6 +173,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Configure Transparent Huge Pages (THP) to madvise to Avoid Increased Memory Usage (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Linux Transparent Huge Pages (THP) is a kernel feature that automatically manages\nlarge memory pages to improve performance for some workloads. However, for\ndatabases such as CockroachDB, this behavior can cause unpredictable latency spikes,\nincreased memory fragmentation, and excessive CPU overhead due to THP\ndefragmentation.\nCockroach Labs recommends configuring THP to madvise instead of the default\nalways mode. This allows CockroachDB to control when huge pages are used without\nforcing the kernel to automatically allocate them for all processes.",
@@ -173,6 +187,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Set the File Descriptor Limit to at Least 15,000 to Accommodate Cluster Growth (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB can use a large number of open file descriptors, often more than is\navailable by default. Therefore, note the following recommendations.\nFor each CockroachDB node:\nAt a minimum, the file descriptors limit must be 1956 (1700 per store plus 256\nfor networking). If the limit is below this threshold, the node will not start.\nIt is recommended to set the file descriptors limit to unlimited; otherwise, the\nrecommended limit is at least 15000 (10000 per store plus 5000 for networking).\nThis higher limit ensures performance and accommodates cluster growth.\nWhen the file descriptors limit is not high enough to allocate the recommended\namounts, CockroachDB allocates 10000 per store and the rest for networking; if\nthis would result in networking getting less than 256, CockroachDB instead\nallocates 256 for networking and evenly splits the rest across stores.",
@@ -186,6 +201,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure CockroachDB Logging Is Enabled and Logs Are Securely Stored (Manual) (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB's built-in logging must remain enabled to capture database events, and\nlog files should be stored in a secure location with appropriate access restrictions. By\ndefault, CockroachDB produces log files for subsystems such as SQL, authentication,\nand cluster events. Although logging cannot be fully disabled, misconfiguration (e.g.,\nsetting --log-dir= empty or invalid) can prevent logs from being retained. Ensuring\nthat logging is active and directed to a secure directory provides an audit trail of activity.\nOnly the CockroachDB service account and authorized administrators should have\naccess.",
@@ -199,6 +215,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Log Rotation and Retention Settings Are Configured (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB log rotation and retention must be configured to prevent uncontrolled\ngrowth and to preserve an appropriate history window.\nCockroachDB supports per-group rotation parameters that control both individual file\nsize and total group retention. Each log file group can define:\nmax-file-size - maximum size of an individual log file before a new file is\ncreated.\nmax-group-size - total size (or number of files) to retain before older files are\npurged.\nBy default, CockroachDB rotates each file at ~10 MiB and keeps about 100 MiB (~10\nfiles) per group.",
@@ -212,6 +229,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Connection Authentication Logging Is Enabled (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB can log client connection attempts, successful logins, authentication\nfailures, and session disconnections through the SESSIONS logging channel.\nBy default, this channel's logging is disabled to minimize overhead on all clusters.\nEnabling connection and authentication logging ensures that each login event is\nrecorded with details such as the username, client host/IP address, and timestamp for\nboth connection and disconnection events.\nThese settings are controlled by two cluster parameters:\nserver.auth_log.sql_connections.enabled - logs connection open and\nclose events.\nserver.auth_log.sql_sessions.enabled - logs authentication\nsuccesses, failures, and session termination.\nBoth parameters must be set to true to enable comprehensive session logging.",
@@ -225,6 +243,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Database Monitoring and Alerting Are in Place (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "A robust monitoring and alerting system must be implemented for CockroachDB to\ncontinuously observe the health, performance, and security posture of the database\ncluster. CockroachDB exposes detailed metrics and events through its internal time-\nseries database and provides a built-in Admin UI (DB Console) for visualization.\nFor comprehensive observability, these metrics should be exported to an external\nmonitoring stack such as Prometheus and Grafana, and alerts should be configured\nusing tools like Alertmanager or equivalent monitoring services.\nKey aspects include:\nNode and Cluster Health: Live node count, replication status, and under-\nreplicated ranges.\nPerformance Metrics: Throughput, latency, and resource utilization (CPU,\nmemory, disk).\nSecurity Events: Frequent authentication failures, unusual query volume, or\nconfiguration changes.\nBackup and Job Status: Ensure scheduled tasks complete successfully.\nPlease find more information here:\nhttps://www.cockroachlabs.com/docs/stable/essential-metrics-self-hosted",
@@ -238,6 +257,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict Access Using Host-Based Authentication (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB uses a host-based authentication (HBA) configuration to control which\nSQL connection attempts are allowed to proceed and which authentication methods\nthey may use, based on the originating IP address and the SQL user. HBA rules are\nexpressed in a PostgreSQL‑compatible DSL and stored in the\nserver.host_based_authentication.configuration cluster setting; each rule defines a\nconnection type, database scope (currently always all), user, address (IP/CIDR), and\nauthentication method. By configuring this setting, administrators can explicitly restrict\ninbound SQL connections to approved network ranges and enforce the desired\nauthentication methods per origin, adding an application‑layer access‑control boundary\non top of network‑level controls.\nFor hardened deployments, HBA rules should permit connections only from trusted IP\naddresses or CIDR ranges and then require strong authentication methods such as TLS\nclient certificates (cert / cert-password / cert-scram-sha-256) or SCRAM-SHA-256\n(scram-sha-256), depending on organizational policy. Less restrictive methods like\npassword can be allowed where justified, but unauthenticated or trivially authenticated\nmethods such as trust should be avoided in production, and reject should be used as a\ncatch‑all deny rule for unintended origins.",
@@ -251,6 +271,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Restrict and Secure Password Authentication (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB self-hosted clusters support several authentication methods for SQL\nclients, including passwords, SCRAM-SHA-256, TLS client certificates, and others such\nas GSSAPI/Kerberos (Enterprise), JWT, LDAP/AD and OIDC. For production,\nCockroach Labs recommends using TLS client certificates instead of passwords, and\nprovides first-class support for SCRAM-SHA-256 as a stronger password-based\nmechanism where passwords are still required. In self-hosted environments, operators\ncan further restrict where and how password authentication is used by configuring the\nHBA rules (server.host_based_authentication.configuration) and by\nmanaging per-user authentication settings via SQL statements such as CREATE USER\nand ALTER USER.\nCockroachDB supports SCRAM-SHA-256 for storing and verifying password credentials\nand provides guidance for enabling SCRAM for new and existing users, including\nmigration from older cleartext/bcrypt formats. Operators can configure the cluster to\nencrypt new passwords using SCRAM-SHA-256\n(server.user_login.password_encryption = 'scram-sha-256') and allow\npre-hashed SCRAM passwords where strict isolation of cleartext credentials is required.\nFor hardened self-hosted deployments, passwords should be minimized and, where\nnecessary, protected with SCRAM-SHA-256 and constrained to specific users and client\norigins via HBA rules, while the majority of access relies on stronger certificate-based or\nexternally managed authentication mechanisms.",
@@ -264,6 +285,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Secure the root User and Administrative Roles (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The root user in CockroachDB has unrestricted administrative privileges across the\nentire cluster. Because compromise of root grants full control, its use must be tightly\nrestricted and secured. The root account should authenticate exclusively with TLS\nclient certificates (mTLS), and password authentication must be disabled.\nAccess to root should be limited to hardened administrative hosts (e.g., jump\nboxes/bastion hosts) via host-based access rules. The root user must not be used for\nday-to-day operations, routine queries, application access, or automated scripts;\ninstead, operational tasks should be performed using delegated roles with least\nprivilege.",
@@ -277,6 +299,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Centralize and Standardize User Management (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Self-hosted CockroachDB clusters should maintain consistent and centralized\nmanagement of database user identities to ensure secure, controlled, and predictable\naccess. CockroachDB supports several external authentication systems—such as\nOIDC, GSSAPI/Kerberos, and LDAP—but organizations may also centralize identity\nmanagement by standardizing how CockroachDB accounts are created, assigned roles,\nand deprovisioned.\nCentralizing user lifecycle processes reduces the risk of unmanaged or orphaned\naccounts and ensures that authentication and authorization policies are applied\nconsistently across environments. When possible, administrators should prefer\ncertificate-based authentication or integrate CockroachDB with an external identity\nprovider to unify identity governance.",
@@ -290,6 +313,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Backups Are Encrypted Using an External Method (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "In self-hosted CockroachDB deployments, the Encryption-at-Rest (EAR) feature\nencrypts only the node's local on-disk data, including SSTables, write-ahead logs\n(WAL), and temporary files. EAR does not encrypt backup files created using the\nBACKUP statement.\nBy default, backups generated by CockroachDB are written as plaintext objects to the\nconfigured backup destination unless an explicit backup encryption mechanism is\nenabled. As a result, backup data may be exposed if the storage location is accessed\nby unauthorized users.\nTo protect backup data, organizations must apply separate encryption for all backup\nfiles using one or more of the following CockroachDB-supported methods:\nCloud Key Management Service (KMS) - based encryption (recommended),\nusing AWS KMS, GCP Cloud KMS, or Azure Key Vault to encrypt a randomly\ngenerated data-encryption key for each backup.\nAES-256 passphrase-based encryption, which encrypts backup manifests and\ndata files using a key derived from a strong passphrase.\nStorage-provider encryption, where the destination storage system enforces\nencryption at rest (for example, Amazon S3 server-side encryption, Google Cloud\nStorage default encryption or CMEK, or Azure Storage Service Encryption).",
@@ -303,6 +327,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Periodically Test Backup Recovery Procedures (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Self-hosted CockroachDB deployments must regularly test backup recovery procedures\nto ensure that backups can be successfully restored, data integrity is preserved, and\nsecurity controls remain effective during restoration.\nCockroachDB provides multiple backup and restore features, including full and\nincremental backups, encrypted backups, and backup validation tools. These features\nallow you to verify that stored backups are restorable without always performing a full\nrestore.\nWhile creating backups (including encrypted backups) is critical, backups that are never\ntested may be unusable due to corruption, misconfiguration, missing encryption keys,\nexpired credentials, or incorrect recovery procedures. Periodic restore testing validates\nthat:\nBackup files are complete and readable (for example, via SHOW BACKUP ...\nWITH check_files or RESTORE ... WITH schema_only,\nverify_backup_table_data).\nEncryption mechanisms (passphrase or KMS) function correctly during restore\nwhen using encrypted backups.\nRequired credentials and permissions to access external/cloud storage are\navailable and functional.\nRestore procedures are documented, repeatable, and effective.\nRestore testing must be performed in a non-production environment (for example, an\nempty or dedicated test cluster) to avoid impacting live workloads and to prevent\naccidental data exposure. schema_only restores and validation restores can be run on\nsuch test clusters and then dropped after validation.",
@@ -316,6 +341,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Control Key Data Usage for Multi-Region Clusters with Data Localization Restrictions (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "In self-hosted CockroachDB multi-region clusters, organizations must ensure that\nPersonally Identifiable Information (PII) or other regulated data is not used as part of\nprimary key constraints or secondary indexes.\nIn CockroachDB, primary keys define the primary index, and primary key columns are\nimplicitly included in all secondary indexes. When a column is included in a primary key\nor index, its values are:\n1. Stored in index keyspace entries as part of the primary or secondary index.\n2. Implicitly included in secondary indexes when part of the primary key.\n3. Distributed and replicated across the cluster for query routing and fault tolerance,\nincluding across regions in multi-region deployments.\nAs a result, placing PII fields (such as names, email addresses, phone numbers,\nnational identifiers, or other sensitive attributes) into primary keys or secondary indexes\ncan cause unintentional cross-region data replication, potentially conflicting with data\nlocalization, residency, or sovereignty requirements.\nCockroachDB's data domiciling and multi-region features (for example, REGIONAL BY\nROW, super regions, and placement controls) are designed to help keep data within\nspecific geographic boundaries, but indexed columns are still part of the distributed key-\nvalue and index structures.\nTo comply with data localization restrictions, organizations should ensure that PII fields\nare stored only as non-indexed columns where possible, and that primary keys and\nindexes use non-sensitive surrogate identifiers. CockroachDB documentation\nrecommends using UUIDs or composite keys with well-distributed, non-sensitive\ncolumns as primary keys, and warns about the implications of primary key design on\ndata distribution.",
@@ -329,6 +355,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Certificate File Permissions and Validity (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "While Control 1.3 ensures the cluster operates with TLS enabled, this control focuses\non the security and maintenance of the certificate files residing on the node's file\nsystem. Critical security artifacts, specifically private keys (node.key,\nclient.root.key), must be protected with strict OS-level file permissions to prevent\nunauthorized local users from reading the keys. Additionally, certificates must be\nactively monitored for validity periods to prevent outages caused by expiration.",
@@ -341,6 +368,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure local connections via UNIX domain sockets are configured correctly (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "UNIX domain sockets provide secure local inter-process communication for database\nconnections on the same host. When combined with certificate-based authentication\n(see section 6.0), UNIX domain sockets offer the most secure mechanism for local\ndatabase access. For matching UNIX usernames, certificate-less authentication via\nUNIX domain sockets can provide secure local access without requiring certificate\nmanagement, though certificate-based authentication is still recommended for\nmaximum security.\nUNIX domain sockets eliminate network-based attack vectors and provide file system-\nlevel access controls. The socket file location, permissions, and authentication methods\nshould be properly configured to prevent unauthorized local access.",
@@ -354,6 +382,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure remote connections via TCP/IP sockets are configured correctly (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "TCP/IP connections enable remote access to CockroachDB clusters across networks.\nCockroachDB supports multiple authentication methods for remote connections, with\ncertificate-based authentication being the most secure option. All TCP/IP connections\nmust use TLS encryption to protect data in transit.\nRemote connection security depends on proper network configuration, authentication\nmethod selection, and TLS settings. Certificate-based authentication is strongly\nrecommended for production environments as it provides mutual TLS authentication\nand eliminates password-based attack vectors.\nSupported authentication methods for remote connections include:\nCertificate-based authentication: Uses client certificates signed by the cluster's\nCA (recommended)\nPassword authentication: Username and password over TLS\nGSSAPI/Kerberos: For enterprise environments with existing Kerberos\ninfrastructure\nOIDC/JWT: For integration with identity providers",
@@ -367,6 +396,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Security Audit Logging Is Enabled (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB provides comprehensive audit logging capabilities to track security-\nrelevant events including user authentication, privilege changes, and access to sensitive\ndata. Role-based audit logging allows administrators to configure which users, roles, or\nstatements should be logged, while sensitive access logging can track access to\nspecific tables or databases containing sensitive information.\nAudit logging is essential for compliance, security monitoring, incident response, and\ndetecting unauthorized access or privilege escalation attempts. CockroachDB supports\nmultiple logging channels including SESSIONS, USER_ADMIN, PRIVILEGES, and\nSENSITIVE_ACCESS that can be configured to capture different types of security\nevents.\nThe sql.log.user_audit cluster setting enables role-based audit logging, allowing\nadministrators to specify which users or roles should have their SQL statements logged.\nAdditionally, table-level audit logging can be enabled using EXPERIMENTAL_AUDIT to\ntrack all access (read and write) to sensitive tables.",
@@ -379,6 +409,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OCSP Certificate Revocation Checking Is Enabled (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Online Certificate Status Protocol (OCSP) is a mechanism for checking whether a\ncertificate has been revoked by its Certificate Authority (CA) before it expires.\nCockroachDB supports OCSP checking through the security.ocsp.mode cluster setting,\nwhich can be configured to verify certificate revocation status when validating client and\nnode certificates.\nWhen enabled, CockroachDB will query the OCSP responder specified in the certificate\n(or a configured OCSP server) to verify that certificates have not been revoked. This\nprovides defense-in-depth for certificate-based authentication by ensuring that\ncompromised or revoked certificates cannot be used to authenticate to the cluster, even\nif they are still within their validity period.\nOCSP checking is particularly important in environments where certificates may need to\nbe revoked before expiration due to:\nCompromised private keys\nCertificate misuse or unauthorized access\nOrganizational policy changes\nEmployee termination or role changes",
@@ -391,6 +422,7 @@
     {
       "Number": "6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SQL Session Idle Timeouts Are Configured for SQL Roles (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "CockroachDB allows administrators to define role-level SQL session idle timeouts using\nthe idle_in_session_timeout session variable. This setting ensures that any\nsession authenticated under a given SQL role is automatically terminated after a defined\nperiod of inactivity.\nConfiguring idle session timeouts for SQL roles provides a more granular control model\nthan cluster-wide settings. It ensures that different classes of users—such as read-only\nroles, application service accounts, or privileged administrators—are governed by\ntimeout values that reflect their risk level and organizational policy. This control is\nparticularly important for organizations subject to compliance frameworks that mandate\nautomatic termination of inactive sessions (e.g., SOC 2, NIST 800-53 AC-12, PCI DSS\n8.2.8). Using per-role idle session timeouts helps enforce consistent and auditable\npolicy compliance.",

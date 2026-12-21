@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS ISC BIND DNS Server 9.9 Benchmark v3.0.1 (archived)",
   "document_version": "3.0.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Use a Split-Horizon Architecture (Not Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "Running a Split-Horizon DNS architecture refers to running authoritative DNS servers and\nservices for external DNS queries separate from the internal authoritative DNS servers,\nwhich answer all queries originating from within the organization. The external servers are\nconfigured to provide only a limited amount of information for the services needed for\ncommunication with external clients and services. Typically, the information published in\nthe externally available DNS is the minimal needed for the Internet services such as email,\nweb and gateway systems such as VPNs. The separate internal DNS service typically\nprovides a richer information set typically needed by internal clients.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.2",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Do Not Install a Multi-Use System (Not Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "Default server configurations often expose a wide variety of services unnecessarily\nincreasing the risk to the system. Just because a server can perform many services doesn't\nmean it is wise to do so. The number of services and daemons executing on the ISC BIND\nDNS server should be limited to those necessary, with the DNS service being the only\nprimary function of the server.",
@@ -28,6 +31,7 @@
     {
       "Number": "1.3",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Dedicated Name Server Role (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "A name server may be an authoritative name server for one or more domains for which it is\nconfigured to provide information. An authoritative-only name server only answers\nqueries on the domains for which it is configured, and will reject queries for other domains.\nA caching name server will answer queries any domain. The caching name server gets\nanswers by sending recursive DNS queries to other name servers and then storing the\nanswer in its cache to provide a quicker response to the next query for that name. A\ncaching-only name server is not authoritative for any domain. The BIND DNS names server\nshould be configured to be either a caching-only or an authoritative-only name server, but\nnot both.",
@@ -38,6 +42,7 @@
     {
       "Number": "1.4",
       "Level": "Caching Only Name Server",
+      "Levels": ["Caching Only Name Server"],
       "Title": "Use Secure Upstream Caching DNS Servers (Not Scored)",
       "Profile Applicability": "• Caching Only Name Server",
       "Description": "Caching name servers often forward queries to another caching name server to allow the\nname service work to be aggregated and improve performance by taking advantage of the\ncache of an upstream name server. The default caching name server provided by the\nInternet service provider is often used in this manner. This may also be a security\nweakness by relying on insecure servers outside the organization’s control and security\npolicies.",
@@ -48,6 +53,7 @@
     {
       "Number": "1.5",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Installing ISC BIND 9 (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "The ISC BIND Benchmark recommends using the binary packages provided by your\nplatform vendor for most situations in order to reduce the effort and increase the\neffectiveness of maintenance and security patches. The Red Hat Enterprise Linux 7 has\nbeen used for testing the benchmark.",
@@ -59,6 +65,7 @@
     {
       "Number": "2.1",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Run BIND as a non-root User (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "To start BIND you must execute it as the root user. After the initial startup, BIND has the\nability to change to a non-root user, allowing it to drop the root privileges.",
@@ -70,6 +77,7 @@
     {
       "Number": "2.2",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Give the BIND User Account an Invalid Shell (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "The BIND user account, named by default, must not be used as a regular login account, and\nshould be assigned an invalid or nologin shell to ensure that the account cannot be used to\nlogin.",
@@ -81,6 +89,7 @@
     {
       "Number": "2.3",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Lock the BIND User Account (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "The user account under which BIND runs should not have a valid password, but should be\nlocked.",
@@ -92,6 +101,7 @@
     {
       "Number": "2.4",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Set root Ownership of BIND Directories (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "All of the directories under which ISC BIND runs should be owned by root. Of course, any\nfiles created at run time by BIND will still be owned by named.",
@@ -103,6 +113,7 @@
     {
       "Number": "2.5",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Set root Ownership of BIND Configuration Files (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "The configuration files in the ISC BIND directories should be owned by root. Of course, any\nfiles created at run time by BIND, such as pid files, log files and slave zone files will\nnecessarily be owned by named.",
@@ -114,6 +125,7 @@
     {
       "Number": "2.6",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Set Group named or root for BIND Directories and Files (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "All the BIND directories and files should have a group of either named or root.",
@@ -125,6 +137,7 @@
     {
       "Number": "2.7",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Set Group and Other Permissions Read-Only for BIND Non-Runtime Directories (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "All the BIND directories except the run-time directories into which BIND will create files\nshould have group and other permissions set to not be writable. No directories in the\nBIND_HOME or the RUNDIR should have other write permissions, even a chroot'ed tmp\ndirectory only needs to be writable by the named group.",
@@ -136,6 +149,7 @@
     {
       "Number": "2.8",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Set Group and Other Permissions Read-Only for All BIND Files (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "All the files in BIND home and run time directories should have group and other\npermissions set to not be writable. Configuration files should, of course, not be writable by\nnamed, and any run time files created by BIND will be owned by named and writable by the\nuser. Therefore, there are no exceptions required for the run time files.",
@@ -147,6 +161,7 @@
     {
       "Number": "2.9",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Isolate BIND with chroot'ed Subdirectory (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "The chroot() system call causes an application to run with limited file system access so\nthat a subdirectory becomes the root directory for the application environment. When this\nis done, the application is “jailed” and no longer has access to the entire file structure but is\nlimited to the given subdirectory.",
@@ -158,6 +173,7 @@
     {
       "Number": "3.1",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Ignore Erroneous or Unwanted Queries (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "BIND can be configured to ignore requests originating from specified network segments.\nThis is accomplished by implementing the blackhole option in named.conf. It is\nrecommended that this feature be implemented to ignore requests that originate outside of\nexpected network segments.",
@@ -169,6 +185,7 @@
     {
       "Number": "3.2",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Restrict Recursive Queries (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "A recursive DNS query is your typical DNS query from a client to a caching DNS server. It\nplaces the burden of finding the answer on the caching DNS server which will recursively\nquery other DNS servers authoritative for the domains, until it gets the answer which is\nthen returned to the client. The DNS server will then cache the answer to that query until\nits time-to-live expires in order to provide a quick answer to future queries for the same\nname. BIND can be configured to restrict fulfillment of recursive lookups to only authorized\nnetwork segments and hosts. This is made possible by the allow-recursion option.\nCaching non-authoritative name servers should only allow recursive queries from clients\non their own authorized networks. Authoritative name servers should not allow recursive\nqueries, except to the local host.",
@@ -181,6 +198,7 @@
     {
       "Number": "3.3",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Restrict Query Origins (Not Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "BIND can be configured to restrict access to its query services based on source IP address.\nIt is recommended that the allow-query option be used to restrict access to only the\nnetworks authorized to use the name server. For an external authoritative only name\nserver, the authorized networks may include all networks, however for internal\nauthoritative or caching name servers the authorized networks should be explicitly\nconfigured.",
@@ -192,6 +210,7 @@
     {
       "Number": "3.4",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Restrict Queries of the Cache (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "The BIND option allow-query-cache may be used to restrict or allow BIND to provide\nanswers to queries from the current cache of previously resolved queries. An authoritative\nonly name server should not allow cache queries, except from the localhost, A caching only\nname server should allow cache queries only from the list of authorized networks.",
@@ -204,6 +223,7 @@
     {
       "Number": "4.1",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Use TSIG Keys 256 Bits in Length (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "The TSIG secret keys used by the name server should be generated from a good source of\nentropy and should be at least 256 bits in length.",
@@ -215,6 +235,7 @@
     {
       "Number": "4.2",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Include Cryptographic Key Files (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "Do not place keys directly in the BIND named.conf, but use separate configuration files for\nthe keys and include them into the named.conf file, in order to protect the keys from\nunintentional disclosure.",
@@ -226,6 +247,7 @@
     {
       "Number": "4.3",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Use Unique Keys for Each Pair of Hosts (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "A unique TSIG key should be used for each pair of communicating hosts. For example, if\nthere is one master authoritative name server and three slave authoritative name servers\nthat were updated by the master, then there would need to be a unique TSIG key for at least\nthe following:\n• Master <-> Slave1\n• Master <-> Slave2\n• Master <-> Slave3",
@@ -238,6 +260,7 @@
     {
       "Number": "4.4",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Restrict Access to All Key Files (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "The TSIG keys should be readable only by the named and root accounts. No other user\naccounts or groups should have read access. Note that BIND often creates a session key on\nstartup for usage by nsupdate -l. Both the $BIND_HOME and $RUNDIR are included since the\nsession key should also have the recommended permissions.",
@@ -249,6 +272,7 @@
     {
       "Number": "4.5",
       "Level": "Authoritative Name Server",
+      "Levels": ["Authoritative Name Server"],
       "Title": "Protect TSIG Key Files During Deployment (Not Scored)",
       "Profile Applicability": "• Authoritative Name Server",
       "Description": "Do not expose the TSIG key files through insecure network transmission of the files when\ndeployed, or via insecure permissions or shares on any intermediate systems used for the\nkey deployment.",
@@ -259,6 +283,7 @@
     {
       "Number": "5.1",
       "Level": "Authoritative Name Server",
+      "Levels": ["Authoritative Name Server"],
       "Title": "Securely Authenticate Zone Transfers (Scored)",
       "Profile Applicability": "• Authoritative Name Server",
       "Description": "A zone transfer is a mechanism commonly used by DNS deployments to replicate zone\ninformation from master/primary servers to slave/secondary servers. Each pair of name\nservers participating in zone transfers should authenticate the requests and ensure the\nintegrity of the responses by using a unique shared secret TSIG key. BIND can be\nconfigured to respond only to authenticated transfer requests by using the allow-transfer\nstatement with a key statement, that restricts the transfers to servers that provide a MAC\nusing the named key.",
@@ -270,6 +295,7 @@
     {
       "Number": "5.2",
       "Level": "Authoritative Name Server",
+      "Levels": ["Authoritative Name Server"],
       "Title": "Securely Authenticate Dynamic Updates (Scored)",
       "Profile Applicability": "• Authoritative Name Server",
       "Description": "Dynamic updates are used to automate the updating of zones. Dynamic updates are\ntypically used with DHCP; however, updates may include other records. The allow-update\noption allows deleting or adding any resource records of a zone except the SOA and NS\nrecords, and should not be used. Instead the update-policy option allows a more granular\npolicy to be specified so that only specific resource record types and a specific sub-domain\nmay be updated. The update-policy must be securely authenticated with a key identifier,\nrather than by an IP address. The key identifier may specify a TSIG key, a GSS-TSIG key,\nor a SIG(0) key.",
@@ -281,6 +307,7 @@
     {
       "Number": "5.3",
       "Level": "Authoritative Name Server",
+      "Levels": ["Authoritative Name Server"],
       "Title": "Securely Authenticate Update Forwarding (Scored)",
       "Profile Applicability": "• Authoritative Name Server",
       "Description": "A secondary authoritative name server is allowed to accept zone updates on behalf of the\nprimary name server, and forward them to the master name server, where the zone file can\nbe updated. In this case, the authentication of the dynamic updates is configured with the\nallow-update-forwarding option. The update requests must be securely authenticated with\na key identifier, rather than by an IP address. The key identifier may specify a TSIG key, a\nGSS-TSIG, or a SIG(0) key.",
@@ -292,6 +319,7 @@
     {
       "Number": "6.1",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Hide BIND Version String (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "BIND includes a built-in zone, version.bind which may be queried to get the version of the\nname server. The version may be set to a value of none, to disable reporting of the version\ninformation.",
@@ -303,6 +331,7 @@
     {
       "Number": "6.2",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Hide Nameserver ID (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "The server-id option provides a server identifier that will be returned in response to an\nNSID query. An NSID query is described in RFC-5001, and is a method to identify servers in\nan environment where there are multiple DNS servers sharing the same IP address. With\nthe use of load balancing and other IP sharing mechanisms, it can become difficult to\ndiscern exactly which name server is responding to a particular query. NSID allows a name\nserver to respond with identifying information. The server-id option should be disabled\nwith a value of none.",
@@ -315,6 +344,7 @@
     {
       "Number": "7.1",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Do Not Define a Static Source Port (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "BIND can be configured to always use the same source port when communicating with\nother DNS servers. This capability is made possible through the query-source port option,\nand the query-source-v6 port option. It is recommended that the source port be omitted if\nthe query-source option is used, or that the port be specified as a *, so that the port will\nnot be a static port number.",
@@ -326,6 +356,7 @@
     {
       "Number": "7.2",
       "Level": "Caching Only Name Server",
+      "Levels": ["Caching Only Name Server"],
       "Title": "Enable DNSSEC Validation (Scored)",
       "Profile Applicability": "• Caching Only Name Server",
       "Description": "DNS Security Extensions or DNSSEC for short provides authentication of the name servers\nthrough public key cryptography. With DNSSEC, the name server signs its responses with\nits private key. This allows other name servers that have the public key of the name server\nto verify the integrity and authenticity of the response. DNSSEC also provides for signing of\npublic keys so that delegated sub-domains may have their keys signed by a higher-level\nauthority. This creates a chain of trust so that any name server that trusts the public key of\nthe higher-level signing authority can trust the signed key. It is recommended that DNSSEC\nbe enabled and be configured to validate domains that are signed. DNSSEC and validation\nare enabled via the options dnssec-enable and dnssec-validation, respectively.",
@@ -338,6 +369,7 @@
     {
       "Number": "7.3",
       "Level": "Caching Only Name Server",
+      "Levels": ["Caching Only Name Server"],
       "Title": "Disable the dnssec-accept-expired Option (Scored)",
       "Profile Applicability": "• Caching Only Name Server",
       "Description": "The dnssec-accept-expired option allows BIND to accept expired signatures during\nvalidation. The option should be disabled so that expired signatures will not be accepted.",
@@ -349,6 +381,7 @@
     {
       "Number": "8.1",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Apply Applicable Updates (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "Over time, patches will be released to resolve defects in BIND. It is recommended that such\npatches be applied soon after they are available based on risk. High risk vulnerabilities\nshould be patched within 30 days of availability.",
@@ -361,6 +394,7 @@
     {
       "Number": "8.2",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Configure a Logging File Channel (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "To capture logs to a local file, setup a channel for the file, in the logging configuration\nsection. It's often helpful to have one log file for security related logs, and a second one with\na dynamic severity level to be used as needed for debugging.",
@@ -372,6 +406,7 @@
     {
       "Number": "8.3",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Configure a Logging Syslog Channel (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "The syslog option of the logging configuration allows specification of the syslog facility to\nsend log events. A syslog channel should be configured with the value of daemon or other\nappropriate syslog facility. The default and general categories should be included and the\nseverity level should be info or lower.",
@@ -383,6 +418,7 @@
     {
       "Number": "8.4",
       "Level": "Authoritative Name Server Caching Only Name Server",
+      "Levels": ["Authoritative Name Server", "Caching Only Name Server"],
       "Title": "Disable the HTTP Statistics Server (Scored)",
       "Profile Applicability": "• Authoritative Name Server\n• Caching Only Name Server",
       "Description": "Starting in BIND 9.5.0 there was a new statistics web server included, that is a useful\ndebugging tool in a non-production environment. The HTTP server provides data in XML\nformat about the condition of a BIND 9 server. The statistics server provides the same\nstatistics that are available to the statistics-file dump. This server should be left disabled.",

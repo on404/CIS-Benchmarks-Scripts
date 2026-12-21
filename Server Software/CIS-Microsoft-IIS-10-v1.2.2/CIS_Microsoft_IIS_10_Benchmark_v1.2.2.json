@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft IIS 10 Benchmark v1.2.2",
   "document_version": "1.2.2",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Web content' is on non-system partition (Manual)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "Web resources published through IIS are mapped via Virtual Directories to physical\nlocations on disk. It is recommended to map all Virtual Directories to a non-system disk\nvolume.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Host headers' are on all sites (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "Host headers provide the ability to host multiple websites on the same IP address and\nport. It is recommended that host headers be configured for all sites.\nNote: Wildcard host headers are now supported.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Directory browsing' is set to Disabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "Directory browsing allows the contents of a directory to be displayed upon request from\na web client. If directory browsing is enabled for a directory in Internet Information\nServices, users receive a page that lists the contents of the directory when the following\ntwo conditions are met:\n1. No specific file is requested in the URL\n2. The Default Documents feature is disabled in IIS, or if it is enabled, IIS is unable\nto locate a file in the directory that matches a name specified in the IIS default\ndocument list\nNote: If directory browsing is enabled (an exception to this recommendation), make\nsure that it is only enabled on the particular directory or directories that need to be\nshared.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'application pool identity' is configured for all application pools (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "Application Pool Identities are the actual users/authorities that will run the worker\nprocess - w3wp.exe. Assigning the correct user authority will help ensure that\napplications can function properly, while not giving overly permissive permissions on the\nsystem. These identities can further be used in ACLs to protect system content. It is\nrecommended that each Application Pool run under a unique identity.\nIIS has additional built-in least privilege identities intended for use by Application Pools.\nIt is recommended that the default Application Pool Identity be changed to a least\nprivilege principle other than Network Service. Furthermore, it is recommended that all\napplication pool identities be assigned a unique least privilege principal.\nTo achieve isolation in IIS, application pools can be run as separate identities. IIS can\nbe configured to automatically use the application pool identity if no anonymous user\naccount is configured for a Web site. This can greatly reduce the number of accounts\nneeded for Web sites and make management of the accounts easier. It is\nrecommended the Application Pool Identity be set as the Anonymous User Identity.\nThe name of the Application Pool account corresponds to the name of the Application\nPool. Application Pool Identities were introduced in Windows Server 2008 SP2. It is\nrecommended that Application Pools be set to run as ApplicationPoolIdentity\nunless there is an underlying reason that the application pool needs to run as a\nspecified end user account. One example where this is needed is for web farms using\nKerberos authentication.",
@@ -57,6 +62,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'unique application pools' is set for sites (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "Application Pool Identities allows Application Pools to be run under unique accounts\nwithout the need to create and manage local or domain accounts.\nIt is recommended that all Sites run under unique, dedicated Application Pools.",
@@ -70,6 +76,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'application pool identity' is configured for anonymous user identity (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "To achieve isolation in IIS, application pools can be run as separate identities. IIS can\nbe configured to automatically use the application pool identity if no anonymous user\naccount is configured for a web site. This can greatly reduce the number of accounts\nneeded for Web sites and make management of the accounts easier.\nIt is recommended the Application Pool Identity be set as the Anonymous User Identity.",
@@ -83,6 +90,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure' WebDav' feature is disabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "WebDAV is an extension to the HTTP protocol which allows clients to create, move, and\ndelete files and resources on the web server.\nNote: The WebDAV feature must be enabled for this functionality to be available in IIS.",
@@ -96,6 +104,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'global authorization rule' is set to restrict access (Manual)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "IIS introduced URL Authorization, which allows the addition of Authorization rules to the\nactual URL, instead of the underlying file system resource, as a way to protect it.\nAuthorization rules can be configured at the server, web site, folder (including Virtual\nDirectories), or file level. The native URL Authorization module applies to all requests,\nwhether they are .NET managed or other types of files (e.g., static files or ASP files). It\nis recommended that URL Authorization be configured to only grant access to the\nnecessary security principals.",
@@ -109,6 +118,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure access to sensitive site features is restricted to authenticated principals only (Manual)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "IIS supports both challenge-based and login redirection-based authentication methods.\nChallenge-based authentication methods, such as Integrated Windows Authentication,\nrequire a client to respond correctly to a server-initiated challenge. A login redirection-\nbased authentication method such as Forms Authentication relies on redirection to a\nlogin page to determine the identity of the principal. Challenge-based authentication and\nlogin redirection-based authentication methods cannot be used in conjunction with one\nanother.\nPublic servers/sites are typically configured to use Anonymous Authentication. This\nmethod typically works, provided the content or services is intended for use by the\npublic. When sites, applications, or specific content containers are not intended for\nanonymous public use, an appropriate authentication mechanism should be utilized.\nAuthentication will help confirm the identity of clients who request access to sites,\napplication, and content. IIS provides the following authentication modules by default:\n• Anonymous Authentication - allows anonymous users to access sites,\napplications, and/or content\n• Integrated Windows Authentication - authenticates users using the NTLM or\nKerberos protocols; Kerberos v5 requires a connection to Active Directory\n• ASP.NET Impersonation - allows ASP.NET applications to run under a security\ncontext different from the default security context for an application\n• Forms Authentication - enables a user to login to the configured space with a\nvalid username and password which is then validated against a database or\nother credentials store\n• Basic authentication - requires a valid username and password to access content\n• Client Certificate Mapping Authentication - allows automatic authentication of\nusers who log on with client certificates that have been configured; requires SSL\n• Digest Authentication - uses Windows domain controller to authenticate users\nwho request access\nNote that none of the challenge-based authentication modules can be used at the same\ntime Forms Authentication is enabled for certain applications/content. Forms\nAuthentication does not rely on IIS authentication, so anonymous access for the\nASP.NET application can be configured if Forms Authentication will be used.\nIt is recommended that sites containing sensitive information, confidential data, or non-\npublic web services be configured with a credentials-based authentication mechanism.",
@@ -122,6 +132,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'forms authentication' require SSL (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "Forms-based authentication can pass credentials across the network in clear text. It is\ntherefore imperative that the traffic between client and server be encrypted using SSL,\nespecially in cases where the site is publicly accessible. It is recommended that\ncommunications with any portion of a site using Forms Authentication be encrypted\nusing SSL.\nNOTE Due to identified security vulnerabilities, SSL no longer provides adequate\nprotection for a sensitive information.",
@@ -135,6 +146,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'forms authentication' is set to use cookies (Automated)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "Forms Authentication can be configured to maintain the site visitor's session identifier in\neither a URI or cookie. It is recommended that Forms Authentication be set to use\ncookies.",
@@ -148,6 +160,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'cookie protection mode' is configured for forms authentication (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The cookie protection mode defines the protection Forms Authentication cookies will be\ngiven within a configured application. The four cookie protection modes that can be\ndefined are:\n• Encryption and validation - Specifies that the application use both data validation\nand encryption to help protect the cookie; this option uses the configured data\nvalidation algorithm (based on the machine key) and triple-DES (3DES) for\nencryption, if available and if the key is long enough (48 bytes or more)\n• None - Specifies that both encryption and validation are disabled for sites that are\nusing cookies only for personalization and have weaker security requirements\n• Encryption - Specifies that the cookie is encrypted by using Triple-DES or DES,\nbut data validation is not performed on the cookie; cookies used in this manner\nmight be subject to plain text attacks\n• Validation - Specifies that a validation scheme verifies that the contents of an\nencrypted cookie have not been changed in transit\nIt is recommended that cookie protection mode always encrypt and validate Forms\nAuthentication cookies.",
@@ -161,6 +174,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure transport layer security for 'basic authentication' is configured (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "Basic Authentication can pass credentials across the network in clear text. It is therefore\nimperative that the traffic between client and server be encrypted, especially in cases\nwhere the site is publicly accessible and is recommended that TLS be configured and\nrequired for any Site or Application using Basic Authentication.",
@@ -174,6 +188,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'passwordFormat' is not set to clear (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The <credentials> element of the <authentication> element allows optional\ndefinitions of name and password for IIS Manager User accounts within the\nconfiguration file. Forms based authentication also uses these elements to define the\nusers. IIS Manager Users can use the administration interface to connect to sites and\napplications in which they've been granted authorization.\nNote: The <credentials> element only applies when the default provider,\nConfigurationAuthenticationProvider, is configured as the authentication\nprovider.\nIt is recommended that passwordFormat be set to a value other than Clear, such as\nSHA1.",
@@ -187,6 +202,7 @@
     {
       "Number": "2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'credentials' are not stored in configuration files (Automated)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "The <credentials> element of the <authentication> element allows optional\ndefinitions of name and password for IIS Manager User accounts within the\nconfiguration file. Forms based authentication also uses these elements to define the\nusers. IIS Manager Users can use the administration interface to connect to sites and\napplications in which they've been granted authorization.\nNote: The <credentials> element only applies when the default provider,\nConfigurationAuthenticationProvider, is configured as the authentication\nprovider.\nIt is recommended to avoid storing passwords in the configuration file even in form of\nhash.",
@@ -199,6 +215,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'deployment method retail' is set (Manual)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The <deployment retail> switch is intended for use by production IIS servers. This\nswitch is used to help applications run with the best possible performance and least\npossible security information leakages by disabling the application's ability to generate\ntrace output on a page, disabling the ability to display detailed error messages to end\nusers, and disabling the debug switch. Often times, switches and options that are\ndeveloper-focused, such as failed request tracing and debugging, are enabled during\nactive development.\nIt is recommended that the deployment method on any production server be set to\nretail.",
@@ -212,6 +229,7 @@
     {
       "Number": "3.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'debug' is turned off (Automated)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "Developers often enable the debug mode during active ASP.NET development so that\nthey do not have to continually clear their browsers cache every time they make a\nchange to a resource handler. The problem would arise from this being left \"on\" or set to\n\"true\". Compilation debug output is displayed to the end user, allowing malicious\npersons to obtain detailed information about applications.\nThis is a defense in depth recommendation due to the <deployment\nretail=\"true\" /> in the machine.config configuration file overriding any debug\nsettings.\nIt is recommended that debugging still be turned off.",
@@ -225,6 +243,7 @@
     {
       "Number": "3.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure custom error messages are not off (Automated)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "When an ASP.NET application fails and causes an HTTP/1.x 500 Internal Server Error,\nor a feature configuration (such as Request Filtering) prevents a page from being\ndisplayed, an error message will be generated. Administrators can choose whether or\nnot the application should display a friendly message to the client, detailed error\nmessage to the client, or detailed error message to localhost only. The\n<customErrors> tag in the web.config has three modes:\n• On: Specifies that custom errors are enabled. If no defaultRedirect attribute\nis specified, users see a generic error. The custom errors are shown to the\nremote clients and to the local host\n• Off: Specifies that custom errors are disabled. The detailed ASP.NET errors are\nshown to the remote clients and to the local host\n• RemoteOnly: Specifies that custom errors are shown only to the remote clients,\nand that ASP.NET errors are shown to the local host. This is the default value\nThis is a defense in depth recommendation due to the <deployment\nretail=\"true\" /> in the machine.config file overriding any settings for\ncustomErrors to be turned Off.\nIt is recommended that customErrors still be turned to On or RemoteOnly.",
@@ -238,6 +257,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure IIS HTTP detailed errors are hidden from displaying remotely (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "A Web site's error pages are often set to show detailed error information for\ntroubleshooting purposes during testing or initial deployment. To prevent unauthorized\nusers from viewing this privileged information, detailed error pages must not be seen by\nremote users. This setting can be modified in the errorMode attribute setting for a Web\nsite's error pages. By default, the errorMode attribute is set in the Web.config file for\nthe Web site or application and is located in the <httpErrors> element of the\n<system.webServer> section.\nIt is recommended that custom errors be prevented from displaying remotely.",
@@ -251,6 +271,7 @@
     {
       "Number": "3.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure ASP.NET stack tracing is not enabled (Automated)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "The trace element configures the ASP.NET code tracing service that controls how\ntrace results are gathered, stored, and displayed. When tracing is enabled, each page\nrequest generates trace messages that can be appended to the page output or stored in\nan application trace log.\nThis is a defense in depth recommendation due to the <deployment\nretail=\"true\" /> in the machine.config file overriding any settings for ASP.NET\nstack tracing that are left on.\nIt is recommended that ASP.NET stack tracing still be turned off.",
@@ -264,6 +285,7 @@
     {
       "Number": "3.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'httpcookie' mode is configured for session state (Automated)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "A session cookie associates session information with client information for that session,\nwhich can be the duration of a user's connection to a site. The cookie is passed in a\nHTTP header together with all requests between the client and server.\nSession information can also be stored in the URL. However, storing session\ninformation in this manner has security implications that can open attack vectors such\nas session hijacking. An effective method used to prevent session hijacking attacks is to\nforce web applications to use cookies to store the session token. This is accomplished\nby setting the cookieless attribute of the sessionState node to UseCookies or\nFalse which will in turn keep session state data out of URI.\nIt is recommended that session state be configured to UseCookies.",
@@ -277,6 +299,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'cookies' are set with HttpOnly attribute (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The httpOnlyCookies attribute of the httpCookies node determines if IIS will set\nthe HttpOnly flag on HTTP cookies it sets. The HttpOnly flag indicates to the user\nagent that the cookie must not be accessible by client-side script (i.e document.cookie).\nIt is recommended that the httpOnlyCookies attribute be set to true.",
@@ -290,6 +313,7 @@
     {
       "Number": "3.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'MachineKey validation method - .Net 3.5' is configured (Automated)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "The machineKey element of the ASP.NET web.config specifies the algorithm and\nkeys that ASP.NET will use for encryption. The Machine Key feature can be managed\nto specify hashing and encryption settings for application services such as view state,\nForms authentication, membership and roles, and anonymous identification.\nThe following validation methods are available:\n• Advanced Encryption Standard (AES) is relatively easy to implement and\nrequires little memory. AES has a key size of 128, 192, or 256 bits. This method\nuses the same private key to encrypt and decrypt data, whereas a public-key\nmethod must use a pair of keys\n• Message Digest 5 (MD5) is used for digital signing of applications. This method\nproduces a 128-bit message digest, which is a compressed form of the original\ndata\n• Secure Hash Algorithm (SHA1) is considered more secure than MD5 because it\nproduces a 160-bit message digest\n• Triple Data Encryption Standard (TripleDES) is a minor variation of Data\nEncryption Standard (DES). It is three times slower than regular DES but can be\nmore secure because it has a key size of 192 bits. If performance is not a primary\nconsideration, consider using TripleDES\nIt is recommended that AES or SHA1 methods be configured for use at the global level.",
@@ -303,6 +327,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'MachineKey validation method - .Net 4.5' is configured (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The machineKey element of the ASP.NET web.config specifies the algorithm and\nkeys that ASP.NET will use for encryption. The Machine Key feature can be managed\nto specify hashing and encryption settings for application services such as view state,\nForms authentication, membership and roles, and anonymous identification.\nThe following validation methods are available:\n• Advanced Encryption Standard (AES) is relatively easy to implement and\nrequires little memory. AES has a key size of 128, 192, or 256 bits. This method\nuses the same private key to encrypt and decrypt data, whereas a public-key\nmethod must use a pair of keys\n• Message Digest 5 (MD5) is used for digital signing of applications. This method\nproduces a 128-bit message digest, which is a compressed form of the original\ndata\n• Secure Hash Algorithm (SHA1) is considered more secure than MD5 because it\nproduces a 160-bit message digest\n• Triple Data Encryption Standard (TripleDES) is a minor variation of Data\nEncryption Standard (DES). It is three times slower than regular DES but can be\nmore secure because it has a key size of 192 bits. If performance is not a primary\nconsideration, consider using TripleDES\n• Secure Hash Algorithm (SHA-2) is a family of two similar hash functions, with\ndifferent block sizes known as SHA-256 and SHA-512. They differ in the word\nsize; SHAS-256 used 32-bit words and SHA-512 uses 64-bit words.\nIt is recommended that SHA-2 methods be configured for use at the global level.",
@@ -316,6 +341,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure global .NET trust level is configured (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "An application's trust level determines the permissions that are granted by the ASP.NET\ncode access security (CAS) policy. CAS defines two trust categories: full trust and\npartial trust. An application that has full trust permissions may access all resource types\non a server and perform privileged operations, while applications that run with partial\ntrust have varying levels of operating permissions and access to resources.\nThe possible values for the Level property of the TrustSection class are:\n• Full: Specifies unrestricted permissions and grants the ASP.NET application\npermissions to access any resource that is subject to operating system security;\nall privileged operations are supported\n• High: specifies a high level of code access security which limits the application\nfrom doing the following:\n• Call unmanaged code\n• Call serviced components\n• Write to the event log\n• Access Microsoft Windows Message Queuing queues\n• Access ODBC, OLD DB, or Oracle data sources\n• Medium: specifies a medium level of code access security, which means that in\naddition to the restrictions for High, the ASP.NET application cannot do any of\nthe following things:\n• Access files outside the application directory\n• Access the registry\n• Low: specifies a low level of code access security, which means that in addition\nto the restrictions for Medium, the application is prevented from performing any of\nthe following actions:\n• Write to the file system\n• Call the System.Security.CodeAccessPermission.Assert method\nto expand permissions to resources\n• Minimal: specifies a minimal level of code access security, which means\nthat the application has only execute permission\nIt is recommended that the global .NET Trust Level be set to Medium or lower.",
@@ -329,6 +355,7 @@
     {
       "Number": "3.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure X-Powered-By Header is removed (Manual)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "The x-powered-by headers specify the underlying technology used by the webserver.",
@@ -341,6 +368,7 @@
     {
       "Number": "3.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Server Header is removed (Manual)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "The server header headers specify the underlying technology used by the application.",
@@ -354,6 +382,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'maxAllowedContentLength' is configured (Manual)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "The maxAllowedContentLength Request Filter is the maximum size of the http\nrequest, measured in bytes, which can be sent from a client to the server. Configuring\nthis value enables the total request size to be restricted to a configured value.\nIt is recommended that the overall size of requests be restricted to a maximum value\nappropriate for the server, site, or application.",
@@ -367,6 +396,7 @@
     {
       "Number": "4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'maxURL request filter' is configured (Automated)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "The maxURL attribute of the <requestLimits> property is the maximum length (in\nBytes) in which a requested URL can be (excluding query string) in order for IIS to\naccept. Configuring this Request Filter enables administrators to restrict the length of\nthe requests that the server will accept.\nIt is recommended that a limit be put on the length of URL.",
@@ -380,6 +410,7 @@
     {
       "Number": "4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'MaxQueryString request filter' is configured (Automated)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "The MaxQueryString Request Filter describes the upper limit on the length of the\nquery string that the configured IIS server will allow for websites or applications.\nIt is recommended that values always be established to limit the amount of data that\ncan be accepted in the query string.",
@@ -393,6 +424,7 @@
     {
       "Number": "4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure non-ASCII characters in URLs are not allowed (Automated)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "This feature is used to allow or reject all requests to IIS that contain non-ASCII\ncharacters. When using this feature, Request Filtering will deny the request if high-bit\ncharacters are present in the URL. The UrlScan equivalent is\nAllowHighBitCharacters.\nIt is recommended that requests containing non-ASCII characters be rejected, where\npossible.",
@@ -406,6 +438,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Double-Encoded requests will be rejected (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "This Request Filter feature prevents attacks that rely on double-encoded requests and\napplies if an attacker submits a double-encoded request to IIS. When the double-\nencoded requests filter is enabled, IIS will go through a two iteration process of\nnormalizing the request. If the first normalization differs from the second, the request is\nrejected and the error code is logged as a 404.11. The double-encoded requests filter\nwas the VerifyNormalization option in UrlScan.\nIt is recommended that double-encoded requests be rejected.",
@@ -419,6 +452,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'HTTP Trace Method' is disabled (Manual)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The HTTP TRACE method returns the contents of client HTTP requests in the entity-\nbody of the TRACE response. Attackers could leverage this behavior to access\nsensitive information, such as authentication data or cookies, contained in the HTTP\nheaders of the request. One such way to mitigate this is by using the <verbs> element\nof the <requestFiltering> collection. The <verbs> element replaces the\n[AllowVerbs] and [DenyVerbs] features in UrlScan.\nIt is recommended the HTTP TRACE method be denied.",
@@ -432,6 +466,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Unlisted File Extensions are not allowed (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The FileExtensions Request Filter allows administrators to define specific\nextensions their web server(s) will allow and disallow. The property allowUnlisted\nwill cover all other file extensions not explicitly allowed or denied. Often times,\nextensions such as .config, .bat, .exe, to name a few, should never be served. The\nAllowExtensions and DenyExtensions options are the UrlScan equivalents.\nIt is recommended that all extensions be disallowed at the most global level possible,\nwith only those necessary being allowed.",
@@ -445,6 +480,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Handler is not granted Write and Script/Execute (Manual)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "Handler mappings can be configured to give permissions to Read, Write, Script, or\nExecute depending on what the use is for - reading static content, uploading files,\nexecuting scripts, etc.\nIt is recommended to grant a handler either Execute/Script or Write permissions,\nbut not both.",
@@ -458,6 +494,7 @@
     {
       "Number": "4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'notListedIsapisAllowed' is set to false (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The notListedIsapisAllowed attribute is a server-level setting that is located in\nthe ApplicationHost.config file in the <isapiCgiRestriction> element of the\n<system.webServer> section under <security>. This element ensures that\nmalicious users cannot copy unauthorized ISAPI binaries to the Web server and then\nrun them.\nIt is recommended that notListedIsapisAllowed be set to false.",
@@ -471,6 +508,7 @@
     {
       "Number": "4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'notListedCgisAllowed' is set to false (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The notListedCgisAllowed attribute is a server-level setting that is located in the\nApplicationHost.config file in the <isapiCgiRestriction> element of the\n<system.webServer> section under <security>. This element ensures that\nmalicious users cannot copy unauthorized CGI binaries to the Web server and then run\nthem.\nIt is recommended that notListedCgisAllowed be set to false.",
@@ -484,6 +522,7 @@
     {
       "Number": "4.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Dynamic IP Address Restrictions' is enabled (Manual)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "Dynamic IP address filtering allows administrators to configure the server to block\naccess for IPs that exceed the specified number of requests or request frequency.\nNote: Ensure that you receive the Forbidden page once the block has been enforced.",
@@ -497,6 +536,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Default IIS web log location is moved (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "IIS will log relatively detailed information on every request. These logs are usually the\nfirst item looked at in a security response and can be the most valuable. Malicious users\nare aware of this and will often try to remove evidence of their activities.\nIt is recommended that the default location for IIS log files be changed to a restricted,\nnon-system drive.",
@@ -510,6 +550,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Advanced IIS logging is enabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "IIS Advanced Logging is a module which provides flexibility in logging requests and\nclient data. It provides controls that allow businesses to specify what fields are\nimportant, easily add additional fields, and provide policies pertaining to log file rollover\nand Request Filtering. HTTP request/response headers, server variables, and client-\nside fields can be easily logged with minor configuration in the IIS management\nconsole.",
@@ -523,6 +564,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'ETW Logging' is enabled (Manual)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "Event Tracing for Windows (ETW) is a Windows feature that allows Administrators to\nsend logging information to another location. This information is then compiled on the\nserver and can be queried.",
@@ -535,6 +577,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure FTP requests are encrypted (Manual)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "FTP Publishing Service for IIS supports adding an SSL certificate to an FTP site. Using\nan SSL certificate with an FTP site is also known as FTP-S or FTP over Secure Socket\nLayers (SSL). FTP-S is an RFC standard (RFC 4217) where an SSL certificate is added\nto an FTP site and thereby making it possible to perform secure file transfers.",
@@ -548,6 +591,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure FTP Logon attempt restrictions is enabled (Manual)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "FTP Logon attempt restrictions is a built-in network security feature to automatically\nblock brute force FTP attacks. This can be used to mitigate a malicious client from\nattempting a brute-force attack on a discovered account, such as the local administrator\naccount.",
@@ -561,6 +605,7 @@
     {
       "Number": "7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure HSTS Header is set (Manual)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "HTTP Strict Transport Security (HSTS) allows a site to inform the user agent to\ncommunicate with the site only over HTTPS. This header takes two parameters: max-\nage, \"specifies the number of seconds, after the reception of the STS header field,\nduring which the user agent regards the host (from whom the message was received)\nas a Known HSTS Host [speaks only HTTPS]\"; and includeSubDomains.\nincludeSubDomains is an optional directive that defines how this policy is applied to\nsubdomains. If includeSubDomains is included in the header, it provides the following\ndefinition: this HSTS Policy also applies to any hosts whose domain names are\nsubdomains of the Known HSTS Host's domain name.",
@@ -573,6 +618,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSLv2 is Disabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The SSLv2 protocol is not considered cryptographically secure, therefore should be\ndisabled.",
@@ -586,6 +632,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSLv3 is Disabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The SSLv3 protocol is not considered cryptographically secure, therefore should be\ndisabled.",
@@ -599,6 +646,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TLS 1.0 is Disabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The TLS 1.0 protocol is not considered cryptographically secure, therefore should be\ndisabled.",
@@ -611,6 +659,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TLS 1.1 is Disabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The TLS 1.1 protocol is not considered cryptographically secure, therefore should be\ndisabled.",
@@ -623,6 +672,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TLS 1.2 is Enabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "TLS 1.2 is the most recent and mature protocol for protecting the confidentiality and\nintegrity of HTTP traffic.",
@@ -635,6 +685,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure NULL Cipher Suites is Disabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The NULL cipher does not provide data confidentiality or integrity, therefore it is\nrecommended that the NULL cipher be disabled.",
@@ -647,6 +698,7 @@
     {
       "Number": "7.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DES Cipher Suites is Disabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The DES Cipher Suite is considered a weak symmetric-key cipher, therefore it is\nrecommended that it be disabled.",
@@ -659,6 +711,7 @@
     {
       "Number": "7.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure RC4 Cipher Suites is Disabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The RC4 Cipher Suites are considered insecure, therefore should be disabled.\nNote: RC4 cipher enabled by default on Server 2012 and 2012 R2 is RC4 128/128.",
@@ -671,6 +724,7 @@
     {
       "Number": "7.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AES 128/128 Cipher Suite is Disabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "The AES 128/128 Cipher Suite is not considered secure and therefore should be\ndisabled, if possible.",
@@ -683,6 +737,7 @@
     {
       "Number": "7.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AES 256/256 Cipher Suite is Enabled (Automated)",
       "Profile Applicability": "• Level 1 - IIS 10",
       "Description": "AES 256/256 is the most recent and mature cipher suite for protecting the confidentiality\nand integrity of HTTP traffic. Enabling AES 256/256 is recommended.\nNote: AES 256/256 is enabled by default starting with Server 2012 and 2012 R2.",
@@ -695,6 +750,7 @@
     {
       "Number": "7.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure TLS Cipher Suite ordering is Configured (Automated)",
       "Profile Applicability": "• Level 2 - IIS 10",
       "Description": "Cipher suites are a named combination of authentication, encryption, message\nauthentication code, and key exchange algorithms used for the security settings of a\nnetwork connection using TLS protocol. Clients send a cipher list and a list of ciphers\nthat it supports in order of preference to a server. The server then replies with the cipher\nsuite that it selects from the client cipher suite list.",

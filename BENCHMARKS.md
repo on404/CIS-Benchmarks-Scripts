@@ -2,6 +2,8 @@
 
 535 benchmarks. Each folder has a spreadsheet, a JSON file, a README and remediation files.
 
+**Ready in scripts** counts the recommendations a script runs with `--apply`. **shell script (review only)** means the script lists the settings and runs one only when you name it with `--only`.
+
 Test every script on a virtual machine first. Benchmark content is by the [Center for Internet Security](https://www.cisecurity.org/cis-benchmarks) and stays under its terms of use. This repo is not made or endorsed by CIS.
 
 ## Cloud Providers
@@ -11,24 +13,24 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Alibaba Cloud Foundation v2.0.1](Cloud%20Providers/CIS-Alibaba-Cloud-Foundation-v2.0.1) | 85 | 8 | shell script |
 | [Amazon Web Services Foundations v7.1.0](Cloud%20Providers/CIS-Amazon-Web-Services-Foundations-v7.1.0) | 94 | 3 | shell script |
 | [AWS Compute Services v2.0.1](Cloud%20Providers/CIS-AWS-Compute-Services-v2.0.1) | 82 | 1 | shell script |
-| [AWS Database Services v2.1.1](Cloud%20Providers/CIS-AWS-Database-Services-v2.1.1) | 98 | 0 | shell script |
-| [AWS End User Compute Services v1.2.0](Cloud%20Providers/CIS-AWS-End-User-Compute-Services-v1.2.0) | 34 | 0 | shell script |
+| [AWS Database Services v2.1.1](Cloud%20Providers/CIS-AWS-Database-Services-v2.1.1) | 98 | 0 | shell script (review only) |
+| [AWS End User Compute Services v1.2.0](Cloud%20Providers/CIS-AWS-End-User-Compute-Services-v1.2.0) | 34 | 0 | shell script (review only) |
 | [AWS Storage Services v1.0.1](Cloud%20Providers/CIS-AWS-Storage-Services-v1.0.1) | 55 | 0 | remediation.md |
 | [DigitalOcean Foundations v1.0.1](Cloud%20Providers/CIS-DigitalOcean-Foundations-v1.0.1) | 9 | 0 | remediation.md |
-| [DigitalOcean Services v1.0.1](Cloud%20Providers/CIS-DigitalOcean-Services-v1.0.1) | 21 | 0 | shell script |
+| [DigitalOcean Services v1.0.1](Cloud%20Providers/CIS-DigitalOcean-Services-v1.0.1) | 21 | 0 | shell script (review only) |
 | [Google Cloud Platform Foundation v5.0.1](Cloud%20Providers/CIS-Google-Cloud-Platform-Foundation-v5.0.1) | 93 | 1 | shell script |
 | [Google Container Optimized OS v1.2.0](Cloud%20Providers/CIS-Google-Container-Optimized-OS-v1.2.0) | 119 | 28 | shell script |
 | [Google Workspace Foundations v1.3.0](Cloud%20Providers/CIS-Google-Workspace-Foundations-v1.3.0) | 89 | 0 | remediation.md |
 | [Google Workspace Foundations v1.4.1](Cloud%20Providers/CIS-Google-Workspace-Foundations-v1.4.1) | 86 | 0 | remediation.md |
-| [IBM Cloud Foundations v2.0.0](Cloud%20Providers/CIS-IBM-Cloud-Foundations-v2.0.0) | 73 | 0 | shell script |
+| [IBM Cloud Foundations v2.0.0](Cloud%20Providers/CIS-IBM-Cloud-Foundations-v2.0.0) | 73 | 0 | shell script (review only) |
 | [Microsoft 365 Foundations v8.0.0](Cloud%20Providers/CIS-Microsoft-365-Foundations-v8.0.0) | 167 | 0 | remediation.md |
-| [Microsoft Azure AI ML Services v1.0.0](Cloud%20Providers/CIS-Microsoft-Azure-AI-ML-Services-v1.0.0) | 129 | 0 | shell script |
-| [Microsoft Azure Compute Services v2.0.1](Cloud%20Providers/CIS-Microsoft-Azure-Compute-Services-v2.0.1) | 100 | 0 | shell script |
-| [Microsoft Azure Database Services v2.0.1](Cloud%20Providers/CIS-Microsoft-Azure-Database-Services-v2.0.1) | 50 | 0 | shell script |
-| [Microsoft Azure Foundations v7.0.0](Cloud%20Providers/CIS-Microsoft-Azure-Foundations-v7.0.0) | 128 | 0 | shell script |
-| [Microsoft Azure Storage Services v2.0.1](Cloud%20Providers/CIS-Microsoft-Azure-Storage-Services-v2.0.1) | 64 | 0 | shell script |
+| [Microsoft Azure AI ML Services v1.0.0](Cloud%20Providers/CIS-Microsoft-Azure-AI-ML-Services-v1.0.0) | 129 | 0 | shell script (review only) |
+| [Microsoft Azure Compute Services v2.0.1](Cloud%20Providers/CIS-Microsoft-Azure-Compute-Services-v2.0.1) | 100 | 0 | shell script (review only) |
+| [Microsoft Azure Database Services v2.0.1](Cloud%20Providers/CIS-Microsoft-Azure-Database-Services-v2.0.1) | 50 | 0 | shell script (review only) |
+| [Microsoft Azure Foundations v7.0.0](Cloud%20Providers/CIS-Microsoft-Azure-Foundations-v7.0.0) | 128 | 0 | shell script (review only) |
+| [Microsoft Azure Storage Services v2.0.1](Cloud%20Providers/CIS-Microsoft-Azure-Storage-Services-v2.0.1) | 64 | 0 | shell script (review only) |
 | [Microsoft Dynamics 365 Power Platform v1.0.1](Cloud%20Providers/CIS-Microsoft-Dynamics-365-Power-Platform-v1.0.1) | 16 | 0 | remediation.md |
-| [Oracle Cloud Infrastructure Foundations v3.1.2](Cloud%20Providers/CIS-Oracle-Cloud-Infrastructure-Foundations-v3.1.2) | 54 | 0 | shell script |
+| [Oracle Cloud Infrastructure Foundations v3.1.2](Cloud%20Providers/CIS-Oracle-Cloud-Infrastructure-Foundations-v3.1.2) | 54 | 0 | shell script (review only) |
 | [Oracle SaaS Cloud Applications v1.0.0](Cloud%20Providers/CIS-Oracle-SaaS-Cloud-Applications-v1.0.0) | 44 | 0 | remediation.md |
 | [Snowflake Foundations v2.0.1](Cloud%20Providers/CIS-Snowflake-Foundations-v2.0.1) | 41 | 0 | remediation.md |
 | [Tencent Cloud Enterprise Foundation v1.0.0](Cloud%20Providers/CIS-Tencent-Cloud-Enterprise-Foundation-v1.0.0) | 68 | 0 | remediation.md |
@@ -37,6 +39,8 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 
 | Benchmark | Recommendations | Ready in scripts | Remediation |
 | --- | --- | --- | --- |
+| [Amazon Linux 2 STIG v2.0.0](DISA%20STIG/CIS-Amazon-Linux-2-STIG-v2.0.0) | 380 | 31 | shell script |
+| [Amazon Linux 2 STIG v2.0.1](DISA%20STIG/CIS-Amazon-Linux-2-STIG-v2.0.1) | 380 | 31 | shell script |
 | [Amazon Linux 2023 STIG v1.0.0](DISA%20STIG/CIS-Amazon-Linux-2023-STIG-v1.0.0) | 192 | 77 | shell script |
 | [Apache Server 2.4 Windows STIG v1.0.0](DISA%20STIG/CIS-Apache-Server-2.4-Windows-STIG-v1.0.0) | 54 | 0 | remediation.md |
 | [Apache Tomcat Application Server 9 STIG v1.0.0](DISA%20STIG/CIS-Apache-Tomcat-Application-Server-9-STIG-v1.0.0) | 80 | 0 | remediation.md |
@@ -48,7 +52,7 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Arista MLS EOS 4.X L2S STIG v1.0.0](DISA%20STIG/CIS-Arista-MLS-EOS-4.X-L2S-STIG-v1.0.0) | 18 | 0 | remediation.md |
 | [Arista MLS EOS 4.X NDM STIG v1.0.0](DISA%20STIG/CIS-Arista-MLS-EOS-4.X-NDM-STIG-v1.0.0) | 21 | 0 | remediation.md |
 | [Arista MLS EOS 4.X Router STIG v1.0.0](DISA%20STIG/CIS-Arista-MLS-EOS-4.X-Router-STIG-v1.0.0) | 75 | 0 | remediation.md |
-| [BIND 9.x STIG v1.0.0](DISA%20STIG/CIS-BIND-9.x-STIG-v1.0.0) | 73 | 0 | shell script |
+| [BIND 9.x STIG v1.0.0](DISA%20STIG/CIS-BIND-9.x-STIG-v1.0.0) | 73 | 0 | shell script (review only) |
 | [Cisco ACI Layer 2 Switch STIG v1.0.0](DISA%20STIG/CIS-Cisco-ACI-Layer-2-Switch-STIG-v1.0.0) | 13 | 0 | remediation.md |
 | [Cisco ACI NDM STIG v1.0.0](DISA%20STIG/CIS-Cisco-ACI-NDM-STIG-v1.0.0) | 26 | 0 | remediation.md |
 | [Cisco ACI Router STIG v1.0.0](DISA%20STIG/CIS-Cisco-ACI-Router-STIG-v1.0.0) | 45 | 0 | remediation.md |
@@ -63,8 +67,9 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Cisco NX OS Switch L2S STIG v1.0.0](DISA%20STIG/CIS-Cisco-NX-OS-Switch-L2S-STIG-v1.0.0) | 22 | 0 | remediation.md |
 | [Cisco NX OS Switch NDM STIG v1.1.0](DISA%20STIG/CIS-Cisco-NX-OS-Switch-NDM-STIG-v1.1.0) | 42 | 0 | remediation.md |
 | [Cisco NX OS Switch RTR STIG v1.1.0](DISA%20STIG/CIS-Cisco-NX-OS-Switch-RTR-STIG-v1.1.0) | 78 | 0 | remediation.md |
-| [Cloud Linux AlmaLinux OS 9 STIG v1.0.0](DISA%20STIG/CIS-Cloud-Linux-AlmaLinux-OS-9-STIG-v1.0.0) | 439 | 0 | shell script |
-| [Dragos Platform 2.x STIG v1.0.0](DISA%20STIG/CIS-Dragos-Platform-2.x-STIG-v1.0.0) | 19 | 0 | shell script |
+| [Cloud Linux AlmaLinux OS 9 STIG v1.0.0](DISA%20STIG/CIS-Cloud-Linux-AlmaLinux-OS-9-STIG-v1.0.0) | 439 | 0 | shell script (review only) |
+| [Debian Linux 11 STIG v1.0.0](DISA%20STIG/CIS-Debian-Linux-11-STIG-v1.0.0) | 387 | 69 | shell script |
+| [Dragos Platform 2.x STIG v1.0.0](DISA%20STIG/CIS-Dragos-Platform-2.x-STIG-v1.0.0) | 19 | 0 | shell script (review only) |
 | [Forescout Network Access Control STIG v1.0.0](DISA%20STIG/CIS-Forescout-Network-Access-Control-STIG-v1.0.0) | 26 | 0 | remediation.md |
 | [Forescout Network Device Management STIG v1.0.0](DISA%20STIG/CIS-Forescout-Network-Device-Management-STIG-v1.0.0) | 42 | 0 | remediation.md |
 | [Google Android 13 COBO STIG v1.0.0](DISA%20STIG/CIS-Google-Android-13-COBO-STIG-v1.0.0) | 30 | 0 | remediation.md |
@@ -75,7 +80,7 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Google Android 15 COPE STIG v1.0.0](DISA%20STIG/CIS-Google-Android-15-COPE-STIG-v1.0.0) | 39 | 0 | remediation.md |
 | [Honeywell Android 13 COBO STIG v1.0.0](DISA%20STIG/CIS-Honeywell-Android-13-COBO-STIG-v1.0.0) | 32 | 0 | remediation.md |
 | [Honeywell Android 13 COPE STIG v1.0.0](DISA%20STIG/CIS-Honeywell-Android-13-COPE-STIG-v1.0.0) | 36 | 0 | remediation.md |
-| [IBM WebSphere Liberty Server STIG v1.0.0](DISA%20STIG/CIS-IBM-WebSphere-Liberty-Server-STIG-v1.0.0) | 29 | 0 | shell script |
+| [IBM WebSphere Liberty Server STIG v1.0.0](DISA%20STIG/CIS-IBM-WebSphere-Liberty-Server-STIG-v1.0.0) | 29 | 0 | shell script (review only) |
 | [IBM z OS ACF2 STIG v1.0.0](DISA%20STIG/CIS-IBM-z-OS-ACF2-STIG-v1.0.0) | 226 | 0 | remediation.md |
 | [IBM z OS RACF STIG v1.0.0](DISA%20STIG/CIS-IBM-z-OS-RACF-STIG-v1.0.0) | 224 | 0 | remediation.md |
 | [IBM z OS TSS STIG v1.0.0](DISA%20STIG/CIS-IBM-z-OS-TSS-STIG-v1.0.0) | 231 | 0 | remediation.md |
@@ -88,7 +93,7 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Juniper SRX SG IDPS STIG v1.0.0](DISA%20STIG/CIS-Juniper-SRX-SG-IDPS-STIG-v1.0.0) | 28 | 0 | remediation.md |
 | [Juniper SRX SG NDM STIG v1.0.0](DISA%20STIG/CIS-Juniper-SRX-SG-NDM-STIG-v1.0.0) | 69 | 0 | remediation.md |
 | [Kubernetes STIG v1.1.0](DISA%20STIG/CIS-Kubernetes-STIG-v1.1.0) | 91 | 8 | shell script |
-| [MariaDB Enterprise 10.x STIG v1.1.0](DISA%20STIG/CIS-MariaDB-Enterprise-10.x-STIG-v1.1.0) | 107 | 0 | shell script |
+| [MariaDB Enterprise 10.x STIG v1.1.0](DISA%20STIG/CIS-MariaDB-Enterprise-10.x-STIG-v1.1.0) | 107 | 0 | shell script (review only) |
 | [Microsoft DotNet Framework 4.0 STIG v1.0.0](DISA%20STIG/CIS-Microsoft-DotNet-Framework-4.0-STIG-v1.0.0) | 16 | 0 | remediation.md |
 | [Microsoft Entra ID STIG v1.0.0](DISA%20STIG/CIS-Microsoft-Entra-ID-STIG-v1.0.0) | 10 | 0 | remediation.md |
 | [Microsoft Exchange 2016 Edge Transport Server STIG v1.0.0](DISA%20STIG/CIS-Microsoft-Exchange-2016-Edge-Transport-Server-STIG-v1.0.0) | 68 | 0 | remediation.md |
@@ -103,8 +108,12 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Microsoft SQL Server 2022 Instance STIG v1.0.0](DISA%20STIG/CIS-Microsoft-SQL-Server-2022-Instance-STIG-v1.0.0) | 80 | 0 | remediation.md |
 | [Microsoft Windows 10 STIG v1.0.0](DISA%20STIG/CIS-Microsoft-Windows-10-STIG-v1.0.0) | 261 | 101 | PowerShell |
 | [Microsoft Windows 11 STIG v1.2.0](DISA%20STIG/CIS-Microsoft-Windows-11-STIG-v1.2.0) | 263 | 97 | PowerShell |
+| [Microsoft Windows Server 2016 STIG v3.0.0](DISA%20STIG/CIS-Microsoft-Windows-Server-2016-STIG-v3.0.0) | 521 | 320 | PowerShell |
 | [Microsoft Windows Server 2016 STIG v4.0.0](DISA%20STIG/CIS-Microsoft-Windows-Server-2016-STIG-v4.0.0) | 273 | 88 | PowerShell |
+| [Microsoft Windows Server 2019 STIG v3.0.0](DISA%20STIG/CIS-Microsoft-Windows-Server-2019-STIG-v3.0.0) | 528 | 316 | PowerShell |
 | [Microsoft Windows Server 2019 STIG v4.0.0](DISA%20STIG/CIS-Microsoft-Windows-Server-2019-STIG-v4.0.0) | 275 | 88 | PowerShell |
+| [Microsoft Windows Server 2022 STIG v1.0.0 archive](DISA%20STIG/CIS-Microsoft-Windows-Server-2022-STIG-v1.0.0-archive) | 533 | 0 | remediation.md |
+| [Microsoft Windows Server 2022 STIG v2.0.0](DISA%20STIG/CIS-Microsoft-Windows-Server-2022-STIG-v2.0.0) | 540 | 328 | PowerShell |
 | [Microsoft Windows Server 2022 STIG v4.0.0](DISA%20STIG/CIS-Microsoft-Windows-Server-2022-STIG-v4.0.0) | 278 | 87 | PowerShell |
 | [Microsoft Windows Server 2025 STIG v1.0.0](DISA%20STIG/CIS-Microsoft-Windows-Server-2025-STIG-v1.0.0) | 291 | 79 | PowerShell |
 | [Microsoft Windows Server Domain Name System DNS STIG v1.0.0](DISA%20STIG/CIS-Microsoft-Windows-Server-Domain-Name-System-DNS-STIG-v1.0.0) | 83 | 0 | remediation.md |
@@ -114,26 +123,31 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [MS SQL Server 2016 Database STIG v1.0.0](DISA%20STIG/CIS-MS-SQL-Server-2016-Database-STIG-v1.0.0) | 28 | 0 | remediation.md |
 | [MS SQL Server 2016 Instance STIG v1.0.0](DISA%20STIG/CIS-MS-SQL-Server-2016-Instance-STIG-v1.0.0) | 101 | 0 | remediation.md |
 | [Okta Identity as a Service IDaaS STIG v1.0.0](DISA%20STIG/CIS-Okta-Identity-as-a-Service-IDaaS-STIG-v1.0.0) | 24 | 0 | remediation.md |
-| [Oracle Database 12c STIG v1.0.0](DISA%20STIG/CIS-Oracle-Database-12c-STIG-v1.0.0) | 136 | 0 | shell script |
-| [Oracle Linux 7 STIG v1.0.0](DISA%20STIG/CIS-Oracle-Linux-7-STIG-v1.0.0) | 243 | 0 | shell script |
-| [Oracle Linux 8 STIG v1.0.0](DISA%20STIG/CIS-Oracle-Linux-8-STIG-v1.0.0) | 373 | 0 | shell script |
+| [Oracle Database 12c STIG v1.0.0](DISA%20STIG/CIS-Oracle-Database-12c-STIG-v1.0.0) | 136 | 0 | shell script (review only) |
+| [Oracle Linux 7 STIG v1.0.0](DISA%20STIG/CIS-Oracle-Linux-7-STIG-v1.0.0) | 243 | 0 | shell script (review only) |
+| [Oracle Linux 8 STIG v1.0.0](DISA%20STIG/CIS-Oracle-Linux-8-STIG-v1.0.0) | 373 | 0 | shell script (review only) |
 | [Palo Alto Networks ALG STIG v1.0.0](DISA%20STIG/CIS-Palo-Alto-Networks-ALG-STIG-v1.0.0) | 50 | 0 | remediation.md |
 | [Palo Alto Networks IDPS STIG v1.0.0](DISA%20STIG/CIS-Palo-Alto-Networks-IDPS-STIG-v1.0.0) | 29 | 0 | remediation.md |
 | [Palo Alto Networks NDM STIG v1.0.0](DISA%20STIG/CIS-Palo-Alto-Networks-NDM-STIG-v1.0.0) | 34 | 0 | remediation.md |
 | [Palo Alto Networks Prisma Cloud Compute STIG v1.0.0](DISA%20STIG/CIS-Palo-Alto-Networks-Prisma-Cloud-Compute-STIG-v1.0.0) | 31 | 0 | remediation.md |
-| [Red Hat Enterprise Linux 10 STIG v1.0.0](DISA%20STIG/CIS-Red-Hat-Enterprise-Linux-10-STIG-v1.0.0) | 434 | 0 | shell script |
+| [Red Hat Enterprise Linux 10 STIG v1.0.0](DISA%20STIG/CIS-Red-Hat-Enterprise-Linux-10-STIG-v1.0.0) | 434 | 0 | shell script (review only) |
+| [Red Hat Enterprise Linux 8 STIG v2.0.0](DISA%20STIG/CIS-Red-Hat-Enterprise-Linux-8-STIG-v2.0.0) | 556 | 81 | shell script |
+| [Red Hat Enterprise Linux 9 STIG v1.0.0](DISA%20STIG/CIS-Red-Hat-Enterprise-Linux-9-STIG-v1.0.0) | 452 | 59 | shell script |
 | [Samsung Android 15 BYOAD STIG v1.0.0](DISA%20STIG/CIS-Samsung-Android-15-BYOAD-STIG-v1.0.0) | 14 | 0 | remediation.md |
 | [Samsung Android OS 13 with Knox 3.x COBO STIG v1.0.0](DISA%20STIG/CIS-Samsung-Android-OS-13-with-Knox-3.x-COBO-STIG-v1.0.0) | 30 | 0 | remediation.md |
 | [Samsung Android OS 13 with Knox 3.x COPE STIG v1.0.0](DISA%20STIG/CIS-Samsung-Android-OS-13-with-Knox-3.x-COPE-STIG-v1.0.0) | 30 | 0 | remediation.md |
 | [Samsung Android OS 14 Knox 3.x STIG](DISA%20STIG/CIS-Samsung-Android-OS-14-Knox-3.x-STIG) | 35 | 0 | remediation.md |
 | [Samsung Android OS 15 with Knox 3.x COBO STIG v1.0.0](DISA%20STIG/CIS-Samsung-Android-OS-15-with-Knox-3.x-COBO-STIG-v1.0.0) | 37 | 0 | remediation.md |
 | [Samsung Android OS 15 with Knox 3.x COPE STIG v1.0.0](DISA%20STIG/CIS-Samsung-Android-OS-15-with-Knox-3.x-COPE-STIG-v1.0.0) | 40 | 0 | remediation.md |
-| [Solaris 11 SPARC STIG v1.0.0](DISA%20STIG/CIS-Solaris-11-SPARC-STIG-v1.0.0) | 217 | 0 | shell script |
+| [Solaris 11 SPARC STIG v1.0.0](DISA%20STIG/CIS-Solaris-11-SPARC-STIG-v1.0.0) | 217 | 0 | shell script (review only) |
 | [Solaris 11 X86 STIG v1.0.0](DISA%20STIG/CIS-Solaris-11-X86-STIG-v1.0.0) | 216 | 0 | remediation.md |
-| [SUSE Linux Enterprise Server 15 STIG v1.0.0](DISA%20STIG/CIS-SUSE-Linux-Enterprise-Server-15-STIG-v1.0.0) | 215 | 0 | shell script |
+| [SUSE Linux Enterprise Server 15 STIG v1.0.0](DISA%20STIG/CIS-SUSE-Linux-Enterprise-Server-15-STIG-v1.0.0) | 215 | 0 | shell script (review only) |
 | [Tanium 7.x Application on TanOS STIG v1.0.0](DISA%20STIG/CIS-Tanium-7.x-Application-on-TanOS-STIG-v1.0.0) | 75 | 0 | remediation.md |
 | [Tanium 7.x Operating System on TanOS STIG v1.0.0](DISA%20STIG/CIS-Tanium-7.x-Operating-System-on-TanOS-STIG-v1.0.0) | 31 | 0 | remediation.md |
-| [Tanium 7.x STIG v1.0.0](DISA%20STIG/CIS-Tanium-7.x-STIG-v1.0.0) | 99 | 0 | shell script |
+| [Tanium 7.x STIG v1.0.0](DISA%20STIG/CIS-Tanium-7.x-STIG-v1.0.0) | 99 | 0 | shell script (review only) |
+| [Ubuntu Linux 20.04 LTS STIG v2.0.0](DISA%20STIG/CIS-Ubuntu-Linux-20.04-LTS-STIG-v2.0.0) | 389 | 70 | shell script |
+| [Ubuntu Linux 22.04 LTS STIG v1.0.0](DISA%20STIG/CIS-Ubuntu-Linux-22.04-LTS-STIG-v1.0.0) | 179 | 46 | shell script |
+| [Ubuntu Linux 24.04 LTS STIG v1.0.0](DISA%20STIG/CIS-Ubuntu-Linux-24.04-LTS-STIG-v1.0.0) | 188 | 46 | shell script |
 | [VMware NSX 4.x Distributed Firewall STIG v1.0.0](DISA%20STIG/CIS-VMware-NSX-4.x-Distributed-Firewall-STIG-v1.0.0) | 6 | 0 | remediation.md |
 | [VMware NSX 4.x Manager NDM STIG v1.0.0](DISA%20STIG/CIS-VMware-NSX-4.x-Manager-NDM-STIG-v1.0.0) | 28 | 0 | remediation.md |
 | [VMware NSX 4.x Tier 0 Gateway Firewall STIG v1.0.0](DISA%20STIG/CIS-VMware-NSX-4.x-Tier-0-Gateway-Firewall-STIG-v1.0.0) | 4 | 0 | remediation.md |
@@ -164,7 +178,7 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [VMware vSphere 8.0 vCenter Appliance User Interface UI STIG v1.0.0](DISA%20STIG/CIS-VMware-vSphere-8.0-vCenter-Appliance-User-Interface-UI-STIG-v1.0.0) | 33 | 0 | remediation.md |
 | [VMware vSphere 8.0 vCenter STIG v1.0.0](DISA%20STIG/CIS-VMware-vSphere-8.0-vCenter-STIG-v1.0.0) | 67 | 0 | remediation.md |
 | [VMware vSphere 8.0 Virtual Machine STIG v1.0.0](DISA%20STIG/CIS-VMware-vSphere-8.0-Virtual-Machine-STIG-v1.0.0) | 25 | 0 | remediation.md |
-| [Xylok Security Suite 20.x STIG v1.0.0](DISA%20STIG/CIS-Xylok-Security-Suite-20.x-STIG-v1.0.0) | 19 | 0 | shell script |
+| [Xylok Security Suite 20.x STIG v1.0.0](DISA%20STIG/CIS-Xylok-Security-Suite-20.x-STIG-v1.0.0) | 19 | 0 | shell script (review only) |
 
 ## Desktop Software
 
@@ -214,10 +228,6 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Apple iOS 27 v1.0.0](Mobile%20Devices/CIS-Apple-iOS-27-v1.0.0) | 105 | 0 | remediation.md |
 | [Apple iPadOS 26 v2.0.0](Mobile%20Devices/CIS-Apple-iPadOS-26-v2.0.0) | 103 | 0 | remediation.md |
 | [Apple iPadOS 27 v1.0.0](Mobile%20Devices/CIS-Apple-iPadOS-27-v1.0.0) | 103 | 0 | remediation.md |
-| [Apple MacOS 14.0 Sonoma Intune v1.0.0](Mobile%20Devices/CIS-Apple-MacOS-14.0-Sonoma-Intune-v1.0.0) | 87 | 0 | remediation.md |
-| [Apple MacOS 15.0 Sequoia Intune v1.0.0](Mobile%20Devices/CIS-Apple-MacOS-15.0-Sequoia-Intune-v1.0.0) | 87 | 0 | remediation.md |
-| [Apple MacOS 15.0 Sequoia Intune v1.1.0](Mobile%20Devices/CIS-Apple-MacOS-15.0-Sequoia-Intune-v1.1.0) | 88 | 0 | remediation.md |
-| [Apple MacOS 26 Tahoe Intune v1.0.0](Mobile%20Devices/CIS-Apple-MacOS-26-Tahoe-Intune-v1.0.0) | 100 | 0 | remediation.md |
 | [Google Android v1.5.0](Mobile%20Devices/CIS-Google-Android-v1.5.0) | 45 | 0 | remediation.md |
 | [Google Android v1.6.0](Mobile%20Devices/CIS-Google-Android-v1.6.0) | 45 | 0 | remediation.md |
 | [Microsoft Intune for Apple iOS 17 and iPadOS 17 v2.0.0](Mobile%20Devices/CIS-Microsoft-Intune-for-Apple-iOS-17-and-iPadOS-17-v2.0.0) | 94 | 0 | remediation.md |
@@ -270,8 +280,6 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [AlmaLinux OS 10 v1.0.0](Operating%20Systems/CIS-AlmaLinux-OS-10-v1.0.0) | 328 | 75 | shell script |
 | [AlmaLinux OS 8 v4.0.1](Operating%20Systems/CIS-AlmaLinux-OS-8-v4.0.1) | 322 | 77 | shell script |
 | [AlmaLinux OS 9 v3.0.1](Operating%20Systems/CIS-AlmaLinux-OS-9-v3.0.1) | 352 | 87 | shell script |
-| [Amazon Linux 2 STIG v2.0.0](Operating%20Systems/CIS-Amazon-Linux-2-STIG-v2.0.0) | 380 | 31 | shell script |
-| [Amazon Linux 2 STIG v2.0.1](Operating%20Systems/CIS-Amazon-Linux-2-STIG-v2.0.1) | 380 | 31 | shell script |
 | [Amazon Linux 2 v4.0.0](Operating%20Systems/CIS-Amazon-Linux-2-v4.0.0) | 287 | 51 | shell script |
 | [Amazon Linux 2014.09 2015.03 v1.1.0 archive](Operating%20Systems/CIS-Amazon-Linux-2014.09-2015.03-v1.1.0-archive) | 202 | 36 | shell script |
 | [Amazon Linux 2014.09 v1.0.0](Operating%20Systems/CIS-Amazon-Linux-2014.09-v1.0.0) | 202 | 36 | shell script |
@@ -283,9 +291,13 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Apple macOS 13.0 Ventura Cloud tailored v1.1.0](Operating%20Systems/CIS-Apple-macOS-13.0-Ventura-Cloud-tailored-v1.1.0) | 55 | 19 | shell script |
 | [Apple macOS 13.0 Ventura v3.1.0](Operating%20Systems/CIS-Apple-macOS-13.0-Ventura-v3.1.0) | 119 | 26 | shell script |
 | [Apple macOS 13.0 Ventura v4.0.0](Operating%20Systems/CIS-Apple-macOS-13.0-Ventura-v4.0.0) | 117 | 26 | shell script |
+| [Apple MacOS 14.0 Sonoma Intune v1.0.0](Operating%20Systems/CIS-Apple-MacOS-14.0-Sonoma-Intune-v1.0.0) | 87 | 0 | remediation.md |
 | [Apple macOS 14.0 Sonoma v4.0.0](Operating%20Systems/CIS-Apple-macOS-14.0-Sonoma-v4.0.0) | 118 | 25 | shell script |
 | [Apple macOS 15.0 Sequoia Cloud tailored v1.0.0](Operating%20Systems/CIS-Apple-macOS-15.0-Sequoia-Cloud-tailored-v1.0.0) | 57 | 18 | shell script |
+| [Apple MacOS 15.0 Sequoia Intune v1.0.0](Operating%20Systems/CIS-Apple-MacOS-15.0-Sequoia-Intune-v1.0.0) | 87 | 0 | remediation.md |
+| [Apple MacOS 15.0 Sequoia Intune v1.1.0](Operating%20Systems/CIS-Apple-MacOS-15.0-Sequoia-Intune-v1.1.0) | 88 | 0 | remediation.md |
 | [Apple macOS 15.0 Sequoia v3.0.0](Operating%20Systems/CIS-Apple-macOS-15.0-Sequoia-v3.0.0) | 130 | 24 | shell script |
+| [Apple MacOS 26 Tahoe Intune v1.0.0](Operating%20Systems/CIS-Apple-MacOS-26-Tahoe-Intune-v1.0.0) | 100 | 0 | remediation.md |
 | [Apple macOS 26 Tahoe v2.0.0](Operating%20Systems/CIS-Apple-macOS-26-Tahoe-v2.0.0) | 129 | 24 | shell script |
 | [Apple macOS 27 Golden Gate v1.0.0](Operating%20Systems/CIS-Apple-macOS-27-Golden-Gate-v1.0.0) | 127 | 23 | shell script |
 | [Azure Compute Microsoft Windows Server 2019 v1.0.0 archive](Operating%20Systems/CIS-Azure-Compute-Microsoft-Windows-Server-2019-v1.0.0-archive) | 250 | 0 | remediation.md |
@@ -294,7 +306,6 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [BottleRocket v1.0.0](Operating%20Systems/CIS-BottleRocket-v1.0.0) | 28 | 4 | shell script |
 | [Debian Linux 10 v1.0.0 archive](Operating%20Systems/CIS-Debian-Linux-10-v1.0.0-archive) | 235 | 41 | shell script |
 | [Debian Linux 10 v2.0.0 archive](Operating%20Systems/CIS-Debian-Linux-10-v2.0.0-archive) | 285 | 41 | shell script |
-| [Debian Linux 11 STIG v1.0.0](Operating%20Systems/CIS-Debian-Linux-11-STIG-v1.0.0) | 387 | 71 | shell script |
 | [Debian Linux 11 v1.0.0 archive](Operating%20Systems/CIS-Debian-Linux-11-v1.0.0-archive) | 279 | 41 | shell script |
 | [Debian Linux 11 v2.0.0](Operating%20Systems/CIS-Debian-Linux-11-v2.0.0) | 300 | 43 | shell script |
 | [Debian Linux 12 v2.0.0](Operating%20Systems/CIS-Debian-Linux-12-v2.0.0) | 333 | 81 | shell script |
@@ -342,18 +353,18 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Microsoft Windows 8 v1.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-8-v1.0.0-archive) | 414 | 0 | remediation.md |
 | [Microsoft Windows 8.1 Workstation v2.4.0 archive](Operating%20Systems/CIS-Microsoft-Windows-8.1-Workstation-v2.4.0-archive) | 432 | 0 | remediation.md |
 | [Microsoft Windows Server 2003 v3.1.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2003-v3.1.0-archive) | 220 | 0 | remediation.md |
-| [Microsoft Windows Server 2008 non R2 v3.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2008-non-R2-v3.0.0) | 293 | 0 | remediation.md |
+| [Microsoft Windows Server 2008 non R2 v3.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2008-non-R2-v3.0.0-archive) | 293 | 0 | remediation.md |
 | [Microsoft Windows Server 2008 non R2 v3.3.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2008-non-R2-v3.3.0-archive) | 317 | 0 | remediation.md |
 | [Microsoft Windows Server 2008 R2 v3.2.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2008-R2-v3.2.0-archive) | 327 | 0 | remediation.md |
 | [Microsoft Windows Server 2008 R2 v3.3.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2008-R2-v3.3.0-archive) | 336 | 0 | remediation.md |
-| [Microsoft Windows Server 2012 non R2 v2.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-non-R2-v2.0.0) | 312 | 0 | remediation.md |
+| [Microsoft Windows Server 2012 non R2 v2.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-non-R2-v2.0.0-archive) | 312 | 0 | remediation.md |
 | [Microsoft Windows Server 2012 non R2 v2.4.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-non-R2-v2.4.0-archive) | 354 | 0 | remediation.md |
 | [Microsoft Windows Server 2012 non R2 v3.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-non-R2-v3.0.0-archive) | 355 | 0 | remediation.md |
-| [Microsoft Windows Server 2012 R2 v1.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v1.0.0) | 215 | 0 | remediation.md |
-| [Microsoft Windows Server 2012 R2 v1.1.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v1.1.0) | 238 | 0 | remediation.md |
-| [Microsoft Windows Server 2012 R2 v2.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v2.0.0) | 301 | 0 | remediation.md |
-| [Microsoft Windows Server 2012 R2 v2.1.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v2.1.0) | 309 | 0 | remediation.md |
-| [Microsoft Windows Server 2012 R2 v2.2.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v2.2.0) | 318 | 0 | remediation.md |
+| [Microsoft Windows Server 2012 R2 v1.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v1.0.0-archive) | 215 | 0 | remediation.md |
+| [Microsoft Windows Server 2012 R2 v1.1.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v1.1.0-archive) | 238 | 0 | remediation.md |
+| [Microsoft Windows Server 2012 R2 v2.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v2.0.0-archive) | 301 | 0 | remediation.md |
+| [Microsoft Windows Server 2012 R2 v2.1.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v2.1.0-archive) | 309 | 0 | remediation.md |
+| [Microsoft Windows Server 2012 R2 v2.2.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v2.2.0-archive) | 318 | 0 | remediation.md |
 | [Microsoft Windows Server 2012 R2 v2.2.1 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v2.2.1-archive) | 321 | 0 | remediation.md |
 | [Microsoft Windows Server 2012 R2 v2.3.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v2.3.0-archive) | 329 | 0 | remediation.md |
 | [Microsoft Windows Server 2012 R2 v2.4.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v2.4.0-archive) | 348 | 0 | remediation.md |
@@ -361,17 +372,13 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Microsoft Windows Server 2012 R2 v2.6.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v2.6.0-archive) | 359 | 0 | remediation.md |
 | [Microsoft Windows Server 2012 R2 v3.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v3.0.0-archive) | 363 | 0 | remediation.md |
 | [Microsoft Windows Server 2012 v1.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-v1.0.0-archive) | 245 | 0 | remediation.md |
-| [Microsoft Windows Server 2016 STIG v3.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2016-STIG-v3.0.0) | 521 | 320 | PowerShell |
 | [Microsoft Windows Server 2016 v4.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2016-v4.0.1) | 422 | 317 | PowerShell |
 | [Microsoft Windows Server 2019 Stand alone v2.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2019-Stand-alone-v2.0.0) | 356 | 273 | PowerShell |
 | [Microsoft Windows Server 2019 Stand alone v4.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2019-Stand-alone-v4.0.0) | 363 | 275 | PowerShell |
 | [Microsoft Windows Server 2019 Stand alone v4.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2019-Stand-alone-v4.0.1) | 334 | 249 | PowerShell |
-| [Microsoft Windows Server 2019 STIG v3.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2019-STIG-v3.0.0) | 528 | 316 | PowerShell |
 | [Microsoft Windows Server 2019 v5.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2019-v5.0.1) | 400 | 292 | PowerShell |
 | [Microsoft Windows Server 2022 Stand alone v2.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2022-Stand-alone-v2.0.0) | 342 | 257 | PowerShell |
 | [Microsoft Windows Server 2022 Stand alone v2.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2022-Stand-alone-v2.0.1) | 342 | 257 | PowerShell |
-| [Microsoft Windows Server 2022 STIG v1.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2022-STIG-v1.0.0-archive) | 533 | 0 | remediation.md |
-| [Microsoft Windows Server 2022 STIG v2.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2022-STIG-v2.0.0) | 540 | 328 | PowerShell |
 | [Microsoft Windows Server 2022 v5.1.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2022-v5.1.0) | 408 | 301 | PowerShell |
 | [Microsoft Windows Server 2025 Stand alone v2.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2025-Stand-alone-v2.0.0) | 361 | 276 | PowerShell |
 | [Microsoft Windows Server 2025 v2.1.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2025-v2.1.1) | 428 | 321 | PowerShell |
@@ -385,9 +392,7 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Oracle Solaris 11.1 v1.0.0 archive](Operating%20Systems/CIS-Oracle-Solaris-11.1-v1.0.0-archive) | 91 | 32 | shell script |
 | [Oracle Solaris 11.4 v1.1.0](Operating%20Systems/CIS-Oracle-Solaris-11.4-v1.1.0) | 90 | 39 | shell script |
 | [Red Hat Enterprise Linux 10 v1.0.1](Operating%20Systems/CIS-Red-Hat-Enterprise-Linux-10-v1.0.1) | 328 | 75 | shell script |
-| [Red Hat Enterprise Linux 8 STIG v2.0.0](Operating%20Systems/CIS-Red-Hat-Enterprise-Linux-8-STIG-v2.0.0) | 556 | 81 | shell script |
 | [Red Hat Enterprise Linux 8 v4.0.1](Operating%20Systems/CIS-Red-Hat-Enterprise-Linux-8-v4.0.1) | 322 | 77 | shell script |
-| [Red Hat Enterprise Linux 9 STIG v1.0.0](Operating%20Systems/CIS-Red-Hat-Enterprise-Linux-9-STIG-v1.0.0) | 452 | 59 | shell script |
 | [Red Hat Enterprise Linux 9 v3.0.1](Operating%20Systems/CIS-Red-Hat-Enterprise-Linux-9-v3.0.1) | 352 | 87 | shell script |
 | [RHEL8 on IBM Z Linux v1.0.0](Operating%20Systems/CIS-RHEL8-on-IBM-Z-Linux-v1.0.0) | 265 | 52 | shell script |
 | [Rocky Linux 10 v1.0.0](Operating%20Systems/CIS-Rocky-Linux-10-v1.0.0) | 328 | 75 | shell script |
@@ -395,15 +400,15 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Rocky Linux 9 v3.0.1](Operating%20Systems/CIS-Rocky-Linux-9-v3.0.1) | 352 | 87 | shell script |
 | [ROS Melodic v1.0.0 archive](Operating%20Systems/CIS-ROS-Melodic-v1.0.0-archive) | 224 | 39 | shell script |
 | [SUSE Linux Enterprise 11 v2.1.1](Operating%20Systems/CIS-SUSE-Linux-Enterprise-11-v2.1.1) | 222 | 51 | shell script |
-| [SUSE Linux Enterprise 12 v2.0.0](Operating%20Systems/CIS-SUSE-Linux-Enterprise-12-v2.0.0) | 221 | 52 | shell script |
+| [SUSE Linux Enterprise 12 v2.0.0 archive](Operating%20Systems/CIS-SUSE-Linux-Enterprise-12-v2.0.0-archive) | 221 | 52 | shell script |
 | [SUSE Linux Enterprise 12 v3.0.0 archive](Operating%20Systems/CIS-SUSE-Linux-Enterprise-12-v3.0.0-archive) | 214 | 27 | shell script |
 | [SUSE Linux Enterprise 12 v3.1.0 archive](Operating%20Systems/CIS-SUSE-Linux-Enterprise-12-v3.1.0-archive) | 214 | 27 | shell script |
 | [SUSE Linux Enterprise 12 v3.2.0](Operating%20Systems/CIS-SUSE-Linux-Enterprise-12-v3.2.0) | 214 | 25 | shell script |
 | [SUSE Linux Enterprise 12 v3.2.1](Operating%20Systems/CIS-SUSE-Linux-Enterprise-12-v3.2.1) | 214 | 26 | shell script |
-| [SUSE Linux Enterprise 15 v3.0.0](Operating%20Systems/CIS-SUSE-Linux-Enterprise-15-v3.0.0) | 325 | 82 | shell script |
+| [SUSE Linux Enterprise 15 v3.0.0](Operating%20Systems/CIS-SUSE-Linux-Enterprise-15-v3.0.0) | 325 | 81 | shell script |
 | [SUSE Linux Enterprise 16 v1.0.0](Operating%20Systems/CIS-SUSE-Linux-Enterprise-16-v1.0.0) | 336 | 76 | shell script |
 | [SUSE Linux Enterprise Server 12 v1.0.0 archive](Operating%20Systems/CIS-SUSE-Linux-Enterprise-Server-12-v1.0.0-archive) | 193 | 39 | shell script |
-| [Talos Linux v2.0.0](Operating%20Systems/CIS-Talos-Linux-v2.0.0) | 21 | 0 | shell script |
+| [Talos Linux v2.0.0](Operating%20Systems/CIS-Talos-Linux-v2.0.0) | 21 | 0 | shell script (review only) |
 | [TencentOS Linux 4 v1.0.0](Operating%20Systems/CIS-TencentOS-Linux-4-v1.0.0) | 344 | 81 | shell script |
 | [Ubuntu 12.04 LTS Server v1.1.0 archive](Operating%20Systems/CIS-Ubuntu-12.04-LTS-Server-v1.1.0-archive) | 180 | 19 | shell script |
 | [Ubuntu 18.04 LXD Container v1.0.0 archive](Operating%20Systems/CIS-Ubuntu-18.04-LXD-Container-v1.0.0-archive) | 177 | 38 | shell script |
@@ -412,11 +417,8 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Ubuntu Linux 18.04 LTS v2.0.1 archive](Operating%20Systems/CIS-Ubuntu-Linux-18.04-LTS-v2.0.1-archive) | 241 | 43 | shell script |
 | [Ubuntu Linux 18.04 LTS v2.2.0](Operating%20Systems/CIS-Ubuntu-Linux-18.04-LTS-v2.2.0) | 282 | 43 | shell script |
 | [Ubuntu Linux 18.04 LXD Host v1.0.0 archive](Operating%20Systems/CIS-Ubuntu-Linux-18.04-LXD-Host-v1.0.0-archive) | 241 | 44 | shell script |
-| [Ubuntu Linux 20.04 LTS STIG v2.0.0](Operating%20Systems/CIS-Ubuntu-Linux-20.04-LTS-STIG-v2.0.0) | 389 | 70 | shell script |
 | [Ubuntu Linux 20.04 LTS v3.0.0](Operating%20Systems/CIS-Ubuntu-Linux-20.04-LTS-v3.0.0) | 313 | 51 | shell script |
-| [Ubuntu Linux 22.04 LTS STIG v1.0.0](Operating%20Systems/CIS-Ubuntu-Linux-22.04-LTS-STIG-v1.0.0) | 179 | 46 | shell script |
 | [Ubuntu Linux 22.04 LTS v3.0.0](Operating%20Systems/CIS-Ubuntu-Linux-22.04-LTS-v3.0.0) | 306 | 57 | shell script |
-| [Ubuntu Linux 24.04 LTS STIG v1.0.0](Operating%20Systems/CIS-Ubuntu-Linux-24.04-LTS-STIG-v1.0.0) | 188 | 46 | shell script |
 | [Ubuntu Linux 24.04 LTS v2.0.0](Operating%20Systems/CIS-Ubuntu-Linux-24.04-LTS-v2.0.0) | 332 | 80 | shell script |
 | [Ubuntu Linux 26.04 LTS v1.0.0](Operating%20Systems/CIS-Ubuntu-Linux-26.04-LTS-v1.0.0) | 350 | 87 | shell script |
 | [Wind River eLxr 12 v1.2.0](Operating%20Systems/CIS-Wind-River-eLxr-12-v1.2.0) | 309 | 71 | shell script |
@@ -425,44 +427,44 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 
 | Benchmark | Recommendations | Ready in scripts | Remediation |
 | --- | --- | --- | --- |
-| [Aapache Tomcat v1.2.0](Server%20Software/CIS-Aapache-Tomcat-v1.2.0) | 61 | 0 | shell script |
-| [Amazon Elastic Kubernetes Service EKS Auto Mode v1.1.0](Server%20Software/CIS-Amazon-Elastic-Kubernetes-Service-EKS-Auto-Mode-v1.1.0) | 34 | 0 | shell script |
+| [Aapache Tomcat v1.2.0](Server%20Software/CIS-Aapache-Tomcat-v1.2.0) | 61 | 0 | shell script (review only) |
+| [Amazon Elastic Kubernetes Service EKS Auto Mode v1.1.0](Server%20Software/CIS-Amazon-Elastic-Kubernetes-Service-EKS-Auto-Mode-v1.1.0) | 34 | 0 | shell script (review only) |
 | [Amazon Elastic Kubernetes Service EKS v2.1.0](Server%20Software/CIS-Amazon-Elastic-Kubernetes-Service-EKS-v2.1.0) | 47 | 2 | shell script |
-| [Apache Casandra 4.0 v1.0.0](Server%20Software/CIS-Apache-Casandra-4.0-v1.0.0) | 20 | 0 | shell script |
-| [APACHE CASSANDRA 3.11 v1.1.0 archive](Server%20Software/CIS-APACHE-CASSANDRA-3.11-v1.1.0-archive) | 19 | 0 | shell script |
-| [Apache Cassandra 4.0 v1.1.0](Server%20Software/CIS-Apache-Cassandra-4.0-v1.1.0) | 20 | 0 | shell script |
-| [Apache Cassandra 4.0 v1.3.1](Server%20Software/CIS-Apache-Cassandra-4.0-v1.3.1) | 20 | 0 | shell script |
-| [Apache Cassandra 4.1 v1.0.0](Server%20Software/CIS-Apache-Cassandra-4.1-v1.0.0) | 20 | 0 | shell script |
-| [Apache Cassandra 4.1 v1.2.1](Server%20Software/CIS-Apache-Cassandra-4.1-v1.2.1) | 20 | 0 | shell script |
-| [Apache Cassandra 5.0 v1.1.1](Server%20Software/CIS-Apache-Cassandra-5.0-v1.1.1) | 20 | 0 | shell script |
+| [Apache Casandra 4.0 v1.0.0](Server%20Software/CIS-Apache-Casandra-4.0-v1.0.0) | 20 | 0 | shell script (review only) |
+| [APACHE CASSANDRA 3.11 v1.1.0 archive](Server%20Software/CIS-APACHE-CASSANDRA-3.11-v1.1.0-archive) | 19 | 0 | shell script (review only) |
+| [Apache Cassandra 4.0 v1.1.0](Server%20Software/CIS-Apache-Cassandra-4.0-v1.1.0) | 20 | 0 | shell script (review only) |
+| [Apache Cassandra 4.0 v1.3.1](Server%20Software/CIS-Apache-Cassandra-4.0-v1.3.1) | 20 | 0 | shell script (review only) |
+| [Apache Cassandra 4.1 v1.0.0](Server%20Software/CIS-Apache-Cassandra-4.1-v1.0.0) | 20 | 0 | shell script (review only) |
+| [Apache Cassandra 4.1 v1.2.1](Server%20Software/CIS-Apache-Cassandra-4.1-v1.2.1) | 20 | 0 | shell script (review only) |
+| [Apache Cassandra 5.0 v1.1.1](Server%20Software/CIS-Apache-Cassandra-5.0-v1.1.1) | 20 | 0 | shell script (review only) |
 | [Apache HTTP Server 2.2 v3.6.0 archive](Server%20Software/CIS-Apache-HTTP-Server-2.2-v3.6.0-archive) | 82 | 3 | shell script |
 | [Apache HTTP Server 2.4 v2.3.0](Server%20Software/CIS-Apache-HTTP-Server-2.4-v2.3.0) | 87 | 2 | shell script |
 | [Apache HTTP Server 2.4 v2.4.0](Server%20Software/CIS-Apache-HTTP-Server-2.4-v2.4.0) | 86 | 2 | shell script |
 | [Apache HTTP Server 2.4 v2.4.1](Server%20Software/CIS-Apache-HTTP-Server-2.4-v2.4.1) | 86 | 2 | shell script |
-| [Apache Tomcat 10 v1.1.0 archive](Server%20Software/CIS-Apache-Tomcat-10-v1.1.0-archive) | 62 | 0 | shell script |
-| [Apache Tomcat 11 v1.1.0](Server%20Software/CIS-Apache-Tomcat-11-v1.1.0) | 59 | 0 | shell script |
-| [Apache Tomcat 7 v1.0.0](Server%20Software/CIS-Apache-Tomcat-7-v1.0.0) | 62 | 0 | shell script |
-| [Apache Tomcat 7 v1.1.0 archive](Server%20Software/CIS-Apache-Tomcat-7-v1.1.0-archive) | 61 | 0 | shell script |
-| [Apache Tomcat 8 v1.0.0](Server%20Software/CIS-Apache-Tomcat-8-v1.0.0) | 61 | 0 | shell script |
-| [Apache Tomcat 8 v1.1.0 archive](Server%20Software/CIS-Apache-Tomcat-8-v1.1.0-archive) | 63 | 0 | shell script |
-| [Apache Tomcat 9 v1.1.0 archive](Server%20Software/CIS-Apache-Tomcat-9-v1.1.0-archive) | 62 | 0 | shell script |
-| [Apache Tomcat 9 v1.2.1](Server%20Software/CIS-Apache-Tomcat-9-v1.2.1) | 62 | 0 | shell script |
-| [Aparch Tomcat 10.1 v1.0.0](Server%20Software/CIS-Aparch-Tomcat-10.1-v1.0.0) | 61 | 0 | shell script |
+| [Apache Tomcat 10 v1.1.0 archive](Server%20Software/CIS-Apache-Tomcat-10-v1.1.0-archive) | 62 | 0 | shell script (review only) |
+| [Apache Tomcat 11 v1.1.0](Server%20Software/CIS-Apache-Tomcat-11-v1.1.0) | 59 | 0 | shell script (review only) |
+| [Apache Tomcat 7 v1.0.0 archive](Server%20Software/CIS-Apache-Tomcat-7-v1.0.0-archive) | 62 | 0 | shell script (review only) |
+| [Apache Tomcat 7 v1.1.0 archive](Server%20Software/CIS-Apache-Tomcat-7-v1.1.0-archive) | 61 | 0 | shell script (review only) |
+| [Apache Tomcat 8 v1.0.0 archive](Server%20Software/CIS-Apache-Tomcat-8-v1.0.0-archive) | 61 | 0 | shell script (review only) |
+| [Apache Tomcat 8 v1.1.0 archive](Server%20Software/CIS-Apache-Tomcat-8-v1.1.0-archive) | 63 | 0 | shell script (review only) |
+| [Apache Tomcat 9 v1.1.0 archive](Server%20Software/CIS-Apache-Tomcat-9-v1.1.0-archive) | 62 | 0 | shell script (review only) |
+| [Apache Tomcat 9 v1.2.1](Server%20Software/CIS-Apache-Tomcat-9-v1.2.1) | 62 | 0 | shell script (review only) |
+| [Aparch Tomcat 10.1 v1.0.0](Server%20Software/CIS-Aparch-Tomcat-10.1-v1.0.0) | 61 | 0 | shell script (review only) |
 | [Azure Kubernetes Service AKS v2.1.0](Server%20Software/CIS-Azure-Kubernetes-Service-AKS-v2.1.0) | 50 | 5 | shell script |
-| [Azure Kubernetes Service Automatic AKS Automatic v1.0.0](Server%20Software/CIS-Azure-Kubernetes-Service-Automatic-AKS-Automatic-v1.0.0) | 33 | 0 | shell script |
-| [CockroachDB v25.x v1.0.1](Server%20Software/CIS-CockroachDB-v25.x-v1.0.1) | 31 | 0 | shell script |
+| [Azure Kubernetes Service Automatic AKS Automatic v1.0.0](Server%20Software/CIS-Azure-Kubernetes-Service-Automatic-AKS-Automatic-v1.0.0) | 33 | 0 | shell script (review only) |
+| [CockroachDB v25.x v1.0.1](Server%20Software/CIS-CockroachDB-v25.x-v1.0.1) | 31 | 0 | shell script (review only) |
 | [Docker v1.7.0](Server%20Software/CIS-Docker-v1.7.0) | 117 | 6 | shell script |
 | [Docker v1.7.1](Server%20Software/CIS-Docker-v1.7.1) | 117 | 9 | shell script |
 | [Docker v1.8.0](Server%20Software/CIS-Docker-v1.8.0) | 118 | 6 | shell script |
 | [Docker v1.9.0](Server%20Software/CIS-Docker-v1.9.0) | 117 | 6 | shell script |
 | [Docker v1.9.1](Server%20Software/CIS-Docker-v1.9.1) | 117 | 6 | shell script |
-| [Google Kubernetes Engine GKE Autopilot v2.1.0](Server%20Software/CIS-Google-Kubernetes-Engine-GKE-Autopilot-v2.1.0) | 29 | 0 | shell script |
-| [Google Kubernetes Engine GKE v2.1.0](Server%20Software/CIS-Google-Kubernetes-Engine-GKE-v2.1.0) | 54 | 0 | shell script |
+| [Google Kubernetes Engine GKE Autopilot v2.1.0](Server%20Software/CIS-Google-Kubernetes-Engine-GKE-Autopilot-v2.1.0) | 29 | 0 | shell script (review only) |
+| [Google Kubernetes Engine GKE v2.1.0](Server%20Software/CIS-Google-Kubernetes-Engine-GKE-v2.1.0) | 54 | 0 | shell script (review only) |
 | [IBM DB2 10 v1.1.0 archive](Server%20Software/CIS-IBM-DB2-10-v1.1.0-archive) | 110 | 0 | remediation.md |
 | [IBM Db2 11 v1.2.0](Server%20Software/CIS-IBM-Db2-11-v1.2.0) | 214 | 2 | shell script |
 | [IBM Db2 12.1 v1.0.0](Server%20Software/CIS-IBM-Db2-12.1-v1.0.0) | 214 | 2 | shell script |
-| [IBM DB2 9 v3.0.1 archive](Server%20Software/CIS-IBM-DB2-9-v3.0.1-archive) | 121 | 0 | shell script |
-| [IBM WebSphere Liberty v1.0.0](Server%20Software/CIS-IBM-WebSphere-Liberty-v1.0.0) | 113 | 0 | shell script |
+| [IBM DB2 9 v3.0.1 archive](Server%20Software/CIS-IBM-DB2-9-v3.0.1-archive) | 121 | 0 | shell script (review only) |
+| [IBM WebSphere Liberty v1.0.0](Server%20Software/CIS-IBM-WebSphere-Liberty-v1.0.0) | 113 | 0 | shell script (review only) |
 | [ISC BIND DNS Server 9.11 v1.0.0 archive](Server%20Software/CIS-ISC-BIND-DNS-Server-9.11-v1.0.0-archive) | 50 | 4 | shell script |
 | [ISC BIND DNS Server 9.9 v3.0.1 archive](Server%20Software/CIS-ISC-BIND-DNS-Server-9.9-v3.0.1-archive) | 35 | 1 | shell script |
 | [Kubernetes v1.11](Server%20Software/CIS-Kubernetes-v1.11) | 134 | 2 | shell script |
@@ -474,30 +476,30 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [MariaDB 10.11 v1.0.1](Server%20Software/CIS-MariaDB-10.11-v1.0.1) | 75 | 1 | shell script |
 | [MariaDB 10.6 v1.1.1](Server%20Software/CIS-MariaDB-10.6-v1.1.1) | 74 | 1 | shell script |
 | [MariaDB Enterprise Server 11.8 v1.0.0](Server%20Software/CIS-MariaDB-Enterprise-Server-11.8-v1.0.0) | 84 | 2 | shell script |
-| [Microsoft Exchange Server 2010 v1.0.0](Server%20Software/CIS-Microsoft-Exchange-Server-2010-v1.0.0) | 49 | 0 | remediation.md |
+| [Microsoft Exchange Server 2010 v1.0.0 archive](Server%20Software/CIS-Microsoft-Exchange-Server-2010-v1.0.0-archive) | 49 | 0 | remediation.md |
 | [Microsoft Exchange Server 2010 v1.1.0 archive](Server%20Software/CIS-Microsoft-Exchange-Server-2010-v1.1.0-archive) | 50 | 0 | remediation.md |
-| [Microsoft Exchange Server 2013 v1.0.0](Server%20Software/CIS-Microsoft-Exchange-Server-2013-v1.0.0) | 50 | 0 | remediation.md |
+| [Microsoft Exchange Server 2013 v1.0.0 archive](Server%20Software/CIS-Microsoft-Exchange-Server-2013-v1.0.0-archive) | 50 | 0 | remediation.md |
 | [Microsoft Exchange Server 2013 v1.1.0 archive](Server%20Software/CIS-Microsoft-Exchange-Server-2013-v1.1.0-archive) | 50 | 0 | remediation.md |
 | [Microsoft Exchange Server 2016 v1.0.0](Server%20Software/CIS-Microsoft-Exchange-Server-2016-v1.0.0) | 50 | 0 | remediation.md |
 | [Microsoft Exchange Server 2019 v1.0.1](Server%20Software/CIS-Microsoft-Exchange-Server-2019-v1.0.1) | 55 | 0 | remediation.md |
 | [Microsoft IIS 10 v1.2.2](Server%20Software/CIS-Microsoft-IIS-10-v1.2.2) | 55 | 0 | remediation.md |
 | [Microsoft IIS 7 v1.8.0 archive](Server%20Software/CIS-Microsoft-IIS-7-v1.8.0-archive) | 54 | 0 | remediation.md |
-| [Microsoft IIS 8 v1.0.0](Server%20Software/CIS-Microsoft-IIS-8-v1.0.0) | 43 | 0 | remediation.md |
-| [Microsoft IIS 8 v1.1.0](Server%20Software/CIS-Microsoft-IIS-8-v1.1.0) | 43 | 0 | remediation.md |
-| [Microsoft IIS 8 v1.2.0](Server%20Software/CIS-Microsoft-IIS-8-v1.2.0) | 54 | 0 | remediation.md |
-| [Microsoft IIS 8 v1.3.0](Server%20Software/CIS-Microsoft-IIS-8-v1.3.0) | 54 | 0 | remediation.md |
-| [Microsoft IIS 8 v1.4.0](Server%20Software/CIS-Microsoft-IIS-8-v1.4.0) | 55 | 0 | remediation.md |
+| [Microsoft IIS 8 v1.0.0 archive](Server%20Software/CIS-Microsoft-IIS-8-v1.0.0-archive) | 43 | 0 | remediation.md |
+| [Microsoft IIS 8 v1.1.0 archive](Server%20Software/CIS-Microsoft-IIS-8-v1.1.0-archive) | 43 | 0 | remediation.md |
+| [Microsoft IIS 8 v1.2.0 archive](Server%20Software/CIS-Microsoft-IIS-8-v1.2.0-archive) | 54 | 0 | remediation.md |
+| [Microsoft IIS 8 v1.3.0 archive](Server%20Software/CIS-Microsoft-IIS-8-v1.3.0-archive) | 54 | 0 | remediation.md |
+| [Microsoft IIS 8 v1.4.0 archive](Server%20Software/CIS-Microsoft-IIS-8-v1.4.0-archive) | 55 | 0 | remediation.md |
 | [Microsoft IIS 8 v1.5.0 archive](Server%20Software/CIS-Microsoft-IIS-8-v1.5.0-archive) | 55 | 0 | remediation.md |
 | [Microsoft SharePoint 2016 v1.1.0 archive](Server%20Software/CIS-Microsoft-SharePoint-2016-v1.1.0-archive) | 38 | 0 | remediation.md |
 | [Microsoft SharePoint 2019 v1.0.0 archive](Server%20Software/CIS-Microsoft-SharePoint-2019-v1.0.0-archive) | 37 | 0 | remediation.md |
 | [Microsoft SQL Server 2008 R2 v1.7.0 archive](Server%20Software/CIS-Microsoft-SQL-Server-2008-R2-v1.7.0-archive) | 39 | 0 | remediation.md |
 | [Microsoft SQL Server 2012 Database Engine v1.0.0](Server%20Software/CIS-Microsoft-SQL-Server-2012-Database-Engine-v1.0.0) | 41 | 0 | remediation.md |
 | [Microsoft SQL Server 2012 Database Engine v1.1.0](Server%20Software/CIS-Microsoft-SQL-Server-2012-Database-Engine-v1.1.0) | 28 | 0 | remediation.md |
-| [Microsoft SQL Server 2012 v1.2.0](Server%20Software/CIS-Microsoft-SQL-Server-2012-v1.2.0) | 32 | 0 | remediation.md |
+| [Microsoft SQL Server 2012 v1.2.0 archive](Server%20Software/CIS-Microsoft-SQL-Server-2012-v1.2.0-archive) | 32 | 0 | remediation.md |
 | [Microsoft SQL Server 2012 v1.5.0 archive](Server%20Software/CIS-Microsoft-SQL-Server-2012-v1.5.0-archive) | 42 | 0 | remediation.md |
 | [Microsoft SQL Server 2012 v1.6.0 archive](Server%20Software/CIS-Microsoft-SQL-Server-2012-v1.6.0-archive) | 42 | 0 | remediation.md |
-| [Microsoft SQL Server 2014 v1.0.0](Server%20Software/CIS-Microsoft-SQL-Server-2014-v1.0.0) | 30 | 0 | remediation.md |
-| [Microsoft SQL Server 2014 v1.1.0](Server%20Software/CIS-Microsoft-SQL-Server-2014-v1.1.0) | 35 | 0 | remediation.md |
+| [Microsoft SQL Server 2014 v1.0.0 archive](Server%20Software/CIS-Microsoft-SQL-Server-2014-v1.0.0-archive) | 30 | 0 | remediation.md |
+| [Microsoft SQL Server 2014 v1.1.0 archive](Server%20Software/CIS-Microsoft-SQL-Server-2014-v1.1.0-archive) | 35 | 0 | remediation.md |
 | [Microsoft SQL Server 2014 v1.4.0 archive](Server%20Software/CIS-Microsoft-SQL-Server-2014-v1.4.0-archive) | 42 | 0 | remediation.md |
 | [Microsoft SQL Server 2014 v1.5.0 archive](Server%20Software/CIS-Microsoft-SQL-Server-2014-v1.5.0-archive) | 42 | 0 | remediation.md |
 | [Microsoft SQL Server 2016 v1.4.0 archive](Server%20Software/CIS-Microsoft-SQL-Server-2016-v1.4.0-archive) | 45 | 0 | remediation.md |
@@ -507,21 +509,21 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Microsoft SQL Server 2025 v1.0.1](Server%20Software/CIS-Microsoft-SQL-Server-2025-v1.0.1) | 49 | 0 | remediation.md |
 | [MongoDB 3.2 v1.0.0 archive](Server%20Software/CIS-MongoDB-3.2-v1.0.0-archive) | 24 | 2 | shell script |
 | [MongoDB 3.4 v1.0.0](Server%20Software/CIS-MongoDB-3.4-v1.0.0) | 23 | 2 | shell script |
-| [MongoDB 3.6 v1.1.0 archive](Server%20Software/CIS-MongoDB-3.6-v1.1.0-archive) | 22 | 0 | shell script |
-| [MongoDB 4 v1.0.0 archive](Server%20Software/CIS-MongoDB-4-v1.0.0-archive) | 23 | 0 | shell script |
-| [MongoDB 5 v1.1.0](Server%20Software/CIS-MongoDB-5-v1.1.0) | 23 | 0 | shell script |
-| [MONGODB 5 v1.2.0 archive](Server%20Software/CIS-MONGODB-5-v1.2.0-archive) | 23 | 0 | shell script |
-| [MongoDB 6 v1.0.0](Server%20Software/CIS-MongoDB-6-v1.0.0) | 23 | 0 | shell script |
-| [Mongodb 6 v1.1.0](Server%20Software/CIS-Mongodb-6-v1.1.0) | 23 | 0 | shell script |
-| [MongoDB 7 v1.0.0](Server%20Software/CIS-MongoDB-7-v1.0.0) | 23 | 0 | shell script |
-| [MongoDB 7 v2.0.0](Server%20Software/CIS-MongoDB-7-v2.0.0) | 23 | 0 | shell script |
-| [MongoDB 8 v2.0.0](Server%20Software/CIS-MongoDB-8-v2.0.0) | 23 | 0 | shell script |
+| [MongoDB 3.6 v1.1.0 archive](Server%20Software/CIS-MongoDB-3.6-v1.1.0-archive) | 22 | 0 | shell script (review only) |
+| [MongoDB 4 v1.0.0 archive](Server%20Software/CIS-MongoDB-4-v1.0.0-archive) | 23 | 0 | shell script (review only) |
+| [MongoDB 5 v1.1.0](Server%20Software/CIS-MongoDB-5-v1.1.0) | 23 | 0 | shell script (review only) |
+| [MONGODB 5 v1.2.0 archive](Server%20Software/CIS-MONGODB-5-v1.2.0-archive) | 23 | 0 | shell script (review only) |
+| [MongoDB 6 v1.0.0](Server%20Software/CIS-MongoDB-6-v1.0.0) | 23 | 0 | shell script (review only) |
+| [Mongodb 6 v1.1.0](Server%20Software/CIS-Mongodb-6-v1.1.0) | 23 | 0 | shell script (review only) |
+| [MongoDB 7 v1.0.0](Server%20Software/CIS-MongoDB-7-v1.0.0) | 23 | 0 | shell script (review only) |
+| [MongoDB 7 v2.0.0](Server%20Software/CIS-MongoDB-7-v2.0.0) | 23 | 0 | shell script (review only) |
+| [MongoDB 8 v2.0.0](Server%20Software/CIS-MongoDB-8-v2.0.0) | 23 | 0 | shell script (review only) |
 | [MongoDB v1.0.0 archive](Server%20Software/CIS-MongoDB-v1.0.0-archive) | 26 | 2 | shell script |
-| [MongoDB7 v1.2.0](Server%20Software/CIS-MongoDB7-v1.2.0) | 23 | 0 | shell script |
-| [MongoDB8 v1.0.0](Server%20Software/CIS-MongoDB8-v1.0.0) | 23 | 0 | shell script |
-| [NGINX v3.1.0](Server%20Software/CIS-NGINX-v3.1.0) | 44 | 0 | shell script |
-| [OceanBase Enterprise Edition V4 v1.0.0](Server%20Software/CIS-OceanBase-Enterprise-Edition-V4-v1.0.0) | 42 | 0 | shell script |
-| [Oracle Cloud Infrastructure Container Engine for Kubernetes OKE v2.1.0](Server%20Software/CIS-Oracle-Cloud-Infrastructure-Container-Engine-for-Kubernetes-OKE-v2.1.0) | 43 | 0 | shell script |
+| [MongoDB7 v1.2.0](Server%20Software/CIS-MongoDB7-v1.2.0) | 23 | 0 | shell script (review only) |
+| [MongoDB8 v1.0.0](Server%20Software/CIS-MongoDB8-v1.0.0) | 23 | 0 | shell script (review only) |
+| [NGINX v3.1.0](Server%20Software/CIS-NGINX-v3.1.0) | 44 | 0 | shell script (review only) |
+| [OceanBase Enterprise Edition V4 v1.0.0](Server%20Software/CIS-OceanBase-Enterprise-Edition-V4-v1.0.0) | 42 | 0 | shell script (review only) |
+| [Oracle Cloud Infrastructure Container Engine for Kubernetes OKE v2.1.0](Server%20Software/CIS-Oracle-Cloud-Infrastructure-Container-Engine-for-Kubernetes-OKE-v2.1.0) | 43 | 0 | shell script (review only) |
 | [Oracle Database 11g R2 v2.2.0 archive](Server%20Software/CIS-Oracle-Database-11g-R2-v2.2.0-archive) | 122 | 0 | remediation.md |
 | [Oracle Database 12c v3.0.0 archive](Server%20Software/CIS-Oracle-Database-12c-v3.0.0-archive) | 113 | 0 | remediation.md |
 | [Oracle Database 18c v1.1.0 archive](Server%20Software/CIS-Oracle-Database-18c-v1.1.0-archive) | 115 | 0 | remediation.md |
@@ -529,7 +531,7 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Oracle Database 19c v2.0.1](Server%20Software/CIS-Oracle-Database-19c-v2.0.1) | 92 | 0 | remediation.md |
 | [Oracle Database 23ai v1.1.0](Server%20Software/CIS-Oracle-Database-23ai-v1.1.0) | 94 | 0 | remediation.md |
 | [Oracle Database 26ai v1.0.0](Server%20Software/CIS-Oracle-Database-26ai-v1.0.0) | 94 | 0 | remediation.md |
-| [Oracle Database Server 11 11g R2 v1.0.0 archive](Server%20Software/CIS-Oracle-Database-Server-11-11g-R2-v1.0.0-archive) | 159 | 0 | shell script |
+| [Oracle Database Server 11 11g R2 v1.0.0 archive](Server%20Software/CIS-Oracle-Database-Server-11-11g-R2-v1.0.0-archive) | 159 | 0 | shell script (review only) |
 | [Oracle MySQL Community Server 5.6 v2.0.0 archive](Server%20Software/CIS-Oracle-MySQL-Community-Server-5.6-v2.0.0-archive) | 71 | 1 | shell script |
 | [Oracle MySQL Community Server 5.7 v2.0.0 archive](Server%20Software/CIS-Oracle-MySQL-Community-Server-5.7-v2.0.0-archive) | 76 | 1 | shell script |
 | [Oracle MySQL Community Server 8.4 v1.1.0](Server%20Software/CIS-Oracle-MySQL-Community-Server-8.4-v1.1.0) | 79 | 1 | shell script |
@@ -539,25 +541,25 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Oracle MySQL Enterprise Edition 8.0 v1.5.0](Server%20Software/CIS-Oracle-MySQL-Enterprise-Edition-8.0-v1.5.0) | 88 | 1 | shell script |
 | [Oracle MySQL Enterprise Edition 8.4 v1.1.0](Server%20Software/CIS-Oracle-MySQL-Enterprise-Edition-8.4-v1.1.0) | 86 | 1 | shell script |
 | [Oracle MySQL Enterprise Edition 9.7 v1.0.0](Server%20Software/CIS-Oracle-MySQL-Enterprise-Edition-9.7-v1.0.0) | 91 | 1 | shell script |
-| [PostgreSQL 10 v1.0.0 archive](Server%20Software/CIS-PostgreSQL-10-v1.0.0-archive) | 58 | 0 | shell script |
-| [PostgreSQL 11 v1.0.0 archive](Server%20Software/CIS-PostgreSQL-11-v1.0.0-archive) | 58 | 0 | shell script |
-| [PostgreSQL 12 v1.0.0 archive](Server%20Software/CIS-PostgreSQL-12-v1.0.0-archive) | 58 | 0 | shell script |
-| [PostgreSQL 12 v1.1.0 archive](Server%20Software/CIS-PostgreSQL-12-v1.1.0-archive) | 56 | 0 | shell script |
-| [PostgreSQL 13 v1.4.0](Server%20Software/CIS-PostgreSQL-13-v1.4.0) | 72 | 0 | shell script |
-| [PostgreSQL 14 v1.3.0](Server%20Software/CIS-PostgreSQL-14-v1.3.0) | 72 | 0 | shell script |
-| [PostgreSQL 15 v1.2.0](Server%20Software/CIS-PostgreSQL-15-v1.2.0) | 71 | 0 | shell script |
-| [PostgreSQL 16 v1.1.0](Server%20Software/CIS-PostgreSQL-16-v1.1.0) | 71 | 0 | shell script |
-| [PostgreSQL 17 v1.1.0](Server%20Software/CIS-PostgreSQL-17-v1.1.0) | 72 | 0 | shell script |
-| [PostgreSQL 18 v1.0.1](Server%20Software/CIS-PostgreSQL-18-v1.0.1) | 72 | 0 | shell script |
-| [PostgreSQL 9.5 v1.1.0 archive](Server%20Software/CIS-PostgreSQL-9.5-v1.1.0-archive) | 68 | 0 | shell script |
-| [PostgreSQL 9.6 v1.0.0 archive](Server%20Software/CIS-PostgreSQL-9.6-v1.0.0-archive) | 57 | 0 | shell script |
-| [Red Hat OpenShift Container Platform v1.6.0](Server%20Software/CIS-Red-Hat-OpenShift-Container-Platform-v1.6.0) | 118 | 0 | shell script |
-| [Red Hat Openshift Container Platform v1.7.0](Server%20Software/CIS-Red-Hat-Openshift-Container-Platform-v1.7.0) | 118 | 0 | shell script |
-| [Red Hat Openshift Container Platform v1.8.0](Server%20Software/CIS-Red-Hat-Openshift-Container-Platform-v1.8.0) | 115 | 0 | shell script |
-| [Red Hat OpenShift Container Platform v1.9.0](Server%20Software/CIS-Red-Hat-OpenShift-Container-Platform-v1.9.0) | 115 | 0 | shell script |
-| [Red Hat OpenShift Container Platform v2.0.0](Server%20Software/CIS-Red-Hat-OpenShift-Container-Platform-v2.0.0) | 115 | 0 | shell script |
-| [Redhat OpenShift Virtual Machine Extension v1.0.0](Server%20Software/CIS-Redhat-OpenShift-Virtual-Machine-Extension-v1.0.0) | 26 | 0 | shell script |
-| [SingleStore 8 v1.0.0](Server%20Software/CIS-SingleStore-8-v1.0.0) | 33 | 0 | shell script |
+| [PostgreSQL 10 v1.0.0 archive](Server%20Software/CIS-PostgreSQL-10-v1.0.0-archive) | 58 | 0 | shell script (review only) |
+| [PostgreSQL 11 v1.0.0 archive](Server%20Software/CIS-PostgreSQL-11-v1.0.0-archive) | 58 | 0 | shell script (review only) |
+| [PostgreSQL 12 v1.0.0 archive](Server%20Software/CIS-PostgreSQL-12-v1.0.0-archive) | 58 | 0 | shell script (review only) |
+| [PostgreSQL 12 v1.1.0 archive](Server%20Software/CIS-PostgreSQL-12-v1.1.0-archive) | 56 | 0 | shell script (review only) |
+| [PostgreSQL 13 v1.4.0](Server%20Software/CIS-PostgreSQL-13-v1.4.0) | 72 | 0 | shell script (review only) |
+| [PostgreSQL 14 v1.3.0](Server%20Software/CIS-PostgreSQL-14-v1.3.0) | 72 | 0 | shell script (review only) |
+| [PostgreSQL 15 v1.2.0](Server%20Software/CIS-PostgreSQL-15-v1.2.0) | 71 | 0 | shell script (review only) |
+| [PostgreSQL 16 v1.1.0](Server%20Software/CIS-PostgreSQL-16-v1.1.0) | 71 | 0 | shell script (review only) |
+| [PostgreSQL 17 v1.1.0](Server%20Software/CIS-PostgreSQL-17-v1.1.0) | 72 | 0 | shell script (review only) |
+| [PostgreSQL 18 v1.0.1](Server%20Software/CIS-PostgreSQL-18-v1.0.1) | 72 | 0 | shell script (review only) |
+| [PostgreSQL 9.5 v1.1.0 archive](Server%20Software/CIS-PostgreSQL-9.5-v1.1.0-archive) | 68 | 0 | shell script (review only) |
+| [PostgreSQL 9.6 v1.0.0 archive](Server%20Software/CIS-PostgreSQL-9.6-v1.0.0-archive) | 57 | 0 | shell script (review only) |
+| [Red Hat OpenShift Container Platform v1.6.0](Server%20Software/CIS-Red-Hat-OpenShift-Container-Platform-v1.6.0) | 118 | 0 | shell script (review only) |
+| [Red Hat Openshift Container Platform v1.7.0](Server%20Software/CIS-Red-Hat-Openshift-Container-Platform-v1.7.0) | 118 | 0 | shell script (review only) |
+| [Red Hat Openshift Container Platform v1.8.0](Server%20Software/CIS-Red-Hat-Openshift-Container-Platform-v1.8.0) | 115 | 0 | shell script (review only) |
+| [Red Hat OpenShift Container Platform v1.9.0](Server%20Software/CIS-Red-Hat-OpenShift-Container-Platform-v1.9.0) | 115 | 0 | shell script (review only) |
+| [Red Hat OpenShift Container Platform v2.0.0](Server%20Software/CIS-Red-Hat-OpenShift-Container-Platform-v2.0.0) | 115 | 0 | shell script (review only) |
+| [Redhat OpenShift Virtual Machine Extension v1.0.0](Server%20Software/CIS-Redhat-OpenShift-Virtual-Machine-Extension-v1.0.0) | 26 | 0 | shell script (review only) |
+| [SingleStore 8 v1.0.0](Server%20Software/CIS-SingleStore-8-v1.0.0) | 33 | 0 | shell script (review only) |
 | [Tencent TDSQL 10.3.22 v1.0.0](Server%20Software/CIS-Tencent-TDSQL-10.3.22-v1.0.0) | 106 | 6 | shell script |
 | [VMware ESXi 5.1 v1.0.1 archive](Server%20Software/CIS-VMware-ESXi-5.1-v1.0.1-archive) | 94 | 0 | remediation.md |
 | [VMware ESXi 5.5 v1.2.0 archive](Server%20Software/CIS-VMware-ESXi-5.5-v1.2.0-archive) | 87 | 0 | remediation.md |
@@ -572,7 +574,7 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [VMware ESXi 8.0 v1.4.0](Server%20Software/CIS-VMware-ESXi-8.0-v1.4.0) | 134 | 0 | remediation.md |
 | [VMware ESXi 8.0 v1.4.1](Server%20Software/CIS-VMware-ESXi-8.0-v1.4.1) | 134 | 0 | remediation.md |
 | [VMware ESXi 9.0 v1.0.0](Server%20Software/CIS-VMware-ESXi-9.0-v1.0.0) | 134 | 0 | remediation.md |
-| [YugabyteDB v2.0.1](Server%20Software/CIS-YugabyteDB-v2.0.1) | 54 | 0 | shell script |
+| [YugabyteDB v2.0.1](Server%20Software/CIS-YugabyteDB-v2.0.1) | 54 | 0 | shell script (review only) |
 
 ## Storage Device
 
@@ -585,6 +587,6 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 
 | Benchmark | Recommendations | Ready in scripts | Remediation |
 | --- | --- | --- | --- |
-| [MCP Server v1.0.0](Uncategorized/CIS-MCP-Server-v1.0.0) | 55 | 0 | shell script |
-| [MCP Server v1.0.1](Uncategorized/CIS-MCP-Server-v1.0.1) | 55 | 0 | shell script |
+| [MCP Server v1.0.0](Uncategorized/CIS-MCP-Server-v1.0.0) | 55 | 0 | shell script (review only) |
+| [MCP Server v1.0.1](Uncategorized/CIS-MCP-Server-v1.0.1) | 55 | 0 | shell script (review only) |
 | [OPNsense v1.0.0](Uncategorized/CIS-OPNsense-v1.0.0) | 29 | 0 | remediation.md |

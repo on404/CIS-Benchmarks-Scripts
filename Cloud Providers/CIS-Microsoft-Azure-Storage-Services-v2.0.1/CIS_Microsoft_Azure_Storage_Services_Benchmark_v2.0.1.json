@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Azure Storage Services Benchmark v2.0.1",
   "document_version": "2.0.1",
   "recommendations": [
     {
       "Number": "3.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure soft delete on Backup vaults is Enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Soft delete provides additional protection for Backup vault data. With soft delete\nenabled, deleted backup data can be recovered within the retention period.",
@@ -18,6 +20,7 @@
     {
       "Number": "3.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure immutability for Backup vaults is Enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Immutable vaults safeguard backup data by preventing any operations that could result\nin the loss of recovery points. The immutable vault setting can be locked, making it\nirreversible and preventing malicious actors from disabling it and deleting backups.",
@@ -31,6 +34,7 @@
     {
       "Number": "3.1.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure backup data in Backup vaults is encrypted using customer-managed keys (CMK) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Backup vaults offer two encryption options: Microsoft-managed keys, which provide\nautomatic encryption without user intervention, and customer-managed keys (CMK),\nwhich allow organizations to retain full control over their encryption keys for enhanced\nsecurity and compliance.",
@@ -45,6 +49,7 @@
     {
       "Number": "3.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Use infrastructure encryption for this vault' is enabled on Backup vaults (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "In addition to using customer-managed keys for encryption at rest in the Backup vault,\nyou can enable an additional layer of platform-managed infrastructure encryption. This\ndual-layer approach enhances the protection of your backup data.",
@@ -59,6 +64,7 @@
     {
       "Number": "3.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Cross Region Restore' is set to 'Enabled' on Backup vaults (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Cross region restore enables data restoration in a secondary Azure paired region, even\nwhen the primary region is fully operational. This allows organizations to conduct drills\nand validate regional resiliency, thereby ensuring preparedness for potential outages.",
@@ -72,6 +78,7 @@
     {
       "Number": "3.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Cross Subscription Restore' is set to 'Disabled' or 'Permanently Disabled' on Backup vaults (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Disable cross subscription restore for Backup vaults to ensure that backup data can\nonly be restored within the same subscription as the Backup vault, preventing\nrestoration to targets in other subscriptions.",
@@ -86,6 +93,7 @@
     {
       "Number": "3.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure soft delete on Recovery Services vaults is Enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Soft delete provides additional protection for Recovery Services vault data. With soft\ndelete enabled, deleted backup data can be recovered within the retention period.",
@@ -100,6 +108,7 @@
     {
       "Number": "3.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure immutability for Recovery Services vaults is Enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Immutable vaults safeguard backup data by preventing any operations that could result\nin the loss of recovery points. The immutable vault setting can be locked, making it\nirreversible and preventing malicious actors from disabling it and deleting backups.",
@@ -113,6 +122,7 @@
     {
       "Number": "3.2.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure backup data in Recovery Services vaults is encrypted using customer-managed keys (CMK) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Recovery Services vaults offer two encryption options: Microsoft-managed keys, which\nprovide automatic encryption without user intervention, and customer-managed keys\n(CMK), which allow organizations to retain full control over their encryption keys for\nenhanced security and compliance.",
@@ -127,6 +137,7 @@
     {
       "Number": "3.2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Use infrastructure encryption for this vault' is enabled on Recovery Services vaults (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "In addition to using customer-managed keys for encryption at rest in the Recovery\nServices vault, you can enable an additional layer of platform-managed infrastructure\nencryption. This dual-layer approach enhances the protection of your backup data.",
@@ -140,6 +151,7 @@
     {
       "Number": "3.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure public network access on Recovery Services vaults is Disabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Disable public network access on Recovery Services vaults to prevent exposure to the\ninternet and reduce the risk of unauthorized access. Use private endpoints and Azure\nRole-Based Access Control (RBAC) to securely manage access within trusted\nnetworks.",
@@ -154,6 +166,7 @@
     {
       "Number": "3.2.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Cross Region Restore' is set to 'Enabled' on Recovery Services vaults (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Cross region restore enables data restoration in a secondary Azure paired region, even\nwhen the primary region is fully operational. This allows organizations to conduct drills\nand validate regional resiliency, thereby ensuring preparedness for potential outages.",
@@ -167,6 +180,7 @@
     {
       "Number": "3.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Cross Subscription Restore' is set to 'Disabled' or 'Permanently Disabled' on Recovery Services vaults (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Disable cross subscription restore for Recovery Services vaults to ensure that backup\ndata can only be restored within the same subscription as the Recovery Services vault,\npreventing restoration to targets in other subscriptions.",
@@ -181,6 +195,7 @@
     {
       "Number": "3.2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure private endpoints are configured for Recovery Services Vaults (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Private Link enables connectivity between clients in a virtual network and Azure\nRecovery Services vaults by routing backup and restore traffic over the Azure backbone\nnetwork rather than the public internet. A private endpoint for the AzureBackup sub-\nresource deploys a network interface with a private IP address in the specified virtual\nnetwork, so backup agents and workload extensions communicate with the vault without\ntraversing the public internet.\nNote: Private endpoints for Azure Site Recovery operations on the same vault require\nthe AzureSiteRecovery sub-resource and are not in scope for this recommendation.\nConfigure at least one approved private endpoint targeting the AzureBackup sub-\nresource on each Recovery Services Vault used for backup.",
@@ -194,6 +209,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Key encryption key' is set to a customer-managed key for Azure Managed Lustre file systems (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable customer-managed encryption keys (CMEK) for Azure Managed Lustre file\nsystems to enhance data security and provide greater control over encryption\nprocesses. By using CMEK, organizations can manage their own encryption keys within\nAzure Key Vault, allowing them to rotate, revoke, or otherwise control access to these\nkeys in accordance with their security policies.",
@@ -207,6 +223,7 @@
     {
       "Number": "7.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root squash for NFS file shares is configured (Microsoft.FileShares) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Note: This recommendation applies to NFS file shares created with the\nMicrosoft.FileShares provider. For NFS file shares hosted in a storage account\n(the Microsoft.Storage provider), see the corresponding Classic File Shares\nrecommendation.\nPermissions for NFS file shares are enforced by the client OS rather than by the Azure\nFiles service. Root squash is an administrative security feature in NFS that prevents\nunauthorized root-level access to the NFS server by client machines. This functionality\nis an important part of protecting user data and system settings from manipulation by\nuntrusted or compromised clients.",
@@ -221,6 +238,7 @@
     {
       "Number": "7.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure encryption in transit is required for File Shares (Microsoft.FileShares) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Note: This recommendation applies to NFS file shares created with the\nMicrosoft.FileShares provider.\nEncryption in transit protects data moving between NFS clients and the file share from\ninterception and tampering. On Microsoft.FileShares, NFS traffic is encrypted\nwith TLS (via the AZNFS/stunnel mount helper) when encryption in transit is required on\nthe share.",
@@ -234,6 +252,7 @@
     {
       "Number": "7.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Public Endpoint Access' for File Shares is restricted to selected virtual networks (Microsoft.FileShares) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Note: This recommendation applies to NFS file shares created with the\nMicrosoft.FileShares provider.\nAn NFS file share is reachable over its public endpoint only when that endpoint is\nrestricted to specific virtual network subnets (service endpoints). Restricting public\nnetwork access to selected virtual networks ensures the share accepts traffic only from\napproved subnets rather than from all networks, narrowing the network attack surface.\nDisabling the public endpoint entirely and using private endpoints are stronger, follow-\non controls.",
@@ -247,6 +266,7 @@
     {
       "Number": "7.1.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Public Endpoint Access' is set to 'Disabled' for File Shares (Microsoft.FileShares) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Note: This recommendation applies to NFS file shares created with the\nMicrosoft.FileShares provider.\nPublic Endpoint Access (Public Network Access) controls whether the file share is\nreachable from the public internet. Disabling it limits connectivity to private endpoints,\nreducing the share's exposure.",
@@ -260,6 +280,7 @@
     {
       "Number": "7.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure private endpoints are configured for File Shares (Microsoft.FileShares) (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Note: This recommendation applies to NFS file shares created with the\nMicrosoft.FileShares provider.\nA private endpoint gives the file share a private, static IP address inside a virtual\nnetwork, so client traffic reaches the share over the Microsoft backbone and peered\nvirtual networks instead of the public internet. With Microsoft.FileShares, the\nprivate endpoint is created at the file-share level (sub-resource FileShare), and each\nshare has its own private endpoint.",
@@ -274,6 +295,7 @@
     {
       "Number": "7.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure soft delete for Azure File Shares is Enabled (Classic File Shares) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Note: This recommendation applies to Classic File Shares (Azure file shares hosted in\na storage account, the Microsoft.Storage provider).\nAzure Files offers soft delete for file shares, allowing you to recover a file share that is\nmistakenly deleted by an application or another storage account user. Soft delete is\nconfigured at the storage account level, so the setting applies to all file shares in the\naccount. When a file share is deleted, it is retained in a soft-deleted state for the\nconfigured retention period before being permanently purged; during this period the\nshare and its snapshots can be restored.",
@@ -287,6 +309,7 @@
     {
       "Number": "7.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SMB channel encryption' is set to 'AES-256-GCM' or higher for SMB file shares (Classic File Shares) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Note: This recommendation applies to Classic File Shares (Azure file shares hosted in\na storage account, the Microsoft.Storage provider).\nImplement SMB channel encryption with AES-256-GCM for SMB file shares to ensure\ndata confidentiality and integrity in transit. This method offers strong protection against\neavesdropping and man-in-the-middle attacks, safeguarding sensitive information.",
@@ -300,6 +323,7 @@
     {
       "Number": "7.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SMB protocol version' is set to 'SMB 3.1.1' or higher for SMB file shares (Classic File Shares) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Note: This recommendation applies to Classic File Shares (Azure file shares hosted in\na storage account, the Microsoft.Storage provider).\nEnsure that SMB file shares are configured to use the latest supported SMB protocol\nversion. Keeping the SMB protocol updated helps mitigate risks associated with older\nSMB versions, which may contain vulnerabilities and lack essential security controls.",
@@ -313,6 +337,7 @@
     {
       "Number": "7.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure root squash for NFS file shares is configured (Classic File Shares) (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Note: This recommendation applies to Classic File Shares (Azure file shares hosted in\na storage account, the Microsoft.Storage provider).\nPermissions for NFS file shares are enforced by the client OS rather than by the Azure\nFiles service. Root squash is an administrative security feature in NFS that prevents\nunauthorized root-level access to the NFS server by client machines. This functionality\nis an important part of protecting user data and system settings from manipulation by\nuntrusted or compromised clients.",
@@ -327,6 +352,7 @@
     {
       "Number": "9.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Encryption key source' is set to 'Customer Managed Key' for Azure NetApp Files accounts (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Customer-managed keys (CMK) for Azure NetApp Files volume encryption enable\norganizations to use their own keys instead of platform-managed ones, providing full\ncontrol over encryption.",
@@ -340,6 +366,7 @@
     {
       "Number": "10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allowed Protocols' for shared access signature (SAS) tokens is set to 'HTTPS Only' (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Shared access signatures (SAS) can be used to grant limited access to Azure Storage\nresources. When generating a SAS, it is possible to specify the allowed protocols for a\nrequest made with the SAS. It is recommended to allow requests over HTTPS only.",
@@ -354,6 +381,7 @@
     {
       "Number": "10.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that shared access signature (SAS) tokens expire within an hour (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Shared access signature (SAS) tokens provide restricted access to Azure Storage\nresources (such as blobs, files, queues, or tables) for a defined time period with specific\npermissions. They enable users to interact with the resources without exposing account\nkeys, offering precise control over the permitted actions (e.g., read, write) and the\nduration of access. To minimize security risks, SAS tokens should be configured with\nthe shortest possible lifespan, ideally lasting no longer than an hour.",
@@ -368,6 +396,7 @@
     {
       "Number": "10.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that soft delete for blobs on Azure Blob Storage storage accounts is Enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Blobs in Azure storage accounts may contain sensitive or personal data, such as ePHI\nor financial information. Data that is erroneously modified or deleted by an application or\na user can lead to data loss or unavailability.\nIt is recommended that soft delete be enabled on Azure storage accounts with blob\nstorage to allow for the preservation and recovery of data when blobs or blob snapshots\nare deleted.",
@@ -381,6 +410,7 @@
     {
       "Number": "10.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure stored access policies (SAP) are used when generating shared access signature (SAS) tokens (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Use stored access policies (SAP) when generating shared access signature (SAS)\ntokens in Azure to centrally manage permissions, expiration, and revocation settings for\nresource access. Stored access policies can be applied to blob containers, file shares,\nqueues, and tables.",
@@ -395,6 +425,7 @@
     {
       "Number": "10.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Versioning' is set to 'Enabled' on Azure Blob Storage storage accounts (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enabling blob versioning allows for the automatic retention of previous versions of\nobjects. With blob versioning enabled, earlier versions of a blob are accessible for data\nrecovery in the event of modifications or deletions.",
@@ -408,6 +439,7 @@
     {
       "Number": "10.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure locked immutability policies are used for containers storing business-critical blob data (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Require locked immutability policies for all containers that store business-critical blob\ndata. This measure protects the data from modifications or deletions, ensuring that\ncritical information remains intact and unaltered, regardless of user actions or access\npermissions.",
@@ -421,6 +453,7 @@
     {
       "Number": "11.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure double encryption is used for Azure Data Box in high-security environments (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Enabling double encryption on Azure Data Box applies an additional layer of encryption\nto safeguard data during physical transfer. This approach enhances confidentiality and\nintegrity, ensuring that sensitive information remains secure against unauthorized\naccess if the device is lost, stolen, or intercepted.",
@@ -434,6 +467,7 @@
     {
       "Number": "14.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Public network access' is set to 'Disabled' on Azure Elastic SAN (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Elastic SAN is a scalable, high-performance cloud-based storage solution.\nDisabling public network access at the SAN level ensures that Elastic SAN resources\nare accessible only through private networks.",
@@ -447,6 +481,7 @@
     {
       "Number": "14.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure customer-managed keys (CMK) are used to encrypt data at rest on Azure Elastic SAN volume groups (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Elastic SAN volume groups offer two encryption options: Microsoft-managed\nkeys, which provide automatic encryption without user intervention, and customer-\nmanaged keys (CMK), which allow organizations to retain full control over their\nencryption keys for enhanced security and compliance.",
@@ -461,6 +496,7 @@
     {
       "Number": "15.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allowed Protocols' for shared access signature (SAS) tokens is set to 'HTTPS Only' (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Shared access signatures (SAS) can be used to grant limited access to Azure Storage\nresources. When generating a SAS, it is possible to specify the allowed protocols for a\nrequest made with the SAS. It is recommended to allow requests over HTTPS only.",
@@ -475,6 +511,7 @@
     {
       "Number": "15.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that shared access signature (SAS) tokens expire within an hour (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Shared access signature (SAS) tokens provide restricted access to Azure Storage\nresources (such as blobs, files, queues, or tables) for a defined time period with specific\npermissions. They enable users to interact with the resources without exposing account\nkeys, offering precise control over the permitted actions (e.g., read, write) and the\nduration of access. To minimize security risks, SAS tokens should be configured with\nthe shortest possible lifespan, ideally lasting no longer than an hour.",
@@ -489,6 +526,7 @@
     {
       "Number": "15.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure stored access policies (SAP) are used when generating shared access signature (SAS) tokens (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Use stored access policies (SAP) when generating shared access signature (SAS)\ntokens in Azure to centrally manage permissions, expiration, and revocation settings for\nresource access. Stored access policies can be applied to blob containers, file shares,\nqueues, and tables.",
@@ -503,6 +541,7 @@
     {
       "Number": "16.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Enable key rotation reminders' is enabled for each Storage Account (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Access Keys authenticate application access requests to data contained in Storage\nAccounts. A periodic rotation of these keys is recommended to ensure that potentially\ncompromised keys cannot result in a long-term exploitable credential. The \"Rotation\nReminder\" is an automatic reminder feature for a manual procedure.",
@@ -516,6 +555,7 @@
     {
       "Number": "16.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allowed Protocols' for shared access signature (SAS) tokens is set to 'HTTPS Only' (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Shared access signatures (SAS) can be used to grant limited access to Azure Storage\nresources. When generating a SAS, it is possible to specify the allowed protocols for a\nrequest made with the SAS. It is recommended to allow requests over HTTPS only.",
@@ -530,6 +570,7 @@
     {
       "Number": "16.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Storage Account Access Keys are Periodically Regenerated (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "For increased security, regenerate storage account access keys periodically.",
@@ -543,6 +584,7 @@
     {
       "Number": "16.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that a shared access signature (SAS) expiration policy is configured (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Shared access signature (SAS) tokens grant delegated, time-bound access to data in a\nstorage account. A SAS expiration policy is a storage-account-level setting that\nspecifies a recommended upper limit (a maximum validity period) for the lifetime of\nthose SAS tokens. When the policy is enabled, Azure evaluates every new SAS against\nthe limit and either records (the default Log action) or rejects (the Block action) any\nSAS whose requested expiry exceeds it. This recommendation ensures that a SAS\nexpiration policy is configured on the storage account so that a maximum SAS token\nvalidity is defined.",
@@ -557,6 +599,7 @@
     {
       "Number": "16.1.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the shared access signature (SAS) expiration policy action is set to 'Block' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "A shared access signature (SAS) expiration policy on a storage account defines an\naction that is taken when a SAS is created or used with a validity interval that exceeds\nthe configured upper limit (or that has no signed start). The action is one of two values:\nLog (the default) records the out-of-policy SAS for auditing but still allows it, while\nBlock denies the out-of-policy SAS. This recommendation ensures the action is set to\nBlock so that the configured maximum SAS validity is enforced rather than only\nlogged.",
@@ -571,6 +614,7 @@
     {
       "Number": "16.1.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that shared access signature (SAS) tokens expire within an hour (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Shared access signature (SAS) tokens provide restricted access to Azure Storage\nresources (such as blobs, files, queues, or tables) for a defined time period with specific\npermissions. They enable users to interact with the resources without exposing account\nkeys, offering precise control over the permitted actions (e.g., read, write) and the\nduration of access. To minimize security risks, SAS tokens should be configured with\nthe shortest possible lifespan, ideally lasting no longer than an hour.",
@@ -585,6 +629,7 @@
     {
       "Number": "16.1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow storage account key access' for Azure Storage Accounts is 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Every secure request to an Azure Storage account must be authorized. By default,\nrequests can be authorized with either Microsoft Entra credentials or by using the\naccount access key for Shared Key authorization.",
@@ -599,6 +644,7 @@
     {
       "Number": "16.1.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Storage for Critical Data are Encrypted with Customer Managed Keys (CMK) (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Enable sensitive data encryption at rest using Customer Managed Keys (CMK) rather\nthan Microsoft Managed keys.",
@@ -613,6 +659,7 @@
     {
       "Number": "16.2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Private Endpoints are used to access Storage Accounts (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Use private endpoints for your Azure Storage accounts to allow clients and services to\nsecurely access data located over a network via an encrypted Private Link. To do this,\nthe private endpoint uses an IP address from the VNet for each service. Network traffic\nbetween disparate services securely traverses encrypted over the VNet. This VNet can\nalso link addressing space, extending your network and accessing resources on it.\nSimilarly, it can be a tunnel through public networks to connect remote infrastructures\ntogether. This creates further security through segmenting network traffic and\npreventing outside sources from accessing it.",
@@ -627,6 +674,7 @@
     {
       "Number": "16.2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Public Network Access' is 'Disabled' for storage accounts (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Disable public network access to prevent exposure to the internet and reduce the risk of\nunauthorized access. Use private endpoints to securely manage access within trusted\nnetworks.\nDisallowing public network access for a storage account overrides the public access\nsettings for individual containers in that storage account.",
@@ -640,6 +688,7 @@
     {
       "Number": "16.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Default Network Access Rule for Storage Accounts is Set to Deny (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Restricting default network access helps to provide a new layer of security, since\nstorage accounts accept connections from clients on any network. To limit access to\nselected networks, the default action must be changed.",
@@ -653,6 +702,7 @@
     {
       "Number": "16.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Secure transfer required' is set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Enable data encryption in transit.",
@@ -666,6 +716,7 @@
     {
       "Number": "16.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that 'Enable Infrastructure Encryption' for Each Storage Account in Azure Storage is Set to 'Enabled' (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Enabling encryption at the hardware level on top of the default software encryption for\nStorage Accounts accessing Azure storage solutions.",
@@ -680,6 +731,7 @@
     {
       "Number": "16.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure 'Allow Azure services on the trusted services list to access this storage account' is Enabled for Storage Account Access (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "NOTE: This recommendation assumes that the Public network access parameter\nis set to Enabled from selected virtual networks and IP addresses.\nPlease ensure the prerequisite recommendation has been implemented before\nproceeding:\n• Ensure Default Network Access Rule for Storage Accounts is Set to Deny\nSome Azure services that interact with storage accounts operate from networks that\ncan't be granted access through network rules. To help this type of service work as\nintended, allow the set of trusted Azure services to bypass the network rules. These\nservices will then use strong authentication to access the storage account. If the Allow\nAzure services on the trusted services list to access this\nstorage account exception is enabled, the following services are granted access to\nthe storage account: Azure Backup, Azure Data Box, Azure DevTest Labs, Azure Event\nGrid, Azure Event Hubs, Azure File Sync, Azure HDInsight, Azure Import/Export, Azure\nMonitor, Azure Networking Services, and Azure Site Recovery (when registered in the\nsubscription).",
@@ -693,6 +745,7 @@
     {
       "Number": "16.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Soft Delete is Enabled for Azure Containers and Blob Storage (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The Azure Storage blobs contain data like ePHI or Financial, which can be secret or\npersonal. Data that is erroneously modified or deleted by an application or other storage\naccount user will cause data loss or unavailability.\nIt is recommended that both Azure Containers with attached Blob Storage and\nstandalone containers with Blob Storage be made recoverable by enabling the soft\ndelete configuration. This is to save and recover data when blobs or blob snapshots are\ndeleted.",
@@ -706,6 +759,7 @@
     {
       "Number": "16.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure storage logging is Enabled for Queue Service for 'Read', 'Write', and 'Delete' requests (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "The Storage Queue service stores messages that may be read by any client who has\naccess to the storage account. A queue can contain an unlimited number of messages,\neach of which can be up to 64KB in size using version 2011-08-18 or newer. Storage\nLogging happens server-side and allows details for both successful and failed requests\nto be recorded in the storage account. These logs allow users to see the details of read,\nwrite, and delete operations against the queues. Storage Logging log entries contain the\nfollowing information about individual requests: Timing information such as start time,\nend-to-end latency, and server latency, authentication details, concurrency information,\nand the sizes of the request and response messages.",
@@ -720,6 +774,7 @@
     {
       "Number": "16.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure storage logging is Enabled for Blob Service for 'Read', 'Write', and 'Delete' requests (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "The Storage Blob service provides scalable, cost-efficient object storage in the cloud.\nStorage Logging happens server-side and allows details for both successful and failed\nrequests to be recorded in the storage account. These logs allow users to see the\ndetails of read, write, and delete operations against the blobs. Storage Logging log\nentries contain the following information about individual requests: timing information\nsuch as start time, end-to-end latency, and server latency; authentication details;\nconcurrency information; and the sizes of the request and response messages.",
@@ -734,6 +789,7 @@
     {
       "Number": "16.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure storage logging is Enabled for Table Service for 'Read', 'Write', and 'Delete' Requests (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Azure Table storage is a service that stores structured NoSQL data in the cloud,\nproviding a key/attribute store with a schema-less design. Storage Logging happens\nserver-side and allows details for both successful and failed requests to be recorded in\nthe storage account. These logs allow users to see the details of read, write, and delete\noperations against the tables. Storage Logging log entries contain the following\ninformation about individual requests: timing information such as start time, end-to-end\nlatency, and server latency; authentication details; concurrency information; and the\nsizes of the request and response messages.",
@@ -748,6 +804,7 @@
     {
       "Number": "16.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the 'Minimum TLS version' for storage accounts is set to 'Version 1.2' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "In some cases, Azure Storage sets the minimum TLS version to be version 1.0 by\ndefault. TLS 1.0 is a legacy version and has known vulnerabilities. This minimum TLS\nversion can be configured to be later protocols such as TLS 1.2.",
@@ -761,6 +818,7 @@
     {
       "Number": "16.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Cross Tenant Replication' is not enabled (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "Cross Tenant Replication in Azure allows data to be replicated across multiple Azure\ntenants. While this feature can be beneficial for data sharing and availability, it also\nposes a significant security risk if not properly managed. Unauthorized data access,\ndata leakage, and compliance violations are potential risks. Disabling Cross Tenant\nReplication ensures that data is not inadvertently replicated across different tenant\nboundaries without explicit authorization.",
@@ -774,6 +832,7 @@
     {
       "Number": "16.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Allow Blob Anonymous Access' is set to 'Disabled' (Automated)",
       "Profile Applicability": "• Level 1",
       "Description": "The Azure Storage setting ‘Allow Blob Anonymous Access’ (aka\n\"allowBlobPublicAccess\") controls whether anonymous access is allowed for blob data\nin a storage account. When this property is set to True, it enables public read access to\nblob data, which can be convenient for sharing data but may carry security risks. When\nset to False, it disallows public access to blob data, providing a more secure storage\nenvironment.",
@@ -787,6 +846,7 @@
     {
       "Number": "16.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Azure Resource Manager Delete locks are applied to Azure Storage Accounts (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Azure Resource Manager CannotDelete (Delete) locks prevent users from accidentally\nor maliciously deleting a storage account. With a Delete lock in place the account\nremains modifiable and usable, but deleting the account resource first requires a user\nwith the appropriate permissions to remove the lock. A Delete lock protects the account\nresource itself; it does not protect the blob, queue, table, or file data inside the account -\ndata-plane deletions performed with account keys, SAS, or RBAC still succeed.",
@@ -800,6 +860,7 @@
     {
       "Number": "16.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Azure Resource Manager ReadOnly locks are considered for Azure Storage Accounts (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "An Azure Resource Manager ReadOnly lock prevents users from deleting a storage\naccount, modifying its properties or containers, or creating access assignments, until\nthe lock is removed - more protection than a CannotDelete lock. A ReadOnly lock\nblocks POST operations to the Azure Resource Manager control plane\n(management.azure.com), including listKeys, so clients can no longer obtain the\naccount's shared access keys. As with a Delete lock, it protects the account resource at\nthe management plane; it does not protect blob, queue, table, or file data from deletion\nor modification via the data plane. Microsoft does not recommend ReadOnly locks for\nstorage accounts used with Azure Files or the Table service.",
@@ -813,6 +874,7 @@
     {
       "Number": "16.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Redundancy is set to a geo-redundant option on critical Azure Storage Accounts (Automated)",
       "Profile Applicability": "• Level 2",
       "Description": "Geo-redundant storage replicates a storage account's data to a secondary Azure region\nhundreds of miles away, so the data survives a region-wide outage. Azure offers four\ngeo-redundant SKUs - GRS, read-access GRS (RA-GRS), geo-zone-redundant storage\n(GZRS), and read-access GZRS (RA-GZRS) - all of which replicate across regions; the\nread-access variants additionally allow the secondary copy to be read. This\nrecommendation ensures critical storage accounts use a geo-redundant SKU.",
@@ -827,6 +889,7 @@
     {
       "Number": "17.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that shared access signature (SAS) tokens expire within an hour (Manual)",
       "Profile Applicability": "• Level 2",
       "Description": "Shared access signature (SAS) tokens provide restricted access to Azure Storage\nresources (such as blobs, files, queues, or tables) for a defined time period with specific\npermissions. They enable users to interact with the resources without exposing account\nkeys, offering precise control over the permitted actions (e.g., read, write) and the\nduration of access. To minimize security risks, SAS tokens should be configured with\nthe shortest possible lifespan, ideally lasting no longer than an hour.",
@@ -841,6 +904,7 @@
     {
       "Number": "17.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure stored access policies (SAP) are used when generating shared access signature (SAS) tokens (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Use stored access policies (SAP) when generating shared access signature (SAS)\ntokens in Azure to centrally manage permissions, expiration, and revocation settings for\nresource access. Stored access policies can be applied to blob containers, file shares,\nqueues, and tables.",
@@ -855,6 +919,7 @@
     {
       "Number": "17.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Storage Explorer is using the latest version (Manual)",
       "Profile Applicability": "• Level 1",
       "Description": "Ensure all users accessing Azure Storage resources with Storage Explorer are using\nthe latest version of the software, applying updates promptly to safeguard against new\nvulnerabilities and benefit from the latest security enhancements.",

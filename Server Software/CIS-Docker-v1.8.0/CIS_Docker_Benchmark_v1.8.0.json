@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Docker Benchmark v1.8.0",
   "document_version": "1.8.0",
   "recommendations": [
     {
       "Number": "1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a separate partition for containers has been created (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "All Docker containers and their data and metadata is stored under /var/lib/docker\ndirectory. By default, /var/lib/docker should be mounted under either the / or /var\npartitions dependent on how the Linux operating system in use is configured.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure only trusted users are allowed to control Docker daemon (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "The Docker daemon currently requires access to the Docker socket which is, by default,\nowned by the user root and the group docker.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure auditing is configured for the Docker daemon (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Audit all Docker daemon activities.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure auditing is configured for Docker files and directories - /run/containerd (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Audit /run/containerd.",
@@ -57,6 +62,7 @@
     {
       "Number": "1.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure auditing is configured for Docker files and directories - /var/lib/docker (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Audit /var/lib/docker or data-root.",
@@ -70,6 +76,7 @@
     {
       "Number": "1.1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure auditing is configured for Docker files and directories - /etc/docker (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Audit /etc/docker.",
@@ -83,6 +90,7 @@
     {
       "Number": "1.1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - docker.service (Automated)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit the docker.service if applicable.",
@@ -96,6 +104,7 @@
     {
       "Number": "1.1.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - containerd.sock (Automated)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit containerd.sock, if applicable.",
@@ -109,6 +118,7 @@
     {
       "Number": "1.1.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - docker.sock (Automated)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit docker.sock, if applicable.",
@@ -122,6 +132,7 @@
     {
       "Number": "1.1.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - /etc/default/docker (Automated)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit /etc/default/docker, if applicable.",
@@ -135,6 +146,7 @@
     {
       "Number": "1.1.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - /etc/docker/daemon.json (Automated)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit /etc/docker/daemon.json, if applicable.",
@@ -148,6 +160,7 @@
     {
       "Number": "1.1.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - /etc/containerd/config.toml (Automated)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit /etc/containerd/config.toml if applicable",
@@ -161,6 +174,7 @@
     {
       "Number": "1.1.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - /etc/sysconfig/docker (Automated)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit /etc/sysconfig/docker if applicable",
@@ -174,6 +188,7 @@
     {
       "Number": "1.1.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - /usr/bin/containerd (Automated)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit /usr/bin/containerd if applicable.",
@@ -187,6 +202,7 @@
     {
       "Number": "1.1.15",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim (Automated)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit /usr/bin/containerd-shim if applicable.",
@@ -200,6 +216,7 @@
     {
       "Number": "1.1.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v1 (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit /usr/bin/containerd-shim-runc-v1 if applicable.",
@@ -213,6 +230,7 @@
     {
       "Number": "1.1.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v2 (Automated)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit /usr/bin/containerd-shim-runc-v2 if applicable.",
@@ -226,6 +244,7 @@
     {
       "Number": "1.1.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure auditing is configured for Docker files and directories - /usr/bin/runc (Automated)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Audit /usr/bin/runc if applicable",
@@ -239,6 +258,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the container host has been Hardened (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "A container host is able to run one or more containers. It is of utmost importance to\nharden the host to mitigate host security misconfiguration.",
@@ -252,6 +272,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the version of Docker is up to date (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Frequent releases for Docker are issued which address security vulnerabilities, resolve\nproduct bugs and bring in new functionality. You should keep a tab on these product\nupdates and upgrade as frequently as possible in line with the general IT security policy\nof your organization.",
@@ -265,6 +286,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Run the Docker daemon as a non-root user, if possible (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Rootless mode executes the Docker daemon and containers inside a user namespace,\nwith both the daemon and the container are running without root privileges.",
@@ -278,6 +300,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure network traffic is restricted between containers on the default bridge (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "By default, all network traffic is allowed between containers on the same host on the\ndefault network bridge. If not desired, restrict all inter-container communication. Link\nspecific containers together that require communication. Alternatively, you can create\ncustom network and only join containers that need to communicate to that custom\nnetwork.",
@@ -291,6 +314,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the logging level is set to 'info' (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Set Docker daemon log level to info.",
@@ -304,6 +328,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Docker is allowed to make changes to iptables (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "The iptables firewall is used to set up, maintain, and inspect the tables of IP packet filter\nrules within the Linux kernel. The Docker daemon should be allowed to make changes\nto the iptables ruleset.",
@@ -317,6 +342,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure insecure registries are not used (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Docker considers a private registry either secure or insecure. By default, registries are\nconsidered secure.",
@@ -330,6 +356,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure aufs storage driver is not used (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Do not use aufs as the storage driver for your Docker instance.",
@@ -343,6 +370,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure devicemapper storage driver is not used (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Do not use devicemapper as the storage driver for your Docker instance.",
@@ -356,6 +384,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TLS authentication for Docker daemon is configured (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "It is possible to make the Docker daemon available remotely over a TCP port. If this is\nrequired, you should ensure that TLS authentication is configured in order to restrict\naccess to the Docker daemon via IP address and port.",
@@ -369,6 +398,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the default ulimit is configured appropriately (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Set the default ulimit options as appropriate in your environment.",
@@ -382,6 +412,7 @@
     {
       "Number": "2.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enable user namespace support (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should enable user namespace support in Docker daemon to utilize container user\nto host user re-mapping. This recommendation is beneficial where the containers you\nare using do not have an explicit container user defined in the container image. If the\ncontainer images that you are using have a pre-defined non-root user, this\nrecommendation may be skipped as this feature is still in its infancy, and might result in\nunpredictable issues or difficulty in configuration.",
@@ -395,6 +426,7 @@
     {
       "Number": "2.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the default cgroup usage has been confirmed (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "The --cgroup-parent option allows you to set the default cgroup parent to use for all\ncontainers. If there is no specific usage requirement for this, the setting should be left at\nits default.",
@@ -408,6 +440,7 @@
     {
       "Number": "2.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure base device size is not changed until needed (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Under certain circumstances, you might need containers larger than 10G. Where this\napplies you should carefully choose the base device size.",
@@ -421,6 +454,7 @@
     {
       "Number": "2.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that authorization for Docker client commands is enabled (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should use native Docker authorization plugins or a third party authorization\nmechanism with the Docker daemon to manage access to Docker client commands.",
@@ -435,6 +469,7 @@
     {
       "Number": "2.14",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure centralized and remote logging is configured (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Docker supports various logging mechanisms. A preferable method for storing logs is\none that supports centralized and remote management.",
@@ -448,6 +483,7 @@
     {
       "Number": "2.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure containers are restricted from acquiring new privileges (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "By default you should restrict containers from acquiring additional privileges via suid or\nsgid.",
@@ -461,6 +497,7 @@
     {
       "Number": "2.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure live restore is enabled (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "The --live-restore option enables full support of daemon-less containers within\nDocker. It ensures that Docker does not stop containers on shutdown or restore and\nthat it properly reconnects to the container when restarted.",
@@ -474,6 +511,7 @@
     {
       "Number": "2.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Userland Proxy is Disabled (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "The Docker daemon starts a userland proxy service for port forwarding whenever a port\nis exposed. Where hairpin NAT is available, this service is generally superfluous to\nrequirements and can be disabled.",
@@ -487,6 +525,7 @@
     {
       "Number": "2.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that a daemon-wide custom seccomp profile is applied if appropriate (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You can choose to apply a custom seccomp profile at a daemon-wide level if needed\nwith this overriding Docker's default seccomp profile.",
@@ -500,6 +539,7 @@
     {
       "Number": "2.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that experimental features are not implemented in production (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Experimental features should not be enabled in production.",
@@ -513,6 +553,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the docker.service file ownership is set to root:root (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the docker.service file ownership and group ownership are\ncorrectly set to root.",
@@ -526,6 +567,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that docker.service file permissions are appropriately set (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the docker.service file permissions are either set to 644 or to a\nmore restrictive value.",
@@ -539,6 +581,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that docker.socket file ownership is set to root:root (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the docker.socket file ownership and group ownership are\ncorrectly set to root.",
@@ -552,6 +595,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that docker.socket file permissions are set to 644 or more restrictive (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the file permissions on the docker.socket file are correctly set to\n644 or more restrictively.",
@@ -565,6 +609,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the /etc/docker directory ownership is set to root:root (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the /etc/docker directory ownership and group ownership is\ncorrectly set to root.",
@@ -578,6 +623,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that /etc/docker directory permissions are set to 755 or more restrictively (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the /etc/docker directory permissions are correctly set to 755 or\nmore restrictively.",
@@ -591,6 +637,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that registry certificate file ownership is set to root:root (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that all the registry certificate files (usually found under\n/etc/docker/certs.d/<registry-name> directory) are individually owned and group\nowned by root.",
@@ -604,6 +651,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that registry certificate file permissions are set to 444 or more restrictively (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that all the registry certificate files (usually found under\n/etc/docker/certs.d/<registry-name> directory) have permissions of 444 or are\nset more restrictively.\nNote that, by default, this directory might not exist if no registry certificate files are in\nplace.",
@@ -617,6 +665,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that TLS CA certificate file ownership is set to root:root (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the TLS CA certificate file (the file that is passed along with the -\n-tlscacert parameter) is individually owned and group owned by root.",
@@ -630,6 +679,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that TLS CA certificate file permissions are set to 444 or more restrictively (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the TLS CA certificate file (the file that is passed along with the -\n-tlscacert parameter) has permissions of 444 or is set more restrictively.",
@@ -643,6 +693,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Docker server certificate file ownership is set to root:root (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the Docker server certificate file (the file that is passed along with\nthe --tlscert parameter) is individual owned and group owned by root.",
@@ -656,6 +707,7 @@
     {
       "Number": "3.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Docker server certificate file permissions are set to 444 or more restrictively (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the Docker server certificate file (the file that is passed along with\nthe --tlscert parameter) has permissions of 444 or more restrictive permissions.",
@@ -669,6 +721,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Docker server certificate key file ownership is set to root:root (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the Docker server certificate key file (the file that is passed along\nwith the --tlskey parameter) is individually owned and group owned by root.",
@@ -682,6 +735,7 @@
     {
       "Number": "3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Docker server certificate key file permissions are set to 400 (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the Docker server certificate key file (the file that is passed along\nwith the --tlskey parameter) has permissions of 400.",
@@ -695,6 +749,7 @@
     {
       "Number": "3.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Docker socket file ownership is set to root:docker (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the Docker socket file is owned by root and group owned by\ndocker.",
@@ -708,6 +763,7 @@
     {
       "Number": "3.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Docker socket file permissions are set to 660 or more restrictively (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the Docker socket file has permissions of 660 or are configured\nmore restrictively.",
@@ -721,6 +777,7 @@
     {
       "Number": "3.17",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that the daemon.json file ownership is set to root:root (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should verify that the daemon.json file individual ownership and group ownership\nis correctly set to root, if it is in use.",
@@ -734,6 +791,7 @@
     {
       "Number": "3.18",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that daemon.json file permissions are set to 644 or more restrictive (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should verify that if the daemon.json is present its file permissions are correctly set\nto 644 or more restrictively.",
@@ -747,6 +805,7 @@
     {
       "Number": "3.19",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that the /etc/default/docker file ownership is set to root:root (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should verify that the /etc/default/docker file ownership and group-ownership\nis correctly set to root.",
@@ -760,6 +819,7 @@
     {
       "Number": "3.20",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that the /etc/default/docker file permissions are set to 644 or more restrictively (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should verify that the /etc/default/docker file permissions are correctly set to\n644 or more restrictively.",
@@ -773,6 +833,7 @@
     {
       "Number": "3.21",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that the /etc/sysconfig/docker file permissions are set to 644 or more restrictively (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should verify that the /etc/sysconfig/docker file permissions are correctly set to\n644 or more restrictively.",
@@ -786,6 +847,7 @@
     {
       "Number": "3.22",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that the /etc/sysconfig/docker file ownership is set to root:root (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should verify that the /etc/sysconfig/docker file individual ownership and group\nownership is correctly set to root.",
@@ -799,6 +861,7 @@
     {
       "Number": "3.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Containerd socket file ownership is set to root:root (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the Containerd socket file is owned by root and group owned by\nroot.",
@@ -811,6 +874,7 @@
     {
       "Number": "3.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Containerd socket file permissions are set to 660 or more restrictively (Automated)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should verify that the Containerd socket file has permissions of 660 or are\nconfigured more restrictively.",
@@ -823,6 +887,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that a user for the container has been created (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Containers should run as a non-root user.",
@@ -836,6 +901,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that containers use only trusted base images (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should ensure that container images you use are either written from scratch or are\nbased on another established and trusted base image downloaded over a secure\nchannel.",
@@ -849,6 +915,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that unnecessary packages are not installed in the container (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Containers should have as small a footprint as possible, and should not contain\nunnecessary software packages which could increase their attack surface.",
@@ -862,6 +929,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure images are scanned and rebuilt to include security patches (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Images should be scanned frequently for any vulnerabilities. You should rebuild all\nimages to include these patches and then instantiate new containers from them.",
@@ -875,6 +943,7 @@
     {
       "Number": "4.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Content trust for Docker is Enabled (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Content trust is disabled by default and should be enabled in line with organizational\nsecurity policy.",
@@ -888,6 +957,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that HEALTHCHECK instructions have been added to container images (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should add the HEALTHCHECK instruction to your Docker container images in order\nto ensure that health checks are executed against running containers.",
@@ -901,6 +971,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure update instructions are not used alone in Dockerfiles (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should not use OS package manager update instructions such as apt-get update\nor yum update either alone or in a single line in any Dockerfiles used to generate\nimages under review.",
@@ -914,6 +985,7 @@
     {
       "Number": "4.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure setuid and setgid permissions are removed (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "Removing setuid and setgid permissions in the images can prevent privilege escalation\nattacks within containers.",
@@ -927,6 +999,7 @@
     {
       "Number": "4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that COPY is used instead of ADD in Dockerfiles (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should use the COPY instruction instead of the ADD instruction in the Dockerfile.",
@@ -940,6 +1013,7 @@
     {
       "Number": "4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure secrets are not stored in Dockerfiles (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Do not store any secrets in Dockerfiles.",
@@ -953,6 +1027,7 @@
     {
       "Number": "4.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure only verified packages are installed (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should verify the authenticity of packages before installing them into images.",
@@ -966,6 +1041,7 @@
     {
       "Number": "4.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all signed artifacts are validated (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Validate artifacts signatures before uploading to the package registry.",
@@ -976,6 +1052,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure swarm mode is not Enabled, if not needed (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Do not enable swarm mode on a Docker engine instance unless this is needed.",
@@ -989,6 +1066,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that, if applicable, an AppArmor Profile is enabled (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "AppArmor is an effective and easy-to-use Linux application security system. It is\navailable on some Linux distributions by default, for example, on Debian and Ubuntu.",
@@ -1002,6 +1080,7 @@
     {
       "Number": "5.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that, if applicable, SELinux security options are set (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "SELinux is an effective and easy-to-use Linux application security system. It is available\nby default on some distributions such as Red Hat and Fedora.",
@@ -1015,6 +1094,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Linux kernel capabilities are restricted within containers (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "By default, Docker starts containers with a restricted set of Linux kernel capabilities.\nThis means that any process can be granted the required capabilities instead of giving it\nroot access. Using Linux kernel capabilities, processes in general do not need to run as\nthe root user.",
@@ -1028,6 +1108,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that privileged containers are not used (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Using the --privileged flag provides all Linux kernel capabilities to the container to\nwhich it is applied and therefore overwrites the --cap-add and --cap-drop flags. For\nthis reason you should ensure that it is not used.",
@@ -1041,6 +1122,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sensitive host system directories are not mounted on containers (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should not allow sensitive host system directories such as those listed below to be\nmounted as container volumes, especially in read-write mode.\n/\n/boot\n/dev\n/etc\n/lib\n/lib64\n/proc\n/sys\n/usr",
@@ -1054,6 +1136,7 @@
     {
       "Number": "5.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure sshd is not run within containers (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "The SSH daemon should not be running within the container. You should SSH into the\nDocker host, and use docker exec to enter a container.",
@@ -1067,6 +1150,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure privileged ports are not mapped within containers (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "The TCP/IP port numbers below 1024 are considered privileged ports. Normal users\nand processes are not allowed to use them for various security reasons. Docker does,\nhowever allow a container port to be mapped to a privileged port.",
@@ -1080,6 +1164,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that only needed ports are open on the container (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "The dockerfile for a container image defines the ports which are opened by default on a\ncontainer instance. The list of ports are relevant to the application you are running within\nthe container and should only be open if they are needed.",
@@ -1093,6 +1178,7 @@
     {
       "Number": "5.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the host's network namespace is not shared (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "When the networking mode on a container is set to --net=host, the container is not\nplaced inside a separate network stack. Effectively, applying this option instructs Docker\nto not containerize the container's networking. The consequence of this is that the\ncontainer lives \"outside\" in the main Docker host and has full access to its network\ninterfaces.",
@@ -1106,6 +1192,7 @@
     {
       "Number": "5.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the memory usage for containers is limited (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "By default, all containers on a Docker host share resources equally. By using the\nresource management capabilities of the Docker host, you can control the amount of\nmemory that a container is able to use.",
@@ -1119,6 +1206,7 @@
     {
       "Number": "5.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CPU priority is set appropriately on containers (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "By default, all containers on a Docker host share resources equally. By using the\nresource management capabilities of the Docker host you can control the host CPU\nresources that a container may consume.",
@@ -1132,6 +1220,7 @@
     {
       "Number": "5.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the container's root filesystem is mounted as read only (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "The container's root filesystem should be treated as a 'golden image' by using Docker\nrun's --read-only option. This prevents any writes to the container's root filesystem at\ncontainer runtime and enforces the principle of immutable infrastructure.",
@@ -1145,6 +1234,7 @@
     {
       "Number": "5.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that incoming container traffic is bound to a specific host interface (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "By default, Docker containers can make connections to the outside world, but the\noutside world cannot connect to containers and each outgoing connection will appear to\noriginate from one of the host machine's own IP addresses. You should only allow\ncontainer services to be contacted through a specific external interface on the host\nmachine.",
@@ -1158,6 +1248,7 @@
     {
       "Number": "5.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the 'on-failure' container restart policy is set to '5' (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "By using the --restart flag in the docker run command you can specify a restart\npolicy for how a container should or should not be restarted on exit. You should choose\nthe on-failure restart policy and limit the restart attempts to 5.",
@@ -1171,6 +1262,7 @@
     {
       "Number": "5.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the host's process namespace is not shared (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "The Process ID (PID) namespace isolates the process ID space, meaning that\nprocesses in different PID namespaces can have the same PID. This creates process\nlevel isolation between the containers and the host.",
@@ -1184,6 +1276,7 @@
     {
       "Number": "5.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the host's IPC namespace is not shared (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "IPC (POSIX/SysV IPC) namespace provides separation of named shared memory\nsegments, semaphores and message queues. The IPC namespace on the host should\ntherefore not be shared with containers and should remain isolated.",
@@ -1197,6 +1290,7 @@
     {
       "Number": "5.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that host devices are not directly exposed to containers (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Host devices can be directly exposed to containers at runtime. Do not directly expose\nhost devices to containers, especially to containers that are not trusted.",
@@ -1210,6 +1304,7 @@
     {
       "Number": "5.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the default ulimit is overwritten at runtime if needed (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "The default ulimit is set at the Docker daemon level. However, if you need to, you may\noverride the default ulimit setting during container runtime.",
@@ -1223,6 +1318,7 @@
     {
       "Number": "5.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure mount propagation mode is not set to shared (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Mount propagation mode allows mounting volumes in shared, slave or private mode on\na container. Do not use shared mount propagation mode unless explicitly needed.",
@@ -1236,6 +1332,7 @@
     {
       "Number": "5.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the host's UTS namespace is not shared (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "UTS namespaces provide isolation between two system identifiers: the hostname and\nthe NIS domain name. It is used to set the hostname and the domain which are visible\nto running processes in that namespace. Processes running within containers do not\ntypically require to know either the hostname or the domain name. The UTS namespace\nshould therefore not be shared with the host.",
@@ -1249,6 +1346,7 @@
     {
       "Number": "5.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the default seccomp profile is not Disabled (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "Seccomp filtering provides a means for a process to specify a filter for incoming system\ncalls. The default Docker seccomp profile works on a whitelist basis and allows for a\nlarge number of common system calls, whilst blocking all others. This filtering should\nnot be disabled unless it causes a problem with your container application usage.",
@@ -1262,6 +1360,7 @@
     {
       "Number": "5.23",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that docker exec commands are not used with the privileged option (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should not use docker exec with the --privileged option.",
@@ -1275,6 +1374,7 @@
     {
       "Number": "5.24",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that docker exec commands are not used with the user=root option (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should not use docker exec with the --user=root option.",
@@ -1288,6 +1388,7 @@
     {
       "Number": "5.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that cgroup usage is confirmed (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "It is possible to attach to a particular cgroup when a container is instantiated. Confirming\ncgroup usage would ensure that containers are running in defined cgroups.",
@@ -1301,6 +1402,7 @@
     {
       "Number": "5.26",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the container is restricted from acquiring additional privileges (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should restrict the container from acquiring additional privileges via suid or sgid\nbits.",
@@ -1314,6 +1416,7 @@
     {
       "Number": "5.27",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that container health is checked at runtime (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "If the container image does not have an HEALTHCHECK instruction defined, you should\nuse the --health-cmd parameter at container runtime to check container health.",
@@ -1327,6 +1430,7 @@
     {
       "Number": "5.28",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Docker commands always make use of the latest version of their image (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should always ensure that you are using the latest version of the images within\nyour repository and not cached older versions.",
@@ -1340,6 +1444,7 @@
     {
       "Number": "5.29",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the PIDs cgroup limit is used (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should use the --pids-limit flag at container runtime.",
@@ -1353,6 +1458,7 @@
     {
       "Number": "5.30",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Docker's default bridge \"docker0\" is not used (Manual)",
       "Profile Applicability": "•  Level 2 - Docker - Linux",
       "Description": "You should not use Docker's default bridge docker0. Instead you should use Docker's\nuser-defined networks for container networking.",
@@ -1366,6 +1472,7 @@
     {
       "Number": "5.31",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the host's user namespaces are not shared (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should not share the host's user namespaces with containers running on it.",
@@ -1379,6 +1486,7 @@
     {
       "Number": "5.32",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the Docker socket is not mounted inside any containers (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "The Docker socket docker.sock should not be mounted inside a container.",
@@ -1392,6 +1500,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that image sprawl is avoided (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should not keep a large number of container images on the same host. Use only\ntagged images as appropriate.",
@@ -1405,6 +1514,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that container sprawl is avoided (Manual)",
       "Profile Applicability": "•  Level 1 - Docker - Linux",
       "Description": "You should not keep a large number of containers on the same host.",
@@ -1418,6 +1528,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the minimum number of manager nodes have been created in a swarm (Manual)",
       "Profile Applicability": "•  Level 1 - Docker Swarm",
       "Description": "You should ensure that the minimum number of required manager nodes is created in a\nswarm.",
@@ -1431,6 +1542,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that swarm services are bound to a specific host interface (Manual)",
       "Profile Applicability": "•  Level 1 - Docker Swarm",
       "Description": "By default, Docker swarm services will listen on all interfaces on the host. This may not\nbe necessary for the operation of the swarm where the host has multiple network\ninterfaces.",
@@ -1444,6 +1556,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that all Docker swarm overlay networks are encrypted (Manual)",
       "Profile Applicability": "•  Level 1 - Docker Swarm",
       "Description": "Ensure that all Docker swarm overlay networks are encrypted.",
@@ -1457,6 +1570,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Docker's secret management commands are used for managing secrets in a swarm cluster (Manual)",
       "Profile Applicability": "•  Level 1 - Docker Swarm",
       "Description": "You should use Docker's in-built secret management command for control of secrets.",
@@ -1470,6 +1584,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that swarm manager is run in auto-lock mode (Manual)",
       "Profile Applicability": "•  Level 1 - Docker Swarm",
       "Description": "You should review whether you wish to run Docker swarm manager in auto-lock mode.",
@@ -1483,6 +1598,7 @@
     {
       "Number": "7.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the swarm manager auto-lock key is rotated periodically (Manual)",
       "Profile Applicability": "•  Level 1 - Docker Swarm",
       "Description": "You should rotate the swarm manager auto-lock key periodically.",
@@ -1496,6 +1612,7 @@
     {
       "Number": "7.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that node certificates are rotated as appropriate (Manual)",
       "Profile Applicability": "•  Level 1 - Docker Swarm",
       "Description": "You should rotate swarm node certificates in line with your organizational security\npolicy.",
@@ -1509,6 +1626,7 @@
     {
       "Number": "7.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that CA certificates are rotated as appropriate (Manual)",
       "Profile Applicability": "•  Level 1 - Docker Swarm",
       "Description": "You should rotate root CA certificates as appropriate.",
@@ -1522,6 +1640,7 @@
     {
       "Number": "7.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that management plane traffic is separated from data plane traffic (Manual)",
       "Profile Applicability": "•  Level 1 - Docker Swarm",
       "Description": "You should separate management plane traffic from data plane traffic.",

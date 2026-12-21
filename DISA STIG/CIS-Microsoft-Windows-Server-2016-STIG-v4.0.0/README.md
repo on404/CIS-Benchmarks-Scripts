@@ -11,6 +11,7 @@ Working files for the CIS Microsoft Windows Server 2016 STIG Benchmark v4.0.0.
 | `cat1_windows_server_2016_stig_v4.ps1` | PowerShell script with 12 recommendations |
 | `cat2_windows_server_2016_stig_v4.ps1` | PowerShell script with 70 recommendations |
 | `cat3_windows_server_2016_stig_v4.ps1` | PowerShell script with 6 recommendations |
+| `remediation.md` | Remediation steps for every recommendation, also those the scripts leave out |
 
 ## Recommendations by level
 
@@ -44,6 +45,8 @@ Test on a virtual machine or take a backup first. Some settings can block remote
 ```powershell
 .\cat1_windows_server_2016_stig_v4.ps1 -WhatIf   # preview
 .\cat1_windows_server_2016_stig_v4.ps1
+.\cat1_windows_server_2016_stig_v4.ps1 -Audit   # compare with the benchmark, write a CSV report, change nothing
+.\cat1_windows_server_2016_stig_v4.ps1 -Undo .\cat1_windows_server_2016_stig_v4-backup-DATE.json   # put back the old values
 ```
 
 Each script holds only its own level.

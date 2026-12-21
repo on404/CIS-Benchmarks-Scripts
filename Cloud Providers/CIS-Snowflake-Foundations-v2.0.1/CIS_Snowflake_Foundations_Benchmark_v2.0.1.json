@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Snowflake Foundations Benchmark v2.0.1",
   "document_version": "2.0.1",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure single sign-on (SSO) is configured for your account / organization (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Federated authentication enables users to connect to Snowflake using secure SSO\n(single sign-on). With SSO enabled, users authenticate through an external (SAML 2.0-\ncompliant or OAuth 2.0) identity provider (IdP). Once authenticated by an IdP, users can\naccess their Snowflake account for the duration of their IdP session without having to\nauthenticate to Snowflake again. Users can choose to initiate their sessions from within\nthe interface provided by the IdP or directly in Snowflake.\nSnowflake offers native support for federated authentication and SSO through Okta and\nMicrosoft ADFS.\nSnowflake also supports most SAML 2.0-compliant vendors as an IdP, including Google\nG Suite, Microsoft Azure Active Directory, OneLogin, and Ping Identity PingOne. To use\nan IdP other than Okta or ADFS, you must define a custom application for Snowflake in\nthe IdP.\nThere are two ways to configure SAML:\nBy creating the security integration (recommended)\nBy setting the SAML_IDENTITY_PROVIDER account parameter (deprecated)",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Snowflake SCIM integration is configured to automatically provision and deprovision users and groups (i.e. roles) (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "The System for Cross-domain Identity Management (SCIM) is an open specification\ndesigned to help facilitate the automated management of user identities and groups (i.e.\nroles) in cloud applications using RESTful APIs.\nSnowflake supports SCIM 2.0 integration with Okta, Microsoft Azure AD and custom\nidentity providers. Users and groups from the identity provider can be provisioned into\nSnowflake, which functions as the service provider.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Snowflake password is unset for SCIM-managed users (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Ensure that Snowflake password is unset for SCIM-managed users.",
@@ -44,6 +48,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that person users do not use password-only authentication (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Multi-factor authentication (MFA) is a security control used to add an additional layer of\nlogin security. It works by requiring the user to present two or more proofs (factors) of\nuser identity. An MFA example would be requiring a password and a verification code\ndelivered to the user's phone during user sign-in.\nSnowflake supports multiple forms of MFA, with passkeys and authenticator apps being\npreferred, in addition to Duo.\nNOTE: Person users are those with their TYPE set to PERSON or null.",
@@ -57,6 +62,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure minimum password length is set to 14 characters or more (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "To mitigate the risk of unauthorized access to a Snowflake account through easily\nguessable password, Snowflake enforces the following password policy as a minimum\nrequirement while using the ALTER USER command and the web interface:\nMust be at least 14 characters long.\nMust contain at least 1 digit.\nMust contain at least 1 uppercase letter and 1 lowercase letter.\nSnowflake password policies can be used to specify and enforce further constraints on\npassword length and complexity.\nSnowflake supports setting a password policy for your Snowflake account and for\nindividual users. Only one password policy can be set at any given time for your\nSnowflake account or a user. If a password policy exists for the Snowflake account and\nanother password policy is set for a user in the same Snowflake account, the user-level\npassword policy takes precedence over the account-level password policy.\nThe password policy applies to new passwords that are set in your Snowflake account.\nTo ensure that users with existing passwords meet the password policy requirements,\nrequire users to change their password during their next login to Snowflake as shown in\nStep 6: Require a Password Change.",
@@ -71,6 +77,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that legacy service users are migrated to service users (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Service users are used by scripts, jobs, applications, pipelines, etc. to talk to Snowflake.\nSnowflake distinguishes between person and service users through the ‘type’ property.\nService users can have their type set to ‘SERVICE’ or ‘LEGACY_SERVICE.’ Legacy\nservice users, unlike service users, are allowed to use password-based authentication.\nSnowflake is deprecating the LEGACY_SERVICE user type, and all users should move\naway from password-based authentication.",
@@ -84,6 +91,7 @@
     {
       "Number": "1.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure authentication key pairs are rotated at least every 90 days (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Snowflake supports using RSA key pair authentication as an alternative to password\nauthentication and as a primary way to authenticate service accounts.\nAuthentication key pair rotation is a process of replacing an existing authentication key\npair with a freshly generated key pair.\nSnowflake supports two active authentication key pairs to allow for uninterrupted key\nrotation. Rotate and replace your authentication key pairs based on the expiration\nschedule at least once every 180 days.",
@@ -97,6 +105,7 @@
     {
       "Number": "1.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that users who did not log in for 90 days are disabled (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Access grants tend to accumulate over time unless explicitly set to expire. Regularly\nrevoking unused access grants and disabling inactive user accounts is a good\ncountermeasure to this dynamic.\nIf credentials of an inactive user account are leaked or stolen, it may take longer to\ndiscover the compromise.\nIn Snowflake an user account can be disabled by users with the ACCOUNTADMIN role.",
@@ -110,6 +119,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the idle session timeout is set to 15 minutes or less for users with the ACCOUNTADMIN and SECURITYADMIN roles (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "A session begins when a user connects to Snowflake and authenticates successfully\nusing a Snowflake programmatic client, Snowsight, or the classic web interface.\nA session is maintained indefinitely with continued user activity. After a period of\ninactivity in the session, known as the idle session timeout, the user must authenticate\nto Snowflake again. Session policies can be used to modify the idle session timeout\nperiod. The idle session timeout has a maximum value of four hours.",
@@ -123,6 +133,7 @@
     {
       "Number": "1.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Limit the number of users with ACCOUNTADMIN and SECURITYADMIN (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "By default, ACCOUNTADMIN is the most powerful role in a Snowflake account. Users\nwith the SECURITYADMIN role grant can trivially escalate their privileges to that of\nACCOUNTADMIN.\nFollowing the principle of least privilege that prescribes limiting user's privileges to those\nthat are strictly required to do their jobs, the ACCOUNTADMIN and SECURITYADMIN\nroles should be assigned to a limited number of designated users (e.g., less than 10,\nbut at least 2 to ensure that access can be recovered if one ACCOUNTAMIN user is\nhaving login difficulties).",
@@ -136,6 +147,7 @@
     {
       "Number": "1.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that all users granted the ACCOUNTADMIN role have a verified email address assigned (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Every Snowflake user can be assigned an email address. The email addresses are then\nused by Snowflake features like notification integration, resource monitor and support\ncases to deliver email notifications to Snowflake users. In trial Snowflake accounts\nthese email addresses are used for password reset functionality.\nThe email addresses assigned to ACCOUNTADMIN users are used by Snowflake to\nnotify administrators about important events related to their accounts. For example,\nACCOUNTADMIN users are notified about impending expiration of SAML2 certificates or\nSCIM access tokens.\nEmail addresses must be verified before Snowflake will send notifications to the email\naddress.",
@@ -149,6 +161,7 @@
     {
       "Number": "1.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that no users have ACCOUNTADMIN or SECURITYADMIN as the default role (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The ACCOUNTADMIN system role is the most powerful role in a Snowflake account\nand is intended for performing initial setup and managing account-level objects.\nSECURITYADMIN role can trivially escalate their privileges to that of ACCOUNTADMIN.\nNeither of these roles should be used for performing daily non-administrative tasks in a\nSnowflake account.\nInstead, users should be assigned custom roles containing only those privileges that are\nnecessary for successfully completing their job responsibilities.",
@@ -162,6 +175,7 @@
     {
       "Number": "1.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the ACCOUNTADMIN or SECURITYADMIN role is not granted to any custom role (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The principle of least privilege requires that every identity is only given privileges that\nare necessary to complete its tasks.\nThe ACCOUNTADMIN system role is the most powerful role in a Snowflake account and\nis intended for performing initial setup and managing account-level objects.\nSECURITYADMIN role can trivially escalate their privileges to that of ACCOUNTADMIN.\nNeither of these roles should be used for performing daily non-administrative tasks in a\nSnowflake account.",
@@ -175,6 +189,7 @@
     {
       "Number": "1.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Snowflake tasks are not owned by the ACCOUNTADMIN or SECURITYADMIN roles (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The ACCOUNTADMIN system role is the most powerful role in a Snowflake account and\nis intended for performing initial setup and managing account-level objects.\nSECURITYADMIN role can trivially escalate their privileges to that of ACCOUNTADMIN.\nNeither of these roles should be used for running Snowflake tasks. A task should be\nrunning using a custom role containing only those privileges that are necessary for\nsuccessful execution of the task.\nSnowflake executes tasks with the privileges of the task owner. The role that has\nOWNERSHIP privilege on the task owns the task.\nTo avoid granting a task inappropriate privileges, the OWNERSHIP privilege on the task\nrun as owner should be assigned to a custom role containing only those privileges that\nare necessary for successful execution of the task.",
@@ -188,6 +203,7 @@
     {
       "Number": "1.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Snowflake tasks do not run with the ACCOUNTADMIN or SECURITYADMIN role privileges (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The ACCOUNTADMIN system role is the most powerful role in a Snowflake account and\nis intended for performing initial setup and managing account-level objects.\nSECURITYADMIN role can trivially escalate their privileges to that of ACCOUNTADMIN.\nNeither of these roles should be used for running Snowflake tasks. A task should be\nrunning using a custom role containing only those privileges that are necessary for\nsuccessful execution of the task.",
@@ -201,6 +217,7 @@
     {
       "Number": "1.16",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that Snowflake stored procedures are not owned by the ACCOUNTADMIN or SECURITYADMIN roles (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The ACCOUNTADMIN system role is the most powerful role in a Snowflake account and\nis intended for performing initial setup and managing account-level objects.\nSECURITYADMIN role can trivially escalate their privileges to that of ACCOUNTADMIN.\nNeither of these roles should be used for running Snowflake stored procedures. A\nstored procedure should be running using a custom role containing only those privileges\nthat are necessary for successful execution of the stored procedure.\nSnowflake executes stored procedures with the privileges of the stored procedure\nowner or the caller. Role that has OWNERSHIP privilege on the stored procedure owns it.\nTo avoid granting a stored procedure inappropriate privileges, the OWNERSHIP privilege\non the stored procedure run as owner should be assigned to a custom role containing\nonly those privileges that are necessary for successful execution of the stored\nprocedure.",
@@ -214,6 +231,7 @@
     {
       "Number": "1.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Snowflake stored procedures do not run with ACCOUNTADMIN or SECURITYADMIN role privileges (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "The ACCOUNTADMIN system role is the most powerful role in a Snowflake account; it is\nintended for performing initial setup and managing account-level objects. Users and\nstored procedures with the SECURITYADMIN role can escalate their privileges to\nACCOUNTADMIN.\nSnowflake stored procedures should not run with the ACCOUNTADMIN or\nSECURITYADMIN roles. Instead, stored procedures should be run using a custom role\ncontaining only those privileges that are necessary for successful execution of the\nstored procedure.",
@@ -227,6 +245,7 @@
     {
       "Number": "1.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that an account-level authentication policy has been configured to require network policies when using Programmatic Access Tokens (PATs) (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Snowflake supports Programmatic Access Tokens (PATs) as a time-limited alternative to\npasswords, with additional security mitigations such as requiring a network policy. A\nnetwork policy is required by default to use PATs to log in, but this behavior is\nconfigurable through authentication policies.",
@@ -240,6 +259,7 @@
     {
       "Number": "1.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that an account-level authentication policy has been configured to require Programmatic Access Tokens be rotated at least every 90 days (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Snowflake supports Programmatic Access Tokens (PATs) as a time-limited alternative to\npasswords.\nPATs expire after 15 days by default, but can be configured to remain active for up to the\naccount’s maximum expiration time, which defaults to 365 days. The\nMAX_EXPIRY_IN_DAYS property can be specified in an authentication policy to reduce\nthe maximum allowed expiration time to less than 365 days.\nPATs can be rotated to extend the expiration time. Snowflake also allows a single user\nto have multiple active PATs to avoid service disruption.",
@@ -253,6 +273,7 @@
     {
       "Number": "1.20",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure an account-level authentication policy has been configured to restrict allowed provider accounts for Workload Identify Federation (WIF) (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "Workload identity federation is a service-to-service authentication method that lets\nworkloads, such as applications, services, or containers, authenticate with Snowflake\nusing their cloud provider’s native identity system, such as AWS Identity and Access\nManagement (AWS IAM) roles, Microsoft Entra ID, and Google Cloud service accounts\nto get an attestation that Snowflake can use and validate.\nWIF is a more secure alternative to passwords, as end users do not have to manage\nand store their own credentials to Snowflake.\nYou can use an authentication policy to control which Snowflake service users can\nauthenticate with workload identity federation. You can also create and set the\nauthentication policy so that a workload can authenticate only if it uses a specified\nidentity provider, or an account within that provider.",
@@ -266,6 +287,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure monitoring and alerting exist for ACCOUNTADMIN and SECURITYADMIN role grants (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "By default, ACCOUNTADMIN is the most powerful role in a Snowflake account and users\nwith SECURITYADMIN role grant can trivially escalate their privileges to that of\nACCOUNTADMIN.\nFollowing the principle of least privilege that prescribes limiting user's privileges to those\nthat are strictly required to do their jobs, the ACCOUNTADMIN and SECURITYADMIN\nroles should be assigned to a limited number of designated users. Any new\nACCOUNTADMIN and SECURITYADMIN role grants should be scrutinized.",
@@ -279,6 +301,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure monitoring and alerting exist for MANAGE GRANTS privilege grants (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The MANAGE GRANTS privilege is one of the most powerful privileges in the Snowflake\nenvironment. This privilege gives the ability to grant or revoke privileges on any object\nas if the invoking role were the owner of the object.\nA custom role with the MANAGE GRANTS privilege on account level will not be able to\ngrant privileges on the account level as that privilege is implicitly reserved for the\nACCOUNTADMIN and SECURITYADMIN roles. However, such custom roles will be able\nto grant any privileges on any objects below the account level.\nFollowing the principle of least privilege and given how powerful the MANAGE GRANTS\nprivilege is, any new MANAGE GRANTS privilege grants should be scrutinized.",
@@ -292,6 +315,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure monitoring and alerting exist for password sign-in without MFA (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Multi-factor authentication (MFA) is a security control used to add an additional layer of\nlogin security. It works by requiring the user to present two or more proofs (factors) of\nuser identity. An MFA example would be requiring a password and a verification code\ndelivered to the user's phone during user sign-in.\nSnowflake offers several forms of MFA, including passkeys, authenticator apps, and\nDuo.",
@@ -305,6 +329,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure monitoring and alerting exist for creation, update and deletion of security integrations (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Security integration object is used to configure SSO and SCIM integrations.",
@@ -318,6 +343,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure monitoring and alerting exist for changes to network policies and associated objects (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Network policies allow restricting access to a Snowflake account based on source IP\naddresses. A network policy can be configured either on the account level, for all users\nof the account, or on the user level, for a specific user. In the presence of both account-\nlevel and user-level policies the latter takes precedence.\nA network policy can also be configured on the SCIM and Snowflake OAuth security\nintegrations to restrict the list of source IP addresses allowed when exchanging an\nauthorization code for an access or refresh token and when using a refresh token to\nobtain a new access token. If network policy is not set on the security integration of the\naforementioned types, the account-level network policy, if any, is used.",
@@ -331,6 +357,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure monitoring and alerting exist for SCIM token creation (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "The System for Cross-domain Identity Management (SCIM) is an open specification\ndesigned to help facilitate the automated management of user identities and groups (i.e.\nroles) in cloud applications using RESTful APIs.\nSnowflake supports SCIM 2.0 integration with Okta, Microsoft Azure AD and custom\nidentity providers. Users and groups from the identity provider can be provisioned into\nSnowflake, which functions as the service provider.\nSCIM access token is a bearer token used by SCIM clients to authenticate to Snowflake\nSCIM server.",
@@ -344,6 +371,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure monitoring and alerting exists for new share exposures (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Snowflake tables, views and UDFs can be shared across Snowflake accounts using\nshare objects created by data providers and imported by data consumers.\nTo expose a share to another account, the share provider account needs to add or set\nconsumer accounts on a share using the ALTER SHARE command. The consumer\naccount can then import the share using the CREATE DATABASE FROM SHARE\ncommand.",
@@ -357,6 +385,7 @@
     {
       "Number": "2.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure monitoring and alerting exists for sessions from unsupported and vulnerable driver versions (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Snowflake provides client software (drivers, connectors, etc.) for connecting to\nSnowflake and using certain Snowflake features (e.g. Apache Kafka for loading data,\nApache Hive metadata for external tables). The clients must be installed on each local\nworkstation or system from which you wish to connect. The Snowflake Connector for\nPython, JDBC and ODBC drivers are some of the most used Snowflake clients.\nOld versions of drivers and connectors may contain security vulnerabilities that have\nbeen fixed in the latest version. To ensure that only up-to-date software is used, you\nshould actively monitor session logins coming from unsupported clients and upgrade\nthose to the latest available versions.",
@@ -370,6 +399,7 @@
     {
       "Number": "2.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure monitoring and alerting exists for changes to authentication policies and associated objects (Manual)",
       "Profile Applicability": "Level 1",
       "Description": "Authentication policies allow restricting authentication constraints such as: Whether\nperson users must enroll in MFA Which authentication methods require MFA The\nallowed authentication methods, such as SAML, passwords, OAuth, key pair\nauthentication, and programmatic access tokens. The allowed SAML2 security\nintegrations The types of clients allowed to connect to Snowflake Whether network\npolicies are required when using programmatic access tokens\nSnowflake supports setting an authentication policy for your Snowflake account and for\nindividual users. If an authentication policy exists for the account and a user in the same\naccount, the user-level authentication policy takes precedence over the account-level\nauthentication policy.",
@@ -382,6 +412,7 @@
     {
       "Number": "3.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that all users are covered by a network policy to only allow access from trusted IP addresses (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Network policies allow restricting access to a Snowflake account based on source IP\naddresses. A network policy can be configured either on the account level, for all users\nof the account, or on the user level, for a specific user. In the presence of both account-\nlevel and user-level policies, the user-level policies take precedence.\nA network policy can also be configured on the SCIM and Snowflake OAuth security\nintegrations to restrict the list of source IP addresses allowed when exchanging an\nauthorization code for an access or refresh token and when using a refresh token to\nobtain a new access token. If network policy is not set on the security integration of the\naforementioned types, the account-level network policy is set, if used.\nNetwork rules provide a mechanism to build reusable lists of IPs and CIDR ranges\nacross multiple policies. Snowflake manages default rules for certain SaaS providers,\nwhich can also be used for supported services. These network rules will automatically\nupdate when the corresponding service’s IPs change.",
@@ -395,6 +426,7 @@
     {
       "Number": "4.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure yearly rekeying is enabled for a Snowflake account (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "All Snowflake customer data is encrypted by default using the latest security standards\nand best practices. Snowflake uses strong AES 256-bit encryption with a hierarchical\nkey model rooted in a hardware security module.\nAll Snowflake-managed keys are automatically rotated when they are more than 30\ndays old. Furthermore, data can be automatically re-encrypted (\"rekeyed\") on a yearly\nbasis. Data encryption and key rotation is entirely transparent and requires no\nconfiguration or management.\nKey rotation transitions an active encryption key to a retired state. Practically this means\ntransitioning of the active encryption key from being used for encrypting new data and\ndecrypting data encrypted with that key to only decrypting data encrypted with that key.\nRekeying transitions a retired encryption key to being destroyed. Practically this means\nre-encryption of the data encrypted by a retired key with a new key and destroying the\ndisposing of the retired key.",
@@ -409,6 +441,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure AES encryption key size used to encrypt files stored in internal stages is set to 256 bits (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "All ingested data stored in Snowflake tables is encrypted using 256-bit long AES\nencryption keys. However, data uploaded to internal stages is by default encrypted with\n128-bit long AES encryption keys.",
@@ -422,6 +455,7 @@
     {
       "Number": "4.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that the DATA_RETENTION_TIME_IN_DAYS parameter is set to 90 for critical data (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Snowflake Time Travel enables accessing historical data (i.e., data that has been\nchanged or deleted) at any point within a defined period. It relies on configuring a data\nretention period for your critical data assets.\nThe DATA_RETENTION_TIME_IN_DAYS object parameter is used to set data retention\nperiod on the account, database, schema, or table level. When the\nMIN_DATA_RETENTION_TIME_IN_DAYS parameter is set at the account level, the\neffective minimum data retention period for an object is determined by\nMAX(DATA_RETENTION_TIME_IN_DAYS,\nMIN_DATA_RETENTION_TIME_IN_DAYS).",
@@ -436,6 +470,7 @@
     {
       "Number": "4.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that the MIN_DATA_RETENTION_TIME_IN_DAYS account parameter is set to 7 or higher (Automated)",
       "Profile Applicability": "Level 2",
       "Description": "The MIN_DATA_RETENTION_TIME_IN_DAYS account parameter can be set by users\nwith the ACCOUNTADMIN role to set a minimum retention period for the account. This\nparameter does not alter or replace the DATA_RETENTION_TIME_IN_DAYS parameter\nvalue. However it may change the effective data retention time. When this parameter is\nset at the account level, the effective minimum data retention period for an object is\ndetermined by MAX(DATA_RETENTION_TIME_IN_DAYS,\nMIN_DATA_RETENTION_TIME_IN_DAYS).",
@@ -449,6 +484,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_CREATIO N account parameter is set to true (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Ensure that creating an external stage to access a private cloud storage location\nrequires referencing a storage integration object as cloud credentials.",
@@ -462,6 +498,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_OPERATI ON account parameter is set to true (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Ensure that loading data from or unloading data to a private cloud storage location\nrequires using a named external stage that references a storage integration object.\nIf this parameter is not set, then users can specify the explicit cloud provider credentials\ndirectly in the COPY statement.",
@@ -475,6 +512,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that all external stages have storage integrations (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "External stage is a Snowflake object used for loading data from external storage\nlocations into Snowflake tables and unloading data from Snowflake tables into external\nstorage locations. Currently supported external storage locations are Amazon S3\nbuckets, Google Cloud Storage buckets and Microsoft Azure containers.\nStorage integration is a Snowflake object that encapsulates external storage\nauthentication configuration as well as an optional set of allowed or blocked storage\nlocations. When configuring an external stage, a storage integration can be referenced\nin lieu of storage service credentials.",
@@ -488,6 +526,7 @@
     {
       "Number": "4.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the PREVENT_UNLOAD_TO_INLINE_URL account parameter is set to true (Automated)",
       "Profile Applicability": "Level 1",
       "Description": "Prevent ad hoc data unload operations to external cloud storage by enabling the\nPREVENT_UNLOAD_TO_INLINE_URL account parameter.",
@@ -501,6 +540,7 @@
     {
       "Number": "4.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that Tri-Secret Secure is enabled for the Snowflake account (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Tri-Secret Secure is the combination of a Snowflake-maintained key and a customer-\nmanaged key in the cloud provider platform that hosts your Snowflake account to create\na composite master key to protect your Snowflake data. The composite master key acts\nas an account master key and wraps all of the keys in the hierarchy; however, the\ncomposite master key never encrypts raw data.",
@@ -515,6 +555,7 @@
     {
       "Number": "4.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that data masking is enabled for sensitive data (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Data masking policy is a fine-grained access control used to protect sensitive data from\nunauthorized access by selectively masking plain-text data in table and view columns at\nquery time.",
@@ -529,6 +570,7 @@
     {
       "Number": "4.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that row-access policies are configured for sensitive data (Manual)",
       "Profile Applicability": "Level 2",
       "Description": "Row access policies are used to determine which rows to return in the query result.\nRow access policies can include conditions and functions in the policy expression to\ntransform the data at query runtime when those conditions are met.",

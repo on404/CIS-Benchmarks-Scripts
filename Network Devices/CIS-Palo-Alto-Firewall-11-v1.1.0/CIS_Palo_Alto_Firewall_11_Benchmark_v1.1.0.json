@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Palo Alto Firewall 11 Benchmark v1.1.0",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.1.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Syslog logging should be configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Syslog logging is a standard logging protocol that is widely supported. It is\nrecommended for a level 1 deployment only, as syslog does not support encryption.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.1.1.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "SNMPv3 traps should be configured (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "SNMP v3 can be used for remote logging, and is the recommended protocol in higher\nsecurity situations as it fully supports encryption of logs.",
@@ -31,6 +34,7 @@
     {
       "Number": "1.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Login Banner' is set (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure a login banner, ideally approved by the organization’s legal team. This banner\nshould, at minimum, prohibit unauthorized access, provide notice of logging or\nmonitoring, and avoid using the word “welcome” or similar words of invitation.",
@@ -43,6 +47,7 @@
     {
       "Number": "1.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Enable Log on High DP Load' is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable the option 'Enable Log on High DP Load' feature. When this option is selected, a\nsystem log entry is created when the device’s packet processing load reaches 100%\nutilization.",
@@ -56,6 +61,7 @@
     {
       "Number": "1.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Permitted IP Addresses' is set to those necessary for device management (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Permit only the necessary IP addresses to be used to manage the device.",
@@ -68,6 +74,7 @@
     {
       "Number": "1.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Permitted IP Addresses' is set for all management profiles where SSH, HTTPS, or SNMP is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "For all management profiles, only the IP addresses required for device management\nshould be specified.",
@@ -80,6 +87,7 @@
     {
       "Number": "1.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure HTTP and Telnet options are disabled for the management interface (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "HTTP and Telnet options should not be enabled for device management.",
@@ -92,6 +100,7 @@
     {
       "Number": "1.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure HTTP and Telnet options are disabled for all management profiles (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "HTTP and Telnet options should not be enabled for device management.",
@@ -103,6 +112,7 @@
     {
       "Number": "1.2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure valid certificate is set for browser-based administrator interface (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "In most cases, a browser HTTPS interface is used to administer the Palo Alto\nappliance. The certificate used to secure this session should satisfy the following\ncriteria:\n1. A valid certificate from a trusted source should be used. While a certificate from a\ntrusted Public Certificate Authority is certainly valid, one from a trusted Private\nCertificate Authority is absolutely acceptable for this purpose.\n2. The certificate should have a valid date. It should not have a \"to\" date in the past\n(it should not be expired), and should not have a \"from\" date in the future.\n3. The certificate should use an acceptable cipher and encryption level.",
@@ -117,6 +127,7 @@
     {
       "Number": "1.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum Password Complexity' is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This checks all new passwords to ensure that they meet basic requirements for strong\npasswords.",
@@ -130,6 +141,7 @@
     {
       "Number": "1.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum Length' is greater than or equal to 12 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This determines the least number of characters that make up a password for a user\naccount.",
@@ -143,6 +155,7 @@
     {
       "Number": "1.3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum Uppercase Letters' is greater than or equal to 1 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This checks all new passwords to ensure that they contain at least one English\nuppercase character (A through Z).",
@@ -155,6 +168,7 @@
     {
       "Number": "1.3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum Lowercase Letters' is greater than or equal to 1 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This checks all new passwords to ensure that they contain at least one English\nlowercase character (a through z).",
@@ -167,6 +181,7 @@
     {
       "Number": "1.3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum Numeric Letters' is greater than or equal to 1 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This checks all new passwords to ensure that they contain at least one base 10 digit (0\nthrough 9).",
@@ -179,6 +194,7 @@
     {
       "Number": "1.3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Minimum Special Characters' is greater than or equal to 1 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This checks all new passwords to ensure that they contain at least one non-alphabetic\ncharacter (for example, !, $, #, %).",
@@ -191,6 +207,7 @@
     {
       "Number": "1.3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Required Password Change Period' is less than or equal to 90 days (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This defines how long a user can use a password before it expires.",
@@ -205,6 +222,7 @@
     {
       "Number": "1.3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'New Password Differs By Characters' is greater than or equal to 3 (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This checks all new passwords to ensure that they differ by at least three characters\nfrom the previous password.",
@@ -218,6 +236,7 @@
     {
       "Number": "1.3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Prevent Password Reuse Limit' is set to 24 or more passwords (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This determines the number of unique passwords that have to be most recently used for\na user account before a previous password can be reused.",
@@ -230,6 +249,7 @@
     {
       "Number": "1.3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Password Profiles' do not exist (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Password profiles that are weaker than the recommended minimum password\ncomplexity settings must not exist.",
@@ -242,6 +262,7 @@
     {
       "Number": "1.4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Idle timeout' is less than or equal to 10 minutes for device management (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Set the Idle Timeout value for device management to 10 minutes or less to\nautomatically close inactive sessions.",
@@ -254,6 +275,7 @@
     {
       "Number": "1.4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Failed Attempts' and 'Lockout Time' for Authentication Profile are properly configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure values for Failed Login Attempts and Account Lockout Time set to\norganization-defined values (for example, 3 failed attempts and a 15 minute lockout\ntime). Do not set Failed Attempts and Lockout Time in the Authentication Settings\nsection; any Failed Attempts or Lockout Time settings within the selected Authentication\nProfile do not apply in the Authentication Settings section.",
@@ -267,6 +289,7 @@
     {
       "Number": "1.5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'V3' is selected for SNMP polling (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "For SNMP polling, only SNMPv3 should be used.",
@@ -280,6 +303,7 @@
     {
       "Number": "1.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Verify Update Server Identity' is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This setting determines whether or not the identity of the update server must be verified\nbefore performing an update session. Note that if an SSL Forward Proxy is configured\nto intercept the update session, this option may need to be disabled (because the SSL\nCertificate will not match).",
@@ -293,6 +317,7 @@
     {
       "Number": "1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure redundant NTP servers are configured appropriately (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "These settings enable use of primary and secondary NTP servers to provide\nredundancy in case of a failure involving the primary NTP server.",
@@ -305,6 +330,7 @@
     {
       "Number": "1.6.3",
       "Level": "L1 , L2",
+      "Levels": ["L1", "L2"],
       "Title": "Ensure that the Certificate Securing Remote Access VPNs is Valid (Manual)",
       "Profile Applicability": "•  Level 1\n•  Level 2",
       "Description": "The Certificate used to secure Remote Access VPNs should satisfy the following\ncriteria:\n• It should be a valid certificate from a trusted source. In almost cases this means\na trusted Public Certificate Authority, as in most cases remote access VPN users\nwill not have access to any Private Certificate Authorities for Certificate\nvalidation.\n• The certificate should have a valid date. It should not have a \"to\" date in the past\n(it should not be expired), and should not have a \"from\" date in the future.\n• The key length used to encrypt the certificate should be 2048 bits or more.\n• The hash used to sign the certificate should be SHA-2 or better.\n• When the Certificate is applied, the TLS version should be 1.1 or higher (1.2 is\nrecommended)",
@@ -318,6 +344,7 @@
     {
       "Number": "1.7.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Enabling Post-Quantum (PQ) on IKEv2 VPNs (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "For VPN that has IKEv2 enabled, enable PQ for more secure way to exchange pre-\nshared secret to defend against \"Harvest Now, Decrypt Later\" attack technique.",
@@ -330,6 +357,7 @@
     {
       "Number": "2.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that IP addresses are mapped to usernames (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Configure appropriate settings to map IP addresses to usernames. Mapping userids to\nIP addresses is what permits the firewall to create rules based on userids and groups\nrather than IP addresses and subnets, as well as log events by userids rather than IP\naddresses or DNS names. The specifics of how to achieve IP-to-username mapping is\nhighly dependent on the environment. It can be enabled by integrating the firewall with a\ndomain controller, Exchange server, captive portal, Terminal Server, User-ID Agent,\nXML API, or syslog data from a variety of devices.",
@@ -341,6 +369,7 @@
     {
       "Number": "2.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that WMI probing is disabled (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Disable WMI probing if it is not required for User-ID functionality in the environment.",
@@ -354,6 +383,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that User-ID is only enabled for internal trusted interfaces (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Only enable the User-ID option for interfaces that are both internal and trusted. There is\nrarely a legitimate need to allow WMI probing (or any user-id identification) on an\nuntrusted interface. The exception to this is identification of remote-access VPN users,\nwho are identified as they connect.",
@@ -367,6 +397,7 @@
     {
       "Number": "2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Include/Exclude Networks' is used if User-ID is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "If User-ID is configured, use the Include/Exclude Networks section to limit the User-ID\nscope to operate only on trusted networks. There is rarely a legitimate need to allow\nWMI probing or other User identification on an untrusted network.",
@@ -380,6 +411,7 @@
     {
       "Number": "2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the User-ID Agent has minimal permissions if User-ID is enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "If the integrated (on-device) User-ID Agent is utilized, the Active Directory account for\nthe agent should only be a member of the Event Log Readers group, Distributed COM\nUsers group, and Domain Users group. If the Windows User-ID agent is utilized, the\nActive Directory account for the agent should only be a member of the Event Log\nReaders group, Server Operators group, and Domain Users group.",
@@ -393,6 +425,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that the User-ID service account does not have interactive logon rights (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict the User-ID service account from interactively logging on to systems in the\nActive Directory domain.",
@@ -405,6 +438,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure remote access capabilities for the User-ID service account are forbidden. (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Restrict the User-ID service account’s ability to gain remote access into the\norganization. This capability could be made available through a variety of technologies,\nsuch as VPN, Citrix GoToMyPC, or TeamViewer. Remote services that integrate\nauthentication with the organization’s Active Directory may unintentionally allow the\nUser-ID service account to gain remote access.",
@@ -417,6 +451,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that security policies restrict User-ID Agent traffic from crossing into untrusted zones (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Create security policies to deny Palo Alto User-ID traffic originating from the interface\nconfigured for the UID Agent service that are destined to any untrusted zone.",
@@ -428,6 +463,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a fully-synchronized High Availability peer is configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure a High Availability peer is fully synchronized and in a passive or active state.",
@@ -441,6 +477,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'High Availability' requires Link Monitoring and/or Path Monitoring (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure Link Monitoring and/or Path Monitoring under High Availability options. If Link\nMonitoring is utilized, all links critical to traffic flow should be monitored.",
@@ -454,6 +491,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Passive Link State' and 'Preemptive' are configured appropriately (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Set the Passive Link State to auto, and uncheck the Preemptive option to disable it.",
@@ -467,6 +505,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Antivirus Update Schedule' is set to download and install updates hourly (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Set Antivirus Update Schedule to download and install updates hourly.",
@@ -479,6 +518,7 @@
     {
       "Number": "4.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Applications and Threats Update Schedule' is set to download and install updates at daily or shorter intervals (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Set the Applications and Threats Update Schedule to download and install updates at\ndaily or shorter intervals.",
@@ -491,6 +531,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that WildFire file size upload limits are maximized (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "The default file size limits on the firewall are designed to include the majority of malware\nin the wild (which is smaller than the default size limits) and to exclude large files that\nare very unlikely to be malicious and that can impact WildFire file-forwarding capacity.",
@@ -504,6 +545,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a WildFire Analysis profile is enabled for all security policies (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ensure that all files traversing the firewall are inspected by WildFire by setting a Wildfire\nfile blocking profile on all security policies.",
@@ -516,6 +558,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure forwarding of decrypted content to WildFire is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Allow the firewall to forward decrypted content to WildFire. Note that SSL Forward-\nProxy must also be enabled and configured for this setting to take effect on inside-to-\noutside traffic flows.",
@@ -528,6 +571,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all WildFire session information settings are enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable all options under Session Information Settings for WildFire.",
@@ -540,6 +584,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure alerts are enabled for malicious files detected by WildFire (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure WildFire to send an alert when a malicious or greyware file is detected. This\nalert could be sent by whichever means is preferable, including email, SNMP trap, or\nsyslog message.\nAlternatively, configure the WildFire cloud to generate alerts for malicious files. The\ncloud can generate alerts in addition to or instead of the local WildFire implementation.\nNote that the destination email address of alerts configured in the WildFire cloud portal\nis tied to the logged in account, and cannot be modified. Also, new systems added to\nthe WildFire cloud portal will not be automatically set to email alerts.",
@@ -552,6 +597,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'WildFire Update Schedule' is set to download and install updates in real-time (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Set the WildFire update schedule to download and install updates in real-time.",
@@ -564,6 +610,7 @@
     {
       "Number": "5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Choosing Wildfire public cloud region (Manual)",
       "Profile Applicability": "•  Level 2",
       "Description": "By default, all relevant files are uploaded to Wildfire datacenter located in US. Palo Alto\nNetworks has been adding more WildFire regional clouds around the world. From\nhaving just 3 regional clouds back in PanOS 8.x, now to more than 10 regional clouds\nall over the world.",
@@ -577,6 +624,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Inline Cloud Analysis' on Wildfire profiles is enabled (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable 'Advanced WildFire Inline Cloud Analysis' on Wildfire profiles and forward PE\nfiles for analysis. Palo Alto Networks Advanced WildFire operates a series of cloud-\nbased ML detection engines that provide inline analysis of PE (portable executable) files\ntraversing your network to detect and prevent advanced malware in real-time.",
@@ -589,6 +637,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that antivirus profiles are set to reset-both on all decoders except 'imap' and 'pop3' (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure antivirus profiles to a value of 'reset-both' for all decoders except imap and\npop3 under both Action and WildFire Action. If required by the organization's email\nimplementation, configure imap and pop3 decoders to 'alert' under both Action and\nWildFire Action.",
@@ -601,6 +650,7 @@
     {
       "Number": "6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a secure antivirus profile is applied to all relevant security policies (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Create a secure antivirus profile and apply it to all security policies that could pass\nHTTP, SMTP, IMAP, POP3, FTP, or SMB traffic. The antivirus profile may be applied to\nthe security policies directly or through a profile group.",
@@ -614,6 +664,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an anti-spyware profile is configured to block on all spyware severity levels, categories, and threats (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "If a single rule exists within the anti-spyware profile, configure it to block on any spyware\nseverity level, any category, and any threat. If multiple rules exist within the anti-\nspyware profile, ensure all spyware categories, threats, and severity levels are set to be\nblocked. Additional rules may exist for packet capture or exclusion purposes.",
@@ -626,6 +677,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure DNS sinkholing is configured on all anti-spyware profiles in use (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure DNS sinkholing for all anti-spyware profiles in use. All internal requests to the\nselected sinkhole IP address must traverse the firewall. Any device attempting to\ncommunicate with the DNS sinkhole IP address should be considered infected.",
@@ -638,6 +690,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a secure anti-spyware profile is applied to all security policies permitting traffic to the Internet (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Create one or more anti-spyware profiles and collectively apply them to all security\npolicies permitting traffic to the Internet. The anti-spyware profiles may be applied to the\nsecurity policies directly or through a profile group.",
@@ -650,6 +703,7 @@
     {
       "Number": "6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Vulnerability Protection Profile is set to block attacks against critical and high vulnerabilities, and set to default on medium, low, and informational vulnerabilities (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure a Vulnerability Protection Profile set to block attacks against any critical or\nhigh vulnerabilities, at minimum, and set to default on any medium, low, or informational\nvulnerabilities. Configuring an alert action for low and informational, instead of default,\nwill produce additional information at the expense of greater log utilization.",
@@ -663,6 +717,7 @@
     {
       "Number": "6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a secure Vulnerability Protection Profile is applied to all security rules allowing traffic (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "For any security rule allowing traffic, apply a securely configured Vulnerability Protection\nProfile. Careful analysis of the target environment should be performed before\nimplementing this configuration, as outlined by PAN’s “Threat Prevention Deployment\nTech Note” in the references section.",
@@ -676,6 +731,7 @@
     {
       "Number": "6.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that PAN-DB URL Filtering is used (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure the device to use PAN-DB URL Filtering instead of BrightCloud.",
@@ -689,6 +745,7 @@
     {
       "Number": "6.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that URL Filtering uses the action of “block” or “override” on the URL categories (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ideally, deciding which URL categories to block, and which to allow, is a joint effort\nbetween IT and another entity of authority within an organization—such as the legal\ndepartment or administration. For most organizations, blocking or requiring an override\non the following categories represents a minimum baseline: adult, hacking, command-\nand-control, copyright-infringement, extremism, malware, phishing, proxy-avoidance-\nand-anonymizers, and parked. Some organizations may add \"unknown\" and \"dynamic-\ndns\" to this list, at the expense of some support calls on those topics.",
@@ -702,6 +759,7 @@
     {
       "Number": "6.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that access to every URL is logged (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "URL filters should not specify any categories as Allow Categories.",
@@ -715,6 +773,7 @@
     {
       "Number": "6.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all HTTP Header Logging options are enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable all options (User-Agent, Referer, and X-Forwarded-For) for HTTP header\nlogging.",
@@ -728,6 +787,7 @@
     {
       "Number": "6.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure secure URL filtering is enabled for all security policies allowing traffic to the Internet (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Apply a secure URL filtering profile to all security policies permitting traffic to the\nInternet. The URL Filtering profile may be applied to the security policies directly or\nthrough a profile group.",
@@ -741,6 +801,7 @@
     {
       "Number": "6.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure alerting after a threshold of credit card or Social Security numbers is detected is enabled (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "This guideline is highly specific to an organization. While blocking of credit card or\nSocial Security numbers will not occur with the recommended settings below, careful\ntuning is also recommended.",
@@ -753,6 +814,7 @@
     {
       "Number": "6.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a secure Data Filtering profile is applied to all security policies allowing traffic to or from the Internet (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Create a secure Data Filtering profile and apply it to all security policies permitting traffic\nto or from the Internet. The Data Filtering profile may be applied to security policies\ndirectly or through a profile group.",
@@ -765,6 +827,7 @@
     {
       "Number": "6.15",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that a Zone Protection Profile with an enabled SYN Flood Action of SYN Cookies is attached to all untrusted zones (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable the SYN Flood Action of SYN Cookies for all untrusted zones. The Alert,\nActivate, and Maximum settings for SYN Flood Protection depend highly on the\nenvironment and device used. Perform traffic analysis on the specific environment and\nfirewall to determine accurate thresholds. Do not rely on default values to be\nappropriate for an environment.\nSetting these values for all interfaces is an approach that should be considered by many\norganizations, as traffic floods can result from internal testing or malware as well.\nAs a rough ballpark for most environments, an Activate value of 50% of the firewall’s\nmaximum “New sessions per second”/CPS is a conservative setting. The following is a\nlist of maximum new sessions per second for each platform:\nPA-4xx series = 73,000 CPS\nPA-8xx series = 13,100 CPS\nPA-14xx series = 140,000 CPS\nPA-32xx series = 84,000 CPS\nPA-34xx series = 268,000 CPS\nPA-52xx series = 500,000 CPS\nPA-54xx series = 3,600,000 CPS\nPA-70xx series = 6,000,000 CPS",
@@ -778,6 +841,7 @@
     {
       "Number": "6.16",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure that a Zone Protection Profile with tuned Flood Protection settings enabled for all flood types is attached to all untrusted zones (Automated)",
       "Profile Applicability": "•  Level 2",
       "Description": "Enable all Flood Protection options in the Zone Protection Profile attached to all\nuntrusted zones. The Alert, Activate, and Maximum settings for Flood Protection\ndepend highly on the environment and device used. Perform traffic analysis on the\nspecific environment and firewall to determine accurate thresholds. Do not rely on\ndefault values to be appropriate for an environment.\nSetting these values for all interfaces is an approach that should be considered by many\norganizations, as traffic floods can result from internal testing or malware as well.",
@@ -791,6 +855,7 @@
     {
       "Number": "6.17",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that all zones have Zone Protection Profiles with all Reconnaissance Protection settings enabled, tuned, and set to appropriate actions (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable all three scan options in a Zone Protection profile. Do not configure an action of\nAllow for any scan type. The exact interval and threshold values must be tuned to the\nspecific environment. Less aggressive settings are typically appropriate for trusted\nzones, such as setting an action of alert for all scan types.\nAttach appropriate Zone Protection profiles meeting these criteria to all zones. Separate\nZone Protection profiles for trusted and untrusted zones is a best practice.",
@@ -804,6 +869,7 @@
     {
       "Number": "6.18",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure all zones have Zone Protection Profiles that drop specially crafted packets (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "For all zones, attach a Zone Protection Profile that is configured to drop packets with a\nspoofed IP address or a mismatched overlapping TCP segment, and packets with\nmalformed, strict source routing, or loose source routing IP options set.",
@@ -817,6 +883,7 @@
     {
       "Number": "6.19",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that User Credential Submission uses the action of “block” or “continue” on the URL categories (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Ideally user names and passwords user within an organization are not used with third\nparty sites. Some sanctioned SAS applications may have connections to the corporate\ndomain, in which case they will need to be exempt from the user credential submission\npolicy through a custom URL category.",
@@ -830,6 +897,7 @@
     {
       "Number": "6.20",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Wildfire Inline ML Action' on antivirus profiles are set to reset-both on all decoders except 'imap' and 'pop3' (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure 'Wildfire Inline ML Action' on antivirus profiles to a value of 'reset-both' for all\ndecoders except imap and pop3 under 'Wildfire Inline ML Action'. If required by the\norganization's email implementation, configure imap and pop3 decoders to 'alert' under\n'Wildfire Inline ML Action'.",
@@ -842,6 +910,7 @@
     {
       "Number": "6.21",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Wildfire Inline ML' on antivirus profiles are set to enable for all file types (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure 'Wildfire Inline ML' on antivirus profiles to a value of 'enable' for all file types.",
@@ -854,6 +923,7 @@
     {
       "Number": "6.22",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Inline Cloud Analysis' on Vulnerability Protection profiles are enabled if 'Advanced Threat Prevention' is available (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable 'Inline Cloud Analysis' on Vulnerability Protection profiles to combat zero-day\nthreats.",
@@ -866,6 +936,7 @@
     {
       "Number": "6.23",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Cloud Inline Categorization' on URL Filtering profiles are enabled if 'Advanced Threat Prevention' is available (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable both 'Local Inline Categorization' and 'Cloud Inline Categorization' on URL\nFiltering profiles to evaluate suspicious web page contents in real-time to protect users\nagainst zero-day threats.",
@@ -878,6 +949,7 @@
     {
       "Number": "6.24",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'Inline Cloud Analysis' on Anti-Spyware profiles are enabled if 'Advanced Threat Prevention' is available (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable 'Inline Cloud Analysis' on Anti-Spyware profiles to detect and protection against\nadvanced, highly-evasive zero-day command-and-control (C2) threats.",
@@ -890,6 +962,7 @@
     {
       "Number": "6.25",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that 'DNS Policies' is configured on Anti-Spyware profiles if 'DNS Security' license is available (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "DNS security is an extensible cloud-based service capable of generating DNS\nsignatures using advanced predictive analytics and machine learning. DNS Security\nprotects from sophisticated DNS-based attacks.",
@@ -902,6 +975,7 @@
     {
       "Number": "7.1",
       "Level": "L1 , L2",
+      "Levels": ["L1", "L2"],
       "Title": "Ensure application security policies exist when allowing traffic from an untrusted zone to a more trusted zone (Automated)",
       "Profile Applicability": "•  Level 1\n•  Level 2",
       "Description": "When permitting traffic from an untrusted zone, such as the Internet or guest network, to\na more trusted zone, such as a DMZ segment, create security policies specifying which\nspecific applications are allowed.\n**Enhanced Security Recommendation: ** Require specific application policies when\nallowing any traffic, regardless of the trust level of a zone. Do not rely solely on port\npermissions. This may require SSL interception, and may also not be possible in all\nenvironments.",
@@ -915,6 +989,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Service setting of ANY' in a security policy allowing traffic does not exist (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Create security policies specifying application-default for the Service setting, in addition\nto the specific ports desired. The Service setting of any should not be used for any\npolicies that allow traffic.",
@@ -927,6 +1002,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Security Policy' denying any/all traffic to/from IP addresses on Trusted Threat Intelligence Sources Exists (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Create a pair of security rules at the top of the security policies ruleset to block traffic to\nand from IP addresses known to be malicious.\nNote: This recommendation (as written) requires a Palo Alto Networks \"Threat\nPrevention License\". Third Party and Open Source Threat Intelligence Feeds can also\nbe used for this purpose.",
@@ -940,6 +1016,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure that logging is enabled on built-in default security policies (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Enable logging on built-in default security policies \"intrazone-default\" and \"interzone-\ndefault\"",
@@ -952,6 +1029,7 @@
     {
       "Number": "8.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SSL Forward Proxy Policy' for traffic destined to the Internet is configured (Automated)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure SSL Forward Proxy for all traffic destined to the Internet. In most\norganizations, including all categories except financial-services, government and\nhealth-and-medicine is recommended.",
@@ -965,6 +1043,7 @@
     {
       "Number": "8.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'SSL Inbound Inspection' is required for all untrusted traffic destined for servers using SSL or TLS (Manual)",
       "Profile Applicability": "•  Level 1",
       "Description": "Configure SSL Inbound Inspection for all untrusted traffic destined for servers using\nSSL or TLS.",
@@ -978,6 +1057,7 @@
     {
       "Number": "8.3",
       "Level": "L1 , L2",
+      "Levels": ["L1", "L2"],
       "Title": "Ensure that the Certificate used for Decryption is Trusted (Automated)",
       "Profile Applicability": "•  Level 1\n•  Level 2",
       "Description": "The CA Certificate used for in-line HTTP Man in the Middle should be trusted by target\nusers. For SSL Forward Proxy configurations, there are classes of users that need to\nbe considered.\n1: Users that are members of the organization, users of machines under control of the\norganization. For these people and machines, ensure that the CA Certificate is in one of\nthe Trusted CA certificate stores. This is easily done in Active Directory, using Group\nPolicies for instance. A MDM (Mobile Device Manager) can be used to accomplish the\nsame task for mobile devices such as telephones or tablets. Other central management\nor orchestration tools can be used for Linux or \"IoT\" (Internet of Things) devices.\n2: Users that are not member of the organization - often these are classed as \"Visitors\"\nin the policies of the organization. If a public CA Certificate is a possibility for your\norganization, then that is one approach. A second approach is to not decrypt affected\ntraffic - this is easily done, but leaves the majority of \"visitor\" traffic uninspected and\npotentially carrying malicious content. The final approach, and the one most commonly\nseen, is to use the same certificate as is used for the hosting organization. In this last\ncase, visitors will see a certificate warning, but the issuing CA will be the organization\nthat they are visiting.",

@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Microsoft Office Word 2013 Benchmark v1.1.0 (archived)",
   "document_version": "1.1.0",
   "recommendations": [
     {
       "Number": "1.6.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Use Online Translation Dictionaries' is set to Disabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to prevent online dictionaries from being used for the\ntranslation of text through the Research pane.\nIf you enable or do not configure this policy setting, the online dictionaries can be used to\ntranslate text through the Research pane.\nIf you disable this policy setting, the online dictionaries cannot be used to translate text\nthrough the Research pane.  The recommended state for this setting is: Disabled.",
@@ -17,6 +19,7 @@
     {
       "Number": "1.8.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Custom Markup Warning' is set to Enabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting specifies how Word behaves when opening a document that contains\ncustom XML markup.\nIf you enable this policy setting, you can set the behavior to one of the following:\n- 0: Do not prompt the user and silently remove the custom XML markup.\n- 1: Prompt the user regarding the loss of custom XML markup. This is the default option.\n- 2: Prompt the user regarding the loss of custom XML markup, and do not allow them to\nsuppress this prompt.\n- 3: Prompt the user regarding the loss of custom XML markup, and open the file read-only.\n- 4: Prompt the user regarding the loss of custom XML markup, do not allow them to\nsuppress this prompt, and open the file read-only.\n- 5: Do not prompt the user and silently remove the custom XML markup, but open the file\nread-only.\nThe recommended state for this setting is: Enabled.",
@@ -29,6 +32,7 @@
     {
       "Number": "1.8.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Update Automatic Links at Open' is set to Disabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Checks/unchecks the corresponding UI option. The recommended state for this setting\nis: Disabled.",
@@ -41,6 +45,7 @@
     {
       "Number": "1.8.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Hidden Text' is set to Enabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether text that is formatted as hidden displays on Word\nusers' monitor screens.\nIf you enable this policy setting, Word displays hidden text at all times. Hidden text on\nmonitor screens displays as underlined with a dotted line.\nIf you disable or do not configure this policy setting, Word does not display text formatted\nas hidden unless \"Show/Hide ¶\" is selected or Word is configured to show hidden text in\nthe \"Display\" section of the \"Word Options\" dialog.  The recommended state for this setting\nis: Enabled.",
@@ -53,6 +58,7 @@
     {
       "Number": "1.8.6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Default File Format' is set to Enabled (Word Document (.docx)) (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting determines the default file format for saving files in Word.\nIf you enable this policy setting, you can set the default file format from among the\nfollowing options:\n- Word Document (*.docx): This option is the default configuration in Word.\n- Single Files Web Page (*.mht)\n- Web Page (*.htm; *.html)\n- Web Page, Filtered (*.htm, *.html)\n- Rich Text Format (*.rtf)\n- Plain Text  (*.txt)\n- Word 6.0/95 (*.doc)\n- Word 6.0/95 - Chinese (Simplified) (*.doc)\n- Word 6.0/95 - Chinese (Traditional) (*.doc)\n- Word 6.0/95 - Japanese (*.doc)\n- Word 6.0/95 - Korean (*.doc)\n- Word 97-2002 and 6.0/95 - RTF\n- Word 5.1 for Macintosh (*.mcw)\n- Word 5.0 for Macintosh (*.mcw)\n- Word 2.x for Windows (*.doc)\n- Works 4.0 for Windows (*.wps)\n- WordPerfect 5.x for Windows (*.doc)\n- WordPerfect 5.1 for DOS (*.doc)\n- Word Macro-Enabled Document (*.docm)\n- Word Template (*.dotx)\n- Word Macro-Enabled Template (*.dotm)\n- Word 97 - 2003 Document (*.doc)\n- Word 97 - 2003 Template (*.dot)\n- Word XML Document (*.xml)\n- Strict Open XML Document (*.docx)\n- OpenDocument Text (*.odt)\nUsers can choose to save presentations or documents in a different file format than the\ndefault.\nIf you disable or do not configure this policy setting, Word saves new files in the Office\nOpen XML format: Word files have a .docx extension. For users who run recent versions of\nWord, Microsoft offers the Microsoft Office Compatibility Pack, which enables them to open\nand save Office Open XML files. If some users in your organization cannot install the\nCompatibility Pack, or are running versions of Word older than Microsoft Office 2000 with\nService Pack 3, they might not be able to access Office Open XML files.\nThis policy setting is often set in combination with the \"Save As Open XML in Compatibility\nMode\" policy setting.  The recommended state for this setting is: Enabled. (Word Document\n(.docx))",
@@ -65,6 +71,7 @@
     {
       "Number": "1.8.7.2.1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Default File Block Behavior' is set to Enabled (Blocked files are not opened) (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to determine if users can open, view, or edit Word files.\nIf you enable this policy setting, you can set one of these options:\n- Blocked files are not opened\n- Blocked files open in Protected View and cannot be edited\n- Blocked files open in Protected View and can be edited\nIf you disable or do not configure this policy setting, the behavior is the same as the\n\"Blocked files are not opened\" setting.  Users will not be able to open blocked files.  The\nrecommended state for this setting is: Enabled.",
@@ -77,6 +84,7 @@
     {
       "Number": "1.8.7.2.1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word 2 and Earlier Binary Documents and Templates' is set to Enabled (Open/Save blocked, use open policy) (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to determine whether users can open, view, edit, or save\nWord files with the format specified by the title of this policy setting.\nIf you enable this policy setting, you can specify whether users can open, view, edit, or save\nfiles.\nThe options that can be selected are below.  Note: Not all options may be available for this\npolicy setting.\n- Do not block: The file type will not be blocked.\n- Save blocked: Saving of the file type will be blocked.\n- Open/Save blocked, use open policy: Both opening and saving of the file type will be\nblocked. The file will open based on the policy setting configured in the \"default file block\nbehavior\" key.\n- Block: Both opening and saving of the file type will be blocked, and the file will not open.\n- Open in Protected View: Both opening and saving of the file type will be blocked, and the\noption to edit the file type will not be enabled.\n- Allow editing and open in Protected View: Both opening and saving of the file type will be\nblocked, and the option to edit will be enabled.\nIf you disable or do not configure this policy setting, the file type will be blocked.  The\nrecommended state for this setting is: Enabled.  (Open/Save blocked, use open policy)",
@@ -89,6 +97,7 @@
     {
       "Number": "1.8.7.2.1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word 6.0 Binary Documents and Templates' is set to Enabled (Open/Save blocked, use open policy) (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to determine whether users can open, view, edit, or save\nWord files with the format specified by the title of this policy setting.\nIf you enable this policy setting, you can specify whether users can open, view, edit, or save\nfiles.\nThe options that can be selected are below.  Note: Not all options may be available for this\npolicy setting.\n- Do not block: The file type will not be blocked.\n- Save blocked: Saving of the file type will be blocked.\n- Open/Save blocked, use open policy: Both opening and saving of the file type will be\nblocked. The file will open based on the policy setting configured in the \"default file block\nbehavior\" key.\n- Block: Both opening and saving of the file type will be blocked, and the file will not open.\n- Open in Protected View: Both opening and saving of the file type will be blocked, and the\noption to edit the file type will not be enabled.\n- Allow editing and open in Protected View: Both opening and saving of the file type will be\nblocked, and the option to edit will be enabled.\nIf you disable or do not configure this policy setting, the file type will be blocked.  The\nrecommended state for this setting is: Enabled. (Open/Save blocked, use open policy)",
@@ -101,6 +110,7 @@
     {
       "Number": "1.8.7.2.1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word 95 Binary Documents and Templates' is set to Enabled (Open/Save Blocked, Use Open Policy) (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to determine whether users can open, view, edit, or save\nWord files with the format specified by the title of this policy setting.\nIf you enable this policy setting, you can specify whether users can open, view, edit, or save\nfiles.\nThe options that can be selected are below.  Note: Not all options may be available for this\npolicy setting.\n- Do not block: The file type will not be blocked.\n- Save blocked: Saving of the file type will be blocked.\n- Open/Save blocked, use open policy: Both opening and saving of the file type will be\nblocked. The file will open based on the policy setting configured in the \"default file block\nbehavior\" key.\n- Block: Both opening and saving of the file type will be blocked, and the file will not open.\n- Open in Protected View: Both opening and saving of the file type will be blocked, and the\noption to edit the file type will not be enabled.\n- Allow editing and open in Protected View: Both opening and saving of the file type will be\nblocked, and the option to edit will be enabled.\nIf you disable or do not configure this policy setting, the file type will be blocked.  The\nrecommended state for this setting is: Enabled. (Open/Save Blocked, Use Open Policy)",
@@ -113,6 +123,7 @@
     {
       "Number": "1.8.7.2.1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Word 97 Binary Documents and Templates' is set to Enabled (Open/Save Blocked, Use Open Policy) (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to determine whether users can open, view, edit, or save\nWord files with the format specified by the title of this policy setting.\nIf you enable this policy setting, you can specify whether users can open, view, edit, or save\nfiles.\nThe options that can be selected are below.  Note: Not all options may be available for this\npolicy setting.\n- Do not block: The file type will not be blocked.\n- Save blocked: Saving of the file type will be blocked.\n- Open/Save blocked, use open policy: Both opening and saving of the file type will be\nblocked. The file will open based on the policy setting configured in the \"default file block\nbehavior\" key.\n- Block: Both opening and saving of the file type will be blocked, and the file will not open.\n- Open in Protected View: Both opening and saving of the file type will be blocked, and the\noption to edit the file type will not be enabled.\n- Allow editing and open in Protected View: Both opening and saving of the file type will be\nblocked, and the option to edit will be enabled.\nIf you disable or do not configure this policy setting, the file type will not be blocked.  The\nrecommended state for this setting is: Enabled. (Open/Save Blocked, Use Open Policy)",
@@ -125,6 +136,7 @@
     {
       "Number": "1.8.7.2.2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do Not Open Files from The Internet Zone in Protected View' is set to Disabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to determine if files downloaded from the Internet zone open\nin Protected View.\nIf you enable this policy setting, files downloaded from the Internet zone do not open in\nProtected View.\nIf you disable or do not configure this policy setting, files downloaded from the Internet\nzone open in Protected View.  The recommended state for this setting is: Disabled.",
@@ -137,6 +149,7 @@
     {
       "Number": "1.8.7.2.2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Do Not Open Files in Unsafe Locations in Protected View' is set to Disabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting lets you determine if files located in unsafe locations will open in\nProtected View.  If you have not specified unsafe locations, only the \"Downloaded Program\nFiles\" and \"Temporary Internet Files\" folders are considered unsafe locations.\nIf you enable this policy setting, files located in unsafe locations do not open in Protected\nView.\nIf you disable or do not configure this policy setting, files located in unsafe locations open in\nProtected View.  The recommended state for this setting is: Disabled.",
@@ -149,6 +162,7 @@
     {
       "Number": "1.8.7.2.2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn Off Protected View for Attachments Opened from Outlook' is set to Disabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you to determine if Word files in Outlook attachments open in\nProtected View.\nIf you enable this policy setting, Outlook attachments do not open in Protected View.\nIf you disable or do not configure this policy setting, Outlook attachments open in Protected\nView.  The recommended state for this setting is: Disabled.",
@@ -161,6 +175,7 @@
     {
       "Number": "1.8.7.2.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Document Behavior if File Validation Fails' is set to Enabled (Open in Protected View) Unchecked for \"Do not allow edit\" (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls how Office handles documents when they fail file validation.\nIf you enable this policy setting, you can configure the following options for files that fail\nfile validation:\n- Block files completely. Users cannot open the files.\n- Open files in Protected View and disallow edit. Users cannot edit the files. This is also how\nOffice handles the files if you disable this policy setting.\n- Open files in Protected View and allow edit. Users can edit the files. This is also how Office\nhandles the files if you do not configure this policy setting.\nIf you disable this policy setting, Office follows the \"Open files in Protected View and\ndisallow edit\" behavior.\nIf you do not configure this policy setting, Office follows the \"Open files in Protected View\nand allow edit\" behavior.  The recommended state for this setting is: Enabled. (Open in\nProtected View) Unchecked for \"Do not allow edit\"",
@@ -173,6 +188,7 @@
     {
       "Number": "1.8.7.2.3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Allow Trusted Locations on the Network' is set to Disabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether trusted locations on the network can be used.\nIf you enable this policy setting, users can specify trusted locations on network shares or in\nother remote locations that are not under their direct control by clicking the \"Add new\nlocation\" button in the Trusted Locations section of the Trust Center. Content, code, and\nadd-ins are allowed to load from trusted locations with minimal security and without\nprompting the user for permission.\nIf you disable this policy setting, the selected application ignores any network locations\nlisted in the Trusted Locations section of the Trust Center.\nIf you also deploy Trusted Locations via Group Policy, you should verify whether any of\nthem are remote locations. If any of them are remote locations and you do not allow remote\nlocations via this policy setting, those policy keys that point to remote locations will be\nignored on client computers.\nDisabling this policy setting does not delete any network locations from the Trusted\nLocations list, but causes disruption for users who add network locations to the Trusted\nLocations list. Users are also prevented from adding new network locations to the Trusted\nLocations list in the Trust Center.  We recommended that you do not enable this policy\nsetting (as the \"Allow Trusted Locations on my network (not recommended)\" check box\nalso states). Therefore, in practice, it should be possible to disable this policy setting in\nmost situations without causing significant usability issues for most users.\nIf you do not enable this policy setting, users can select the \"Allow Trusted Locations on my\nnetwork (not recommended)\" check box if desired and then specify trusted locations by\nclicking the \"Add new location\" button.  The recommended state for this setting\nis: Disabled.",
@@ -185,6 +201,7 @@
     {
       "Number": "1.8.7.2.3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable All Trusted Locations' is set to Enabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows administrators to disable all trusted locations in the specified\napplications. Trusted locations specified in the Trust Center are used to define file locations\nthat are assumed to be safe. Content, code, and add-ins are allowed to load from trusted\nlocations with a minimal amount of security, without prompting the users for permission. If\na dangerous file is opened from a trusted location, it will not be subject to standard security\nmeasures and could harm users' computers or data.\nIf you enable this policy setting, all trusted locations (those specified in the Trust Center) in\nthe specified applications are ignored, including any trusted locations established by Office\nduring setup, deployed to users using Group Policy, or added by users themselves.  Users\nwill be prompted again when opening files from trusted locations.\nIf you disable or do not configure this policy setting, all trusted locations (those specified in\nthe Trust Center) in the specified applications are assumed to be safe.  The recommended\nstate for this setting is: Enabled.",
@@ -197,6 +214,7 @@
     {
       "Number": "1.8.7.2.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Scan Encrypted Macros in Word Open XML Documents' to Enabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether encrypted macros in Open XML documents be are\nrequired to be scanned with anti-virus software before being opened.\nIf you enable this policy setting, you may choose one of these options:\n- Scan encrypted macros: encrypted macros are disabled unless anti-virus software is\ninstalled.  Encrypted macros are scanned by your anti-virus software when you attempt to\nopen an encrypted workbook that contains macros.\n- Scan if anti-virus software available: if anti-virus software is installed, scan the encrypted\nmacros first before allowing them to load.  If anti-virus software is not available, allow\nencrypted macros to load.\n- Load macros without scanning: do not check for anti-virus software and allow macros to\nbe loaded in an encrypted file.\nIf you disable or do not configure this policy setting, the behavior will be similar to the\n\"Scan encrypted macros\" option.  The recommended state for this setting is: Enabled.",
@@ -209,6 +227,7 @@
     {
       "Number": "1.8.7.2.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Disable Trust Bar Notification for Unsigned Application Add-ins and Block Them' to Enable (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether the specified Office application notifies users when\nunsigned application add-ins are loaded or silently disable such add-ins without\nnotification. This policy setting only applies if you enable the \"Require that application add-\nins are signed by Trusted Publisher\" policy setting, which prevents users from changing\nthis policy setting.\nIf you enable this policy setting, applications automatically disable unsigned add-ins\nwithout informing users.\nIf you disable this policy setting, if this application is configured to require that all add-ins\nbe signed by a trusted publisher, any unsigned add-ins the application loads will be\ndisabled and the application will display the Trust Bar at the top of the active window. The\nTrust Bar contains a message that informs users about the unsigned add-in.\nIf you do not configure this policy setting, the disable behavior applies, and in addition,\nusers can configure this requirement themselves in the \"Add-ins\" category of the Trust\nCenter for the application.  The recommended state for this setting is: Enabled.",
@@ -221,6 +240,7 @@
     {
       "Number": "1.8.7.2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Require That Application Add-ins Are Signed By Trusted Publisher' to Enabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether add-ins for this applications must be digitally signed\nby a trusted publisher.\nIf you enable this policy setting, this application checks the digital signature for each add-in\nbefore loading it. If an add-in does not have a digital signature, or if the signature did not\ncome from a trusted publisher, this application disables the add-in and notifies the user.\nMicrosoft provides four certificates for Office, which you can add to the Trusted Publishers\nlist. These certificates must be added to the Trusted Publishers list if you require that all\nadd-ins be signed by a trusted publisher. The Microsoft certificates are named\nMscert01.cer, Mscert02.cer, Mscert03.cer, Mscert04.cer, and can be found on the Microsoft\nWeb site. Office stores certificates for trusted publishers in the Internet Explorer trusted\npublisher store. Earlier versions of Microsoft Office stored trusted publisher certificate\ninformation (specifically, the certificate thumbprint) in a special Office trusted publisher\nstore.  Office still reads trusted publisher certificate information from the Office trusted\npublisher store, but it does not write information to this store. Therefore, if you created a\nlist of trusted publishers in a previous version of Office and you upgrade to Office, your\ntrusted publisher list will still be recognized. However, any trusted publisher certificates\nthat you add to the list will be stored in the Internet Explorer trusted publisher store. For\nmore information about trusted publishers, see the Office Resource Kit.\nIf you disable or do not configure this policy setting, this application does not check the\ndigital signature on application add-ins before opening them. If a dangerous add-in is\nloaded, it could harm users' computers or compromise data security.  The recommended\nstate for this setting is: Enabled.",
@@ -233,6 +253,7 @@
     {
       "Number": "1.8.7.2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Trust Access to Visual Basic Project' to Disabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls whether automation clients such as Microsoft Visual Studio\n2005 Tools for Microsoft Office (VSTO) can access the Visual Basic for Applications project\nsystem in the specified applications. VSTO projects require access to the Visual Basic for\nApplications project system in Excel, PowerPoint, and Word, even though the projects do\nnot use Visual Basic for Applications. Design-time support of controls in both Visual Basic\nand C# projects depends on the Visual Basic for Applications project system in Word and\nExcel.\nIf you enable this policy setting, VSTO and other automation clients can access the Visual\nBasic for Applications project system in the specified applications. Users will not be able to\nchange this behavior through the \"Trust access to the VBA project object model\" user\ninterface option under the Macro Settings section of the Trust Center.\nIf you disable this policy setting, VSTO does not have programmatic access to VBA projects.\nIn addition, the \"Trust access to the VBA project object model\" check box is cleared and\nusers cannot change it.  Note: Disabling this policy setting prevents VSTO projects from\ninteracting properly with the VBA project system in the selected application.\nIf you do not configure this policy setting, automation clients do not have programmatic\naccess to VBA projects. Users can enable this by selecting the \"Trust access to the VBA\nproject object model\" in the \"Macro Settings\" section of the Trust Center. However, doing\nso allows macros in any documents the user opens to access the core Visual Basic objects,\nmethods, and properties, which represents a potential security hazard.  The recommended\nstate for this setting is: Disabled.",
@@ -245,6 +266,7 @@
     {
       "Number": "1.8.7.2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'VBA Macro Notification Settings' to Enabled (Disable all Except Digitally Signed) (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting controls how the specified applications warn users when Visual Basic\nfor Applications (VBA) macros are present.\nIf you enable this policy setting, you can choose from four options for determining how the\nspecified applications will warn the user about macros:\n- Disable all with notification:  The application displays the Trust Bar for all macros,\nwhether signed or unsigned. This option enforces the default configuration in Office.\n- Disable all except digitally signed macros: The application displays the Trust Bar for\ndigitally signed macros, allowing users to enable them or leave them disabled. Any\nunsigned macros are disabled, and users are not notified.\n- Disable all without notification: The application disables all macros, whether signed or\nunsigned, and does not notify users.\n- Enable all macros (not recommended):  All macros are enabled, whether signed or\nunsigned. This option can significantly reduce security by allowing dangerous code to run\nundetected.\nIf you disable this policy setting, \"Disable all with notification\" will be the default setting.\nIf you do not configure this policy setting, when users open files in the specified\napplications that contain VBA macros, the applications open the files with the macros\ndisabled and display the Trust Bar with a warning that macros are present and have been\ndisabled. Users can inspect and edit the files if appropriate, but cannot use any disabled\nfunctionality until they enable it by clicking \"Enable Content\" on the Trust Bar.  If the user\nclicks \"Enable Content\", then the document is added as a trusted document.\nImportant: If \"Disable all except digitally signed macros\" is selected, users will not be able\nto open unsigned Access databases.\nAlso, note that Microsoft Office stores certificates for trusted publishers in the Internet\nExplorer trusted publisher store. Earlier versions of Microsoft Office stored trusted\npublisher certificate information (specifically, the certificate thumbprint) in a special Office\ntrusted publisher store. Microsoft Office still reads trusted publisher certificate information\nfrom the Office trusted publisher store, but it does not write information to this store.\nTherefore, if you created a list of trusted publishers in a previous version of Microsoft\nOffice and you upgrade to Office, your trusted publisher list will still be recognized.\nHowever, any trusted publisher certificates that you add to the list will be stored in the\nInternet Explorer trusted publisher store.  The recommended state for this setting\nis: Enabled.  (Disable all Except Digitally Signed)",
@@ -257,6 +279,7 @@
     {
       "Number": "1.8.7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Make Hidden Markup Visible' is set to Enabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Checks/unchecks the corresponding UI option.  The recommended state for this setting\nis: Enabled.",
@@ -269,6 +292,7 @@
     {
       "Number": "1.8.7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Turn Off File Validation' is set to Disabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "This policy setting allows you turn off the file validation feature.\nIf you enable this policy setting, file validation will be turned off.\nIf you disable or do not configure this policy setting, file validation will be turned on.  Office\nBinary Documents (97-2003) are checked to see if they conform against the file format\nschema before they are opened.  The recommended state for this setting is: Disabled.",
@@ -281,6 +305,7 @@
     {
       "Number": "1.8.7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure 'Warn Before Printing, Saving or Sending a File That Contains Tracked Changes or Comments' is set to Enabled (Scored)",
       "Profile Applicability": "•  Level 1",
       "Description": "Checks/unchecks the corresponding UI option.  The recommended state for this setting\nis: Enabled.",

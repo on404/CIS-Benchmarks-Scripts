@@ -1,10 +1,12 @@
 {
+  "schema_version": 1,
   "document_title": "CIS Tencent TDSQL 10.3.22 Benchmark v1.0.0",
   "document_version": "1.0.0",
   "recommendations": [
     {
       "Number": "1.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the TDSQL Database Is Placed on a Non-System Partition (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL database instance data (including MySQL data files, binary logs, and\ntransaction logs) should be stored on a dedicated, non-system partition. In TDSQL, the\ndata directory and log directory paths can be configured per host via the ZooKeeper\nset_hostdir node.",
@@ -18,6 +20,7 @@
     {
       "Number": "1.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Dedicated Least-Privilege Account Is Used for TDSQL Processes (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Each TDSQL component (OSS, Manager/Scheduler/Keeper, Agent, MySQL) should run\nunder a dedicated, non-root, least-privilege operating system account. The MySQL\ndaemon should not run as root. TDSQL management processes should run under a\ndedicated account (e.g., tdsql).",
@@ -31,6 +34,7 @@
     {
       "Number": "1.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Interactive Login Is Disabled for TDSQL Service Accounts (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The operating system accounts running TDSQL services should have interactive login\ndisabled (shell set to /sbin/nologin or /bin/false).",
@@ -44,6 +48,7 @@
     {
       "Number": "1.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure MYSQL_PWD and Sensitive Environment Variables Are Not Used (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The MYSQL_PWD environment variable stores the MySQL password in cleartext. Any\nenvironment variable used to pass runtime passwords or encryption keys should not\npersist in the process environment on production nodes.",
@@ -57,6 +62,7 @@
     {
       "Number": "1.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Passwords Are Not Passed via the Command Line (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "When using the MySQL client or TDSQL tools, passwords should not be specified via\nthe command-line arguments -p<password> or --password=.",
@@ -70,6 +76,7 @@
     {
       "Number": "1.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Operating System Patches Are Up to Date (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The operating system hosting TDSQL should have the latest security patches installed.",
@@ -83,6 +90,7 @@
     {
       "Number": "1.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Appropriate Core Dump Limits Are Set (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "Core dumps of TDSQL processes may contain sensitive data (encryption keys,\npasswords, query data). Core dump generation should be restricted in production. Note:\nTDSQL's start.sh sets ulimit -c unlimited by default.",
@@ -96,6 +104,7 @@
     {
       "Number": "1.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Unnecessary System Services Are Disabled on TDSQL Hosts (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "TDSQL hosts should run only the necessary services. Unnecessary services increase\nthe attack surface.",
@@ -109,6 +118,7 @@
     {
       "Number": "1.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Appropriate System Resource Limits Are Configured (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Operating system resource limits (ulimits) should be properly configured for TDSQL\nprocesses, particularly the number of open file descriptors, maximum processes, and\nmemory locking.",
@@ -122,6 +132,7 @@
     {
       "Number": "2.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Dedicated Hosts Are Used for TDSQL Components (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL components should be deployed on dedicated hosts that do not run other\napplication workloads. This applies to all components: OSS,\nManager/Scheduler/Keeper, MySQL instances, Proxy, and ZooKeeper.",
@@ -135,6 +146,7 @@
     {
       "Number": "2.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TDSQL Is Installed from a Trusted Source (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL binaries should be obtained only from trusted, verified sources. Package\nintegrity should be verified via checksums or digital signatures before deployment.",
@@ -148,6 +160,7 @@
     {
       "Number": "2.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Backup and Recovery Strategy Is Configured (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL should be configured with a complete backup strategy. Supported methods\ninclude:\nPhysical backup (XtraBackup): enabled by default (xtrabackup=\"1\")\nLogical backup (mydumper): optional (mydumper=\"0\")\nZooKeeper data backup: metadata backed up to local files\n(/data/home/zkback/)\nStorage backends: local filesystem (/tdsqlbackup/), COS, OBS, S3, HDFS, DBS.",
@@ -161,6 +174,7 @@
     {
       "Number": "2.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Backup Data Is Encrypted (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "Backup data should be encrypted at rest for all backup types: physical backup\n(XtraBackup), logical backup (mydumper), and ZooKeeper data backup.",
@@ -174,6 +188,7 @@
     {
       "Number": "2.5",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Backup Recovery Is Tested Regularly (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "The backup recovery process should be tested regularly, including full restore and point-\nin-time recovery.",
@@ -187,6 +202,7 @@
     {
       "Number": "2.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Default Configuration Passwords Have Been Changed (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "All default/sample passwords must be changed before production deployment:\nscheduler.xml: oc_tool password, system user passwords\noss.json: system accounts (tdsqlsys_kp_new, tdsqlsys_check,\ntdsqlsys_agent, tdsqlsys_repl, tdsqlsys_normal)\nZooKeeper authentication credentials\nMySQL root and administrative user passwords",
@@ -200,6 +216,7 @@
     {
       "Number": "2.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Sensitive Configuration Data Is Encrypted (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Sensitive data in configuration files (passwords, keys, connection strings) should be\nstored in encrypted form. TDSQL provides AES encryption and base64 encoding for\ncredential protection.",
@@ -213,6 +230,7 @@
     {
       "Number": "2.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the TDSQL Installation Directory Structure Is Well- Organized (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL should follow a well-organized directory structure:\n<tdsql_root>/\n├── bin/     # Executables and scripts\n├── conf/    # Configuration files (scheduler.xml, oss.json, etc.)\n├── boot/    # Boot modules and SSL certificates\n├── data/    # Runtime data\n├── log/     # Log files\n├── sql/     # Database schema files\n└── lib/     # Shared libraries",
@@ -226,6 +244,7 @@
     {
       "Number": "2.9",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure a DDL Change Management Process Is Established (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "Schema changes (DDL) should follow a formal change management process. TDSQL\nspecifies SQL files in the sql/ directory named\nV[version]_[batch]__[description].sql, which are required to be idempotent\nand re-entrant.",
@@ -239,6 +258,7 @@
     {
       "Number": "2.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TDSQL Component Versions Are Consistent Across the Cluster (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "All TDSQL components in a cluster should run the same version to avoid compatibility\nissues and ensure security patches are applied uniformly.",
@@ -252,6 +272,7 @@
     {
       "Number": "2.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Adequate Disk Space Monitoring Is Configured (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Disk space monitoring with alerting should be configured for all TDSQL partitions (data,\nlog, backup, temporary directories). TDSQL includes a built-in log cleanup mechanism:\nOSS logs are retained for up to 30 days / 100 GB (cleaned every 12 hours), and\nManager logs up to 20 GB (cleaned every 3 minutes).",
@@ -265,6 +286,7 @@
     {
       "Number": "3.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on TDSQL Data Directories (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL data directories and MySQL instance data directories should have restrictive\npermissions. Only the TDSQL service account should have read/write access. TDSQL\ncreates data directories with 0755 by default, but stricter permissions are\nrecommended.",
@@ -278,6 +300,7 @@
     {
       "Number": "3.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on TDSQL Log Directories (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL log directories should have restrictive permissions. Log files may contain\nsensitive information. TDSQL uses several log directories:\nOSS logs: ../log/sys_tdsql_oss_log\nManager logs: ../log/sys_manager\nManager statistics: ../log/stat_manager\nBackup logs: ../log/sys_backup",
@@ -291,6 +314,7 @@
     {
       "Number": "3.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on TDSQL Configuration Files (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL configuration files contain sensitive information (encrypted passwords, ZK\nconnection strings, encryption keys, network topology). Key files include:\nscheduler.xml — main configuration file\noss.json — OSS runtime configuration\nmanager.json — Manager runtime configuration\nmysql.xml — MySQL variable whitelist\nproxy.json — Proxy configuration\nbackupConf.xml — backup configuration\nplugin.json — plugin configuration",
@@ -304,6 +328,7 @@
     {
       "Number": "3.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on SSL/TLS Certificate Files (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "SSL/TLS certificate and key files must have appropriately restrictive permissions.\nTDSQL certificate files include:\nOSS service: ../boot/ca.key, ../boot/ca.crt\nPEM files: ca-cert.pem, ca-key.pem, server-req.pem\nSQLEngine instances: <module_dir>/<port>/sqlengine/etc/{ca-\ncert,server-cert,server-key}.pem\nGateway: <module_dir>/<port>/gateway/conf/{ca-cert,server-\ncert,server-key}.pem\nPrivate key files require strict protection.",
@@ -317,6 +342,7 @@
     {
       "Number": "3.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on the TDSQL Binary Directory (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The binary directory (bin/) contains the executables for all TDSQL components:\noss_server, scheduler, startup/shutdown scripts, and Python integration scripts.\nThese files must be protected against unauthorized modification.",
@@ -330,6 +356,7 @@
     {
       "Number": "3.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on the TDSQL Boot Directory (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The boot directory (boot/) contains Python modules, SSL certificates, and initialization\nscripts. Because it includes SSL private keys and operations modules, it must be\nproperly protected.",
@@ -343,6 +370,7 @@
     {
       "Number": "3.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on Backup Directories (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL backup directories must have restrictive permissions. Backup files contain\ncomplete copies of the database. Key paths:\nLocal backup: /tdsqlbackup/ (default)\nZooKeeper backup: /data/home/zkback/",
@@ -356,6 +384,7 @@
     {
       "Number": "3.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on MySQL Tablespace Files (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "MySQL InnoDB tablespace files (.ibd), the system tablespace (ibdata*), redo log\nfiles (ib_logfile*), and undo tablespace files should have restrictive permissions.",
@@ -369,6 +398,7 @@
     {
       "Number": "3.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on MySQL Binary Log Files (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Binary log files (binlog.*, mysql-bin.*) contain records of all data modifications\nand must have restrictive permissions.",
@@ -382,6 +412,7 @@
     {
       "Number": "3.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on MySQL Slow Query Log Files (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The slow query log records queries exceeding the execution-time threshold and may\ncontain sensitive SQL statements and parameter values.",
@@ -395,6 +426,7 @@
     {
       "Number": "3.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on MySQL Error Log Files (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The MySQL error log contains diagnostic information including startup/shutdown, errors,\nwarnings, and notes, which may expose sensitive configuration and operational details.",
@@ -408,6 +440,7 @@
     {
       "Number": "3.12",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Correct Permissions on Audit Log Files (Automated)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "If MySQL audit logging is enabled, the audit log files must have restrictive permissions.\nAudit logs are critical for security monitoring and forensic analysis.",
@@ -421,6 +454,7 @@
     {
       "Number": "3.13",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Build and Deployment Artifacts Are Removed from Production (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Build artifacts and development-time files should not exist on production servers:\nBuild directory (build/) and its temporary build scripts\nSource code directory (src/)\nVersion control directory (.git)\nTest scripts and test data",
@@ -434,6 +468,7 @@
     {
       "Number": "3.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Correct Permissions on the Temporary File Directory (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The MySQL tmpdir may contain temporary tables, intermediate query results, and sort\nfiles. Its effective location must be placed on a controlled filesystem and be accessible\nonly to the operating-system account that runs the database.",
@@ -447,6 +482,7 @@
     {
       "Number": "4.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure `local_infile` Is Disabled (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The local_infile parameter controls whether clients are allowed to use the LOAD\nDATA LOCAL INFILE statement. Enabling this feature can be abused by an attacker to\nread arbitrary files on the client host through carefully crafted SQL statements.",
@@ -460,6 +496,7 @@
     {
       "Number": "4.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure `sql_mode` Contains `STRICT_ALL_TABLES` (Automated)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "Enabling STRICT_ALL_TABLES mode ensures that MySQL performs strict data type\nchecking during data insertion/update, rather than silently truncating or converting\nvalues.",
@@ -473,6 +510,7 @@
     {
       "Number": "4.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure `secure_file_priv` Is Correctly Configured (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "secure_file_priv restricts the directory for file operations by LOAD DATA INFILE,\nSELECT ... INTO OUTFILE, and the LOAD_FILE() function. If unset or empty,\nMySQL can access arbitrary paths on the filesystem.",
@@ -486,6 +524,7 @@
     {
       "Number": "4.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure `skip-grant-tables` Is Disabled (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "When MySQL is started with --skip-grant-tables, the server does not load the\nprivilege system, and any user can log in without authentication and perform arbitrary\noperations.",
@@ -499,6 +538,7 @@
     {
       "Number": "4.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Symbolic Links Are Disabled (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "MySQL's symbolic links feature allows placing a table's data and index files in\ndirectories outside datadir. When enabled, it can be abused for filesystem-level\nattacks.",
@@ -512,6 +552,7 @@
     {
       "Number": "4.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the `daemon_memcached` Plugin Is Disabled (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The daemon_memcached plugin allows direct access to InnoDB tables via the\nMemcached protocol, bypassing SQL-layer privilege checks.",
@@ -525,6 +566,7 @@
     {
       "Number": "4.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure `default_password_lifetime` Is Reasonably Set (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "default_password_lifetime controls the global default password expiration (in\ndays) for MySQL accounts. A value of 0 means passwords never expire.",
@@ -538,6 +580,7 @@
     {
       "Number": "4.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure High-Risk Parameters Cannot Be Arbitrarily Modified via `SET GLOBAL` (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "Users with the SUPER or SYSTEM_VARIABLES_ADMIN privilege can modify system\nvariables online via SET GLOBAL, including security-related parameters (such as\nsql_mode, read_only).",
@@ -551,6 +594,7 @@
     {
       "Number": "4.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Gateway-Layer Secure SQL Protection Is Enabled (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The TDSQL Gateway (proxy layer) provides several SQL security protections that can\nintercept high-risk operations before SQL routing.",
@@ -564,6 +608,7 @@
     {
       "Number": "4.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure `binlog_format` Is Set to `ROW` (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The binlog format determines how the binary log records changes. The ROW format\nrecords row-level data changes, whereas the STATEMENT format records the original\nSQL statements.",
@@ -577,6 +622,7 @@
     {
       "Number": "4.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the TXSQL SQL Firewall Is Enabled (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "The TXSQL kernel includes a built-in SQL firewall (txsql_sql_filter) that can reject\nspecific SQL types/keyword patterns or limit the concurrent connections matching a rule.\nRule metadata is stored in information_schema.txsql_sql_filter_info\n(fields: TYPE, ITEM_ID, CURRENT_CONN, MAX_CONN, REJECTED_SQL_COUNT,\nCREATED_TIME, EXPIRE_TIME, EXPIRED, KEY_STR, ORIGIN_STR, etc.). A single rule\nstring is subject to a kernel hard-coded length limit (10240 bytes).",
@@ -590,6 +636,7 @@
     {
       "Number": "4.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Connection-Control Failed-Login Delay Is Enabled (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL MySQL instances integrate the upstream connection_control plugin\n(SQLEngine/plugin/connection_control/connection_control.cc), which\nimposes an increasing delay on a client connection after consecutive failed logins,\nmitigating brute-force attacks.",
@@ -603,6 +650,7 @@
     {
       "Number": "4.13",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the TXSQL Recycle Bin Is Enabled (Automated)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "TXSQL provides a recycle bin mechanism (txsql_recycle_bin_enabled): when a\nuser executes DROP TABLE or TRUNCATE TABLE, the table is not physically deleted\nimmediately but is renamed and moved into the recycle bin, retained for\ntxsql_recycle_bin_retention seconds before being cleaned up by the\nbackground scheduler (txsql_recycle_scheduler_interval). The Gateway-layer\ngateway.mode.recycle_bin.recycle_bin_switch controls whether the routing\nlayer honors recycle bin semantics.",
@@ -616,6 +664,7 @@
     {
       "Number": "4.14",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Primary Keys Are Enforced and MyISAM Engine Is Prohibited (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TXSQL enforces \"mandatory primary keys\" and an \"engine allowlist\" through two kernel\nparameters plus Gateway-layer supplementation:\nsql_require_primary_key (MySQL 8.0 upstream) — a primary key is\nrequired when creating/altering tables\nreject_table_no_pk (TXSQL enhancement) — reject DML on tables without\na primary key\nreject_create_table_myisam (TXSQL enhancement) — reject creation of\nMyISAM tables\ngateway.security.reject.nopk (Gateway layer) — intercept CREATE\nTABLE without a primary key at the routing layer (see 4.9)",
@@ -629,6 +678,7 @@
     {
       "Number": "5.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No Anonymous Accounts Exist (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Anonymous accounts (with an empty username '') allow any user to log in to the\ndatabase without specifying a username.",
@@ -642,6 +692,7 @@
     {
       "Number": "5.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the `root` Account Is Disabled or Hardened (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "MySQL's root superuser account holds all privileges. In the TDSQL architecture,\ninstance management is performed by system accounts (tdsqlsys_*), and root\nshould not be used for daily operations.",
@@ -655,6 +706,7 @@
     {
       "Number": "5.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure System Account Privileges Are Minimized (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL includes several built-in system accounts for different purposes. Each account\nshould hold only the minimum privileges necessary for its function.",
@@ -668,6 +720,7 @@
     {
       "Number": "5.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No High-Privilege Accounts Use Wildcard Hostnames (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "A MySQL Host field of % allows connections from any IP. High-privilege accounts\n(especially those holding SUPER, FILE, SHUTDOWN, etc.) should not use wildcard\nhostnames.",
@@ -681,6 +734,7 @@
     {
       "Number": "5.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No Excessive `SUPER` Privilege Grants (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The SUPER privilege allows many dangerous operations, including modifying global\nvariables, killing other users' queries, and bypassing read-only restrictions.",
@@ -694,6 +748,7 @@
     {
       "Number": "5.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure No Excessive `FILE` Privilege Grants (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The FILE privilege allows users to read and write server filesystem files via LOAD DATA\nINFILE, SELECT ... INTO OUTFILE, LOAD_FILE(), and similar.",
@@ -707,6 +762,7 @@
     {
       "Number": "5.7",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure No Excessive `PROCESS` Privilege Grants (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "The PROCESS privilege allows users to view the current queries of all threads and users\n(SHOW PROCESSLIST), potentially exposing sensitive data contained in other users'\nSQL statements.",
@@ -720,6 +776,7 @@
     {
       "Number": "5.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Authentication Is Enabled on the OSS Management Platform (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The TDSQL OSS management platform provides API authentication, supporting\nusername/password- and token-based authentication as well as IP allowlisting.",
@@ -733,6 +790,7 @@
     {
       "Number": "5.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the OSS Super User Password Has Been Changed (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The OSS management platform includes a built-in super user (osssuper) for\ninitialization and emergency management operations.",
@@ -746,6 +804,7 @@
     {
       "Number": "5.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the OSS API Allowlist Is Configured (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "TDSQL OSS supports an IP allowlist for API callers, restricting management API access\nto specific IP addresses.",
@@ -759,6 +818,7 @@
     {
       "Number": "5.11",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TXSQL System User Hiding and Anti-Forgery Is Enabled (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The TXSQL kernel provides three layers of protection for system user reserved prefixes\n(tdsqlsys, tdsql3_sys, controlled by the tdsql_system_user_prefix variable):\n1. Hidden visibility — the mysql.user view automatically masks system user\nrows.\n2. Forgery prevention — no client is allowed to create users with the system user\nreserved prefixes.\n3. System table write restriction — even with the SUPER privilege, directly\nmodifying system user records in mysql.user is prohibited.",
@@ -772,6 +832,7 @@
     {
       "Number": "5.12",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Callable Scope of OSS Sensitive Interfaces Is Restricted (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "OSS provides two layers of interface-level access control: interface_mask (sensitive\ninterface allowlist) and deny_interfacename (interface denylist):\ninterface_mask (oss.json:240-246) — lists interfaces that only\nauthenticated privileged callers may invoke (such as TDSQL.AddUser,\nTDSQL.ResetPwd, TDSQL.GetKmsConfig, TDSQL.CreateKmsConfig).\ndeny_interfacename (scheduler.xml:38) — lists interfaces disabled for\nall callers (such as TDSQL.ReplaceIp).",
@@ -785,6 +846,7 @@
     {
       "Number": "6.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure TXSQL Auditing Is Enabled on All Data Nodes (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL provides the audit_txsql audit facility to record SQL activity on TXSQL data\nnodes. Auditing must be enabled consistently on every primary and replica in every\nshard so that a node switch or distributed query cannot create an audit blind spot. ALL\nmode records all SQL activity. FILTER mode uses database, source-IP, and user\nexclusion lists and therefore requires a formally approved exception.",
@@ -798,6 +860,7 @@
     {
       "Number": "6.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Audit and Gateway Log Limits Preserve Complete Statements (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "audit_txsql_truncate_length limits the SQL text written by the TXSQL audit\nfacility, while gateway.log.interface.sql_size limits the message length\nprocessed by the compute-node logging path. Both limits must be large enough to\npreserve complete security-relevant statements throughout the audit pipeline.",
@@ -811,6 +874,7 @@
     {
       "Number": "6.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure `log_error_verbosity` Is Reasonably Set (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "log_error_verbosity controls the verbosity of the error log: 1 = errors only, 2 =\nerrors + warnings, 3 = errors + warnings + information.",
@@ -824,6 +888,7 @@
     {
       "Number": "6.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure `log_raw` Is Disabled (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The log_raw parameter controls whether passwords are recorded in cleartext in the\nlogs. When enabled, passwords in statements such as CHANGE MASTER, CREATE\nUSER, and GRANT are written to the logs in cleartext.",
@@ -837,6 +902,7 @@
     {
       "Number": "6.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Slow Query Log Is Enabled (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The slow query log records SQL statements whose execution time exceeds a specified\nthreshold, helping to identify performance issues and potential DoS attacks.",
@@ -850,6 +916,7 @@
     {
       "Number": "6.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OSS Management Operations Are Audited (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The TDSQL OSS management plane records write-type administrative operations\nindependently of database SQL auditing. This audit trail must be available and retained\nfor instance lifecycle actions, configuration changes, and account or privilege changes.",
@@ -863,6 +930,7 @@
     {
       "Number": "6.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Reasonable Log Retention Policy (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Each TDSQL component has a log cleanup mechanism; ensure log retention meets\nsecurity audit and compliance requirements.",
@@ -876,6 +944,7 @@
     {
       "Number": "6.8",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Centralized Audit Log Collection Is Configured (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL can use managed Filebeat instances to collect logs from compute nodes, data\nnodes, and Agents and send them to Kafka or Elasticsearch. The destination may be\nDBbrain full-link audit analysis or an equivalent enterprise SIEM. Central collection must\ncover all production instances and all security-relevant log sources.",
@@ -889,6 +958,7 @@
     {
       "Number": "6.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Audit Logs Are Written in Append Mode and Protected from Overwrite (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "audit_txsql_rotate_write_log controls how the TXSQL audit facility handles\nlocal audit files. The value is intentionally counterintuitive: OFF uses append mode with\ndate- and size-based file creation, while ON uses circular files that may overwrite earlier\nevidence.",
@@ -902,6 +972,7 @@
     {
       "Number": "6.10",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Sensitive OSS Query Interfaces Are Audited (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "OSS audits write-type operations by default, but query interfaces can disclose account,\ntopology, KMS, or other sensitive management information. Organizations must either\naudit all query interfaces or maintain an approved set of sensitive query interfaces that\nare explicitly audited.",
@@ -915,6 +986,7 @@
     {
       "Number": "7.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Default Authentication Plugin Is `caching_sha2_password` (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The default authentication plugin in MySQL 8.0 is caching_sha2_password, which\nprovides stronger password hashing and challenge-response authentication than\nmysql_native_password.",
@@ -928,6 +1000,7 @@
     {
       "Number": "7.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the TDSQL Password Complexity Policy Is Enabled (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Password complexity for database accounts must be enforced through the supported\nTDSQL management-platform account policy. The policy should define an organization-\napproved minimum length and required character classes.",
@@ -941,6 +1014,7 @@
     {
       "Number": "7.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure a Password Expiration Policy Is Configured (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "A password expiration policy forces users to change passwords periodically, reducing\nthe risk of exploitation after long-term credential leakage.",
@@ -954,6 +1028,7 @@
     {
       "Number": "7.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure an Account Locking Policy Is Configured (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "An account locking policy automatically locks accounts after consecutive login failures,\npreventing brute-force attacks.",
@@ -967,6 +1042,7 @@
     {
       "Number": "7.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Credentials Are Stored Encrypted (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Database passwords, API keys, and other credentials in TDSQL component\nconfiguration files should be stored encrypted and must not appear in cleartext.",
@@ -980,6 +1056,7 @@
     {
       "Number": "7.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Password Reuse Restrictions Are Configured (Automated)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "Password reuse restrictions prevent users from reusing recently used passwords when\nchanging their password.",
@@ -993,6 +1070,7 @@
     {
       "Number": "8.1",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure KMS Is Deployed and Instance Data Encryption Is Enabled (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "TDSQL TDE depends on an available KMS, a valid cluster-level KMS configuration, and\nthe instance-level Data Encryption switch being enabled in the management platform.",
@@ -1006,6 +1084,7 @@
     {
       "Number": "8.2",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure InnoDB Tablespace Encryption Is Enabled for Sensitive Tables (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "TDSQL supports per-table InnoDB transparent encryption through ENCRYPTION='Y'.\nEvery table in the organization's approved sensitive-data inventory must be encrypted.\nThe default algorithm for international deployments is AES.",
@@ -1019,6 +1098,7 @@
     {
       "Number": "8.3",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Binary Log Encryption Is Enabled (Automated)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "Binary logs record all data modifications and may contain sensitive business data.\nEnabling binlog_encryption ensures binlog files at rest are encrypted, preventing\ndata leakage if files are exfiltrated. This feature is available in TDSQL 10.3.22.3 and\nlater.",
@@ -1032,6 +1112,7 @@
     {
       "Number": "8.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Encryption Key Rotation Is Configured (Automated)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "Encryption master keys should be rotated periodically. TDSQL supports master key\nrotation via ALTER INSTANCE ROTATE INNODB MASTER KEY, which generates a\nnew key version and re-wraps all data encryption keys (DEKs) using the envelope\nencryption model—without requiring data re-encryption.",
@@ -1045,6 +1126,7 @@
     {
       "Number": "9.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSL/TLS Is Enabled on MySQL Instances (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "MySQL instances should enable SSL/TLS to encrypt communication between clients\nand the database. Unencrypted connections can be sniffed on the network, leading to\ncredential and data leakage.",
@@ -1058,6 +1140,7 @@
     {
       "Number": "9.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SQLEngine-to-Data-Node Communication Is Encrypted (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Communication between the TDSQL SQLEngine (proxy layer) and backend data nodes\nshould be encrypted with SSL.",
@@ -1071,6 +1154,7 @@
     {
       "Number": "9.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Gateway Has SSL Enabled (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The TDSQL Gateway is the entry point for client connections and should enable SSL to\nprotect communication between clients and the gateway.",
@@ -1084,6 +1168,7 @@
     {
       "Number": "9.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Connection Timeout Parameters Are Reasonable (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "Idle connection timeout parameters (wait_timeout, interactive_timeout)\ncontrol when idle connections are automatically closed. Excessively long timeouts\nincrease the risk of connection hijacking.",
@@ -1097,6 +1182,7 @@
     {
       "Number": "9.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure `max_connections` Is Capacity-Planned and Monitored (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "max_connections must be sized from instance capacity, per-connection memory,\napplication pool limits, administrative reserve, and measured peak concurrency, and\nmonitored with current and rejected connections.",
@@ -1110,6 +1196,7 @@
     {
       "Number": "9.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure `max_connect_errors` Is Reasonably Set (Automated)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "max_connect_errors controls the threshold of consecutive connection errors from\nthe same host after which MySQL automatically blocks subsequent connections from\nthat host.",
@@ -1123,6 +1210,7 @@
     {
       "Number": "10.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure SSL Is Enabled on the Replication Link (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The data stream of MySQL primary-replica replication should be encrypted with SSL to\nprevent replication data from being eavesdropped on the network.",
@@ -1136,6 +1224,7 @@
     {
       "Number": "10.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Replication User Has Minimal Privileges (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The replication-dedicated account (tdsqlsys_repl) should hold only the minimum\nprivileges necessary for replication.",
@@ -1149,6 +1238,7 @@
     {
       "Number": "10.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Strong Synchronous Replication Is Used (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL's strong synchronous (sqlasyn) mechanism ensures a transaction returns\nsuccess only after it is confirmed on both the primary and replica nodes, guaranteeing\nno data loss.",
@@ -1162,6 +1252,7 @@
     {
       "Number": "11.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ZooKeeper ACLs Are Enabled (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL uses ZooKeeper to store cluster metadata, configuration information, and to\ncoordinate node state. ZooKeeper ACLs (Access Control Lists) control access to\nZNodes.",
@@ -1175,6 +1266,7 @@
     {
       "Number": "11.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ZooKeeper Authentication Credentials Have Been Changed (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL uses digest authentication to connect to ZooKeeper. The initial credentials used\nduring installation should be uniformly changed to strong random values by the\ndeployment side before production and stored encrypted.",
@@ -1188,6 +1280,7 @@
     {
       "Number": "11.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Distributed Transaction Mode Is Securely Configured (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL supports multiple distributed transaction modes, of which XA_TRANSACTION\nmode provides cross-shard ACID guarantees.",
@@ -1201,6 +1294,7 @@
     {
       "Number": "11.4",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Cross-Shard Operations Are Appropriately Controlled (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "tdsql_trx_cross_shard_op_whitelist controls the types of cross-shard\noperations allowed within a distributed transaction.",
@@ -1214,6 +1308,7 @@
     {
       "Number": "11.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Gateway Connection Limits Are Configured (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The TDSQL Gateway connection limit (gateway.security.conn.conn_limit)\nprevents a single client or attacker from exhausting all connection resources.",
@@ -1227,6 +1322,7 @@
     {
       "Number": "11.6",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure the Gateway Unsafe-Function Denylist Is Configured (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "The TDSQL Gateway provides an unsafe system function denylist to block the\nexecution of functions that may leak system information or be used for attacks.",
@@ -1240,6 +1336,7 @@
     {
       "Number": "12.1",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OC Tool Credentials Are Changed and Use a Least- Privilege Account (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "OC Tool is the TDSQL operations control tool used to perform management operations\non target machines (such as installing components and launching instances). Its\nusername should be a dedicated least-privilege account rather than root, and its\npassword should be a strong random value stored encrypted.",
@@ -1253,6 +1350,7 @@
     {
       "Number": "12.2",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Manager Database Credentials Are Encrypted (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The credential (tdsqlsys_kp_new) used by the TDSQL Manager to connect to\nMySQL instances should be stored encrypted.",
@@ -1266,6 +1364,7 @@
     {
       "Number": "12.3",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OSS Sensitive Information Masking Is Enabled (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL OSS provides sensitive information masking that automatically hides sensitive\nfields such as passwords and keys in API responses and logs.",
@@ -1279,6 +1378,7 @@
     {
       "Number": "12.4",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Alerting Mechanism Is Enabled and Configured (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL includes a multi-level alerting mechanism (Critical/Major/Minor) covering\nscenarios such as HA switchover, backup failure, VIP anomalies, and ZK anomalies.",
@@ -1292,6 +1392,7 @@
     {
       "Number": "12.5",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure the Health Check Interval Is Reasonable (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The TDSQL Manager periodically performs health checks on components, detecting\ninstance anomalies and triggering HA switchover. The health check interval directly\naffects the timeliness of fault detection and recovery.",
@@ -1305,6 +1406,7 @@
     {
       "Number": "12.6",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Temporary System Account Passwords Are Cleaned Up (Automated)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL creates temporary system accounts during certain management operations\n(such as privilege migration and DCN synchronization). After the operation completes,\ntemporary accounts should be cleaned up.",
@@ -1318,6 +1420,7 @@
     {
       "Number": "12.7",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure ZooKeeper Orphan Node Cleanup Is Configured (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL creates many task/alert/state ZNodes in ZooKeeper. Abnormal exits or network\njitter can produce orphan nodes, and long-term accumulation causes:\nZK memory bloat, affecting overall availability\nResidual alert/task nodes leaking historical sensitive information\nHistorical credential/password fields remaining readable long-term\nTDSQL provides two cleanup mechanisms:\n<clear_zknode value=\"15\"/> — cleans up ordinary orphan nodes after 15\ndays\n<alarm_zknode open_clear=\"1\" expire_time=\"86400\"\ncheck_interval=\"3600\"/> — cleans up expired alert nodes",
@@ -1331,6 +1434,7 @@
     {
       "Number": "12.8",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure OSS Super User Password Auto-Rotation Is Enabled (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "The OSS super user (osssuper) supports automatic password rotation (<super_user\n... rotation=\"1\"/> in scheduler.xml). When enabled, OSS automatically\nresets the super user password on a preset cycle and writes the new password back to\nthe configuration in encrypted form.",
@@ -1344,6 +1448,7 @@
     {
       "Number": "12.9",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure Access to KMS Configuration Interfaces Is Restricted (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "The KMS configuration interfaces (TDSQL.GetKmsConfig,\nTDSQL.CreateKmsConfig) involve master key (CMK) management; abuse can\ndefeat the entire cluster's encryption. OSS should:\nInclude the KMS interfaces in interface_mask so only privileged users can\ninvoke them.\nMask the keyring_kms_config field in return values in the audit log (see\nproperty_mask in oss.json:230-237).",
@@ -1357,6 +1462,7 @@
     {
       "Number": "12.10",
       "Level": "L1",
+      "Levels": ["L1"],
       "Title": "Ensure OSS Interface Signature Authentication Is Hardened (Manual)",
       "Profile Applicability": "Level 1 - TDSQL for MySQL",
       "Description": "TDSQL OSS uses caller + password interface signature authentication\n(scheduler.xml line 25: <whitelist\nuser_password=\"DES,...;@osssuper,...\"/>). Each caller uses an independent\npre-shared credential pair, avoiding lateral movement caused by credential reuse.",
@@ -1370,6 +1476,7 @@
     {
       "Number": "12.11",
       "Level": "L2",
+      "Levels": ["L2"],
       "Title": "Ensure Manager Resource Monitoring Thresholds Are Configured (Manual)",
       "Profile Applicability": "Level 2 - TDSQL for MySQL",
       "Description": "The TDSQL Agent provides proactive resource monitoring\n(mysqlagent_template.xml):\n<myisam open=\"1\" interval=\"3600\"/> — check whether MyISAM tables\nhave been created\n<long_trx open=\"1\" interval=\"60\"/> — monitor long transactions\n<no_primarykey open=\"1\" interval=\"3600\"/> — monitor tables without\na primary key\n<checkdisk open=\"1\" interval=\"10\"/> — disk space check\n<checklog open=\"1\" interval=\"...\"/> — monitor critical errors in\nmysqld.err\n<binlog_checksum open=\"1\" err_count=\"-1\" err_time=\"10\"/> —\nbinlog checksum",

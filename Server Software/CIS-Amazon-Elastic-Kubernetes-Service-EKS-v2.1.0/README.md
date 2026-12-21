@@ -6,8 +6,8 @@ Working files for the CIS Amazon Elastic Kubernetes Service (EKS) Benchmark v2.1
 
 | File | What it is |
 | --- | --- |
-| `CIS_Amazon_Elastic_Kubernetes_Service_(EKS)_Benchmark_v2.1.0.xlsx` | All 47 recommendations with their audit and remediation details |
-| `CIS_Amazon_Elastic_Kubernetes_Service_(EKS)_Benchmark_v2.1.0.json` | The same recommendations as JSON |
+| `CIS_Amazon_Elastic_Kubernetes_Service_EKS_Benchmark_v2.1.0.xlsx` | All 47 recommendations with their audit and remediation details |
+| `CIS_Amazon_Elastic_Kubernetes_Service_EKS_Benchmark_v2.1.0.json` | The same recommendations as JSON |
 | `l1_amazon_elastic_kubernetes_service_eks_v2.sh` | Shell script: 2 ready to run, 18 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
@@ -30,12 +30,14 @@ Test on a virtual machine or take a backup first. Without `--apply` nothing is c
 ./l1_amazon_elastic_kubernetes_service_eks_v2.sh --show                 # list the settings and their commands
 ./l1_amazon_elastic_kubernetes_service_eks_v2.sh --apply           # run the ready settings
 ./l1_amazon_elastic_kubernetes_service_eks_v2.sh --apply --only ID # run one setting, also a review one
+./l1_amazon_elastic_kubernetes_service_eks_v2.sh --check                 # audit: what passes and fails, nothing changed
+sudo ./l1_amazon_elastic_kubernetes_service_eks_v2.sh --undo BACKUP --apply # undo a run from its backup folder
 ```
 
 Each script holds only its own level.
 `remediation.md` has the full steps, including those done in a console or a settings file.
 
-**Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
+`--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
 ## Review first (18)
 
