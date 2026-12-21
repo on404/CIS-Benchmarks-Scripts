@@ -1,0 +1,35 @@
+# Contributing
+
+Fixes are welcome, especially for text or commands that the automatic extraction got wrong.
+
+## Report a problem
+
+- **Wrong text or command**: open a [wrong recommendation](https://github.com/on404/CIS-Controls/issues/new?template=wrong-recommendation.yml) issue.
+- **A script fails**: open a [script failed](https://github.com/on404/CIS-Controls/issues/new?template=script-failed.yml) issue, with the log the script wrote.
+- **A script could harm a system**: report it privately, see [SECURITY.md](SECURITY.md).
+
+## Make a change
+
+1. Fork the repo and create a branch.
+2. Make the change. Keep the folder layout: one folder for each benchmark and version, with one `.json`, one `.xlsx`, a `README.md` and a `remediation.md`.
+3. Run the checks:
+
+   ```bash
+   python3 tools/check_repo.py                  # folders, names, BENCHMARKS.md, JSON and script settings
+   python3 tools/cis_json.py validate           # JSON against schema/benchmark.schema.json
+   pwsh -File tools/check_powershell.ps1        # if you changed a .ps1 (needs PowerShell 7)
+   ```
+
+4. Open a pull request. The same checks run on it automatically.
+
+## Rules for scripts
+
+- A setting is **ready** only if it is safe to run on any computer the benchmark is for, needs no value from the user, and cannot lock anyone out. Otherwise mark it **review** and give the reason.
+- Settings must be safe to run twice. To add a line to a file, use `cis_add_lines FILE "line"`, which adds it only once.
+- Use plain ASCII quotes and dashes in commands, not the curly ones from the PDF.
+- Test a changed script on a virtual machine: `--check`, `--apply`, `--check` again, then `--undo`.
+- If you change a recommendation, change it in the JSON, the spreadsheet and the scripts, so they stay the same.
+
+## License
+
+By contributing, you agree that your changes to benchmark content, data and scripts are shared under [CC BY-NC-SA 4.0](LICENSE), and changes to `tools/` under the [MIT license](tools/LICENSE).
