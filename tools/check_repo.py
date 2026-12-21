@@ -6,7 +6,9 @@
 
 Errors: broken folder layout or file names, BENCHMARKS.md out of step, JSON not matching
 schema/benchmark.schema.json, scripts without --check/--undo, ready settings that do not parse,
-typographic quotes in commands, archive labels out of order.
+typographic quotes in commands, risky commands in ready settings, file names with
+leftovers (_PDF, __imported__, _Archive, V1.0), older versions not labelled archive,
+one product spelled two ways.
 Warnings: recommendations with no audit or remediation text.
 """
 import argparse
@@ -28,6 +30,17 @@ BLOCK = re.compile(
     r"'(?P<reason>(?:[^']|'\\'')*)' <<'CIS_COMMANDS'\n(?P<code>.*?)\nCIS_COMMANDS$", re.M | re.S)
 SAFE_NAME = re.compile(r'^[A-Za-z0-9._-]+$')
 TYPO = re.compile('[\u201c\u201d\u201e\u2018\u2019\u2013\u2014\ufb01\ufb02]')
+# Commands that must not be in a ready setting. Settings run as root, without a terminal.
+RISKY = [
+    (re.compile(r'ca-certificates\.conf'), 'edits /etc/ca-certificates.conf, which can turn off every trusted CA'),
+    (re.compile(r'-exec chmod -R\b'), 'runs chmod -R from find, which can reset every file under a system folder'),
+    (re.compile(r'\bsed -i[A-Za-z]'), 'joins a letter to sed -i (such as -iE), which sed reads as a backup suffix'),
+    (re.compile(r'\b(apt-get|apt|dnf|yum|tdnf|zypper)\s+(install|remove|purge|erase)\b'
+                r'(?![^\n]*\s(-y|--yes|--assumeyes|-n|--non-interactive)\b)'),
+     'runs a package command without -y, so it stops at the prompt'),
+]
+BAD_FILE_NAME = re.compile(r'(_PDF|_FINAL_UPDATE|__|\._|_Archive|_ARCHVE|_V\d+\.\d|[Bb]enchmarkv|_benchmark_|_BENCHMARK_)')
+QUICK = False
 
 errors = collections.defaultdict(list)
 warnings = collections.defaultdict(list)
@@ -129,12 +142,15 @@ def check_shell(rel, path, bash):
             err('typographic quotes or dashes in commands', where)
         if b.group('state') == 'ready':
             ready.add(b.group('id'))
+            for pattern, why in RISKY:
+                if pattern.search(b.group('code')):
+                    err('risky command in a ready setting (fix it or move it to review)', '%s: %s' % (where, why))
             if bash:
                 r = subprocess.run([bash, '-n'], input=b.group('code'), capture_output=True, text=True)
                 if r.returncode:
                     err('ready setting does not parse (move it to review or fix it)', '%s: %s' % (
                         where, r.stderr.strip().splitlines()[-1][:120] if r.stderr.strip() else ''))
-        if b.group('check') and bash:
+        if b.group('check') and not QUICK:
             r = subprocess.run(['sh', '-n'], input=b.group('check'), capture_output=True, text=True)
             if r.returncode:
                 err('check does not parse', where)
@@ -159,6 +175,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--quick', action='store_true', help='skip the bash syntax check of every setting')
     a = ap.parse_args()
+    global QUICK
+    QUICK = a.quick
     bash = None if a.quick else find_bash4()
     if not a.quick and not bash:
         warn('bash 4 or newer not found, so settings were not syntax-checked', 'install it (brew install bash) or let CI run it')
@@ -184,8 +202,15 @@ def main():
             err('folder without remediation.md', rel)
         if re.search(r'-STIG(-|$)', f) and cat != 'DISA STIG':
             err('STIG benchmark outside the DISA STIG folder', rel)
-        if f.endswith('-archive') and js and not re.search(r'_archive\.json$', js[0], re.I):
+        if f.endswith('-archive') and js and not js[0].endswith('_ARCHIVE.json'):
             err('archive folder with files not named _ARCHIVE', rel)
+        if not f.endswith('-archive') and js and js[0].endswith('_ARCHIVE.json'):
+            err('files named _ARCHIVE in a folder not labelled -archive', rel)
+        if len(js) == 1 and len(xs) == 1 and js[0][:-5] != xs[0][:-5]:
+            err('the .json and .xlsx have different names', rel)
+        for x in js + xs:
+            if BAD_FILE_NAME.search(x) or 'Benchmark' not in x:
+                err('file name is not CIS_<Product>_Benchmark_v<version>[_ARCHIVE]', os.path.join(rel, x))
         data = check_json(os.path.join(rel, js[0]), os.path.join(d, js[0])) if len(js) == 1 else None
         ready = set()
         for s in sh:
@@ -195,18 +220,27 @@ def main():
         found[rel] = (len(data['recommendations']) if data else None, len(ready), bool(sh), bool(ps))
         k = version_key(f)
         if k:
-            groups[k[0]].append((k[1], k[2], rel))
+            groups[(cat, k[0].lower())].append((k[1], k[2], rel, k[0]))
         else:
             warn('folder name has no version (the PDF had none)', rel)
 
     for product, items in groups.items():
-        newest_archived = max([v for v, arch, _ in items if arch], default=None)
-        for v, arch, rel in items:
-            if newest_archived and not arch and v < newest_archived:
-                err('older version not labelled archive', rel)
+        newest = max(v for v, arch, _, _ in items)
+        for v, arch, rel, _ in items:
+            if not arch and v < newest:
+                err('older version not labelled archive (a newer version is here)', rel)
+        spellings = sorted({name for _, _, _, name in items})
+        if len(spellings) > 1:
+            err('one product spelled more than one way', ', '.join(spellings))
 
     bm = read(os.path.join(ROOT, 'BENCHMARKS.md'))
-    rows = re.findall(r'^\| \[([^\]]+)\]\(([^)]+)\) \| (\d+) \| (\d+) \| ([^|]+?) \|$', bm, re.M)
+    row_re = r'^\| \[([^\]]+)\]\(([^)]+)\) \| (\d+) \| (\d+) \| ([^|]+?) \|$'
+    rows = re.findall(row_re, bm, re.M)
+    section_of = {}
+    for part in re.split(r'(?m)^## ', bm)[1:]:
+        title = part.split('\n', 1)[0].strip()
+        for row in re.findall(row_re, part, re.M):
+            section_of[urllib.parse.unquote(row[1])] = title
     listed = collections.Counter(urllib.parse.unquote(l) for _, l, _, _, _ in rows)
     for rel, n in listed.items():
         if n > 1:
@@ -225,8 +259,8 @@ def main():
             err('BENCHMARKS.md recommendation count is wrong', '%s: %s, JSON has %d' % (rel, n, count))
         if has_sh and int(ready) != nready:
             err('BENCHMARKS.md ready count is wrong', '%s: %s, scripts have %d' % (rel, ready, nready))
-        if not rel.startswith(rel.split('/')[0]) or ('## ' + rel.split('/')[0]) not in bm:
-            err('BENCHMARKS.md section missing', rel)
+        if section_of.get(rel) != rel.split('/')[0]:
+            err('BENCHMARKS.md lists the folder under the wrong section', rel)
     m = re.search(r'^(\d+) benchmarks\.', bm, re.M)
     if not m or int(m.group(1)) != len(found):
         err('BENCHMARKS.md total is wrong', 'says %s, there are %d folders' % (m and m.group(1), len(found)))

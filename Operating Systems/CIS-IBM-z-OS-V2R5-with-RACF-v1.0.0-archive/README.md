@@ -6,8 +6,8 @@ Working files for the CIS IBM z OS V2R5 with RACF Benchmark v1.0.0 (archived).
 
 | File | What it is |
 | --- | --- |
-| `CIS_IBM_z_OS_v2R5_with_RACF_Benchmark_v1.0.0_ARCHIVE.xlsx` | All 219 recommendations with their audit and remediation details |
-| `CIS_IBM_z_OS_v2R5_with_RACF_Benchmark_v1.0.0_ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_IBM_z_OS_V2R5_with_RACF_Benchmark_v1.0.0_ARCHIVE.xlsx` | All 219 recommendations with their audit and remediation details |
+| `CIS_IBM_z_OS_V2R5_with_RACF_Benchmark_v1.0.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

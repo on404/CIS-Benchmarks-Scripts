@@ -12,6 +12,7 @@ Fixes are welcome, especially for text or commands that the automatic extraction
 
 1. Fork the repo and create a branch.
 2. Make the change. Keep the folder layout: one folder for each benchmark and version, with one `.json`, one `.xlsx`, a `README.md` and a `remediation.md`.
+   Name the files `CIS_<Product>_Benchmark_v<version>.json` and `.xlsx`. When you add a newer version, rename the older folder to end in `-archive` and its files to end in `_ARCHIVE`.
 3. Run the checks:
 
    ```bash
@@ -27,6 +28,8 @@ Fixes are welcome, especially for text or commands that the automatic extraction
 - A setting is **ready** only if it is safe to run on any computer the benchmark is for, needs no value from the user, and cannot lock anyone out. Otherwise mark it **review** and give the reason.
 - Settings must be safe to run twice. To add a line to a file, use `cis_add_lines FILE "line"`, which adds it only once.
 - Use plain ASCII quotes and dashes in commands, not the curly ones from the PDF.
+- Settings run as root without a terminal, so package commands need `-y` (`apt install -y`, `dnf remove -y`), or they stop at the prompt.
+- A ready setting must not edit `/etc/ca-certificates.conf`, run `chmod -R` from `find`, or join letters to `sed -i` (write `sed -i -E`, not `sed -iE`). `check_repo.py` fails on these.
 - Test a changed script on a virtual machine: `--check`, `--apply`, `--check` again, then `--undo`.
 - If you change a recommendation, change it in the JSON, the spreadsheet and the scripts, so they stay the same.
 
