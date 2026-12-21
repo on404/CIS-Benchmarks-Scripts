@@ -1,0 +1,37 @@
+name: Wrong recommendation
+description: Text, a value or a command does not match the CIS PDF
+labels: ["wrong content"]
+body:
+  - type: input
+    id: folder
+    attributes:
+      label: Benchmark folder
+      placeholder: Operating Systems/CIS-Ubuntu-Linux-24.04-LTS-v2.0.0
+    validations:
+      required: true
+  - type: input
+    id: number
+    attributes:
+      label: Recommendation number
+      placeholder: 5.2.1
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where is it wrong?
+      multiple: true
+      options:
+        - JSON file
+        - Spreadsheet
+        - remediation.md
+        - Shell script
+        - PowerShell script
+        - README
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Paste the wrong text, and what the CIS PDF says (with its page number if you can).
+    validations:
+      required: true

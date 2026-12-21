@@ -1,0 +1,34 @@
+name: Script failed
+description: A script stopped, failed a setting, or a check gave the wrong result
+labels: ["script"]
+body:
+  - type: markdown
+    attributes:
+      value: If the script harmed a system or could lock people out, do not open an issue. Report it privately from the Security tab instead.
+  - type: input
+    id: script
+    attributes:
+      label: Script
+      placeholder: Operating Systems/CIS-Ubuntu-Linux-24.04-LTS-v2.0.0/l1_ubuntu_linux_24_04_lts_v2.sh
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System it ran on
+      placeholder: Ubuntu 24.04.1, Windows 11 24H2, macOS 15.2 ...
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: sudo ./l1_ubuntu_linux_24_04_lts_v2.sh --apply --only 1.1.1.1
+  - type: textarea
+    id: output
+    attributes:
+      label: What happened
+      description: The output, and the part of the log file for that setting. Remove anything private first.
+      render: text
+    validations:
+      required: true
