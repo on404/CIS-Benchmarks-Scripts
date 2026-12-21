@@ -6,8 +6,8 @@ Working files for the CIS Microsoft SQL Server 2016 Benchmark v1.4.0 (archived).
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_SQL_Server_2016_Benchmark_v1.4.0_Archive.xlsx` | All 45 recommendations with their audit and remediation details |
-| `CIS_Microsoft_SQL_Server_2016_Benchmark_v1.4.0_Archive.json` | The same recommendations as JSON |
+| `CIS_Microsoft_SQL_Server_2016_Benchmark_v1.4.0_ARCHIVE.xlsx` | All 45 recommendations with their audit and remediation details |
+| `CIS_Microsoft_SQL_Server_2016_Benchmark_v1.4.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

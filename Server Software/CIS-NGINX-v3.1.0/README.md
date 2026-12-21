@@ -2,6 +2,9 @@
 
 Working files for the CIS NGINX Benchmark v3.1.0.
 
+> [!NOTE]
+> This is the German edition (Deutsch) of the benchmark, so the titles and text are in German. The English edition is not in this repo yet.
+
 ## Files
 
 | File | What it is |

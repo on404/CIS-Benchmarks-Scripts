@@ -1,6 +1,6 @@
-# CIS Apache Tomcat 8 Benchmark v1.0.0 (archived)
+# CIS Apache Tomcat 8 Benchmark v1.0.0 (archived) (archived)
 
-Working files for the CIS Apache Tomcat 8 Benchmark v1.0.0 (archived).
+Working files for the CIS Apache Tomcat 8 Benchmark v1.0.0 (archived) (archived).
 
 ## Files
 

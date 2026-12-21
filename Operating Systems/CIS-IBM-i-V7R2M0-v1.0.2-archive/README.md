@@ -6,8 +6,8 @@ Working files for the CIS IBM i V7R2M0 Benchmark v1.0.2 (archived).
 
 | File | What it is |
 | --- | --- |
-| `CIS_IBM_i_V7R2M0_Benchmark_v1.0.2_Archive.xlsx` | All 106 recommendations with their audit and remediation details |
-| `CIS_IBM_i_V7R2M0_Benchmark_v1.0.2_Archive.json` | The same recommendations as JSON |
+| `CIS_IBM_i_v7R2M0_Benchmark_v1.0.2_ARCHIVE.xlsx` | All 106 recommendations with their audit and remediation details |
+| `CIS_IBM_i_v7R2M0_Benchmark_v1.0.2_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

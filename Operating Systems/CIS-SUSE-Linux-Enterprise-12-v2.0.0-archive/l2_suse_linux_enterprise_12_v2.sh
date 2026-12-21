@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CIS SUSE Linux Enterprise 12 Benchmark v2.0.0 - Level 2
+# CIS SUSE Linux Enterprise 12 Benchmark v2.0.0 (archived) - Level 2
 # Made by cis_repo_builder.py from the commands in the benchmark.
 #
 #   ./l2_suse_linux_enterprise_12_v2.sh                             list the settings, change nothing

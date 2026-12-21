@@ -1,6 +1,6 @@
-# CIS Microsoft SQL Server 2012 Benchmark v1.2.0 (archived)
+# CIS Microsoft SQL Server 2012 Benchmark v1.2.0 (archived) (archived)
 
-Working files for the CIS Microsoft SQL Server 2012 Benchmark v1.2.0 (archived).
+Working files for the CIS Microsoft SQL Server 2012 Benchmark v1.2.0 (archived) (archived).
 
 ## Files
 

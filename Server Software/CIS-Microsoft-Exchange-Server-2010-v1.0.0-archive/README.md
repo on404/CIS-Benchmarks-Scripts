@@ -1,6 +1,6 @@
-# CIS Microsoft Exchange Server 2010 Benchmark v1.0.0 (archived)
+# CIS Microsoft Exchange Server 2010 Benchmark v1.0.0 (archived) (archived)
 
-Working files for the CIS Microsoft Exchange Server 2010 Benchmark v1.0.0 (archived).
+Working files for the CIS Microsoft Exchange Server 2010 Benchmark v1.0.0 (archived) (archived).
 
 ## Files
 

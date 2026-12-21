@@ -6,8 +6,8 @@ Working files for the CIS Oracle Cloud Infrastructure Container Engine for Kuber
 
 | File | What it is |
 | --- | --- |
-| `CIS_Oracle_Cloud_Infrastructure_Container_Engine_for_KubernetesOKE_Benchmark_v2.1.0.xlsx` | All 43 recommendations with their audit and remediation details |
-| `CIS_Oracle_Cloud_Infrastructure_Container_Engine_for_KubernetesOKE_Benchmark_v2.1.0.json` | The same recommendations as JSON |
+| `CIS_Oracle_Cloud_Infrastructure_Container_Engine_for_Kubernetes_OKE_Benchmark_v2.1.0.xlsx` | All 43 recommendations with their audit and remediation details |
+| `CIS_Oracle_Cloud_Infrastructure_Container_Engine_for_Kubernetes_OKE_Benchmark_v2.1.0.json` | The same recommendations as JSON |
 | `l1_oracle_cloud_infrastructure_container_engine_for_kubernetes_oke_v2.sh` | Shell script: 0 ready to run, 16 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 

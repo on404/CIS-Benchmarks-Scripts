@@ -1,4 +1,4 @@
-# Remediation steps - CIS SUSE Linux Enterprise 12 Benchmark v2.0.0
+# Remediation steps - CIS SUSE Linux Enterprise 12 Benchmark v2.0.0 (archived)
 
 Text between `<` and `>` is a placeholder to replace with your own value.
 

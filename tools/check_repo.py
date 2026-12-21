@@ -21,7 +21,7 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATEGORIES = ['Cloud Providers', 'DISA STIG', 'Desktop Software', 'DevSecOps Tools', 'Mobile Devices',
-              'Network Devices', 'Operating Systems', 'Server Software', 'Storage Device', 'Uncategorized']
+              'Network Devices', 'Operating Systems', 'Server Software', 'Storage Devices', 'Uncategorized']
 BLOCK = re.compile(
     r"(?:^check_for <<'CIS_CHECK'\n(?P<check>.*?)\nCIS_CHECK\n)?"
     r"^setting (?P<id>\S+) (?P<role>\S+) (?P<state>ready|review) '(?P<title>(?:[^']|'\\'')*)' "

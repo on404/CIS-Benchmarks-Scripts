@@ -6,8 +6,8 @@ Working files for the CIS OceanBase Enterprise Edition V4 Benchmark v1.0.0.
 
 | File | What it is |
 | --- | --- |
-| `CIS_OceanBase_Enterprise_Edition_V4_Benchmark_v1.0.0.xlsx` | All 42 recommendations with their audit and remediation details |
-| `CIS_OceanBase_Enterprise_Edition_V4_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `CIS_OceanBase_Enterprise_Edition_v4_Benchmark_v1.0.0.xlsx` | All 42 recommendations with their audit and remediation details |
+| `CIS_OceanBase_Enterprise_Edition_v4_Benchmark_v1.0.0.json` | The same recommendations as JSON |
 | `l1_oceanbase_enterprise_edition_v4_v1.sh` | Shell script: 0 ready to run, 2 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 

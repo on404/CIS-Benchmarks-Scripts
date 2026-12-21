@@ -1,6 +1,6 @@
-# CIS Microsoft IIS 8 Benchmark v1.3.0 (archived)
+# CIS Microsoft IIS 8 Benchmark v1.3.0 (archived) (archived)
 
-Working files for the CIS Microsoft IIS 8 Benchmark v1.3.0 (archived).
+Working files for the CIS Microsoft IIS 8 Benchmark v1.3.0 (archived) (archived).
 
 ## Files
 

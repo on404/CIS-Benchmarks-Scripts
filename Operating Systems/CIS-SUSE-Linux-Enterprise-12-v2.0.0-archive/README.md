@@ -1,6 +1,6 @@
-# CIS SUSE Linux Enterprise 12 Benchmark v2.0.0 (archived)
+# CIS SUSE Linux Enterprise 12 Benchmark v2.0.0 (archived) (archived)
 
-Working files for the CIS SUSE Linux Enterprise 12 Benchmark v2.0.0 (archived).
+Working files for the CIS SUSE Linux Enterprise 12 Benchmark v2.0.0 (archived) (archived).
 
 ## Files
 

@@ -1,0 +1,429 @@
+﻿#Requires -Version 5.1
+#Requires -RunAsAdministrator
+<#
+  CIS Microsoft Windows Server 2019 STIG Benchmark v3.0.0 (archived) - Level 2
+  Applies the registry settings for this level. Made by cis_repo_builder.py.
+  Preview without changing anything:   .\l2_windows_server_2019_stig_v3.ps1 -WhatIf
+  Audit only, change nothing:         .\l2_windows_server_2019_stig_v3.ps1 -Audit
+  Undo an earlier run:                .\l2_windows_server_2019_stig_v3.ps1 -Undo .\l2_windows_server_2019_stig_v3-backup-DATE.json
+  Test on a virtual machine before you use it on real computers.
+#>
+[CmdletBinding(SupportsShouldProcess)]
+param(
+    [switch]$Force,     # run even if this is a different version of Windows
+    [switch]$Audit,     # compare the registry with the benchmark and write a report; change nothing
+    [string]$Undo,      # put back the old values saved in this backup file by an earlier run
+    [switch]$NoBackup   # do not save the old values before changing them
+)
+
+$expected = 'Windows Server 2019(?! R2)(?![\d.])'
+$caption = (Get-CimInstance Win32_OperatingSystem).Caption
+if ($expected -and $caption -notmatch $expected -and -not $Force) {
+    throw ('This script is for Microsoft Windows Server 2019 STIG, but this computer runs ' + $caption + '. Use -Force to run it anyway.')
+}
+
+# Machine settings (HKLM)
+$l2hklm = @(
+    # 2.3.10.6 Ensure 'Network access: Do not allow storage of passwords and credentials for network authentication' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '2.3.10.6'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'DisableDomainCreds'; Type = 'DWord'; Value = 1 }
+    # 5.4 Ensure 'Print Spooler (Spooler)' is set to 'Disabled' (MS only) (Automated)
+    #   Benchmark: REG_DWORD value of 4
+    @{ Id = '5.4'; Role = 'MS'; Key = 'SYSTEM\CurrentControlSet\Services\Spooler'; Name = 'Start'; Type = 'DWord'; Value = 4 }
+    # 18.1.3 Ensure 'Allow Online Tips' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.1.3'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'AllowOnlineTips'; Type = 'DWord'; Value = 0 }
+    # 18.5.5 Ensure 'MSS: (KeepAliveTime) How often keep-alive packets are sent in milliseconds' is set to 'Enabled: 300,000 or 5 minutes' (Automated)
+    #   Benchmark: REG_DWORD value of 300000
+    @{ Id = '18.5.5'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Tcpip\Parameters'; Name = 'KeepAliveTime'; Type = 'DWord'; Value = 300000 }
+    # 18.5.7 Ensure 'MSS: (PerformRouterDiscovery) Allow IRDP to detect and configure Default Gateway addresses' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.5.7'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Tcpip\Parameters'; Name = 'PerformRouterDiscovery'; Type = 'DWord'; Value = 0 }
+    # 18.5.10 Ensure 'MSS: (TcpMaxDataRetransmissions IPv6) How many times unacknowledged data is retransmitted' is set to 'Enabled: 3' (Automated)
+    #   Benchmark: REG_DWORD value of 3
+    @{ Id = '18.5.10'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\TCPIP6\Parameters'; Name = 'TcpMaxDataRetransmissions'; Type = 'DWord'; Value = 3 }
+    # 18.5.11 Ensure 'MSS: (TcpMaxDataRetransmissions) How many times unacknowledged data is retransmitted' is set to 'Enabled: 3' (Automated)
+    #   Benchmark: REG_DWORD value of 3
+    @{ Id = '18.5.11'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Tcpip\Parameters'; Name = 'TcpMaxDataRetransmissions'; Type = 'DWord'; Value = 3 }
+    # 18.6.5.1 Ensure 'Enable Font Providers' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.6.5.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'EnableFontProviders'; Type = 'DWord'; Value = 0 }
+    # 18.6.9.1 Ensure 'Turn on Mapper I/O (LLTDIO) driver' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.6.9.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LLTD'; Name = 'AllowLLTDIOOnDomain'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.6.9.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LLTD'; Name = 'AllowLLTDIOOnPublicNet'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.6.9.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LLTD'; Name = 'EnableLLTDIO'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.6.9.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LLTD'; Name = 'ProhibitLLTDIOOnPrivateNet'; Type = 'DWord'; Value = 0 }
+    # 18.6.9.2 Ensure 'Turn on Responder (RSPNDR) driver' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.6.9.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LLTD'; Name = 'AllowRspndrOnDomain'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.6.9.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LLTD'; Name = 'AllowRspndrOnPublicNet'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.6.9.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LLTD'; Name = 'EnableRspndr'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.6.9.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LLTD'; Name = 'ProhibitRspndrOnPrivateNet'; Type = 'DWord'; Value = 0 }
+    # 18.6.10.2 Ensure 'Turn off Microsoft Peer-to-Peer Networking Services' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.6.10.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Peernet'; Name = 'Disabled'; Type = 'DWord'; Value = 1 }
+    # 18.6.19.2.1 Disable IPv6 (Ensure TCPIP6 Parameter 'DisabledComponents' is set to '0xff (255)') (Automated)
+    #   Benchmark: REG_DWORD value of 255
+    @{ Id = '18.6.19.2.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\TCPIP6\Parameters'; Name = 'DisabledComponents'; Type = 'DWord'; Value = 255 }
+    # 18.6.20.1 Ensure 'Configuration of wireless settings using Windows Connect Now' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.6.20.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars'; Name = 'EnableRegistrars'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.6.20.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars'; Name = 'DisableUPnPRegistrar'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.6.20.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars'; Name = 'DisableInBand802DOT11Registrar'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.6.20.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars'; Name = 'DisableFlashConfigRegistrar'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.6.20.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars'; Name = 'DisableWPDRegistrar'; Type = 'DWord'; Value = 0 }
+    # 18.6.20.2 Ensure 'Prohibit access of the Windows Connect Now wizards' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.6.20.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WCN\UI'; Name = 'DisableWcnUi'; Type = 'DWord'; Value = 1 }
+    # 18.6.21.2 Ensure 'Prohibit connection to non-domain networks when connected to domain authenticated network' is set to 'Enabled' (MS only) (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.6.21.2'; Role = 'MS'; Key = 'SOFTWARE\Policies\Microsoft\Windows\WcmSvc\GroupPolicy'; Name = 'fBlockNonDomain'; Type = 'DWord'; Value = 1 }
+    # 18.8.1.1 Ensure 'Turn off notifications network usage' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.8.1.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications'; Name = 'NoCloudApplicationNotification'; Type = 'DWord'; Value = 1 }
+    # 18.9.20.1.2 Ensure 'Turn off handwriting personalization data sharing' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.20.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\TabletPC'; Name = 'PreventHandwritingDataSharing'; Type = 'DWord'; Value = 1 }
+    # 18.9.20.1.3 Ensure 'Turn off handwriting recognition error reporting' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.20.1.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\HandwritingErrorReports'; Name = 'PreventHandwritingErrorReports'; Type = 'DWord'; Value = 1 }
+    # 18.9.20.1.4 Ensure 'Turn off Internet Connection Wizard if URL connection is referring to Microsoft.com' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.20.1.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Internet Connection Wizard'; Name = 'ExitOnMSICW'; Type = 'DWord'; Value = 1 }
+    # 18.9.20.1.6 Ensure 'Turn off printing over HTTP' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.20.1.6'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers'; Name = 'DisableHTTPPrinting'; Type = 'DWord'; Value = 1 }
+    # 18.9.20.1.7 Ensure 'Turn off Registration if URL connection is referring to Microsoft.com' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.20.1.7'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Registration Wizard Control'; Name = 'NoRegistration'; Type = 'DWord'; Value = 1 }
+    # 18.9.20.1.8 Ensure 'Turn off Search Companion content file updates' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.20.1.8'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\SearchCompanion'; Name = 'DisableContentFileUpdates'; Type = 'DWord'; Value = 1 }
+    # 18.9.20.1.9 Ensure 'Turn off the "Order Prints" picture task' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.20.1.9'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoOnlinePrintsWizard'; Type = 'DWord'; Value = 1 }
+    # 18.9.20.1.10 Ensure 'Turn off the "Publish to Web" task for files and folders' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.20.1.10'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoPublishingWizard'; Type = 'DWord'; Value = 1 }
+    # 18.9.20.1.11 Ensure 'Turn off the Windows Messenger Customer Experience Improvement Program' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 2
+    @{ Id = '18.9.20.1.11'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Messenger\Client'; Name = 'CEIP'; Type = 'DWord'; Value = 2 }
+    # 18.9.20.1.12 Ensure 'Turn off Windows Customer Experience Improvement Program' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.20.1.12'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\SQMClient\Windows'; Name = 'CEIPEnable'; Type = 'DWord'; Value = 0 }
+    # 18.9.20.1.13 Ensure 'Turn off Windows Error Reporting' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0 (DoReport) and 1 (Disabled)
+    @{ Id = '18.9.20.1.13'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\PCHealth\ErrorReporting'; Name = 'DoReport'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.9.20.1.13'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'; Name = 'Disabled'; Type = 'DWord'; Value = 1 }
+    # 18.9.23.1 Ensure 'Support device authentication using certificate' is set to 'Enabled: Automatic' (Automated)
+    #   Benchmark: REG_DWORD value of 0 (DevicePKInitBehavior) and 1 (DevicePKInitEnabled)
+    @{ Id = '18.9.23.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\kerberos\parameters'; Name = 'DevicePKInitBehavior'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.9.23.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\kerberos\parameters'; Name = 'DevicePKInitEnabled'; Type = 'DWord'; Value = 1 }
+    # 18.9.27.1 Ensure 'Disallow copying of user input methods to the system account for sign-in' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.27.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Control Panel\International'; Name = 'BlockUserInputMethodsForSignIn'; Type = 'DWord'; Value = 1 }
+    # 18.9.31.1 Ensure 'Allow Clipboard synchronization across devices' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.31.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'AllowCrossDeviceClipboard'; Type = 'DWord'; Value = 0 }
+    # 18.9.31.2 Ensure 'Allow upload of User Activities' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.31.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'UploadUserActivities'; Type = 'DWord'; Value = 0 }
+    # 18.9.33.6.1 Ensure 'Allow network connectivity during connected- standby (on battery)' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.33.6.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9'; Name = 'DCSettingIndex'; Type = 'DWord'; Value = 0 }
+    # 18.9.33.6.2 Ensure 'Allow network connectivity during connected- standby (plugged in)' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.33.6.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9'; Name = 'ACSettingIndex'; Type = 'DWord'; Value = 0 }
+    # 18.9.36.2 Ensure 'Restrict Unauthenticated RPC clients' is set to 'Enabled: Authenticated' (MS only) (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.36.2'; Role = 'MS'; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Rpc'; Name = 'RestrictRemoteClients'; Type = 'DWord'; Value = 1 }
+    # 18.9.47.5.1 Ensure 'Microsoft Support Diagnostic Tool: Turn on MSDT interactive communication with support provider' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.47.5.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\ScriptedDiagnosticsProvider\Policy'; Name = 'DisableQueryRemoteServer'; Type = 'DWord'; Value = 0 }
+    # 18.9.47.11.1 Ensure 'Enable/Disable PerfTrack' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.9.47.11.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WDI\{9c5a40da-b965-4fc3-8781-88dd50a6299d}'; Name = 'ScenarioExecutionEnabled'; Type = 'DWord'; Value = 0 }
+    # 18.9.49.1 Ensure 'Turn off the advertising ID' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.9.49.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo'; Name = 'DisabledByGroupPolicy'; Type = 'DWord'; Value = 1 }
+    # 18.10.3.1 Ensure 'Allow a Windows app to share application data between users' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.3.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\AppModel\StateManager'; Name = 'AllowSharedLocalAppData'; Type = 'DWord'; Value = 0 }
+    # 18.10.10.1 Ensure 'Allow Use of Camera' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.10.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Camera'; Name = 'AllowCamera'; Type = 'DWord'; Value = 0 }
+    # 18.10.15.2 Ensure 'Configure Authenticated Proxy usage for the Connected User Experience and Telemetry service' is set to 'Enabled: Disable Authenticated Proxy usage' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.15.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'DisableEnterpriseAuthProxy'; Type = 'DWord'; Value = 1 }
+    # 18.10.36.1 Ensure 'Turn off location' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.36.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors'; Name = 'DisableLocation'; Type = 'DWord'; Value = 1 }
+    # 18.10.40.1 Ensure 'Allow Message Service Cloud Sync' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.40.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Messaging'; Name = 'AllowMessageSync'; Type = 'DWord'; Value = 0 }
+    # 18.10.42.5.2 Ensure 'Join Microsoft MAPS' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.42.5.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Spynet'; Name = 'SpynetReporting'; Type = 'DWord'; Value = 0 }
+    # 18.10.42.12.1 Ensure 'Configure Watson events' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.42.12.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows Defender\Reporting'; Name = 'DisableGenericRePorts'; Type = 'DWord'; Value = 1 }
+    # 18.10.55.1 Ensure 'Turn off Push To Install service' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.55.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\PushToInstall'; Name = 'DisablePushToInstall'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.3.2.1 Ensure 'Restrict Remote Desktop Services users to a single Remote Desktop Services session' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.56.3.2.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fSingleSessionPerUser'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.3.3.1 Ensure 'Do not allow COM port redirection' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.56.3.3.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fDisableCcm'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.3.3.3 Ensure 'Do not allow LPT port redirection' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.56.3.3.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fDisableLPT'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.3.3.4 Ensure 'Do not allow supported Plug and Play device redirection' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.56.3.3.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'fDisablePNPRedir'; Type = 'DWord'; Value = 1 }
+    # 18.10.56.3.10.1 Ensure 'Set time limit for active but idle Remote Desktop Services sessions' is set to 'Enabled: 15 minutes or less, but not Never (0)' (Automated)
+    #   Benchmark: REG_DWORD value of 900000 or less, but not 0
+    @{ Id = '18.10.56.3.10.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'MaxIdleTime'; Type = 'DWord'; Value = 900000 }
+    # 18.10.56.3.10.2 Ensure 'Set time limit for disconnected sessions' is set to 'Enabled: 1 minute' (Automated)
+    #   Benchmark: REG_DWORD value of 6000
+    @{ Id = '18.10.56.3.10.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'MaxDisconnectionTime'; Type = 'DWord'; Value = 6000 }
+    # 18.10.58.2 Ensure 'Allow Cloud Search' is set to 'Enabled: Disable Cloud Search' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.58.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'AllowCloudSearch'; Type = 'DWord'; Value = 0 }
+    # 18.10.58.4 Ensure 'Allow search highlights' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.58.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'EnableDynamicContentInWSB'; Type = 'DWord'; Value = 0 }
+    # 18.10.62.1 Ensure 'Turn off KMS Client Online AVS Validation' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.62.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform'; Name = 'NoGenTicket'; Type = 'DWord'; Value = 1 }
+    # 18.10.79.1 Ensure 'Allow suggested apps in Windows Ink Workspace' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.79.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsInkWorkspace'; Name = 'AllowSuggestedAppsInWindowsInkWorkspace'; Type = 'DWord'; Value = 0 }
+    # 18.10.80.3 Ensure 'Prevent Internet Explorer security prompt for Windows Installer scripts' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.80.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Installer'; Name = 'SafeForScripting'; Type = 'DWord'; Value = 0 }
+    # 18.10.86.1 Ensure 'Turn on PowerShell Script Block Logging' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.86.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'; Name = 'EnableScriptBlockLogging'; Type = 'DWord'; Value = 1 }
+    # 18.10.86.2 Ensure 'Turn on PowerShell Transcription' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '18.10.86.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\PowerShell\Transcription'; Name = 'EnableTranscripting'; Type = 'DWord'; Value = 1 }
+    # 18.10.88.2.2 Ensure 'Allow remote server management through WinRM' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.88.2.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Service'; Name = 'AllowAutoConfig'; Type = 'DWord'; Value = 0 }
+    # 18.10.89.1 Ensure 'Allow Remote Shell Access' is set to 'Disabled' (Automated)
+    #   Benchmark: REG_DWORD value of 0
+    @{ Id = '18.10.89.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\WinRM\Service\WinRS'; Name = 'AllowRemoteShellAccess'; Type = 'DWord'; Value = 0 }
+)
+
+# User settings (applied to every user profile that is loaded)
+$l2hku = @(
+    # 19.6.6.1.1 Ensure 'Turn off Help Experience Improvement Program' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '19.6.6.1.1'; Role = ''; Key = 'Software\Policies\Microsoft\Assistance\Client\1.0'; Name = 'NoImplicitFeedback'; Type = 'DWord'; Value = 1 }
+    # 19.7.8.3 Ensure 'Do not use diagnostic data for tailored experiences' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '19.7.8.3'; Role = ''; Key = 'Software\Policies\Microsoft\Windows\CloudContent'; Name = 'DisableTailoredExperiencesWithDiagnosticData'; Type = 'DWord'; Value = 1 }
+    # 19.7.8.4 Ensure 'Turn off all Windows spotlight features' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '19.7.8.4'; Role = ''; Key = 'Software\Policies\Microsoft\Windows\CloudContent'; Name = 'DisableWindowsSpotlightFeatures'; Type = 'DWord'; Value = 1 }
+    # 19.7.44.2.1 Ensure 'Prevent Codec Download' is set to 'Enabled' (Automated)
+    #   Benchmark: REG_DWORD value of 1
+    @{ Id = '19.7.44.2.1'; Role = ''; Key = 'Software\Policies\Microsoft\WindowsMediaPlayer'; Name = 'PreventCodecDownload'; Type = 'DWord'; Value = 1 }
+)
+
+$script:Applied = 0
+$script:Skipped = 0
+$script:Failed = 0
+$script:Passed = 0
+$script:Backup = New-Object System.Collections.ArrayList
+$script:Report = New-Object System.Collections.ArrayList
+$script:Seen = @{}
+$script:Name = [System.IO.Path]::GetFileNameWithoutExtension($PSCommandPath)
+$script:Stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+
+# Root is HKEY_LOCAL_MACHINE or HKEY_USERS\<SID>
+function Open-RuleKey {
+    param([string]$Root, [string]$Key, [bool]$Writable)
+    if ($Root -eq 'HKEY_LOCAL_MACHINE') { return [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey($Key, $Writable) }
+    return [Microsoft.Win32.Registry]::Users.OpenSubKey($Root.Substring(11) + '\' + $Key, $Writable)
+}
+
+# The value as it is now: Exists, Type and Value (Binary as Base64)
+function Get-RuleState {
+    param([string]$Root, [string]$Key, [string]$Name)
+    $k = Open-RuleKey -Root $Root -Key $Key -Writable $false
+    if ($null -eq $k) { return @{ Exists = $false; Type = $null; Value = $null } }
+    try {
+        if (@($k.GetValueNames()) -notcontains $Name) { return @{ Exists = $false; Type = $null; Value = $null } }
+        $kind = $k.GetValueKind($Name).ToString()
+        $value = $k.GetValue($Name, $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+        if ($value -is [byte[]]) { $value = [Convert]::ToBase64String($value) }
+        return @{ Exists = $true; Type = $kind; Value = $value }
+    }
+    finally { $k.Close() }
+}
+
+# One text form for comparing: numbers as unsigned decimals, lists joined by new lines
+function ConvertTo-Comparable {
+    param($Value, [string]$Type)
+    if ($null -eq $Value) { return '' }
+    if ($Type -eq 'DWord' -or $Type -eq 'QWord') {
+        try {
+            $n = [int64]$Value
+            if ($Type -eq 'DWord' -and $n -lt 0) { $n += 4294967296 }
+            return [string]$n
+        }
+        catch { return [string]$Value }
+    }
+    return (@($Value) | ForEach-Object { [string]$_ }) -join "`n"
+}
+
+# -Audit: compare one rule with the registry and keep the result for the report
+function Test-RuleValue {
+    param([string]$Root, [string]$Key, $Rule)
+    $state = Get-RuleState -Root $Root -Key $Key -Name $Rule.Name
+    $want = ConvertTo-Comparable -Value $Rule.Value -Type $Rule.Type
+    if (-not $state.Exists) {
+        $ok = $false; $have = '(not set)'
+    }
+    else {
+        $have = ConvertTo-Comparable -Value $state.Value -Type $state.Type
+        $ok = ($state.Type -eq $Rule.Type) -and ($have -eq $want)
+        if ($state.Type -ne $Rule.Type) { $have = $have + ' (' + $state.Type + ')' }
+    }
+    if ($ok) { $script:Passed++ } else { $script:Failed++ }
+    [void]$script:Report.Add([pscustomobject]@{
+        Number = $Rule.Id; Result = $(if ($ok) { 'pass' } else { 'fail' })
+        Path = $Root + '\' + $Key; Name = $Rule.Name; Expected = $want; Actual = $have
+    })
+    if (-not $ok) { Write-Host ('[fail] ' + $Rule.Id + ' ' + $Key + '\' + $Rule.Name + ' is ' + $have + ', should be ' + $want) }
+}
+
+function Set-RegistryValue {
+    param([string]$Root, [string]$Key, $Rule)
+    if ($Audit) { Test-RuleValue -Root $Root -Key $Key -Rule $Rule; return }
+    $path = $Root + '\' + $Key
+    if (-not $script:Cmdlet.ShouldProcess($path + ' : ' + $Rule.Name, 'Set ' + $Rule.Type + ' = ' + ($Rule.Value -join ', '))) { return }
+    try {
+        # Keep the old value once, for -Undo
+        $seenId = $path + '\' + $Rule.Name
+        if (-not $NoBackup -and -not $script:Seen.ContainsKey($seenId)) {
+            $script:Seen[$seenId] = $true
+            $old = Get-RuleState -Root $Root -Key $Key -Name $Rule.Name
+            [void]$script:Backup.Add([pscustomobject]@{
+                Number = $Rule.Id; Root = $Root; Key = $Key; Name = $Rule.Name
+                Existed = $old.Exists; Type = $old.Type; Value = $old.Value
+            })
+        }
+        $value = $Rule.Value
+        if ($Rule.Type -eq 'MultiString') { $value = [string[]]@($Rule.Value) }
+        if ($Rule.Type -eq 'DWord') { $value = [BitConverter]::ToInt32([BitConverter]::GetBytes([uint32]$Rule.Value), 0) }
+        [Microsoft.Win32.Registry]::SetValue($path, $Rule.Name, $value, [Microsoft.Win32.RegistryValueKind]$Rule.Type)
+        $script:Applied++
+    }
+    catch {
+        $script:Failed++
+        Write-Warning ($Rule.Id + ' failed: ' + $_.Exception.Message)
+    }
+}
+
+# -Undo: put back the values a backup file holds, newest change first
+function Restore-RegistryBackup {
+    param([string]$File)
+    $entries = @(Get-Content -LiteralPath $File -Raw | ConvertFrom-Json)
+    [array]::Reverse($entries)
+    $restored = 0; $bad = 0
+    foreach ($e in $entries) {
+        $target = $e.Root + '\' + $e.Key + ' : ' + $e.Name
+        if ($e.Root -ne 'HKEY_LOCAL_MACHINE' -and -not (Test-Path -LiteralPath ('Registry::' + ($e.Root -split '\\')[0] + '\' + ($e.Root -split '\\')[1]))) {
+            Write-Warning ('Skipped ' + $target + ': that user is not signed in')
+            $bad++
+            continue
+        }
+        if (-not $script:Cmdlet.ShouldProcess($target, $(if ($e.Existed) { 'Put back ' + $e.Type + ' = ' + $e.Value } else { 'Remove' }))) { continue }
+        try {
+            if ($e.Existed) {
+                $value = $e.Value
+                switch ($e.Type) {
+                    'Binary' { $value = [Convert]::FromBase64String([string]$e.Value) }
+                    'MultiString' { $value = [string[]]@($e.Value) }
+                    'DWord' { $value = [int32]$e.Value }
+                    'QWord' { $value = [int64]$e.Value }
+                }
+                [Microsoft.Win32.Registry]::SetValue($e.Root + '\' + $e.Key, $e.Name, $value, [Microsoft.Win32.RegistryValueKind]$e.Type)
+            }
+            else {
+                $k = Open-RuleKey -Root $e.Root -Key $e.Key -Writable $true
+                if ($null -ne $k) { try { $k.DeleteValue($e.Name, $false) } finally { $k.Close() } }
+            }
+            $restored++
+        }
+        catch {
+            $bad++
+            Write-Warning ('Could not put back ' + $target + ': ' + $_.Exception.Message)
+        }
+    }
+    if (-not $WhatIfPreference) {
+        Write-Host ('Undo finished: ' + $restored + ' values put back, ' + $bad + ' failed or skipped. Restart the computer.')
+    }
+    if ($bad -gt 0) { exit 1 }
+}
+
+$script:Cmdlet = $PSCmdlet
+if ($Undo) { Restore-RegistryBackup -File $Undo; return }
+$isDC = (Get-CimInstance Win32_ComputerSystem).DomainRole -ge 4
+
+function Show-Progress {
+    param([int]$Done, [int]$Total, [string]$Id)
+    Write-Progress -Activity 'CIS Microsoft Windows Server 2019 STIG Benchmark v3.0.0 (archived) - Level 2' -Status ('Setting ' + $Done + ' of ' + $Total + ': ' + $Id) -PercentComplete ([Math]::Min(100, 100 * $Done / $Total))
+}
+
+$sids = @()
+if ($l2hku.Count -gt 0) {
+    $sids = @([Microsoft.Win32.Registry]::Users.GetSubKeyNames() | Where-Object { $_ -match '^S-1-(5-21|12-1)-[\d-]+$' })
+}
+$total = [Math]::Max(1, $l2hklm.Count + $sids.Count * $l2hku.Count)
+$done = 0
+
+foreach ($rule in $l2hklm) {
+    $done++
+    Show-Progress -Done $done -Total $total -Id $rule.Id
+    # Rules marked DC or MS are only for domain controllers or member servers
+    if (($rule.Role -eq 'DC' -and -not $isDC) -or ($rule.Role -eq 'MS' -and $isDC)) { $script:Skipped++; continue }
+    # Do not create entries for Windows services that are not installed
+    if ($rule.Name -eq 'Start' -and $rule.Key -match '\\Services\\[^\\]+$') {
+        if (-not (Test-Path -LiteralPath ('HKLM:\' + $rule.Key))) { $script:Skipped++; continue }
+    }
+    Set-RegistryValue -Root 'HKEY_LOCAL_MACHINE' -Key $rule.Key -Rule $rule
+}
+
+foreach ($sid in $sids) {
+    foreach ($rule in $l2hku) {
+        $done++
+        Show-Progress -Done $done -Total $total -Id $rule.Id
+        Set-RegistryValue -Root ('HKEY_USERS\' + $sid) -Key $rule.Key -Rule $rule
+    }
+}
+Write-Progress -Activity 'CIS Microsoft Windows Server 2019 STIG Benchmark v3.0.0 (archived) - Level 2' -Completed
+
+if ($Audit) {
+    $reportPath = Join-Path (Get-Location) ($script:Name + '-audit-' + $script:Stamp + '.csv')
+    $script:Report | Export-Csv -LiteralPath $reportPath -NoTypeInformation -Encoding UTF8
+    Write-Host ('Audit: ' + $script:Passed + ' pass, ' + $script:Failed + ' fail, ' + $script:Skipped + ' skipped. Nothing was changed. Report: ' + $reportPath)
+    if ($script:Failed -gt 0) { exit 1 }
+    exit 0
+}
+
+if ($script:Backup.Count -gt 0 -and -not $WhatIfPreference) {
+    $backupPath = Join-Path (Get-Location) ($script:Name + '-backup-' + $script:Stamp + '.json')
+    ConvertTo-Json -InputObject @($script:Backup) -Depth 4 | Set-Content -LiteralPath $backupPath -Encoding UTF8
+    Write-Host ('Old values saved in ' + $backupPath)
+    Write-Host ('To undo: .\' + $script:Name + '.ps1 -Undo "' + $backupPath + '"')
+}
+
+if (-not $WhatIfPreference) {
+    Write-Host ('Level 2 finished: ' + $script:Applied + ' applied, ' + $script:Skipped + ' skipped, ' + $script:Failed + ' failed. Restart the computer.')
+}

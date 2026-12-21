@@ -6,8 +6,8 @@ Working files for the CIS VMware ESXi 7.0 Benchmark v1.6.1.
 
 | File | What it is |
 | --- | --- |
-| `CIS_VMware_ESXi_7.0_Benchmark_v1.6.1_PDF.xlsx` | All 90 recommendations with their audit and remediation details |
-| `CIS_VMware_ESXi_7.0_Benchmark_v1.6.1_PDF.json` | The same recommendations as JSON |
+| `CIS_VMware_ESXi_7.0_Benchmark_v1.6.1.xlsx` | All 90 recommendations with their audit and remediation details |
+| `CIS_VMware_ESXi_7.0_Benchmark_v1.6.1.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

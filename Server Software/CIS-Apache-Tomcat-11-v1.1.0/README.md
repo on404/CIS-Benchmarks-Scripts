@@ -6,8 +6,8 @@ Working files for the CIS Apache Tomcat 11 Benchmark v1.1.0.
 
 | File | What it is |
 | --- | --- |
-| `CIS_Apache_Tomcat_11_Benchmark_v1.1.0_PDF.xlsx` | All 59 recommendations with their audit and remediation details |
-| `CIS_Apache_Tomcat_11_Benchmark_v1.1.0_PDF.json` | The same recommendations as JSON |
+| `CIS_Apache_Tomcat_11_Benchmark_v1.1.0.xlsx` | All 59 recommendations with their audit and remediation details |
+| `CIS_Apache_Tomcat_11_Benchmark_v1.1.0.json` | The same recommendations as JSON |
 | `l1_apache_tomcat_11_v1.sh` | Shell script: 0 ready to run, 16 to review first |
 | `l2_apache_tomcat_11_v1.sh` | Shell script: 0 ready to run, 5 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |

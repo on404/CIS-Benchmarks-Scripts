@@ -1,4 +1,4 @@
-# Remediation steps - CIS Microsoft Windows Server 2012 non-R2 Benchmark v2.0.0
+# Remediation steps - CIS Microsoft Windows Server 2012 non-R2 Benchmark v2.0.0 (archived)
 
 Text between `<` and `>` is a placeholder to replace with your own value.
 

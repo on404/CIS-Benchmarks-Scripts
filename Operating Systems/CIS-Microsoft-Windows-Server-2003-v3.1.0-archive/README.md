@@ -6,8 +6,8 @@ Working files for the CIS Microsoft Windows Server 2003 Benchmark v3.1.0 (archiv
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_Windows_Server_2003_Benchmark__imported__v3.1.0_ARCHIVE.xlsx` | All 220 recommendations with their audit and remediation details |
-| `CIS_Microsoft_Windows_Server_2003_Benchmark__imported__v3.1.0_ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_Microsoft_Windows_Server_2003_Benchmark_v3.1.0_ARCHIVE.xlsx` | All 220 recommendations with their audit and remediation details |
+| `CIS_Microsoft_Windows_Server_2003_Benchmark_v3.1.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

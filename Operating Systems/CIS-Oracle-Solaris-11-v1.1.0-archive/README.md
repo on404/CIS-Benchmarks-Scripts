@@ -6,8 +6,8 @@ Working files for the CIS Oracle Solaris 11 Benchmark v1.1.0 (archived).
 
 | File | What it is |
 | --- | --- |
-| `CIS_Oracle_Solaris_11_Benchmark_v1.1.0_Archive.xlsx` | All 93 recommendations with their audit and remediation details |
-| `CIS_Oracle_Solaris_11_Benchmark_v1.1.0_Archive.json` | The same recommendations as JSON |
+| `CIS_Oracle_Solaris_11_Benchmark_v1.1.0_ARCHIVE.xlsx` | All 93 recommendations with their audit and remediation details |
+| `CIS_Oracle_Solaris_11_Benchmark_v1.1.0_ARCHIVE.json` | The same recommendations as JSON |
 | `l1_oracle_solaris_11_v1.sh` | Shell script: 35 ready to run, 30 to review first |
 | `l2_oracle_solaris_11_v1.sh` | Shell script: 0 ready to run, 2 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |

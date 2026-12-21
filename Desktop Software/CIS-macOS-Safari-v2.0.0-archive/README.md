@@ -6,8 +6,8 @@ Working files for the CIS macOS Safari Benchmark v2.0.0 (archived).
 
 | File | What it is |
 | --- | --- |
-| `CIS_macOS_Safari_Benchmark_v2.0.0_Archive.xlsx` | All 11 recommendations with their audit and remediation details |
-| `CIS_macOS_Safari_Benchmark_v2.0.0_Archive.json` | The same recommendations as JSON |
+| `CIS_macOS_Safari_Benchmark_v2.0.0_ARCHIVE.xlsx` | All 11 recommendations with their audit and remediation details |
+| `CIS_macOS_Safari_Benchmark_v2.0.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

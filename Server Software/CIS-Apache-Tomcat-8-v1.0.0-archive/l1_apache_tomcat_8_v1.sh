@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CIS Apache Tomcat 8 Benchmark v1.0.0 - Level 1
+# CIS Apache Tomcat 8 Benchmark v1.0.0 (archived) - Level 1
 # Made by cis_repo_builder.py from the commands in the benchmark.
 #
 #   ./l1_apache_tomcat_8_v1.sh                             list the settings, change nothing

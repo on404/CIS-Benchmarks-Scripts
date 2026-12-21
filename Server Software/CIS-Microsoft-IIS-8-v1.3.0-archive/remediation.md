@@ -1,4 +1,4 @@
-# Remediation steps - CIS Microsoft IIS 8 Benchmark v1.3.0
+# Remediation steps - CIS Microsoft IIS 8 Benchmark v1.3.0 (archived)
 
 Text between `<` and `>` is a placeholder to replace with your own value.
 
