@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -531,7 +539,7 @@ rhel-10-for-x86_64-baseos-rpms                      Red Hat Enterprise enabled
 
 whoami
 root
-dnf remove $(rpm -qa|grep postgres)
+dnf remove -y $(rpm -qa|grep postgres)
 
 whoami
 root
@@ -547,9 +555,9 @@ setting 1.2 all review 'Ensure only required packages are installed (Manual)' 'C
 set -e
 rpm -q $(dnf search postgresql | cut -d: -f1 | cut -d. -f1) 2>&1 | grep -Ev 'package.*is not installed'
 
-apt purge <pkg>
+apt purge -y <pkg>
 
-dnf erase <pkg>
+dnf erase -y <pkg>
 :
 CIS_COMMANDS
 
@@ -581,7 +589,7 @@ setting 1.5 all review 'Ensure the Latest Security Patches are Applied (Manual)'
 set -e
 sudo dnf update $(rpm -qa | grep '^postgresql')
 
-sudo apt-get install --only-upgrade $(dpkg-query -W -f '${db:Status-Status} ${Package}\n' 'postgresql*' | awk '$1 != "not-installed" {print $NF}')
+sudo apt-get install -y --only-upgrade $(dpkg-query -W -f '${db:Status-Status} ${Package}\n' 'postgresql*' | awk '$1 != "not-installed" {print $NF}')
 :
 CIS_COMMANDS
 

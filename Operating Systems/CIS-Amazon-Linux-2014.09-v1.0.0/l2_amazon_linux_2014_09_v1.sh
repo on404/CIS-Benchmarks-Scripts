@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -515,7 +523,7 @@ setting() {
 
 setting 1.3.1 all review 'Install AIDE (Scored)' 'the command is printed as normal text and may be cut short, so compare it with the PDF' <<'CIS_COMMANDS'
 set -e
-yum install aide
+yum install -y aide
 
 /usr/sbin/aide --init -B 'database_out=file:/var/lib/aide/aide.db.gz'
 :
@@ -532,7 +540,7 @@ cis_pkg absent setroubleshoot
 CIS_CHECK
 setting 1.4.4 all review 'Remove SETroubleshoot (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase setroubleshoot
+yum erase -y setroubleshoot
 :
 CIS_COMMANDS
 
@@ -541,7 +549,7 @@ cis_pkg absent mcstrans
 CIS_CHECK
 setting 1.4.5 all review 'Remove MCS Translation Service (mcstrans) (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase mcstrans
+yum erase -y mcstrans
 :
 CIS_COMMANDS
 
@@ -553,11 +561,11 @@ cis_pkg present selinux-policy-targeted
 CIS_CHECK
 setting 1.4.7 all ready 'Install SELinux (Scored)' '' <<'CIS_COMMANDS'
 set -e
-yum install libselinux libselinux-utils policycoreutils
+yum install -y libselinux libselinux-utils policycoreutils
 
-yum install selinux-policy-minimum
-yum install selinux-policy-mls
-yum install selinux-policy-targeted
+yum install -y selinux-policy-minimum
+yum install -y selinux-policy-mls
+yum install -y selinux-policy-targeted
 :
 CIS_COMMANDS
 
@@ -566,7 +574,7 @@ cis_pkg absent xinetd
 CIS_CHECK
 setting 2.1.11 all review 'Remove xinetd (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase xinetd
+yum erase -y xinetd
 :
 CIS_COMMANDS
 

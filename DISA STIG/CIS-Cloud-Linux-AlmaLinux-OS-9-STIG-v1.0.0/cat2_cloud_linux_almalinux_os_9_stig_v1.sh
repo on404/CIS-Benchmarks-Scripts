@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -670,7 +678,7 @@ cis_pkg present sudo
 CIS_CHECK
 setting 1.40 all review 'ALMA-09-006840 AlmaLinux OS 9 must have the sudo package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install sudo
+dnf install -y sudo
 :
 CIS_COMMANDS
 
@@ -679,7 +687,7 @@ cis_pkg present postfix
 CIS_CHECK
 setting 1.41 all review 'ALMA-09-006845 AlmaLinux OS 9 must have the postfix package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-sudo dnf install postfix
+sudo dnf install -y postfix
 :
 CIS_COMMANDS
 
@@ -757,7 +765,7 @@ cis_pkg present s-nail
 CIS_CHECK
 setting 1.57 all review 'ALMA-09-009260 AlmaLinux OS 9 must have the s-nail package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install s-nail
+dnf install -y s-nail
 :
 CIS_COMMANDS
 
@@ -1273,7 +1281,7 @@ cis_pkg present nss-tools
 CIS_CHECK
 setting 1.150 all review 'ALMA-09-019600 AlmaLinux OS 9 must have the nss-tools package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install nss-tools
+dnf install -y nss-tools
 :
 CIS_COMMANDS
 
@@ -1440,7 +1448,7 @@ cis_pkg present gnutls-utils
 CIS_CHECK
 setting 1.174 all review 'ALMA-09-022240 AlmaLinux OS 9 must have the gnutls-utils package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install gnutls-utils
+dnf install -y gnutls-utils
 :
 CIS_COMMANDS
 
@@ -1515,7 +1523,7 @@ cis_pkg present policycoreutils-python-utils
 CIS_CHECK
 setting 1.192 all review 'ALMA-09-024440 AlmaLinux OS 9 policycoreutils-python-utils package must be installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install policycoreutils-python-utils
+dnf install -y policycoreutils-python-utils
 :
 CIS_COMMANDS
 
@@ -1526,7 +1534,7 @@ cis_svc running rngd
 CIS_CHECK
 setting 1.193 all review 'ALMA-09-024550 AlmaLinux OS 9 must enable the hardware random number generator entropy gatherer service.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install rng-tools
+dnf install -y rng-tools
 
 systemctl enable --now rngd
 :
@@ -1537,7 +1545,7 @@ cis_pkg present rng-tools
 CIS_CHECK
 setting 1.194 all review 'ALMA-09-024660 AlmaLinux OS 9 must have the rng-tools package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install rng-tools
+dnf install -y rng-tools
 :
 CIS_COMMANDS
 
@@ -1588,7 +1596,7 @@ cis_pkg present fapolicyd
 CIS_CHECK
 setting 1.226 all review 'ALMA-09-028400 AlmaLinux OS 9 fapolicy module must be installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install fapolicyd
+dnf install -y fapolicyd
 :
 CIS_COMMANDS
 
@@ -1597,7 +1605,7 @@ cis_pkg absent iprutils
 CIS_CHECK
 setting 1.229 all review 'ALMA-09-028730 AlmaLinux OS 9 must not have the iprutils package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove iprutils
+dnf remove -y iprutils
 :
 CIS_COMMANDS
 
@@ -1606,7 +1614,7 @@ cis_pkg absent quagga
 CIS_CHECK
 setting 1.230 all review 'ALMA-09-028840 AlmaLinux OS 9 must not have the quagga package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove quagga
+dnf remove -y quagga
 :
 CIS_COMMANDS
 
@@ -1615,7 +1623,7 @@ cis_pkg absent sendmail
 CIS_CHECK
 setting 1.231 all review 'ALMA-09-028950 AlmaLinux OS 9 must not have the sendmail package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove sendmail
+dnf remove -y sendmail
 :
 CIS_COMMANDS
 
@@ -1624,7 +1632,7 @@ cis_pkg absent tftp
 CIS_CHECK
 setting 1.232 all review 'ALMA-09-029170 AlmaLinux OS 9 must not have a Trivial File Transfer Protocol (TFTP) client package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove tftp
+dnf remove -y tftp
 :
 CIS_COMMANDS
 
@@ -1633,7 +1641,7 @@ cis_pkg absent cups
 CIS_CHECK
 setting 1.233 all review 'ALMA-09-029390 AlmaLinux OS 9 must not have the cups package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove cups
+dnf remove -y cups
 :
 CIS_COMMANDS
 
@@ -1642,7 +1650,7 @@ cis_pkg absent gssproxy
 CIS_CHECK
 setting 1.234 all review 'ALMA-09-029500 AlmaLinux OS 9 must not have the gssproxy package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove gssproxy
+dnf remove -y gssproxy
 :
 CIS_COMMANDS
 
@@ -1687,7 +1695,7 @@ cis_pkg absent nfs-utils
 CIS_CHECK
 setting 1.244 all review 'ALMA-09-030600 AlmaLinux OS 9 must not have the nfs-utils package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove nfs-utils
+dnf remove -y nfs-utils
 :
 CIS_COMMANDS
 
@@ -1696,13 +1704,13 @@ cis_pkg absent rsh
 CIS_CHECK
 setting 1.245 all review 'ALMA-09-030710 AlmaLinux OS 9 must not have the rsh package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove rsh
+dnf remove -y rsh
 :
 CIS_COMMANDS
 
 setting 1.246 all review 'ALMA-09-030820 AlmaLinux OS 9 must not install packages from the Extra Packages for Enterprise Linux (EPEL) repository.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove epel-release
+sudo dnf remove -y epel-release
 
 sudo dnf config-manager --set-disabled epel
 :
@@ -1713,7 +1721,7 @@ cis_pkg absent tuned
 CIS_CHECK
 setting 1.247 all review 'ALMA-09-030930 AlmaLinux OS 9 must not have the tuned package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove tuned
+dnf remove -y tuned
 :
 CIS_COMMANDS
 
@@ -1721,7 +1729,7 @@ setting 1.248 all review 'ALMA-09-031040 A graphical display manager must not be
 set -e
 systemctl isolate multi-user.target
 
-dnf remove "xorg*"
+dnf remove -y "xorg*"
 systemctl set-default multi-user.target
 :
 CIS_COMMANDS
@@ -1731,7 +1739,7 @@ cis_pkg absent ypserv
 CIS_CHECK
 setting 1.249 all review 'ALMA-09-031150 AlmaLinux OS 9 must not have the ypserv package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove ypserv
+dnf remove -y ypserv
 :
 CIS_COMMANDS
 
@@ -1740,7 +1748,7 @@ cis_pkg absent avahi
 CIS_CHECK
 setting 1.250 all review 'ALMA-09-031260 AlmaLinux OS 9 must not have the avahi package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove avahi
+dnf remove -y avahi
 :
 CIS_COMMANDS
 
@@ -1755,7 +1763,7 @@ cis_pkg present firewalld
 CIS_CHECK
 setting 1.252 all review 'ALMA-09-031700 AlmaLinux OS 9 must have the firewalld package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install firewalld
+dnf install -y firewalld
 :
 CIS_COMMANDS
 
@@ -1796,7 +1804,7 @@ cis_pkg present opensc
 CIS_CHECK
 setting 1.262 all review 'ALMA-09-033350 AlmaLinux OS 9 must have the opensc package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install opensc
+dnf install -y opensc
 :
 CIS_COMMANDS
 
@@ -1818,7 +1826,7 @@ cis_pkg present pcsc-lite
 CIS_CHECK
 setting 1.264 all review 'ALMA-09-033570 AlmaLinux OS 9 must have the pcsc-lite package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install pcsc-lite
+dnf install -y pcsc-lite
 :
 CIS_COMMANDS
 
@@ -1827,7 +1835,7 @@ cis_pkg present openssl-pkcs11
 CIS_CHECK
 setting 1.267 all review 'ALMA-09-034010 AlmaLinux OS 9 must have the openssl-pkcs11 package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install openssl-pkcs11
+dnf install -y openssl-pkcs11
 :
 CIS_COMMANDS
 
@@ -1870,7 +1878,7 @@ cis_pkg present usbguard
 CIS_CHECK
 setting 1.274 all review 'ALMA-09-035210 AlmaLinux OS 9 must have the USBGuard package installed.' 'the benchmark does not say that it can be automated; it can block keyboards and other USB devices' <<'CIS_COMMANDS'
 set -e
-dnf install usbguard
+dnf install -y usbguard
 :
 CIS_COMMANDS
 
@@ -1895,7 +1903,7 @@ cis_pkg absent autofs
 CIS_CHECK
 setting 1.277 all review 'ALMA-09-035550 AlmaLinux OS 9 must not have the autofs package installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove autofs
+dnf remove -y autofs
 :
 CIS_COMMANDS
 
@@ -1934,7 +1942,7 @@ cis_pkg present libreswan
 CIS_CHECK
 setting 1.307 all review 'ALMA-09-039510 The libreswan package must be installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install libreswan
+dnf install -y libreswan
 :
 CIS_COMMANDS
 
@@ -1943,7 +1951,7 @@ cis_pkg present rsyslog-gnutls
 CIS_CHECK
 setting 1.308 all review 'ALMA-09-039620 AlmaLinux OS 9 must have the packages required for encrypting offloaded audit logs installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install rsyslog-gnutls
+dnf install -y rsyslog-gnutls
 :
 CIS_COMMANDS
 
@@ -2033,7 +2041,7 @@ cis_pkg present policycoreutils
 CIS_CHECK
 setting 1.323 all review 'ALMA-09-042040 AlmaLinux OS 9 must have the policycoreutils package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install policycoreutils
+dnf install -y policycoreutils
 :
 CIS_COMMANDS
 
@@ -2072,7 +2080,7 @@ cis_pkg present openssh-server
 CIS_CHECK
 setting 1.330 all review 'ALMA-09-042920 All AlmaLinux OS 9 networked systems must have the OpenSSH server installed.' 'the benchmark does not say that it can be automated; it can cut off remote access' <<'CIS_COMMANDS'
 set -e
-dnf install openssh-server
+dnf install -y openssh-server
 :
 CIS_COMMANDS
 
@@ -2188,7 +2196,7 @@ CIS_COMMANDS
 
 setting 1.348 all review 'ALMA-09-045340 AlmaLinux OS 9 must have the Advanced Intrusion Detection Environment (AIDE) package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install aide
+dnf install -y aide
 
 /usr/sbin/aide --init
 
@@ -2260,7 +2268,7 @@ cis_pkg present audit
 CIS_CHECK
 setting 1.361 all review 'ALMA-09-047100 The audit package must be installed on AlmaLinux OS 9.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install audit
+dnf install -y audit
 :
 CIS_COMMANDS
 
@@ -2491,7 +2499,7 @@ cis_pkg present audispd-plugins
 CIS_CHECK
 setting 1.402 all review 'ALMA-09-052160 AlmaLinux OS 9 audispd-plugins package must be installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install audispd-plugins
+dnf install -y audispd-plugins
 :
 CIS_COMMANDS
 
@@ -2500,7 +2508,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 1.409 all review 'ALMA-09-052930 AlmaLinux OS 9 must have the rsyslog package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install rsyslog
+dnf install -y rsyslog
 :
 CIS_COMMANDS
 
@@ -2545,7 +2553,7 @@ cis_pkg present chrony
 CIS_CHECK
 setting 1.427 all review 'ALMA-09-055240 AlmaLinux OS 9 must have the chrony package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install chrony
+dnf install -y chrony
 :
 CIS_COMMANDS
 

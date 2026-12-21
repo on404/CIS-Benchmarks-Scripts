@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -540,7 +548,7 @@ cis_pkg absent rsh-server
 CIS_CHECK
 setting 1.14 all review 'UBTU-22-215030 The operating system must not have the "rsh-server" package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo apt-get remove rsh-server
+sudo apt-get remove -y rsh-server
 :
 CIS_COMMANDS
 
@@ -549,7 +557,7 @@ cis_pkg absent telnetd
 CIS_CHECK
 setting 1.15 all review 'UBTU-22-215035 The operating system must not have the "telnet" package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo apt-get remove telnetd
+sudo apt-get remove -y telnetd
 :
 CIS_COMMANDS
 
@@ -558,7 +566,7 @@ cis_pkg present ssh
 CIS_CHECK
 setting 1.55 all ready 'UBTU-22-255010 The operating system must have SSH installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt install ssh
+sudo apt install -y ssh
 :
 CIS_COMMANDS
 

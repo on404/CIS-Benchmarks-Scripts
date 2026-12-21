@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -540,7 +548,7 @@ cis_pkg present policycoreutils
 CIS_CHECK
 setting 1.3.1.8 all ready 'Ensure the operating system has the policycoreutils package installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install policycoreutils
+dnf install -y policycoreutils
 :
 CIS_COMMANDS
 
@@ -832,7 +840,7 @@ cis_pkg present tmux
 CIS_CHECK
 setting 1.9 all review 'Ensure the "tmux" package installed (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-dnf install tmux
+dnf install -y tmux
 :
 CIS_COMMANDS
 
@@ -841,7 +849,7 @@ cis_pkg present rng-tools
 CIS_CHECK
 setting 1.10 all ready 'Ensure the system has the packages required to enable the hardware random number generator entropy gatherer service (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install rng-tools
+dnf install -y rng-tools
 :
 CIS_COMMANDS
 
@@ -850,7 +858,7 @@ cis_pkg present mailx
 CIS_CHECK
 setting 1.11 all ready 'Ensure the mailx package is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install mailx
+dnf install -y mailx
 :
 CIS_COMMANDS
 
@@ -859,7 +867,7 @@ cis_pkg present opensc
 CIS_CHECK
 setting 1.12 all ready 'Ensure the operating system accepts PIV credentials (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install opensc
+dnf install -y opensc
 :
 CIS_COMMANDS
 
@@ -868,13 +876,13 @@ cis_pkg present openssl-pkcs11
 CIS_CHECK
 setting 1.13 all ready 'Ensure the operating system has the packages required for multifactor authentication (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install openssl-pkcs11
+dnf install -y openssl-pkcs11
 :
 CIS_COMMANDS
 
 setting 2.1.22 all review 'Ensure automated bug reporting tools are not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove abrt*
+dnf remove -y abrt*
 :
 CIS_COMMANDS
 
@@ -883,7 +891,7 @@ cis_pkg absent sendmail
 CIS_CHECK
 setting 2.1.24 all review 'Ensure the sendmail package is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove sendmail
+dnf remove -y sendmail
 :
 CIS_COMMANDS
 
@@ -892,7 +900,7 @@ cis_pkg absent rsh-server
 CIS_CHECK
 setting 2.1.25 all review 'Ensure the rsh-server package is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove rsh-server
+dnf remove -y rsh-server
 :
 CIS_COMMANDS
 
@@ -916,7 +924,7 @@ cis_pkg absent gssproxy
 CIS_CHECK
 setting 2.1.28 all review 'Ensure the gssproxy package has not been installed on the system (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove gssproxy
+dnf remove -y gssproxy
 :
 CIS_COMMANDS
 
@@ -925,7 +933,7 @@ cis_pkg absent iprutils
 CIS_CHECK
 setting 2.1.29 all review 'Ensure the iprutils package has not been installed on the system (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove iprutils
+dnf remove -y iprutils
 :
 CIS_COMMANDS
 
@@ -934,7 +942,7 @@ cis_pkg absent krb5-server
 CIS_CHECK
 setting 2.1.30 all review 'Ensure the krb5-server package has not been installed on the system (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove krb5-server
+dnf remove -y krb5-server
 :
 CIS_COMMANDS
 
@@ -943,7 +951,7 @@ cis_pkg absent tftp-server
 CIS_CHECK
 setting 2.1.31 all review 'Ensure a TFTP server has not been installed on the system (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove tftp-server
+dnf remove -y tftp-server
 :
 CIS_COMMANDS
 
@@ -952,7 +960,7 @@ cis_pkg absent tuned
 CIS_CHECK
 setting 2.1.32 all review 'Ensure the tuned package has not been installed on the system (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove tuned
+dnf remove -y tuned
 :
 CIS_COMMANDS
 
@@ -975,7 +983,7 @@ CIS_COMMANDS
 
 setting 2.2.6 all review 'Ensure krb5-workstation is not installed (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove krb5-workstation
+dnf remove -y krb5-workstation
 
 dnf update krb5-workstation
 :
@@ -986,7 +994,7 @@ cis_pkg present usbguard.x86_64
 CIS_CHECK
 setting 2.5.1 all review 'Ensure USBGuard is installed on the operating system (Automated)' 'it can block keyboards and other USB devices' <<'CIS_COMMANDS'
 set -e
-dnf install usbguard.x86_64
+dnf install -y usbguard.x86_64
 :
 CIS_COMMANDS
 
@@ -1012,7 +1020,7 @@ cis_pkg present fapolicyd.x86_64
 CIS_CHECK
 setting 2.6.1 all ready 'Ensure fapolicyd is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install fapolicyd.x86_64
+dnf install -y fapolicyd.x86_64
 :
 CIS_COMMANDS
 
@@ -1188,7 +1196,7 @@ cis_pkg present firewalld.noarch
 CIS_CHECK
 setting 4.1.7 all ready 'Ensure "firewalld" is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install firewalld.noarch
+dnf install -y firewalld.noarch
 :
 CIS_COMMANDS
 
@@ -1208,7 +1216,7 @@ cis_pkg present openssh-server.x86_64
 CIS_CHECK
 setting 5.1.1 all review 'Ensure openssh-server is installed (Automated)' 'it can cut off remote access' <<'CIS_COMMANDS'
 set -e
-dnf install openssh-server.x86_64
+dnf install -y openssh-server.x86_64
 :
 CIS_COMMANDS
 
@@ -1469,7 +1477,7 @@ CIS_COMMANDS
 
 setting 6.2.2.3 all review 'Ensure all remote access methods are monitored (Automated)' 'it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
 set -e
-! rpm -q rsyslog &>/dev/null && dnf install rsyslog
+! rpm -q rsyslog &>/dev/null && dnf install -y rsyslog
 
 systemctl reload-or-restart rsyslog.service
 :
@@ -1497,7 +1505,7 @@ cis_pkg present rsyslog-gnutls
 CIS_CHECK
 setting 6.2.2.12 all ready 'Ensure the operating system has the packages required for encrypting offloaded audit logs (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install rsyslog-gnutls
+yum install -y rsyslog-gnutls
 :
 CIS_COMMANDS
 

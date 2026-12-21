@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -1011,7 +1019,7 @@ cis_pkg present libselinux
 CIS_CHECK
 setting 1.5.1.1 all ready 'Ensure SELinux is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install libselinux
+yum install -y libselinux
 :
 CIS_COMMANDS
 
@@ -1034,7 +1042,7 @@ cis_pkg absent mcstrans
 CIS_CHECK
 setting 1.5.1.7 all review 'Ensure the MCS Translation Service (mcstrans) is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove mcstrans
+yum remove -y mcstrans
 :
 CIS_COMMANDS
 
@@ -1043,7 +1051,7 @@ cis_pkg absent setroubleshoot
 CIS_CHECK
 setting 1.5.1.8 server review 'Ensure SETroubleshoot is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove setroubleshoot
+yum remove -y setroubleshoot
 :
 CIS_COMMANDS
 
@@ -1135,7 +1143,7 @@ then
    fi
 }
 
-yum remove gdm
+yum remove -y gdm
 CIS_COMMANDS
 
 setting 1.7.3 all review 'Ensure GDM disable-user-list option is enabled (Automated)' 'a long script had wrapped lines; it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
@@ -1161,7 +1169,7 @@ setting 1.7.3 all review 'Ensure GDM disable-user-list option is enabled (Automa
    dconf update
 }
 
-yum remove gdm
+yum remove -y gdm
 CIS_COMMANDS
 
 setting 1.7.4 all review 'Ensure GDM screen locks when the user is idle (Automated)' 'a long script had wrapped lines; it also needs file content or a setting that is not a command; it comes with an example to adapt' <<'CIS_COMMANDS'
@@ -1339,7 +1347,7 @@ setting 1.7.6 server review 'Ensure GDM automatic mounting of removable media is
    fi
 }
 
-yum remove gdm
+yum remove -y gdm
 CIS_COMMANDS
 
 setting 1.7.7 server review 'Ensure GDM disabling automatic mounting of removable media is not overridden (Automated)' 'a long script had wrapped lines' <<'CIS_COMMANDS'
@@ -1516,7 +1524,7 @@ cis_pkg present chrony
 CIS_CHECK
 setting 2.1.1 all ready 'Ensure time synchronization is in use (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install chrony
+yum install -y chrony
 :
 CIS_COMMANDS
 
@@ -1535,7 +1543,7 @@ CIS_CHECK
 setting 2.2.1 server review 'Ensure autofs services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop autofs.service
-yum remove autofs
+yum remove -y autofs
 
 systemctl stop autofs.service
 systemctl mask autofs.service
@@ -1551,7 +1559,7 @@ CIS_CHECK
 setting 2.2.2 server review 'Ensure avahi daemon services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
-yum remove avahi
+yum remove -y avahi
 
 systemctl stop avahi-daemon.socket avahi-daemon.service
 systemctl mask avahi-daemon.socket avahi-daemon.service
@@ -1567,7 +1575,7 @@ CIS_CHECK
 setting 2.2.3 all review 'Ensure dhcp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop dhcpd.service dhcpd6.service
-yum remove dhcp
+yum remove -y dhcp
 
 systemctl stop dhcpd.service dhcpd6.service
 systemctl mask dhcpd.service dhcpd6.service
@@ -1583,7 +1591,7 @@ CIS_CHECK
 setting 2.2.4 all review 'Ensure dns server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop named.service
-yum remove bind
+yum remove -y bind
 
 systemctl stop named.service
 systemctl mask named.service
@@ -1599,7 +1607,7 @@ CIS_CHECK
 setting 2.2.5 all review 'Ensure dnsmasq services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop dnsmasq.service
-yum remove dnsmasq
+yum remove -y dnsmasq
 
 systemctl stop dnsmasq.service
 systemctl mask dnsmasq.service
@@ -1615,7 +1623,7 @@ CIS_CHECK
 setting 2.2.6 all review 'Ensure samba file server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop smb.service
-yum remove samba
+yum remove -y samba
 
 systemctl stop smb.service
 systemctl mask smb.service
@@ -1631,7 +1639,7 @@ CIS_CHECK
 setting 2.2.7 all review 'Ensure ftp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop vsftpd.service
-yum remove vsftpd
+yum remove -y vsftpd
 
 systemctl stop vsftpd.service
 systemctl mask vsftpd.service
@@ -1647,7 +1655,7 @@ CIS_CHECK
 setting 2.2.8 all review 'Ensure message access server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop dovecot.socket dovecot.service cyrus-imapd.service
-yum remove dovecot cyrus-imapd
+yum remove -y dovecot cyrus-imapd
 
 systemctl stop dovecot.socket dovecot.service cyrus-imapd.service
 systemctl mask dovecot.socket dovecot.service cyrus-imapd.service
@@ -1663,7 +1671,7 @@ CIS_CHECK
 setting 2.2.9 all review 'Ensure network file system services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop nfs-server.service
-yum remove nfs-utils
+yum remove -y nfs-utils
 
 systemctl stop nfs-server.service
 systemctl mask nfs-server.service
@@ -1679,7 +1687,7 @@ CIS_CHECK
 setting 2.2.10 all review 'Ensure nis server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop ypserv.service
-yum remove ypserv
+yum remove -y ypserv
 
 systemctl stop ypserv.service
 systemctl mask ypserv.service
@@ -1695,7 +1703,7 @@ CIS_CHECK
 setting 2.2.11 server review 'Ensure print server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop cups.socket cups.service
-yum remove cups
+yum remove -y cups
 
 systemctl stop cups.socket cups.service
 systemctl mask cups.socket cups.service
@@ -1711,7 +1719,7 @@ CIS_CHECK
 setting 2.2.12 all review 'Ensure rpcbind services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop rpcbind.socket rpcbind.service
-yum remove rpcbind
+yum remove -y rpcbind
 
 systemctl stop rpcbind.socket rpcbind.service
 systemctl mask rpcbind.socket rpcbind.service
@@ -1727,7 +1735,7 @@ CIS_CHECK
 setting 2.2.13 all review 'Ensure rsync services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop rsyncd.socket rsyncd.service
-yum remove rsync
+yum remove -y rsync
 
 systemctl stop rsyncd.socket rsyncd.service
 systemctl mask rsyncd.socket rsyncd.service
@@ -1743,7 +1751,7 @@ CIS_CHECK
 setting 2.2.14 all review 'Ensure snmp services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop snmpd.service
-yum remove net-snmp
+yum remove -y net-snmp
 
 systemctl stop snmpd.service
 systemctl mask snmpd.service
@@ -1759,7 +1767,7 @@ CIS_CHECK
 setting 2.2.15 all review 'Ensure telnet server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop telnet.socket
-yum remove telnet-server
+yum remove -y telnet-server
 
 systemctl stop telnet.socket
 systemctl mask telnet.socket
@@ -1775,7 +1783,7 @@ CIS_CHECK
 setting 2.2.16 all review 'Ensure tftp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop tftp.socket tftp.service
-yum remove tftp-server
+yum remove -y tftp-server
 
 systemctl stop tftp.socket tftp.service
 systemctl mask tftp.socket tftp.service
@@ -1791,7 +1799,7 @@ CIS_CHECK
 setting 2.2.17 all review 'Ensure web proxy server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop squid.service
-yum remove squid
+yum remove -y squid
 
 systemctl stop squid.service
 systemctl mask squid.service
@@ -1807,7 +1815,7 @@ CIS_CHECK
 setting 2.2.18 all review 'Ensure web server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop httpd.socket httpd.service nginx.service
-yum remove httpd nginx
+yum remove -y httpd nginx
 
 systemctl stop httpd.socket httpd.service nginx.service
 systemctl mask httpd.socket httpd.service nginx.service
@@ -1823,7 +1831,7 @@ CIS_CHECK
 setting 2.2.19 all review 'Ensure xinetd services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop xinetd.service
-yum remove xinetd
+yum remove -y xinetd
 
 systemctl stop xinetd.service
 systemctl mask xinetd.service
@@ -1839,7 +1847,7 @@ CIS_COMMANDS
 setting 2.2.22 all review 'Ensure only approved services are listening on a network interface (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop <service_name>.socket <service_name>.service
-yum remove <package_name>
+yum remove -y <package_name>
 
 systemctl stop <service_name>.socket <service_name>.service
 systemctl mask <service_name>.socket <service_name>.service
@@ -1851,7 +1859,7 @@ cis_pkg absent ftp
 CIS_CHECK
 setting 2.3.1 all review 'Ensure ftp client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove ftp
+yum remove -y ftp
 :
 CIS_COMMANDS
 
@@ -1860,7 +1868,7 @@ cis_pkg absent ypbind
 CIS_CHECK
 setting 2.3.3 all review 'Ensure nis client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove ypbind
+yum remove -y ypbind
 :
 CIS_COMMANDS
 
@@ -1869,7 +1877,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.3.4 all review 'Ensure telnet client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove telnet
+yum remove -y telnet
 :
 CIS_COMMANDS
 
@@ -1878,7 +1886,7 @@ cis_pkg absent tftp
 CIS_CHECK
 setting 2.3.5 all review 'Ensure tftp client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove tftp
+yum remove -y tftp
 :
 CIS_COMMANDS
 
@@ -1918,7 +1926,7 @@ CIS_CHECK
 setting 3.1.3 server review 'Ensure bluetooth services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop bluetooth.service
-yum remove bluez
+yum remove -y bluez
 
 systemctl stop bluetooth.service
 systemctl mask bluetooth.service
@@ -2140,7 +2148,7 @@ cis_pkg present nftables
 CIS_CHECK
 setting 3.4.1.1 all ready 'Ensure iptables is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install nftables
+yum install -y nftables
 :
 CIS_COMMANDS
 
@@ -2157,17 +2165,17 @@ cis_svc masked firewalld.service nftables.service
 CIS_CHECK
 setting 3.4.1.2 all review 'Ensure a single firewall configuration utility is in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-yum remove nftables iptables-services
+yum remove -y nftables iptables-services
 
 systemctl stop nftables.service iptables.service ip6tables.service
 systemctl mask nftables.service iptables.service ip6tables.service
 
-yum remove firewalld iptables-services
+yum remove -y firewalld iptables-services
 
 systemctl stop firewalld.service iptables.service ip6tables.service
 systemctl mask firewalld.service iptables.service ip6tables.service
 
-yum remove firewalld nftables
+yum remove -y firewalld nftables
 
 systemctl stop firewalld.service nftables.service
 systemctl mask firewalld.service nftables.service
@@ -2179,7 +2187,7 @@ cis_pkg present firewalld iptables
 CIS_CHECK
 setting 3.4.2.1 all ready 'Ensure firewalld is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install firewalld iptables
+yum install -y firewalld iptables
 :
 CIS_COMMANDS
 
@@ -2223,7 +2231,7 @@ cis_pkg present nftables
 CIS_CHECK
 setting 3.4.3.1 all ready 'Ensure nftables is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install nftables
+yum install -y nftables
 :
 CIS_COMMANDS
 
@@ -2301,7 +2309,7 @@ cis_pkg present iptables iptables-services
 CIS_CHECK
 setting 3.4.4.1.1 all review 'Ensure iptables packages are installed (Automated)' 'a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-yum install iptables iptables-services
+yum install -y iptables iptables-services
 :
 CIS_COMMANDS
 
@@ -2648,7 +2656,7 @@ cis_pkg present sudo
 CIS_CHECK
 setting 4.3.1 all ready 'Ensure sudo is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install sudo
+yum install -y sudo
 :
 CIS_COMMANDS
 
@@ -2669,7 +2677,7 @@ cis_pkg present libpwquality
 CIS_CHECK
 setting 4.4.1.2 all ready 'Ensure libpwquality is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install libpwquality
+yum install -y libpwquality
 :
 CIS_COMMANDS
 
@@ -2833,7 +2841,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 5.1.1.1 all ready 'Ensure rsyslog is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install rsyslog
+yum install -y rsyslog
 :
 CIS_COMMANDS
 
@@ -2882,7 +2890,7 @@ cis_pkg present system-journal-gateway
 CIS_CHECK
 setting 5.1.2.1.1 all review 'Ensure systemd-journal-remote is installed (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-yum install system-journal-gateway
+yum install -y system-journal-gateway
 :
 CIS_COMMANDS
 
@@ -3037,7 +3045,7 @@ CIS_COMMANDS
 
 setting 5.3.1 all ready 'Ensure AIDE is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install aide
+yum install -y aide
 
 aide --init
 mv /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz

@@ -1,4 +1,4 @@
-# Remediation steps - CIS Apache Tomcat 8 Benchmark v1.0.0
+# Remediation steps - CIS Apache Tomcat 8 Benchmark v1.0.0 (archived)
 
 Text between `<` and `>` is a placeholder to replace with your own value.
 

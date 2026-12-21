@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -518,7 +526,7 @@ cis_pkg absent setroubleshoot
 CIS_CHECK
 setting 1.6.1.4 all review 'Ensure SETroubleshoot is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove setroubleshoot
+yum remove -y setroubleshoot
 :
 CIS_COMMANDS
 
@@ -527,7 +535,7 @@ cis_pkg absent mcstrans
 CIS_CHECK
 setting 1.6.1.5 all review 'Ensure the MCS Translation Service (mcstrans) is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove mcstrans
+yum remove -y mcstrans
 :
 CIS_COMMANDS
 
@@ -536,7 +544,7 @@ cis_pkg present libselinux
 CIS_CHECK
 setting 1.6.2 all ready 'Ensure SELinux is installed (Scored)' '' <<'CIS_COMMANDS'
 set -e
-yum install libselinux
+yum install -y libselinux
 :
 CIS_COMMANDS
 

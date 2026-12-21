@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -613,17 +621,17 @@ setting 4.4 all review 'Disable Prelink (Scored)' 'it removes software, so check
 set -e
 /usr/sbin/prelink -ua
 
-apt-get purge prelink
+apt-get purge -y prelink
 :
 CIS_COMMANDS
 
 setting 4.5 all review 'Activate AppArmor (Scored)' 'it also needs file content or a setting that is not a command; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get install apparmor apparmor-utils
+apt-get install -y apparmor apparmor-utils
 
 aa-enforce /etc/apparmor.d/*
 
-apt-get purge nis
+apt-get purge -y nis
 :
 CIS_COMMANDS
 
@@ -632,7 +640,7 @@ cis_pkg absent rsh-client rsh-reload-client
 CIS_CHECK
 setting 5.1.3 all review 'Ensure rsh client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get purge rsh-client rsh-reload-client
+apt-get purge -y rsh-client rsh-reload-client
 :
 CIS_COMMANDS
 
@@ -641,13 +649,13 @@ cis_pkg absent talk
 CIS_CHECK
 setting 5.1.5 all review 'Ensure talk client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get purge talk
+apt-get purge -y talk
 :
 CIS_COMMANDS
 
 setting 6.1 all review 'Ensure the X Window system is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get purge xserver-xorg-core*
+apt-get purge -y xserver-xorg-core*
 :
 CIS_COMMANDS
 
@@ -670,7 +678,7 @@ cis_pkg present ntp
 CIS_CHECK
 setting 6.5 all review 'Configure Network Time Protocol (NTP) (Scored)' 'it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
 set -e
-apt-get install ntp
+apt-get install -y ntp
 :
 CIS_COMMANDS
 
@@ -679,7 +687,7 @@ cis_pkg absent slapd
 CIS_CHECK
 setting 6.6 all review 'Ensure LDAP is not enabled (Not Scored)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get purge slapd
+apt-get purge -y slapd
 :
 CIS_COMMANDS
 
@@ -718,7 +726,7 @@ cis_pkg absent biosdevname
 CIS_CHECK
 setting 6.17 all review 'Ensure Biosdevname is not enabled (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get purge biosdevname
+apt-get purge -y biosdevname
 :
 CIS_COMMANDS
 
@@ -854,7 +862,7 @@ CIS_COMMANDS
 
 setting 7.4.1 all review 'Install TCP Wrappers (Scored)' 'it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
-apt-get install tcpd
+apt-get install -y tcpd
 
 ldd <path-to-daemon> | grep libwrap.so
 :
@@ -946,7 +954,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 8.2.1 all ready 'Install the rsyslog package (Scored)' '' <<'CIS_COMMANDS'
 set -e
-apt-get install rsyslog
+apt-get install -y rsyslog
 :
 CIS_COMMANDS
 

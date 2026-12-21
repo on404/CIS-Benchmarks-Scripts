@@ -1,6 +1,6 @@
-# CIS Microsoft Windows Server 2012 R2 Benchmark v2.2.0 (archived)
+# CIS Microsoft Windows Server 2012 R2 Benchmark v2.2.0 (archived) (archived)
 
-Working files for the CIS Microsoft Windows Server 2012 R2 Benchmark v2.2.0 (archived).
+Working files for the CIS Microsoft Windows Server 2012 R2 Benchmark v2.2.0 (archived) (archived).
 
 ## Files
 

@@ -1,4 +1,4 @@
-# Remediation steps - CIS Microsoft SQL Server 2014 Benchmark v1.1.0
+# Remediation steps - CIS Microsoft SQL Server 2014 Benchmark v1.1.0 (archived)
 
 Text between `<` and `>` is a placeholder to replace with your own value.
 

@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -642,13 +650,13 @@ setting 1.1.23 server review 'Disable Automounting (Automated)' 'it has alternat
 set -e
 systemctl --now disable autofs
 
-apt purge autofs
+apt purge -y autofs
 :
 CIS_COMMANDS
 
 setting 1.3.1 all ready 'Ensure AIDE is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install aide aide-common
+apt install -y aide aide-common
 
 aideinit
 mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db
@@ -718,7 +726,7 @@ setting 1.5.3 all review 'Ensure prelink is disabled (Automated)' 'it removes so
 set -e
 prelink -ua
 
-apt purge prelink
+apt purge -y prelink
 :
 CIS_COMMANDS
 
@@ -738,7 +746,7 @@ cis_pkg present apparmor
 CIS_CHECK
 setting 1.6.1.1 all ready 'Ensure AppArmor is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install apparmor
+apt install -y apparmor
 :
 CIS_COMMANDS
 
@@ -831,16 +839,16 @@ cis_pkg present ntp
 CIS_CHECK
 setting 2.1.1.1 all ready 'Ensure time synchronization is in use (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install chrony
+apt install -y chrony
 
-apt install ntp
+apt install -y ntp
 :
 CIS_COMMANDS
 
 setting 2.1.1.2 all review 'Ensure systemd-timesyncd is configured (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge ntp
-apt purge chrony
+apt purge -y ntp
+apt purge -y chrony
 
 systemctl enable systemd-timesyncd.service
 
@@ -856,7 +864,7 @@ cis_svc stopped systemd-timesyncd
 CIS_CHECK
 setting 2.1.1.3 all review 'Ensure chrony is configured (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge ntp
+apt purge -y ntp
 
 systemctl --now mask systemd-timesyncd
 :
@@ -869,7 +877,7 @@ cis_svc stopped systemd-timesyncd
 CIS_CHECK
 setting 2.1.1.4 all review 'Ensure ntp is configured (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge chrony
+apt purge -y chrony
 
 systemctl --now mask systemd-timesyncd
 :
@@ -877,7 +885,7 @@ CIS_COMMANDS
 
 setting 2.1.2 server review 'Ensure X Window System is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge xserver-xorg*
+apt purge -y xserver-xorg*
 :
 CIS_COMMANDS
 
@@ -890,7 +898,7 @@ setting 2.1.3 all review 'Ensure Avahi Server is not installed (Automated)' 'it 
 set -e
 systemctl stop avahi-daaemon.service
 systemctl stop avahi-daemon.socket
-apt purge avahi-daemon
+apt purge -y avahi-daemon
 :
 CIS_COMMANDS
 
@@ -899,7 +907,7 @@ cis_pkg absent cups
 CIS_CHECK
 setting 2.1.4 server review 'Ensure CUPS is not installed (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge cups
+apt purge -y cups
 :
 CIS_COMMANDS
 
@@ -908,7 +916,7 @@ cis_pkg absent isc-dhcp-server
 CIS_CHECK
 setting 2.1.5 all review 'Ensure DHCP Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge isc-dhcp-server
+apt purge -y isc-dhcp-server
 :
 CIS_COMMANDS
 
@@ -917,7 +925,7 @@ cis_pkg absent slapd
 CIS_CHECK
 setting 2.1.6 all review 'Ensure LDAP server is not installed (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge slapd
+apt purge -y slapd
 :
 CIS_COMMANDS
 
@@ -926,7 +934,7 @@ cis_pkg absent nfs-kernel-server
 CIS_CHECK
 setting 2.1.7 all review 'Ensure NFS is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge nfs-kernel-server
+apt purge -y nfs-kernel-server
 :
 CIS_COMMANDS
 
@@ -935,7 +943,7 @@ cis_pkg absent bind9
 CIS_CHECK
 setting 2.1.8 all review 'Ensure DNS Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge bind9
+apt purge -y bind9
 :
 CIS_COMMANDS
 
@@ -944,7 +952,7 @@ cis_pkg absent vsftpd
 CIS_CHECK
 setting 2.1.9 all review 'Ensure FTP Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge vsftpd
+apt purge -y vsftpd
 :
 CIS_COMMANDS
 
@@ -953,7 +961,7 @@ cis_pkg absent apache2
 CIS_CHECK
 setting 2.1.10 all review 'Ensure HTTP server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge apache2
+apt purge -y apache2
 :
 CIS_COMMANDS
 
@@ -962,7 +970,7 @@ cis_pkg absent dovecot-imapd dovecot-pop3d
 CIS_CHECK
 setting 2.1.11 all review 'Ensure IMAP and POP3 server are not installed (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge dovecot-imapd dovecot-pop3d
+apt purge -y dovecot-imapd dovecot-pop3d
 :
 CIS_COMMANDS
 
@@ -971,7 +979,7 @@ cis_pkg absent samba
 CIS_CHECK
 setting 2.1.12 all review 'Ensure Samba is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge samba
+apt purge -y samba
 :
 CIS_COMMANDS
 
@@ -980,7 +988,7 @@ cis_pkg absent squid
 CIS_CHECK
 setting 2.1.13 all review 'Ensure HTTP Proxy Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge squid
+apt purge -y squid
 :
 CIS_COMMANDS
 
@@ -989,7 +997,7 @@ cis_pkg absent snmpd
 CIS_CHECK
 setting 2.1.14 all review 'Ensure SNMP Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge snmpd
+apt purge -y snmpd
 :
 CIS_COMMANDS
 
@@ -1004,7 +1012,7 @@ cis_pkg absent rsync
 CIS_CHECK
 setting 2.1.16 all review 'Ensure rsync service is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge rsync
+apt purge -y rsync
 :
 CIS_COMMANDS
 
@@ -1013,7 +1021,7 @@ cis_pkg absent nis
 CIS_CHECK
 setting 2.1.17 all review 'Ensure NIS Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge nis
+apt purge -y nis
 :
 CIS_COMMANDS
 
@@ -1022,7 +1030,7 @@ cis_pkg absent nis
 CIS_CHECK
 setting 2.2.1 all review 'Ensure NIS Client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge nis
+apt purge -y nis
 :
 CIS_COMMANDS
 
@@ -1031,7 +1039,7 @@ cis_pkg absent rsh-client
 CIS_CHECK
 setting 2.2.2 all review 'Ensure rsh client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge rsh-client
+apt purge -y rsh-client
 :
 CIS_COMMANDS
 
@@ -1040,7 +1048,7 @@ cis_pkg absent talk
 CIS_CHECK
 setting 2.2.3 all review 'Ensure talk client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge talk
+apt purge -y talk
 :
 CIS_COMMANDS
 
@@ -1049,7 +1057,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.2.4 all review 'Ensure telnet client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge telnet
+apt purge -y telnet
 :
 CIS_COMMANDS
 
@@ -1058,7 +1066,7 @@ cis_pkg absent ldap-utils
 CIS_CHECK
 setting 2.2.5 all review 'Ensure LDAP client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge ldap-utils
+apt purge -y ldap-utils
 :
 CIS_COMMANDS
 
@@ -1067,13 +1075,13 @@ cis_pkg absent rpcbind
 CIS_CHECK
 setting 2.2.6 all review 'Ensure RPC is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge rpcbind
+apt purge -y rpcbind
 :
 CIS_COMMANDS
 
 setting 2.3 all review 'Ensure nonessential services are removed or masked (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge <package_name>
+apt purge -y <package_name>
 
 systemctl --now mask <service_name>
 :
@@ -1232,7 +1240,7 @@ cis_pkg present ufw
 CIS_CHECK
 setting 3.5.1.1 all ready 'Ensure ufw is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install ufw
+apt install -y ufw
 :
 CIS_COMMANDS
 
@@ -1241,7 +1249,7 @@ cis_pkg absent iptables-persistent
 CIS_CHECK
 setting 3.5.1.2 all review 'Ensure iptables-persistent is not installed with ufw (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge iptables-persistent
+apt purge -y iptables-persistent
 :
 CIS_COMMANDS
 
@@ -1285,13 +1293,13 @@ cis_pkg present nftables
 CIS_CHECK
 setting 3.5.2.1 all ready 'Ensure nftables is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install nftables
+apt install -y nftables
 :
 CIS_COMMANDS
 
 setting 3.5.2.2 all review 'Ensure ufw is uninstalled or disabled with nftables (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge ufw
+apt purge -y ufw
 
 ufw disable
 :
@@ -1374,7 +1382,7 @@ cis_pkg present iptables iptables-persistent
 CIS_CHECK
 setting 3.5.3.1.1 all review 'Ensure iptables packages are installed (Automated)' 'a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-apt install iptables iptables-persistent
+apt install -y iptables iptables-persistent
 :
 CIS_COMMANDS
 
@@ -1383,13 +1391,13 @@ cis_pkg absent nftables
 CIS_CHECK
 setting 3.5.3.1.2 all review 'Ensure nftables is not installed with iptables (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge nftables
+apt purge -y nftables
 :
 CIS_COMMANDS
 
 setting 3.5.3.1.3 all review 'Ensure ufw is uninstalled or disabled with iptables (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge ufw
+apt purge -y ufw
 
 ufw disable
 :
@@ -1466,7 +1474,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 4.2.1.1 all ready 'Ensure rsyslog is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install rsyslog
+apt install -y rsyslog
 :
 CIS_COMMANDS
 
@@ -1611,9 +1619,9 @@ cis_pkg present sudo-ldap
 CIS_CHECK
 setting 5.2.1 all review 'Ensure sudo is installed (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-apt install sudo
+apt install -y sudo
 
-apt install sudo-ldap
+apt install -y sudo-ldap
 :
 CIS_COMMANDS
 
@@ -1647,7 +1655,7 @@ cis_pkg present libpam-pwquality
 CIS_CHECK
 setting 5.4.1 all review 'Ensure password creation requirements are configured (Automated)' 'it also needs file content or a setting that is not a command; it has alternatives or conditions; a file has to be edited' <<'CIS_COMMANDS'
 set -e
-apt install libpam-pwquality
+apt install -y libpam-pwquality
 :
 CIS_COMMANDS
 

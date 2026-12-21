@@ -6,8 +6,8 @@ Working files for the CIS Microsoft Office Outlook 2013 Benchmark v1.1.0 (archiv
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_Office_Outlook_2013_Benchmark__imported__v1.1.0_ARCHIVE.xlsx` | All 75 recommendations with their audit and remediation details |
-| `CIS_Microsoft_Office_Outlook_2013_Benchmark__imported__v1.1.0_ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_Microsoft_Office_Outlook_2013_Benchmark_v1.1.0_ARCHIVE.xlsx` | All 75 recommendations with their audit and remediation details |
+| `CIS_Microsoft_Office_Outlook_2013_Benchmark_v1.1.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

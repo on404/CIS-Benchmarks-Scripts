@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -530,7 +538,7 @@ cis_pkg present aide
 CIS_CHECK
 setting 1.6 all ready 'UBTU-24-100100 The operating system must use a file integrity tool to verify correct operation of all security functions. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt install aide
+sudo apt install -y aide
 :
 CIS_COMMANDS
 
@@ -562,7 +570,7 @@ cis_svc running rsyslog.service
 CIS_CHECK
 setting 1.10 all ready 'UBTU-24-100200 The operating system must be configured to preserve log records from failure events. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install rsyslog
+sudo apt-get install -y rsyslog
 
 sudo systemctl enable rsyslog.service --now
 :
@@ -588,7 +596,7 @@ cis_pkg present auditd
 CIS_CHECK
 setting 1.13 all ready 'UBTU-24-100400 The operating system must have the "auditd" package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install auditd
+sudo apt-get install -y auditd
 :
 CIS_COMMANDS
 
@@ -608,7 +616,7 @@ cis_pkg present apparmor
 CIS_CHECK
 setting 1.16 all ready 'UBTU-24-100500 The operating system must have the "apparmor" package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install apparmor
+sudo apt-get install -y apparmor
 :
 CIS_COMMANDS
 
@@ -691,7 +699,7 @@ cis_pkg present opensc-pkcs11
 CIS_CHECK
 setting 1.29 all ready 'UBTU-24-100900 The operating system must accept personal identity verification (PIV) credentials. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install opensc-pkcs11
+sudo apt-get install -y opensc-pkcs11
 :
 CIS_COMMANDS
 
@@ -700,7 +708,7 @@ cis_pkg present libpam-pkcs11
 CIS_CHECK
 setting 1.30 all ready 'UBTU-24-100910 The operating system must accept Personal Identity Verification (PIV) credentials managed through the Privileged Access Management (PAM) framework. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install libpam-pkcs11
+sudo apt-get install -y libpam-pkcs11
 :
 CIS_COMMANDS
 
@@ -709,7 +717,7 @@ cis_pkg present vlock
 CIS_CHECK
 setting 1.31 all ready 'UBTU-24-101000 The operating system must allow users to directly initiate a session lock for all connection types. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install vlock
+sudo apt-get install -y vlock
 :
 CIS_COMMANDS
 
@@ -959,7 +967,7 @@ sudo systemctl restart sshd.service
 :
 CIS_COMMANDS
 
-setting 1.102 all ready 'UBTU-24-600060 The operating system must use DOD PKI-established certificate authorities for verification of the establishment of protected sessions. (Automated)' '' <<'CIS_COMMANDS'
+setting 1.102 all review 'UBTU-24-600060 The operating system must use DOD PKI-established certificate authorities for verification of the establishment of protected sessions. (Automated)' 'it turns off every trusted certificate authority except DoD PKI, so HTTPS and apt stop working unless the DoD certificates are installed first' <<'CIS_COMMANDS'
 set -e
 sudo sed -i -E 's/^([^!#]+)/!\1/' /etc/ca-certificates.conf
 
@@ -1379,7 +1387,7 @@ CIS_COMMANDS
 
 setting 1.181 all ready 'UBTU-24-901260 The operating system must have directories that contain system commands set to a mode of "755" or less permissive. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo find /bin /sbin /usr/bin /usr/sbin /usr/local/bin /usr/local/sbin -perm /022 -type d -exec chmod -R 755 '{}' \;
+sudo find /bin /sbin /usr/bin /usr/sbin /usr/local/bin /usr/local/sbin -perm /022 -type d -exec chmod 755 '{}' \;
 :
 CIS_COMMANDS
 

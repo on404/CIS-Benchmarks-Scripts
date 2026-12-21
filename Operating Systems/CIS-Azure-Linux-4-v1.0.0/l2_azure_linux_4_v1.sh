@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -784,7 +792,7 @@ CIS_CHECK
 setting 2.1.3 server review 'Ensure cockpit web services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop cockpit.socket cockpit.service
-dnf remove cockpit-ws
+dnf remove -y cockpit-ws
 
 systemctl stop cockpit.socket cockpit.service
 systemctl mask cockpit.socket cockpit.service
@@ -793,9 +801,9 @@ CIS_COMMANDS
 
 setting 2.1.20 server review 'Ensure Xwayland is not in use (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove --assumeno xorg-x11-server-Xwayland
+dnf remove -y --assumeno xorg-x11-server-Xwayland
 
-dnf remove xorg-x11-server-Xwayland
+dnf remove -y xorg-x11-server-Xwayland
 :
 CIS_COMMANDS
 
@@ -804,7 +812,7 @@ cis_pkg absent openldap-clients
 CIS_CHECK
 setting 2.2.2 server review 'Ensure ldap client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove openldap-clients
+dnf remove -y openldap-clients
 :
 CIS_COMMANDS
 
@@ -894,7 +902,7 @@ cis_pkg present firewalld
 CIS_CHECK
 setting 4.1.1 server ready 'Ensure firewalld is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install firewalld
+dnf install -y firewalld
 :
 CIS_COMMANDS
 
@@ -973,7 +981,7 @@ systemctl stop nftables.service
 systemctl --now disable nftables.service
 systemctl mask nftables.service
 
-dnf remove iptables-services
+dnf remove -y iptables-services
 
 firewall-cmd --reload
 :
@@ -1041,9 +1049,9 @@ cis_pkg present rsyslog-openssl
 CIS_CHECK
 setting 6.1.2.10 server ready 'Ensure a rsyslog TLS network stream driver is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install rsyslog-gnutls
+dnf install -y rsyslog-gnutls
 
-dnf install rsyslog-openssl
+dnf install -y rsyslog-openssl
 :
 CIS_COMMANDS
 
@@ -1095,7 +1103,7 @@ cis_pkg present audit audit-libs
 CIS_CHECK
 setting 6.2.1.1 server ready 'Ensure auditd packages are installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install audit audit-libs
+dnf install -y audit audit-libs
 :
 CIS_COMMANDS
 
@@ -1676,7 +1684,7 @@ CIS_COMMANDS
 
 setting 6.3.1 server ready 'Ensure AIDE is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install aide
+dnf install -y aide
 
 aide --init
 

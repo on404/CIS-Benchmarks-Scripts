@@ -6,8 +6,8 @@ Working files for the CIS Arista EOS Benchmark v1.0.0.
 
 | File | What it is |
 | --- | --- |
-| `CIS_Arista_EOS_benchmark_v1.0.0.xlsx` | All 33 recommendations with their audit and remediation details |
-| `CIS_Arista_EOS_benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `CIS_Arista_EOS_Benchmark_v1.0.0.xlsx` | All 33 recommendations with their audit and remediation details |
+| `CIS_Arista_EOS_Benchmark_v1.0.0.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -530,7 +538,7 @@ cis_pkg absent setroubleshoot
 CIS_CHECK
 setting 1.6.1.4 server review 'Ensure SETroubleshoot is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove setroubleshoot
+zypper remove -y setroubleshoot
 :
 CIS_COMMANDS
 
@@ -539,7 +547,7 @@ cis_pkg absent mcstrans
 CIS_CHECK
 setting 1.6.1.5 all review 'Ensure the MCS Translation Service (mcstrans) is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove mcstrans
+zypper remove -y mcstrans
 :
 CIS_COMMANDS
 
@@ -555,8 +563,8 @@ cis_pkg present libapparmor1 apparmor-utils
 CIS_CHECK
 setting 1.6.3 all review 'Ensure SELinux or AppArmor are installed (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-zypper install libselinux1
-zypper install libapparmor1 apparmor-utils
+zypper install -y libselinux1
+zypper install -y libapparmor1 apparmor-utils
 :
 CIS_COMMANDS
 

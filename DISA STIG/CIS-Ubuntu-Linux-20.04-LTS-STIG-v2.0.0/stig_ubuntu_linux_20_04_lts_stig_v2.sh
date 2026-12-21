@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -545,7 +553,7 @@ cis_svc running apparmor.service
 CIS_CHECK
 setting 1.5.1.3 all review 'Ensure AppArmor is installed, enabled, and active (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-apt-get install apparmor
+apt-get install -y apparmor
 systemctl enable apparmor.service
 
 systemctl start apparmor.service
@@ -576,7 +584,7 @@ cis_pkg present vlock
 CIS_CHECK
 setting 1.8.1 all review 'Ensure vlock is installed (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-apt install vlock
+apt install -y vlock
 :
 CIS_COMMANDS
 
@@ -585,7 +593,7 @@ cis_pkg present mcafeetp
 CIS_CHECK
 setting 1.8.2 all review 'Ensure Endpoint Security for Linux Threat Prevention is installed (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-apt-get install mcafeetp
+apt-get install -y mcafeetp
 :
 CIS_COMMANDS
 
@@ -612,7 +620,7 @@ cis_pkg absent telnetd
 CIS_CHECK
 setting 2.2.17 all review 'Ensure telnetd is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get remove telnetd
+apt-get remove -y telnetd
 :
 CIS_COMMANDS
 
@@ -621,7 +629,7 @@ cis_pkg absent rsh-server
 CIS_CHECK
 setting 2.2.19 all review 'Ensure rsh-server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get remove rsh-server
+apt-get remove -y rsh-server
 :
 CIS_COMMANDS
 
@@ -644,7 +652,7 @@ cis_svc running sshd.service
 CIS_CHECK
 setting 4.2.1 all ready 'Ensure SSH is installed and active (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install ssh
+apt install -y ssh
 
 systemctl enable sshd.service
 
@@ -727,7 +735,7 @@ cis_pkg present libpam-pkcs11
 CIS_CHECK
 setting 4.4.6.1 all ready 'Ensure the libpam-pkcs11 package is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install libpam-pkcs11
+apt install -y libpam-pkcs11
 :
 CIS_COMMANDS
 
@@ -736,7 +744,7 @@ cis_pkg present opensc-pkcs11
 CIS_CHECK
 setting 4.4.6.2 all ready 'Ensure the opensc-pcks11 is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt-get install opensc-pkcs11
+apt-get install -y opensc-pkcs11
 :
 CIS_COMMANDS
 
@@ -772,9 +780,9 @@ sudo passwd -e [UserName]
 :
 CIS_COMMANDS
 
-setting 4.6 all ready 'Ensure /etc/ssl/certs only contains certificate files whose sha256 fingerprint match the fingerprint of DoD PKI-established certificate authorities (Automated)' '' <<'CIS_COMMANDS'
+setting 4.6 all review 'Ensure /etc/ssl/certs only contains certificate files whose sha256 fingerprint match the fingerprint of DoD PKI-established certificate authorities (Automated)' 'it turns off every trusted certificate authority except DoD PKI, so HTTPS and apt stop working unless the DoD certificates are installed first' <<'CIS_COMMANDS'
 set -e
-sed -iE 's/^([^!#]+)/!\1/' /etc/ca-certificates.conf
+sed -i -E 's/^([^!#]+)/!\1/' /etc/ca-certificates.conf
 
 update-ca-certificates
 :
@@ -1025,7 +1033,7 @@ CIS_COMMANDS
 
 setting 6.1.16 all ready 'Ensure directories that contain system commands set to 0755 or more restrictive (Automated)' '' <<'CIS_COMMANDS'
 set -e
-find /bin /sbin /usr/bin /usr/sbin /usr/local/bin /usr/local/sbin -perm /022 -type d -exec chmod -R 755 '{}' \;
+find /bin /sbin /usr/bin /usr/sbin /usr/local/bin /usr/local/sbin -perm /022 -type d -exec chmod 755 '{}' \;
 :
 CIS_COMMANDS
 
@@ -1043,7 +1051,7 @@ CIS_COMMANDS
 
 setting 6.1.19 all ready 'Ensure directories that contain system commands set to 0755 or more restrictive (Automated)' '' <<'CIS_COMMANDS'
 set -e
-find /bin /sbin /usr/bin /usr/sbin /usr/local/bin /usr/local/sbin -perm /022 -type d -exec chmod -R 755 '{}' \;
+find /bin /sbin /usr/bin /usr/sbin /usr/local/bin /usr/local/sbin -perm /022 -type d -exec chmod 755 '{}' \;
 :
 CIS_COMMANDS
 

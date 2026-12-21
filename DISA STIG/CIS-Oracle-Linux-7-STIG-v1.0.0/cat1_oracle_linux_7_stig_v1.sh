@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -562,7 +570,7 @@ cis_pkg absent rsh-server
 CIS_CHECK
 setting 1.62 all review 'OL07-00-020000 The Oracle Linux operating system must not have the rsh-server package installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove rsh-server
+yum remove -y rsh-server
 :
 CIS_COMMANDS
 
@@ -571,7 +579,7 @@ cis_pkg absent ypserv
 CIS_CHECK
 setting 1.63 all review 'OL07-00-020010 The Oracle Linux operating system must not have the ypserv package installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove ypserv
+yum remove -y ypserv
 :
 CIS_COMMANDS
 
@@ -594,7 +602,7 @@ CIS_COMMANDS
 
 setting 1.121 all review 'OL07-00-021350 The Oracle Linux operating system must implement NIST FIPS-validated cryptography for the following (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; it also needs file content or a setting that is not a command; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
 set -e
-yum install dracut-fips
+yum install -y dracut-fips
 
 dracut -f
 
@@ -618,7 +626,7 @@ cis_pkg absent telnet-server
 CIS_CHECK
 setting 1.126 all review 'OL07-00-021710 The Oracle Linux operating system must not have the telnet-server package installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove telnet-server
+yum remove -y telnet-server
 :
 CIS_COMMANDS
 
@@ -639,7 +647,7 @@ cis_pkg absent vsftpd
 CIS_CHECK
 setting 1.226 all review 'OL07-00-040690 The Oracle Linux operating system must not have a File Transfer Protocol (FTP) server package installed unless needed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove vsftpd
+yum remove -y vsftpd
 :
 CIS_COMMANDS
 
@@ -648,7 +656,7 @@ cis_pkg absent tftp-server
 CIS_CHECK
 setting 1.227 all review 'OL07-00-040700 The Oracle Linux operating system must not have the Trivial File Transfer Protocol (TFTP) server package installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove tftp-server
+yum remove -y tftp-server
 :
 CIS_COMMANDS
 

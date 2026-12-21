@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -515,16 +523,16 @@ setting() {
 
 setting 1.2 server review 'Do Not Install a Multi-Use System (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase <package name>
+yum erase -y <package name>
 systemctl disable <service name>
 :
 CIS_COMMANDS
 
 setting 1.5 server review 'Installing ISC BIND 9 (Automated)' 'part of it is file content or output, not a command' <<'CIS_COMMANDS'
 set -e
-yum install bind
+yum install -y bind
 . . .
-yum install bind-chroot
+yum install -y bind-chroot
 . . .
 :
 CIS_COMMANDS

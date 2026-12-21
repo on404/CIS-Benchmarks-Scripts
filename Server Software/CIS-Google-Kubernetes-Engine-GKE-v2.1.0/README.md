@@ -6,8 +6,8 @@ Working files for the CIS Google Kubernetes Engine (GKE) Benchmark v2.1.0.
 
 | File | What it is |
 | --- | --- |
-| `CIS_Google_Kubernetes_Engine_GKE_Benchmark_v2.1.0_PDF.xlsx` | All 54 recommendations with their audit and remediation details |
-| `CIS_Google_Kubernetes_Engine_GKE_Benchmark_v2.1.0_PDF.json` | The same recommendations as JSON |
+| `CIS_Google_Kubernetes_Engine_GKE_Benchmark_v2.1.0.xlsx` | All 54 recommendations with their audit and remediation details |
+| `CIS_Google_Kubernetes_Engine_GKE_Benchmark_v2.1.0.json` | The same recommendations as JSON |
 | `l1_google_kubernetes_engine_gke_v2.sh` | Shell script: 0 ready to run, 18 to review first |
 | `l2_google_kubernetes_engine_gke_v2.sh` | Shell script: 0 ready to run, 17 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |

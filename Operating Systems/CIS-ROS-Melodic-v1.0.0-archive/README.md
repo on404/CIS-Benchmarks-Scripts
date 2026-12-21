@@ -6,8 +6,8 @@ Working files for the CIS ROS Melodic Benchmark v1.0.0 (archived).
 
 | File | What it is |
 | --- | --- |
-| `CIS_ROS_Melodic_Benchmark_v1.0.0._ARCHIVE.xlsx` | All 224 recommendations with their audit and remediation details |
-| `CIS_ROS_Melodic_Benchmark_v1.0.0._ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_ROS_Melodic_Benchmark_v1.0.0_ARCHIVE.xlsx` | All 224 recommendations with their audit and remediation details |
+| `CIS_ROS_Melodic_Benchmark_v1.0.0_ARCHIVE.json` | The same recommendations as JSON |
 | `l1_ros_melodic_v1.sh` | Shell script: 39 ready to run, 96 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 

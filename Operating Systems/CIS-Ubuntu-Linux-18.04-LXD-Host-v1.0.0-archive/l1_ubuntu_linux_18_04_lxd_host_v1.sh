@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -641,7 +649,7 @@ setting 1.1.22 server review 'Disable Automounting (Automated)' 'it has alternat
 set -e
 systemctl --now disable autofs
 
-apt purge autofs
+apt purge -y autofs
 :
 CIS_COMMANDS
 
@@ -651,15 +659,15 @@ cis_pkg present sudo-ldap
 CIS_CHECK
 setting 1.3.1 all review 'Ensure sudo is installed (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-apt install sudo
+apt install -y sudo
 
-apt install sudo-ldap
+apt install -y sudo-ldap
 :
 CIS_COMMANDS
 
 setting 1.4.1 all ready 'Ensure AIDE is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install aide aide-common
+apt install -y aide aide-common
 
 aideinit
 :
@@ -718,7 +726,7 @@ setting 1.6.3 all review 'Ensure prelink is disabled (Automated)' 'it removes so
 set -e
 prelink -ua
 
-apt purge prelink
+apt purge -y prelink
 :
 CIS_COMMANDS
 
@@ -738,7 +746,7 @@ cis_pkg present apparmor apparmor-utils
 CIS_CHECK
 setting 1.7.1.1 all ready 'Ensure AppArmor is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install apparmor apparmor-utils
+apt install -y apparmor apparmor-utils
 :
 CIS_COMMANDS
 
@@ -820,7 +828,7 @@ cis_pkg absent xinetd
 CIS_CHECK
 setting 2.1.1 all review 'Ensure xinetd is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge xinetd
+apt purge -y xinetd
 :
 CIS_COMMANDS
 
@@ -829,7 +837,7 @@ cis_pkg absent openbsd-inetd
 CIS_CHECK
 setting 2.1.2 all review 'Ensure openbsd-inetd is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge openbsd-inetd
+apt purge -y openbsd-inetd
 :
 CIS_COMMANDS
 
@@ -837,7 +845,7 @@ setting 2.2.1.1 all ready 'Ensure time synchronization is in use (Automated)' ''
 set -e
 atp install chrony
 
-apt install ntp
+apt install -y ntp
 :
 CIS_COMMANDS
 
@@ -852,7 +860,7 @@ CIS_COMMANDS
 
 setting 2.2.2 server review 'Ensure X Window System is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge xserver-xorg*
+apt purge -y xserver-xorg*
 :
 CIS_COMMANDS
 
@@ -1013,7 +1021,7 @@ cis_pkg absent nis
 CIS_CHECK
 setting 2.3.1 all review 'Ensure NIS Client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge nis
+apt purge -y nis
 :
 CIS_COMMANDS
 
@@ -1022,7 +1030,7 @@ cis_pkg absent rsh-client
 CIS_CHECK
 setting 2.3.2 all review 'Ensure rsh client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge rsh-client
+apt purge -y rsh-client
 :
 CIS_COMMANDS
 
@@ -1031,7 +1039,7 @@ cis_pkg absent talk
 CIS_CHECK
 setting 2.3.3 all review 'Ensure talk client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge talk
+apt purge -y talk
 :
 CIS_COMMANDS
 
@@ -1040,7 +1048,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.3.4 all review 'Ensure telnet client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge telnet
+apt purge -y telnet
 :
 CIS_COMMANDS
 
@@ -1049,7 +1057,7 @@ cis_pkg absent ldap-utils
 CIS_CHECK
 setting 2.3.5 all review 'Ensure LDAP client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge ldap-utils
+apt purge -y ldap-utils
 :
 CIS_COMMANDS
 
@@ -1182,7 +1190,7 @@ cis_pkg present tcpd
 CIS_CHECK
 setting 3.4.1 all review 'Ensure TCP Wrappers is installed (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-apt install tcpd
+apt install -y tcpd
 :
 CIS_COMMANDS
 
@@ -1230,11 +1238,11 @@ cis_pkg present iptables
 CIS_CHECK
 setting 3.6.1.1 all review 'Ensure a Firewall package is installed (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-apt install ufw
+apt install -y ufw
 
-apt install nftables
+apt install -y nftables
 
-apt install iptables
+apt install -y iptables
 :
 CIS_COMMANDS
 
@@ -1420,7 +1428,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 4.2.1.1 all ready 'Ensure rsyslog is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install rsyslog
+apt install -y rsyslog
 :
 CIS_COMMANDS
 
@@ -1582,7 +1590,7 @@ cis_pkg present libpam-pwquality
 CIS_CHECK
 setting 5.3.1 all review 'Ensure password creation requirements are configured (Automated)' 'it also needs file content or a setting that is not a command; it has alternatives or conditions; a file has to be edited' <<'CIS_COMMANDS'
 set -e
-apt install libpam-pwquality
+apt install -y libpam-pwquality
 :
 CIS_COMMANDS
 

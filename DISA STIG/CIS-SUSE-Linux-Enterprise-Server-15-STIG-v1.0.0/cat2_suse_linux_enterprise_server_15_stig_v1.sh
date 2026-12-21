@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -650,7 +658,7 @@ CIS_COMMANDS
 
 setting 1.40 all review 'SLES-15-010358 The SUSE operating system must have directories that contain system commands set to a mode of 0755 or less permissive. (Manual)' 'CIS marks it as Manual; a command was rejoined from several lines' <<'CIS_COMMANDS'
 set -e
-sudo find -L /bin /sbin /usr/bin /usr/sbin /usr/local/bin /usr/local/sbin -perm /022 -type d -exec chmod -R 755 '{}' \;
+sudo find -L /bin /sbin /usr/bin /usr/sbin /usr/local/bin /usr/local/sbin -perm /022 -type d -exec chmod 755 '{}' \;
 :
 CIS_COMMANDS
 
@@ -705,7 +713,7 @@ cis_pkg present mailx
 CIS_CHECK
 setting 1.51 all review 'SLES-15-010418 The SUSE operating system must be configured to allow sending email notifications of unauthorized configuration changes to designated personnel. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo zypper install mailx
+sudo zypper install -y mailx
 :
 CIS_COMMANDS
 
@@ -739,14 +747,14 @@ cis_pkg present coolkey
 CIS_CHECK
 setting 1.56 all review 'SLES-15-010460 The SUSE operating system must have the packages required for multifactor authentication to be installed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-zypper install pam_pkcs11
-zypper install mozilla-nss
-zypper install mozilla-nss-tools
-zypper install pcsc-ccid
-zypper install pcsc-lite
-zypper install pcsc-tools
-zypper install opensc
-zypper install coolkey
+zypper install -y pam_pkcs11
+zypper install -y mozilla-nss
+zypper install -y mozilla-nss-tools
+zypper install -y pcsc-ccid
+zypper install -y pcsc-lite
+zypper install -y pcsc-tools
+zypper install -y opensc
+zypper install -y coolkey
 :
 CIS_COMMANDS
 
@@ -1011,7 +1019,7 @@ cis_pkg present audit-audispd-plugins
 CIS_CHECK
 setting 1.153 all review 'SLES-15-030670 The audit-audispd-plugins must be installed on the SUSE operating system. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo zypper install audit-audispd-plugins
+sudo zypper install -y audit-audispd-plugins
 :
 CIS_COMMANDS
 

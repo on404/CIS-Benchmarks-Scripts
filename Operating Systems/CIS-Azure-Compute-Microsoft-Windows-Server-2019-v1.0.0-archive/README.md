@@ -6,8 +6,8 @@ Working files for the CIS Azure Compute Microsoft Windows Server 2019 Benchmark 
 
 | File | What it is |
 | --- | --- |
-| `CIS_Azure_Compute_Microsoft_Windows_Server_2019_Benchmark_v1.0.0._ARCHIVE.xlsx` | All 250 recommendations with their audit and remediation details |
-| `CIS_Azure_Compute_Microsoft_Windows_Server_2019_Benchmark_v1.0.0._ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_Azure_Compute_Microsoft_Windows_Server_2019_Benchmark_v1.0.0_ARCHIVE.xlsx` | All 250 recommendations with their audit and remediation details |
+| `CIS_Azure_Compute_Microsoft_Windows_Server_2019_Benchmark_v1.0.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

@@ -6,8 +6,8 @@ Working files for the CIS Microsoft Windows 8 Benchmark v1.0.0 (archived).
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_Windows_8_Benchmark__imported__v1.0.0_ARCHIVE.xlsx` | All 414 recommendations with their audit and remediation details |
-| `CIS_Microsoft_Windows_8_Benchmark__imported__v1.0.0_ARCHIVE.json` | The same recommendations as JSON |
+| `CIS_Microsoft_Windows_8_Benchmark_v1.0.0_ARCHIVE.xlsx` | All 414 recommendations with their audit and remediation details |
+| `CIS_Microsoft_Windows_8_Benchmark_v1.0.0_ARCHIVE.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

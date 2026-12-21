@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -515,17 +523,17 @@ setting() {
 
 setting 4.5 all review 'Activate AppArmor (Scored)' 'it also needs file content or a setting that is not a command; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get install apparmor apparmor-utils
+apt-get install -y apparmor apparmor-utils
 
 aa-enforce /etc/apparmor.d/*
 
-apt-get purge nis
+apt-get purge -y nis
 :
 CIS_COMMANDS
 
 setting 8.1.2 all ready 'Install and Enable auditd Service (Scored)' '' <<'CIS_COMMANDS'
 set -e
-apt-get install auditd
+apt-get install -y auditd
 
 ln -s ../init.d/auditd S37auditd
 :
@@ -714,7 +722,7 @@ CIS_COMMANDS
 
 setting 8.3.1 all ready 'Install AIDE (Scored)' '' <<'CIS_COMMANDS'
 set -e
-apt-get install aide
+apt-get install -y aide
 
 aideinit
 cp /var/lib/aide/aide.db.new /var/lib/aide/aide.db

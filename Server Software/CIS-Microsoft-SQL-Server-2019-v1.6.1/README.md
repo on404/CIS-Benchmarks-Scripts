@@ -6,8 +6,8 @@ Working files for the CIS Microsoft SQL Server 2019 Benchmark v1.6.1.
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_SQL_Server_2019_Benchmark_v1.6.1_FINAL_UPDATE.xlsx` | All 47 recommendations with their audit and remediation details |
-| `CIS_Microsoft_SQL_Server_2019_Benchmark_v1.6.1_FINAL_UPDATE.json` | The same recommendations as JSON |
+| `CIS_Microsoft_SQL_Server_2019_Benchmark_v1.6.1.xlsx` | All 47 recommendations with their audit and remediation details |
+| `CIS_Microsoft_SQL_Server_2019_Benchmark_v1.6.1.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

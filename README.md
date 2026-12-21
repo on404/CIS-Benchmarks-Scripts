@@ -10,7 +10,7 @@
 These are CIS **Benchmarks**, the configuration guides for each product. The **CIS Controls**, a separate CIS framework of security practices, are not in this repo.
 
 > [!WARNING]
-> Hardening can lock you out of a computer or break software. Preview every script, read what it does, and test it on a virtual machine with a snapshot first. Only the Ubuntu 24.04 script is tested automatically, on every change; the others have not been run on a real system.
+> Hardening can lock you out of a computer or break software. Preview every script, read what it does, and test it on a virtual machine with a snapshot first. On every change, CI runs the Level 1 scripts for Ubuntu 24.04, Ubuntu 22.04, Debian 12 and Rocky Linux 9, and audits Windows Server 2025 with its scripts; the others have not been run on a real system.
 
 ## Requirements
 
@@ -103,9 +103,12 @@ Each run with `--apply` writes a log in the current folder. Run cloud scripts wi
 
 Every push and pull request runs the checks in `.github/workflows/checks.yml`:
 
-- `tools/check_repo.py`: folders and file names, `BENCHMARKS.md` links and counts, every JSON file against `schema/benchmark.schema.json`, and every script setting for broken commands
-- `tools/check_powershell.ps1`: the syntax of every PowerShell script
-- `tools/test_ubuntu.sh`: on Ubuntu 24.04, runs `--check`, applies one setting twice, checks it, and undoes it
+- `tools/check_repo.py`: folders and file names, archive labels, `BENCHMARKS.md` links and counts, every JSON file against `schema/benchmark.schema.json`, every script setting for broken commands, and ready settings for commands known to break systems
+- ShellCheck on every `.sh`, and `tools/check_powershell.ps1` plus PSScriptAnalyzer on every `.ps1`
+- `tools/test_linux.sh`: on Ubuntu 24.04, and in Ubuntu 22.04, Debian 12 and Rocky Linux 9 containers, lists the settings, runs `--check`, applies one setting twice, checks it, and undoes it
+- `tools/test_windows.ps1`: on Windows Server 2025, runs every Windows Server 2025 script with `-Audit` and `-WhatIf`
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 To work with the JSON files:
 

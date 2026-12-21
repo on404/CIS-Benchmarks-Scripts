@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -652,13 +660,13 @@ cis_pkg present sudo
 CIS_CHECK
 setting 1.3.1 all ready 'Ensure sudo is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install sudo
+zypper install -y sudo
 :
 CIS_COMMANDS
 
 setting 1.4.1 all ready 'Ensure AIDE is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install aide
+zypper install -y aide
 
 aide --init
 mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db
@@ -730,13 +738,13 @@ setting 1.6.4 all review 'Ensure prelink is disabled (Automated)' 'it removes so
 set -e
 prelink -ua
 
-zypper remove prelink
+zypper remove -y prelink
 :
 CIS_COMMANDS
 
 setting 1.7.1.1 all ready 'Ensure AppArmor is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install -t pattern apparmor
+zypper install -y -t pattern apparmor
 :
 CIS_COMMANDS
 
@@ -815,7 +823,7 @@ CIS_COMMANDS
 
 setting 1.10 all review 'Ensure GDM is removed or login is configured (Automated)' 'part of it is file content or output, not a command; it also needs file content or a setting that is not a command; a file has to be edited; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove gdm
+zypper remove -y gdm
 
 [org/gnome/login-screen]
 # Do not show the user list
@@ -830,7 +838,7 @@ cis_pkg absent xinetd
 CIS_CHECK
 setting 2.1.1 all review 'Ensure xinetd is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove xinetd
+zypper remove -y xinetd
 :
 CIS_COMMANDS
 
@@ -840,7 +848,7 @@ cis_svc enabled systemd-timesyncd
 CIS_CHECK
 setting 2.2.1.1 all review 'Ensure time synchronization is in use (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-zypper install chrony
+zypper install -y chrony
 
 systemctl enable systemd-timesyncd
 :
@@ -855,7 +863,7 @@ CIS_COMMANDS
 
 setting 2.2.2 server review 'Ensure X11 Server components are not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove xorg-x11-server*
+zypper remove -y xorg-x11-server*
 :
 CIS_COMMANDS
 
@@ -866,7 +874,7 @@ CIS_CHECK
 setting 2.2.3 server review 'Ensure Avahi Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
-zypper remove avahi-autoipd avahi
+zypper remove -y avahi-autoipd avahi
 :
 CIS_COMMANDS
 
@@ -875,7 +883,7 @@ cis_pkg absent cups
 CIS_CHECK
 setting 2.2.4 server review 'Ensure CUPS is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove cups
+zypper remove -y cups
 :
 CIS_COMMANDS
 
@@ -884,7 +892,7 @@ cis_pkg absent dhcp
 CIS_CHECK
 setting 2.2.5 all review 'Ensure DHCP Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove dhcp
+zypper remove -y dhcp
 :
 CIS_COMMANDS
 
@@ -893,7 +901,7 @@ cis_pkg absent openldap2
 CIS_CHECK
 setting 2.2.6 all review 'Ensure LDAP server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove openldap2
+zypper remove -y openldap2
 :
 CIS_COMMANDS
 
@@ -905,8 +913,8 @@ cis_svc stopped nfs-server
 CIS_CHECK
 setting 2.2.7 all review 'Ensure nfs-utils is not installed or the nfs-server service is masked (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove nfs-utils
-zypper remove nfs-kernel-server
+zypper remove -y nfs-utils
+zypper remove -y nfs-kernel-server
 
 systemctl --now mask nfs-server
 :
@@ -921,7 +929,7 @@ cis_svc stopped rpcbind.socket
 CIS_CHECK
 setting 2.2.8 all review 'Ensure rpcbind is not installed or the rpcbind services are masked (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove rpcbind
+zypper remove -y rpcbind
 
 systemctl --now mask rpcbind
 systemctl --now mask rpcbind.socket
@@ -933,7 +941,7 @@ cis_pkg absent bind
 CIS_CHECK
 setting 2.2.9 all review 'Ensure DNS Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove bind
+zypper remove -y bind
 :
 CIS_COMMANDS
 
@@ -942,7 +950,7 @@ cis_pkg absent vsftpd
 CIS_CHECK
 setting 2.2.10 all review 'Ensure FTP Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove vsftpd
+zypper remove -y vsftpd
 :
 CIS_COMMANDS
 
@@ -951,7 +959,7 @@ cis_pkg absent apache2
 CIS_CHECK
 setting 2.2.11 all review 'Ensure HTTP server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove apache2
+zypper remove -y apache2
 :
 CIS_COMMANDS
 
@@ -960,7 +968,7 @@ cis_pkg absent dovecot
 CIS_CHECK
 setting 2.2.12 all review 'Ensure IMAP and POP3 server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove dovecot
+zypper remove -y dovecot
 :
 CIS_COMMANDS
 
@@ -969,7 +977,7 @@ cis_pkg absent samba
 CIS_CHECK
 setting 2.2.13 all review 'Ensure Samba is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove samba
+zypper remove -y samba
 :
 CIS_COMMANDS
 
@@ -978,7 +986,7 @@ cis_pkg absent squid
 CIS_CHECK
 setting 2.2.14 all review 'Ensure HTTP Proxy Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove squid
+zypper remove -y squid
 :
 CIS_COMMANDS
 
@@ -987,7 +995,7 @@ cis_pkg absent net-snmp
 CIS_CHECK
 setting 2.2.15 all review 'Ensure net-snmp is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove net-snmp
+zypper remove -y net-snmp
 :
 CIS_COMMANDS
 
@@ -1004,7 +1012,7 @@ cis_svc stopped rsyncd
 CIS_CHECK
 setting 2.2.17 all review 'Ensure rsync is not installed or the rsyncd service is masked (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove rsync
+zypper remove -y rsync
 
 systemctl --now mask rsyncd
 :
@@ -1015,7 +1023,7 @@ cis_pkg absent ypserv
 CIS_CHECK
 setting 2.2.18 all review 'Ensure NIS server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove ypserv
+zypper remove -y ypserv
 :
 CIS_COMMANDS
 
@@ -1024,7 +1032,7 @@ cis_pkg absent telnet-server
 CIS_CHECK
 setting 2.2.19 all review 'Ensure telnet-server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove telnet-server
+zypper remove -y telnet-server
 :
 CIS_COMMANDS
 
@@ -1033,7 +1041,7 @@ cis_pkg absent ypbind
 CIS_CHECK
 setting 2.3.1 all review 'Ensure NIS Client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove ypbind
+zypper remove -y ypbind
 :
 CIS_COMMANDS
 
@@ -1042,7 +1050,7 @@ cis_pkg absent rsh
 CIS_CHECK
 setting 2.3.2 all review 'Ensure rsh client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove rsh
+zypper remove -y rsh
 :
 CIS_COMMANDS
 
@@ -1051,7 +1059,7 @@ cis_pkg absent talk
 CIS_CHECK
 setting 2.3.3 all review 'Ensure talk client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove talk
+zypper remove -y talk
 :
 CIS_COMMANDS
 
@@ -1060,7 +1068,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.3.4 all review 'Ensure telnet client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove telnet
+zypper remove -y telnet
 :
 CIS_COMMANDS
 
@@ -1069,13 +1077,13 @@ cis_pkg absent openldap2-clients
 CIS_CHECK
 setting 2.3.5 all review 'Ensure LDAP client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove openldap2-clients
+zypper remove -y openldap2-clients
 :
 CIS_COMMANDS
 
 setting 2.4 all review 'Ensure nonessential services are removed or masked (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove <package_name>
+zypper remove -y <package_name>
 
 systemctl --now mask <service_name>
 :
@@ -1225,7 +1233,7 @@ cis_pkg present iptables
 CIS_CHECK
 setting 3.5.1.1 all ready 'Ensure iptables package is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install iptables
+zypper install -y iptables
 :
 CIS_COMMANDS
 
@@ -1296,7 +1304,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 4.2.1.1 all ready 'Ensure rsyslog is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install rsyslog
+zypper install -y rsyslog
 :
 CIS_COMMANDS
 
@@ -1357,7 +1365,7 @@ set -e
 chown root:root /etc/crontab
 chmod u-x,og-rwx /etc/crontab
 
-zypper remove cronie
+zypper remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1371,7 +1379,7 @@ set -e
 chown root:root /etc/cron.hourly/
 chmod og-rwx /etc/cron.hourly/
 
-zypper remove cronie
+zypper remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1385,7 +1393,7 @@ set -e
 chown root:root /etc/cron.daily
 chmod og-rwx /etc/cron.daily
 
-zypper remove cronie
+zypper remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1399,7 +1407,7 @@ set -e
 chown root:root /etc/cron.weekly/
 chmod og-rwx /etc/cron.weekly/
 
-zypper remove cronie
+zypper remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1413,7 +1421,7 @@ set -e
 chown root:root /etc/cron.monthly
 chmod og-rwx /etc/cron.monthly
 
-zypper remove cronie
+zypper remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1427,7 +1435,7 @@ set -e
 chown root:root /etc/cron.d
 chmod og-rwx /etc/cron.d
 
-zypper remove cronie
+zypper remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1440,7 +1448,7 @@ touch /etc/cron.allow
 chown root:root /etc/cron.allow
 chmod u-x,og-rwx /etc/cron.allow
 
-zypper remove cronie
+zypper remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1453,7 +1461,7 @@ touch /etc/at.allow
 chown root:root /etc/at.allow
 chmod u-x,og-rwx /etc/at.allow
 
-zypper remove at
+zypper remove -y at
 :
 CIS_COMMANDS
 

@@ -6,8 +6,8 @@ Working files for the CIS Microsoft Windows Server 2019 Stand-alone Benchmark v4
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_Windows_Server_2019_Stand-alone_v4.0.1.xlsx` | All 334 recommendations with their audit and remediation details |
-| `CIS_Microsoft_Windows_Server_2019_Stand-alone_v4.0.1.json` | The same recommendations as JSON |
+| `CIS_Microsoft_Windows_Server_2019_Stand-alone_Benchmark_v4.0.1.xlsx` | All 334 recommendations with their audit and remediation details |
+| `CIS_Microsoft_Windows_Server_2019_Stand-alone_Benchmark_v4.0.1.json` | The same recommendations as JSON |
 | `l1_windows_server_2019_stand_alone_v4.ps1` | PowerShell script with 178 recommendations |
 | `l2_windows_server_2019_stand_alone_v4.ps1` | PowerShell script with 66 recommendations |
 | `ng_windows_server_2019_stand_alone_v4.ps1` | PowerShell script with 5 recommendations |

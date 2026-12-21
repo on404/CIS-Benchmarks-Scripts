@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -537,7 +545,7 @@ CIS_COMMANDS
 
 setting 1.10 all review 'OL08-00-010070 All OL 8 remote access methods must be monitored. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
 set -e
-sudo yum install rsyslog
+sudo yum install -y rsyslog
 
 sudo systemctl restart rsyslog.service
 :
@@ -566,7 +574,7 @@ cis_pkg absent krb5-workstation
 CIS_CHECK
 setting 1.26 all review 'OL08-00-010162 The krb5-workstation package must not be installed on OL 8. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove krb5-workstation
+sudo yum remove -y krb5-workstation
 :
 CIS_COMMANDS
 
@@ -575,7 +583,7 @@ cis_pkg absent krb5-server
 CIS_CHECK
 setting 1.27 all review 'OL08-00-010163 The krb5-server package must not be installed on OL 8. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove krb5-server
+sudo yum remove -y krb5-server
 :
 CIS_COMMANDS
 
@@ -722,13 +730,13 @@ cis_pkg present mailx
 CIS_CHECK
 setting 1.55 all review 'OL08-00-010358 OL 8 must be configured to allow sending email notifications of unauthorized configuration changes to designated personnel. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo yum install mailx
+sudo yum install -y mailx
 :
 CIS_COMMANDS
 
 setting 1.56 all review 'OL08-00-010359 The OL 8 operating system must use a file integrity tool to verify correct operation of all security functions. (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
 set -e
-sudo yum install aide
+sudo yum install -y aide
 
 sudo /usr/sbin/aide --init
 
@@ -801,7 +809,7 @@ cis_pkg present opensc
 CIS_CHECK
 setting 1.74 all review 'OL08-00-010410 OL 8 must accept Personal Identity Verification (PIV) credentials. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo yum install opensc
+sudo yum install -y opensc
 :
 CIS_COMMANDS
 
@@ -1098,7 +1106,7 @@ cis_pkg present kbd.x86_64
 CIS_CHECK
 setting 1.159 all review 'OL08-00-020043 OL 8 must enable a user session lock until that user reestablishes access using established identification and authentication procedures for command line sessions. (Manual)' 'CIS marks it as Manual; it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-sudo yum install kbd.x86_64
+sudo yum install -y kbd.x86_64
 :
 CIS_COMMANDS
 
@@ -1291,7 +1299,7 @@ cis_pkg present audit
 CIS_CHECK
 setting 1.229 all review 'OL08-00-030180 The OL 8 audit package must be installed. (Manual)' 'CIS marks it as Manual; it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-sudo yum install audit
+sudo yum install -y audit
 :
 CIS_COMMANDS
 
@@ -1571,7 +1579,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 1.276 all review 'OL08-00-030670 OL 8 must have the packages required for offloading audit logs installed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo yum install rsyslog
+sudo yum install -y rsyslog
 :
 CIS_COMMANDS
 
@@ -1580,13 +1588,13 @@ cis_pkg present rsyslog-gnutls
 CIS_CHECK
 setting 1.277 all review 'OL08-00-030680 OL 8 must have the packages required for encrypting offloaded audit logs installed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo yum install rsyslog-gnutls
+sudo yum install -y rsyslog-gnutls
 :
 CIS_COMMANDS
 
 setting 1.288 all review 'OL08-00-040001 OL 8 must not have any automated bug reporting tools installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove abrt*
+sudo yum remove -y abrt*
 :
 CIS_COMMANDS
 
@@ -1595,7 +1603,7 @@ cis_pkg absent sendmail
 CIS_CHECK
 setting 1.289 all review 'OL08-00-040002 OL 8 must not have the sendmail package installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove sendmail
+sudo yum remove -y sendmail
 :
 CIS_COMMANDS
 
@@ -1657,7 +1665,7 @@ cis_pkg present firewalld.noarch
 CIS_CHECK
 setting 1.303 all review 'OL08-00-040100 A firewall must be installed on OL 8. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo yum install firewalld.noarch
+sudo yum install -y firewalld.noarch
 :
 CIS_COMMANDS
 
@@ -1689,7 +1697,7 @@ cis_pkg present fapolicyd.x86_64
 CIS_CHECK
 setting 1.322 all review 'OL08-00-040135 The OL 8 "fapolicy" module must be installed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo yum install fapolicyd.x86_64
+sudo yum install -y fapolicyd.x86_64
 :
 CIS_COMMANDS
 
@@ -1708,7 +1716,7 @@ cis_pkg present usbguard.x86_64
 CIS_CHECK
 setting 1.325 all review 'OL08-00-040139 OL 8 must have the USBGuard installed. (Manual)' 'CIS marks it as Manual; it can block keyboards and other USB devices' <<'CIS_COMMANDS'
 set -e
-sudo yum install usbguard.x86_64
+sudo yum install -y usbguard.x86_64
 :
 CIS_COMMANDS
 
@@ -1734,7 +1742,7 @@ cis_pkg present openssh-server.x86_64
 CIS_CHECK
 setting 1.329 all review 'OL08-00-040159 All OL 8 networked systems must have SSH installed. (Manual)' 'CIS marks it as Manual; it can cut off remote access' <<'CIS_COMMANDS'
 set -e
-sudo yum install openssh-server.x86_64
+sudo yum install -y openssh-server.x86_64
 :
 CIS_COMMANDS
 
@@ -1962,7 +1970,7 @@ cis_pkg absent gssproxy
 CIS_CHECK
 setting 1.370 all review 'OL08-00-040370 OL 8 must not have the "gssproxy" package installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove gssproxy
+sudo yum remove -y gssproxy
 :
 CIS_COMMANDS
 
@@ -1971,7 +1979,7 @@ cis_pkg absent iprutils
 CIS_CHECK
 setting 1.371 all review 'OL08-00-040380 OL 8 must not have the "iprutils" package installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove iprutils
+sudo yum remove -y iprutils
 :
 CIS_COMMANDS
 
@@ -1980,7 +1988,7 @@ cis_pkg absent tuned
 CIS_CHECK
 setting 1.372 all review 'OL08-00-040390 OL 8 must not have the "tuned" package installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove tuned
+sudo yum remove -y tuned
 :
 CIS_COMMANDS
 

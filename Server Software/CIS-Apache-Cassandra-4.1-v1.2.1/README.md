@@ -6,8 +6,8 @@ Working files for the CIS Apache Cassandra 4.1 Benchmark v1.2.1.
 
 | File | What it is |
 | --- | --- |
-| `CIS_Apache_Cassandra_4.1_Benchmark_v1.2.1_PDF.xlsx` | All 20 recommendations with their audit and remediation details |
-| `CIS_Apache_Cassandra_4.1_Benchmark_v1.2.1_PDF.json` | The same recommendations as JSON |
+| `CIS_Apache_Cassandra_4.1_Benchmark_v1.2.1.xlsx` | All 20 recommendations with their audit and remediation details |
+| `CIS_Apache_Cassandra_4.1_Benchmark_v1.2.1.json` | The same recommendations as JSON |
 | `l1_apache_cassandra_4_1_v1.sh` | Shell script: 0 ready to run, 3 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 

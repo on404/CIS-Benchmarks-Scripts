@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -551,7 +559,7 @@ cis_pkg absent vsftpd
 CIS_CHECK
 setting 1.50 all review 'RHEL-09-215015 RHEL 9 must not have a File Transfer Protocol (FTP) server package installed. (Automated)' 'it comes with an example to adapt; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove vsftpd
+sudo dnf remove -y vsftpd
 :
 CIS_COMMANDS
 
@@ -560,7 +568,7 @@ cis_pkg absent tftp-server
 CIS_CHECK
 setting 1.59 all review 'RHEL-09-215060 RHEL 9 must not have a Trivial File Transfer Protocol (TFTP) server package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove tftp-server
+sudo dnf remove -y tftp-server
 :
 CIS_COMMANDS
 

@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -536,7 +544,7 @@ CIS_COMMANDS
 
 setting 1.6.1 server review 'Ensure GDM is removed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge gdm3
+apt purge -y gdm3
 apt autoremove gdm3
 :
 CIS_COMMANDS
@@ -579,7 +587,7 @@ CIS_CHECK
 setting 2.1.1 workstation review 'Ensure autofs services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop autofs.service
-apt purge autofs
+apt purge -y autofs
 
 systemctl stop autofs.service
 systemctl mask autofs.service
@@ -595,7 +603,7 @@ CIS_CHECK
 setting 2.1.2 workstation review 'Ensure avahi daemon services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
-apt purge avahi-daemon
+apt purge -y avahi-daemon
 
 systemctl stop avahi-daemon.socket avahi-daemon.service
 systemctl mask avahi-daemon.socket avahi-daemon.service
@@ -611,7 +619,7 @@ CIS_CHECK
 setting 2.1.11 workstation review 'Ensure print server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop cups.socket cups.service
-apt purge cups
+apt purge -y cups
 
 systemctl stop cups.socket cups.service
 systemctl mask cups.socket cups.service
@@ -623,7 +631,7 @@ cis_pkg absent xserver-common
 CIS_CHECK
 setting 2.1.20 server review 'Ensure X window server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge xserver-common
+apt purge -y xserver-common
 :
 CIS_COMMANDS
 
@@ -636,7 +644,7 @@ CIS_CHECK
 setting 3.1.3 workstation review 'Ensure bluetooth services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop bluetooth.service
-apt purge bluez
+apt purge -y bluez
 
 systemctl stop bluetooth.service
 systemctl mask bluetooth.service
@@ -686,7 +694,7 @@ cis_pkg present auditd audispd-plugins
 CIS_CHECK
 setting 5.2.1.1 all ready 'Ensure auditd packages are installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install auditd audispd-plugins
+apt install -y auditd audispd-plugins
 :
 CIS_COMMANDS
 

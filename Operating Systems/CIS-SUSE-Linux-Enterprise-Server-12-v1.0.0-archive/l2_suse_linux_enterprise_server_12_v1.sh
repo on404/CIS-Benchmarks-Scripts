@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -533,7 +541,7 @@ CIS_COMMANDS
 
 setting 4.5 all review 'Activate AppArmor (Scored)' 'it also needs file content or a setting that is not a command; it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-zypper install -t pattern apparmor
+zypper install -y -t pattern apparmor
 
 enforce /etc/apparmor.d/*
 :
@@ -739,7 +747,7 @@ CIS_COMMANDS
 
 setting 8.3.1 all review 'Install AIDE (Scored)' 'part of it is file content or output, not a command; it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
-zypper install aide
+zypper install -y aide
 <Output messages from zypper install>
 Installing: aide-<version>....................[done]
 

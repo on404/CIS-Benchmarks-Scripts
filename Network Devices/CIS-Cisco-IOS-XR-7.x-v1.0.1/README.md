@@ -6,8 +6,8 @@ Working files for the CIS Cisco IOS XR 7.x Benchmark v1.0.1.
 
 | File | What it is |
 | --- | --- |
-| `CIS_Cisco_IOS_XR_7.x_v1.0.1.xlsx` | All 53 recommendations with their audit and remediation details |
-| `CIS_Cisco_IOS_XR_7.x_v1.0.1.json` | The same recommendations as JSON |
+| `CIS_Cisco_IOS_XR_7.x_Benchmark_v1.0.1.xlsx` | All 53 recommendations with their audit and remediation details |
+| `CIS_Cisco_IOS_XR_7.x_Benchmark_v1.0.1.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

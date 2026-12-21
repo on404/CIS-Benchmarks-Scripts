@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -518,7 +526,7 @@ cis_pkg absent systemd-timesyncd
 CIS_CHECK
 setting 1.2 all review 'UBTU-24-100010 The operating system must not have the "systemd-timesyncd" package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo apt-get purge systemd-timesyncd
+sudo apt-get purge -y systemd-timesyncd
 :
 CIS_COMMANDS
 
@@ -527,13 +535,13 @@ cis_pkg absent ntp
 CIS_CHECK
 setting 1.3 all review 'UBTU-24-100020 The operating system must not have the "ntp" package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo apt-get purge ntp
+sudo apt-get purge -y ntp
 :
 CIS_COMMANDS
 
 setting 1.15 all review 'UBTU-24-100450 The operating system audit event multiplexor must be configured to offload audit logs onto a different system from the system being audited. (Automated)' 'it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install audispd-plugins
+sudo apt-get install -y audispd-plugins
 
 sudo sed -i -E 's/active\s*=\s*no/active = yes/' /etc/audit/plugins.d/au-remote.conf
 

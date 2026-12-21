@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -583,7 +591,7 @@ CIS_COMMANDS
 
 setting 1.5.9 all review 'Ensure NIST FIPS-validated cryptography is configured (Automated)' 'part of it is file content or output, not a command; it also needs file content or a setting that is not a command; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
 set -e
-yum install dracut-fips
+yum install -y dracut-fips
 
 dracut -f
 
@@ -734,7 +742,7 @@ cis_pkg present esc pam_pkcs11
 CIS_CHECK
 setting 1.10 all ready 'Ensure required packages for multifactor authentication are installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install esc pam_pkcs11
+yum install -y esc pam_pkcs11
 :
 CIS_COMMANDS
 
@@ -759,7 +767,7 @@ cis_pkg absent rsh-server
 CIS_CHECK
 setting 2.2.20 all review 'Ensure the rsh package has been removed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove rsh-server
+yum remove -y rsh-server
 :
 CIS_COMMANDS
 
@@ -768,7 +776,7 @@ cis_pkg absent tftp-server
 CIS_CHECK
 setting 2.2.21 all review 'Ensure the TFTP server has not been installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove tftp-server
+yum remove -y tftp-server
 :
 CIS_COMMANDS
 
@@ -1015,7 +1023,7 @@ cis_pkg present openssh-server
 CIS_CHECK
 setting 5.3.1 all review 'Ensure SSH is installed (Automated)' 'it can cut off remote access' <<'CIS_COMMANDS'
 set -e
-yum install openssh-server
+yum install -y openssh-server
 :
 CIS_COMMANDS
 

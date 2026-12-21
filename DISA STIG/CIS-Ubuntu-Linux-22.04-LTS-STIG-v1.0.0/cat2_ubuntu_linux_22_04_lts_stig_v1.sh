@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -540,13 +548,13 @@ cis_pkg present libpam-pwquality
 CIS_CHECK
 setting 1.10 all ready 'UBTU-22-215010 The operating system must have the "libpam-pwquality" package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install libpam-pwquality
+sudo apt-get install -y libpam-pwquality
 :
 CIS_COMMANDS
 
 setting 1.17 all ready 'UBTU-22-232010 The operating system must have directories that contain system commands set to a mode of "755" or less permissive. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo find /bin /sbin /usr/bin /usr/sbin /usr/local/bin /usr/local/sbin -perm /022 -type d -exec chmod -R 755 '{}' \;
+sudo find /bin /sbin /usr/bin /usr/sbin /usr/local/bin /usr/local/sbin -perm /022 -type d -exec chmod 755 '{}' \;
 :
 CIS_COMMANDS
 
@@ -720,7 +728,7 @@ cis_pkg present ufw
 CIS_CHECK
 setting 1.46 all ready 'UBTU-22-251010 The operating system must have an application firewall installed in order to control remote access methods. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install ufw
+sudo apt-get install -y ufw
 :
 CIS_COMMANDS
 
@@ -873,7 +881,7 @@ cis_pkg present vlock
 CIS_CHECK
 setting 1.83 all ready 'UBTU-22-412025 The operating system must allow users to directly initiate a session lock for all connection types. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install vlock
+sudo apt-get install -y vlock
 :
 CIS_COMMANDS
 
@@ -890,7 +898,7 @@ cis_pkg present apparmor
 CIS_CHECK
 setting 1.86 all ready 'UBTU-22-431010 The operating system must have the "apparmor" package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install apparmor
+sudo apt-get install -y apparmor
 :
 CIS_COMMANDS
 
@@ -909,7 +917,7 @@ cis_pkg present libpam-pkcs11
 CIS_CHECK
 setting 1.102 all ready 'UBTU-22-612010 The operating system must implement multifactor authentication for remote access to privileged accounts in such a way that one of the factors is provided by a device separate from the system gaining ... (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install libpam-pkcs11
+sudo apt-get install -y libpam-pkcs11
 :
 CIS_COMMANDS
 
@@ -918,7 +926,7 @@ cis_pkg present opensc-pkcs11
 CIS_CHECK
 setting 1.103 all ready 'UBTU-22-612015 The operating system must accept personal identity verification (PIV) credentials. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install opensc-pkcs11
+sudo apt-get install -y opensc-pkcs11
 :
 CIS_COMMANDS
 
@@ -933,7 +941,7 @@ cis_pkg present aide
 CIS_CHECK
 setting 1.111 all ready 'UBTU-22-651010 The operating system must use a file integrity tool to verify correct operation of all security functions. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt install aide
+sudo apt install -y aide
 :
 CIS_COMMANDS
 
@@ -971,7 +979,7 @@ cis_svc running rsyslog.service
 CIS_CHECK
 setting 1.117 all ready 'UBTU-22-652010 The operating system must be configured to preserve log records from failure events. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install rsyslog
+sudo apt-get install -y rsyslog
 
 sudo systemctl enable rsyslog.service --now
 :
@@ -988,7 +996,7 @@ cis_pkg present auditd
 CIS_CHECK
 setting 1.119 all ready 'UBTU-22-653010 The operating system must have the "auditd" package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install auditd
+sudo apt-get install -y auditd
 :
 CIS_COMMANDS
 

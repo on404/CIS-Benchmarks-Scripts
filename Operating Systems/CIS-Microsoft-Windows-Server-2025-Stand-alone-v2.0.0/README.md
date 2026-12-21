@@ -6,8 +6,8 @@ Working files for the CIS Microsoft Windows Server 2025 Stand-alone Benchmark v2
 
 | File | What it is |
 | --- | --- |
-| `CIS_Microsoft_Windows_Server_2025_Stand-alone_v2.0.0.xlsx` | All 361 recommendations with their audit and remediation details |
-| `CIS_Microsoft_Windows_Server_2025_Stand-alone_v2.0.0.json` | The same recommendations as JSON |
+| `CIS_Microsoft_Windows_Server_2025_Stand-alone_Benchmark_v2.0.0.xlsx` | All 361 recommendations with their audit and remediation details |
+| `CIS_Microsoft_Windows_Server_2025_Stand-alone_Benchmark_v2.0.0.json` | The same recommendations as JSON |
 | `l1_windows_server_2025_stand_alone_v2.ps1` | PowerShell script with 193 recommendations |
 | `l2_windows_server_2025_stand_alone_v2.ps1` | PowerShell script with 77 recommendations |
 | `ng_windows_server_2025_stand_alone_v2.ps1` | PowerShell script with 6 recommendations |

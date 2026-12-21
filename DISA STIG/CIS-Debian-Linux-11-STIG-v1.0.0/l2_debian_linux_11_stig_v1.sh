@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -680,7 +688,7 @@ cis_pkg absent gdm3
 CIS_CHECK
 setting 1.7.1 server review 'Ensure GNOME Display Manager is removed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge gdm3
+apt purge -y gdm3
 :
 CIS_COMMANDS
 
@@ -767,7 +775,7 @@ setting 1.7.6 workstation review 'Ensure GDM automatic mounting of removable med
    dconf update
 }
 
-apt purge gdm3
+apt purge -y gdm3
 CIS_COMMANDS
 
 setting 1.7.8 workstation review 'Ensure GDM disabling automatic mounting of removable media is not overridden (Automated)' 'a long script had wrapped lines' <<'CIS_COMMANDS'
@@ -831,7 +839,7 @@ CIS_COMMANDS
 
 setting 2.2.1 server review 'Ensure X Window System is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge xserver-xorg*
+apt purge -y xserver-xorg*
 :
 CIS_COMMANDS
 
@@ -840,7 +848,7 @@ cis_pkg absent cups
 CIS_CHECK
 setting 2.2.3 workstation review 'Ensure CUPS is not installed (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge cups
+apt purge -y cups
 :
 CIS_COMMANDS
 
@@ -853,7 +861,7 @@ CIS_CHECK
 setting 3.1.3 workstation review 'Ensure bluetooth services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop bluetooth.service
-apt purge bluez
+apt purge -y bluez
 
 systemctl stop bluetooth.service
 systemctl mask bluetooth.service
@@ -1069,7 +1077,7 @@ cis_pkg present auditd
 CIS_CHECK
 setting 5.2.1.1 all ready 'Ensure auditd is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install auditd
+apt install -y auditd
 :
 CIS_COMMANDS
 

@@ -6,8 +6,8 @@ Working files for the CIS Samsung Android OS 14 Knox 3.x STIG Benchmark.
 
 | File | What it is |
 | --- | --- |
-| `CIS_Samsung_Android_OS_14_Knox_3.x_STIG.xlsx` | All 35 recommendations with their audit and remediation details |
-| `CIS_Samsung_Android_OS_14_Knox_3.x_STIG.json` | The same recommendations as JSON |
+| `CIS_Samsung_Android_OS_14_Knox_3.x_STIG_Benchmark.xlsx` | All 35 recommendations with their audit and remediation details |
+| `CIS_Samsung_Android_OS_14_Knox_3.x_STIG_Benchmark.json` | The same recommendations as JSON |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

@@ -8,7 +8,7 @@ Working files for the CIS Ubuntu Linux 22.04 LTS Benchmark v3.0.0.
 | --- | --- |
 | `CIS_Ubuntu_Linux_22.04_LTS_Benchmark_v3.0.0.xlsx` | All 306 recommendations with their audit and remediation details |
 | `CIS_Ubuntu_Linux_22.04_LTS_Benchmark_v3.0.0.json` | The same recommendations as JSON |
-| `l1_ubuntu_linux_22_04_lts_v3.sh` | Shell script: 51 ready to run, 158 to review first |
+| `l1_ubuntu_linux_22_04_lts_v3.sh` | Shell script: 55 ready to run, 154 to review first |
 | `l2_ubuntu_linux_22_04_lts_v3.sh` | Shell script: 7 ready to run, 48 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 

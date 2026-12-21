@@ -1,6 +1,6 @@
-# CIS Microsoft Windows Server 2008 non-R2 Benchmark v3.0.0 (archived)
+# CIS Microsoft Windows Server 2008 non-R2 Benchmark v3.0.0 (archived) (archived)
 
-Working files for the CIS Microsoft Windows Server 2008 non-R2 Benchmark v3.0.0 (archived).
+Working files for the CIS Microsoft Windows Server 2008 non-R2 Benchmark v3.0.0 (archived) (archived).
 
 ## Files
 

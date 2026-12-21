@@ -107,7 +107,11 @@ spec=$1; shift; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         out=$(ls -ldnL "$p" | awk -v spec="$spec" -v p="$p" '
         function bits(m,   i, o, s) {
             o = ""
@@ -170,7 +174,11 @@ u=$1; g=$2; shift 2; bad=0
 for top in "$@"; do
     if [ ! -e "$top" ]; then echo "$top does not exist"; bad=1; continue; fi
     if [ "$rec" = 1 ]; then list=$(find "$top" 2>/dev/null); else list=$top; fi
+    # split the list on new lines only, so paths with spaces stay whole
+    IFS='
+'
     for p in $list; do
+        unset IFS
         set -- $(ls -ldL "$p"); hu=$3; hg=$4
         set -- $(ls -ldnL "$p"); nu=$3; ng=$4
         if [ -n "$u" ] && [ "$u" != "$hu" ] && [ "$u" != "$nu" ]; then echo "$p is owned by $hu, should be $u"; bad=1; fi
@@ -683,7 +691,7 @@ CIS_CHECK
 setting 2.1.1 workstation review 'Ensure autofs services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop autofs.service
-zypper remove autofs
+zypper remove -y autofs
 
 systemctl stop autofs.service
 systemctl mask autofs.service
@@ -699,7 +707,7 @@ CIS_CHECK
 setting 2.1.2 workstation review 'Ensure avahi daemon services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
-zypper remove avahi
+zypper remove -y avahi
 
 systemctl stop avahi-daemon.socket avahi-daemon.service
 systemctl mask avahi-daemon.socket avahi-daemon.service
@@ -711,7 +719,7 @@ cis_pkg absent xwayland
 CIS_CHECK
 setting 2.1.21 server review 'Ensure X window server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove xwayland
+zypper remove -y xwayland
 :
 CIS_COMMANDS
 
@@ -720,7 +728,7 @@ cis_pkg absent openldap2-client openldap2_5
 CIS_CHECK
 setting 2.2.2 all review 'Ensure ldap client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove openldap2-client openldap2_5
+zypper remove -y openldap2-client openldap2_5
 :
 CIS_COMMANDS
 
@@ -733,7 +741,7 @@ CIS_CHECK
 setting 3.1.3 workstation review 'Ensure bluetooth services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop bluetooth.service
-zypper remove bluez
+zypper remove -y bluez
 
 systemctl stop bluetooth.service
 systemctl mask bluetooth.service
@@ -793,7 +801,7 @@ cis_pkg present rsyslog-module-gtls
 CIS_CHECK
 setting 6.1.2.9 all ready 'Ensure rsyslog-gnutls is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install rsyslog-module-gtls
+zypper install -y rsyslog-module-gtls
 :
 CIS_COMMANDS
 
@@ -817,7 +825,7 @@ cis_pkg present audit
 CIS_CHECK
 setting 6.2.1.1 all ready 'Ensure auditd packages are installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install audit
+zypper install -y audit
 :
 CIS_COMMANDS
 

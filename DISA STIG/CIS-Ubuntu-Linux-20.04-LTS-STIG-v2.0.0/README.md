@@ -10,7 +10,7 @@ Working files for the CIS Ubuntu Linux 20.04 LTS STIG Benchmark v2.0.0.
 | `CIS_Ubuntu_Linux_20.04_LTS_STIG_Benchmark_v2.0.0.json` | The same recommendations as JSON |
 | `l1_ubuntu_linux_20_04_lts_stig_v2.sh` | Shell script: 28 ready to run, 159 to review first |
 | `l2_ubuntu_linux_20_04_lts_stig_v2.sh` | Shell script: 12 ready to run, 37 to review first |
-| `stig_ubuntu_linux_20_04_lts_stig_v2.sh` | Shell script: 30 ready to run, 42 to review first |
+| `stig_ubuntu_linux_20_04_lts_stig_v2.sh` | Shell script: 29 ready to run, 43 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
