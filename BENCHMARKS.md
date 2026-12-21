@@ -68,7 +68,7 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Cisco NX OS Switch NDM STIG v1.1.0](DISA%20STIG/CIS-Cisco-NX-OS-Switch-NDM-STIG-v1.1.0) | 42 | 0 | remediation.md |
 | [Cisco NX OS Switch RTR STIG v1.1.0](DISA%20STIG/CIS-Cisco-NX-OS-Switch-RTR-STIG-v1.1.0) | 78 | 0 | remediation.md |
 | [Cloud Linux AlmaLinux OS 9 STIG v1.0.0](DISA%20STIG/CIS-Cloud-Linux-AlmaLinux-OS-9-STIG-v1.0.0) | 439 | 0 | shell script (review only) |
-| [Debian Linux 11 STIG v1.0.0](DISA%20STIG/CIS-Debian-Linux-11-STIG-v1.0.0) | 387 | 69 | shell script |
+| [Debian Linux 11 STIG v1.0.0](DISA%20STIG/CIS-Debian-Linux-11-STIG-v1.0.0) | 387 | 68 | shell script |
 | [Dragos Platform 2.x STIG v1.0.0](DISA%20STIG/CIS-Dragos-Platform-2.x-STIG-v1.0.0) | 19 | 0 | shell script (review only) |
 | [Forescout Network Access Control STIG v1.0.0](DISA%20STIG/CIS-Forescout-Network-Access-Control-STIG-v1.0.0) | 26 | 0 | remediation.md |
 | [Forescout Network Device Management STIG v1.0.0](DISA%20STIG/CIS-Forescout-Network-Device-Management-STIG-v1.0.0) | 42 | 0 | remediation.md |
@@ -145,9 +145,9 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Tanium 7.x Application on TanOS STIG v1.0.0](DISA%20STIG/CIS-Tanium-7.x-Application-on-TanOS-STIG-v1.0.0) | 75 | 0 | remediation.md |
 | [Tanium 7.x Operating System on TanOS STIG v1.0.0](DISA%20STIG/CIS-Tanium-7.x-Operating-System-on-TanOS-STIG-v1.0.0) | 31 | 0 | remediation.md |
 | [Tanium 7.x STIG v1.0.0](DISA%20STIG/CIS-Tanium-7.x-STIG-v1.0.0) | 99 | 0 | shell script (review only) |
-| [Ubuntu Linux 20.04 LTS STIG v2.0.0](DISA%20STIG/CIS-Ubuntu-Linux-20.04-LTS-STIG-v2.0.0) | 389 | 70 | shell script |
+| [Ubuntu Linux 20.04 LTS STIG v2.0.0](DISA%20STIG/CIS-Ubuntu-Linux-20.04-LTS-STIG-v2.0.0) | 389 | 69 | shell script |
 | [Ubuntu Linux 22.04 LTS STIG v1.0.0](DISA%20STIG/CIS-Ubuntu-Linux-22.04-LTS-STIG-v1.0.0) | 179 | 46 | shell script |
-| [Ubuntu Linux 24.04 LTS STIG v1.0.0](DISA%20STIG/CIS-Ubuntu-Linux-24.04-LTS-STIG-v1.0.0) | 188 | 46 | shell script |
+| [Ubuntu Linux 24.04 LTS STIG v1.0.0](DISA%20STIG/CIS-Ubuntu-Linux-24.04-LTS-STIG-v1.0.0) | 188 | 45 | shell script |
 | [VMware NSX 4.x Distributed Firewall STIG v1.0.0](DISA%20STIG/CIS-VMware-NSX-4.x-Distributed-Firewall-STIG-v1.0.0) | 6 | 0 | remediation.md |
 | [VMware NSX 4.x Manager NDM STIG v1.0.0](DISA%20STIG/CIS-VMware-NSX-4.x-Manager-NDM-STIG-v1.0.0) | 28 | 0 | remediation.md |
 | [VMware NSX 4.x Tier 0 Gateway Firewall STIG v1.0.0](DISA%20STIG/CIS-VMware-NSX-4.x-Tier-0-Gateway-Firewall-STIG-v1.0.0) | 4 | 0 | remediation.md |

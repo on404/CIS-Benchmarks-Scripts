@@ -572,7 +572,7 @@ cis_pkg absent telnet-server
 CIS_CHECK
 setting 1.287 all review 'OL08-00-040000 OL 8 must not have the telnet-server package installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove telnet-server
+sudo yum remove -y telnet-server
 :
 CIS_COMMANDS
 
@@ -581,7 +581,7 @@ cis_pkg absent rsh-server
 CIS_CHECK
 setting 1.291 all review 'OL08-00-040010 OL 8 must not have the rsh-server package installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove rsh-server
+sudo yum remove -y rsh-server
 :
 CIS_COMMANDS
 
@@ -606,7 +606,7 @@ cis_pkg absent tftp-server
 CIS_CHECK
 setting 1.336 all review 'OL08-00-040190 The Trivial File Transfer Protocol (TFTP) server package must not be installed if not required for OL 8 operational support. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove tftp-server
+sudo yum remove -y tftp-server
 :
 CIS_COMMANDS
 
@@ -615,7 +615,7 @@ cis_pkg absent vsftpd
 CIS_CHECK
 setting 1.369 all review 'OL08-00-040360 A File Transfer Protocol (FTP) server package must not be installed unless mission essential on OL 8. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove vsftpd
+sudo yum remove -y vsftpd
 :
 CIS_COMMANDS
 

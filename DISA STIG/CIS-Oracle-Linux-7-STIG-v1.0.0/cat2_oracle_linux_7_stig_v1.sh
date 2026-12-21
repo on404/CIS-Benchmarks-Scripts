@@ -756,13 +756,13 @@ cis_pkg present mailx
 CIS_CHECK
 setting 1.68 all review 'OL07-00-020028 The Oracle Linux operating system must be configured to allow sending email notifications of unauthorized configuration changes to designated personnel. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo yum install mailx
+sudo yum install -y mailx
 :
 CIS_COMMANDS
 
 setting 1.69 all review 'OL07-00-020029 The Oracle Linux operating system must use a file integrity tool to verify correct operation of all security functions. (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command' <<'CIS_COMMANDS'
 set -e
-sudo yum install aide
+sudo yum install -y aide
 
 sudo /usr/sbin/aide --init
 AIDE, version 0.15.1
@@ -1011,7 +1011,7 @@ cis_pkg present openssh-server.x86_64
 CIS_CHECK
 setting 1.190 all review 'OL07-00-040300 The Oracle Linux operating system must be configured so that all networked systems have SSH installed. (Manual)' 'CIS marks it as Manual; it can cut off remote access' <<'CIS_COMMANDS'
 set -e
-yum install openssh-server.x86_64
+yum install -y openssh-server.x86_64
 :
 CIS_COMMANDS
 
@@ -1064,7 +1064,7 @@ cis_svc running firewalld
 CIS_CHECK
 setting 1.210 all review 'OL07-00-040520 The Oracle Linux operating system must enable an application firewall, if available. (Manual)' 'CIS marks it as Manual; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-yum install firewalld
+yum install -y firewalld
 
 systemctl start firewalld
 :
@@ -1145,7 +1145,7 @@ CIS_COMMANDS
 setting 1.232 all review 'OL07-00-040730 The Oracle Linux operating system must not have a graphical display manager installed unless approved. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it; it turns off the graphical desktop' <<'CIS_COMMANDS'
 set -e
 sudo systemctl set-default multi-user.target
-sudo yum remove xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils
+sudo yum remove -y xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils
 :
 CIS_COMMANDS
 
@@ -1166,7 +1166,7 @@ cis_pkg present pam_pkcs11
 CIS_CHECK
 setting 1.239 all review 'OL07-00-041001 The Oracle Linux operating system must have the required packages for multifactor authentication installed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-yum install pam_pkcs11
+yum install -y pam_pkcs11
 :
 CIS_COMMANDS
 

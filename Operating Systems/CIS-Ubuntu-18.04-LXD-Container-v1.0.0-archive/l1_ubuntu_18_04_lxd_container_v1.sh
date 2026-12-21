@@ -536,15 +536,15 @@ cis_pkg present sudo-ldap
 CIS_CHECK
 setting 1.3.1 all review 'Ensure sudo is installed (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-apt install sudo
+apt install -y sudo
 
-apt install sudo-ldap
+apt install -y sudo-ldap
 :
 CIS_COMMANDS
 
 setting 1.4.1 all ready 'Ensure AIDE is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install aide aide-common
+apt install -y aide aide-common
 
 aideinit
 :
@@ -566,7 +566,7 @@ setting 1.5.1 all review 'Ensure prelink is disabled (Automated)' 'it removes so
 set -e
 prelink -ua
 
-apt purge prelink
+apt purge -y prelink
 :
 CIS_COMMANDS
 
@@ -575,7 +575,7 @@ cis_pkg present apparmor
 CIS_CHECK
 setting 1.6.1.1 all ready 'Ensure AppArmor is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install apparmor
+apt install -y apparmor
 :
 CIS_COMMANDS
 
@@ -651,7 +651,7 @@ cis_pkg absent xinetd
 CIS_CHECK
 setting 2.1.1 all review 'Ensure xinetd is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge xinetd
+apt purge -y xinetd
 :
 CIS_COMMANDS
 
@@ -660,13 +660,13 @@ cis_pkg absent openbsd-inetd
 CIS_CHECK
 setting 2.1.2 all review 'Ensure openbsd-inetd is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge openbsd-inetd
+apt purge -y openbsd-inetd
 :
 CIS_COMMANDS
 
 setting 2.2.1 all review 'Ensure X Window System is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge xserver-xorg*
+apt purge -y xserver-xorg*
 :
 CIS_COMMANDS
 
@@ -824,7 +824,7 @@ cis_pkg absent nis
 CIS_CHECK
 setting 2.3.1 all review 'Ensure NIS Client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge nis
+apt purge -y nis
 :
 CIS_COMMANDS
 
@@ -833,7 +833,7 @@ cis_pkg absent rsh-client
 CIS_CHECK
 setting 2.3.2 all review 'Ensure rsh client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge rsh-client
+apt purge -y rsh-client
 :
 CIS_COMMANDS
 
@@ -842,7 +842,7 @@ cis_pkg absent talk
 CIS_CHECK
 setting 2.3.3 all review 'Ensure talk client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge talk
+apt purge -y talk
 :
 CIS_COMMANDS
 
@@ -851,7 +851,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.3.4 all review 'Ensure telnet client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge telnet
+apt purge -y telnet
 :
 CIS_COMMANDS
 
@@ -860,13 +860,13 @@ cis_pkg absent ldap-utils
 CIS_CHECK
 setting 2.3.5 all review 'Ensure LDAP client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge ldap-utils
+apt purge -y ldap-utils
 :
 CIS_COMMANDS
 
 setting 2.4 all review 'Ensure nonessential services are removed or masked (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove <package_name>
+yum remove -y <package_name>
 
 systemctl --now mask <service_name>
 :
@@ -1011,7 +1011,7 @@ cis_pkg present tcpd
 CIS_CHECK
 setting 3.3.1 all review 'Ensure TCP Wrappers is installed (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-apt install tcpd
+apt install -y tcpd
 :
 CIS_COMMANDS
 
@@ -1059,11 +1059,11 @@ cis_pkg present iptables
 CIS_CHECK
 setting 3.4.1.1 all review 'Ensure a Firewall package is installed (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-apt install ufw
+apt install -y ufw
 
-apt install nftables
+apt install -y nftables
 
-apt install iptables
+apt install -y iptables
 :
 CIS_COMMANDS
 
@@ -1179,7 +1179,7 @@ cis_pkg present iptables iptables-persistent
 CIS_CHECK
 setting 3.4.4.1.1 all review 'Ensure iptables packages are installed (Automated)' 'a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-apt install iptables iptables-persistent
+apt install -y iptables iptables-persistent
 :
 CIS_COMMANDS
 
@@ -1188,7 +1188,7 @@ cis_pkg absent nftables
 CIS_CHECK
 setting 3.4.4.1.2 all review 'Ensure nftables is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge nftables
+apt purge -y nftables
 :
 CIS_COMMANDS
 
@@ -1199,7 +1199,7 @@ cis_svc stopped ufw
 CIS_CHECK
 setting 3.4.4.1.3 all review 'Ensure Uncomplicated Firewall (UFW) is not installed or stopped and masked (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-apt purge ufw
+apt purge -y ufw
 
 systemctl --now mask ufw
 :
@@ -1276,7 +1276,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 4.1.1.1 all ready 'Ensure rsyslog is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install rsyslog
+apt install -y rsyslog
 :
 CIS_COMMANDS
 
@@ -1438,7 +1438,7 @@ cis_pkg present libpam-pwquality
 CIS_CHECK
 setting 5.3.1 all review 'Ensure password creation requirements are configured (Automated)' 'it also needs file content or a setting that is not a command; it has alternatives or conditions; a file has to be edited' <<'CIS_COMMANDS'
 set -e
-apt install libpam-pwquality
+apt install -y libpam-pwquality
 :
 CIS_COMMANDS
 

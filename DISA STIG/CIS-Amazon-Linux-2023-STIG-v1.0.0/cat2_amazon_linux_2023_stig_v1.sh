@@ -669,7 +669,7 @@ CIS_COMMANDS
 
 setting 1.28 all ready 'AZLX-23-001045 Amazon Linux 2023 must monitor remote access methods. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo yum install rsyslog
+sudo yum install -y rsyslog
 
 sudo systemctl restart rsyslog.service
 :

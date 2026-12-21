@@ -524,7 +524,7 @@ cis_pkg present chrony
 CIS_CHECK
 setting 1.11 all ready 'UBTU-22-215015 The operating system must have the "chrony" package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install chrony
+sudo apt-get install -y chrony
 :
 CIS_COMMANDS
 
@@ -560,7 +560,7 @@ CIS_COMMANDS
 
 setting 1.121 all review 'UBTU-22-653020 The operating system audit event multiplexor must be configured to offload audit logs onto a different system from the system being audited. (Automated)' 'it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install audispd-plugins
+sudo apt-get install -y audispd-plugins
 
 sudo sed -i -E 's/active\s*=\s*no/active = yes/' /etc/audit/plugins.d/au-remote.conf
 

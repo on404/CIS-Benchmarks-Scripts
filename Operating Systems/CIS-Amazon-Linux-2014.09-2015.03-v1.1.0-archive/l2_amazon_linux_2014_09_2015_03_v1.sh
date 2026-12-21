@@ -515,7 +515,7 @@ setting() {
 
 setting 1.3.1 all review 'Install AIDE (Scored)' 'the command is printed as normal text and may be cut short, so compare it with the PDF' <<'CIS_COMMANDS'
 set -e
-yum install aide
+yum install -y aide
 
 /usr/sbin/aide --init -B 'database_out=file:/var/lib/aide/aide.db.gz'
 :
@@ -532,7 +532,7 @@ cis_pkg absent setroubleshoot
 CIS_CHECK
 setting 1.4.4 all review 'Remove SETroubleshoot (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase setroubleshoot
+yum erase -y setroubleshoot
 :
 CIS_COMMANDS
 
@@ -541,7 +541,7 @@ cis_pkg absent mcstrans
 CIS_CHECK
 setting 1.4.5 all review 'Remove MCS Translation Service (mcstrans) (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase mcstrans
+yum erase -y mcstrans
 :
 CIS_COMMANDS
 
@@ -553,11 +553,11 @@ cis_pkg present selinux-policy-targeted
 CIS_CHECK
 setting 1.4.7 all ready 'Install SELinux (Scored)' '' <<'CIS_COMMANDS'
 set -e
-yum install libselinux libselinux-utils policycoreutils
+yum install -y libselinux libselinux-utils policycoreutils
 
-yum install selinux-policy-minimum
-yum install selinux-policy-mls
-yum install selinux-policy-targeted
+yum install -y selinux-policy-minimum
+yum install -y selinux-policy-mls
+yum install -y selinux-policy-targeted
 :
 CIS_COMMANDS
 
@@ -566,7 +566,7 @@ cis_pkg absent xinetd
 CIS_CHECK
 setting 2.1.11 all review 'Remove xinetd (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase xinetd
+yum erase -y xinetd
 :
 CIS_COMMANDS
 

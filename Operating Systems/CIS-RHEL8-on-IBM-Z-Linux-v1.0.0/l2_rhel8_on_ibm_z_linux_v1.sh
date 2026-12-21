@@ -534,7 +534,7 @@ cis_pkg present libselinux
 CIS_CHECK
 setting 1.7.1.1 all ready 'Ensure SELinux is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install libselinux
+dnf install -y libselinux
 :
 CIS_COMMANDS
 
@@ -549,7 +549,7 @@ cis_pkg absent setroubleshoot
 CIS_CHECK
 setting 1.7.1.6 server review 'Ensure SETroubleshoot is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove setroubleshoot
+dnf remove -y setroubleshoot
 :
 CIS_COMMANDS
 
@@ -558,7 +558,7 @@ cis_pkg absent mcstrans
 CIS_CHECK
 setting 1.7.1.7 all review 'Ensure the MCS Translation Service (mcstrans) is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove mcstrans
+dnf remove -y mcstrans
 :
 CIS_COMMANDS
 
@@ -631,7 +631,7 @@ cis_pkg present audit audit-libs
 CIS_CHECK
 setting 4.1.1.1 all ready 'Ensure auditd is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install audit audit-libs
+dnf install -y audit audit-libs
 :
 CIS_COMMANDS
 

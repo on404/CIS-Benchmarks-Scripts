@@ -692,12 +692,12 @@ CIS_COMMANDS
 
 setting 6.1 all review 'Ensure Drive is Encrypted with LUKS on Top of Volume (Manual)' 'CIS marks it as Manual; it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install cryptsetup
-sudo apt install cryptsetup
+sudo apt-get install -y cryptsetup
+sudo apt install -y cryptsetup
 
-sudo yum install cryptsetup
+sudo yum install -y cryptsetup
 
-sudo dnf install cryptsetup
+sudo dnf install -y cryptsetup
 
 sudo mkdir /mnt/secure
 

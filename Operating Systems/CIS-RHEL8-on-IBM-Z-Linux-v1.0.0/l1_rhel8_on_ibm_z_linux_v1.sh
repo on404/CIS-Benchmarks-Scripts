@@ -629,13 +629,13 @@ cis_pkg present sudo
 CIS_CHECK
 setting 1.3.1 all ready 'Ensure sudo is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install sudo
+dnf install -y sudo
 :
 CIS_COMMANDS
 
 setting 1.4.1 all ready 'Ensure AIDE is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install aide
+dnf install -y aide
 
 aide --init
 mv /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz
@@ -766,7 +766,7 @@ cis_pkg absent xinetd
 CIS_CHECK
 setting 2.1.1 all review 'Ensure xinetd is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove xinetd
+dnf remove -y xinetd
 :
 CIS_COMMANDS
 
@@ -775,13 +775,13 @@ cis_pkg present chrony
 CIS_CHECK
 setting 2.2.1.1 all review 'Ensure time synchronization is in use (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-dnf install chrony
+dnf install -y chrony
 :
 CIS_COMMANDS
 
 setting 2.2.2 server review 'Ensure X Window System is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove xorg-x11*
+dnf remove -y xorg-x11*
 :
 CIS_COMMANDS
 
@@ -945,7 +945,7 @@ cis_pkg absent ypbind
 CIS_CHECK
 setting 2.3.1 all review 'Ensure NIS Client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove ypbind
+dnf remove -y ypbind
 :
 CIS_COMMANDS
 
@@ -954,7 +954,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.3.2 all review 'Ensure telnet client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove telnet
+dnf remove -y telnet
 :
 CIS_COMMANDS
 
@@ -963,7 +963,7 @@ cis_pkg absent openldap-clients
 CIS_CHECK
 setting 2.3.3 all review 'Ensure LDAP client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove openldap-clients
+dnf remove -y openldap-clients
 :
 CIS_COMMANDS
 
@@ -1093,11 +1093,11 @@ cis_pkg present iptables
 CIS_CHECK
 setting 3.4.1.1 all review 'Ensure a Firewall package is installed (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-dnf install firewalld
+dnf install -y firewalld
 
-dnf install nftables
+dnf install -y nftables
 
-dnf install iptables
+dnf install -y iptables
 :
 CIS_COMMANDS
 
@@ -1236,7 +1236,7 @@ cis_pkg present iptables iptables-services
 CIS_CHECK
 setting 3.4.4.1.1 all review 'Ensure iptables packages are installed (Automated)' 'a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-yum install iptables iptables-services
+yum install -y iptables iptables-services
 :
 CIS_COMMANDS
 
@@ -1245,7 +1245,7 @@ cis_pkg absent nftables
 CIS_CHECK
 setting 3.4.4.1.2 all review 'Ensure nftables is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove nftables
+yum remove -y nftables
 :
 CIS_COMMANDS
 
@@ -1256,7 +1256,7 @@ cis_svc stopped firewalld
 CIS_CHECK
 setting 3.4.4.1.3 all review 'Ensure firewalld is not installed or stopped and masked (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-yum remove firewalld
+yum remove -y firewalld
 
 systemctl --now mask firewalld
 :
@@ -1339,7 +1339,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 4.2.1.1 all ready 'Ensure rsyslog is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install rsyslog
+dnf install -y rsyslog
 :
 CIS_COMMANDS
 

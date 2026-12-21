@@ -540,7 +540,7 @@ cis_pkg absent rsh-server
 CIS_CHECK
 setting 1.14 all review 'UBTU-22-215030 The operating system must not have the "rsh-server" package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo apt-get remove rsh-server
+sudo apt-get remove -y rsh-server
 :
 CIS_COMMANDS
 
@@ -549,7 +549,7 @@ cis_pkg absent telnetd
 CIS_CHECK
 setting 1.15 all review 'UBTU-22-215035 The operating system must not have the "telnet" package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo apt-get remove telnetd
+sudo apt-get remove -y telnetd
 :
 CIS_COMMANDS
 
@@ -558,7 +558,7 @@ cis_pkg present ssh
 CIS_CHECK
 setting 1.55 all ready 'UBTU-22-255010 The operating system must have SSH installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo apt install ssh
+sudo apt install -y ssh
 :
 CIS_COMMANDS
 

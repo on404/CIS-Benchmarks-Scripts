@@ -630,13 +630,13 @@ setting 1.1.27 server review 'Disable Automounting (Automated)' 'it has alternat
 set -e
 systemctl --now mask autofs
 
-yum remove autofs
+yum remove -y autofs
 :
 CIS_COMMANDS
 
 setting 1.3.1 all ready 'Ensure AIDE is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install aide
+yum install -y aide
 
 aide --init
 mv /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz
@@ -694,7 +694,7 @@ setting 1.5.4 all review 'Ensure prelink is not installed (Automated)' 'it remov
 set -e
 prelink -ua
 
-yum remove prelink
+yum remove -y prelink
 :
 CIS_COMMANDS
 
@@ -703,7 +703,7 @@ cis_pkg present libselinux
 CIS_CHECK
 setting 1.6.1.1 all ready 'Ensure SELinux is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install libselinux
+yum install -y libselinux
 :
 CIS_COMMANDS
 
@@ -731,7 +731,7 @@ cis_pkg absent setroubleshoot
 CIS_CHECK
 setting 1.6.1.7 server review 'Ensure SETroubleshoot is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove setroubleshoot
+yum remove -y setroubleshoot
 :
 CIS_COMMANDS
 
@@ -740,7 +740,7 @@ cis_pkg absent mcstrans
 CIS_CHECK
 setting 1.6.1.8 all review 'Ensure the MCS Translation Service (mcstrans) is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove mcstrans
+yum remove -y mcstrans
 :
 CIS_COMMANDS
 
@@ -806,7 +806,7 @@ cis_pkg absent xinetd
 CIS_CHECK
 setting 2.1.1 all review 'Ensure xinetd is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove xinetd
+yum remove -y xinetd
 :
 CIS_COMMANDS
 
@@ -816,9 +816,9 @@ cis_pkg present ntp
 CIS_CHECK
 setting 2.2.1.1 all review 'Ensure time synchronization is in use (Manual)' 'CIS marks it as Manual; it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-yum install chrony
+yum install -y chrony
 
-yum install ntp
+yum install -y ntp
 :
 CIS_COMMANDS
 
@@ -836,7 +836,7 @@ CIS_COMMANDS
 
 setting 2.2.2 server review 'Ensure X11 Server components are not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove xorg-x11-server*
+yum remove -y xorg-x11-server*
 :
 CIS_COMMANDS
 
@@ -847,7 +847,7 @@ CIS_CHECK
 setting 2.2.3 server review 'Ensure Avahi Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
-yum remove avahi-autoipd avahi
+yum remove -y avahi-autoipd avahi
 :
 CIS_COMMANDS
 
@@ -856,7 +856,7 @@ cis_pkg absent cups
 CIS_CHECK
 setting 2.2.4 server review 'Ensure CUPS is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove cups
+yum remove -y cups
 :
 CIS_COMMANDS
 
@@ -865,7 +865,7 @@ cis_pkg absent dhcp
 CIS_CHECK
 setting 2.2.5 all review 'Ensure DHCP Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove dhcp
+yum remove -y dhcp
 :
 CIS_COMMANDS
 
@@ -874,7 +874,7 @@ cis_pkg absent openldap-servers
 CIS_CHECK
 setting 2.2.6 all review 'Ensure LDAP server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove openldap-servers
+yum remove -y openldap-servers
 :
 CIS_COMMANDS
 
@@ -883,7 +883,7 @@ cis_pkg absent bind
 CIS_CHECK
 setting 2.2.7 all review 'Ensure DNS Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove bind
+yum remove -y bind
 :
 CIS_COMMANDS
 
@@ -892,7 +892,7 @@ cis_pkg absent vsftpd
 CIS_CHECK
 setting 2.2.8 all review 'Ensure FTP Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove vsftpd
+yum remove -y vsftpd
 :
 CIS_COMMANDS
 
@@ -901,7 +901,7 @@ cis_pkg absent httpd
 CIS_CHECK
 setting 2.2.9 all review 'Ensure HTTP server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove httpd
+yum remove -y httpd
 :
 CIS_COMMANDS
 
@@ -910,7 +910,7 @@ cis_pkg absent dovecot
 CIS_CHECK
 setting 2.2.10 all review 'Ensure IMAP and POP3 server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove dovecot
+yum remove -y dovecot
 :
 CIS_COMMANDS
 
@@ -919,7 +919,7 @@ cis_pkg absent samba
 CIS_CHECK
 setting 2.2.11 all review 'Ensure Samba is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove samba
+yum remove -y samba
 :
 CIS_COMMANDS
 
@@ -928,7 +928,7 @@ cis_pkg absent squid
 CIS_CHECK
 setting 2.2.12 all review 'Ensure HTTP Proxy Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove squid
+yum remove -y squid
 :
 CIS_COMMANDS
 
@@ -937,7 +937,7 @@ cis_pkg absent net-snmp
 CIS_CHECK
 setting 2.2.13 all review 'Ensure net-snmp is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove net-snmp
+yum remove -y net-snmp
 :
 CIS_COMMANDS
 
@@ -946,7 +946,7 @@ cis_pkg absent ypserv
 CIS_CHECK
 setting 2.2.14 all review 'Ensure NIS server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove ypserv
+yum remove -y ypserv
 :
 CIS_COMMANDS
 
@@ -955,7 +955,7 @@ cis_pkg absent telnet-server
 CIS_CHECK
 setting 2.2.15 all review 'Ensure telnet-server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove telnet-server
+yum remove -y telnet-server
 :
 CIS_COMMANDS
 
@@ -972,7 +972,7 @@ cis_svc stopped nfs-server
 CIS_CHECK
 setting 2.2.17 all review 'Ensure nfs-utils is not installed or the nfs-server service is masked (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove nfs-utils
+yum remove -y nfs-utils
 
 systemctl --now mask nfs-server
 :
@@ -987,7 +987,7 @@ cis_svc stopped rpcbind.socket
 CIS_CHECK
 setting 2.2.18 all review 'Ensure rpcbind is not installed or the rpcbind services are masked (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove rpcbind
+yum remove -y rpcbind
 
 systemctl --now mask rpcbind
 systemctl --now mask rpcbind.socket
@@ -1001,7 +1001,7 @@ cis_svc stopped rsyncd
 CIS_CHECK
 setting 2.2.19 all review 'Ensure rsync is not installed or the rsyncd service is masked (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove rsync
+yum remove -y rsync
 
 systemctl --now mask rsyncd
 :
@@ -1012,7 +1012,7 @@ cis_pkg absent ypbind
 CIS_CHECK
 setting 2.3.1 all review 'Ensure NIS Client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove ypbind
+yum remove -y ypbind
 :
 CIS_COMMANDS
 
@@ -1021,7 +1021,7 @@ cis_pkg absent rsh
 CIS_CHECK
 setting 2.3.2 all review 'Ensure rsh client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove rsh
+yum remove -y rsh
 :
 CIS_COMMANDS
 
@@ -1030,7 +1030,7 @@ cis_pkg absent talk
 CIS_CHECK
 setting 2.3.3 all review 'Ensure talk client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove talk
+yum remove -y talk
 :
 CIS_COMMANDS
 
@@ -1039,7 +1039,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.3.4 all review 'Ensure telnet client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove telnet
+yum remove -y telnet
 :
 CIS_COMMANDS
 
@@ -1048,13 +1048,13 @@ cis_pkg absent openldap-clients
 CIS_CHECK
 setting 2.3.5 all review 'Ensure LDAP client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove openldap-clients
+yum remove -y openldap-clients
 :
 CIS_COMMANDS
 
 setting 2.4 all review 'Ensure nonessential services are removed or masked (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove <package_name>
+yum remove -y <package_name>
 
 systemctl --now mask <service_name>
 :
@@ -1212,7 +1212,7 @@ cis_pkg present firewalld iptables
 CIS_CHECK
 setting 3.5.1.1 all ready 'Ensure firewalld is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install firewalld iptables
+yum install -y firewalld iptables
 :
 CIS_COMMANDS
 
@@ -1225,7 +1225,7 @@ setting 3.5.1.2 all review 'Ensure iptables-services not installed with firewall
 set -e
 systemctl stop iptables
 systemctl stop ip6tables
-yum remove iptables-services
+yum remove -y iptables-services
 :
 CIS_COMMANDS
 
@@ -1236,7 +1236,7 @@ cis_svc stopped nftables
 CIS_CHECK
 setting 3.5.1.3 all review 'Ensure nftables either not installed or masked with firewalld (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-yum remove nftables
+yum remove -y nftables
 
 systemctl --now mask nftables
 :
@@ -1290,7 +1290,7 @@ cis_pkg present nftables
 CIS_CHECK
 setting 3.5.2.1 all ready 'Ensure nftables is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install nftables
+yum install -y nftables
 :
 CIS_COMMANDS
 
@@ -1301,7 +1301,7 @@ cis_svc stopped firewalld
 CIS_CHECK
 setting 3.5.2.2 all review 'Ensure firewalld is either not installed or masked with nftables (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-yum remove firewalld
+yum remove -y firewalld
 
 systemctl --now mask firewalld
 :
@@ -1316,7 +1316,7 @@ setting 3.5.2.3 all review 'Ensure iptables-services not installed with nftables
 set -e
 systemctl stop iptables
 systemctl stop ip6tables
-yum remove iptables-services
+yum remove -y iptables-services
 :
 CIS_COMMANDS
 
@@ -1391,7 +1391,7 @@ cis_pkg present iptables iptables-services
 CIS_CHECK
 setting 3.5.3.1.1 all review 'Ensure iptables packages are installed (Automated)' 'a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-yum install iptables iptables-services
+yum install -y iptables iptables-services
 :
 CIS_COMMANDS
 
@@ -1400,7 +1400,7 @@ cis_pkg absent nftables
 CIS_CHECK
 setting 3.5.3.1.2 all review 'Ensure nftables is not installed with iptables (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove nftables
+yum remove -y nftables
 :
 CIS_COMMANDS
 
@@ -1411,7 +1411,7 @@ cis_svc stopped firewalld
 CIS_CHECK
 setting 3.5.3.1.3 all review 'Ensure firewalld is either not installed or masked with iptables (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-yum remove firewalld
+yum remove -y firewalld
 
 systemctl --now mask firewalld
 :
@@ -1525,7 +1525,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 4.2.1.1 all ready 'Ensure rsyslog is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install rsyslog
+yum install -y rsyslog
 :
 CIS_COMMANDS
 
@@ -1575,7 +1575,7 @@ setting 5.1.1 all review 'Ensure cron daemon is enabled and running (Automated)'
 set -e
 systemctl --now enable crond
 
-yum remove cronie
+yum remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1589,7 +1589,7 @@ set -e
 chown root:root /etc/crontab
 chmod u-x,og-rwx /etc/crontab
 
-yum remove cronie
+yum remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1603,7 +1603,7 @@ set -e
 chown root:root /etc/cron.hourly/
 chmod og-rwx /etc/cron.hourly/
 
-yum remove cronie
+yum remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1617,7 +1617,7 @@ set -e
 chown root:root /etc/cron.daily
 chmod og-rwx /etc/cron.daily
 
-yum remove cronie
+yum remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1631,7 +1631,7 @@ set -e
 chown root:root /etc/cron.weekly/
 chmod og-rwx /etc/cron.weekly/
 
-yum remove cronie
+yum remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1645,7 +1645,7 @@ set -e
 chown root:root /etc/cron.monthly
 chmod og-rwx /etc/cron.monthly
 
-yum remove cronie
+yum remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1659,7 +1659,7 @@ set -e
 chown root:root /etc/cron.d
 chmod og-rwx /etc/cron.d
 
-yum remove cronie
+yum remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1672,7 +1672,7 @@ touch /etc/cron.allow
 chown root:root /etc/cron.allow
 chmod u-x,og-rwx /etc/cron.allow
 
-yum remove cronie
+yum remove -y cronie
 :
 CIS_COMMANDS
 
@@ -1685,7 +1685,7 @@ touch /etc/at.allow
 chown root:root /etc/at.allow
 chmod u-x,og-rwx /etc/at.allow
 
-yum remove at
+yum remove -y at
 :
 CIS_COMMANDS
 
@@ -1694,7 +1694,7 @@ cis_pkg present sudo
 CIS_CHECK
 setting 5.2.1 all ready 'Ensure sudo is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install sudo
+yum install -y sudo
 :
 CIS_COMMANDS
 

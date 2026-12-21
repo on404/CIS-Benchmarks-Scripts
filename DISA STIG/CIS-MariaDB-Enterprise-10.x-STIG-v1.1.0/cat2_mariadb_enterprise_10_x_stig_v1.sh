@@ -609,7 +609,7 @@ cis_pkg absent package_name
 CIS_CHECK
 setting 1.77 all review 'MADB-10-009200 When updates are applied to the MariaDB software, any software components that have been replaced or made unnecessary must be removed. (Manual)' 'CIS marks it as Manual; it has alternatives or conditions; it comes with an example to adapt; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo yum remove package_name
+sudo yum remove -y package_name
 :
 CIS_COMMANDS
 

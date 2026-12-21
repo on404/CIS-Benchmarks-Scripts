@@ -530,7 +530,7 @@ pgdg-common                                        PostgreSQL common  enabled pg
 
 whoami
 root
-dnf remove $(rpm -qa|grep postgres)
+dnf remove -y $(rpm -qa|grep postgres)
 
 whoami
 root

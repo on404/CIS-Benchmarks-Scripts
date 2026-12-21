@@ -582,7 +582,7 @@ cis_svc masked autofs
 CIS_CHECK
 setting 1.1.9 workstation review 'Disable Automounting (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge autofs
+apt purge -y autofs
 
 systemctl stop autofs
 systemctl mask autofs
@@ -619,7 +619,7 @@ cis_pkg absent gdm3
 CIS_CHECK
 setting 1.8.1 server review 'Ensure GNOME Display Manager is removed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge gdm3
+apt purge -y gdm3
 :
 CIS_COMMANDS
 
@@ -706,7 +706,7 @@ setting 1.8.6 workstation review 'Ensure GDM automatic mounting of removable med
    dconf update
 }
 
-apt purge gdm3
+apt purge -y gdm3
 CIS_COMMANDS
 
 setting 1.8.7 workstation review 'Ensure GDM disabling automatic mounting of removable media is not overridden (Automated)' 'a long script had wrapped lines' <<'CIS_COMMANDS'
@@ -772,7 +772,7 @@ cis_pkg absent cups
 CIS_CHECK
 setting 2.2.3 workstation review 'Ensure CUPS is not installed (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge cups
+apt purge -y cups
 :
 CIS_COMMANDS
 
@@ -918,7 +918,7 @@ cis_pkg present auditd audispd-plugins
 CIS_CHECK
 setting 4.1.1.1 all ready 'Ensure auditd is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install auditd audispd-plugins
+apt install -y auditd audispd-plugins
 :
 CIS_COMMANDS
 

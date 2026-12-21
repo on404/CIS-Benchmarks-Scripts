@@ -518,7 +518,7 @@ cis_pkg present httpd
 CIS_CHECK
 setting 1.3 all review 'Ensure Apache Is Installed From the Appropriate Binaries (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-yum install httpd
+yum install -y httpd
 :
 CIS_COMMANDS
 

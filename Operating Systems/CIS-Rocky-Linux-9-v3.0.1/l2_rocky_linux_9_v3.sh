@@ -774,7 +774,7 @@ CIS_CHECK
 setting 2.1.1 workstation review 'Ensure autofs services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop autofs.service
-dnf remove autofs
+dnf remove -y autofs
 
 systemctl stop autofs.service
 systemctl mask autofs.service
@@ -790,7 +790,7 @@ CIS_CHECK
 setting 2.1.2 workstation review 'Ensure avahi daemon services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
-dnf remove avahi
+dnf remove -y avahi
 
 systemctl stop avahi-daemon.socket avahi-daemon.service
 systemctl mask avahi-daemon.socket avahi-daemon.service
@@ -806,7 +806,7 @@ CIS_CHECK
 setting 2.1.3 all review 'Ensure cockpit web services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop cockpit.socket cockpit.service
-dnf remove cockpit-ws
+dnf remove -y cockpit-ws
 
 systemctl stop cockpit.socket cockpit.service
 systemctl mask cockpit.socket cockpit.service
@@ -834,15 +834,15 @@ cis_pkg absent xorg-x11-server-common
 CIS_CHECK
 setting 2.1.21 server review 'Ensure X window server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove xorg-x11-server-common
+dnf remove -y xorg-x11-server-common
 :
 CIS_COMMANDS
 
 setting 2.1.22 server review 'Ensure Xwayland is not in use (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove --assumeno xorg-x11-server-Xwayland
+dnf remove -y --assumeno xorg-x11-server-Xwayland
 
-dnf remove xorg-x11-server-Xwayland
+dnf remove -y xorg-x11-server-Xwayland
 :
 CIS_COMMANDS
 
@@ -851,7 +851,7 @@ cis_pkg absent openldap-clients
 CIS_CHECK
 setting 2.2.2 all review 'Ensure ldap client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove openldap-clients
+dnf remove -y openldap-clients
 :
 CIS_COMMANDS
 
@@ -864,7 +864,7 @@ CIS_CHECK
 setting 3.1.3 workstation review 'Ensure bluetooth services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop bluetooth.service
-dnf remove bluez
+dnf remove -y bluez
 
 systemctl stop bluetooth.service
 systemctl mask bluetooth.service
@@ -953,9 +953,9 @@ cis_pkg present rsyslog-openssl
 CIS_CHECK
 setting 6.1.2.10 all ready 'Ensure a rsyslog TLS network stream driver is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install rsyslog-gnutls
+dnf install -y rsyslog-gnutls
 
-dnf install rsyslog-openssl
+dnf install -y rsyslog-openssl
 :
 CIS_COMMANDS
 
@@ -1007,7 +1007,7 @@ cis_pkg present audit audit-libs
 CIS_CHECK
 setting 6.2.1.1 all ready 'Ensure auditd packages are installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install audit audit-libs
+dnf install -y audit audit-libs
 :
 CIS_COMMANDS
 

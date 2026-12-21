@@ -530,7 +530,7 @@ cis_pkg absent gdm
 CIS_CHECK
 setting 1.8.1 server review 'Ensure GNOME Display Manager is removed (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove gdm
+yum remove -y gdm
 :
 CIS_COMMANDS
 
@@ -539,7 +539,7 @@ cis_pkg absent avahi
 CIS_CHECK
 setting 2.2.3 workstation review 'Ensure Avahi Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove avahi
+yum remove -y avahi
 :
 CIS_COMMANDS
 
@@ -566,7 +566,7 @@ cis_pkg present audit audit-libs
 CIS_CHECK
 setting 4.1.1.1 all ready 'Ensure auditd is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install audit audit-libs
+yum install -y audit audit-libs
 :
 CIS_COMMANDS
 

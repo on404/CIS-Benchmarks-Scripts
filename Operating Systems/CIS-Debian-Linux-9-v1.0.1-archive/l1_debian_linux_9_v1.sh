@@ -636,7 +636,7 @@ CIS_COMMANDS
 
 setting 1.3.1 all ready 'Ensure AIDE is installed (Scored)' '' <<'CIS_COMMANDS'
 set -e
-apt-get install aide aide-common
+apt-get install -y aide aide-common
 
 aideinit
 :
@@ -698,7 +698,7 @@ setting 1.5.4 all review 'Ensure prelink is disabled (Scored)' 'it removes softw
 set -e
 prelink -ua
 
-apt-get remove prelink
+apt-get remove -y prelink
 :
 CIS_COMMANDS
 
@@ -753,8 +753,8 @@ cis_pkg absent xinetd
 CIS_CHECK
 setting 2.1.1 all review 'Ensure xinetd is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get remove xinetd
-apt-get purge xinetd
+apt-get remove -y xinetd
+apt-get purge -y xinetd
 :
 CIS_COMMANDS
 
@@ -763,7 +763,7 @@ cis_pkg absent openbsd-inetd
 CIS_CHECK
 setting 2.1.2 all review 'Ensure openbsd-inetd is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get remove openbsd-inetd
+apt-get remove -y openbsd-inetd
 :
 CIS_COMMANDS
 
@@ -773,14 +773,14 @@ cis_pkg present chrony
 CIS_CHECK
 setting 2.2.1.1 all review 'Ensure time synchronization is in use (Not Scored)' 'CIS marks it as Manual; it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-apt-get install ntp
-apt-get install chrony
+apt-get install -y ntp
+apt-get install -y chrony
 :
 CIS_COMMANDS
 
 setting 2.2.2 server review 'Ensure X Window System is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get remove xserver-xorg*
+apt-get remove -y xserver-xorg*
 :
 CIS_COMMANDS
 
@@ -866,8 +866,8 @@ cis_pkg absent exim4
 CIS_CHECK
 setting 2.2.11 all review 'Ensure IMAP and POP3 server is not enabled (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get remove exim4
-apt-get purge exim4
+apt-get remove -y exim4
+apt-get purge -y exim4
 :
 CIS_COMMANDS
 
@@ -927,7 +927,7 @@ cis_pkg absent nis
 CIS_CHECK
 setting 2.3.1 all review 'Ensure NIS Client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get remove nis
+apt-get remove -y nis
 :
 CIS_COMMANDS
 
@@ -936,7 +936,7 @@ cis_pkg absent rsh-client rsh-redone-client
 CIS_CHECK
 setting 2.3.2 all review 'Ensure rsh client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get remove rsh-client rsh-redone-client
+apt-get remove -y rsh-client rsh-redone-client
 :
 CIS_COMMANDS
 
@@ -945,7 +945,7 @@ cis_pkg absent talk
 CIS_CHECK
 setting 2.3.3 all review 'Ensure talk client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get remove talk
+apt-get remove -y talk
 :
 CIS_COMMANDS
 
@@ -954,7 +954,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.3.4 all review 'Ensure telnet client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get remove telnet
+apt-get remove -y telnet
 :
 CIS_COMMANDS
 
@@ -963,7 +963,7 @@ cis_pkg absent ldap-utils
 CIS_CHECK
 setting 2.3.5 all review 'Ensure LDAP client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get remove ldap-utils
+apt-get remove -y ldap-utils
 :
 CIS_COMMANDS
 
@@ -1106,7 +1106,7 @@ CIS_COMMANDS
 
 setting 3.3.1 all review 'Ensure TCP Wrappers is installed (Scored)' 'it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
-apt-get install tcpd
+apt-get install -y tcpd
 
 ldd <path-to-daemon> | grep libwrap.so
 :
@@ -1220,7 +1220,7 @@ cis_pkg present iptables
 CIS_CHECK
 setting 3.5.3 all ready 'Ensure iptables is installed (Scored)' '' <<'CIS_COMMANDS'
 set -e
-apt-get install iptables
+apt-get install -y iptables
 :
 CIS_COMMANDS
 
@@ -1290,8 +1290,8 @@ cis_pkg present syslog-ng
 CIS_CHECK
 setting 4.2.3 all review 'Ensure rsyslog or syslog-ng is installed (Scored)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-apt-get install rsyslog
-apt-get install syslog-ng
+apt-get install -y rsyslog
+apt-get install -y syslog-ng
 :
 CIS_COMMANDS
 
@@ -1419,7 +1419,7 @@ cis_pkg present libpam-pwquality
 CIS_CHECK
 setting 5.3.1 all review 'Ensure password creation requirements are configured (Scored)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
-apt-get install libpam-pwquality
+apt-get install -y libpam-pwquality
 :
 CIS_COMMANDS
 

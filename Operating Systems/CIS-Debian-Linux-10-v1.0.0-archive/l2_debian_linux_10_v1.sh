@@ -528,7 +528,7 @@ setting 1.1.22 workstation review 'Disable Automounting (Scored)' 'it has altern
 set -e
 systemctl --now disable autofs
 
-apt purge autofs
+apt purge -y autofs
 :
 CIS_COMMANDS
 
@@ -565,7 +565,7 @@ cis_pkg present auditd audispd-plugins
 CIS_CHECK
 setting 4.1.1.1 all ready 'Ensure auditd is installed (Scored)' '' <<'CIS_COMMANDS'
 set -e
-apt install auditd audispd-plugins
+apt install -y auditd audispd-plugins
 :
 CIS_COMMANDS
 

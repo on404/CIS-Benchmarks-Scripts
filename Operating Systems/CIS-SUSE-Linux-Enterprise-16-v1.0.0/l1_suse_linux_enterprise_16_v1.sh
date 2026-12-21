@@ -799,7 +799,7 @@ cis_pkg present libselinux1
 CIS_CHECK
 setting 1.3.1.1 all ready 'Ensure SELinux is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install libselinux1
+zypper install -y libselinux1
 :
 CIS_COMMANDS
 
@@ -816,7 +816,7 @@ cis_pkg absent mcstrans
 CIS_CHECK
 setting 1.3.1.4 all review 'Ensure the MCS Translation Service (mcstrans) is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove mcstrans
+zypper remove -y mcstrans
 :
 CIS_COMMANDS
 
@@ -835,7 +835,7 @@ cis_pkg absent setroubleshoot
 CIS_CHECK
 setting 1.3.1.7 server review 'Ensure SETroubleshoot is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove setroubleshoot
+zypper remove -y setroubleshoot
 :
 CIS_COMMANDS
 
@@ -1099,7 +1099,7 @@ cis_pkg present crypto-policies-scripts
 CIS_CHECK
 setting 1.6.1 all ready 'Ensure crypto-policies-scripts package is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install crypto-policies-scripts
+zypper install -y crypto-policies-scripts
 :
 CIS_COMMANDS
 
@@ -1501,7 +1501,7 @@ CIS_CHECK
 setting 2.1.1 server review 'Ensure autofs services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop autofs.service
-zypper remove autofs
+zypper remove -y autofs
 
 systemctl stop autofs.service
 systemctl mask autofs.service
@@ -1517,7 +1517,7 @@ CIS_CHECK
 setting 2.1.2 server review 'Ensure avahi daemon services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
-zypper remove avahi
+zypper remove -y avahi
 
 systemctl stop avahi-daemon.socket avahi-daemon.service
 systemctl mask avahi-daemon.socket avahi-daemon.service
@@ -1533,7 +1533,7 @@ CIS_CHECK
 setting 2.1.3 all review 'Ensure dhcp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop kea-dhcp-ddns.service kea-dhcp4.service kea-dhcp6.service
-zypper remove kea
+zypper remove -y kea
 
 systemctl stop kea-dhcp-ddns.service kea-dhcp4.service kea-dhcp6.service
 systemctl mask kea-dhcp-ddns.service kea-dhcp4.service kea-dhcp6.service
@@ -1549,7 +1549,7 @@ CIS_CHECK
 setting 2.1.4 all review 'Ensure dns server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop named.service
-zypper remove bind
+zypper remove -y bind
 
 systemctl stop named.service
 systemctl mask named.service
@@ -1565,7 +1565,7 @@ CIS_CHECK
 setting 2.1.5 all review 'Ensure dnsmasq services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop dnsmasq.service
-zypper remove dnsmasq
+zypper remove -y dnsmasq
 
 systemctl stop dnsmasq.service
 systemctl mask dnsmasq.service
@@ -1581,7 +1581,7 @@ CIS_CHECK
 setting 2.1.6 all review 'Ensure samba file server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop smb.service
-zypper remove samba
+zypper remove -y samba
 
 systemctl stop smb.service
 systemctl mask smb.service
@@ -1597,7 +1597,7 @@ CIS_CHECK
 setting 2.1.7 all review 'Ensure ldap server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop slapd.service
-zypper remove openldap2_6
+zypper remove -y openldap2_6
 
 systemctl stop slapd.service
 systemctl mask slapd.service
@@ -1613,7 +1613,7 @@ CIS_CHECK
 setting 2.1.8 all review 'Ensure ftp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop vsftpd.service
-zypper remove vsftpd
+zypper remove -y vsftpd
 
 systemctl stop vsftpd.service
 systemctl mask vsftpd.service
@@ -1629,7 +1629,7 @@ CIS_CHECK
 setting 2.1.9 all review 'Ensure message access server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop dovecot.socket dovecot.service cyrus-imapd.service
-zypper remove dovecot cyrus-imapd
+zypper remove -y dovecot cyrus-imapd
 
 systemctl stop dovecot.socket dovecot.service cyrus-imapd.service
 systemctl mask dovecot.socket dovecot.service cyrus-imapd.service
@@ -1645,7 +1645,7 @@ CIS_CHECK
 setting 2.1.10 all review 'Ensure network file system services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop nfs-server.service
-zypper remove nfs-kernel-server
+zypper remove -y nfs-kernel-server
 
 systemctl stop nfs-server.service
 systemctl mask nfs-server.service
@@ -1661,7 +1661,7 @@ CIS_CHECK
 setting 2.1.11 server review 'Ensure print server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop cups.socket cups.service
-zypper remove cups
+zypper remove -y cups
 
 systemctl stop cups.socket cups.service
 systemctl mask cups.socket cups.service
@@ -1677,7 +1677,7 @@ CIS_CHECK
 setting 2.1.12 all review 'Ensure rpcbind services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop rpcbind.socket rpcbind.service
-zypper remove rpcbind
+zypper remove -y rpcbind
 
 systemctl stop rpcbind.socket rpcbind.service
 systemctl mask rpcbind.socket rpcbind.service
@@ -1693,7 +1693,7 @@ CIS_CHECK
 setting 2.1.13 all review 'Ensure rsync services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop rsyncd.socket rsyncd.service
-zypper remove rsync
+zypper remove -y rsync
 
 systemctl stop rsyncd.socket rsyncd.service
 systemctl mask rsyncd.socket rsyncd.service
@@ -1709,7 +1709,7 @@ CIS_CHECK
 setting 2.1.14 all review 'Ensure snmp services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop snmpd.service
-zypper remove net-snmp
+zypper remove -y net-snmp
 
 systemctl stop snmpd.service
 systemctl mask snmpd.service
@@ -1725,7 +1725,7 @@ CIS_CHECK
 setting 2.1.15 all review 'Ensure telnet server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop telnet.socket
-zypper remove telnet-server
+zypper remove -y telnet-server
 
 systemctl stop telnet.socket
 systemctl mask telnet.socket
@@ -1741,7 +1741,7 @@ CIS_CHECK
 setting 2.1.16 all review 'Ensure tftp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop tftp.socket tftp.service
-zypper remove tftp-server
+zypper remove -y tftp-server
 
 systemctl stop tftp.socket tftp.service
 systemctl mask tftp.socket tftp.service
@@ -1757,7 +1757,7 @@ CIS_CHECK
 setting 2.1.17 all review 'Ensure web proxy server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop squid.service
-zypper remove squid
+zypper remove -y squid
 
 systemctl stop squid.service
 systemctl mask squid.service
@@ -1775,10 +1775,10 @@ CIS_CHECK
 setting 2.1.18 all review 'Ensure web server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop apache2.service
-zypper remove apache2
+zypper remove -y apache2
 
 systemctl stop nginx.service
-zypper remove nginx
+zypper remove -y nginx
 
 systemctl stop apache2.service nginx.service
 systemctl mask apache2.service nginx.service
@@ -1794,7 +1794,7 @@ CIS_CHECK
 setting 2.1.19 all review 'Ensure xinetd services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop xinetd.service
-zypper remove xinetd
+zypper remove -y xinetd
 
 systemctl stop xinetd.service
 systemctl mask xinetd.service
@@ -1810,7 +1810,7 @@ CIS_COMMANDS
 setting 2.1.22 all review 'Ensure only approved services are listening on a network interface (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop <service_name>.socket <service_name>.service
-zypper remove <package_name>
+zypper remove -y <package_name>
 
 systemctl stop <service_name>.socket <service_name>.service
 systemctl mask <service_name>.socket <service_name>.service
@@ -1822,7 +1822,7 @@ cis_pkg absent ftp
 CIS_CHECK
 setting 2.2.1 all review 'Ensure ftp client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove ftp
+zypper remove -y ftp
 :
 CIS_COMMANDS
 
@@ -1831,7 +1831,7 @@ cis_pkg absent ypbind
 CIS_CHECK
 setting 2.2.3 all review 'Ensure nis client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove ypbind
+zypper remove -y ypbind
 :
 CIS_COMMANDS
 
@@ -1840,7 +1840,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.2.4 all review 'Ensure telnet client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove telnet
+zypper remove -y telnet
 :
 CIS_COMMANDS
 
@@ -1849,7 +1849,7 @@ cis_pkg absent tftp
 CIS_CHECK
 setting 2.2.5 all review 'Ensure tftp client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove tftp
+zypper remove -y tftp
 :
 CIS_COMMANDS
 
@@ -1871,7 +1871,7 @@ systemctl unmask chronyd.service
 
 systemctl --now enable chronyd.service
 
-zypper remove chrony
+zypper remove -y chrony
 :
 CIS_COMMANDS
 
@@ -2058,7 +2058,7 @@ CIS_CHECK
 setting 3.1.3 server review 'Ensure bluetooth services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop bluetooth.service
-zypper remove bluez
+zypper remove -y bluez
 
 systemctl stop bluetooth.service
 systemctl mask bluetooth.service
@@ -2970,7 +2970,7 @@ cis_pkg present firewalld
 CIS_CHECK
 setting 4.1.1 all ready 'Ensure firewalld is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install firewalld
+zypper install -y firewalld
 :
 CIS_COMMANDS
 
@@ -3088,7 +3088,7 @@ cis_pkg present sudo
 CIS_CHECK
 setting 5.2.1 all ready 'Ensure sudo is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install sudo
+zypper install -y sudo
 :
 CIS_COMMANDS
 
@@ -3398,7 +3398,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 6.1.2.1 all ready 'Ensure rsyslog is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install rsyslog
+zypper install -y rsyslog
 :
 CIS_COMMANDS
 
@@ -3522,7 +3522,7 @@ CIS_COMMANDS
 
 setting 6.3.1 all ready 'Ensure AIDE is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install aide
+zypper install -y aide
 
 aide -i
 mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db

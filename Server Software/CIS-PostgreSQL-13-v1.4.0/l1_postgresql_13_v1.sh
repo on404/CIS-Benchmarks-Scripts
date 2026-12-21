@@ -529,7 +529,7 @@ pgdg-common                                        PostgreSQL common  enabled pg
 
 whoami
 root
-dnf remove $(rpm -qa|grep postgres)
+dnf remove -y $(rpm -qa|grep postgres)
 
 whoami
 root
@@ -545,9 +545,9 @@ CIS_COMMANDS
 
 setting 1.2 all review 'Ensure only required packages are installed (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge <pkg>
+apt purge -y <pkg>
 
-dnf erase <pkg>
+dnf erase -y <pkg>
 :
 CIS_COMMANDS
 
@@ -580,7 +580,7 @@ setting 1.5 all review 'Ensure the Latest Security Patches are Applied (Manual)'
 set -e
 sudo dnf update $(rpm -qa | grep '^postgresql')
 
-sudo apt-get install --only-upgrade $(dpkg-query -W -f '${db:Status-Status} ${Package}\n' 'postgresql*' | awk '$1 != "not-installed" {print $NF}')
+sudo apt-get install -y --only-upgrade $(dpkg-query -W -f '${db:Status-Status} ${Package}\n' 'postgresql*' | awk '$1 != "not-installed" {print $NF}')
 :
 CIS_COMMANDS
 

@@ -556,7 +556,7 @@ set -e
 dnf -y upgrade
 reboot
 
-dnf remove kernel-5.14.0-284.11.1.el9_2.x86_64 kernel-5.14.0-284.30.1.el9_2.x86_64
+dnf remove -y kernel-5.14.0-284.11.1.el9_2.x86_64 kernel-5.14.0-284.30.1.el9_2.x86_64
 dnf autoremove
 :
 CIS_COMMANDS
@@ -620,7 +620,7 @@ cis_pkg absent vsftpd ftp
 CIS_CHECK
 setting 1.296 all review 'ALMA-09-037750 AlmaLinux OS 9 must not have any File Transfer Protocol (FTP) packages installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove vsftpd ftp
+dnf remove -y vsftpd ftp
 :
 CIS_COMMANDS
 
@@ -629,7 +629,7 @@ cis_pkg absent telnet-server telnet
 CIS_CHECK
 setting 1.297 all review 'ALMA-09-037860 AlmaLinux OS 9 must not have any telnet packages installed.' 'the benchmark does not say that it can be automated; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove telnet-server telnet
+dnf remove -y telnet-server telnet
 :
 CIS_COMMANDS
 
@@ -646,7 +646,7 @@ cis_pkg present crypto-policies
 CIS_CHECK
 setting 1.309 all review 'ALMA-09-039840 AlmaLinux OS 9 must have the crypto-policies package installed.' 'the benchmark does not say that it can be automated' <<'CIS_COMMANDS'
 set -e
-dnf install crypto-policies
+dnf install -y crypto-policies
 :
 CIS_COMMANDS
 
@@ -671,7 +671,7 @@ cis_pkg present openssh
 CIS_CHECK
 setting 1.328 all review 'ALMA-09-042700 All AlmaLinux OS 9 networked systems must have the OpenSSH client installed.' 'the benchmark does not say that it can be automated; it can cut off remote access' <<'CIS_COMMANDS'
 set -e
-dnf install openssh
+dnf install -y openssh
 :
 CIS_COMMANDS
 

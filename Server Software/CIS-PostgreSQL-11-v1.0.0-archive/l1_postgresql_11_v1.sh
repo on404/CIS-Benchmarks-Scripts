@@ -517,7 +517,7 @@ setting 1.2 all review 'Ensure Installation of Binary Packages (Not Scored)' 'CI
 set -e
 whoami
 root
-yum remove $(rpm -qa|grep postgres)
+yum remove -y $(rpm -qa|grep postgres)
 :
 CIS_COMMANDS
 
@@ -702,7 +702,7 @@ Running transaction
   Verifying  : postgresql11-devel-11.3-1PGDG.rhel7.x86_64                 1/1 Installed:
   postgresql11-devel.x86_64 0:11.3-1PGDG.rhel7
 Complete!
-[root@centos7 ~]# yum install centos-release-scl
+[root@centos7 ~]# yum install -y centos-release-scl
 Loaded plugins: fastestmirror, priorities
 Loading mirror speeds from cached hostfile
  * base: centos.mirrors.tds.net

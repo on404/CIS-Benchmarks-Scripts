@@ -544,7 +544,7 @@ CIS_CHECK
 setting 2.2.3 workstation review 'Ensure Avahi Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
-zypper remove avahi-autoipd avahi
+zypper remove -y avahi-autoipd avahi
 :
 CIS_COMMANDS
 
@@ -569,7 +569,7 @@ cis_pkg present audit
 CIS_CHECK
 setting 4.1.1.1 all ready 'Ensure auditd is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install audit
+zypper install -y audit
 :
 CIS_COMMANDS
 

@@ -9,7 +9,7 @@ Working files for the CIS Ubuntu Linux 24.04 LTS STIG Benchmark v1.0.0.
 | `CIS_Ubuntu_Linux_24.04_LTS_STIG_Benchmark_v1.0.0.xlsx` | All 188 recommendations with their audit and remediation details |
 | `CIS_Ubuntu_Linux_24.04_LTS_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
 | `cat1_ubuntu_linux_24_04_lts_stig_v1.sh` | Shell script: 3 ready to run, 9 to review first |
-| `cat2_ubuntu_linux_24_04_lts_stig_v1.sh` | Shell script: 42 ready to run, 83 to review first |
+| `cat2_ubuntu_linux_24_04_lts_stig_v1.sh` | Shell script: 41 ready to run, 84 to review first |
 | `cat3_ubuntu_linux_24_04_lts_stig_v1.sh` | Shell script: 1 ready to run, 9 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 

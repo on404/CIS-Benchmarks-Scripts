@@ -574,7 +574,7 @@ cis_pkg present libselinux
 CIS_CHECK
 setting 1.3.1.1 server ready 'Ensure SELinux is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install libselinux
+dnf install -y libselinux
 :
 CIS_COMMANDS
 
@@ -668,7 +668,7 @@ CIS_CHECK
 setting 2.1.3 server review 'Ensure cockpit web services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop cockpit.socket cockpit.service
-dnf remove cockpit-ws
+dnf remove -y cockpit-ws
 
 systemctl stop cockpit.socket cockpit.service
 systemctl mask cockpit.socket cockpit.service
@@ -692,7 +692,7 @@ cis_pkg absent xorg-x11-server-common
 CIS_CHECK
 setting 2.1.22 server review 'Ensure X window server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove xorg-x11-server-common
+dnf remove -y xorg-x11-server-common
 :
 CIS_COMMANDS
 
@@ -701,7 +701,7 @@ cis_pkg absent openldap-clients
 CIS_CHECK
 setting 2.2.2 server review 'Ensure ldap client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-dnf remove openldap-clients
+dnf remove -y openldap-clients
 :
 CIS_COMMANDS
 
@@ -760,7 +760,7 @@ cis_pkg present audit audit-libs
 CIS_CHECK
 setting 6.3.1.1 server ready 'Ensure auditd packages are installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install audit audit-libs
+dnf install -y audit audit-libs
 :
 CIS_COMMANDS
 

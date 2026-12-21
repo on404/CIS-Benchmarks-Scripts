@@ -775,7 +775,7 @@ cis_pkg present chrony
 CIS_CHECK
 setting 2.1.1 server ready 'Ensure time synchronization is in use (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf install chrony
+tdnf install -y chrony
 :
 CIS_COMMANDS
 
@@ -784,7 +784,7 @@ cis_pkg absent xinetd
 CIS_CHECK
 setting 2.2.1 server ready 'Ensure xinetd is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove xinetd
+tdnf remove -y xinetd
 :
 CIS_COMMANDS
 
@@ -793,7 +793,7 @@ cis_pkg absent xorg-x11-server-common
 CIS_CHECK
 setting 2.2.2 server ready 'Ensure xorg-x11-server-common is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove xorg-x11-server-common
+tdnf remove -y xorg-x11-server-common
 :
 CIS_COMMANDS
 
@@ -804,7 +804,7 @@ CIS_CHECK
 setting 2.2.3 server ready 'Ensure avahi is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
-tdnf remove avahi
+tdnf remove -y avahi
 :
 CIS_COMMANDS
 
@@ -813,7 +813,7 @@ cis_pkg absent cups
 CIS_CHECK
 setting 2.2.4 server ready 'Ensure a print server is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove cups
+tdnf remove -y cups
 :
 CIS_COMMANDS
 
@@ -822,7 +822,7 @@ cis_pkg absent dhcp-server
 CIS_CHECK
 setting 2.2.5 server ready 'Ensure a dhcp server is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove dhcp-server
+tdnf remove -y dhcp-server
 :
 CIS_COMMANDS
 
@@ -831,7 +831,7 @@ cis_pkg absent bind
 CIS_CHECK
 setting 2.2.6 server ready 'Ensure a dns server is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove bind
+tdnf remove -y bind
 :
 CIS_COMMANDS
 
@@ -840,7 +840,7 @@ cis_pkg absent ftp
 CIS_CHECK
 setting 2.2.7 server ready 'Ensure FTP client is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove ftp
+tdnf remove -y ftp
 :
 CIS_COMMANDS
 
@@ -849,7 +849,7 @@ cis_pkg absent vsftpd
 CIS_CHECK
 setting 2.2.8 server ready 'Ensure an ftp server is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove vsftpd
+tdnf remove -y vsftpd
 :
 CIS_COMMANDS
 
@@ -858,7 +858,7 @@ cis_pkg absent tftp-server
 CIS_CHECK
 setting 2.2.9 server ready 'Ensure a tftp server is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove tftp-server
+tdnf remove -y tftp-server
 :
 CIS_COMMANDS
 
@@ -867,7 +867,7 @@ cis_pkg absent httpd nginx
 CIS_CHECK
 setting 2.2.10 server ready 'Ensure a web server is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove httpd nginx
+tdnf remove -y httpd nginx
 :
 CIS_COMMANDS
 
@@ -876,7 +876,7 @@ cis_pkg absent dovecot cyrus-imapd
 CIS_CHECK
 setting 2.2.11 server ready 'Ensure IMAP and POP3 server is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove dovecot cyrus-imapd
+tdnf remove -y dovecot cyrus-imapd
 :
 CIS_COMMANDS
 
@@ -885,7 +885,7 @@ cis_pkg absent samba
 CIS_CHECK
 setting 2.2.12 server ready 'Ensure Samba is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove samba
+tdnf remove -y samba
 :
 CIS_COMMANDS
 
@@ -894,7 +894,7 @@ cis_pkg absent squid
 CIS_CHECK
 setting 2.2.13 server ready 'Ensure HTTP Proxy Server is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove squid
+tdnf remove -y squid
 :
 CIS_COMMANDS
 
@@ -905,7 +905,7 @@ cis_svc masked snmpd
 CIS_CHECK
 setting 2.2.14 server review 'Ensure net-snmp is not installed or the snmpd service is not enabled (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-tdnf remove net-snmp
+tdnf remove -y net-snmp
 
 systemctl stop snmpd
 systemctl mask snmpd
@@ -917,7 +917,7 @@ cis_pkg absent ypserv
 CIS_CHECK
 setting 2.2.15 server ready 'Ensure NIS server is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove ypserv
+tdnf remove -y ypserv
 :
 CIS_COMMANDS
 
@@ -926,7 +926,7 @@ cis_pkg absent telnet-server
 CIS_CHECK
 setting 2.2.16 server ready 'Ensure telnet-server is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove telnet-server
+tdnf remove -y telnet-server
 :
 CIS_COMMANDS
 
@@ -943,7 +943,7 @@ cis_svc stopped nfs-server
 CIS_CHECK
 setting 2.2.18 server review 'Ensure nfs-utils is not installed or the nfs-server service is masked (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-tdnf remove nfs-utils
+tdnf remove -y nfs-utils
 
 systemctl --now mask nfs-server
 :
@@ -956,7 +956,7 @@ cis_svc stopped rsyncd
 CIS_CHECK
 setting 2.2.19 server review 'Ensure rsync-daemon is not installed or the rsyncd service is masked (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-tdnf remove rsync-daemon
+tdnf remove -y rsync-daemon
 
 systemctl --now mask rsyncd
 :
@@ -967,7 +967,7 @@ cis_pkg absent ypbind
 CIS_CHECK
 setting 2.3.1 server ready 'Ensure NIS Client is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove ypbind
+tdnf remove -y ypbind
 :
 CIS_COMMANDS
 
@@ -976,7 +976,7 @@ cis_pkg absent rsh
 CIS_CHECK
 setting 2.3.2 server ready 'Ensure rsh client is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove rsh
+tdnf remove -y rsh
 :
 CIS_COMMANDS
 
@@ -985,7 +985,7 @@ cis_pkg absent talk
 CIS_CHECK
 setting 2.3.3 server ready 'Ensure talk client is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove talk
+tdnf remove -y talk
 :
 CIS_COMMANDS
 
@@ -994,7 +994,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.3.4 server ready 'Ensure telnet client is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove telnet
+tdnf remove -y telnet
 :
 CIS_COMMANDS
 
@@ -1003,7 +1003,7 @@ cis_pkg absent openldap-clients
 CIS_CHECK
 setting 2.3.5 server ready 'Ensure LDAP client is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove openldap-clients
+tdnf remove -y openldap-clients
 :
 CIS_COMMANDS
 
@@ -1012,7 +1012,7 @@ cis_pkg absent tftp
 CIS_CHECK
 setting 2.3.6 server ready 'Ensure TFTP client is not installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf remove tftp
+tdnf remove -y tftp
 :
 CIS_COMMANDS
 
@@ -1219,7 +1219,7 @@ cis_pkg present iptables
 CIS_CHECK
 setting 4.1.1 server ready 'Ensure iptables is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-tdnf install iptables
+tdnf install -y iptables
 :
 CIS_COMMANDS
 
@@ -1230,7 +1230,7 @@ cis_svc stopped nftables.service
 CIS_CHECK
 setting 4.1.2 server review 'Ensure nftables is not in use (Automated)' 'it has alternatives or conditions; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-tdnf remove nftables
+tdnf remove -y nftables
 
 systemctl mask nftables.service
 
@@ -1245,7 +1245,7 @@ cis_svc stopped firewalld
 CIS_CHECK
 setting 4.1.3 server review 'Ensure firewalld is not in use (Automated)' 'it has alternatives or conditions; a firewall change can cut off remote access' <<'CIS_COMMANDS'
 set -e
-tdnf remove firewalld
+tdnf remove -y firewalld
 
 systemctl mask firewalld.service
 
@@ -1356,7 +1356,7 @@ setting 5.1.9 server review 'Ensure at is restricted to authorized users (Automa
    fi
 }
 
-tdnf remove at
+tdnf remove -y at
 CIS_COMMANDS
 
 setting 5.2.1 server review 'Ensure access to /etc/ssh/sshd_config is configured (Automated)' 'it has alternatives or conditions; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
@@ -1480,7 +1480,7 @@ cis_pkg present sudo
 CIS_CHECK
 setting 5.3.1 server ready 'Ensure sudo is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-dnf install sudo
+dnf install -y sudo
 :
 CIS_COMMANDS
 

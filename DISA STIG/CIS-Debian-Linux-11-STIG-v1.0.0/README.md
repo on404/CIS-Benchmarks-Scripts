@@ -10,7 +10,7 @@ Working files for the CIS Debian Linux 11 STIG Benchmark v1.0.0.
 | `CIS_Debian_Linux_11_STIG_Benchmark_v1.0.0_FINAL_UPDATE.json` | The same recommendations as JSON |
 | `l1_debian_linux_11_stig_v1.sh` | Shell script: 28 ready to run, 159 to review first |
 | `l2_debian_linux_11_stig_v1.sh` | Shell script: 12 ready to run, 37 to review first |
-| `stig_debian_linux_11_stig_v1.sh` | Shell script: 29 ready to run, 42 to review first |
+| `stig_debian_linux_11_stig_v1.sh` | Shell script: 28 ready to run, 43 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level

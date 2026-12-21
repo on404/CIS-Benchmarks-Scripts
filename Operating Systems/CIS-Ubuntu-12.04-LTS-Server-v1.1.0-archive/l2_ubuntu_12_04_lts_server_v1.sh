@@ -515,17 +515,17 @@ setting() {
 
 setting 4.5 all review 'Activate AppArmor (Scored)' 'it also needs file content or a setting that is not a command; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt-get install apparmor apparmor-utils
+apt-get install -y apparmor apparmor-utils
 
 aa-enforce /etc/apparmor.d/*
 
-apt-get purge nis
+apt-get purge -y nis
 :
 CIS_COMMANDS
 
 setting 8.1.2 all ready 'Install and Enable auditd Service (Scored)' '' <<'CIS_COMMANDS'
 set -e
-apt-get install auditd
+apt-get install -y auditd
 
 ln -s ../init.d/auditd S37auditd
 :
@@ -714,7 +714,7 @@ CIS_COMMANDS
 
 setting 8.3.1 all ready 'Install AIDE (Scored)' '' <<'CIS_COMMANDS'
 set -e
-apt-get install aide
+apt-get install -y aide
 
 aideinit
 cp /var/lib/aide/aide.db.new /var/lib/aide/aide.db

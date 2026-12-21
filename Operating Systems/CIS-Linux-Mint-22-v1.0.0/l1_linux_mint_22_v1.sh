@@ -781,7 +781,7 @@ cis_pkg present apparmor apparmor-utils
 CIS_CHECK
 setting 1.3.1.1 workstation ready 'Ensure the apparmor packages are installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install apparmor apparmor-utils
+apt install -y apparmor apparmor-utils
 :
 CIS_COMMANDS
 
@@ -890,7 +890,7 @@ setting 1.5.5 workstation review 'Ensure prelink is not installed (Automated)' '
 set -e
 prelink -ua
 
-apt purge prelink
+apt purge -y prelink
 :
 CIS_COMMANDS
 
@@ -904,7 +904,7 @@ set -e
 systemctl stop apport.service
 systemctl mask apport.service
 
-apt purge apport
+apt purge -y apport
 :
 CIS_COMMANDS
 
@@ -1035,7 +1035,7 @@ CIS_CHECK
 setting 2.1.3 workstation review 'Ensure dhcp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop isc-dhcp-server.service isc-dhcp-server6.service
-apt purge isc-dhcp-server
+apt purge -y isc-dhcp-server
 
 systemctl stop isc-dhcp-server.service isc-dhcp-server6.service
 systemctl mask isc-dhcp-server isc-dhcp-server6.service
@@ -1051,7 +1051,7 @@ CIS_CHECK
 setting 2.1.4 workstation review 'Ensure dns server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop named.service
-apt purge bind9
+apt purge -y bind9
 
 systemctl stop named.service
 systemctl mask named.service
@@ -1067,7 +1067,7 @@ CIS_CHECK
 setting 2.1.5 workstation review 'Ensure dnsmasq services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop dnsmasq.service
-apt purge dnsmasq
+apt purge -y dnsmasq
 
 systemctl stop dnsmasq.service
 systemctl mask dnsmasq.service
@@ -1083,7 +1083,7 @@ CIS_CHECK
 setting 2.1.6 workstation review 'Ensure ftp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop vsftpd.service
-apt purge vsftpd
+apt purge -y vsftpd
 
 systemctl stop vsftpd.service
 systemctl mask vsftpd.service
@@ -1099,7 +1099,7 @@ CIS_CHECK
 setting 2.1.7 workstation review 'Ensure ldap server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop slapd.service
-apt purge slapd
+apt purge -y slapd
 
 systemctl stop slapd.service
 systemctl mask slapd.service
@@ -1115,7 +1115,7 @@ CIS_CHECK
 setting 2.1.8 workstation review 'Ensure message access server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop dovecot.socket dovecot.service
-apt purge dovecot-imapd dovecot-pop3d
+apt purge -y dovecot-imapd dovecot-pop3d
 
 systemctl stop dovecot.socket dovecot.service
 systemctl mask dovecot.socket dovecot.service
@@ -1131,7 +1131,7 @@ CIS_CHECK
 setting 2.1.9 workstation review 'Ensure network file system services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop nfs-server.service
-apt purge nfs-kernel-server
+apt purge -y nfs-kernel-server
 
 systemctl stop nfs-server.service
 systemctl mask nfs-server.service
@@ -1147,7 +1147,7 @@ CIS_CHECK
 setting 2.1.10 workstation review 'Ensure nis server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop ypserv.service
-apt purge ypserv
+apt purge -y ypserv
 
 systemctl stop ypserv.service
 systemctl mask ypserv.service
@@ -1163,7 +1163,7 @@ CIS_CHECK
 setting 2.1.11 workstation review 'Ensure openssh server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it; it can cut off remote access' <<'CIS_COMMANDS'
 set -e
 systemctl stop ssh.socket ssh.service
-apt purge openssh-server
+apt purge -y openssh-server
 
 systemctl stop ssh.socket ssh.service
 systemctl mask ssh.socket ssh.service
@@ -1179,7 +1179,7 @@ CIS_CHECK
 setting 2.1.13 workstation review 'Ensure rpcbind services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop rpcbind.socket rpcbind.service
-apt purge rpcbind
+apt purge -y rpcbind
 
 systemctl stop rpcbind.socket rpcbind.service
 systemctl mask rpcbind.socket rpcbind.service
@@ -1195,7 +1195,7 @@ CIS_CHECK
 setting 2.1.14 workstation review 'Ensure rsync services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop rsync.service
-apt purge rsync
+apt purge -y rsync
 
 systemctl stop rsync.service
 systemctl mask rsync.service
@@ -1211,7 +1211,7 @@ CIS_CHECK
 setting 2.1.15 workstation review 'Ensure samba file server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop smbd.service
-apt purge samba
+apt purge -y samba
 
 systemctl stop smbd.service
 systemctl mask smbd.service
@@ -1227,7 +1227,7 @@ CIS_CHECK
 setting 2.1.16 workstation review 'Ensure snmp services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop snmpd.service
-apt purge snmpd
+apt purge -y snmpd
 
 systemctl stop snmpd.service
 systemctl mask snmpd.service
@@ -1243,7 +1243,7 @@ CIS_CHECK
 setting 2.1.17 workstation review 'Ensure tftp server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop tftpd-hpa.service
-apt purge tftpd-hpa
+apt purge -y tftpd-hpa
 
 systemctl stop tftpd-hpa.service
 systemctl mask tftpd-hpa.service
@@ -1259,7 +1259,7 @@ CIS_CHECK
 setting 2.1.18 workstation review 'Ensure web proxy server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop squid.service
-apt purge squid
+apt purge -y squid
 
 systemctl stop squid.service
 systemctl mask squid.service
@@ -1279,10 +1279,10 @@ CIS_CHECK
 setting 2.1.19 workstation review 'Ensure web server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop apache2.socket apache2.service
-apt purge apache2
+apt purge -y apache2
 
 systemctl stop nginx.service
-apt purge nginx
+apt purge -y nginx
 
 systemctl stop httpd.socket httpd.service
 systemctl mask httpd.socket httpd.service
@@ -1301,7 +1301,7 @@ CIS_CHECK
 setting 2.1.20 workstation review 'Ensure xinetd services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop xinetd.service
-apt purge xinetd
+apt purge -y xinetd
 
 systemctl stop xinetd.service
 systemctl mask xinetd.service
@@ -1313,7 +1313,7 @@ cis_pkg absent xserver-common
 CIS_CHECK
 setting 2.1.21 workstation review 'Ensure X window server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge xserver-common
+apt purge -y xserver-common
 :
 CIS_COMMANDS
 
@@ -1326,7 +1326,7 @@ CIS_COMMANDS
 setting 2.1.23 workstation review 'Ensure only approved services are listening on a network interface (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop <service_name>.socket <service_name>.service
-apt purge <package_name>
+apt purge -y <package_name>
 
 systemctl stop <service_name>.socket <service_name>.service
 systemctl mask <service_name>.socket <service_name>.service
@@ -1338,7 +1338,7 @@ cis_pkg absent nis
 CIS_CHECK
 setting 2.2.1 workstation review 'Ensure nis client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge nis
+apt purge -y nis
 :
 CIS_COMMANDS
 
@@ -1347,7 +1347,7 @@ cis_pkg absent rsh-redone-client
 CIS_CHECK
 setting 2.2.2 workstation review 'Ensure rsh client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge rsh-redone-client
+apt purge -y rsh-redone-client
 :
 CIS_COMMANDS
 
@@ -1356,7 +1356,7 @@ cis_pkg absent talk
 CIS_CHECK
 setting 2.2.3 workstation review 'Ensure talk client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge talk
+apt purge -y talk
 :
 CIS_COMMANDS
 
@@ -1366,8 +1366,8 @@ cis_pkg absent inetutils-telnet
 CIS_CHECK
 setting 2.2.4 workstation review 'Ensure telnet client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge telnet
-apt purge inetutils-telnet
+apt purge -y telnet
+apt purge -y inetutils-telnet
 :
 CIS_COMMANDS
 
@@ -1376,7 +1376,7 @@ cis_pkg absent ldap-utils
 CIS_CHECK
 setting 2.2.5 workstation review 'Ensure ldap client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge ldap-utils
+apt purge -y ldap-utils
 :
 CIS_COMMANDS
 
@@ -1386,19 +1386,19 @@ cis_pkg absent tnftp
 CIS_CHECK
 setting 2.2.6 workstation review 'Ensure ftp client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge ftp
-apt purge tnftp
+apt purge -y ftp
+apt purge -y tnftp
 :
 CIS_COMMANDS
 
 setting 2.3.1.1 workstation review 'Ensure a single time synchronization daemon is in use (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt install chrony
+apt install -y chrony
 
 systemctl stop systemd-timesyncd.service
 systemctl mask systemd-timesyncd.service
 
-apt purge chrony
+apt purge -y chrony
 apt autoremove chrony
 :
 CIS_COMMANDS
@@ -1845,7 +1845,7 @@ cis_pkg present gufw
 CIS_CHECK
 setting 4.1.1 workstation ready 'Ensure gufw package is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install gufw
+apt install -y gufw
 :
 CIS_COMMANDS
 
@@ -1877,7 +1877,7 @@ cis_pkg present sudo
 CIS_CHECK
 setting 5.1.1 workstation review 'Ensure sudo is installed (Automated)' 'it comes with an example to adapt' <<'CIS_COMMANDS'
 set -e
-apt install sudo
+apt install -y sudo
 :
 CIS_COMMANDS
 
@@ -1892,7 +1892,7 @@ cis_pkg present libpam-runtime
 CIS_CHECK
 setting 5.2.1.1 workstation ready 'Ensure latest version of pam is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install libpam-runtime
+apt install -y libpam-runtime
 :
 CIS_COMMANDS
 
@@ -1901,7 +1901,7 @@ cis_pkg present libpam-modules
 CIS_CHECK
 setting 5.2.1.2 workstation ready 'Ensure latest version of libpam-modules is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install libpam-modules
+apt install -y libpam-modules
 :
 CIS_COMMANDS
 
@@ -1910,7 +1910,7 @@ cis_pkg present libpam-pwquality
 CIS_CHECK
 setting 5.2.1.3 workstation ready 'Ensure latest version of libpam-pwquality is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install libpam-pwquality
+apt install -y libpam-pwquality
 :
 CIS_COMMANDS
 

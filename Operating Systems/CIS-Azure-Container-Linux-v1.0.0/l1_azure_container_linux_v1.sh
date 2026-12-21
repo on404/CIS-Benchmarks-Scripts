@@ -825,7 +825,7 @@ cis_svc stopped nfs-server
 CIS_CHECK
 setting 2.2.1 server review 'Ensure nfs-utils is not installed or the nfs-server service is masked (Automated)' 'it has alternatives or conditions; it removes or turns off something in your account' <<'CIS_COMMANDS'
 set -e
-tdnf remove nfs-utils
+tdnf remove -y nfs-utils
 
 systemctl --now mask nfs-server
 :
@@ -838,7 +838,7 @@ cis_svc stopped rsyncd
 CIS_CHECK
 setting 2.2.2 server review 'Ensure rsync-daemon is not installed or the rsyncd service is masked (Automated)' 'it has alternatives or conditions; it removes or turns off something in your account' <<'CIS_COMMANDS'
 set -e
-tdnf remove rsync-daemon
+tdnf remove -y rsync-daemon
 
 systemctl --now mask rsyncd
 :

@@ -518,7 +518,7 @@ cis_pkg absent systemd-timesyncd
 CIS_CHECK
 setting 1.2 all review 'UBTU-24-100010 The operating system must not have the "systemd-timesyncd" package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo apt-get purge systemd-timesyncd
+sudo apt-get purge -y systemd-timesyncd
 :
 CIS_COMMANDS
 
@@ -527,13 +527,13 @@ cis_pkg absent ntp
 CIS_CHECK
 setting 1.3 all review 'UBTU-24-100020 The operating system must not have the "ntp" package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo apt-get purge ntp
+sudo apt-get purge -y ntp
 :
 CIS_COMMANDS
 
 setting 1.15 all review 'UBTU-24-100450 The operating system audit event multiplexor must be configured to offload audit logs onto a different system from the system being audited. (Automated)' 'it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
-sudo apt-get install audispd-plugins
+sudo apt-get install -y audispd-plugins
 
 sudo sed -i -E 's/active\s*=\s*no/active = yes/' /etc/audit/plugins.d/au-remote.conf
 

@@ -606,7 +606,7 @@ cis_pkg absent telnet-server
 CIS_CHECK
 setting 2.1.1 all review 'Remove telnet-server (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase telnet-server
+yum erase -y telnet-server
 :
 CIS_COMMANDS
 
@@ -615,7 +615,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.1.2 all review 'Remove telnet Clients (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase telnet
+yum erase -y telnet
 :
 CIS_COMMANDS
 
@@ -624,7 +624,7 @@ cis_pkg absent rsh-server
 CIS_CHECK
 setting 2.1.3 all review 'Remove rsh-server (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase rsh-server
+yum erase -y rsh-server
 :
 CIS_COMMANDS
 
@@ -633,7 +633,7 @@ cis_pkg absent rsh
 CIS_CHECK
 setting 2.1.4 all review 'Remove rsh (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase rsh
+yum erase -y rsh
 :
 CIS_COMMANDS
 
@@ -642,7 +642,7 @@ cis_pkg absent ypbind
 CIS_CHECK
 setting 2.1.5 all review 'Remove NIS Client (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase ypbind
+yum erase -y ypbind
 :
 CIS_COMMANDS
 
@@ -651,7 +651,7 @@ cis_pkg absent ypserv
 CIS_CHECK
 setting 2.1.6 all review 'Remove NIS Server (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase ypserv
+yum erase -y ypserv
 :
 CIS_COMMANDS
 
@@ -660,7 +660,7 @@ cis_pkg absent tftp
 CIS_CHECK
 setting 2.1.7 all review 'Remove tftp (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase tftp
+yum erase -y tftp
 :
 CIS_COMMANDS
 
@@ -669,7 +669,7 @@ cis_pkg absent tftp-server
 CIS_CHECK
 setting 2.1.8 all review 'Remove tftp-server (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase tftp-server
+yum erase -y tftp-server
 :
 CIS_COMMANDS
 
@@ -678,7 +678,7 @@ cis_pkg absent talk
 CIS_CHECK
 setting 2.1.9 all review 'Remove talk (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase talk
+yum erase -y talk
 :
 CIS_COMMANDS
 
@@ -687,7 +687,7 @@ cis_pkg absent talk-server
 CIS_CHECK
 setting 2.1.10 all review 'Remove talk-server (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase talk-server
+yum erase -y talk-server
 :
 CIS_COMMANDS
 
@@ -738,7 +738,7 @@ cis_pkg absent xorg-x11-server-common
 CIS_CHECK
 setting 3.2 all review 'Remove the X Window System (Scored)' 'it also needs file content or a setting that is not a command; a file has to be edited; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove xorg-x11-server-common
+yum remove -y xorg-x11-server-common
 :
 CIS_COMMANDS
 
@@ -759,7 +759,7 @@ cis_pkg absent dhcp
 CIS_CHECK
 setting 3.5 all review 'Remove DHCP Server (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase dhcp
+yum erase -y dhcp
 :
 CIS_COMMANDS
 
@@ -769,8 +769,8 @@ cis_pkg absent openldap-clients
 CIS_CHECK
 setting 3.7 all review 'Remove LDAP (Not Scored)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase openldap-servers
-yum erase openldap-clients
+yum erase -y openldap-servers
+yum erase -y openldap-clients
 :
 CIS_COMMANDS
 
@@ -789,7 +789,7 @@ cis_pkg absent bind
 CIS_CHECK
 setting 3.9 all review 'Remove DNS Server (Not Scored)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase bind
+yum erase -y bind
 :
 CIS_COMMANDS
 
@@ -798,7 +798,7 @@ cis_pkg absent vsftpd
 CIS_CHECK
 setting 3.10 all review 'Remove FTP Server (Not Scored)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase vsftpd
+yum erase -y vsftpd
 :
 CIS_COMMANDS
 
@@ -807,7 +807,7 @@ cis_pkg absent httpd
 CIS_CHECK
 setting 3.11 all review 'Remove HTTP Server (Not Scored)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase httpd
+yum erase -y httpd
 :
 CIS_COMMANDS
 
@@ -816,7 +816,7 @@ cis_pkg absent dovecot
 CIS_CHECK
 setting 3.12 all review 'Remove Dovecot (IMAP and POP3 services) (Not Scored)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase dovecot
+yum erase -y dovecot
 :
 CIS_COMMANDS
 
@@ -825,7 +825,7 @@ cis_pkg absent samba
 CIS_CHECK
 setting 3.13 all review 'Remove Samba (Not Scored)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase samba
+yum erase -y samba
 :
 CIS_COMMANDS
 
@@ -834,7 +834,7 @@ cis_pkg absent squid
 CIS_CHECK
 setting 3.14 all review 'Remove HTTP Proxy Server (Not Scored)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase squid
+yum erase -y squid
 :
 CIS_COMMANDS
 
@@ -843,7 +843,7 @@ cis_pkg absent net-snmp
 CIS_CHECK
 setting 3.15 all review 'Remove SNMP Server (Not Scored)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase net-snmp
+yum erase -y net-snmp
 :
 CIS_COMMANDS
 
@@ -985,7 +985,7 @@ CIS_COMMANDS
 
 setting 4.4.1 all review 'Install TCP Wrappers (Not Scored)' 'CIS marks it as Manual; it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
-yum install tcp_wrappers
+yum install -y tcp_wrappers
 
 ldd <path-to-daemon> | grep libwrap.so
 :
@@ -1072,7 +1072,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 5.1.1 all ready 'Install the rsyslog package (Scored)' '' <<'CIS_COMMANDS'
 set -e
-yum install rsyslog
+yum install -y rsyslog
 :
 CIS_COMMANDS
 
@@ -1126,7 +1126,7 @@ cis_pkg present cronie-anacron
 CIS_CHECK
 setting 6.1.1 all review 'Enable anacron Daemon (Scored)' 'the next step depends on what the command shows' <<'CIS_COMMANDS'
 set -e
-yum install cronie-anacron
+yum install -y cronie-anacron
 :
 CIS_COMMANDS
 

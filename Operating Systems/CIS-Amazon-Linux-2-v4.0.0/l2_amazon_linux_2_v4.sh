@@ -553,7 +553,7 @@ cis_pkg absent xorg-x11-server-common
 CIS_CHECK
 setting 2.2.20 server review 'Ensure X window server services are not in use' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove xorg-x11-server-common
+yum remove -y xorg-x11-server-common
 :
 CIS_COMMANDS
 
@@ -562,7 +562,7 @@ cis_pkg absent openldap-clients
 CIS_CHECK
 setting 2.3.2 server review 'Ensure ldap client is not installed' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove openldap-clients
+yum remove -y openldap-clients
 :
 CIS_COMMANDS
 
@@ -571,7 +571,7 @@ cis_pkg present firewalld
 CIS_CHECK
 setting 4.1.1 server ready 'Ensure firewalld is installed' '' <<'CIS_COMMANDS'
 set -e
-yum install firewalld
+yum install -y firewalld
 :
 CIS_COMMANDS
 
@@ -659,7 +659,7 @@ cis_pkg present audit audit-libs
 CIS_CHECK
 setting 6.2.1.1 server ready 'Ensure auditd packages are installed' '' <<'CIS_COMMANDS'
 set -e
-yum install audit audit-libs
+yum install -y audit audit-libs
 :
 CIS_COMMANDS
 

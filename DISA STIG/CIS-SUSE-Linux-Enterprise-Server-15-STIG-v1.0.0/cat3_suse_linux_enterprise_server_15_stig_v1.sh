@@ -518,7 +518,7 @@ cis_pkg present kbd
 CIS_CHECK
 setting 1.11 all review 'SLES-15-010110 The SUSE operating system must utilize vlock to allow for session locking. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo zypper install kbd
+sudo zypper install -y kbd
 :
 CIS_COMMANDS
 

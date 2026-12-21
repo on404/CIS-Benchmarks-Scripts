@@ -522,9 +522,9 @@ CIS_COMMANDS
 
 setting 1.5 all review 'Installing ISC BIND 9 (Scored)' 'part of it is file content or output, not a command' <<'CIS_COMMANDS'
 set -e
-yum install bind
+yum install -y bind
 . . .
-yum install bind-chroot
+yum install -y bind-chroot
 . . .
 :
 CIS_COMMANDS
@@ -574,7 +574,7 @@ CIS_CHECK
 setting 2.9 all review 'Isolate BIND with chroot'\''ed Subdirectory (Scored)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 systemctl stop named.service
-yum install bind-chroot
+yum install -y bind-chroot
 
 systemctl start named.service
 :

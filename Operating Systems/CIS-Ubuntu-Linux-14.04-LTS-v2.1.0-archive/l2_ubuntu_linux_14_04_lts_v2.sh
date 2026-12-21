@@ -537,8 +537,8 @@ cis_pkg present apparmor
 CIS_CHECK
 setting 1.6.3 all review 'Ensure SELinux or AppArmor are installed (Scored)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-apt-get install selinux
-apt-get install apparmor
+apt-get install -y selinux
+apt-get install -y apparmor
 :
 CIS_COMMANDS
 

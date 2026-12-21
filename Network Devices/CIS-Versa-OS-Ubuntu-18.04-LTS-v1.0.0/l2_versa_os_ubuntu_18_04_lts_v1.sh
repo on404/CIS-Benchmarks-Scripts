@@ -521,7 +521,7 @@ CIS_COMMANDS
 
 setting 2.2.1 server review 'Ensure X Window System is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge xserver-xorg*
+apt purge -y xserver-xorg*
 :
 CIS_COMMANDS
 
@@ -530,14 +530,14 @@ cis_pkg absent cups
 CIS_CHECK
 setting 2.2.3 workstation review 'Ensure CUPS is not installed (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-apt purge cups
+apt purge -y cups
 :
 CIS_COMMANDS
 
 setting 3.1.3 workstation review 'Ensure bluetooth services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop bluetooth.service
-apt purge bluez
+apt purge -y bluez
 apt autoremove bluez
 
 systemctl stop bluetooth.service
@@ -754,7 +754,7 @@ cis_pkg present auditd
 CIS_CHECK
 setting 5.2.1.1 all ready 'Ensure auditd is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-apt install auditd
+apt install -y auditd
 :
 CIS_COMMANDS
 

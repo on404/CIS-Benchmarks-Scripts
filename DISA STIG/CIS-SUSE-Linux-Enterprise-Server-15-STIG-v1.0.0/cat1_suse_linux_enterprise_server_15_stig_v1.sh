@@ -518,7 +518,7 @@ cis_pkg absent vsftpd
 CIS_CHECK
 setting 1.4 all review 'SLES-15-010030 The SUSE operating system must not have the vsftpd package installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo zypper remove vsftpd
+sudo zypper remove -y vsftpd
 :
 CIS_COMMANDS
 
@@ -527,7 +527,7 @@ cis_pkg absent telnet-server
 CIS_CHECK
 setting 1.18 all review 'SLES-15-010180 The SUSE operating system must not have the telnet-server package installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo zypper remove telnet-server
+sudo zypper remove -y telnet-server
 :
 CIS_COMMANDS
 

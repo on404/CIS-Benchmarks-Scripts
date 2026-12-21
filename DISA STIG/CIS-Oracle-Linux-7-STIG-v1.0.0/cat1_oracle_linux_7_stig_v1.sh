@@ -562,7 +562,7 @@ cis_pkg absent rsh-server
 CIS_CHECK
 setting 1.62 all review 'OL07-00-020000 The Oracle Linux operating system must not have the rsh-server package installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove rsh-server
+yum remove -y rsh-server
 :
 CIS_COMMANDS
 
@@ -571,7 +571,7 @@ cis_pkg absent ypserv
 CIS_CHECK
 setting 1.63 all review 'OL07-00-020010 The Oracle Linux operating system must not have the ypserv package installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove ypserv
+yum remove -y ypserv
 :
 CIS_COMMANDS
 
@@ -594,7 +594,7 @@ CIS_COMMANDS
 
 setting 1.121 all review 'OL07-00-021350 The Oracle Linux operating system must implement NIST FIPS-validated cryptography for the following (Manual)' 'CIS marks it as Manual; part of it is file content or output, not a command; it also needs file content or a setting that is not a command; a mistake can block sign-in or start-up' <<'CIS_COMMANDS'
 set -e
-yum install dracut-fips
+yum install -y dracut-fips
 
 dracut -f
 
@@ -618,7 +618,7 @@ cis_pkg absent telnet-server
 CIS_CHECK
 setting 1.126 all review 'OL07-00-021710 The Oracle Linux operating system must not have the telnet-server package installed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove telnet-server
+yum remove -y telnet-server
 :
 CIS_COMMANDS
 
@@ -639,7 +639,7 @@ cis_pkg absent vsftpd
 CIS_CHECK
 setting 1.226 all review 'OL07-00-040690 The Oracle Linux operating system must not have a File Transfer Protocol (FTP) server package installed unless needed. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove vsftpd
+yum remove -y vsftpd
 :
 CIS_COMMANDS
 
@@ -648,7 +648,7 @@ cis_pkg absent tftp-server
 CIS_CHECK
 setting 1.227 all review 'OL07-00-040700 The Oracle Linux operating system must not have the Trivial File Transfer Protocol (TFTP) server package installed if not required for operational support. (Manual)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum remove tftp-server
+yum remove -y tftp-server
 :
 CIS_COMMANDS
 

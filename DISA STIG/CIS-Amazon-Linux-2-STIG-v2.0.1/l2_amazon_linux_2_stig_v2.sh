@@ -528,7 +528,7 @@ setting 1.1.27 workstation review 'Disable Automounting (Automated)' 'it has alt
 set -e
 systemctl --now mask autofs
 
-yum remove autofs
+yum remove -y autofs
 :
 CIS_COMMANDS
 
@@ -545,7 +545,7 @@ CIS_CHECK
 setting 2.2.3 workstation review 'Ensure Avahi Server is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
-yum remove avahi-autoipd avahi
+yum remove -y avahi-autoipd avahi
 :
 CIS_COMMANDS
 
@@ -578,7 +578,7 @@ cis_pkg present audit audit-libs
 CIS_CHECK
 setting 4.1.1.1 all ready 'Ensure auditd is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install audit audit-libs
+yum install -y audit audit-libs
 :
 CIS_COMMANDS
 

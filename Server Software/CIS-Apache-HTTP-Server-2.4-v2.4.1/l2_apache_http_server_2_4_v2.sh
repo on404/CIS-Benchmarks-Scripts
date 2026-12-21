@@ -616,8 +616,8 @@ CIS_COMMANDS
 
 setting 12.1 all review 'Ensure the AppArmor Framework Is Enabled (Automated)' 'it comes with an example to adapt' <<'CIS_COMMANDS'
 set -e
-apt-get install apparmor
-apt-get install libapache2-mod-apparmor
+apt-get install -y apparmor
+apt-get install -y libapache2-mod-apparmor
 
 /etc/init.d/apparmor start
 :

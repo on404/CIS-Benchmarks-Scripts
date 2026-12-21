@@ -515,16 +515,16 @@ setting() {
 
 setting 1.2 server review 'Do Not Install a Multi-Use System (Manual)' 'CIS marks it as Manual; it has a placeholder to fill in; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-yum erase <package name>
+yum erase -y <package name>
 systemctl disable <service name>
 :
 CIS_COMMANDS
 
 setting 1.5 server review 'Installing ISC BIND 9 (Automated)' 'part of it is file content or output, not a command' <<'CIS_COMMANDS'
 set -e
-yum install bind
+yum install -y bind
 . . .
-yum install bind-chroot
+yum install -y bind-chroot
 . . .
 :
 CIS_COMMANDS

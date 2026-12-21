@@ -724,7 +724,7 @@ CIS_CHECK
 setting 2.1.1 workstation review 'Ensure autofs services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop autofs.service
-zypper remove autofs
+zypper remove -y autofs
 
 systemctl stop autofs.service
 systemctl mask autofs.service
@@ -740,7 +740,7 @@ CIS_CHECK
 setting 2.1.2 workstation review 'Ensure avahi daemon services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop avahi-daemon.socket avahi-daemon.service
-zypper remove avahi
+zypper remove -y avahi
 
 systemctl stop avahi-daemon.socket avahi-daemon.service
 systemctl mask avahi-daemon.socket avahi-daemon.service
@@ -752,7 +752,7 @@ cis_pkg absent xwayland
 CIS_CHECK
 setting 2.1.20 server review 'Ensure X window server services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove xwayland
+zypper remove -y xwayland
 :
 CIS_COMMANDS
 
@@ -761,7 +761,7 @@ cis_pkg absent openldap2_6-client
 CIS_CHECK
 setting 2.2.2 all review 'Ensure ldap client is not installed (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove openldap2_6-client
+zypper remove -y openldap2_6-client
 :
 CIS_COMMANDS
 
@@ -774,7 +774,7 @@ CIS_CHECK
 setting 3.1.3 workstation review 'Ensure bluetooth services are not in use (Automated)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 systemctl stop bluetooth.service
-zypper remove bluez
+zypper remove -y bluez
 
 systemctl stop bluetooth.service
 systemctl mask bluetooth.service
@@ -813,7 +813,7 @@ cis_pkg present rsyslog-module-gtls
 CIS_CHECK
 setting 6.1.2.9 all ready 'Ensure rsyslog-gnutls is installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install rsyslog-module-gtls
+zypper install -y rsyslog-module-gtls
 :
 CIS_COMMANDS
 
@@ -837,7 +837,7 @@ cis_pkg present audit
 CIS_CHECK
 setting 6.2.1.1 all ready 'Ensure auditd packages are installed (Automated)' '' <<'CIS_COMMANDS'
 set -e
-zypper install audit
+zypper install -y audit
 :
 CIS_COMMANDS
 

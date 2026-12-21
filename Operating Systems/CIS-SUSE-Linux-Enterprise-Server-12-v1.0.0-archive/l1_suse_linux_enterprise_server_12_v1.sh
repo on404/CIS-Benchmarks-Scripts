@@ -593,7 +593,7 @@ cis_pkg present kernel-pae
 CIS_CHECK
 setting 4.2 all review 'Enable XD/NX Support on 32-bit x86 Systems (Not Scored)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-zypper install kernel-pae
+zypper install -y kernel-pae
 :
 CIS_COMMANDS
 
@@ -601,7 +601,7 @@ setting 4.4 all review 'Disable Prelink (Scored)' 'it removes software, so check
 set -e
 /usr/sbin/prelink -ua
 
-zypper remove prelink
+zypper remove -y prelink
 :
 CIS_COMMANDS
 
@@ -619,7 +619,7 @@ cis_pkg absent ypbind
 CIS_CHECK
 setting 5.1.2 all review 'Ensure NIS Client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove ypbind
+zypper remove -y ypbind
 :
 CIS_COMMANDS
 
@@ -634,7 +634,7 @@ cis_pkg absent rsh
 CIS_CHECK
 setting 5.1.4 all review 'Ensure rsh client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove rsh
+zypper remove -y rsh
 :
 CIS_COMMANDS
 
@@ -649,7 +649,7 @@ cis_pkg absent talk
 CIS_CHECK
 setting 5.1.6 all review 'Ensure talk client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove talk
+zypper remove -y talk
 :
 CIS_COMMANDS
 
@@ -710,7 +710,7 @@ CIS_COMMANDS
 
 setting 6.1 all review 'Ensure X Windows is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove xorg-x11*
+zypper remove -y xorg-x11*
 :
 CIS_COMMANDS
 
@@ -743,7 +743,7 @@ cis_pkg absent openldap2 openldap2-client
 CIS_CHECK
 setting 6.6 all review 'Ensure LDAP is not enabled (Not Scored)' 'CIS marks it as Manual; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove openldap2 openldap2-client
+zypper remove -y openldap2 openldap2-client
 :
 CIS_COMMANDS
 
@@ -835,7 +835,7 @@ cis_pkg absent biosdevname
 CIS_CHECK
 setting 6.17 all review 'Ensure Biosdevname is not enabled (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove biosdevname
+zypper remove -y biosdevname
 :
 CIS_COMMANDS
 
@@ -995,7 +995,7 @@ CIS_COMMANDS
 
 setting 7.4.1 all review 'Install TCP Wrappers (Scored)' 'it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
-zypper install tcpd
+zypper install -y tcpd
 
 ldd <path-to-daemon> | grep libwrap.so
 :
@@ -1094,7 +1094,7 @@ cis_pkg present rsyslog
 CIS_CHECK
 setting 8.2.1 all ready 'Install the rsyslog package (Scored)' '' <<'CIS_COMMANDS'
 set -e
-zypper install rsyslog
+zypper install -y rsyslog
 :
 CIS_COMMANDS
 

@@ -531,7 +531,7 @@ rhel-10-for-x86_64-baseos-rpms                      Red Hat Enterprise enabled
 
 whoami
 root
-dnf remove $(rpm -qa|grep postgres)
+dnf remove -y $(rpm -qa|grep postgres)
 
 whoami
 root
@@ -547,9 +547,9 @@ setting 1.2 all review 'Ensure only required packages are installed (Manual)' 'C
 set -e
 rpm -q $(dnf search postgresql | cut -d: -f1 | cut -d. -f1) 2>&1 | grep -Ev 'package.*is not installed'
 
-apt purge <pkg>
+apt purge -y <pkg>
 
-dnf erase <pkg>
+dnf erase -y <pkg>
 :
 CIS_COMMANDS
 
@@ -581,7 +581,7 @@ setting 1.5 all review 'Ensure the Latest Security Patches are Applied (Manual)'
 set -e
 sudo dnf update $(rpm -qa | grep '^postgresql')
 
-sudo apt-get install --only-upgrade $(dpkg-query -W -f '${db:Status-Status} ${Package}\n' 'postgresql*' | awk '$1 != "not-installed" {print $NF}')
+sudo apt-get install -y --only-upgrade $(dpkg-query -W -f '${db:Status-Status} ${Package}\n' 'postgresql*' | awk '$1 != "not-installed" {print $NF}')
 :
 CIS_COMMANDS
 

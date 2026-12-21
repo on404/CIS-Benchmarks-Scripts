@@ -518,7 +518,7 @@ cis_pkg present policycoreutils
 CIS_CHECK
 setting 1.29 all review 'OL08-00-010171 OL 8 must have the "policycoreutils" package installed. (Manual)' 'CIS marks it as Manual; it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-sudo yum install policycoreutils
+sudo yum install -y policycoreutils
 :
 CIS_COMMANDS
 
@@ -539,7 +539,7 @@ cis_pkg present openssl-pkcs11
 CIS_CHECK
 setting 1.72 all review 'OL08-00-010390 OL 8 must have the package required for multifactor authentication installed. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo yum install  openssl-pkcs11
+sudo yum install -y  openssl-pkcs11
 :
 CIS_COMMANDS
 
@@ -548,7 +548,7 @@ cis_pkg present rng-tools
 CIS_CHECK
 setting 1.85 all review 'OL08-00-010472 OL 8 must have the packages required to use the hardware random number generator entropy gatherer service. (Manual)' 'CIS marks it as Manual' <<'CIS_COMMANDS'
 set -e
-sudo yum install rng-tools
+sudo yum install -y rng-tools
 :
 CIS_COMMANDS
 

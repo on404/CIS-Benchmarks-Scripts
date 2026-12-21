@@ -521,7 +521,7 @@ CIS_CHECK
 setting 2.9 server review 'Isolate BIND with chroot'\''ed Subdirectory (Automated)' 'it also needs file content or a setting that is not a command; a file has to be edited' <<'CIS_COMMANDS'
 set -e
 systemctl stop named.service
-yum install bind-chroot
+yum install -y bind-chroot
 
 systemctl start named.service
 :
@@ -534,7 +534,7 @@ cis_svc running haveged
 CIS_CHECK
 setting 8.1 server ready 'Install the Haveged Package for Enhanced Entropy (Automated)' '' <<'CIS_COMMANDS'
 set -e
-yum install haveged
+yum install -y haveged
 systemctl enable haveged
 systemctl start haveged
 :

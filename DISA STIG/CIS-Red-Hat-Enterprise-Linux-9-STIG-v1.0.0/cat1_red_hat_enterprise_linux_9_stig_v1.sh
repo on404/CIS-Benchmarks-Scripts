@@ -551,7 +551,7 @@ cis_pkg absent vsftpd
 CIS_CHECK
 setting 1.50 all review 'RHEL-09-215015 RHEL 9 must not have a File Transfer Protocol (FTP) server package installed. (Automated)' 'it comes with an example to adapt; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove vsftpd
+sudo dnf remove -y vsftpd
 :
 CIS_COMMANDS
 
@@ -560,7 +560,7 @@ cis_pkg absent tftp-server
 CIS_CHECK
 setting 1.59 all review 'RHEL-09-215060 RHEL 9 must not have a Trivial File Transfer Protocol (TFTP) server package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove tftp-server
+sudo dnf remove -y tftp-server
 :
 CIS_COMMANDS
 

@@ -533,7 +533,7 @@ cis_pkg absent setroubleshoot
 CIS_CHECK
 setting 1.6.1.4 server review 'Ensure SETroubleshoot is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove setroubleshoot
+zypper remove -y setroubleshoot
 :
 CIS_COMMANDS
 
@@ -542,7 +542,7 @@ cis_pkg absent mcstrans
 CIS_CHECK
 setting 1.6.1.5 all review 'Ensure the MCS Translation Service (mcstrans) is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove mcstrans
+zypper remove -y mcstrans
 :
 CIS_COMMANDS
 
@@ -564,8 +564,8 @@ cis_pkg present libapparmor1 apparmor-utils
 CIS_CHECK
 setting 1.6.3 all review 'Ensure SELinux or AppArmor are installed (Not Scored)' 'CIS marks it as Manual; it has alternatives or conditions; a file has to be edited; the next step depends on what the command shows' <<'CIS_COMMANDS'
 set -e
-zypper install libselinux1 selinux-policy
-zypper install libapparmor1 apparmor-utils
+zypper install -y libselinux1 selinux-policy
+zypper install -y libapparmor1 apparmor-utils
 :
 CIS_COMMANDS
 

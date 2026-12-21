@@ -590,7 +590,7 @@ CIS_COMMANDS
 
 setting 1.3.1 all ready 'Ensure AIDE is installed (Scored)' '' <<'CIS_COMMANDS'
 set -e
-zypper install aide
+zypper install -y aide
 
 aide --init
 mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db
@@ -646,7 +646,7 @@ CIS_COMMANDS
 setting 1.5.4 all review 'Ensure prelink is disabled (Scored)' 'it has alternatives or conditions; it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
 prelink -ua
-zypper remove prelink
+zypper remove -y prelink
 :
 CIS_COMMANDS
 
@@ -790,14 +790,14 @@ cis_pkg present chrony
 CIS_CHECK
 setting 2.2.1.1 all review 'Ensure time synchronization is in use (Not Scored)' 'CIS marks it as Manual; it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-zypper install ntp
-zypper install chrony
+zypper install -y ntp
+zypper install -y chrony
 :
 CIS_COMMANDS
 
 setting 2.2.2 server review 'Ensure X Window System is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove xorg-x11*
+zypper remove -y xorg-x11*
 :
 CIS_COMMANDS
 
@@ -940,7 +940,7 @@ cis_pkg absent ypbind
 CIS_CHECK
 setting 2.3.1 all review 'Ensure NIS Client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove ypbind
+zypper remove -y ypbind
 :
 CIS_COMMANDS
 
@@ -949,7 +949,7 @@ cis_pkg absent rsh
 CIS_CHECK
 setting 2.3.2 all review 'Ensure rsh client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove rsh
+zypper remove -y rsh
 :
 CIS_COMMANDS
 
@@ -958,7 +958,7 @@ cis_pkg absent talk
 CIS_CHECK
 setting 2.3.3 all review 'Ensure talk client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove talk
+zypper remove -y talk
 :
 CIS_COMMANDS
 
@@ -967,7 +967,7 @@ cis_pkg absent telnet
 CIS_CHECK
 setting 2.3.4 all review 'Ensure telnet client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove telnet
+zypper remove -y telnet
 :
 CIS_COMMANDS
 
@@ -976,7 +976,7 @@ cis_pkg absent openldap2-client
 CIS_CHECK
 setting 2.3.5 all review 'Ensure LDAP client is not installed (Scored)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-zypper remove openldap2-client
+zypper remove -y openldap2-client
 :
 CIS_COMMANDS
 
@@ -1124,7 +1124,7 @@ CIS_COMMANDS
 
 setting 3.4.1 all review 'Ensure TCP Wrappers is installed (Scored)' 'it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
-zypper install tcpd
+zypper install -y tcpd
 
 ldd <path-to-daemon> | grep libwrap.so
 :
@@ -1195,7 +1195,7 @@ cis_pkg present iptables
 CIS_CHECK
 setting 3.6.1 all ready 'Ensure iptables is installed (Scored)' '' <<'CIS_COMMANDS'
 set -e
-zypper install iptables
+zypper install -y iptables
 :
 CIS_COMMANDS
 
@@ -1301,8 +1301,8 @@ cis_pkg present syslog-ng
 CIS_CHECK
 setting 4.2.3 all review 'Ensure rsyslog or syslog-ng is installed (Scored)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-zypper install rsyslog
-zypper install syslog-ng
+zypper install -y rsyslog
+zypper install -y syslog-ng
 :
 CIS_COMMANDS
 

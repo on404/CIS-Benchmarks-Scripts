@@ -533,7 +533,7 @@ CIS_COMMANDS
 
 setting 4.5 all review 'Activate AppArmor (Scored)' 'it also needs file content or a setting that is not a command; it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-zypper install -t pattern apparmor
+zypper install -y -t pattern apparmor
 
 enforce /etc/apparmor.d/*
 :
@@ -739,7 +739,7 @@ CIS_COMMANDS
 
 setting 8.3.1 all review 'Install AIDE (Scored)' 'part of it is file content or output, not a command; it has a placeholder to fill in' <<'CIS_COMMANDS'
 set -e
-zypper install aide
+zypper install -y aide
 <Output messages from zypper install>
 Installing: aide-<version>....................[done]
 

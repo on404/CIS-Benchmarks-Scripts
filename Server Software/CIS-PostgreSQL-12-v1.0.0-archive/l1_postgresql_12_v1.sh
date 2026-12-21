@@ -546,7 +546,7 @@ setting 1.2 all review 'Ensure Installation of Binary Packages (Not Scored)' 'CI
 set -e
 whoami
 root
-dnf remove $(rpm -qa|grep postgres)
+dnf remove -y $(rpm -qa|grep postgres)
 :
 CIS_COMMANDS
 

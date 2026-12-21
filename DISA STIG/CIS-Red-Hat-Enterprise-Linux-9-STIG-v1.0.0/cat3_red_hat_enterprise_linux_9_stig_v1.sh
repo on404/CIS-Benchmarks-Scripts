@@ -520,7 +520,7 @@ cis_svc running rngd
 CIS_CHECK
 setting 1.6 all ready 'RHEL-09-211035 RHEL 9 must enable the hardware random number generator entropy gatherer service. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install rng-tools
+sudo dnf install -y rng-tools
 
 sudo systemctl enable --now rngd
 :

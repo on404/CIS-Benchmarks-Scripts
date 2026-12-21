@@ -740,7 +740,7 @@ cis_pkg present subscription-manager
 CIS_CHECK
 setting 1.49 all ready 'RHEL-09-215010 RHEL 9 subscription-manager package must be installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install subscription-manager
+sudo dnf install -y subscription-manager
 :
 CIS_COMMANDS
 
@@ -749,7 +749,7 @@ cis_pkg absent sendmail
 CIS_CHECK
 setting 1.51 all review 'RHEL-09-215020 RHEL 9 must not have the sendmail package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove sendmail
+sudo dnf remove -y sendmail
 :
 CIS_COMMANDS
 
@@ -758,7 +758,7 @@ cis_pkg absent nfs-utils
 CIS_CHECK
 setting 1.52 all review 'RHEL-09-215025 RHEL 9 must not have the nfs-utils package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove nfs-utils
+sudo dnf remove -y nfs-utils
 :
 CIS_COMMANDS
 
@@ -767,7 +767,7 @@ cis_pkg absent ypserv
 CIS_CHECK
 setting 1.53 all review 'RHEL-09-215030 RHEL 9 must not have the ypserv package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove ypserv
+sudo dnf remove -y ypserv
 :
 CIS_COMMANDS
 
@@ -776,7 +776,7 @@ cis_pkg absent rsh-server
 CIS_CHECK
 setting 1.54 all review 'RHEL-09-215035 RHEL 9 must not have the rsh-server package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove rsh-server
+sudo dnf remove -y rsh-server
 :
 CIS_COMMANDS
 
@@ -785,7 +785,7 @@ cis_pkg absent telnet-server
 CIS_CHECK
 setting 1.55 all review 'RHEL-09-215040 RHEL 9 must not have the telnet-server package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove telnet-server
+sudo dnf remove -y telnet-server
 :
 CIS_COMMANDS
 
@@ -794,7 +794,7 @@ cis_pkg absent gssproxy
 CIS_CHECK
 setting 1.56 all review 'RHEL-09-215045 RHEL 9 must not have the gssproxy package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove gssproxy
+sudo dnf remove -y gssproxy
 :
 CIS_COMMANDS
 
@@ -803,7 +803,7 @@ cis_pkg absent iprutils
 CIS_CHECK
 setting 1.57 all review 'RHEL-09-215050 RHEL 9 must not have the iprutils package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove iprutils
+sudo dnf remove -y iprutils
 :
 CIS_COMMANDS
 
@@ -812,7 +812,7 @@ cis_pkg absent tuned
 CIS_CHECK
 setting 1.58 all review 'RHEL-09-215055 RHEL 9 must not have the tuned package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove tuned
+sudo dnf remove -y tuned
 :
 CIS_COMMANDS
 
@@ -821,7 +821,7 @@ cis_pkg absent quagga
 CIS_CHECK
 setting 1.60 all review 'RHEL-09-215065 RHEL 9 must not have the quagga package installed. (Automated)' 'it removes software, so check that nothing needs it' <<'CIS_COMMANDS'
 set -e
-sudo dnf remove quagga
+sudo dnf remove -y quagga
 :
 CIS_COMMANDS
 
@@ -829,7 +829,7 @@ setting 1.61 all review 'RHEL-09-215070 A graphical display manager must not be 
 set -e
 sudo systemctl isolate multi-user.target
 
-sudo dnf remove "xorg*"
+sudo dnf remove -y "xorg*"
 sudo systemctl set-default multi-user.target
 :
 CIS_COMMANDS
@@ -839,7 +839,7 @@ cis_pkg present openssl-pkcs11
 CIS_CHECK
 setting 1.62 all ready 'RHEL-09-215075 RHEL 9 must have the openssl-pkcs11 package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install openssl-pkcs11
+sudo dnf install -y openssl-pkcs11
 :
 CIS_COMMANDS
 
@@ -848,7 +848,7 @@ cis_pkg present gnutls-utils
 CIS_CHECK
 setting 1.63 all ready 'RHEL-09-215080 RHEL 9 must have the gnutls-utils package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install gnutls-utils
+sudo dnf install -y gnutls-utils
 :
 CIS_COMMANDS
 
@@ -857,7 +857,7 @@ cis_pkg present nss-tools
 CIS_CHECK
 setting 1.64 all ready 'RHEL-09-215085 RHEL 9 must have the nss-tools package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install nss-tools
+sudo dnf install -y nss-tools
 :
 CIS_COMMANDS
 
@@ -866,7 +866,7 @@ cis_pkg present rng-tools
 CIS_CHECK
 setting 1.65 all ready 'RHEL-09-215090 RHEL 9 must have the rng-tools package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install rng-tools
+sudo dnf install -y rng-tools
 :
 CIS_COMMANDS
 
@@ -875,7 +875,7 @@ cis_pkg present s-nail
 CIS_CHECK
 setting 1.66 all ready 'RHEL-09-215095 RHEL 9 must have the s-nail package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install s-nail
+sudo dnf install -y s-nail
 :
 CIS_COMMANDS
 
@@ -893,7 +893,7 @@ cis_pkg present postfix
 CIS_CHECK
 setting 1.68 all ready 'RHEL-09-215101 RHEL 9 must have the Postfix package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install postfix
+sudo dnf install -y postfix
 :
 CIS_COMMANDS
 
@@ -1308,7 +1308,7 @@ cis_pkg present firewalld
 CIS_CHECK
 setting 1.162 all ready 'RHEL-09-251010 RHEL 9 must have the firewalld package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install firewalld
+sudo dnf install -y firewalld
 :
 CIS_COMMANDS
 
@@ -1359,7 +1359,7 @@ cis_pkg present chrony
 CIS_CHECK
 setting 1.169 all ready 'RHEL-09-252010 RHEL 9 must have the chrony package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install chrony
+sudo dnf install -y chrony
 :
 CIS_COMMANDS
 
@@ -1402,7 +1402,7 @@ cis_pkg present libreswan
 CIS_CHECK
 setting 1.179 all review 'RHEL-09-252065 RHEL 9 libreswan package must be installed. (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-sudo dnf install libreswan
+sudo dnf install -y libreswan
 :
 CIS_COMMANDS
 
@@ -1537,7 +1537,7 @@ cis_pkg present openssh-server
 CIS_CHECK
 setting 1.203 all review 'RHEL-09-255010 All RHEL 9 networked systems must have SSH installed. (Automated)' 'it can cut off remote access' <<'CIS_COMMANDS'
 set -e
-sudo dnf install openssh-server
+sudo dnf install -y openssh-server
 :
 CIS_COMMANDS
 
@@ -1556,7 +1556,7 @@ cis_pkg present openssh-clients
 CIS_CHECK
 setting 1.205 all review 'RHEL-09-255020 RHEL 9 must have the openssh-clients package installed. (Automated)' 'it can cut off remote access' <<'CIS_COMMANDS'
 set -e
-sudo dnf install openssh-clients
+sudo dnf install -y openssh-clients
 :
 CIS_COMMANDS
 
@@ -1917,7 +1917,7 @@ CIS_COMMANDS
 
 setting 1.260 all review 'RHEL-09-291015 RHEL 9 must have the USBGuard package installed. (Automated)' 'it can block keyboards and other USB devices' <<'CIS_COMMANDS'
 set -e
-sudo dnf install usbguard
+sudo dnf install -y usbguard
 
 sudo systemctl enable usbguard
 sudo systemctl start usbguard
@@ -2054,7 +2054,7 @@ cis_pkg present policycoreutils
 CIS_CHECK
 setting 1.302 all ready 'RHEL-09-431025 RHEL 9 must have policycoreutils package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install policycoreutils
+sudo dnf install -y policycoreutils
 :
 CIS_COMMANDS
 
@@ -2063,7 +2063,7 @@ cis_pkg present policycoreutils-python-utils
 CIS_CHECK
 setting 1.303 all review 'RHEL-09-431030 RHEL 9 policycoreutils-python-utils package must be installed. (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-sudo dnf install policycoreutils-python-utils
+sudo dnf install -y policycoreutils-python-utils
 :
 CIS_COMMANDS
 
@@ -2072,7 +2072,7 @@ cis_pkg present sudo
 CIS_CHECK
 setting 1.304 all ready 'RHEL-09-432010 RHEL 9 must have the sudo package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install sudo
+sudo dnf install -y sudo
 :
 CIS_COMMANDS
 
@@ -2093,7 +2093,7 @@ cis_pkg present fapolicyd
 CIS_CHECK
 setting 1.310 all ready 'RHEL-09-433010 RHEL 9 fapolicy module must be installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install fapolicyd
+sudo dnf install -y fapolicyd
 :
 CIS_COMMANDS
 
@@ -2161,7 +2161,7 @@ cis_pkg present pcsc-lite
 CIS_CHECK
 setting 1.342 all ready 'RHEL-09-611175 RHEL 9 must have the pcsc-lite package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install pcsc-lite
+sudo dnf install -y pcsc-lite
 :
 CIS_COMMANDS
 
@@ -2180,7 +2180,7 @@ cis_pkg present opensc
 CIS_CHECK
 setting 1.344 all ready 'RHEL-09-611185 RHEL 9 must have the opensc package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install opensc
+sudo dnf install -y opensc
 :
 CIS_COMMANDS
 
@@ -2198,7 +2198,7 @@ CIS_COMMANDS
 
 setting 1.351 all review 'RHEL-09-651010 RHEL 9 must have the AIDE package installed. (Automated)' 'it also needs file content or a setting that is not a command' <<'CIS_COMMANDS'
 set -e
-sudo dnf install aide
+sudo dnf install -y aide
 
 sudo /usr/sbin/aide --init
 
@@ -2221,7 +2221,7 @@ cis_pkg present rsyslogd
 CIS_CHECK
 setting 1.357 all ready 'RHEL-09-652010 RHEL 9 must have the rsyslog package installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install rsyslogd
+sudo dnf install -y rsyslogd
 :
 CIS_COMMANDS
 
@@ -2230,7 +2230,7 @@ cis_pkg present rsyslog-gnutls
 CIS_CHECK
 setting 1.358 all ready 'RHEL-09-652015 RHEL 9 must have the packages required for encrypting offloaded audit logs installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install rsyslog-gnutls
+sudo dnf install -y rsyslog-gnutls
 :
 CIS_COMMANDS
 
@@ -2267,7 +2267,7 @@ cis_pkg present audit
 CIS_CHECK
 setting 1.367 all review 'RHEL-09-653010 RHEL 9 audit package must be installed. (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
-sudo dnf install audit
+sudo dnf install -y audit
 :
 CIS_COMMANDS
 
@@ -2340,7 +2340,7 @@ cis_pkg present audispd-plugins
 CIS_CHECK
 setting 1.391 all ready 'RHEL-09-653130 RHEL 9 audispd-plugins package must be installed. (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sudo dnf install audispd-plugins
+sudo dnf install -y audispd-plugins
 :
 CIS_COMMANDS
 
