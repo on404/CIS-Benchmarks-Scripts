@@ -1,6 +1,6 @@
 # CIS Benchmarks
 
-[![checks](https://github.com/on404/CIS-Controls/actions/workflows/checks.yml/badge.svg)](https://github.com/on404/CIS-Controls/actions/workflows/checks.yml)
+[![checks](https://github.com/on404/CIS-Benchmarks-Scripts/actions/workflows/checks.yml/badge.svg)](https://github.com/on404/CIS-Benchmarks-Scripts/actions/workflows/checks.yml)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
 
 535 CIS Benchmarks as spreadsheets, JSON and remediation files, covering operating systems, cloud providers, server software, desktop software, network devices and mobile devices. Scripts can audit a computer, apply the settings and undo them.
@@ -129,7 +129,7 @@ python3 tools/cis_json.py validate                                     # check e
 
 ## Report a mistake
 
-The files were made from PDFs automatically, so some text or commands may be wrong. [Open an issue](https://github.com/on404/CIS-Controls/issues/new/choose) with the benchmark, the recommendation number and what is wrong. For a script that could harm a system, see [SECURITY.md](SECURITY.md). To fix something yourself, see [CONTRIBUTING.md](CONTRIBUTING.md).
+The files were made from PDFs automatically, so some text or commands may be wrong. [Open an issue](https://github.com/on404/CIS-Benchmarks-Scripts/issues/new/choose) with the benchmark, the recommendation number and what is wrong. For a script that could harm a system, see [SECURITY.md](SECURITY.md). To fix something yourself, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

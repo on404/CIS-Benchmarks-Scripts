@@ -4,8 +4,8 @@ Fixes are welcome, especially for text or commands that the automatic extraction
 
 ## Report a problem
 
-- **Wrong text or command**: open a [wrong recommendation](https://github.com/on404/CIS-Controls/issues/new?template=wrong-recommendation.yml) issue.
-- **A script fails**: open a [script failed](https://github.com/on404/CIS-Controls/issues/new?template=script-failed.yml) issue, with the log the script wrote.
+- **Wrong text or command**: open a [wrong recommendation](https://github.com/on404/CIS-Benchmarks-Scripts/issues/new?template=wrong-recommendation.yml) issue.
+- **A script fails**: open a [script failed](https://github.com/on404/CIS-Benchmarks-Scripts/issues/new?template=script-failed.yml) issue, with the log the script wrote.
 - **A script could harm a system**: report it privately, see [SECURITY.md](SECURITY.md).
 
 ## Make a change
