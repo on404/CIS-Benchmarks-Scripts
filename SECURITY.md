@@ -4,7 +4,7 @@ This repository holds hardening scripts. A wrong script can lock people out of t
 
 ## Report privately
 
-Use **[Report a vulnerability](https://github.com/on404/CIS-Controls/security/advisories/new)** (the Security tab) for:
+Use **[Report a vulnerability](https://github.com/on404/CIS-Benchmarks-Scripts/security/advisories/new)** (the Security tab) for:
 
 - a script that does something harmful or different from what its recommendation says
 - a "ready" setting that can lock users out or break a system without warning
@@ -15,7 +15,7 @@ Please include the benchmark folder, the script name, the recommendation number,
 
 ## Report publicly
 
-Open a normal [issue](https://github.com/on404/CIS-Controls/issues/new/choose) for wrong or missing text, a script that fails without doing harm, or a check that gives the wrong result.
+Open a normal [issue](https://github.com/on404/CIS-Benchmarks-Scripts/issues/new/choose) for wrong or missing text, a script that fails without doing harm, or a check that gives the wrong result.
 
 ## What to expect
 

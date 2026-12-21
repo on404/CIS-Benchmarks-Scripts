@@ -13,6 +13,7 @@
 
 ### Changed
 
+- The repo is now **on404/CIS-Benchmarks-Scripts** (it was CIS-Controls, but it holds the CIS Benchmarks, not the CIS Controls). GitHub redirects the old address.
 - 68 versions with a newer version of the same benchmark in the repo, and MongoDB 3.4, are now labelled **archive** (folder `-archive`, files `_ARCHIVE`, title "(archived)").
 - Folder and file names fixed:
   - `Storage Device` is now `Storage Devices`.
