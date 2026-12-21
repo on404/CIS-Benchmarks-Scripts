@@ -3,7 +3,7 @@
 [![checks](https://github.com/on404/CIS-Benchmarks-Scripts/actions/workflows/checks.yml/badge.svg)](https://github.com/on404/CIS-Benchmarks-Scripts/actions/workflows/checks.yml)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
 
-535 CIS Benchmarks as spreadsheets, JSON and remediation files, covering operating systems, cloud providers, server software, desktop software, network devices and mobile devices. Scripts can audit a computer, apply the settings and undo them.
+CIS Benchmarks as spreadsheets, JSON and remediation files, covering operating systems, cloud providers, server software, desktop software, network devices and mobile devices. Scripts can audit a computer, apply the settings and undo them.
 
 **[Browse the full list of benchmarks](BENCHMARKS.md)**
 
