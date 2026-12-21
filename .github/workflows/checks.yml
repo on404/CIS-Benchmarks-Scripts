@@ -8,32 +8,105 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   repo:
     name: Folders, JSON and script settings
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Check the repo
         run: python3 tools/check_repo.py
       - name: Check every JSON file against the schema
         run: |
-          pip install --quiet jsonschema
+          pip install --quiet -r tools/requirements.txt
           python3 tools/cis_json.py validate --strict
 
-  powershell:
-    name: PowerShell syntax
+  shellcheck:
+    name: ShellCheck
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: ShellCheck every .sh (warnings and errors)
+        run: |
+          shellcheck --version
+          find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -P 4 -n 20 shellcheck -S warning
+
+  powershell:
+    name: PowerShell syntax and analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Parse every .ps1
         shell: pwsh
         run: ./tools/check_powershell.ps1
+      - name: PSScriptAnalyzer (errors)
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -Scope CurrentUser -Force
+          $found = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error
+          $found | Format-Table -AutoSize RuleName, ScriptName, Line, Message | Out-String -Width 300 | Write-Host
+          if ($found) { exit 1 }
 
-  ubuntu:
-    name: Run a script on Ubuntu 24.04
+  linux:
+    name: Run a script on ${{ matrix.name }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu 24.04
+            folder: Operating Systems/CIS-Ubuntu-Linux-24.04-LTS-v*
+            image: ""
+          - name: Ubuntu 22.04
+            folder: Operating Systems/CIS-Ubuntu-Linux-22.04-LTS-v*
+            image: ubuntu:22.04
+          - name: Debian 12
+            folder: Operating Systems/CIS-Debian-Linux-12-v*
+            image: debian:12
+          - name: Rocky Linux 9
+            folder: Operating Systems/CIS-Rocky-Linux-9-v*
+            image: rockylinux/rockylinux:9
     steps:
-      - uses: actions/checkout@v5
-      - name: List, check, apply twice, undo
-        run: bash tools/test_ubuntu.sh
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: List, check, apply twice, undo (on the runner)
+        if: matrix.image == ''
+        run: bash tools/test_linux.sh "${{ matrix.folder }}"
+      - name: List, check, apply twice, undo (in a container)
+        if: matrix.image != ''
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" -w /repo "${{ matrix.image }}" bash -c '
+            set -e
+            if command -v apt-get >/dev/null; then
+              apt-get update -qq && apt-get install -y -qq kmod procps >/dev/null
+            else
+              dnf install -y -q findutils kmod procps-ng diffutils >/dev/null
+            fi
+            bash tools/test_linux.sh "$0"' "${{ matrix.folder }}"
+
+  windows:
+    name: Audit and preview on Windows Server 2025
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: -Audit and -WhatIf with every Windows Server 2025 script
+        shell: pwsh
+        run: ./tools/test_windows.ps1

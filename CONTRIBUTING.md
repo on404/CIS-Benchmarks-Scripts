@@ -17,8 +17,10 @@ Fixes are welcome, especially for text or commands that the automatic extraction
 
    ```bash
    python3 tools/check_repo.py                  # folders, names, BENCHMARKS.md, JSON and script settings
+   pip install -r tools/requirements.txt        # jsonschema, for the next line
    python3 tools/cis_json.py validate           # JSON against schema/benchmark.schema.json
    pwsh -File tools/check_powershell.ps1        # if you changed a .ps1 (needs PowerShell 7)
+   bash tools/test_linux.sh "Operating Systems/CIS-Ubuntu-Linux-24.04-LTS-v*"   # on that system or a VM
    ```
 
 4. Open a pull request. The same checks run on it automatically.
