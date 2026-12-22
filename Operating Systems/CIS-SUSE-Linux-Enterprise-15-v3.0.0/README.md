@@ -151,6 +151,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 4.1.7 | Configure firewall to drop all traffic (Manual) | CIS marks it as Manual; a firewall change can cut off remote access |
 | 4.1.8 | Ensure firewalld.service is configured (Automated) | a firewall change can cut off remote access |
 | 5.1.1 | Ensure access to sshd_config files is configured (Automated) | it has a placeholder to fill in |
+| 5.1.2 | Ensure access to SSH private host key files is configured (Automated) | the commands were damaged when copied from the PDF |
 | 5.1.6 | Ensure sshd Ciphers are configured (Automated) | it has a placeholder to fill in; it has alternatives or conditions; it comes with an example to adapt |
 | 5.2.7 | Ensure access to the su command is restricted (Automated) | it also needs file content or a setting that is not a command; it comes with an example to adapt |
 | 5.3.2.1 | Ensure pam_cracklib module is enabled (Automated) | it has alternatives or conditions |
@@ -233,7 +234,6 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 7.2.2 | Ensure /etc/shadow password fields are not empty (Automated) | it has a placeholder to fill in; it has alternatives or conditions; a mistake can block sign-in or start-up |
 | 7.2.8 | Ensure local interactive user home directories are configured (Automated) | a long script had wrapped lines; it has alternatives or conditions; a file has to be edited; a mistake can block sign-in or start-up |
 | 7.2.9 | Ensure local interactive user dot files access is configured (Automated) | a long script had wrapped lines; a mistake can block sign-in or start-up |
-| 5.1.2 | Ensure access to SSH private host key files is configured (Automated) | the commands were damaged when copied from the PDF |
 
 ## Not in the scripts (58)
 

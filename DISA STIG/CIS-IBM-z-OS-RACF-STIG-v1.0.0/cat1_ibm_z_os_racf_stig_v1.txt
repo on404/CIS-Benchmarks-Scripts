@@ -1,0 +1,49 @@
+* CIS IBM z OS RACF STIG Benchmark v1.0.0 - CAT I
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 1.23,1.40
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 1.23 | review | RACF-ES-000200 IBM z/OS must protect dynamic lists in accordance with proper security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF FACILITY CSVAPF.** UACC(NONE) OWNER(syspsmpl) AUDIT(ALL(READ))
+* RDEF FACILITY CSVAPF.MVS.SETPROG.FORMAT.DYNAMIC.** UACC(NONE)
+* RDEF FACILITY CSVAPF.MVS.SETPROG.FORMAT.STATIC.** UACC(NONE)
+* PERMIT CSVAPF.** CLASS(FACILITY) ID(syspsmpl) ACCESS(UPDATE)
+* PERMIT CSVAPF.MVS.SETPROG.SETPROG.FORMAT.DYNAMIC.**
+* PERMIT CSVAPF.MVS.SETPROG.SETPROG.FORMAT.STATIC.** CLASS(FACILITY) ID(syspsmpl) ACCESS(UPDATE)
+* RDEF FACILITY CSVDYLPA.** UACC(NONE) OWNER(syspsmpl) AUDIT(ALL(READ))
+* RDEF FACILITY CSVDYLPA.ADD.** UACC(NONE) OWNER(syspsmpl)
+* RDEF FACILITY CSVDYLPA.DELETE.** UACC(NONE) OWNER(syspsmpl)
+* PERMIT CSVDYLPA.** CLASS(FACILITY) ID(syspsmpl) ACCESS(UPDATE)
+* PERMIT CSVDYLPA.** CLASS(FACILITY) ID(BMC Mainview STC userid) ACCESS(UPDATE)
+* PERMIT CSVDYLPA.** CLASS(FACILITY) ID(CA 1 STC userid) ACCESS(UPDATE)
+* PERMIT CSVDYLPA.** CLASS(FACILITY) ID(CCS STC userid) ACCESS(UPDATE)
+* PERMIT CSVDYLPA.ADD.** CLASS(FACILITY) ID(syspsmpl) ACCESS(UPDATE)
+* PERMIT CSVDYLPA.ADD.** CLASS(FACILITY) ID(BMC Mainview STC userid) ACCESS(UPDATE)
+* PERMIT CSVDYLPA.ADD.** CLASS(FACILITY) ID(CA 1 STC userid)
+* PERMIT CSVDYLPA.ADD.** CLASS(FACILITY) ID(CCS STC userid)
+* PERMIT CSVDYLPA.DELETE.** CLASS(FACILITY) ID(syspsmpl) ACCESS(UPDATE)
+* PERMIT CSVDYLPA.DELETE.** CLASS(FACILITY) ID(CA 1 STC userid)
+* PERMIT CSVDYLPA.DELETE.** CLASS(FACILITY) ID(CCS STC userid)
+* RDEF FACILITY CSVDYNEX.** UACC(NONE) OWNER(syspsmpl) -
+* RDEF FACILITY CSVDYNEX.LIST.** UACC(NONE) OWNER(syspsmpl) -
+* PERMIT CSVDYNEX.** CLASS(FACILITY) ID(syspsmpl) ACCESS(UPDATE)
+* PERMIT CSVDYNEX.LIST.** CLASS(FACILITY) ID(syspsmpl) ACCESS(UPDATE)
+* PERMIT CSVDYNEX.LIST.** CLASS(FACILITY) ID(smplsmpl) ACCESS(READ)
+* RDEF FACILITY CSVLLA.** UACC(NONE) OWNER(syspsmpl) AUDIT(ALL(READ))
+* PERMIT CSVLLA.** CLASS(FACILITY) ID(syspsmpl) ACCESS(UPDATE)
+* PERMIT CSVLLA.** CLASS(FACILITY) ID(CICS STC userids) ACCESS(UPDATE)
+* PERMIT CSVLLA.** CLASS(FACILITY) ID(CONTROL-O STC userid)
+
+* === 1.40 | review | RACF-ES-000360 The IBM RACF System REXX IRRPWREX security data set must be properly protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ad 'sys3.racf.rexxlib.' uacc(none) owner(sys3) -
+
+* === 1.192 | review | RACF-US-000010 The IBM z/OS UNIX SUPERUSER resources must be protected in accordance with guidelines. (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RDEF UNIXPRIV SUPERUSER.** UACC(NONE) OWNER(ADMIN) DATA('REFERENCE ZUSS0023') AUDIT(ALL(READ))
+* /* do not permit any users/groups to this resource */
+* SR CLASS(UNIXPRIV) MASK(CHOWN.UNRESTRICTED)
+* /* delete if found */
+* PE SUPERUSER.FILESYS.** CL(UNIXPRIV) ID(<SYSPsmpl>)

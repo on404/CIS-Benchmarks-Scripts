@@ -8,6 +8,9 @@ Working files for the CIS Cisco IOS XE Switch RTR STIG Benchmark v1.1.0.
 | --- | --- |
 | `CIS_Cisco_IOS_XE_Switch_RTR_STIG_Benchmark_v1.1.0.xlsx` | All 88 recommendations with their audit and remediation details |
 | `CIS_Cisco_IOS_XE_Switch_RTR_STIG_Benchmark_v1.1.0.json` | The same recommendations as JSON |
+| `cat1_cisco_ios_xe_switch_rtr_stig_v1.cfg` | Device commands: 6 settings to review first |
+| `cat2_cisco_ios_xe_switch_rtr_stig_v1.cfg` | Device commands: 50 settings to review first |
+| `cat3_cisco_ios_xe_switch_rtr_stig_v1.cfg` | Device commands: 27 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -17,6 +20,16 @@ Working files for the CIS Cisco IOS XE Switch RTR STIG Benchmark v1.1.0.
 | CAT I | 8 |
 | CAT II | 52 |
 | CAT III | 28 |
+
+## Usage
+
+```bash
+python3 ../../tools/cis_commands.py cat1_cisco_ios_xe_switch_rtr_stig_v1.cfg                 # list the settings
+python3 ../../tools/cis_commands.py cat1_cisco_ios_xe_switch_rtr_stig_v1.cfg --only 1.5,1.18   # print the commands to paste
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+83 of the 88 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

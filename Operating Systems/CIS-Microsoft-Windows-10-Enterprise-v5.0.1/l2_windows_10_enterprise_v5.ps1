@@ -34,10 +34,10 @@ $l2hklm = @(
     @{ Id = '2.3.7.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'DisableCAD'; Type = 'DWord'; Value = 0 }
     # 2.3.7.6 Ensure 'Interactive logon: Number of previous logons to cache (in case domain controller is not available)' is set to '4 or fewer logon(s)' (Automated)
     #   Benchmark: REG_SZ value of 4 or less
-    @{ Id = '2.3.7.6'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'CachedLogonsCount'; Type = 'String'; Value = '4' }
+    @{ Id = '2.3.7.6'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'CachedLogonsCount'; Type = 'String'; Value = '4'; Max = 4 }
     # 2.3.14.1 Ensure 'System cryptography: Force strong key protection for user keys stored on the computer' is set to 'User is prompted when the key is first used' or higher (Automated)
     #   Benchmark: REG_DWORD value of 1 or 2
-    @{ Id = '2.3.14.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Cryptography'; Name = 'ForceKeyProtection'; Type = 'DWord'; Value = 1 }
+    @{ Id = '2.3.14.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Cryptography'; Name = 'ForceKeyProtection'; Type = 'DWord'; Value = 1; Allow = @(1, 2) }
     # 5.1 Ensure 'Bluetooth Audio Gateway Service (BTAGService)' is set to 'Disabled' (Automated)
     #   Benchmark: REG_DWORD value of 4
     @{ Id = '5.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\BTAGService'; Name = 'Start'; Type = 'DWord'; Value = 4 }
@@ -356,7 +356,7 @@ $script:Applied = 0
 $script:Skipped = 0
 $script:Failed = 0
 $script:Passed = 0
-$script:Backup = New-Object System.Collections.ArrayList
+$script:BackupPath = ''
 $script:Report = New-Object System.Collections.ArrayList
 $script:Seen = @{}
 $script:Name = [System.IO.Path]::GetFileNameWithoutExtension($PSCommandPath)
@@ -384,6 +384,17 @@ function Get-RuleState {
     finally { $k.Close() }
 }
 
+# Save one old value just before it changes. It goes to the file at once, so -Undo also works after a run that was stopped
+function Add-BackupEntry {
+    param($Entry)
+    $json = ConvertTo-Json -InputObject $Entry -Depth 4 -Compress
+    if ($script:BackupPath) { [IO.File]::AppendAllText($script:BackupPath, ",`r`n" + $json, [Text.Encoding]::UTF8); return }
+    $path = Join-Path (Get-Location -PSProvider FileSystem).ProviderPath ($script:Name + '-backup-' + $script:Stamp + '.json')
+    [IO.File]::WriteAllText($path, "[`r`n" + $json, [Text.Encoding]::UTF8)
+    $script:BackupPath = $path
+    Write-Host ('Old values are saved in ' + $path)
+}
+
 # One text form for comparing: numbers as unsigned decimals, lists joined by new lines
 function ConvertTo-Comparable {
     param($Value, [string]$Type)
@@ -399,18 +410,41 @@ function ConvertTo-Comparable {
     return (@($Value) | ForEach-Object { [string]$_ }) -join "`n"
 }
 
+# Does the value on this computer meet the benchmark? Min, Max and Allow hold the other values it accepts
+function Test-RuleState {
+    param($State, $Rule)
+    if ($Rule.Type -eq 'Delete') { return (-not $State.Exists) }
+    if (-not $State.Exists -or $State.Type -ne $Rule.Type) { return $false }
+    $have = ConvertTo-Comparable -Value $State.Value -Type $State.Type
+    if ($have -eq (ConvertTo-Comparable -Value $Rule.Value -Type $Rule.Type)) { return $true }
+    $n = [int64]0
+    if (-not [int64]::TryParse($have, [ref]$n)) { return $false }
+    if ($Rule.Allow) { return ($Rule.Allow -contains $n) }
+    if ($null -eq $Rule.Min -and $null -eq $Rule.Max) { return $false }
+    return (($null -eq $Rule.Min -or $n -ge $Rule.Min) -and ($null -eq $Rule.Max -or $n -le $Rule.Max))
+}
+
+# The expected value, as text for the report
+function Get-RuleText {
+    param($Rule)
+    if ($Rule.Type -eq 'Delete') { return '(not set)' }
+    if ($Rule.Allow) { return ($Rule.Allow -join ' or ') }
+    if ($null -ne $Rule.Min -and $null -ne $Rule.Max) { return ([string]$Rule.Min + ' to ' + $Rule.Max) }
+    if ($null -ne $Rule.Min) { return ([string]$Rule.Min + ' or more') }
+    if ($null -ne $Rule.Max) { return ([string]$Rule.Max + ' or less') }
+    return (ConvertTo-Comparable -Value $Rule.Value -Type $Rule.Type)
+}
+
 # -Audit: compare one rule with the registry and keep the result for the report
 function Test-RuleValue {
     param([string]$Root, [string]$Key, $Rule)
     $state = Get-RuleState -Root $Root -Key $Key -Name $Rule.Name
-    $want = ConvertTo-Comparable -Value $Rule.Value -Type $Rule.Type
-    if (-not $state.Exists) {
-        $ok = $false; $have = '(not set)'
-    }
+    $ok = Test-RuleState -State $state -Rule $Rule
+    $want = Get-RuleText -Rule $Rule
+    if (-not $state.Exists) { $have = '(not set)' }
     else {
         $have = ConvertTo-Comparable -Value $state.Value -Type $state.Type
-        $ok = ($state.Type -eq $Rule.Type) -and ($have -eq $want)
-        if ($state.Type -ne $Rule.Type) { $have = $have + ' (' + $state.Type + ')' }
+        if ($state.Type -ne $Rule.Type -and $Rule.Type -ne 'Delete') { $have = $have + ' (' + $state.Type + ')' }
     }
     if ($ok) { $script:Passed++ } else { $script:Failed++ }
     [void]$script:Report.Add([pscustomobject]@{
@@ -424,17 +458,30 @@ function Set-RegistryValue {
     param([string]$Root, [string]$Key, $Rule)
     if ($Audit) { Test-RuleValue -Root $Root -Key $Key -Rule $Rule; return }
     $path = $Root + '\' + $Key
-    if (-not $script:Cmdlet.ShouldProcess($path + ' : ' + $Rule.Name, 'Set ' + $Rule.Type + ' = ' + ($Rule.Value -join ', '))) { return }
+    try { $old = Get-RuleState -Root $Root -Key $Key -Name $Rule.Name }
+    catch {
+        $script:Failed++
+        Write-Warning ($Rule.Id + ' not changed: ' + $_.Exception.Message)
+        return
+    }
+    if (Test-RuleState -State $old -Rule $Rule) { $script:Applied++; return }      # already right, or in the range the benchmark accepts
+    $action = $(if ($Rule.Type -eq 'Delete') { 'Remove' } else { 'Set ' + $Rule.Type + ' = ' + ($Rule.Value -join ', ') })
+    if (-not $script:Cmdlet.ShouldProcess($path + ' : ' + $Rule.Name, $action)) { return }
     try {
-        # Keep the old value once, for -Undo
+        # Save the old value once, for -Undo. When that fails, nothing is changed
         $seenId = $path + '\' + $Rule.Name
         if (-not $NoBackup -and -not $script:Seen.ContainsKey($seenId)) {
-            $script:Seen[$seenId] = $true
-            $old = Get-RuleState -Root $Root -Key $Key -Name $Rule.Name
-            [void]$script:Backup.Add([pscustomobject]@{
+            Add-BackupEntry ([pscustomobject]@{
                 Number = $Rule.Id; Root = $Root; Key = $Key; Name = $Rule.Name
                 Existed = $old.Exists; Type = $old.Type; Value = $old.Value
             })
+            $script:Seen[$seenId] = $true
+        }
+        if ($Rule.Type -eq 'Delete') {
+            $k = Open-RuleKey -Root $Root -Key $Key -Writable $true
+            try { $k.DeleteValue($Rule.Name, $false) } finally { $k.Close() }
+            $script:Applied++
+            return
         }
         $value = $Rule.Value
         if ($Rule.Type -eq 'MultiString') { $value = [string[]]@($Rule.Value) }
@@ -451,7 +498,15 @@ function Set-RegistryValue {
 # -Undo: put back the values a backup file holds, newest change first
 function Restore-RegistryBackup {
     param([string]$File)
-    $entries = Get-Content -LiteralPath $File -Raw | ConvertFrom-Json
+    if (-not (Test-Path -LiteralPath $File -PathType Leaf)) { throw ('There is no backup file ' + $File) }
+    $text = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $File).ProviderPath).TrimEnd()
+    if (-not $text.EndsWith(']')) {
+        # That run was stopped before its end: close the list, without a last line that was cut off
+        $lines = @($text -split "`r?`n")
+        if (-not $lines[-1].EndsWith('}')) { $lines = @($lines | Select-Object -SkipLast 1) }
+        $text = ($lines -join "`n").TrimEnd(',') + ']'
+    }
+    $entries = $text | ConvertFrom-Json
     $entries = @($entries)      # in two steps: Windows PowerShell 5.1 would keep the list as one item
     [array]::Reverse($entries)
     $policies = Restore-PolicyBackup -Entries @($entries | Where-Object { $_.Root -eq 'Policy' })
@@ -615,11 +670,11 @@ function Add-PolicyBackup {
     param($Rule, $Now)
     $id = $Rule.Section + '\' + $Rule.Key
     if ($NoBackup -or $script:Seen.ContainsKey($id)) { return }
-    $script:Seen[$id] = $true
-    [void]$script:Backup.Add([pscustomobject]@{
+    Add-BackupEntry ([pscustomobject]@{
         Number = $Rule.Id; Root = 'Policy'; Key = $Rule.Section; Name = $Rule.Key
         Existed = $Now.ContainsKey($Rule.Key); Type = 'Policy'; Value = $Now[$Rule.Key]
     })
+    $script:Seen[$id] = $true
 }
 
 # Audit or apply the password, lockout, user rights and audit policies
@@ -670,7 +725,12 @@ function Invoke-PolicyRules {
             continue
         }
         if (-not $script:Cmdlet.ShouldProcess($rule.Section + ' : ' + $rule.Name, 'Set to ' + $(if ($rule.Section -eq 'Audit') { $state.Want } elseif ($state.New) { $state.New } else { 'no one' }))) { continue }
-        Add-PolicyBackup -Rule $rule -Now $table
+        try { Add-PolicyBackup -Rule $rule -Now $table }
+        catch {
+            $script:Failed++
+            Write-Warning ($rule.Id + ' not changed: the old value could not be saved. ' + $_.Exception.Message)
+            continue
+        }
         if ($rule.Section -eq 'Audit') {
             if (Write-AuditPolicy -Guid $rule.Key -Value $state.New) { $script:Applied++ }
             else { $script:Failed++; Write-Warning ($rule.Id + ' failed: auditpol could not set ' + $rule.Name) }
@@ -778,11 +838,9 @@ if ($Audit) {
     exit 0
 }
 
-if ($script:Backup.Count -gt 0 -and -not $WhatIfPreference) {
-    $backupPath = Join-Path (Get-Location) ($script:Name + '-backup-' + $script:Stamp + '.json')
-    ConvertTo-Json -InputObject @($script:Backup) -Depth 4 | Set-Content -LiteralPath $backupPath -Encoding UTF8
-    Write-Host ('Old values saved in ' + $backupPath)
-    Write-Host ('To undo: .\' + $script:Name + '.ps1 -Undo "' + $backupPath + '"')
+if ($script:BackupPath) {
+    [IO.File]::AppendAllText($script:BackupPath, "`r`n]`r`n", [Text.Encoding]::UTF8)
+    Write-Host ('To undo: .\' + $script:Name + '.ps1 -Undo "' + $script:BackupPath + '"')
 }
 
 if (-not $WhatIfPreference) {

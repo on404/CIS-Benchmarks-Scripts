@@ -14,7 +14,7 @@
 #   --no-backup (no backup before --apply), --backup-path DIR (also back up DIR, for example /opt/app/conf)
 # Read the commands and test on a virtual machine first.
 
-APPLY=0; SHOW=0; CHECK=0; FORCE=0; BACKUP=1; PROFILE=""; ONLY=" "; SKIP=" "; UNDO=""; EXTRA_ROOTS=""
+APPLY=0; SHOW=0; CHECK=0; FORCE=0; BACKUP=1; PROFILE=""; ONLY=" "; SKIP=" "; UNDO=""; EXTRA_ROOTS=""; ROOTS=""
 NEED_ROOT=1; WANT_SYSTEM='Linux'; WANT_ID=''; WANT_VERSION=''
 NAME='l1_wind_river_elxr_12_v1'; PRODUCT='Wind River eLxr 12'
 need() { [ -n "$2" ] || { echo "$1 needs a value"; exit 2; }; }
@@ -251,6 +251,7 @@ CIS_HELPER
 # ---------------------------------------------------------------------------
 # Backup before --apply, and --undo
 backup_roots() {
+    if [ -n "$ROOTS" ]; then printf '%s' "$ROOTS"; return; fi
     case "$(uname -s)" in
         Darwin) printf '%s' "private/etc Library/Preferences$EXTRA_ROOTS" ;;
         *) printf '%s' "etc$EXTRA_ROOTS" ;;
@@ -277,6 +278,7 @@ start_backup() {
     BACKUP_DIR="$PWD/$NAME-backup-$STAMP"
     (umask 077; mkdir "$BACKUP_DIR") || exit 1
     echo "Saving a copy of /$(backup_roots | sed 's/ / \//g') in $BACKUP_DIR (skip this with --no-backup)"
+    backup_roots > "$BACKUP_DIR/roots.txt"
     snapshot "$BACKUP_DIR/before.txt"
     # shellcheck disable=SC2046  # the folder list is meant to be split into words
     ( cd / && tar -cpf "$BACKUP_DIR/files.tar" $(backup_roots) ) 2> "$BACKUP_DIR/tar-messages.txt"
@@ -286,12 +288,11 @@ start_backup() {
     fi
 }
 
-# Compare the folders with the snapshot and write changes.txt, the list --undo works from
-finish_backup() {
-    [ -n "$BACKUP_DIR" ] || return 0
-    snapshot "$BACKUP_DIR/after.txt"
-    LC_ALL=C comm -3 "$BACKUP_DIR/before.txt" "$BACKUP_DIR/after.txt" | sed 's/^	//' |
-        awk -F '\t' '{ p = $1; if ($2 ~ /^l/) sub(/ -> .*$/, "", p); print p }' | LC_ALL=C sort -u > "$BACKUP_DIR/changed.txt"
+# write_changes DIR LIST: compare the folders with the snapshot in DIR and write LIST, which --undo works from
+write_changes() {
+    snapshot "$1/after.txt"
+    LC_ALL=C comm -3 "$1/before.txt" "$1/after.txt" | sed 's/^	//' |
+        awk -F '\t' '{ p = $1; if ($2 ~ /^l/) sub(/ -> .*$/, "", p); print p }' | LC_ALL=C sort -u > "$1/changed.txt"
     awk -F '\t' '
         function octal(m,   i, o, s) {
             o = ""
@@ -323,8 +324,13 @@ finish_backup() {
             if (substr(f[1], 1, 1) == "d") print "dir\t" p "\t" f[2] ":" f[3] "\t" octal(f[1])
             else if (substr(f[1], 1, 1) == "l") print "link\t" p "\t" target[p]
             else print "restore\t" p
-        }' "$BACKUP_DIR/before.txt" "$BACKUP_DIR/changed.txt" > "$BACKUP_DIR/changes.txt"
-    rm -f "$BACKUP_DIR/changed.txt"
+        }' "$1/before.txt" "$1/changed.txt" > "$2.part" && mv "$2.part" "$2"
+    rm -f "$1/changed.txt"
+}
+
+finish_backup() {
+    [ -n "$BACKUP_DIR" ] || return 0
+    write_changes "$BACKUP_DIR" "$BACKUP_DIR/changes.txt"
     if [ ! -s "$BACKUP_DIR/changes.txt" ]; then
         rm -rf "$BACKUP_DIR"; BACKUP_DIR=""
         echo "No file in the backed-up folders changed, so the backup was removed."
@@ -334,6 +340,17 @@ finish_backup() {
     echo "$(wc -l < "$BACKUP_DIR/changes.txt" | tr -d ' ') files changed. Backup: $BACKUP_DIR"
 }
 
+# A lost connection, Ctrl+C or kill: write the list for --undo before leaving
+stopped() {
+    trap '' HUP INT TERM PIPE
+    echo; echo "Stopped before the end."
+    # Without files.tar the backup was not complete yet, and no setting had run
+    if [ -n "$BACKUP_DIR" ] && [ ! -f "$BACKUP_DIR/files.tar" ]; then rm -rf "$BACKUP_DIR"; BACKUP_DIR=""; fi
+    finish_backup
+    [ -z "$BACKUP_DIR" ] || echo "To undo what it changed: sudo $0 --undo $BACKUP_DIR --apply"
+    exit 130
+}
+
 run_undo() {
     local list kind p owner mode failed n_restore n_remove n_dir
     list="$UNDO/changes.txt"
@@ -341,9 +358,16 @@ run_undo() {
         echo "Only root can read this backup. Run this with sudo."
         exit 1
     fi
-    if [ ! -f "$list" ] || [ ! -f "$UNDO/files.tar" ]; then
-        echo "$UNDO is not a backup made by --apply (changes.txt or files.tar is missing)."
+    if [ ! -s "$UNDO/before.txt" ] || [ ! -f "$UNDO/files.tar" ]; then
+        echo "$UNDO is not a backup made by --apply (before.txt or files.tar is missing)."
         exit 2
+    fi
+    if [ ! -f "$list" ]; then
+        # The run was cut off (a restart, a crash), so there is no list: find what is different now
+        list="$UNDO/changes-now.txt"
+        [ ! -f "$UNDO/roots.txt" ] || ROOTS=$(cat "$UNDO/roots.txt")
+        write_changes "$UNDO" "$list"
+        echo "That run did not finish. This list holds everything that changed since it started, also changes made by others:"
     fi
     n_restore=$(grep -c -e '^restore	' -e '^link	' "$list"); n_remove=$(grep -c '^remove	' "$list"); n_dir=$(grep -c '^dir	' "$list")
     echo "This backup puts back $n_restore files, removes $n_remove new files and resets $n_dir folders:"
@@ -404,6 +428,7 @@ if [ "$APPLY" = 1 ] || [ "$CHECK" = 1 ]; then
     WORK="${TMPDIR:-/tmp}/cis-$$-$RANDOM$RANDOM"
     (umask 077; mkdir "$WORK" && mkdir "$WORK/empty") || exit 1
     trap 'rm -rf "$WORK"' EXIT
+    trap 'stopped' HUP INT TERM
     TMP="$WORK/commands"
     write_helpers "$WORK/bin"
     PATH="$WORK/bin:$PATH"; export PATH
@@ -460,6 +485,12 @@ run_with_shell() {
 # check_for, with the check commands on standard input: they belong to the next setting
 check_for() { NEXT_CHECK=$(cat); }
 
+# run_check COMMANDS: every line must pass, and every failure is reported in $WORK/output
+run_check() {
+    { echo 'r=0'; printf '%s\n' "$1" | sed 's/$/ || r=1/'; echo 'exit $r'; } > "$TMP"
+    (cd "$WORK/empty" && sh "$TMP") < /dev/null > "$WORK/output" 2>&1
+}
+
 # setting ID ROLE STATE TITLE REASON, with the commands on standard input
 setting() {
     local id="$1" role="$2" state="$3" title="$4" reason="$5" code check chosen=0 result detail
@@ -481,9 +512,7 @@ setting() {
             manual=$((manual + 1)); result=manual; detail="check by hand: see Audit in the JSON or spreadsheet"
             say "[manual] $id $title"
         else
-            # Every line of the check must pass, and every failure is reported
-            { echo 'r=0'; printf '%s\n' "$check" | sed 's/$/ || r=1/'; echo 'exit $r'; } > "$TMP"
-            if (cd "$WORK/empty" && sh "$TMP") < /dev/null > "$WORK/output" 2>&1; then
+            if run_check "$check"; then
                 passed=$((passed + 1)); result=pass; detail=""
                 say "[pass] $id $title"
             else
@@ -514,7 +543,14 @@ setting() {
     fi
     # Run in an empty folder: some commands act on the current folder when a file they expect is missing
     if (cd "$WORK/empty" && run_with_shell "$TMP") < /dev/null > "$WORK/output" 2>&1; then
-        done_count=$((done_count + 1)); say "[done] $id $title"
+        cat "$WORK/output" >> "$LOG"
+        # The commands can end well without the setting taking effect, so check it
+        if [ -z "$check" ] || run_check "$check"; then
+            done_count=$((done_count + 1)); say "[done] $id $title"
+            return
+        fi
+        failed=$((failed + 1)); say "[failed] $id $title - the commands ran, but the check still fails: $(grep . "$WORK/output" | head -n 1 | cut -c1-150)"
+        echo "The commands ran, but the check still fails:" >> "$LOG"
     else
         failed=$((failed + 1)); say "[failed] $id $title - $(grep . "$WORK/output" | tail -n 1 | cut -c1-150)"
     fi
@@ -893,6 +929,9 @@ cis_add_lines /etc/sysctl.d/60-kernel_sysctl.conf "kernel.yama.ptrace_scope = 1"
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl fs.suid_dumpable 0
+CIS_CHECK
 setting 1.5.3 all ready 'Ensure fs.suid_dumpable is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -912,7 +951,8 @@ CIS_COMMANDS
 
 setting 1.5.4 all ready 'Ensure core file size is configured (Automated)' '' <<'CIS_COMMANDS'
 set -e
-sed -ri '/^\s*[#\n\r]+\s+hard\s+core\h+([1-9][0-9]*)/s/^/# /' /etc/security/limits.conf  /etc/security/limits.d/*
+shopt -s nullglob
+sed -ri '/^\s*[^#\n\r]+\s+hard\s+core\s+([1-9][0-9]*)/s/^/# /' /etc/security/limits.conf  /etc/security/limits.d/*
 
 cis_add_lines /etc/security/limits.d/60-limits.conf "* hard core 0"
 :
@@ -1517,13 +1557,6 @@ setting 2.3.2.1 all review 'Ensure systemd-timesyncd configured with authorized 
 systemctl reload/restart systemd-timesyncd
 CIS_COMMANDS
 
-check_for <<'CIS_CHECK'
-cis_svc unmasked systemd-timesyncd.service
-cis_svc enabled systemd-timesyncd.service
-cis_svc running systemd-timesyncd.service
-cis_svc masked systemd-timesyncd.service
-cis_svc stopped systemd-timesyncd.service
-CIS_CHECK
 setting 2.3.2.2 all review 'Ensure systemd-timesyncd is enabled and running (Automated)' 'it has alternatives or conditions' <<'CIS_COMMANDS'
 set -e
 systemctl unmask systemd-timesyncd.service
@@ -1893,6 +1926,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.default.forwardin
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.all.send_redirects 0
+CIS_CHECK
 setting 3.3.1.4 all ready 'Ensure net.ipv4.conf.all.send_redirects is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -1923,6 +1959,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.all.send_redirect
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.default.send_redirects 0
+CIS_CHECK
 setting 3.3.1.5 all ready 'Ensure net.ipv4.conf.default.send_redirects is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -1953,6 +1992,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.default.send_redi
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.icmp_ignore_bogus_error_responses 1
+CIS_CHECK
 setting 3.3.1.6 all ready 'Ensure net.ipv4.icmp_ignore_bogus_error_responses is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -1983,6 +2025,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.icmp_ignore_bogus_erro
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.icmp_echo_ignore_broadcasts 1
+CIS_CHECK
 setting 3.3.1.7 all ready 'Ensure net.ipv4.icmp_echo_ignore_broadcasts is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2013,6 +2058,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.icmp_echo_ignore_broad
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.all.accept_redirects 0
+CIS_CHECK
 setting 3.3.1.8 all ready 'Ensure net.ipv4.conf.all.accept_redirects is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2043,6 +2091,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.all.accept_redire
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.default.accept_redirects 0
+CIS_CHECK
 setting 3.3.1.9 all ready 'Ensure net.ipv4.conf.default.accept_redirects is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2073,6 +2124,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.default.accept_re
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.all.secure_redirects 0
+CIS_CHECK
 setting 3.3.1.10 all ready 'Ensure net.ipv4.conf.all.secure_redirects is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2103,6 +2157,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.all.secure_redire
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.default.secure_redirects 0
+CIS_CHECK
 setting 3.3.1.11 all ready 'Ensure net.ipv4.conf.default.secure_redirects is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2133,6 +2190,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.default.secure_re
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.all.rp_filter 1
+CIS_CHECK
 setting 3.3.1.12 all ready 'Ensure net.ipv4.conf.all.rp_filter is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2163,6 +2223,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.all.rp_filter = 1
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.default.rp_filter 1
+CIS_CHECK
 setting 3.3.1.13 all ready 'Ensure net.ipv4.conf.default.rp_filter is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2193,6 +2256,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.default.rp_filter
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.all.accept_source_route 0
+CIS_CHECK
 setting 3.3.1.14 all ready 'Ensure net.ipv4.conf.all.accept_source_route is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2223,6 +2289,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.all.accept_source
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.default.accept_source_route 0
+CIS_CHECK
 setting 3.3.1.15 all ready 'Ensure net.ipv4.conf.default.accept_source_route is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2253,6 +2322,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.default.accept_so
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.all.log_martians 1
+CIS_CHECK
 setting 3.3.1.16 all ready 'Ensure net.ipv4.conf.all.log_martians is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2283,6 +2355,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.all.log_martians 
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.conf.default.log_martians 1
+CIS_CHECK
 setting 3.3.1.17 all ready 'Ensure net.ipv4.conf.default.log_martians is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2313,6 +2388,9 @@ cis_add_lines /etc/sysctl.d/60-ipv4_sysctl.conf "net.ipv4.conf.default.log_marti
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+cis_sysctl net.ipv4.tcp_syncookies 1
+CIS_CHECK
 setting 3.3.1.18 all ready 'Ensure net.ipv4.tcp_syncookies is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2403,6 +2481,9 @@ cis_add_lines /etc/sysctl.d/60-ipv6_sysctl.conf "net.ipv6.conf.default.forwardin
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+[ ! -d /proc/sys/net/ipv6 ] || cis_sysctl net.ipv6.conf.all.accept_redirects 0
+CIS_CHECK
 setting 3.3.2.3 all ready 'Ensure net.ipv6.conf.all.accept_redirects is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2433,6 +2514,9 @@ cis_add_lines /etc/sysctl.d/60-ipv6_sysctl.conf "net.ipv6.conf.all.accept_redire
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+[ ! -d /proc/sys/net/ipv6 ] || cis_sysctl net.ipv6.conf.default.accept_redirects 0
+CIS_CHECK
 setting 3.3.2.4 all ready 'Ensure net.ipv6.conf.default.accept_redirects is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2463,6 +2547,9 @@ cis_add_lines /etc/sysctl.d/60-ipv6_sysctl.conf "net.ipv6.conf.default.accept_re
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+[ ! -d /proc/sys/net/ipv6 ] || cis_sysctl net.ipv6.conf.all.accept_source_route 0
+CIS_CHECK
 setting 3.3.2.5 all ready 'Ensure net.ipv6.conf.all.accept_source_route is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {
@@ -2493,6 +2580,9 @@ cis_add_lines /etc/sysctl.d/60-ipv6_sysctl.conf "net.ipv6.conf.all.accept_source
 sysctl --system
 CIS_COMMANDS
 
+check_for <<'CIS_CHECK'
+[ ! -d /proc/sys/net/ipv6 ] || cis_sysctl net.ipv6.conf.default.accept_source_route 0
+CIS_CHECK
 setting 3.3.2.6 all ready 'Ensure net.ipv6.conf.default.accept_source_route is configured (Automated)' '' <<'CIS_COMMANDS'
 #!/usr/bin/env bash
 {

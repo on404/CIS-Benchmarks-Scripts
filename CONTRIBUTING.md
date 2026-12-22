@@ -29,6 +29,8 @@ Fixes are welcome, especially for text or commands that the automatic extraction
 
 - A setting is **ready** only if it is safe to run on any computer the benchmark is for, needs no value from the user, and cannot lock anyone out. Otherwise mark it **review** and give the reason.
 - Settings must be safe to run twice. To add a line to a file, use `cis_add_lines FILE "line"`, which adds it only once.
+- A ready setting must make the change itself. One that only restarts a service or reloads its files is **review**.
+- Do not edit the shared code of one script only: `check_repo.py` fails when it is not the same in every script.
 - Use plain ASCII quotes and dashes in commands, not the curly ones from the PDF.
 - Settings run as root without a terminal, so package commands need `-y` (`apt install -y`, `dnf remove -y`), or they stop at the prompt.
 - A ready setting must not edit `/etc/ca-certificates.conf`, run `chmod -R` from `find`, or join letters to `sed -i` (write `sed -i -E`, not `sed -iE`). `check_repo.py` fails on these.

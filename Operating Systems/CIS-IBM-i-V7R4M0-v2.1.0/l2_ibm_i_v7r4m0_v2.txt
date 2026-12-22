@@ -1,0 +1,110 @@
+* CIS IBM i V7R4M0 Benchmark v2.1.0 - Level 2
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 5.1.2.1,5.1.2.2
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 5.1.2.1 | review | Set Allow Restoration of Security-Sensitive Objects (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QALWOBJRST) VALUE('*NONE')
+
+* === 5.1.2.2 | review | Set Allow User Domain Objects in These Libraries (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QALWUSRDMN) VALUE('QTEMP')
+
+* === 5.1.2.3 | review | Set Auditing Control (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QAUDCTL) VALUE('*OBJAUD *AUDLVL')
+
+* === 5.1.2.4 | review | Set Auditing End Action (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QAUDENDACN) VALUE('*PWRDWNSYS')
+
+* === 5.1.2.5 | review | Set Auditing Force Level (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QAUDFRCLVL) VALUE(1)
+
+* === 5.1.2.6 | review | Set Automatic Virtual Device Creation (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QAUTOVRT) VALUE(0)
+
+* === 5.1.2.7 | review | Set Create Authority (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QCRTAUT) VALUE('*EXCLUDE')
+
+* === 5.1.2.8 | review | Set Create Object Audit Level (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QCRTOBJAUD) VALUE('*ALL')
+
+* === 5.1.2.9 | review | Set Disconnect-Job Interval (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QDSCJOBITV) VALUE('15')
+
+* === 5.1.2.10 | review | Set Force Conversion On Restore (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QFRCCVNRST) VALUE('7')
+
+* === 5.1.2.11 | review | Set Inactivity Time-out Interval (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QINACTITV) VALUE('15')
+
+* === 5.1.2.12 | review | Set Inactivity Message Queue (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QINACTMSGQ) VALUE('*ENDJOB')
+
+* === 5.1.2.13 | review | Set Limit Device Sessions (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QLMTDEVSSN) VALUE('1')
+
+* === 5.1.2.14 | review | Set Limit Security Officer Access to Workstations (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QLMTSECOFR) VALUE('1')
+
+* === 5.1.2.15 | review | Set Maximum Sign-on Action (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QMAXSGNACN) VALUE('3')
+
+* === 5.1.2.16 | review | Set Maximum Sign-on Attempts (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QMAXSIGN) VALUE('3')
+
+* === 5.1.2.17 | review | Set Block Password Change (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QPWDCHGBLK) VALUE('99')
+
+* === 5.1.2.18 | review | Set Password Expiration Interval (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QPWDEXPITV) VALUE('365')
+
+* === 5.1.2.19 | review | Set Required Difference in Passwords (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QPWDRQDDIF) VALUE('1')
+
+* === 5.1.2.21 | review | Set Password Validation Program (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGSYSVAL SYSVAL(QPWDVLDPGM) VALUE(<pgmxxx libxxx>)
+* ADDEXITPGM EXITPNT(QIBM_QSY_VLD_PASSWRD) FORMAT(VLDP0200)
+
+* === 5.1.2.22 | review | Set Retain Server Security (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QRETSVRSEC) VALUE('0')
+
+* === 5.1.2.23 | review | Set Remote Sign-on Value (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QRMTSIGN) VALUE('*FRCSIGNON')
+
+* === 5.1.2.24 | review | Set System Security Level (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QSECURITY) VALUE('50')
+
+* === 5.1.2.25 | review | Set Shared Memory Control (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QSHRMEMCTL) VALUE('0')
+
+* === 5.1.2.26 | review | Set Verify Object On Restore (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QVFYOBJRST) VALUE('5')
+
+* === 5.2.4 | review | DDM TCP/IP Attributes (Automated)
+* why: it can change who has access
+* CHGDDMTCPA AUTOSTART(*YES) PWDRQD(*ENCUSRPWD) ENCALG(*AES)

@@ -8,8 +8,8 @@ Working files for the CIS Amazon Linux 2023 STIG Benchmark v1.0.0.
 | --- | --- |
 | `CIS_Amazon_Linux_2023_STIG_Benchmark_v1.0.0.xlsx` | All 192 recommendations with their audit and remediation details |
 | `CIS_Amazon_Linux_2023_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
-| `cat1_amazon_linux_2023_stig_v1.sh` | Shell script: 2 ready to run, 4 to review first |
-| `cat2_amazon_linux_2023_stig_v1.sh` | Shell script: 75 ready to run, 46 to review first |
+| `cat1_amazon_linux_2023_stig_v1.sh` | Shell script: 1 ready to run, 5 to review first |
+| `cat2_amazon_linux_2023_stig_v1.sh` | Shell script: 43 ready to run, 78 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -42,7 +42,7 @@ Each script holds only its own level.
 
 `--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (50)
+## Review first (83)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
@@ -63,20 +63,50 @@ Each script holds only its own level.
 | 1.36 | AZLX-23-001085 Amazon Linux 2023 must be configured to disable nonessential capabilities. (Manual) | CIS marks it as Manual; a firewall change can cut off remote access |
 | 1.45 | AZLX-23-001180 Amazon Linux 2023 must have SSH installed. (Automated) | it can cut off remote access |
 | 1.48 | AZLX-23-001200 Amazon Linux 2023 SSH server must be configured to use systemwide crypto policies. (Automated) | it can cut off remote access |
+| 1.51 | AZLX-23-001215 Amazon Linux 2023 SSH daemon must not allow Generic Security Service Application Program Interface (GSSAPI) authentication. (Automated) | it also needs file content or a setting that is not a command |
+| 1.52 | AZLX-23-001220 Amazon Linux 2023 SSH daemon must not allow Kerberos authentication. (Automated) | it also needs file content or a setting that is not a command |
+| 1.53 | AZLX-23-001225 Amazon Linux 2023 must force a frequent session key renegotiation for SSH connections to the server. (Automated) | it also needs file content or a setting that is not a command |
+| 1.54 | AZLX-23-001230 Amazon Linux 2023 SSHD must accept public key authentication. (Automated) | it also needs file content or a setting that is not a command |
 | 1.55 | AZLX-23-001235 Amazon Linux 2023 SSHD must not allow blank passwords. (Automated) | a file has to be edited |
 | 1.56 | AZLX-23-001240 Amazon Linux 2023 must not permit direct logons to the root account using remote access via SSH. (Automated) | a file has to be edited |
+| 1.57 | AZLX-23-001245 Amazon Linux 2023 must be configured so that all network connections associated with SSH traffic are terminated after 10 minutes of becoming unresponsive. (Automated) | it also needs file content or a setting that is not a command |
+| 1.58 | AZLX-23-001250 Amazon Linux 2023 must be configured so that all network connections associated with SSH traffic terminate after becoming unresponsive. (Automated) | it also needs file content or a setting that is not a command |
 | 1.59 | AZLX-23-001255 Amazon Linux 2023 must enable the Pluggable Authentication Module (PAM) interface for SSHD. (Automated) | a file has to be edited |
 | 1.62 | AZLX-23-001270 Amazon Linux 2023 must implement a FIPS 140-2/140-3 compliant systemwide cryptographic policy. (Automated) | a file has to be edited; it restarts the computer or removes data |
 | 1.64 | AZLX-23-001280 Amazon Linux 2023 must enable FIPS mode. (Automated) | FIPS mode can stop software and remote connections from working |
 | 1.67 | AZLX-23-001295 Amazon Linux 2023 must map the authenticated identity to the user or group account for PKI-based authentication. (Manual) | CIS marks it as Manual |
 | 1.68 | AZLX-23-001300 Amazon Linux 2023 must implement certificate status checking for multifactor authentication. (Automated) | the next step depends on what the command shows |
 | 1.71 | AZLX-23-001315 Amazon Linux 2023, for PKI-based authentication, must enforce authorized access to the corresponding private key. (Manual) | CIS marks it as Manual; it has a placeholder to fill in |
+| 1.88 | AZLX-23-002085 Amazon Linux 2023 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/sudoers. (Automated) | it also needs file content or a setting that is not a command |
+| 1.89 | AZLX-23-002090 Amazon Linux 2023 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/sudoers.d/ directory. (Automated) | it also needs file content or a setting that is not a command |
+| 1.90 | AZLX-23-002095 Amazon Linux 2023 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/group. (Automated) | it also needs file content or a setting that is not a command |
+| 1.91 | AZLX-23-002100 Amazon Linux 2023 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/gshadow. (Automated) | it also needs file content or a setting that is not a command |
+| 1.92 | AZLX-23-002105 Amazon Linux 2023 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/opasswd. (Automated) | it also needs file content or a setting that is not a command |
+| 1.93 | AZLX-23-002110 Amazon Linux 2023 must audit uses of the "execve" system call. (Automated) | it also needs file content or a setting that is not a command |
+| 1.94 | AZLX-23-002115 Amazon Linux 2023 must audit all uses of the chmod, fchmod, and fchmodat system calls. (Automated) | it also needs file content or a setting that is not a command |
+| 1.95 | AZLX-23-002120 Amazon Linux 2023 must audit all uses of the chown, fchown, fchownat, and lchown system calls. (Automated) | it also needs file content or a setting that is not a command |
+| 1.96 | AZLX-23-002125 Amazon Linux 2023 must audit all uses of the setxattr, fsetxattr, lsetxattr, removexattr, fremovexattr, and lremovexattr system calls. (Automated) | it also needs file content or a setting that is not a command |
+| 1.97 | AZLX-23-002130 Amazon Linux 2023 must audit all uses of the truncate, ftruncate, creat, open, openat, and open_by_handle_at system calls. (Automated) | it also needs file content or a setting that is not a command |
+| 1.98 | AZLX-23-002135 Amazon Linux 2023 must audit all uses of the init_module and finit_module system calls. (Automated) | it also needs file content or a setting that is not a command |
+| 1.99 | AZLX-23-002140 Amazon Linux 2023 must audit all uses of the create_module system call. (Automated) | it also needs file content or a setting that is not a command |
+| 1.100 | AZLX-23-002145 Amazon Linux 2023 must audit all uses of the kmod command. (Automated) | it also needs file content or a setting that is not a command |
+| 1.101 | AZLX-23-002150 Amazon Linux 2023 must audit all uses of the rename, unlink, rmdir, renameat, and unlinkat system calls. (Automated) | it also needs file content or a setting that is not a command |
+| 1.102 | AZLX-23-002155 Amazon Linux 2023 must audit all uses of the chcon command. (Automated) | it also needs file content or a setting that is not a command |
+| 1.103 | AZLX-23-002160 Amazon Linux 2023 must generate audit records for all account creations, modifications, disabling, and termination events that affect /var/log/faillock. (Automated) | it also needs file content or a setting that is not a command |
+| 1.104 | AZLX-23-002165 Amazon Linux 2023 must generate audit records for all account creations, modifications, disabling, and termination events that affect /var/log/lastlog. (Automated) | it also needs file content or a setting that is not a command |
+| 1.105 | AZLX-23-002175 Amazon Linux 2023 must audit all uses of the init command. (Automated) | it also needs file content or a setting that is not a command |
+| 1.106 | AZLX-23-002180 Amazon Linux 2023 must audit all uses of the reboot command. (Automated) | it also needs file content or a setting that is not a command |
+| 1.107 | AZLX-23-002185 Amazon Linux 2023 must audit all uses of the shutdown command. (Automated) | it also needs file content or a setting that is not a command |
 | 1.108 | AZLX-23-002190 Amazon Linux 2023 audit tools must have a mode of "0755" or less permissive. (Automated) | it has a placeholder to fill in |
 | 1.109 | AZLX-23-002195 Amazon Linux 2023 audit tools must be owned by root. (Automated) | it has a placeholder to fill in |
 | 1.110 | AZLX-23-002200 Amazon Linux 2023 audit tools must be group-owned by root. (Automated) | it has a placeholder to fill in |
+| 1.112 | AZLX-23-002210 Amazon Linux 2023 must audit all successful/unsuccessful uses of the chage command. (Automated) | it also needs file content or a setting that is not a command |
 | 1.115 | AZLX-23-002225 Amazon Linux 2023 audit logs must be group-owned by root or by a restricted logging group to prevent unauthorized read access. (Automated) | it uses a value that you have to set first |
 | 1.117 | AZLX-23-002235 Amazon Linux 2023 audit logs file must have mode "0600" or less permissive to prevent unauthorized access to the audit log. (Automated) | it has a placeholder to fill in; it uses a value that you have to set first |
 | 1.118 | AZLX-23-002240 Amazon Linux 2023 must allow only the information system security manager (ISSM) (or individuals or roles appointed by the ISSM) to select which auditable events are to be audited. (Automated) | it has a placeholder to fill in |
+| 1.119 | AZLX-23-002245 Amazon Linux 2023 must audit all uses of the sudo command. (Automated) | it also needs file content or a setting that is not a command |
+| 1.120 | AZLX-23-002250 Amazon Linux 2023 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/passwd. (Automated) | it also needs file content or a setting that is not a command |
+| 1.121 | AZLX-23-002255 Amazon Linux 2023 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/shadow. (Automated) | it also needs file content or a setting that is not a command |
 | 1.123 | AZLX-23-002265 Amazon Linux 2023 audit logs must be group-owned by root or by a restricted logging group to prevent unauthorized read access. (Automated) | it uses a value that you have to set first |
 | 1.125 | AZLX-23-002275 Amazon Linux 2023 audit logs file must have mode "0600" or less permissive to prevent unauthorized access to the audit log. (Automated) | it has a placeholder to fill in; it uses a value that you have to set first |
 | 1.126 | AZLX-23-002280 Amazon Linux 2023 library directories must be group-owned by root or a system account. (Automated) | it has a placeholder to fill in |
@@ -85,17 +115,20 @@ Each script holds only its own level.
 | 1.138 | AZLX-23-002345 Amazon Linux 2023 system commands must be owned by root. (Automated) | it has a placeholder to fill in |
 | 1.139 | AZLX-23-002350 Amazon Linux 2023 system commands must be group-owned by root or a system account. (Automated) | it has a placeholder to fill in |
 | 1.153 | AZLX-23-002415 Amazon Linux 2023 must automatically remove or disable temporary user accounts after 72 hours. (Manual) | CIS marks it as Manual; a mistake can block sign-in or start-up |
+| 1.154 | AZLX-23-002420 Amazon Linux 2023 must automatically lock an account when three unsuccessful logon attempts occur. (Automated) | it also needs file content or a setting that is not a command |
 | 1.155 | AZLX-23-002425 Amazon Linux 2023 must be able to enforce a 60-day maximum password lifetime restriction. (Automated) | it has a placeholder to fill in; a mistake can block sign-in or start-up |
 | 1.157 | AZLX-23-002435 Amazon Linux 2023 must automatically expire temporary accounts within 72 hours. (Manual) | CIS marks it as Manual; it has a placeholder to fill in; a mistake can block sign-in or start-up |
 | 1.158 | AZLX-23-002440 Amazon Linux 2023 must restrict the use of the "su" command. (Automated) | part of it is file content or output, not a command; a command was rejoined from several lines; a mistake can block sign-in or start-up |
 | 1.162 | AZLX-23-002460 Amazon Linux 2023 must automatically lock the root account until the root account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period. (Automated) | a file has to be edited; a mistake can block sign-in or start-up |
 | 1.163 | AZLX-23-002465 Amazon Linux 2023 must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts in 15 minutes occur. (Automated) | a file has to be edited; a mistake can block sign-in or start-up |
 | 1.164 | AZLX-23-002470 Amazon Linux 2023 must maintain an account lock until the locked account is released by an administrator. (Automated) | a file has to be edited; a mistake can block sign-in or start-up |
+| 1.173 | AZLX-23-002510 Amazon Linux 2023 must terminate idle user sessions. (Automated) | it also needs file content or a setting that is not a command |
 | 1.174 | AZLX-23-002515 Amazon Linux 2023 must enable auditing of processes that start prior to the audit daemon. (Automated) | a file has to be edited; a mistake can block sign-in or start-up |
 | 1.175 | AZLX-23-002520 Amazon Linux 2023 must allocate an audit_backlog_limit of sufficient size to capture processes that start prior to the audit daemon. (Automated) | a mistake can block sign-in or start-up |
 | 1.176 | AZLX-23-002535 Amazon Linux 2023 must enable discretionary access control on hardlinks. (Automated) | a file has to be edited |
 | 1.177 | AZLX-23-002540 Amazon Linux 2023 must enable kernel parameters to enforce discretionary access control on symlinks. (Automated) | a file has to be edited |
 | 1.182 | AZLX-23-002575 Amazon Linux 2023 must prevent the loading of a new kernel for later execution. (Automated) | a file has to be edited |
+| 1.192 | AZLX-23-005000 Amazon Linux 2023 audit system must protect logon user identifiers (UIDs) from unauthorized change. (Automated) | it also needs file content or a setting that is not a command |
 
 ## Not in the scripts (65)
 

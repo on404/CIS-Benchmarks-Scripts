@@ -8,6 +8,7 @@ Working files for the CIS Oracle Database 26ai Benchmark v1.0.0.
 | --- | --- |
 | `CIS_Oracle_Database_26ai_Benchmark_v1.0.0.xlsx` | All 94 recommendations with their audit and remediation details |
 | `CIS_Oracle_Database_26ai_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `l1_oracle_database_26ai_v1.sql` | SQL commands: 71 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -15,6 +16,16 @@ Working files for the CIS Oracle Database 26ai Benchmark v1.0.0.
 | Level | Count |
 | --- | --- |
 | L1 | 94 |
+
+## Usage
+
+```bash
+python3 ../../tools/cis_commands.py l1_oracle_database_26ai_v1.sql                 # list the settings
+python3 ../../tools/cis_commands.py l1_oracle_database_26ai_v1.sql --only 2.3.1,2.3.2   # print the commands to paste
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+71 of the 94 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

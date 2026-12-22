@@ -1,0 +1,36 @@
+-- CIS Microsoft SQL Server 2022 Database STIG Benchmark v1.0.0 - CAT I
+-- SQL commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+-- Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+--   python3 tools/cis_commands.py FILE --only 1.1,1.21
+-- There is no undo: save the current configuration first, and test on a test system.
+
+-- === 1.1 | review | SQLD-22-000100 SQL Server must integrate with an organization-level authentication/access mechanism providing account management and automation for all users, groups, roles, and any other principals. (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it has alternatives: use only one; it can change what users and applications are allowed to do
+-- USE [master]
+-- EXEC xp_instance_regwrite N'HKEY_LOCAL_MACHINE',
+-- USE database_name;
+-- DROP USER <user_name>;
+
+-- === 1.21 | review | SQLD-22-003200 SQL Server must use NSA-approved cryptography to protect classified information in accordance with the data owner’s requirements. (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+-- USE
+-- CREATE CERTIFICATE
+--  ENCRYPTION BY PASSWORD = <'password'>
+--  FROM FILE = <'path/file_name'>
+--  WITH SUBJECT = 'name of person creating key',
+--  EXPIRY_DATE = '<'expiration date: yyyymmdd'>'
+--
+-- USE
+-- CREATE SYMMETRIC KEY <'key name'>
+--  WITH ALGORITHM = AES_256
+--  ENCRYPTION BY CERTIFICATE
+--
+-- USE master;
+-- CREATE MASTER KEY ENCRYPTION BY PASSWORD = '';
+-- CREATE CERTIFICATE  . . .;
+-- USE ;
+-- CREATE DATABASE ENCRYPTION KEY
+-- WITH ALGORITHM = AES_256
+-- ENCRYPTION BY SERVER CERTIFICATE ;
+-- ALTER DATABASE
+-- SET ENCRYPTION ON;

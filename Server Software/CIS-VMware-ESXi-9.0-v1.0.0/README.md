@@ -8,6 +8,8 @@ Working files for the CIS VMware ESXi 9.0 Benchmark v1.0.0.
 | --- | --- |
 | `CIS_VMware_ESXi_9.0_Benchmark_v1.0.0.xlsx` | All 134 recommendations with their audit and remediation details |
 | `CIS_VMware_ESXi_9.0_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `l1_vmware_esxi_9_0_v1.ps1` | PowerShell script: 43 settings to review first |
+| `l2_vmware_esxi_9_0_v1.ps1` | PowerShell script: 5 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -16,6 +18,17 @@ Working files for the CIS VMware ESXi 9.0 Benchmark v1.0.0.
 | --- | --- |
 | L1 | 116 |
 | L2 | 18 |
+
+## Usage
+
+```powershell
+.\l1_vmware_esxi_9_0_v1.ps1 -Show                       # list the settings and their commands
+.\l1_vmware_esxi_9_0_v1.ps1 -Apply -Only 2.4,2.6 -WhatIf   # preview
+.\l1_vmware_esxi_9_0_v1.ps1 -Apply -Only 2.4,2.6
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+48 of the 134 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

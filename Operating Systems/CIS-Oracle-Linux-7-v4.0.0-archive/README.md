@@ -8,7 +8,7 @@ Working files for the CIS Oracle Linux 7 Benchmark v4.0.0 (archived).
 | --- | --- |
 | `CIS_Oracle_Linux_7_Benchmark_v4.0.0_ARCHIVE.xlsx` | All 301 recommendations with their audit and remediation details |
 | `CIS_Oracle_Linux_7_Benchmark_v4.0.0_ARCHIVE.json` | The same recommendations as JSON |
-| `l1_oracle_linux_7_v4.sh` | Shell script: 35 ready to run, 145 to review first |
+| `l1_oracle_linux_7_v4.sh` | Shell script: 33 ready to run, 147 to review first |
 | `l2_oracle_linux_7_v4.sh` | Shell script: 12 ready to run, 39 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
@@ -44,7 +44,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 
 `--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (178)
+## Review first (180)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
@@ -158,11 +158,13 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 3.4.4.2.3 | Ensure iptables rules exist for all open ports (Automated) | it has a placeholder to fill in; a firewall change can cut off remote access |
 | 3.4.4.2.4 | Ensure iptables default deny firewall policy (Automated) | a firewall change can cut off remote access |
 | 3.4.4.2.5 | Ensure iptables rules are saved (Automated) | part of it is file content or output, not a command; it also needs file content or a setting that is not a command; the next step depends on what the command shows; a firewall change can cut off remote access |
+| 3.4.4.2.6 | Ensure iptables service is enabled and active (Automated) | a firewall change can cut off remote access |
 | 3.4.4.3.1 | Ensure ip6tables loopback traffic is configured (Automated) | a firewall change can cut off remote access |
 | 3.4.4.3.2 | Ensure ip6tables outbound and established connections are configured (Manual) | CIS marks it as Manual; a firewall change can cut off remote access |
 | 3.4.4.3.3 | Ensure ip6tables firewall rules exist for all open ports (Automated) | it has a placeholder to fill in; a firewall change can cut off remote access |
 | 3.4.4.3.4 | Ensure ip6tables default deny firewall policy (Automated) | a firewall change can cut off remote access |
 | 3.4.4.3.5 | Ensure ip6tables rules are saved (Automated) | part of it is file content or output, not a command; it also needs file content or a setting that is not a command; the next step depends on what the command shows; a firewall change can cut off remote access |
+| 3.4.4.3.6 | Ensure ip6tables is enabled and active (Automated) | a firewall change can cut off remote access |
 | 4.1.1.8 | Ensure crontab is restricted to authorized users (Automated) | it has alternatives or conditions |
 | 4.1.2.1 | Ensure at is restricted to authorized users (Automated) | it has alternatives or conditions |
 | 4.2.1 | Ensure permissions on /etc/ssh/sshd_config are configured (Automated) | a mistake can block sign-in or start-up |

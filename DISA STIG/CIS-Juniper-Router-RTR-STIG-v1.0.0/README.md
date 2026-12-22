@@ -8,6 +8,9 @@ Working files for the CIS Juniper Router RTR STIG Benchmark v1.0.0.
 | --- | --- |
 | `CIS_Juniper_Router_RTR_STIG_Benchmark_v1.0.0.xlsx` | All 96 recommendations with their audit and remediation details |
 | `CIS_Juniper_Router_RTR_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `cat1_juniper_router_rtr_stig_v1.cfg` | Device commands: 10 settings to review first |
+| `cat2_juniper_router_rtr_stig_v1.cfg` | Device commands: 57 settings to review first |
+| `cat3_juniper_router_rtr_stig_v1.cfg` | Device commands: 26 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -17,6 +20,16 @@ Working files for the CIS Juniper Router RTR STIG Benchmark v1.0.0.
 | CAT I | 10 |
 | CAT II | 60 |
 | CAT III | 26 |
+
+## Usage
+
+```bash
+python3 ../../tools/cis_commands.py cat1_juniper_router_rtr_stig_v1.cfg                 # list the settings
+python3 ../../tools/cis_commands.py cat1_juniper_router_rtr_stig_v1.cfg --only 1.9,1.20   # print the commands to paste
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+93 of the 96 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

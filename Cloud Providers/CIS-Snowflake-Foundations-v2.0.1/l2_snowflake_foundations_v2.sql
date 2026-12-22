@@ -1,0 +1,63 @@
+-- CIS Snowflake Foundations Benchmark v2.0.1 - Level 2
+-- SQL commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+-- Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+--   python3 tools/cis_commands.py FILE --only 1.20,2.8
+-- There is no undo: save the current configuration first, and test on a test system.
+
+-- === 1.20 | review | Ensure an account-level authentication policy has been configured to restrict allowed provider accounts for Workload Identify Federation (WIF) (Automated)
+-- why: it has a value to fill in; it can change what users and applications are allowed to do
+-- CREATE AUTHENTICATION POLICY <policy_name> WORKLOAD_IDENTITY_POLICY=(
+--   ALLOWED_PROVIDERS=(<provider>, ...)
+--   [ALLOWED_AWS_ACCOUNTS=('<account>', ...)
+--    ALLOWED_AWS_PARTITIONS=('<partition>', ...)
+--    ALLOWED_AZURE_ISSUERS=('<issuer>', ...)
+--    ALLOWED_OIDC_ISSUERS=('<issuer>', ...]
+-- );
+--
+-- ALTER ACCOUNT SET AUTHENTICATION POLICY <policy_name>;
+
+-- === 2.8 | review | Ensure monitoring and alerting exists for sessions from unsupported and vulnerable driver versions (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+--  CREATE OR REPLACE FUNCTION COMPARE_VERSIONS(v1 VARCHAR, v2 VARCHAR)
+--  RETURNS NUMERIC
+--  AS
+--  $$
+--      SELECT
+--          CASE
+--           WHEN TRY_CAST(split(v1, '.')[0]::string AS NUMBER) < TRY_CAST(split(v2, '.')[0]::string as number) then -1
+--           WHEN TRY_CAST(split(v1, '.')[0]::string AS NUMBER) > TRY_CAST(split(v2, '.')[0]::string as number) then 1
+--           WHEN TRY_CAST(split(v1, '.')[1]::string AS NUMBER) < TRY_CAST(split(v2, '.')[1]::string as number) then -1
+--           WHEN TRY_CAST(split(v1, '.')[1]::string AS NUMBER) > TRY_CAST(split(v2, '.')[1]::string as number) then 1
+--           WHEN TRY_CAST(split(v1, '.')[2]::string AS NUMBER) < TRY_CAST(split(v2, '.')[2]::string as number) then -1
+--           WHEN TRY_CAST(split(v1, '.')[2]::string AS NUMBER) > TRY_CAST(split(v2, '.')[2]::string AS NUMBER) then 1
+--           ELSE 0
+--           END
+--  $$;
+--
+-- ALTER AUTHENTICATION POLICY <policy_name> SET CLIENT_POLICY = <client_type> = (MINIMUM_VERSION = '<version>');
+
+-- === 3.1 | review | Ensure that all users are covered by a network policy to only allow access from trusted IP addresses (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+-- CREATE NETWORK RULE <rule_name>
+-- TYPE = IPV4
+-- VALUE_LIST = ('<ip_to_allow>'[, ...]);
+--
+-- CREATE NETWORK POLICY <policy_name>
+-- ALLOWED_NETWORK_RULE_LIST= (<rule_name>);
+--
+-- ALTER ACCOUNT SET NETWORK_POLICY = <policy_name>;
+
+-- === 4.1 | review | Ensure yearly rekeying is enabled for a Snowflake account (Automated)
+-- why: it can change what users and applications are allowed to do
+-- ALTER ACCOUNT
+--     SET PERIODIC_DATA_REKEYING=true;
+
+-- === 4.3 | review | Ensure that the DATA_RETENTION_TIME_IN_DAYS parameter is set to 90 for critical data (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+-- ALTER TABLE <table_name>
+--     SET DATA_RETENTION_TIME_IN_DAYS=90;
+
+-- === 4.4 | review | Ensure that the MIN_DATA_RETENTION_TIME_IN_DAYS account parameter is set to 7 or higher (Automated)
+-- why: it can change what users and applications are allowed to do
+-- ALTER ACCOUNT
+--         SET MIN_DATA_RETENTION_TIME_IN_DAYS=7;

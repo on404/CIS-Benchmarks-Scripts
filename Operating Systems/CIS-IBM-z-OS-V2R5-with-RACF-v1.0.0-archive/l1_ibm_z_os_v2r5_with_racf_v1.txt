@@ -1,0 +1,464 @@
+* CIS IBM z OS V2R5 with RACF Benchmark v1.0.0 (archived) - Level 1
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 1.1.1,1.1.2
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 1.1.1 | review | Ensure that the PASSWORD(INTERVAL) SETROPTS value is set to no longer than 90 days (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(INTERVAL(90))
+
+* === 1.1.2 | review | Ensure that the PASSWORD(HISTORY) SETROPTS value is set to at least 4 (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(HISTORY(4))
+
+* === 1.1.3 | review | Ensure that the PASSWORD(RULEn) SETROPTS value(s) is set (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(RULE1(LENGTH(8) MIXEDALL(1:8))
+
+* === 1.1.4 | review | Ensure that the SETROPTS PASSWORD(MINCHANGE(n)) value will specified a value greater the zero (0) (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(MINCHANGE(1))
+
+* === 1.1.5 | review | Ensure that the PASSWORD(REVOKE) SETROPTS value is specified (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(REVOKE(6))
+
+* === 1.2.1 | review | Ensure that Inactive users are revoked (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(INACTIVE(90))
+
+* === 1.2.2 | review | Ensure that STARTED class is used to assign users to Started Tasks (Automated)
+* why: it can change who has access
+* RDEFINE STARTED procedure.*
+* RALTER  STARTED procedure.* STDATA(USER(userid))
+
+* === 1.2.3 | review | Ensure user propagation is protected with the PROPCNTL class (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(PROPCNTL)
+* SETROPTS RACLIST(PROPCNTL)
+* RDEFINE PROPCNTL userid
+
+* === 1.2.6 | review | Ensure that the OPERCMDS resource class is ACTIVE and RACLISTed (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(OPERCMDS)RACLIST(OPERCMDS)
+
+* === 1.2.7 | review | Ensure that CONSOLE resource class is ACTIVE (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROTPS CLASSACT(CONSOLE) RACLIST(CONSOLE)
+
+* === 1.2.8 | review | Ensure that FACILITY resource class is ACTIVE and RACLISTED (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(FACILITY)RACLIST(FACILITY)
+
+* === 2.1.3 | review | Ensure that the WHEN(PROGRAM) SETROPTS value is active (Automated)
+* why: it can change who has access
+* SETROPTS WHEN(PROGRAM)
+
+* === 2.1.7 | review | Ensure that the TEMPDSN class is active (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(TEMPDSN)
+
+* === 2.1.12 | review | Ensure that memory and privileged program dumps are protected (Automated)
+* why: it can change who has access
+* RDEF FACILITY IEAABD.DMPAUTH UACC(NONE) OWNER(owner group) AUDIT(ALL(READ))
+* RDEF FACILITY IEAABD.DMPAUTH UACC(NONE) OWNER(owner group) AUDIT(ALL(UPDATE))
+* PERMIT IEAABD.DMPAUTH CLASS(FACILITY) ID(authusers) ACCESS(READ)
+* PERMIT IEAABD.DMPAUTH CLASS(FACILITY) ID(syspaudt) ACCESS(UPDATE)
+* RDEF FACILITY IEAABD.DMPAKEY.** UACC(NONE) OWNER(owner group) AUDIT(ALL(READ))
+* PERMIT IEAABD.DMPAKEY.** CLASS(FACILITY) ID(syspaudt) ACCESS(READ)
+
+* === 2.1.17 | review | ENSURE that Temporary Data Sets are protected (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(TEMPDSN)
+
+* === 2.3.1 | review | Ensure that the TERMINAL SETROPTS value is set to NONE (Automated)
+* why: it can change who has access
+* SETROPTS TERMINAL(NONE)
+
+* === 2.3.3 | review | Ensure that the PROTECTALL SETROPTS value is set to FAIL (Automated)
+* why: it can change who has access
+* SETROPTS PROTECTALL(FAILURES)
+
+* === 2.4.5 | review | Ensure that started tasks requiring exceptional access rights use the TRUSTED attribute and (Automated)
+* why: it has a value to fill in; it can change who has access
+* RALTER STARTED <profile-name> STDATA(TRUSTED(YES) PRIVILEGED(NO))
+
+* === 2.4.6 | review | Ensure that access to Libraries containing EXIT modules is controlled (Automated)
+* why: it can change who has access
+* SETROPTS PROTECTALL(FAILURES)
+
+* === 2.4.10 | review | Ensure that MCS consoles access is protected through CONSOLE CLASS profile (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEFINE CONSOLE console-name UACC(NON)
+* PERMIT console-name CLASS(CONSOLE) ID(user1 user2...usern) ACCESS(READ)
+
+* === 2.4.11 | review | Ensure that access to CONSOLE resources for users in TSOAUTH resource class is restricted (Automated)
+* why: it can change who has access
+* PERMIT CONSOLE CLASS(TSOAUTH) ID(user1...usern) ACCESS(READ)
+* PERMIT CONSOLE CLASS(TSOAUTH) ID(user) DELETE
+
+* === 2.4.12 | review | Ensure that access to system user catalogs is controlled (Automated)
+* why: it can change who has access
+* PERMIT 'user-catalog-profile' ID(user) access(READ)
+
+* === 3.1 | review | Ensure that the command violations are being logged (Automated)
+* why: it can change who has access
+* SETROPTS CMDVIOL
+
+* === 3.2 | review | Ensure that activity of SPECIAL users are being logged (Automated)
+* why: it can change who has access
+* SETROPTS SAUDIT
+
+* === 3.3 | review | Ensure that the AUDIT SETROPTS value is set for all classes (Automated)
+* why: it can change who has access
+* SETROPTS AUDIT(xx)
+
+* === 3.4 | review | Ensure that activities of users with the OPERATIONS attribute are logged (Automated)
+* why: it can change who has access
+* SETROPTS OPERAUDIT
+
+* === 5.2 | review | Ensure that a very limited number of users can use the Tape Bypass Label Processing (BLP) (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* PE ICHBLP CL(FACILITY) id(<userid>) DELETE
+
+* === 5.3 | review | Ensure that Automatic Data Set Protection (ADSP) SETROPTS value is set to NOADSP (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS NOADSP
+
+* === 6.1.4 | review | Ensure CSSMTP STC data sets are protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ad 'sys3.cssmtp.**' uacc(none) owner(sys3) -
+* audit(failures(read)) -
+* data('CSSMTP Output Data')
+* pe 'sys3.cssmtp.**' id(syspaudt) acc(a)
+* pe 'sys3.cssmtp.**' id(tstcaudt) acc(a)
+* pe 'sys3.cssmtp.**' id(smptstc) acc(a)
+* pe 'sys3.cssmtp.**' id(audtaudt) acc(r)
+
+* === 6.2.1 | review | Ensure FTP Server daemon is configured with proper security parameters (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* AU FTPD NAME('STC, FTP Daemon') NOPASSWORD NOOIDCARD DFLTGRP(STCTCPX) OWNER(STCTCPX) OMVS(UID(0) HOME('/') PROGRAM('/bin/sh'))
+* RDEF STARTED FTPD.** UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) STDATA(USER(=MEMBER) GROUP(STCTCPX) TRACE(YES))
+
+* === 6.4.2 | review | Ensure Syslog daemon is secured (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* AU SYSLOGD NAME('stc, tcpip') NOPASSWORD NOOIDCARD DFLTGRP(STC) -
+* OWNER(STC) DATA('Reference ISLG0020 for proper setup ')
+* ALU SYSLOGD DFLTGRP(stctcpx)
+* ALU SYSLOGD OMVS(UID(0) HOME('/') PROGRAM('/bin/sh'))
+* CO SYSLOGD GROUP(stctcpx) OWNER(stctcpx)
+* RDEF STARTED SYSLOGD.** UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) STDATA(USER(SYSLOGD) GROUP(STC))
+
+* === 6.5.6 | review | Ensure access to TCP/IP SAF resources (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF SERVAUTH EZB.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ))
+* RDEF SERVAUTH EZB.CSSMTP.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ))
+* RDEF SERVAUTH EZB.CSSMTP.sysname.writername.JESnode UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ))
+* RDEF SERVAUTH EZB.FTP.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ))
+* RDEF SERVAUTH EZB.NETACCESS.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ)) RDEF SERVAUTH EZB.PORTACCESS.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ)) RDEF SERVAUTH EZB.STACKACCESS.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ)) PE EZB.CSSMTP.sysname.writername.JESnode CL(SERVAUTH) ID(authusers) ACC(READ) PE EZB.FTP.** CL(SERVAUTH) ID(authusers) ACC(READ)
+* PE EZB.FTP.sysname.ftpstc.ACCESS.HFS CL(SERVAUTH) ID(ftpprofile) ACC(READ)
+* PE EZB.FTP.sysname.ftpstc.ACCESS.JES CL(SERVAUTH) ID(ftpprofile) ACC(READ)
+* PE EZB.NETACCESS.** CL(SERVAUTH) ID(authusers) ACC(READ)
+* PE EZB.PORTACCESS.** CL(SERVAUTH) ID(authusers) ACC(READ)
+* PE EZB.STACKACCESS.** CL(SERVAUTH) ID(authusers) ACC(READ)
+
+* === 6.5.8 | review | Ensure Started tasks for the base TCP/IP component are defined securely in RACF (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ADDUSER TCPIP NAME('STC, TCPIP') NOPASS DFLTGRP(STCTCPX) OWNER(STCTCPX) OMVS(UID(0) HOME('/') PROGRAM('/bin/sh'))
+* RDEFINE STARTED TCPIP.** UACC(NONE) OWNER(ADMN) AUDIT(ALL(READ)) STDATA(USER(TCPIP) GROUP(STCTCPX) TRACE(YES))
+* RDEF STARTED EZAZSSI.** UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) STDATA(USER(EZAZSSI) GROUP(STCTCPX) TRACE(YES))
+
+* === 6.7.2 | review | Ensure System datasets used to support the VTAM network are secured (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* AD 'SYS1.VTAM*.**' UACC(NONE) OWNER(SYS1) -
+* AUDIT(SUCCESS(UPDATE) FAILURES(READ)) -
+* DATA('IBM VTAM DS PROFILE: REF SRR PDI ZVTM0018')
+* PE 'SYS1.VTAM.**' ID() ACC(A)
+* AD 'SYS1.VTAMLIB.**' UACC(NONE) OWNER(SYS1) -
+* AUDIT(SUCCESS(UPDATE) FAILURES(READ)) -
+* DATA('IBM VTAM APF DS PROFILE: REF SRR PDI ZVTM0018')
+* PE 'SYS1.VTAMLIB.**' ID() ACC(A)
+* AD 'SYS1.VTAM.SISTCLIB.**' UACC(NONE) OWNER(SYS1) -
+* AUDIT(SUCCESS(UPDATE) FAILURES(READ)) -
+* DATA('IBM VTAM APF DS PROFILE: REF SRR PDI ZVTM0018')
+* PE 'SYS1.VTAM.SISTCLIB.**' ID() ACC(A)
+* AD 'SYS3.VTAM.**' UACC(NONE) OWNER(SYS3) -
+* AUDIT(SUCCESS(UPDATE) FAILURES(READ)) -
+* DATA('VTAM CUSTOMIZED DS: REF SRR PDI ZVTM0018')
+* PE 'SYS3.VTAM.**' ID() ACC(A)
+* AD 'SYS3.VTAMLIB.**' UACC(NONE) OWNER(SYS3) -
+* AUDIT(SUCCESS(UPDATE) FAILURES(READ)) -
+* DATA('IBM VTAM APF DS PROFILE: REF SRR PDI ZVTM0018')
+* PE 'SYS3.VTAMLIB.**' ID() ACC(A)
+* SETR GENERIC(DATASET) REFRESH
+
+* === 7.1.1 | review | Ensure that all ICSF Installation Datasets are protected. (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RDEFINE DATASET <insert dataset name here> UACC(NONE) AUDIT(ALL)
+
+* === 7.1.2 | review | Ensure that the ICSF Started Task is protected (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RDEFINE STARTED <ICSF started task name> UACC(NONE) STDATA(PRIVILEGED(NO) TRUSTED(NO) USER(<userid>)
+
+* === 7.1.3 | review | Ensure CSFINPV2 requires signature verification (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEFINE PROGRAM CSFINPV2 ADDMEM('SYS1.SIEALNKE'//NOPADCHK) UACC(READ) SIGVER(SIGREQUIRED(YES) FAILLOAD(ANYBAD) SIGAUDIT(ANYBAD))
+* SETROPTS WHEN(PROGRAM) REFRESH
+
+* === 7.2.1 | review | Ensure Crypto Usage Statistics are enabled (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETICSF OPTIONS,REFRESH
+* SETICSF OPTIONS,STATS=(ENG,SRV,ALG)
+
+* === 7.2.2 | review | Ensure Crypto Key Lifecycle Auditing is enabled (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETICSF OPTIONS,REFRESH
+* SETICSF OPTIONS,AUDITKEYLIFECKDS,TOKEN=YES,LABEL=YES
+* SETICSF OPTIONS,AUDITKEYLIFEPKDS,TOKEN=YES,LABEL=YES
+* SETICSF OPTIONS,AUDITKEYLIFETKDS,TOKENOBJ=YES,SESSIONOBJ=YES
+
+* === 7.2.3 | review | Ensure Crypto Key Usage Auditing is enabled (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETICSF OPTIONS,REFRESH
+* SETICSF OPTIONS,AUDITKEYUSGCKDS,TOKEN=YES,LABEL=YES
+* SETICSF OPTIONS,AUDITKEYUSGPKDS,TOKEN=YES,LABEL=YES
+* SETICSF OPTIONS,AUDITPKCS11USG,TOKENOBJ=YES,SESSIONOBJ=YES
+
+* === 7.3.1 | review | Ensure CSFSERV class is active (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RALTER CSFSERV <profile name> UACC(NONE)
+
+* === 7.3.2 | review | Ensure CSFKEYS class is active (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RALTER CSFKEYS <profile name> UACC(NONE)
+
+* === 7.3.3 | review | Ensure CRYPTOZ class is active (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RALTER CRYPTOZ <profile name> UACC(NONE)
+
+* === 7.3.5 | review | Ensure ICSF Key Store Policy controls are enabled (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF XFACILIT CSF.CKDS.TOKEN.CHECK.LABEL.FAIL
+* RDEF XFACILIT CSF.PKDS.TOKEN.CHECK.LABEL.FAIL
+
+* === 7.3.6 | review | Ensure ICSF Key Datasets are protected (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RDEFINE DATASET <insert KDS name here> UACC(NONE)
+
+* === 7.3.7 | review | Ensure ICSF administrative services are protected (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RDEFINE CSFSERV <CSFxxxx Service Name> UACC(NONE)
+
+* === 7.3.8 | review | Ensure ICSF operator commands are protected (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RDEFINE OPERCMDS <ICSF Operator Command Resource Name> UACC(NONE)
+
+* === 8.1.1 | review | Ensure that JES2 system commands are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEFINE OPERCMDS JES2.** UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) `
+* PERMIT JES2.** CL(OPERCMDS) ID(SYSOPER) ACC(UPDATE)
+* SETROPTS RACL(OPERCMDS) REF
+
+* === 8.2.1 | review | Ensure that JESSPOOL CLASS is active (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS CLASSACT(JESSPOOL).
+* SETROPTS GENERIC(JESSPOOL) GENCMD(JESSPOOL)
+* SETROPTS RACLIST(JESSPOOL)
+
+* === 8.2.2 | review | Ensure that JES2 spool resources are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESSPOOL localnodeid.** UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('PROTECT JESSPOOL AT HIGH LEVEL')
+* PE localnodeid.** CL(JESSPOOL) ID(syspaudt) ACC(A)
+* RDEF JESSPOOL localnode.userid.jobname.jobid.dsnumber.name -
+* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) -
+* DATA('PROTECT JESSPOOL')
+* PE _localnode.userid.jobname.jobid.dsnumber.name_ CL(JESSPOOL) ID() ACC(R)
+
+* === 8.2.4 | review | Ensure that JESNEWS resources are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF OPERCMDS JES2.UPDATE.JESNEWS UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('MANAGE JESNEWS FUNCTION')
+* PERMIT JES2.UPDATE.JESNEWS CLASS(OPERCMDS) ID() ACCESS(CONTROL)
+
+* === 8.3.2 | review | Ensure CANCEL JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS CANCEL .* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Restrict CANCEL')
+* PERMIT CANCEL.nodename.userid.jobname CLASS(JESJOBS) ID() ACCESS(ALTER)
+
+* === 8.3.3 | review | Awareness of the ENCRYPT JESJOBS profiles (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS ENCRYPT.* UACC(READ) OWNER(ADMIN) JES(KEYLABEL(DEFAULTKEY) DATA('Encrypt everything')
+
+* === 8.3.4 | review | Ensure GROUPREG JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS GROUPREG.* UACC(NONE) OWNER(ADMIN) DATA('JOBGROUP registration')
+* PERMIT GROUPREG.nodename.grpname.userid CLASS(JESJOBS) ID() ACCESS(READ)
+
+* === 8.3.5 | review | Ensure HOLD JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS HOLD .* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Restrict HOLD')
+* PERMIT HOLD.nodename.userid.jobname CLASS(JESJOBS) ID() ACCESS(UPDATE)
+
+* === 8.3.7 | review | Ensure JOBNFY JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS JOBNFY .* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Restrict HTTP POST')
+* PERMIT JOBNFY.nodename.jobclass.jobname CLASS(JESJOBS) ID() ACCESS(READ)
+
+* === 8.3.8 | review | Ensure MODIFY JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS MODIFY .* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Restrict MODIFY')
+* PERMIT MODIFY.nodename.userid.jobname CLASS(JESJOBS) ID() ACCESS(UPDATE)
+
+* === 8.3.9 | review | Ensure PURGE JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS PURGE .* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Restrict PURGE')
+* PERMIT PURGE.nodename.userid.jobname CLASS(JESJOBS) ID() ACCESS(ALTER)
+
+* === 8.3.10 | review | Ensure RELEASE JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS RELEASE .* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Restrict RELEASE ')
+* PERMIT RELEASE.nodename.userid.jobname CLASS(JESJOBS) ID() ACCESS(UPDATE)
+
+* === 8.3.11 | review | Ensure REROUTE JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS REROUTE .* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Restrict REROUTE ')
+* PERMIT REROUTE.nodename.userid.jobname CLASS(JESJOBS) ID() ACCESS(UPDATE)
+
+* === 8.3.12 | review | Ensure SPIN JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS SPIN .* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Restrict SPIN ')
+* PERMIT SPIN.nodename.userid.jobname CLASS(JESJOBS) ID() ACCESS(CONTROL)
+
+* === 8.3.13 | review | Ensure SPOOLIO JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS SPOOLIO .* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Restrict SPOOL read ')
+* PERMIT SPOOLIO.nodename.jobname.jobid.cbname CLASS(JESJOBS) ID() ACCESS(READ)
+
+* === 8.3.14 | review | Ensure START JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS START .* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Restrict START ')
+* PERMIT START.nodename.userid.jobname CLASS(JESJOBS) ID() ACCESS(CONTROL)
+
+* === 8.3.15 | review | Ensure SUBMIT JESJOBS profiles are protected (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS START .* UACC(READ) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Allow general SUBMIT ')
+* RDEF JESJOBS START .*.PROD*.* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Contol PROD* jobnames ')
+* PERMIT START .*.PROD*.* CLASS(JESJOBS) ID() ACCESS(READ)
+* RDEF JESJOBS START .*.PROD*.* UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('Contol PROD* jobnames ')
+* RDEF JESJOBS START .*.PROD*.PRODUSER UACC(READ) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('PROD* jobnames must have PRODUSER id')
+
+* === 8.4.1 | review | Ensure that data sets on SPOOL are encrypted as required (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESJOBS ENCRYPT.* UACC(READ) OWNER(ADMIN) JES(KEYLABEL(DEFAULTKEY) DATA('Encrypt everything')
+* RDEF JESJOBS ENCRYPT.nodename.PRODUSER.* UACC(READ) OWNER(ADMIN) JES(KEYLABEL(PRODKEY)) DATA('Encrypt production stuff')
+* RDEF FACILITY JES.ENCRYPT.OWNER UACC(READ) OWNER(ADMIN)  DATA('Allow DSKEYLBL=')
+
+* === 8.4.2 | review | Require user identification (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS LIST
+
+* === 8.4.3 | review | Ensure that the JES(BATCHALLRACF) SETROPTS value is set to JES(BATCHALLRACF) (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS LIST
+
+* === 8.4.4 | review | Ensure that the JES(XBMALLRACF) SETROPTS value is set to JES(XBMALLRACF) (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS value is set to JES(XBMALLRACF). This
+
+* === 8.6.1 | review | Ensure that JES2 output devices are controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* setr classact(writer)
+* setr gencmd(writer) generic(writer)
+* setr raclist(writer)
+* RDEF WRITER JES2.** owner(admin) AUDIT(ALL) UACC(NONE) -
+* data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.LOCAL.** owner(admin) AUDIT(ALL) UACC(NONE) - data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.LOCAL.OFF*.JT owner(admin) audit(ALL) UACC(NONE) -data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.LOCAL.OFF*.ST owner(admin) audit(ALL) UACC(NONE) -data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.LOCAL.PRT* owner(admin) audit(ALL) UACC(NONE) -data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.LOCAL.PUN* owner(admin) audit(ALL) UACC(NONE) -data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.NJE.** owner(admin) audit(ALL) UACC(NONE) -
+* data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.RJE.** owner(admin) audit(ALL) UACC(NONE) -
+* data('Reference SRR PDI ZJES0031')
+* pe JES2.** cl(writer) id(<syspsmpl>)
+* pe JES2.LOCAL.** cl(writer) id(<syspsmpl>)
+* pe JES2.LOCAL.OFF*.JT cl(writer) id(<syspsmpl>)
+* pe JES2.LOCAL.OFF*.ST cl(writer) id(<syspsmpl>)
+* pe JES2.LOCAL.PRT* cl(writer) id(<syspsmpl>)
+* pe JES2.LOCAL.PUN* cl(writer) id(<syspsmpl>)
+* pe JES2.NJE.** cl(writer) id(<syspsmpl>)
+* pe JES2.RJE.** cl(writer) id(<syspsmpl>)
+* setr racl(writer) Ref
+
+* === 8.7.2 | review | Ensure that RJE workstations and NJE nodes are controlled (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* AG RMTGRP OWNER(ADMIN) SUPGROUP(ADMIN)
+* AU RMT777 NAME('RMT RJE 777') DFLTGRP(RMTGRP) OWNER(RMTGRP) DATA('COMPLY WITH ZJES0011') NOPASS RESTRICTED
+* PE RMT777 CL(JESINPUT) ID(RMT777)
+* RDEF FACILITY RJE.RMT777 UACC(NONE) OWNER(ADMIN) DATA('COMPLY WITH ZJES0011 FOR RJE 777')
+
+* === 9.1 | review | Ensure that z/OS UNIX SURROGAT resources are protected (Automated)
+* why: it can change who has access
+* RALTER SURROGAT BPX.SRV.userID UACC(NONE)
+
+* === 9.2 | review | Ensure that resources protecting superuser capabilities in the UNIXPRIV class are protected (Automated)
+* why: it can change who has access
+* RALTER UNIXPRIV SUPERUSER.FILESYS UACC(NONE)
+* SETROPTS RACLIST(UNIXPRIV) REFRESH
+
+* === 9.3 | review | Ensure that general users are not allowed to change their file ownership (Automated)
+* why: it can change who has access
+* RDELETE UNIXPRIV CHOWN.UNRESTRICTED
+* SETROPTS RACLIST(UNIPRIV) REFRESH
+
+* === 9.4 | review | Ensure that RESTRICTED users cannot access UNIX files to which they are not explicitly permitted (Automated)
+* why: it can change who has access
+* RDEFINE UNIXPRIV RESTRICTED.FILESYS.ACCESS UACC(NONE)
+* SETROPTS RACLIST(UNIPRIV) REFRESH
+
+* === 9.5 | review | Ensure that newly assigned UIDs and GIDs are unique values (Automated)
+* why: it can change who has access
+* RDEFINE UNIXPRIV SHARED.IDS UACC(NONE)
+* SETROPTS RACLIST(UNIPRIV) REFRESH
+
+* === 9.7 | review | Ensure that RACF Classes required to secure the z/OS UNIX environment are active (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(FACILITY SURROGAT UNIXPRIV)
+
+* === 9.8 | review | Ensure that RACF Classes required to secure the z/OS UNIX environment are RACLISTed (Automated)
+* why: it can change who has access
+* SETROPTS RACLIST(FACILITY SURROGAT UNIXPRIV)
+
+* === 9.9 | review | Ensure that the user account for the z/OS UNIX kernel (OMVS) is defined to the security database (Automated)
+* why: it can change who has access
+* ALU OMVSKERN NOTSO
+* ALU OMVSKERN NOCICS
+* ALU OMVSKERN OMVS(OMVS(UID(0) HOME('/') PROGRAM('/bin/sh'))
+
+* === 9.18 | review | Ensure that the BPXROOT user account is configured (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ALU BPXROOT OMVS(OMVS(UID(0) HOME('/') PROGRAM('/bin/sh'))
+* PE BPX.DAEMON CLASS(FACILITY) ID(BPXROOT) DELETE
+
+* === 9.20 | review | Ensure that data sets used as step libraries in /etc/steplib are configured (Automated)
+* why: it has a value to fill in; it can change who has access
+* ALTDSD <dataset-profile-name> UACC(NONE) AUDIT(ALL(UPDATE))
+
+* === 9.21 | review | Ensure that ability to switch into superuser mode is restricted (Automated)
+* why: it can change who has access
+* RALTER FACILITY BPX.SUPERUSER UACC(NONE)
+* SETROPTS RACLIST(FACILITY) REFRESH
+
+* === 9.22 | review | Ensure file permission for universal write is restricted (Automated)
+* why: it can change who has access
+* ALTDSD 'ZFS.DATASET' UACC(NONE)
+
+* === 9.25 | review | Ensure changes to UNIX file security are logged (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS LOGOPTIONS(ALWAYS(FSSEC))
+
+* === 9.26 | review | Ensure that programs cannot execute from the /tmp directory (Automated)
+* why: it can change who has access
+* RDEFINE FSEXEC /tmp UACC(NONE)
+* SETROPTS CLASSACT(FSEXEC) RACLIST(FSEXEC)

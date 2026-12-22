@@ -8,6 +8,8 @@ Working files for the CIS IBM z OS with RACF Benchmark v1.0.0.
 | --- | --- |
 | `CIS_IBM_z_OS_with_RACF_Benchmark_v1.0.0.xlsx` | All 235 recommendations with their audit and remediation details |
 | `CIS_IBM_z_OS_with_RACF_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `l1_ibm_z_os_with_racf_v1.txt` | System commands: 157 settings to review first |
+| `l2_ibm_z_os_with_racf_v1.txt` | System commands: 4 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -17,6 +19,16 @@ Working files for the CIS IBM z OS with RACF Benchmark v1.0.0.
 | L1 | 225 |
 | L1 , L2 | 3 |
 | L2 | 7 |
+
+## Usage
+
+```bash
+python3 ../../tools/cis_commands.py l1_ibm_z_os_with_racf_v1.txt                 # list the settings
+python3 ../../tools/cis_commands.py l1_ibm_z_os_with_racf_v1.txt --only 1.1.1,1.1.2   # print the commands to paste
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+161 of the 235 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

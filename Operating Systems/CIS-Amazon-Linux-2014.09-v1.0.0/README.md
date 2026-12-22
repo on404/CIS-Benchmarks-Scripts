@@ -8,7 +8,7 @@ Working files for the CIS Amazon Linux 2014.09 Benchmark v1.0.0.
 | --- | --- |
 | `CIS_Amazon_Linux_2014.09_Benchmark_v1.0.0.xlsx` | All 202 recommendations with their audit and remediation details |
 | `CIS_Amazon_Linux_2014.09_Benchmark_v1.0.0.json` | The same recommendations as JSON |
-| `l1_amazon_linux_2014_09_v1.sh` | Shell script: 33 ready to run, 70 to review first |
+| `l1_amazon_linux_2014_09_v1.sh` | Shell script: 32 ready to run, 71 to review first |
 | `l2_amazon_linux_2014_09_v1.sh` | Shell script: 3 ready to run, 19 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
@@ -41,7 +41,7 @@ Each script holds only its own level, so for Level 2 run the Level 1 script as w
 
 `--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (89)
+## Review first (90)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
@@ -93,6 +93,7 @@ Each script holds only its own level, so for Level 2 run the Level 1 script as w
 | 4.2.5 | Enable Ignore Broadcast Requests (Scored) | it also needs file content or a setting that is not a command |
 | 4.2.6 | Enable Bad Error Message Protection (Scored) | it also needs file content or a setting that is not a command |
 | 4.2.7 | Enable RFC-recommended Source Route Validation (Scored) | it also needs file content or a setting that is not a command |
+| 4.2.8 | Enable TCP SYN Cookies (Scored) | it also needs file content or a setting that is not a command |
 | 4.3.1.1 | Disable IPv6 Router Advertisements (Not Scored) | CIS marks it as Manual; it also needs file content or a setting that is not a command; computers that get their IPv6 address automatically can lose it |
 | 4.3.1.2 | Disable IPv6 Redirect Acceptance (Not Scored) | CIS marks it as Manual; it also needs file content or a setting that is not a command |
 | 4.3.2 | Disable IPv6 (Not Scored) | CIS marks it as Manual; it also needs file content or a setting that is not a command |

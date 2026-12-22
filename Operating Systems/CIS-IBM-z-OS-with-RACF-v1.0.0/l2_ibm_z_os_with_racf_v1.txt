@@ -1,0 +1,64 @@
+* CIS IBM z OS with RACF Benchmark v1.0.0 - Level 2
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 1.1.6,2.3.4
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 1.1.6 | review | Ensure that the SETROPTS PASSWORD(ALGORITHM) value is set to KDFAES (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS PASSWORD(ALGORITHM(KDFAES))
+* ALTUSER <user-id> PWCONVERT
+
+* === 2.3.4 | review | Ensure that ALTER access authority in DISCRETE profiles is limited (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+* RDEFINE FACILITY IRR.ALTER.** +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('LIMIT RACF ALTER ACCESS AUTHORITY IN DISCRETE PROFILES')
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER FACILITY IRR.ALTER.** +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* PERMIT IRR.ALTER.** CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RDELETE FACILITY IRR.ALTER.<non-compliant>
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.3.5 | review | Ensure that the ACEECHK resource class is enabled (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(ACEECHK)
+* SETROPTS RACLIST(ACEECHK)
+
+* === 2.4.12 | review | Ensure that access to Libraries containing EXIT modules is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<exit-library>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('EXIT LIBRARY')
+* PERMIT '<exit-library>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<exit-library>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<exit-library>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)

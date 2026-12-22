@@ -8,6 +8,8 @@ Working files for the CIS VMWare ESXi 7 Benchmark v1.6.0 (archived).
 | --- | --- |
 | `CIS_VMware_ESXi_7.0_Benchmark_v1.6.0_ARCHIVE.xlsx` | All 90 recommendations with their audit and remediation details |
 | `CIS_VMware_ESXi_7.0_Benchmark_v1.6.0_ARCHIVE.json` | The same recommendations as JSON |
+| `l1_vmware_esxi_7_0_v1.ps1` | PowerShell script: 35 settings to review first |
+| `l2_vmware_esxi_7_0_v1.ps1` | PowerShell script: 27 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -16,6 +18,17 @@ Working files for the CIS VMWare ESXi 7 Benchmark v1.6.0 (archived).
 | --- | --- |
 | L1 | 58 |
 | L2 | 32 |
+
+## Usage
+
+```powershell
+.\l1_vmware_esxi_7_0_v1.ps1 -Show                       # list the settings and their commands
+.\l1_vmware_esxi_7_0_v1.ps1 -Apply -Only 1.2,1.3 -WhatIf   # preview
+.\l1_vmware_esxi_7_0_v1.ps1 -Apply -Only 1.2,1.3
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+62 of the 90 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

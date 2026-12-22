@@ -8,7 +8,7 @@ Working files for the CIS Ubuntu Linux 22.04 LTS Benchmark v3.0.0.
 | --- | --- |
 | `CIS_Ubuntu_Linux_22.04_LTS_Benchmark_v3.0.0.xlsx` | All 306 recommendations with their audit and remediation details |
 | `CIS_Ubuntu_Linux_22.04_LTS_Benchmark_v3.0.0.json` | The same recommendations as JSON |
-| `l1_ubuntu_linux_22_04_lts_v3.sh` | Shell script: 55 ready to run, 154 to review first |
+| `l1_ubuntu_linux_22_04_lts_v3.sh` | Shell script: 54 ready to run, 155 to review first |
 | `l2_ubuntu_linux_22_04_lts_v3.sh` | Shell script: 7 ready to run, 48 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
@@ -44,18 +44,14 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 
 `--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (198)
+## Review first (195)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
-| 1.1.1.1 | Ensure cramfs kernel module is not available (Automated) | part of it is file content or output, not a command |
-| 1.1.1.2 | Ensure freevxfs kernel module is not available (Automated) | part of it is file content or output, not a command |
 | 1.1.1.3 | Ensure hfs kernel module is not available (Automated) | part of it is file content or output, not a command |
-| 1.1.1.4 | Ensure hfsplus kernel module is not available (Automated) | part of it is file content or output, not a command |
-| 1.1.1.5 | Ensure jffs2 kernel module is not available (Automated) | part of it is file content or output, not a command |
-| 1.1.1.6 | Ensure overlay kernel module is not available (Automated) | part of it is file content or output, not a command; it can stop Snap packages or Docker from working |
-| 1.1.1.7 | Ensure squashfs kernel module is not available (Automated) | part of it is file content or output, not a command; it can stop Snap packages or Docker from working |
-| 1.1.1.9 | Ensure usb-storage kernel module is not available (Automated) | part of it is file content or output, not a command; USB drives stop working |
+| 1.1.1.6 | Ensure overlay kernel module is not available (Automated) | it can stop Snap packages or Docker from working |
+| 1.1.1.7 | Ensure squashfs kernel module is not available (Automated) | it can stop Snap packages or Docker from working |
+| 1.1.1.9 | Ensure usb-storage kernel module is not available (Automated) | USB drives stop working |
 | 1.1.1.10 | Ensure unused filesystems kernel modules are not available (Manual) | CIS marks it as Manual; part of it is file content or output, not a command; a command was rejoined from several lines; a long script had wrapped lines; it has alternatives or conditions; it comes with an example to adapt |
 | 1.1.2.1.1 | Ensure /tmp is tmpfs or a separate partition (Automated) | it also needs file content or a setting that is not a command |
 | 1.1.2.1.2 | Ensure nodev option set on /tmp partition (Automated) | it also needs file content or a setting that is not a command; it has alternatives or conditions; a file has to be edited |
@@ -81,6 +77,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 1.3.1.2 | Ensure AppArmor is enabled (Automated) | a file has to be edited; it restarts the computer or removes data; a mistake can block sign-in or start-up |
 | 1.3.1.3 | Ensure all AppArmor Profiles are not disabled (Automated) | it has alternatives or conditions |
 | 1.4.1 | Ensure bootloader password is set (Automated) | part of it is file content or output, not a command; it also needs file content or a setting that is not a command; it has a placeholder to fill in; a file has to be edited; a mistake can block sign-in or start-up |
+| 1.5.2 | Ensure ptrace_scope is configured (Automated) | CIS accepts several values and this sets one of them, so look at the value you have first |
 | 1.5.3 | Ensure suid_dumpable is configured (Automated) | part of it is file content or output, not a command |
 | 1.5.5 | Ensure prelink is not installed (Automated) | it removes software, so check that nothing needs it |
 | 1.5.6 | Ensure Automatic Error Reporting is configured (Automated) | it also needs file content or a setting that is not a command; it has alternatives or conditions; a file has to be edited; it removes software, so check that nothing needs it |

@@ -8,7 +8,7 @@ Working files for the CIS Microsoft Windows 10 EMS Gateway Benchmark v3.0.0.
 | --- | --- |
 | `CIS_Microsoft_Windows_10_EMS_Gateway_Benchmark_v3.0.0.xlsx` | All 542 recommendations with their audit and remediation details |
 | `CIS_Microsoft_Windows_10_EMS_Gateway_Benchmark_v3.0.0.json` | The same recommendations as JSON |
-| `l1_windows_10_ems_gateway_v3.ps1` | PowerShell script with 516 recommendations |
+| `l1_windows_10_ems_gateway_v3.ps1` | PowerShell script with 514 recommendations |
 | `remediation.md` | Remediation steps for every recommendation, also those the scripts leave out |
 
 ## Recommendations by level
@@ -43,7 +43,7 @@ Test on a virtual machine or take a backup first. Some settings can block remote
 Each script holds only its own level.
 Users who are signed out are not changed until the script runs while their profile is loaded.
 Where CIS does not state the registry type, the script uses DWORD, the normal type for a number in Group Policy.
-Where the benchmark accepts a range, the script uses the first value it names; the comment above each rule quotes the range.
+Where the benchmark accepts a range, a value already in the range is kept; otherwise the script sets the first value it names. The comment above each rule quotes the range.
 
 ## Review first (8)
 
@@ -67,7 +67,7 @@ These settings can lock people out or stop an account from working, so they run 
 A user right is also left alone, with a warning, when the change would take it from a named user, a service or an app pool. Name the setting with `-Only` to go ahead.
 On a domain controller the password and lockout settings are skipped: set those in the Default Domain Policy.
 
-## Not covered by the scripts (15)
+## Not covered by the scripts (17)
 
 Set these by hand or with Group Policy.
 
@@ -81,6 +81,8 @@ Set these by hand or with Group Policy.
 | 2.3.7.6 | Configure 'Interactive logon: Message title for users attempting to log on' (Automated) | your organization has to choose this value |
 | 2.3.10.8 | Ensure 'Network access: Remotely accessible registry paths and sub-paths' is configured (Automated) | the benchmark lists registry paths but calls them a number (REG_DWORD) |
 | 18.6.24.1.1 | Ensure 'Let Windows apps access cellular data' is set to 'Enabled: Force Deny' (Automated) | the benchmark does not state the value |
+| 18.9.7.1.3 | Ensure 'Display a custom message when installation is prevented by a policy setting' is set to 'Enabled: <Text>' (Automated) | it needs your own text: set it with Group Policy |
+| 18.9.7.1.4 | Ensure 'Display a custom message title when device installation is prevented by a policy setting' is set to 'Enabled: <Text>' (Automated) | it needs your own text: set it with Group Policy |
 | 18.9.7.1.10 | Ensure 'Prevent installation of devices using drivers that match these device setup classes: Also apply to matching devices that are already installed.' is set to 'True' (checked) (Automated) | the benchmark does not state the value |
 | 18.9.19.7 | Ensure 'Turn off background refresh of Group Policy' is set to 'Disabled' (Automated) | the benchmark asks for this value to be absent or to differ from something |
 | 18.10.16.1 | Ensure 'Download Mode' is NOT set to 'Enabled: Internet' (Automated) | the benchmark asks for this value to be absent or to differ from something |

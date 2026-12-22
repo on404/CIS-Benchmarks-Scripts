@@ -1,0 +1,46 @@
+* CIS IBM z OS TSS STIG Benchmark v1.0.0 - CAT I
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 1.4,1.44
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 1.4 | review | TSS0-ES-000010 CA-TSS Security control ACIDs must be limited to the administrative authorities authorized and that require these privileges to perform their job duties. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADMIN(acid)RESOURCE(REPORT,INFO,AUDIT) can be allowed and is required to run TSSUTIL reports.
+
+* === 1.44 | review | TSS0-ES-000440 IBM z/OS must protect dynamic lists in accordance with proper security requirements. (Manual)
+* why: CIS marks it as Manual; it has alternatives: use only one; it can change who has access
+* TSS ADDTO(deptacid) IBMFAC(CSV)
+* or
+* TSS ADDTO(deptacid) IBMFAC(CSVAPF)
+* TSS ADDTO(deptacid) IBMFAC(CSVDYLPA)
+* TSS ADDTO(deptacid) IBMFAC(CSVDYNEX)
+* TSS ADDTO(deptacid) IBMFAC(CSVDYNL)
+* TSS ADDTO(deptacid) IBMFAC(CSVDYLPA)
+* TSS ADDTO(deptacid) IBMFAC(CSVLLA)
+* TSS PERMIT(syspsmpl) IBMFAC(CSVAPF.) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(syspsmpl) IBMFAC(CSVAPF.MVS.SETPROG) ACCESS(UPDATE) ACTION(AUDIT) TSS PERMIT(syspsmpl) IBMFAC(CSVAPF.MVS.SETPROG.FORMAT) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(syspsmpl) IBMFAC(CSVAPF.MVS.SETPROG.SETPROG.FORMAT.DYNAMIC) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(syspsmpl) IBMFAC(CSVAPF.MVS.SETPROG.SETPROG.FORMAT.STATIC) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(syspsmpl) IBMFAC(CSVDYLPA.) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(BMC Mainview STC ACID) IBMFAC(CSVDYLPA.ADD.) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(CA 1 STC ACID) IBMFAC(CSVDYLPA.ADD.) ACCESS(UPDATE) ACTION(AUDIT) TSS PERMIT(CCS STC ACID) IBMFAC(CSVDYLPA.ADD.) ACCESS(UPDATE) ACTION(AUDIT) TSS PERMIT(CA 1 STC ACID) IBMFAC(CSVDYLPA.DELETE.) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(CCS STC ACID) IBMFAC(CSVDYLPA.DELETE.) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(syspsmpl) IBMFAC(CSVDYNEX.) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(syspsmpl) IBMFAC(CSVDYNEX.LIST) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(smplsmpl) IBMFAC(CSVDYNEX.LIST) ACCESS(READ)
+* TSS PERMIT(syspsmpl) IBMFAC(CSVLLA.) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(CICS STC ACIDs) IBMFAC(CSVLLA.) ACCESS(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(CONTROL-O STC ACID) IBMFAC(CSVLLA.) ACCESS(UPDATE) ACTION(AUDIT)
+
+* === 1.52 | review | TSS0-ES-000510 CA-TSS Emergency ACIDs must be properly limited and must audit all resource access. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS PER(acid) DSN(*****) ACCESS(ALL) ACTION(AUDIT)
+
+* === 1.74 | review | TSS0-ES-000740 The CA-TSS PASSWORD(NOPW) option must not be specified for any ACID type. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS REPLACE(user_ACID) PASSWORD(Text4Pwd,60
+
+* === 1.209 | review | TSS0-US-000120 The CA-TSS HFSSEC resource class must be defined with DEFPROT. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS REPLACE(RDT) RESCLASS(HFSSEC) ATTR(DEFPROT)

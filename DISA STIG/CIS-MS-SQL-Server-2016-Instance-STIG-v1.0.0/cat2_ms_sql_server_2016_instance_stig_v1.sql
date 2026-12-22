@@ -1,0 +1,441 @@
+-- CIS MS SQL Server 2016 Instance STIG Benchmark v1.0.0 - CAT II
+-- SQL commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+-- Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+--   python3 tools/cis_commands.py FILE --only 1.1,1.6
+-- There is no undo: save the current configuration first, and test on a test system.
+
+-- === 1.1 | review | SQL6-D0-003600 SQL Server must limit the number of concurrent sessions to an organization-defined number per user for all accounts and/or account types. (Manual)
+-- why: CIS marks it as Manual; it has alternatives: use only one; it can change what users and applications are allowed to do
+-- EXEC sys.sp_configure N'user connections','5000' /* this is an example max limit */
+-- GO
+-- RECONFIGURE WITH OVERRIDE
+-- GO
+--
+-- CREATE TRIGGER SQL_STIG_Connection_Limit
+-- ON ALL SERVER WITH EXECUTE AS 'renamed_sa' /*Make sure to use the renamed SA account here*/
+-- FOR LOGON
+-- AS
+-- BEGIN
+-- If (Select COUNT(1) from sys.dm_exec_sessions WHERE is_user_process = 1 AND original_login_name = ORIGINAL_LOGIN() ) >
+--   (CASE ORIGINAL_LOGIN()
+--               WHEN 'domain/ima.dba' THEN 150    /*this is a busy DBA's domain account */
+--               WHEN 'application1_login' THEN 6  /* this is a SQL login for an application */
+--               WHEN 'application2_login' THEN 20 /* this is a SQL login for another application */
+--               …
+--               ELSE 1 /* All unspecified users are restricted to a single login */
+--   END)
+--               BEGIN
+--                              PRINT 'The login [' + ORIGINAL_LOGIN() + '] has exceeded its concurrent session limit.'
+--                              ROLLBACK;
+--               END
+-- END;
+
+-- === 1.6 | review | SQL6-D0-004100 SQL Server must protect against a user falsely repudiating by ensuring the NT AUTHORITY SYSTEM account is not used for administration. (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+-- USE Master;
+-- REVOKE <Permission> TO [NT AUTHORITY\SYSTEM]
+-- GO
+
+-- === 1.9 | review | SQL6-D0-004400 SQL Server must allow only the ISSM (or individuals or roles appointed by the ISSM) to select which auditable events are to be audited. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- CREATE SERVER ROLE SERVER_AUDIT_MAINTAINERS;
+-- GO
+-- GRANT ALTER ANY SERVER AUDIT TO SERVER_AUDIT_MAINTAINERS;
+-- GO
+--
+-- ALTER SERVER ROLE SERVER_AUDIT_MAINTAINERS ADD MEMBER;
+-- GO
+
+-- === 1.10 | review | SQL6-D0-004700 SQL Server must initiate session auditing upon startup. (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+-- ALTER SERVER AUDIT [<Server Audit Name>] WITH STATE = ON
+
+-- === 1.13 | review | SQL6-D0-005600 SQL Server must by default shut down upon audit failure, to include the unavailability of space for more audit log records; or must be configurable to shut down upon audit failure. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- ALTER SERVER AUDIT [AuditNameHere] WITH (STATE = OFF);
+-- GO
+-- ALTER SERVER AUDIT [AuditNameHere] WITH (ON_FAILURE = SHUTDOWN);
+-- GO
+-- ALTER SERVER AUDIT [AuditNameHere] WITH (STATE = ON);
+-- GO
+
+-- === 1.14 | review | SQL6-D0-005700 SQL Server must be configurable to overwrite audit log records, oldest first (First-In-First-Out - FIFO), in the event of unavailability of space for more audit log records. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- ALTER SERVER AUDIT [AuditName] WITH (STATE = OFF);
+-- GO
+-- ALTER SERVER AUDIT [AuditName] to file (max_rollover_files = IntegerValue); GO
+-- ALTER SERVER AUDIT [AuditName] WITH (STATE = ON);
+-- GO
+
+-- === 1.16 | review | SQL6-D0-006300 SQL Server must protect its audit configuration from authorized and unauthorized access and modification. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- USE master;
+-- DENY [ALTER ANY SERVER AUDIT] TO [User];
+-- GO
+
+-- === 1.24 | review | SQL6-D0-007200 Access to xp_cmdshell must be disabled, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- EXEC sp_configure 'show advanced options', 1;
+-- GO
+-- RECONFIGURE;
+-- GO
+-- EXEC sp_configure 'xp_cmdshell', 0;
+-- GO
+-- RECONFIGURE;
+-- GO??
+
+-- === 1.25 | review | SQL6-D0-007300 Access to CLR code must be disabled or restricted, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- sp_configure 'show advanced options', 1;
+-- GO
+-- RECONFIGURE;
+-- GO
+-- sp_configure 'clr enabled', 0;
+-- GO
+-- RECONFIGURE;
+-- GO
+
+-- === 1.27 | review | SQL6-D0-007500 Access to linked servers must be disabled or restricted, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- EXEC sp_droplinkedsrvlogin 'LoginName', NULL;
+
+-- === 1.40 | review | SQL6-D0-009600 The Service Master Key must be backed up and stored in a secure location that is not on the SQL Server. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- BACKUP SERVICE MASTER KEY TO FILE = 'path_to_file'
+-- ENCRYPTION BY PASSWORD = 'password';
+
+-- === 1.41 | review | SQL6-D0-009700 The Master Key must be backed up and stored in a secure location that is not on the SQL Server. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- BACKUP MASTER KEY TO FILE = 'path_to_file'
+-- ENCRYPTION BY PASSWORD = 'password';
+
+-- === 1.42 | review | SQL6-D0-009800 SQL Server must prevent unauthorized and unintended information transfer via shared system resources. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- sp_configure 'show advanced options', 1;
+-- GO
+-- RECONFIGURE;
+-- GO
+-- sp_configure 'common criteria compliance enabled', 1;
+-- GO
+-- RECONFIGURE
+-- GO
+
+-- === 1.47 | review | SQL6-D0-010500 Use of credentials and proxies must be restricted to necessary cases only. (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+-- DROP CREDENTIAL <Credential Name>
+-- GO
+-- USE [msdb]
+-- EXEC sp_delete_proxy @proxy_name = '<Proxy Name>'
+-- GO
+
+-- === 1.52 | review | SQL6-D0-011400 SQL Server must enforce access restrictions associated with changes to the configuration of the instance. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- ALTER SERVER ROLE DROP MEMBER login;
+
+-- === 1.54 | review | SQL6-D0-011800 SQL Server must produce audit records of its enforcement of access restrictions associated with changes to the configuration of SQL Server or database(s). (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- USE [master];
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = OFF);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (APPLICATION_ROLE_CHANGE_PASSWORD_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (AUDIT_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (BACKUP_RESTORE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OBJECT_ACCESS_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OBJECT_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OBJECT_OWNERSHIP_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OBJECT_PERMISSION_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OWNERSHIP_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OPERATION_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_PERMISSION_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_PRINCIPAL_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_PRINCIPAL_IMPERSONATION_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_ROLE_MEMBER_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DBCC_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (LOGIN_CHANGE_PASSWORD_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SCHEMA_OBJECT_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SCHEMA_OBJECT_OWNERSHIP_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SCHEMA_OBJECT_PERMISSION_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OBJECT_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OBJECT_OWNERSHIP_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OBJECT_PERMISSION_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OPERATION_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_PERMISSION_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_PRINCIPAL_IMPERSONATION_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_ROLE_MEMBER_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_STATE_CHANGE_GROUP );
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (TRACE_CHANGE_GROUP );
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = ON);
+-- GO
+
+-- === 1.56 | review | SQL6-D0-012300 SQL Server must maintain a separate execution domain for each executing process. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- EXEC sp_configure 'clr enabled', 0
+-- GO
+-- RECONFIGURE
+-- GO
+
+-- === 1.64 | review | SQL6-D0-013800 SQL Server must generate audit records when successful and unsuccessful attempts to modify security objects occur. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- USE [master];
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = OFF);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SCHEMA_OBJECT_CHANGE_GROUP);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = ON);
+-- GO
+
+-- === 1.67 | review | SQL6-D0-014400 SQL Server must generate audit records when successful and unsuccessful attempts to delete security objects occur. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- USE [master];
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = OFF);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SCHEMA_OBJECT_CHANGE_GROUP);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = ON);
+-- GO
+
+-- === 1.69 | review | SQL6-D0-014800 SQL Server must generate audit records when successful and unsuccessful logons or connection attempts occur. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- USE [master];
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = OFF);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SUCCESSFUL_LOGIN_GROUP);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (FAILED_LOGIN_GROUP);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = ON);
+-- GO
+
+-- === 1.70 | review | SQL6-D0-014900 SQL Server must generate audit records for all privileged activities or other system-level access. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- USE [master];
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = OFF);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (APPLICATION_ROLE_CHANGE_PASSWORD_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (AUDIT_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (BACKUP_RESTORE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OBJECT_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OBJECT_OWNERSHIP_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OBJECT_PERMISSION_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OPERATION_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OWNERSHIP_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_PERMISSION_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_PRINCIPAL_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_PRINCIPAL_IMPERSONATION_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_ROLE_MEMBER_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DBCC_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (LOGIN_CHANGE_PASSWORD_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SCHEMA_OBJECT_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SCHEMA_OBJECT_OWNERSHIP_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SCHEMA_OBJECT_PERMISSION_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OBJECT_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OBJECT_OWNERSHIP_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OBJECT_PERMISSION_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OPERATION_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_PERMISSION_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_PRINCIPAL_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_PRINCIPAL_IMPERSONATION_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_ROLE_MEMBER_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_STATE_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (TRACE_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (USER_CHANGE_PASSWORD_GROUP);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = ON);
+-- GO
+
+-- === 1.71 | review | SQL6-D0-015000 SQL Server must generate audit records when unsuccessful attempts to execute privileged activities or other system-level access occur. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- USE [master];
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = OFF);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (APPLICATION_ROLE_CHANGE_PASSWORD_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (AUDIT_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (BACKUP_RESTORE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OBJECT_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OBJECT_OWNERSHIP_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OBJECT_PERMISSION_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OPERATION_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_OWNERSHIP_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_PERMISSION_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_PRINCIPAL_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_PRINCIPAL_IMPERSONATION_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DATABASE_ROLE_MEMBER_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (DBCC_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (LOGIN_CHANGE_PASSWORD_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (LOGOUT_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SCHEMA_OBJECT_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SCHEMA_OBJECT_OWNERSHIP_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SCHEMA_OBJECT_PERMISSION_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OBJECT_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OBJECT_OWNERSHIP_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OBJECT_PERMISSION_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_OPERATION_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_PERMISSION_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_PRINCIPAL_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_PRINCIPAL_IMPERSONATION_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_ROLE_MEMBER_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SERVER_STATE_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (TRACE_CHANGE_GROUP);
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (USER_CHANGE_PASSWORD_GROUP);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = ON);
+-- GO
+
+-- === 1.72 | review | SQL6-D0-015100 SQL Server must generate audit records showing starting and ending time for user access to the database(s). (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- USE [master];
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = OFF);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (LOGOUT_GROUP);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = ON);
+-- GO
+
+-- === 1.73 | review | SQL6-D0-015200 SQL Server must generate audit records when concurrent logons/connections by the same user from different workstations occur. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- USE [master];
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = OFF);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION ADD (SUCCESSFUL_LOGIN_GROUP);
+-- GO
+-- ALTER SERVER AUDIT SPECIFICATION STIG_AUDIT_SERVER_SPECIFICATION WITH (STATE = ON);
+-- GO
+
+-- === 1.83 | review | SQL6-D0-016300 SQL Server default account [sa] must have its name changed. (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+-- USE master;
+-- GO
+-- ALTER LOGIN [sa] WITH NAME = <new name>
+-- GO
+
+-- === 1.85 | review | SQL6-D0-016500 SQL Server Mirroring endpoint must utilize AES encryption. (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+-- ALTER ENDPOINT <Endpoint Name>
+-- FOR DATABASE_MIRRORING
+-- (ENCRYPTION = REQUIRED ALGORITHM AES)
+
+-- === 1.86 | review | SQL6-D0-016600 SQL Server Service Broker endpoint must utilize AES encryption. (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+-- ALTER ENDPOINT <EndpointName>
+-- FOR SERVICE_BROKER
+-- (ENCRYPTION = REQUIRED ALGORITHM AES)
+
+-- === 1.87 | review | SQL6-D0-016700 SQL Server execute permissions to access the registry must be revoked, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+-- USE master
+-- GO
+-- REVOKE EXECUTE ON [<procedureName>] FROM [<principal>]
+-- GO
+
+-- === 1.88 | review | SQL6-D0-016800 Filestream must be disabled, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it has a value to fill in; it can change what users and applications are allowed to do
+-- ALTER TABLE <name> DROP COLUMN <column name>
+--
+-- ALTER TABLE <name> SET (FILESTREAM_ON = 'NULL'
+--
+-- ALTER DATABASE <name> REMOVE FILE <file name>
+--
+-- ALTER DATABASE <name> REMOVE FILEGROUP <file name>
+--
+-- EXEC sp_configure filestream_access_level, 0
+--     RECONFIGURE
+
+-- === 1.89 | review | SQL6-D0-017000 Ole Automation Procedures feature must be disabled, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- sp_configure 'show advanced options', 1;
+-- GO
+-- RECONFIGURE;
+-- GO
+-- sp_configure 'Ole Automation Procedures', 0;
+-- GO
+-- RECONFIGURE;
+-- GO
+
+-- === 1.90 | review | SQL6-D0-017100 SQL Server User Options feature must be disabled, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- sp_configure 'show advanced options', 1;
+-- GO
+-- RECONFIGURE;
+-- GO
+-- sp_configure 'user options', 0;
+-- GO
+-- RECONFIGURE;
+-- GO
+
+-- === 1.91 | review | SQL6-D0-017200 Remote Access feature must be disabled, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- sp_configure 'show advanced options', 1;
+-- GO
+-- RECONFIGURE;
+-- GO
+-- sp_configure 'remote access', 0;
+-- GO
+-- RECONFIGURE;
+-- GO
+
+-- === 1.92 | review | SQL6-D0-017400 Hadoop Connectivity feature must be disabled, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- sp_configure 'show advanced options', 1;
+-- GO
+-- RECONFIGURE;
+-- GO
+-- sp_configure 'hadoop connectivity', 0;
+-- GO
+-- RECONFIGURE;
+-- GO
+
+-- === 1.93 | review | SQL6-D0-017500 Allow Polybase Export feature must be disabled, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- sp_configure 'show advanced options', 1;
+-- GO
+-- RECONFIGURE;
+-- GO
+-- sp_configure 'allow polybase export', 0;
+-- GO
+-- RECONFIGURE;
+-- GO
+
+-- === 1.94 | review | SQL6-D0-017600 Remote Data Archive feature must be disabled, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- sp_configure 'show advanced options', 1;
+-- GO
+-- RECONFIGURE;
+-- GO
+-- sp_configure 'remote data archive', 0;
+-- GO
+-- RECONFIGURE;
+-- GO
+
+-- === 1.95 | review | SQL6-D0-017700 SQL Server External Scripts Enabled feature must be disabled, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- sp_configure 'show advanced options', 1;
+-- GO
+-- RECONFIGURE;
+-- GO
+-- sp_configure 'external scripts enabled', 0;
+-- GO
+-- RECONFIGURE;
+-- GO
+
+-- === 1.97 | review | SQL6-D0-017900 SQL Server Replication Xps feature must be disabled, unless specifically required and approved. (Manual)
+-- why: CIS marks it as Manual; it can change what users and applications are allowed to do
+-- sp_configure 'show advanced options', 1;
+-- GO
+-- RECONFIGURE;
+-- GO
+-- sp_configure 'replication xps', 0;
+-- GO
+-- RECONFIGURE;
+-- GO

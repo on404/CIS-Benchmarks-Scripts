@@ -1,0 +1,2828 @@
+* CIS IBM z OS with RACF Benchmark v1.0.0 - Level 1
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 1.1.1,1.1.2
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 1.1.1 | review | Ensure that the SETROPTS PASSWORD(INTERVAL and PHRASEINT) values are set to a maximum of 365 (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(INTERVAL(254) PHRASEINT(365))
+
+* === 1.1.2 | review | Ensure that the SETROPTS PASSWORD(HISTORY) value is set to a minimum of 5 (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(HISTORY(5))
+
+* === 1.1.3 | review | Ensure that at least one SETROPTS PASSWORD(RULE) is defined with (LENGTH(8) MIXEDALL(1:8)) (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(RULE1(LENGTH(8) MIXEDALL(1:8)))
+
+* === 1.1.4 | review | Ensure that the SETROPTS PASSWORD(MINCHANGE) value is set to a minimum of 1 (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(MINCHANGE(1))
+
+* === 1.1.5 | review | Ensure that the SETROPTS PASSWORD(REVOKE) value is set to a maximum of 6 (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(REVOKE(6))
+* SETROPTS INITSTATS
+
+* === 1.1.7 | review | Ensure that the SETROPTS PASSWORD(WARNING) value is set to a minimum of 5 (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(WARNING(5))
+* SETROPTS INITSTATS
+
+* === 1.1.8 | review | Ensure that the SETROPTS RVARYPW values are secured with KDFAES (Automated)
+* why: it can change who has access
+* SETROPTS RVARYPW(SWITCH(xxxxx) STATUS(yyyyy) KDFAES)
+
+* === 1.1.9 | review | Ensure SETROPTS PASSWORD(MIXEDCASE) is in effect (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(MIXEDCASE)
+
+* === 1.1.10 | review | Ensure SETROPTS PASSWORD(SPECIALCHARS) is in effect (Automated)
+* why: it can change who has access
+* SETROPTS PASSWORD(SPECIALCHARS)
+
+* === 1.2.1 | review | Ensure that the SETROPTS INACTIVE value is set to a maximum of 45 (Automated)
+* why: it can change who has access
+* SETROPTS INACTIVE(45)
+* SETROPTS INITSTATS
+
+* === 1.2.2 | review | Ensure that the STARTED resource class is used to assign user IDs to started tasks (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(STARTED)
+* SETROPTS GENERIC(STARTED)
+* SETROPTS RACLIST(STARTED)
+* ADDGROUP STCGRP +
+* OWNER(<group>) +
+* SUPGROUP(<group>) +
+* DATA('CATCH-ALL STC PROFILE GROUP')
+* ADDUSER STCUSER +
+* OWNER(STCGRP) +
+* DFLTGRP(STCGRP) +
+* NOPASSWORD +
+* RESTRICTED +
+* UAUDIT +
+* DATA('CATCH-ALL STC PROFILE USER')
+* CONNECT STCUSER +
+* GROUP(STCGRP) +
+* OWNER(STCGRP)
+* RDEFINE STARTED ** +
+* UACC(NONE) +
+* DATA('CATCH-ALL TO PREVENT ICHRIN03 FALLBACK') +
+* STDATA( +
+* USER(STCUSER) +
+* GROUP(STCGRP) +
+* )
+* SETROPTS REFRESH RACLIST(STARTED)
+* PERMIT <profile> CLASS(<class>) +
+* DELETE ID(<non-compliant>)
+
+* === 1.2.3 | review | Ensure user propagation is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(PROPCNTL)
+* SETROPTS RACLIST(PROPCNTL)
+* RDEFINE PROPCNTL <user-id>
+* SETROPTS REFRESH RACLIST(PROPCNTL)
+
+* === 1.2.4 | review | Ensure that started tasks defined with the TRUSTED attribute are justified (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RALTER STARTED <profile> +
+* STDATA(NOTRUSTED)
+* SETROPTS REFRESH RACLIST(STARTED)
+
+* === 1.2.5 | review | Ensure that the OPERCMDS resource class is enabled (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(OPERCMDS)
+* SETROPTS GENERIC(OPERCMDS)
+* SETROPTS RACLIST(OPERCMDS)
+
+* === 1.2.6 | review | Ensure that the CONSOLE resource class is enabled (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(CONSOLE)
+* SETROPTS RACLIST(CONSOLE)
+
+* === 1.2.7 | review | Ensure that the FACILITY resource class is enabled (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+
+* === 1.2.12 | review | Ensure that the SETROPTS RVARYPW are set to non- default values (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS RVARYPW(SWITCH(<password>))
+* SETROPTS RVARYPW(STATUS(<password>))
+
+* === 1.2.13 | review | Ensure that RACF default user ID IBMUSER is disabled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ALTUSER IBMUSER +
+* NOPASSWORD +
+* RESTRICTED +
+* UAUDIT +
+* REVOKE +
+* NOSPECIAL +
+* NOAUDIT +
+* NOPERATIONS +
+* NOROAUDIT +
+* NOTSO +
+* NOOMVS +
+* NOCICS
+* CONNECT IBMUSER +
+* GROUP(group) +
+* AUTHORITY(USE) +
+* NOAUDITOR +
+* NOOPERATIONS +
+* NOSPECIAL
+* PERMIT <profile> CLASS(<class>) +
+* DELETE ID(IBMUSER)
+
+* === 1.3.1 | review | Ensure that the use of RACF SPECIAL attribute is justified (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ALTUSER <user-id> NOSPECIAL
+* CONNECT <user-id> +
+* GROUP(<group>) +
+* NOSPECIAL
+
+* === 1.3.2 | review | Ensure that SYS1.UADS contains only recovery user IDs (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ALTUSER <user-id> +
+* NOPASSWORD +
+* RESTRICTED +
+* UAUDIT +
+* REVOKE +
+* NOSPECIAL +
+* NOAUDIT +
+* NOPERATIONS +
+* NOROAUDIT +
+* NOTSO +
+* NOOMVS +
+* NOCICS
+* CONNECT <user-id> +
+* GROUP(<group>) +
+* AUTHORITY(USE) +
+* NOAUDITOR +
+* NOOPERATIONS +
+* NOSPECIAL
+* PERMIT <profile> CLASS(<class>) +
+* DELETE ID(<non-compliant>)
+
+* === 1.3.3 | review | Ensure that MCS console user IDs are protected (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDGROUP CONGRP +
+* OWNER(<group>) +
+* SUPGROUP(<group>) +
+* DATA('DEFAULT CONSOLE OWNING GROUP')
+* ADDUSER <console-name> +
+* OWNER(CONGRP) +
+* DFLTGRP(CONGRP) +
+* NOPASSWORD +
+* RESTRICTED +
+* DATA('MCS CONSOLE ID')
+* CONNECT <console-name> +
+* GROUP(CONGRP) +
+* OWNER(CONGRP)
+* RDEFINE OPERCMDS MVS.MCSOPER.<console-name> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('EXTENDED MCS CONSOLE ACCESS') +
+* NOWARNING
+* PERMIT OPERCMDS MVS.MCSOPER.<console-name> +
+* ACCESS(READ) ID(<console-name>)
+* RDEFINE CONSOLE <console-name> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* PERMIT CONSOLE <console-name> +
+* ACCESS(READ) ID(<console-name>)
+
+* === 1.3.4 | review | Ensure that STARTED resource class profiles assign PROTECTED user IDs (Automated)
+* why: it has a value to fill in; it can change who has access
+* ALTUSER <user-id> +
+* NOPASSWORD +
+* NOPHRASE +
+* NOOIDCARD
+
+* === 1.3.5 | review | Ensure that the assignment of RACF CLAUTH authority is justified (Automated)
+* why: it has a value to fill in; it can change who has access
+* ALTUSER <user-id> NOCLAUTH(<class-name>)
+
+* === 2.1.1 | review | Ensure that access to DASDVOL and STGADMIN resources are controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(DASDVOL)
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS CLASSACT(XFACILIT)
+* SETROPTS GENERIC(DASDVOL)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS GENERIC(XFACILIT)
+* SETROPTS RACLIST(DASDVOL)
+* SETROPTS RACLIST(FACILITY)
+* SETROPTS RACLIST(XFACILIT)
+* RDEFINE DASDVOL ** +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT ** CLASS(DASDVOL) +
+* ACCESS(ALTER) ID(STGADMIN)
+* SETROPTS REFRESH RACLIST(DASDVOL)
+* RDEFINE FACILITY IGG.CATLOCK +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('CONTROLS WHO CAN LOCK/UNLOCK CATALOGS AND WHO CAN ACCESS LOCKED CATALOGS')
+* PERMIT IGG.CATLOCK CLASS(FACILITY) +
+* ACCESS(ALTER) ID(STGADMIN SYSPROG)
+* RDEFINE FACILITY STGADMIN.** +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('STORAGE ADMINISTRATION CATCH-ALL PROFILE')
+* PERMIT STGADMIN.** CLASS(FACILITY) +
+* ACCESS(ALTER) ID(STGADMIN)
+* RDEFINE FACILITY STGADMIN.ADR.STGADMIN.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('DFSMSDSS ADMINISTRATOR KEYWORD CATCH-ALL PROFILE')
+* PERMIT STGADMIN.ADR.STGADMIN.** CLASS(FACILITY) +
+* ACCESS(ALTER) ID(STGADMIN)
+* RDEFINE FACILITY STGADMIN.ARC.ENDUSER.** +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('DFSMSHSM USER COMMANDS')
+* PERMIT STGADMIN.ARC.ENDUSER.** CLASS(FACILITY) +
+* ACCESS(READ) ID(*)
+* RDEFINE FACILITY STGADMIN.IGG.DEFDEL.UALIAS +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('DEFINE OR DELETE AN ALIAS RELATED TO A USERCATALOG WITHOUT FURTHER AUTHORIZATION CHECKING')
+* PERMIT STGADMIN.IGG.DEFDEL.UALIAS CLASS(FACILITY) +
+* ACCESS(ALTER) ID(SECADMIN STGADMIN SYSPROG)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RDEFINE XFACILIT STGADMIN.** +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('STORAGE ADMINISTRATION CATCH-ALL PROFILE')
+* PERMIT STGADMIN.** CLASS(XFACILIT) +
+* ACCESS(ALTER) ID(STGADMIN)
+* RDEFINE XFACILIT STGADMIN.IGG.DELAUDIT.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('ACCESS TO DELETE DATA SET CATALOGED IN SPECIFIED CATALOG WITHOUT ALTER ACCESS TO DATA SET')
+* PERMIT STGADMIN.IGG.DELAUDIT.** CLASS(XFACILIT) +
+* ACCESS(ALTER) ID(STGADMIN)
+* SETROPTS REFRESH RACLIST(XFACILIT)
+* RALTER <class> <profile> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(<class>) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.1.2 | review | Ensure that access to active SMF collection files is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD 'SYS1.MAN*' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('SMF COLLECTION FILES')
+* PERMIT 'SYS1.MAN*' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'SYS1.MAN*' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'SYS1.MAN*' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.1.3 | review | Ensure that the SETROPTS WHEN(PROGRAM) value is active (Automated)
+* why: it can change who has access
+* SETROPTS WHEN(PROGRAM)
+
+* === 2.1.4 | review | Ensure that access to the ICHDSM00 (DSMON) program is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* RDEFINE PROGRAM ICHDSM00 +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* ADDMEM('SYS1.LINKLIB'//NOPADCHK) +
+* DATA('DATA SECURITY MONITOR UTILITY (DSMON)')
+* PERMIT ICHDSM00 CLASS(PROGRAM) +
+* ACCESS(READ) ID(AUDITOR SECADMIN SYSPROG)
+* SETROPTS REFRESH WHEN(PROGRAM)
+* RALTER PROGRAM ICHDSM00 +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH WHEN(PROGRAM)
+* PERMIT ICHDSM00 CLASS(PROGRAM) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH WHEN(PROGRAM)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.1.5 | review | Ensure that access to the IRRDPI00 program is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+* RDEFINE PROGRAM IRRDPI00 +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* ADDMEM('SYS1.LINKLIB'//NOPADCHK) +
+* DATA('UPDATE RACF DYNAMIC PARSE FUNCTION')
+* PERMIT IRRDPI00  CLASS(PROGRAM) +
+* ACCESS(READ) ID(SECADMIN SYSPROG)
+* SETROPTS REFRESH WHEN(PROGRAM)
+* RDEFINE FACILITY IRRDPI00 +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('UPDATE RACF DYNAMIC PARSE FUNCTION')
+* PERMIT IRRDPI00  CLASS(FACILITY) +
+* ACCESS(READ) ID(SECADMIN SYSPROG)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER PROGRAM IRRDPI00 +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH WHEN(PROGRAM)
+* RALTER FACILITY IRRDPI00 +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* PERMIT ICHDSM00 CLASS(PROGRAM) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH WHEN(PROGRAM)
+* PERMIT IRRDPI00 CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.1.6 | review | Ensure that the SETROPTS ERASE value is set to ALL (Automated)
+* why: it can change who has access
+* SETROPTS ERASE(ALL)
+
+* === 2.1.7 | review | Ensure that the TEMPDSN class is active (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(TEMPDSN)
+
+* === 2.1.8 | review | Ensure that access to RACF database data sets is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD 'SYS1.RACF.*' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('RACF DTABASE')
+* PERMIT 'SYS1.RACF.*' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'SYS1.RACF.*' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'SYS1.RACF.*' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.1.9 | review | Ensure that access to the RACF remote sharing facility data sets is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD 'SYS1.RACF.NODE1.**' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('RACF REMOTE SHARING FACILITY (RRSF) FILES')
+* PERMIT 'SYS1.RACF.NODE1.**' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'SYS1.RACF.NODE1.**' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'SYS1.RACF.NODE1.**'' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.1.10 | review | Ensure that access to the RACF parameter library is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD 'SYS1.RACF.PARM' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('RACF PARAMETER LIBRARY')
+* PERMIT 'SYS1.RACF.PARM' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'SYS1.RACF.PARM' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'SYS1.RACF.PARM' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.1.12 | review | Ensure that access to memory and privileged program dumps is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+* RDEFINE FACILITY IEAABD.DMPAKEY +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('DUMP PROGRAMS WITH SYSTEM KEY < 8')
+* PERMIT IEAABD.DMPAKEY CLASS(FACILITY) +
+* ACCESS(READ) ID(SYSPROG)
+* RDEFINE FACILITY IEAABD.DMPAUTH +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DTA('GENERATE PROGRAM DUMPS')
+* PERMIT IEAABD.DMPAUTH CLASS(FACILITY) +
+* ACCESS(UPDATE) ID(SYSPROG)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER FACILITY <profile> +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* PERMIT <profile> CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.1.13 | review | Ensure that access to system TRACE data sets is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD 'SYS1.TRACE*' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('SYSTEM TRACE FILES')
+* PERMIT 'SYS1.TRACE*' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'SYS1.TRACE*' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'SYS1.TRACE*' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.1.14 | review | Ensure that access to system backup data sets is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('SYSTEM BACKUP FILES')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.1.15 | review | Ensure that access to system DUMP data sets is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('SYSTEM DUMP FILES')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.1.16 | review | Ensure that access to SMF collection offload data sets is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('SMF LOG BACKUPS')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(entry)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.1 | review | Ensure that the access to update system dynamic lists is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* RDEFINE FACILITY CSV*.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('ACCESS TO MAKE DYNAMIC CHANGES TO -
+* LLA, APF, LPA, EXITS, AND LINKLIST')
+* PERMIT CSV*.** CLASS(FACILITY) +
+* ACCESS(READ) ID(SYSPROG)
+* RDEFINE FACILITY CSVDYNEX.LIST +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('LIST INFORMATION ABOUT DYNAMIC EXITS')
+* PERMIT CSVDYNEX.LIST CLASS(FACILITY) +
+* ACCESS(UPDATE) ID(SYSPROG)
+* PERMIT CSVDYNEX.LIST CLASS(FACILITY) +
+* ACCESS(READ) ID(AUDITOR)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER FACILITY CSV*.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* RALTER FACILITY CSVDYNEX.LIST +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* PERMIT CSV*.** CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* PERMIT CSVDYNEX.LIST CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.2 | review | Ensure that access to IEASYMUP resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+* RDEFINE FACILITY IEASYMUP.** +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('SYSTEM LEVEL SYMBOLICS')
+* PERMIT IEASYMUP.** CLASS(FACILITY) +
+* ACCESS(UPDATE) ID(STGADMIN SYSPROG)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER FACILITY IEASYMUP.** +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* PERMIT IEASYMUP.** CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.4 | review | Ensure that access to data sets in the PARMLIB concatenation is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('PARMLIB')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.5 | review | Ensure that access to all LPA libraries is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('LPA LIBRARY')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.6 | review | Ensure that access to system MASTER catalogs is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDSD '<master-catalog>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('MASTER CATALOG')
+* PERMIT '<master-catalog>' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT '<master-catalog>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<master-catalog>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<master-catalog>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.7 | review | Ensure that access to all APF-authorized objects is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS CLASSACT(OPERCMDS)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS GENERIC(OPERCMDS)
+* SETROPTS RACLIST(FACILITY)
+* SETROPTS RACLIST(OPERCMDS)
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('APF LIBRARY')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RDEFINE FACILITY BPX.FILEATTR.APF +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('ACCESS TO SET APF AUTHORIZATION ON UNIX FILE')
+* PERMIT BPX.FILEATTR.APF CLASS(FACILITY) +
+* ACCESS(READ) ID(SYSPROG)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RDEFINE OPERCMDS MVS.SETPROG +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('SETPROG COMMAND')
+* PERMIT MVS.SETPROG CLASS(OPERCMDS) +
+* ACCESS(UPDATE) ID(SYSPROG)
+* RDEFINE OPERCMDS MVS.SET.PROG +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('SET PROG=(XX) COMMAND')
+* PERMIT MVS.SET.PROG CLASS(OPERCMDS) +
+* ACCESS(UPDATE) ID(SYSPROG)
+* SETROPTS REFRESH RACLIST(OPERCMDS)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER FACILITY BPX.FILEATTR.APF +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER OPERCMDS MVS.SETPROG +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* RALTER OPERCMDS MVS.SET.PROG +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(OPERCMDS)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT BPX.FILEATTR.APF CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* PERMIT MVS.SETPROG CLASS(OPERCMDS) +
+* DELETE ID(<non-compliant>)
+* PERMIT MVS.SET.PROG CLASS(OPERCMDS) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(OPERCMDS)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.8 | review | Ensure that access to the SYS1.SVCLIB data set is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD 'SYS1.SVCLIB' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('SYSTEM SUPERVISOR CALLS (SVCS)')
+* PERMIT 'SYS1.SVCLIB' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT 'SYS1.SVCLIB' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'SYS1.SVCLIB' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'SYS1.SVCLIB' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.9 | review | Ensure that access to the SYS1.IMAGELIB data set is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDSD 'SYS1.IMAGELIB' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('SYSTEM UNIVERSAL CHARACTER SET (UCS), FORMS CONTROL -
+* BUFFER (FCB), AND PRINTER CONTROL INFORMATION')
+* PERMIT 'SYS1.IMAGELIB' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT 'SYS1.IMAGELIB' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'SYS1.IMAGELIB' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'SYS1.IMAGELIB' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.10 | review | Ensure that access to libraries that contain PPT modules is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('PPT MODULE LIBRARY')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.11 | review | Ensure that access to the SYS1.NUCLEUS data set is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD 'SYS1.NUCLEUS' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('SYSTEM SUPERVISOR (KERNEL) MODULES')
+* PERMIT 'SYS1.NUCLEUS' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT 'SYS1.NUCLEUS' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'SYS1.NUCLEUS' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'SYS1.NUCLEUS' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.12 | review | Ensure that access to all system PROCLIB data sets is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<data set>' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('SYSTEM PROCLIB')
+* PERMIT '<data set>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'SYS1.TRACE*' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<data set>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.13 | review | Ensure that access to System REXX IRRPWREX exit is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('SYSTEM REXX LIBRARY')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.14 | review | Ensure that access to the SYS1.LINKLIB data set is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD 'SYS1.LINKLIB' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('SYSTEM SVCS AND THE BASE PPT LIBRARY')
+* PERMIT 'SYS1.LINKLIB' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'SYS1.LINKLIB' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'SYS1.LINKLIB' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.15 | review | Ensure that access to all system-level product installation libraries is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<system-installation-library>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('SYSTEM LEVEL PRODUCT INSTALLATION LIBRARY')
+* PERMIT '<system-installation-library>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<system-installation-library>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<system-installation-library>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.16 | review | Ensure that access to RACF resources in the FACILITY class is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+* RALTER FACILITY IRR.<qualifiers> +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* PERMIT IRR.<qualifiers> CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.17 | review | Ensure that access to VTAMAPPL resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(VTAMAPPL)
+* SETROPTS GENERIC(VTAMAPPL)
+* SETROPTS RACLIST(VTAMAPPL)
+* RALTER <class> <profile> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(<class>) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.2.18 | review | Ensure that access to IBM Health Checker resources is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(XFACILIT)
+* SETROPTS GENERIC(XFACILIT)
+* SETROPTS RACLIST(XFACILIT)
+* RDEFINE XFACILIT HZS.** +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('IBM HEALTH CHECKER CATCH-ALL PROFILE')
+* PERMIT HZS.** CLASS(XFACILIT) +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH RACLIST(XFACILIT)
+* RALTER <class> <profile> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(<class>) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.3.1 | review | Ensure that the SETROPTS TERMINAL value is set to NONE (Automated)
+* why: it can change who has access
+* SETROPTS TERMINAL(NONE)
+
+* === 2.3.2 | review | Ensure that the SETROPTS GENERIC is enabled for ACTIVE classes (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS GENERIC(<class>)
+
+* === 2.3.3 | review | Ensure that the SETROPTS PROTECTALL value is set to FAIL (Automated)
+* why: it can change who has access
+* SETROPTS PROTECTALL(FAILURES)
+
+* === 2.3.6 | review | Ensure that SETROPTS ENHANCEDGENERICOWNER is in effect (Automated)
+* why: it can change who has access
+* SETROPTS ENHANCEDGENERICOWNER
+
+* === 2.3.7 | review | Ensure that SETROPTS NOADDCREATOR is in effect (Automated)
+* why: it can change who has access
+* SETROPTS NOADDCREATOR
+
+* === 2.4.1 | review | Ensure that the assignment of the RACF OPERATIONS attribute is justified (Automated)
+* why: it has a value to fill in; it can change who has access
+* ALTUSER <user-id> NOOPERATIONS
+* CONNECT <user-id> +
+* GROUP(group) +
+* NOOPERATIONS
+
+* === 2.4.2 | review | Ensure that access to TSOAUTH resources is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(TSOAUTH)
+* SETROPTS GENERIC(TSOAUTH)
+* SETROPTS RACLIST(TSOAUTH)
+* RDEFINE TSOAUTH ACCT +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('ACCOUNT, SYNC, AND RACONVRT COMMANDS')
+* RDEFINE TSOAUTH CONSOLE +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('CONSOLE AND CONSPROF COMMANDS')
+* RDEFINE TSOAUTH MOUNT +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('ACCESS TO ISSUE DYNAMIC ALLOCATION REQUESTS THAT RESULT -IN THE NEED FOR VOLUME MOUNTING')
+* RDEFINE TSOAUTH OPER +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('OPERATOR COMMAND')
+* RDEFINE TSOAUTH PARMLIB +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('PARMLIB COMMAND')
+* RDEFINE TSOAUTH TESTAUTH +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('TESTAUTH COMMAND')
+* PERMIT <profile> CLASS(TSOAUTH) +
+* ACCESS(<level>) ID(compliant-entry)
+* SETROPTS REFRESH RACLIST(TSOAUTH)
+* RALTER TSOAUTH <profile> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(TSOAUTH)
+* PERMIT <profile> CLASS(TSOAUTH) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(TSOAUTH)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.4.3 | review | Ensure that access to SURROGAT resources is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(SURROGAT)
+* SETROPTS GENERIC(SURROGAT)
+* SETROPTS RACLIST(SURROGAT)
+* RALTER SURROGAT <profile> +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(SURROGAT)
+* PERMIT <profile> CLASS(SURROGAT) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(SURROGAT)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.4.4 | review | Ensure that the assignment of the UNIX uid(0) is justified (Automated)
+* why: it has a value to fill in; it can change who has access
+* ALTUSER <user-id> OMVS(UID(<number>))
+
+* === 2.4.5 | review | Ensure that started tasks defined with the PRIVILEGED attribute is justified (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(STARTED)
+* SETROPTS GENERIC(STARTED)
+* SETROPTS RACLIST(STARTED)
+* RALTER STARTED <profile> +
+* STDATA(TRUSTED)
+* SETROPTS REFRESH RACLIST(STARTED)
+
+* === 2.4.6 | review | Ensure that access to libraries containing EXIT modules is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('EXIT LIBRARY')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.4.7 | review | Ensure that access to LINKLIST libraries is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('LINKLIST LIBRARY')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.4.8 | review | Ensure that access to the SYS1.UADS data set is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD 'SYS1.UADS' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('SYSTEM USER ATTRIBUTE DATA SET (UADS)')
+* PERMIT 'SYS1.UADS' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'SYS1.UADS' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'SYS1.UADS' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.4.9 | review | Ensure that access to system page data sets is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('SYSTEM PAGE DATA SET')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.4.10 | review | Ensure that MCS console access is controlled through profiles in the CONSOLE resource class (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(CONSOLE)
+* SETROPTS GENERIC(CONSOLE)
+* SETROPTS RACLIST(CONSOLE)
+* RDEFINE CONSOLE <console-name> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('MCS CONSOLE ACCESS')
+* PERMIT CONSOLE <console-name> +
+* ACCESS(READ) ID(OPERATOR SYSPROG)
+* SETROPTS REFRESH RACLIST(CONSOLE)
+* RALTER CONSOLE <console-name> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(CONSOLE)
+* PERMIT CONSOLE <console-name> +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(CONSOLE)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 2.4.11 | review | Ensure that access to system USER catalogs is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('SYSTEM USER CATALOG')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 3.1 | review | Ensure that SETROPTS CMDVIOL is in effect (Automated)
+* why: it can change who has access
+* SETROPTS CMDVIOL
+
+* === 3.2 | review | Ensure that SETROPTS SAUDIT is in effect (Automated)
+* why: it can change who has access
+* SETROPTS SAUDIT
+
+* === 3.3 | review | Ensure that SETROPTS AUDIT is enabled for ACTIVE classes (Automated)
+* why: it can change who has access
+* SETROPTS LIST
+* SETROPTS AUDIT(*)
+
+* === 3.4 | review | Ensure that SETROPTS OPERAUDIT is in effect (Automated)
+* why: it can change who has access
+* SETROPTS OPERAUDIT
+
+* === 3.5 | review | Ensure that SETROPTS INITSTATS is in effect (Automated)
+* why: it can change who has access
+* SETROPTS INITSTATS
+
+* === 3.6 | review | Ensure that the assignment of the RACF AUDITOR or ROAUDIT attribute is justified (Automated)
+* why: it has a value to fill in; it can change who has access
+* ALTUSER <user-id> +
+* NOAUDITOR +
+* NOROAUDIT
+* CONNECT <user-id> +
+* GROUP(<group>) +
+* NOAUDITOR
+
+* === 3.15 | review | Ensure that SETROPTS REALDSN is in effect (Automated)
+* why: it can change who has access
+* SETROPTS REALDSN
+
+* === 4.6 | review | Ensure that SETROPTS GRPLIST is in effect (Automated)
+* why: it can change who has access
+* SETROPTS GRPLIST
+
+* === 4.7 | review | Ensure that SETROPTS NOSTATISTICS(*) is in effect (Automated)
+* why: it can change who has access
+* SETROPTS NOSTATISTICS(*)
+
+* === 5.2 | review | Ensure that access to the Tape Bypass Label Processing (BLP) resource is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+* RDEFINE FACILITY ICHBLP +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('TAPE BYPASS LABEL PROCESSING (BLP)')
+* PERMIT ICHBLP CLASS(FACILITY) +
+* ACCESS(UPDATE) ID(STGADMIN OPERATOR SYSPROG)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER FACILITY ICHBLP +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* PERMIT ICHBLP CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 5.3 | review | Ensure that SETROPTS ADSP is disabled (Automated)
+* why: it can change who has access
+* SETROPTS NOADSP
+
+* === 5.4 | review | Ensure that access to DFSMS control data sets is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('DFSMS CONTROL LIBRARY')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 6.1.1 | review | Ensure CSSMTP started task user ID is PROTECTED (Automated)
+* why: it has a value to fill in; it can change who has access
+* ALTUSER <user-id> +
+* NOPASSWORD +
+* NOPHRASE +
+* NOOIDCARD
+
+* === 6.1.2 | review | Ensure that the STARTED resource class is used to assign user IDs to CSSMTP started tasks (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(STARTED)
+* SETROPTS GENERIC(STARTED)
+* SETROPTS RACLIST(STARTED)
+* RDEFINE STARTED CSSMTP.* +
+* UACC(NONE) +
+* DATA('COMM SERVER SIMPLE MAIL TRANSFER PROTOCOL (CSSMTP)') +
+* STDATA( +
+* USER(<cssmtp-user>) +
+* GROUP(<cssmtp-group>) +
+* )
+* SETROPTS REFRESH RACLIST(STARTED)
+
+* === 6.1.4 | review | Ensure that access to CSSMTP started task data sets is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('CSSMTP')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 6.2.1 | review | Ensure that the STARTED resource class is used to assign user IDs with proper parameters to FTP server started tasks (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(STARTED)
+* SETROPTS GENERIC(STARTED)
+* SETROPTS RACLIST(STARTED)
+* RDEFINE STARTED FTPD*.* +
+* UACC(NONE) +
+* DATA('FTP SERVER DAEMON') +
+* STDATA( +
+* USER(<ftpd-user>) +
+* GROUP(<ftpd-group>) +
+* )
+* SETROPTS REFRESH RACLIST(STARTED)
+* ALTUSER <ftpd-id> +
+* NOPASSWORD +
+* NOPHRASE +
+* NOOIDCARD
+* ALTUSER <ftpd-id> +
+* OMVS( +
+* UID(0) +
+* HOME('/') +
+* PROGRAM('/bin/sh') +
+* )
+
+* === 6.2.6 | review | Ensure that access to the warning banner for the FTP server is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(READ) +
+* AUDIT(FAILURES(READ)) +
+* DATA('FTP SERVER LOGON BANNER')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(READ) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 6.2.9 | review | Ensure access to FTP server FTP.DATA data sets is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('FTP SERVER CONFIGURATION')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 6.2.10 | review | Ensure access to FTP control card data sets is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('FTP CONTROL CARDS')
+* PERMIT '<profile>' GENERIC +
+* ACCESS(READ) ID(<compliant-id>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<profile>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<profile>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 6.4.2 | review | Ensure that the STARTED resource class is used to assign user IDs with proper parameters to syslog daemon started tasks (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(STARTED)
+* SETROPTS GENERIC(STARTED)
+* SETROPTS RACLIST(STARTED)
+* RDEFINE STARTED SYSLOGD.* +
+* UACC(NONE) +
+* DATA('UNIX SYSLOG DAEMON') +
+* STDATA( +
+* USER(<syslogd-user>) +
+* GROUP(<syslogd-group>) +
+* )
+* SETROPTS REFRESH RACLIST(STARTED)
+* ALTUSER <syslogd-user> +
+* NOPASSWORD +
+* NOPHRASE +
+* NOOIDCARD
+* ALTUSER <syslogd-user> +
+* OMVS( +
+* UID(0) +
+* HOME('/') +
+* PROGRAM('/bin/sh') +
+* )
+* PERMIT BPX.STOR.SWAP CLASS(FACILITY) +
+* ACCESS(READ) ID(<syslogd-user>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+
+* === 6.4.4 | review | Ensure that access to syslog daemon archive data sets is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDSD '<syslogd-archive>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('UNIX SYSLOGD ARCHIVE')
+* PERMIT '<syslogd-archive>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<syslogd-archive>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<syslogd-archive>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 6.5.6 | review | Ensure access to TCP/IP SAF resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(SERVAUTH)
+* SETROPTS GENERIC(SERVAUTH)
+* SETROPTS RACLIST(SERVAUTH)
+* RDEFINE SERVAUTH EZA.** +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE SERVAUTH EZB.** +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE SERVAUTH EZB.INITSTACK.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('ACCESS TCP/IP STACK BEFORE AT-TLS POLICIES HAVE BEEN INSTALLED')
+* RDEFINE SERVAUTH EZB.FTP.*.*.ACCESS.HFS +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('ACCESS UNIX ENVIRONMENT VIA FTP')
+* RDEFINE SERVAUTH EZB.FTP.*.*.ACCESS.JES +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('ACCESS FTP JES MODE')
+* RDEFINE SERVAUTH IST.** +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* SETROPTS REFRESH RACLIST(SERVAUTH)
+* RALTER SERVAUTH <profile> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(SERVAUTH)
+* PERMIT <profile> CLASS(SERVAUTH) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(SERVAUTH)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 6.5.7 | review | Ensure that the SERVAUTH resource class is enabled (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS CLASSACT(SERVAUTH)
+* SETROPTS GENERIC(SERVAUTH)
+* SETROPTS RACLIST(SERVAUTH)
+
+* === 6.5.8 | review | Ensure that the STARTED resource class is used to assign user IDs with proper parameters to base TCP/IP component started tasks (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(STARTED)
+* SETROPTS GENERIC(STARTED)
+* SETROPTS RACLIST(STARTED)
+* RDEFINE STARTED TCPIP.* +
+* UACC(NONE) +
+* DATA('TCP/IP STACK') +
+* STDATA( +
+* USER(<tcpip-user>) +
+* GROUP(<tcpip-group>) +
+* TRUSTED +
+* )
+* RDEFINE STARTED EZAZSSI.* +
+* UACC(NONE) +
+* DATA('START VMCF AND TNF AS RESTARTABLE SUBSYSTEMS') +
+* STDATA( +
+* USER(<ezazssi-user>) +
+* GROUP(<ezazssi-group>) +
+* )
+* SETROPTS REFRESH RACLIST(STARTED)
+* ALTUSER <user-id> +
+* NOPASSWORD +
+* NOPHRASE +
+* NOOIDCARD
+* ALTUSER <tcpip-id> +
+* OMVS( +
+* UID(0) +
+* HOME('/') +
+* PROGRAM('/bin/sh') +
+* )
+
+* === 6.5.9 | review | Ensure access to data sets for the base TCP/IP component is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDSD '<tcpip-base>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('BASE TCP/IP COMPONENT')
+* PERMIT '<tcpip-base>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<tcpip-base>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<tcpip-base>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 6.6.6 | review | Ensure that access to the otelnetd and EZATNTLE programs is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RDEFINE PROGRAM EZATNTLE +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* ADDMEM('SYS1.TCPIP.SEZALOAD'//NOPADCHK) +
+* DATA("Z/OS UNIX TELNET SERVER")
+* RDEFINE PROGRAM OTELNETD +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* ADDMEM('SYS1.TCPIP.SEZALOAD'//NOPADCHK) +
+* DATA("Z/OS UNIX TELNET SERVER ALIAS")
+* SETROPTS REFRESH WHEN(PROGRAM)
+* RALTER PROGRAM <profile> +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH WHEN(PROGRAM)
+* PERMIT <profile> CLASS(PROGRAM) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH WHEN(PROGRAM)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 6.7.2 | review | Ensure that access to the system data sets used to support the VTAM network is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDSD '<vtam-dataset>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('MASTER CATALOG')
+* PERMIT '<vtam-dataset>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<vtam-dataset>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<vtam-dataset>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 7.1.1 | review | Ensure that access to ICSF installation data sets is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDSD 'CSF.**' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('ICSF SYSTEM DATA SETS')
+* PERMIT 'CSF.**' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'CSF.**' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'CSF.**' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 7.1.2 | review | Ensure that the STARTED resource class is used to assign user IDs with proper parameters to ICSF started tasks (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(STARTED)
+* SETROPTS GENERIC(STARTED)
+* SETROPTS RACLIST(STARTED)
+* RDEFINE STARTED CSF.* +
+* UACC(NONE) +
+* DATA('INTEGRATED CRYPTO SERVICE FACILITY') +
+* STDATA( +
+* USER(<icsf-user>) +
+* )
+* SETROPTS REFRESH RACLIST(STARTED)
+* RALTER STARTED CSF.* +
+* STDATA( +
+* NOPRIVILEGED +
+* NOTRUSTED +
+* )
+* SETROPTS REFRESH RACLIST(STARTED)
+* ALTUSER <icsf-id> +
+* NOPASSWORD +
+* NOPHRASE +
+* NOOIDCARD
+* ALTUSER <icsf-id> NOSPECIAL
+* ALTUSER <icsf-id> +
+* OMVS( +
+* UID(1) +
+* )
+
+* === 7.1.3 | review | Ensure CSFINPV2 requires signature verification (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEFINE PROGRAM CSFINPV2 +
+* AUDIT(FAILURES(READ)) +
+* ADDMEM('SYS1.SIEALNKE'//NOPADCHK) +
+* SIGVER( +
+* FAILLOAD(ANYBAD) +
+* SIGAUDIT(ANYBAD) +
+* SIGREQUIRED(YES) +
+* )
+* SETROPTS REFRESH WHEN(PROGRAM)
+* RALTER PROGRAM ICHDSM00 +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING +
+* SIGVER( +
+* FAILLOAD(ANYBAD) +
+* SIGAUDIT(ANYBAD) +
+* SIGREQUIRED(YES) +
+* )
+* SETROPTS REFRESH WHEN(PROGRAM)
+
+* === 7.3.1 | review | Ensure that the CSFSERV class is active (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(CSFSERV)
+* RALTER CSFSERV <profile> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+
+* === 7.3.2 | review | Ensure that the CSFKEYS class is active (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(CSFKEYS)
+* RALTER CSFKEYS <profile> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+
+* === 7.3.3 | review | Ensure that the CRYPTOZ class is active (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(CRYPTOZ)
+* RALTER CRYPTOZ <profile> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+
+* === 7.3.4 | review | Ensure that the XCSFKEY class is active (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(XCSFKEY)
+* RALTER XCSFKEY <profile> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+
+* === 7.3.5 | review | Ensure ICSF key store policy controls are enabled (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEFINE XFACILIT CSF.CKDS.TOKEN.CHECK.LABEL.FAIL +
+* DATA('ACTIVATES ICSF KEY STORE POLICY FOR CKDS IN FAIL MODE')
+* RDEFINE XFACILIT CSF.PKDS.TOKEN.CHECK.LABEL.FAIL +
+* DATA('ACTIVATES ICSF KEY STORE POLICY FOR PKDS IN FAIL MODE')
+
+* === 7.3.6 | review | Ensure access to ICSF key data sets is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDSD 'CSF.KDS.**' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('ICSF KEY DATA SETS')
+* PERMIT 'CSF.KDS.**' GENERIC +
+* ACCESS(ALTER) ID(<icsf-id>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD 'CSF.KDS.**' GENERIC +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT 'CSF.KDS.**' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 7.3.7 | review | Ensure access to ICSF administrative services is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(CSFSERV)
+* RDEFINE CSFSERV <resource> +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('<description>')
+* PERMIT <resource> CLASS(CSFSERV) +
+* ACCESS(ALTER) ID(<icsf-admin>)
+* RALTER CSFSERV <profile> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(<class>) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 7.3.8 | review | Ensure access to ICSF operator commands is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(OPERCMDS)
+* SETROPTS GENERIC(OPERCMDS)
+* SETROPTS RACLIST(OPERCMDS)
+* RDEFINE OPERCMDS MVS.DISPLAY.ICSF +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('DISPLAY ICSF COMMAND')
+* PERMIT MVS.DISPLAY CLASS(OPERCMDS) +
+* ACCESS(READ) ID(SYSPROG)
+* RDEFINE OPERCMDS MVS.SETICSF +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('SETICSF COMMAND')
+* PERMIT MVS.SETICSF CLASS(OPERCMDS) +
+* ACCESS(READ) ID(SYSPROG)
+* SETROPTS REFRESH RACLIST(OPERCMDS)
+* RALTER OPERCMDS <profile> +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(OPERCMDS)
+* PERMIT <profile> CLASS(OPERCMDS) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(OPERCMDS)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.1.1 | review | Ensure that access to JES2 system commands is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(OPERCMDS)
+* SETROPTS GENERIC(OPERCMDS)
+* SETROPTS RACLIST(OPERCMDS)
+* RDEFINE OPERCMDS <jesx>.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL COMMAND PROFILE FOR JES2 SUBSYSTEM NAMED <jesx>')
+* PERMIT <jesx>.** CLASS(OPERCMDS) +
+* ACCESS(CONTROL) ID(SYSPROG)
+* SETROPTS REFRESH RACLIST(OPERCMDS)
+* RALTER OPERCMDS <profile> +
+* UACC(NONE) +
+* AUDIT(<audit>) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(OPERCMDS)
+* PERMIT <profile> CLASS(OPERCMDS) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(OPERCMDS)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.2.1 | review | Ensure that the JESSPOOL resource class is enabled (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS CLASSACT(JESSPOOL)
+* SETROPTS GENERIC(JESSPOOL)
+* SETROPTS RACLIST(JESSPOOL)
+
+* === 8.2.2 | review | Ensure that access to JES2 spool resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESSPOOL)
+* SETROPTS GENERIC(JESSPOOL)
+* SETROPTS RACLIST(JESSPOOL)
+* RDEFINE JESSPOOL ** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE FOR JES SPOOL OUTPUT')
+* PERMIT ** CLASS(JESSPOOL) +
+* ACCESS(ALTER) ID(OPERATOR SYSPROG)
+* SETROPTS REFRESH RACLIST(JESSPOOL)
+* RALTER JESSPOOL ** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(JESSPOOL)
+* PERMIT ** CLASS(JESSPOOL) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(JESSPOOL)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.2.3 | review | Ensure that access to JES2 trace resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESSPOOL)
+* SETROPTS GENERIC(JESSPOOL)
+* SETROPTS RACLIST(JESSPOOL)
+* RDEFINE JESSPOOL <localnodeid>.*.$TRCLOG.*.*.JESTRACE +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL JES2 TRACE OUTPUT')
+* PERMIT <localnodeid>.*.$TRCLOG.*.*.JESTRACE CLASS(JESSPOOL) +
+* ACCESS(ALTER) ID(OPERATOR SYSPROG)
+* SETROPTS REFRESH RACLIST(JESSPOOL)
+* RALTER JESSPOOL <localnodeid>.*.$TRCLOG.*.*.JESTRACE +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(JESSPOOL)
+* PERMIT <profile> CLASS(JESSPOOL) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(JESSPOOL)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.2.4 | review | Ensure that access to JESNEWS resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESSPOOL)
+* SETROPTS GENERIC(JESSPOOL)
+* SETROPTS RACLIST(JESSPOOL)
+* RDEFINE JESSPOOL <localnodeid>.*.$JESNEWS.*.*.JESNEWS +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL JES2 JESNEWS')
+* PERMIT <localnodeid>.*.$JESNEWS.*.*.JESNEWS CLASS(JESSPOOL) +
+* ACCESS(READ) ID(*)
+* PERMIT <localnodeid>.*.$JESNEWS.*.*.JESNEWS CLASS(JESSPOOL) +
+* ACCESS(ALTER) ID(OPERATOR SYSPROG)
+* SETROPTS REFRESH RACLIST(JESSPOOL)
+* RALTER JESSPOOL <localnodeid>.*.$JESNEWS.*.*.JESNEWS +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(JESSPOOL)
+* PERMIT <profile> CLASS(JESSPOOL) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(JESSPOOL)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.1 | review | Ensure that the JESJOBS resource class is configured (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS CANCEL.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS ENCRYPT.** +
+* DATA('DEFAULT KEY LABEL TO USE TO ENCRYPT JES SPOOL DATA SETS')
+* RDEFINE JESJOBS GROUPREG.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS HOLD.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS JOBCLASS.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS JOBNFY.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS MODIFY.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS PURGE.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS RELEASE.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS REROUTE.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS RESTART.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS SPIN.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS SPOOLIO.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS START.** +
+* DATA('CATCH-ALL PROFILE')
+* RDEFINE JESJOBS SUBMIT.** +
+* DATA('CATCH-ALL PROFILE')
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.2 | review | Ensure that access to JESJOBS CANCEL resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS CANCEL.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT CANCEL.** CLASS(JESJOBS) +
+* ACCESS(ALTER) ID(OPERATOR SYSPROG)
+* RALTER JESJOBS CANCEL.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.3 | review | Ensure that access to JESJOBS GROUPREG resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS GROUPREG.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT GROUPREG.** CLASS(JESJOBS) +
+* ACCESS(READ) ID(PRODCNTL SYSPROG)
+* RALTER JESJOBS GROUPREG.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.4 | review | Ensure that access to JESJOBS HOLD resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS HOLD.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT HOLD.** CLASS(JESJOBS) +
+* ACCESS(READ) ID(OPERATOR SYSPROG)
+* RALTER JESJOBS HOLD.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.5 | review | Ensure that access to JESJOBS JOBCLASS resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS GENERIC(JESJOBS)
+* SETROPTS RACLIST(FACILITY)
+* RDEFINE FACILITY JES.JOBCLASS.OWNER +
+* DATA('ENFORCE JESJOBS JOBCLASS PROFILES FOR JOB OWNERS')
+* RDEFINE FACILITY JES.JOBCLASS.SUBMITTER +
+* DATA('ENFORCE JESJOBS JOBCLASS PROFILES FOR JOB SUBMITTERS')
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RDEFINE JESJOBS JOBCLASS.** +
+* UACC(READ) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* RALTER JESJOBS JOBCLASS.** +
+* UACC(READ) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.6 | review | Ensure that access to JESJOBS JOBNFY resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS JOBNFY.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT JOBNFY.** CLASS(JESJOBS) +
+* ACCESS(READ) ID(SYSPROG)
+* RALTER JESJOBS JOBNFY.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.7 | review | Ensure that access to JESJOBS MODIFY resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS MODIFY.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT MODIFY.** CLASS(JESJOBS) +
+* ACCESS(UPDATE) ID(PRODCNTL OPERATOR SYSPROG)
+* RALTER JESJOBS MODIFY.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.8 | review | Ensure that access to JESJOBS PURGE resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS PURGE.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT PURGE.** CLASS(JESJOBS) +
+* ACCESS(ALTER) ID(PRODCNTL OPERATOR SYSPROG)
+* RALTER JESJOBS PURGE.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.9 | review | Ensure that access to JESJOBS RELEASE resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS RELEASE.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT RELEASE.** CLASS(JESJOBS) +
+* ACCESS(UPDATE) ID(PRODCNTL OPERATOR SYSPROG)
+* RALTER JESJOBS RELEASE.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.10 | review | Ensure that access to JESJOBS REROUTE resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS REROUTE.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT REROUTE.** CLASS(JESJOBS) +
+* ACCESS(UPDATE) ID(PRODCNTL OPERATOR SYSPROG)
+* RALTER JESJOBS REROUTE.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.11 | review | Ensure that access to JESJOBS SPIN resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS SPIN.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT SPIN.** CLASS(JESJOBS) +
+* ACCESS(CONTROL) ID(PRODCNTL OPERATOR SYSPROG)
+* RALTER JESJOBS SPIN.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.12 | review | Ensure that access to JESJOBS SPOOLIO resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS SPOOLIO.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT SPOOLIO.** CLASS(JESJOBS) +
+* ACCESS(READ) ID(SYSPROG)
+* RALTER JESJOBS SPOOLIO.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.13 | review | Ensure that access to JESJOBS START resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS START.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT START.** CLASS(JESJOBS) +
+* ACCESS(CONTROL) ID(PRODCNTL OPERATOR SYSPROG)
+* RALTER JESJOBS START.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.14 | review | Ensure that access to JESJOBS SUBMIT resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS SUBMIT.** +
+* UACC(READ) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* RALTER JESJOBS SUBMIT.** +
+* UACC(READ) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.3.15 | review | Ensure that access to JESJOBS RESTART resources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(JESJOBS)
+* RDEFINE JESJOBS RESTART.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* PERMIT RESTART.** CLASS(JESJOBS) +
+* ACCESS(CONTROL) ID(PRODCNTL OPERATOR SYSPROG)
+* RALTER JESJOBS RESTART.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* PERMIT <profile> CLASS(JESJOBS) +
+* DELETE ID(<non-compliant>)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.4.1 | review | Ensure that data sets on SPOOL are encrypted (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS CLASSACT(JESJOBS)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS GENERIC(JESJOBS)
+* SETROPTS RACLIST(FACILITY)
+* RDEFINE JESJOBS ENCRYPT.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('DEFAULT KEY LABEL TO USE TO ENCRYPT JES SPOOL DATA SETS') +
+* JES( +
+* KEYLABEL(DEFAULTKEY)
+* )
+* RALTER JESJOBS ENCRYPT.**  +
+* JES( +
+* KEYLABEL(DEFAULTKEY)
+* )
+* RDEFINE FACILITY JES.ENCRYPT.OWNER +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('ALLOW DSKEYLBL= FOR OWNING USER ID')
+* RDEFINE FACILITY JES.ENCRYPT.SUBMITTER +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('ALLOW DSKEYLBL= FOR SUBMITTING USER ID')
+* PERMIT <profile> CLASS(FACILITY) +
+* ACCESS(READ) ID(<compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* PERMIT <profile> CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.5.1 | review | Ensure that access to the data sets used by JES2 is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<jes-dataset>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('JES2 SYSTEM DATA SET')
+* PERMIT '<jes-dataset>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<jes-dataset>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<jes-dataset>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.6.1 | review | Ensure that access to JES2 output devices is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(WRITER)
+* SETROPTS GENERIC(WRITER)
+* RALTER WRITER <profile> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.6.3 | review | Ensure that access to JES2 input sources is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(JESINPUT)
+* SETROPTS GENERIC(JESINPUT)
+* RDEFINE JESINPUT ** +
+* UACC(READ) +
+* AUDIT(ALL(READ)) +
+* DATA('CATCH-ALL PROFILE')
+* RALTER JESINPUT <profile> +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 8.7.1 | review | Ensure that RJE workstations and NJE nodes enforce password protection (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+* RDEFINE FACILITY NJE.** +
+* DATA('ENFORCE USER ID AND PASSWORD PROTECTION FOR NJE NODES')
+* RDEFINE FACILITY RJE.** +
+* DATA('ENFORCE USER ID AND PASSWORD PROTECTION FOR RJE WORKSTATIONS')
+* SETROPTS REFRESH FACLIST(FACILITY)
+
+* === 8.7.2 | review | Ensure that RJE workstations have paired user IDs (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ADDGROUP RMTGRP +
+* OWNER(<group>) +
+* SUPGROUP(<group>) +
+* DATA('DEFAULT DEDICATED RJE WORKSTATION ID OWNING GROUP') ADDUSER RMT<nnnn> +
+* OWNER(RMTGRP) +
+* DFLTGRP(RMTGRP) +
+* RESTRICTED +
+* UAUDIT +
+* DATA('DEDICATED RJE WORKSTATION ID')
+* CONNECT RMT<nnnn> +
+* GROUP(RMTGRP) +
+* OWNER(RMTGRP)
+* RDEFINE JESINPUT RMT<nnnn> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('DEDICATED RJE WORKSTATION')
+* PERMIT JESINPUT RMT<nnnn> +
+* ACCESS(READ) ID(RMT<nnnn>)
+
+* === 8.8.1 | review | Ensure that the SETROPTS JES(BATCHALLRACF) is enabled (Automated)
+* why: it can change who has access
+* SETROPTS JES(BATCHALLRACF)
+
+* === 8.8.2 | review | Ensure that the SETROPTS JES(XBMALLRACF) is enabled (Automated)
+* why: it can change who has access
+* SETROPTS JES(XBMALLRACF)
+
+* === 9.1 | review | Ensure that access to z/OS UNIX SURROGAT resources is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(SURROGAT)
+* SETROPTS GENERIC(SURROGAT)
+* SETROPTS RACLIST(SURROGAT)
+* RALTER SURROGAT BPX.SRV.<qualifier> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 9.2 | review | Ensure that access to superuser resources in the UNIXPRIV class is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(UNIXPRIV)
+* SETROPTS GENERIC(UNIXPRIV)
+* SETROPTS RACLIST(UNIXPRIV)
+* RALTER UNIXPRIV SUPERUSER.<qualifiers> +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 9.3 | review | Ensure that general users are not allowed to change their file ownership (Automated)
+* why: it can change who has access
+* RDELETE UNIXPRIV CHOWN.UNRESTRICTED
+
+* === 9.4 | review | Ensure that RESTRICTED users cannot access UNIX files to which they are not explicitly permitted (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(UNIXPRIV)
+* SETROPTS GENERIC(UNIXPRIV)
+* SETROPTS RACLIST(UNIXPRIV)
+* RDEFINE UNIXPRIV RESTRICTED.FILESYS.ACCESS +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('PREVENT ACCESS VIA UNIX OTHER FOR RESTRICTED USER IDS')
+* SETROPTS REFRESH RACLIST(UNIXPRIV)
+* RALTER UNIXPRIV RESTRICTED.FILESYS.ACCESS +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(UNIXPRIV)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 9.5 | review | Ensure that newly assigned UID and GID are unique values (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(UNIXPRIV)
+* SETROPTS GENERIC(UNIXPRIV)
+* SETROPTS RACLIST(UNIXPRIV)
+* RDEFINE UNIXPRIV SHARED.IDS +
+* DATA('CONTROL THE USE OF SHARED UNIX UID OR GID')
+
+* === 9.6 | review | Ensure that z/OS UNIX user accounts are defined with compliant values (Automated)
+* why: it has a value to fill in; it can change who has access
+* ALTUSER <profile> +
+* OMVS( +
+* AUTOUID +
+* HOME('</unique/directory>') +
+* PROGRAM('/bin/sh') +
+* )
+
+* === 9.7 | review | Ensure that RACF Classes required to secure the z/OS UNIX environment are active (Automated)
+* why: it can change who has access
+* SETROPTS CLASSACT(FACILITY SURROGAT UNIXPRIV)
+
+* === 9.8 | review | Ensure that RACF Classes required to secure the z/OS UNIX environment are RACLISTed (Automated)
+* why: it can change who has access
+* SETROPTS RACLIST(FACILITY SURROGAT UNIXPRIV)
+
+* === 9.9 | review | Ensure that the user account for the z/OS UNIX kernel is defined with compliant attributes (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDGROUP OMVSGRP +
+* OWNER(<group>) +
+* SUPGROUP(<group>) +
+* DATA('OMVS KERNEL') +
+* OMVS(AUTOGID)
+* ADDUSER OMVSKERN +
+* OWNER(OMVSGRP) +
+* DFLTGRP(OMVSGRP) +
+* NOPASSWORD +
+* DATA('OMVS KERNEL') +
+* OMVS( +
+* UID(0) SHARED +
+* HOME('/') +
+* PROGRAM('/bin/sh') +
+* )
+* CONNECT OMVSKERN +
+* GROUP(OMVSGRP) +
+* OWNER(OMVSGRP)
+
+* === 9.15 | review | Ensure that access to BPX resources in the FACILITY class is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+* RDELETE FACILITY BPX.SAFFASTPATH
+* RDEFINE FACILITY BPX.** +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('UNIX SYSTEM SERVICES CATCH-ALL PROFILE')
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER FACILITY BPX.<qualifiers> +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 9.18 | review | Ensure that the BPXROOT user account is configured with compliant values (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ADDUSER BPXROOT +
+* OWNER(OMVSGRP) +
+* DFLTGRP(OMVSGRP) +
+* NOPASSWORD +
+* DATA('USER IS DEFINED AS SUPERUSER IN BPXPRMXX') +
+* OMVS( +
+* UID(0) SHARED +
+* HOME('/') +
+* PROGRAM('/bin/sh') +
+* )
+* CONNECT OMVSKERN +
+* GROUP(OMVSGRP) +
+* OWNER(OMVSGRP)
+* PERMIT BPX.DAEMON CLASS(FACILITY) +
+* DELETE ID(BPXROOT)
+* SETROPTS RACFLIST GENERIC(FACILITY)
+
+* === 9.19 | review | Ensure that each RACF group for UNIX is defined with a unique GID (Automated)
+* why: it has a value to fill in; it can change who has access
+* ALTGROUP <group-id> OMVS(AUTOGID)
+
+* === 9.20 | review | Ensure that access to data sets used as step libraries in /etc/steplib is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<steplib-dataset>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* DATA('CAN BE USED AS STEPLIB LIBRARY FOR SETUID PROGRAMS')
+* PERMIT '<steplib-dataset>' GENERIC +
+* ACCESS(READ) ID(*)
+* PERMIT '<steplib-dataset>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<steplib-dataset>' GENERIC +
+* UACC(NONE) +
+* AUDIT(SUCCESS(UPDATE),FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<steplib-dataset>' GENERIC +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 9.21 | review | Ensure that ability to switch into superuser mode is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+* RDEFINE FACILITY BPX.SUPERUSER +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('PERMISSION TO USE THE SU COMMAND TO OBTAIN SUPERUSER AUTHORITY')
+* PERMIT BPX.SUPERUSER CLASS(FACILITY) +
+* ACCESS(READ) ID(SYSPROG)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER FACILITY BPX.SUPERUSER +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 9.22 | review | Ensure acccess to zFS data sets is controlled (Automated)
+* why: it has a value to fill in; it can change who has access
+* ADDSD '<zfs-dataset>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('UNIX FILE SYSTEM')
+* PERMIT '<zfs-dataset>' GENERIC +
+* ACCESS(ALTER) ID(SYSPROG)
+* SETROPTS REFRESH GENERIC(DATASET)
+* ALTDSD '<zfs-dataset>' GENERIC +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH GENERIC(DATASET)
+* PERMIT '<zfs-dataset>' GENERIC +
+* DELETE ID(*)
+* SETROPTS REFRESH GENERIC(DATASET)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 9.25 | review | Ensure that the FSSEC resource class is enabled (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS CLASSACT(FSSEC)
+* SETROPTS LOGOPTIONS(ALWAYS(FSSEC))
+
+* === 9.26 | review | Ensure that programs cannot execute from the /tmp directory (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FSEXEC)
+* SETROPTS RACLIST(FSEXEC)
+* RDEFINE FSEXEC /tmp +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('CONTROL EXECUTE FROM UNIX TMP DIRECTORY')
+* SETROPTS REFRESH RACLIST(FSEXEC)
+* RALTER FSEXEC /tmp +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FSEXEC)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 9.28 | review | Ensure that daemons are running with z/OS UNIX level security (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+* RDEFINE FACILITY BPX.DAEMON +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('ACCESS TO UNIX DAEMON SYSTEM CALLS')
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER FACILITY BPX.DAEMON +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* PERMIT BPX.DAEMON CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 9.29 | review | Ensure that servers are running with z/OS UNIX level security (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FACILITY)
+* SETROPTS GENERIC(FACILITY)
+* SETROPTS RACLIST(FACILITY)
+* RDEFINE FACILITY BPX.SERVER +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* DATA('ACCESS TO UNIX SERVER SYSTEM CALLS')
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER FACILITY BPX.SERVER +
+* UACC(NONE) +
+* AUDIT(FAILURES(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FACILITY)
+* PERMIT BPX.SERVER CLASS(FACILITY) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FACILITY)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)
+
+* === 9.30 | review | Ensure that access to file systems containing critical data is controlled (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* SETROPTS CLASSACT(FSACCES)
+* SETROPTS GENERIC(FSACCES)
+* SETROPTS RACLIST(FSACCES)
+* RDEFINE FSACCES <dataset-mask> +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* DATA('CROSS A MOUNT POINT INTO ZFS FILE SYSTEM')
+* PERMIT <dataset-mask> CLASS(FSACCES) +
+* ACCESS(READ) ID(<compliant>)
+* RALTER FSACCES <profile> +
+* UACC(NONE) +
+* AUDIT(ALL(READ)) +
+* NOWARNING
+* SETROPTS REFRESH RACLIST(FSACCES)
+* PERMIT <profile> CLASS(FSACCES) +
+* DELETE ID(<non-compliant>)
+* SETROPTS REFRESH RACLIST(FSACCES)
+* RALTER GLOBAL <class> DELMEM(<entry>)
+* SETROPTS REFRESH GLOBAL(<class>)
+* RDELETE GLOBAL <class>
+* SETROPTS REFRESH GLOBAL(<class>)
+* SETROPTS NOGLOBAL(<class>)

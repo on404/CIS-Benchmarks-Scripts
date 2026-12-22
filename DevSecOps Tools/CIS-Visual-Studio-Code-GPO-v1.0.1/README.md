@@ -9,7 +9,7 @@ Working files for the CIS Visual Studio Code GPO Benchmark v1.0.1.
 | `CIS_Visual_Studio_Code_GPO_Benchmark_v1.0.1.xlsx` | All 6 recommendations with their audit and remediation details |
 | `CIS_Visual_Studio_Code_GPO_Benchmark_v1.0.1.json` | The same recommendations as JSON |
 | `l1_visual_studio_code_gpo_v1.ps1` | PowerShell script with 3 recommendations |
-| `l2_visual_studio_code_gpo_v1.ps1` | PowerShell script with 3 recommendations |
+| `l2_visual_studio_code_gpo_v1.ps1` | PowerShell script with 2 recommendations |
 | `remediation.md` | Remediation steps for every recommendation, also those the scripts leave out |
 
 ## Recommendations by level
@@ -23,7 +23,7 @@ Working files for the CIS Visual Studio Code GPO Benchmark v1.0.1.
 
 - One script per level, applied through the registry
 - Machine settings (HKLM) and settings for each loaded user profile (HKU)
-- `-WhatIf` preview that changes nothing
+- `-WhatIf` preview that changes nothing, and `-Only` to run settings by number
 
 ## Requirements
 
@@ -45,7 +45,15 @@ Test on a virtual machine or take a backup first. Some settings can block remote
 Each script holds only its own level, so for Level 2 run the Level 1 script as well.
 Users who are signed out are not changed until the script runs while their profile is loaded.
 Where CIS does not state the registry type, the script uses DWORD, the normal type for a number in Group Policy.
-Where the benchmark accepts a range, the script uses the first value it names; the comment above each rule quotes the range.
+Where the benchmark accepts a range, a value already in the range is kept; otherwise the script sets the first value it names. The comment above each rule quotes the range.
+
+## Not covered by the scripts (1)
+
+Set these by hand or with Group Policy.
+
+| Number | Recommendation | Why |
+| --- | --- | --- |
+| 1.2.1 | Ensure 'AllowedExtensions' is configured (Manual) | it needs your own text: set it with Group Policy |
 
 ## Acknowledgments
 

@@ -8,6 +8,7 @@ Working files for the CIS VMware vSphere 8.0 vCenter Appliance User Interface (U
 | --- | --- |
 | `CIS_VMware_vSphere_8.0_vCenter_Appliance_User_Interface_UI_STIG_Benchmark_v1.0.0.xlsx` | All 33 recommendations with their audit and remediation details |
 | `CIS_VMware_vSphere_8.0_vCenter_Appliance_User_Interface_UI_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `cat2_vmware_vsphere_8_0_vcenter_appliance_user_interface_ui_stig_v1.sh` | Shell script: 7 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -15,6 +16,16 @@ Working files for the CIS VMware vSphere 8.0 vCenter Appliance User Interface (U
 | Level | Count |
 | --- | --- |
 | CAT II | 33 |
+
+## Usage
+
+```bash
+./cat2_vmware_vsphere_8_0_vcenter_appliance_user_interface_ui_stig_v1.sh --show                    # list the settings and their commands
+sudo ./cat2_vmware_vsphere_8_0_vcenter_appliance_user_interface_ui_stig_v1.sh --apply --only 1.5   # run one setting
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+7 of the 33 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

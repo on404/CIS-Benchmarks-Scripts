@@ -8,6 +8,9 @@ Working files for the CIS Juniper SRX SG NDM STIG Benchmark v1.0.0.
 | --- | --- |
 | `CIS_Juniper_SRX_SG_NDM_STIG_Benchmark_v1.0.0.xlsx` | All 69 recommendations with their audit and remediation details |
 | `CIS_Juniper_SRX_SG_NDM_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `cat1_juniper_srx_sg_ndm_stig_v1.cfg` | Device commands: 5 settings to review first |
+| `cat2_juniper_srx_sg_ndm_stig_v1.cfg` | Device commands: 42 settings to review first |
+| `cat3_juniper_srx_sg_ndm_stig_v1.cfg` | Device commands: 16 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -18,6 +21,16 @@ Working files for the CIS Juniper SRX SG NDM STIG Benchmark v1.0.0.
 | CAT II | 46 |
 | CAT III | 17 |
 | CAT III CAT II | 1 |
+
+## Usage
+
+```bash
+python3 ../../tools/cis_commands.py cat1_juniper_srx_sg_ndm_stig_v1.cfg                 # list the settings
+python3 ../../tools/cis_commands.py cat1_juniper_srx_sg_ndm_stig_v1.cfg --only 1.36,1.44   # print the commands to paste
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+63 of the 69 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

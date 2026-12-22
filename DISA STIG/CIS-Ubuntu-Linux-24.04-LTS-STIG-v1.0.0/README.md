@@ -43,7 +43,7 @@ Each script holds only its own level.
 
 `--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (101)
+## Review first (102)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
@@ -95,6 +95,7 @@ Each script holds only its own level.
 | 1.99 | UBTU-24-600000 The operating system must immediately terminate all network connections associated with SSH traffic after a period of inactivity. (Automated) | it also needs file content or a setting that is not a command; a file has to be edited |
 | 1.100 | UBTU-24-600010 The operating system must immediately terminate all network connections associated with SSH traffic at the end of the session or after 10 minutes of inactivity. (Automated) | it also needs file content or a setting that is not a command; a file has to be edited |
 | 1.101 | UBTU-24-600030 The operating system must implement NIST FIPS-validated cryptography to protect classified information and for the following (Automated) | it has a placeholder to fill in |
+| 1.102 | UBTU-24-600060 The operating system must use DOD PKI-established certificate authorities for verification of the establishment of protected sessions. (Automated) | it turns off every trusted certificate authority except DoD PKI, so HTTPS and apt stop working unless the DoD certificates are installed first |
 | 1.105 | UBTU-24-600130 The operating system must ensure only users who need access to security functions are part of sudo group. (Manual) | CIS marks it as Manual; it has a placeholder to fill in |
 | 1.106 | UBTU-24-600140 The operating system must restrict access to the kernel message buffer. (Automated) | it also needs file content or a setting that is not a command; a file has to be edited |
 | 1.107 | UBTU-24-600150 The operating system must set a sticky bit on all public directories to prevent unauthorized and unintended information transferred via shared system resources. (Automated) | it has a placeholder to fill in |

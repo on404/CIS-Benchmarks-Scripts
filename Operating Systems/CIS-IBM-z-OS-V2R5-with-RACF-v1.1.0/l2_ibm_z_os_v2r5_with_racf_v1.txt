@@ -1,0 +1,10 @@
+* CIS IBM z OS V2R5 with RACF Benchmark v1.1.0 - Level 2
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 1.1.6
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 1.1.6 | review | Ensure that the KDFAES algorithm is used to protect passwords in the security database (Automated)
+* why: it has a value to fill in; it can change who has access
+* SETROPTS PASSWORD(ALGORITHM(KDFAES))
+* ALTUSER <user-id> PWCONVERT

@@ -29,7 +29,7 @@ Working files for the CIS Microsoft Windows 10 Stand-alone Benchmark v3.0.0 (arc
 
 - One script per level, applied through the registry
 - Machine settings (HKLM) and settings for each loaded user profile (HKU)
-- `-WhatIf` preview that changes nothing
+- `-WhatIf` preview that changes nothing, and `-Only` to run settings by number
 
 ## Requirements
 
@@ -51,7 +51,7 @@ Test on a virtual machine or take a backup first. Some settings can block remote
 Each script holds only its own level, so for Level 2 run the Level 1 script as well.
 Users who are signed out are not changed until the script runs while their profile is loaded.
 Where CIS does not state the registry type, the script uses DWORD, the normal type for a number in Group Policy.
-Where the benchmark accepts a range, the script uses the first value it names; the comment above each rule quotes the range.
+Where the benchmark accepts a range, a value already in the range is kept; otherwise the script sets the first value it names. The comment above each rule quotes the range.
 
 ## Not covered by the scripts (87)
 
