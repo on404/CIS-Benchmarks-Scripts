@@ -33,7 +33,7 @@ try {
     # One registry value, one password policy, one user right and one audit policy: apply, audit, undo
     $s = $scripts | Where-Object { $_.Name -like 'l1_*' } | Select-Object -First 1
     $text = [IO.File]::ReadAllText($s.FullName)
-    $ids = foreach ($key in "Name = 'RelaxMinimumPasswordLengthLimits'", "Key = 'PasswordHistorySize'", "Key = 'SeBackupPrivilege'", "Name = 'Audit Credential Validation'") {
+    $ids = foreach ($key in "Name = 'RelaxMinimumPasswordLengthLimits'", "Key = 'PasswordHistorySize'", "Key = 'SeBackupPrivilege'", "Name = 'Audit Removable Storage'") {
         $m = [regex]::Match($text, "@\{ Id = '([\d.]+)';[^\r\n]*" + [regex]::Escape($key))
         if (-not $m.Success) { throw ('No setting with ' + $key) }
         $m.Groups[1].Value
@@ -63,3 +63,5 @@ try {
     Pop-Location
 }
 Write-Host ('Windows test passed: ' + $scripts.Count + ' scripts in ' + $dir.Name)
+
+exit 0
