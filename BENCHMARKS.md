@@ -335,20 +335,20 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Microsoft Intune for Windows 10 v5.0.0 archive](Operating%20Systems/CIS-Microsoft-Intune-for-Windows-10-v5.0.0-archive) | 362 | 0 | remediation.md |
 | [Microsoft Intune for Windows 10 v5.0.1](Operating%20Systems/CIS-Microsoft-Intune-for-Windows-10-v5.0.1) | 362 | 0 | remediation.md |
 | [Microsoft Intune for Windows 11 v5.0.1](Operating%20Systems/CIS-Microsoft-Intune-for-Windows-11-v5.0.1) | 419 | 15 | PowerShell |
-| [Microsoft Windows 10 EMS Gateway v3.0.0](Operating%20Systems/CIS-Microsoft-Windows-10-EMS-Gateway-v3.0.0) | 542 | 439 | PowerShell |
+| [Microsoft Windows 10 EMS Gateway v3.0.0](Operating%20Systems/CIS-Microsoft-Windows-10-EMS-Gateway-v3.0.0) | 542 | 508 | PowerShell |
 | [Microsoft Windows 10 Enterprise Release 1511 v1.1.0](Operating%20Systems/CIS-Microsoft-Windows-10-Enterprise-Release-1511-v1.1.0) | 406 | 0 | remediation.md |
 | [Microsoft Windows 10 Enterprise Release 1607 v1.2.0](Operating%20Systems/CIS-Microsoft-Windows-10-Enterprise-Release-1607-v1.2.0) | 478 | 0 | remediation.md |
 | [Microsoft Windows 10 Enterprise Release 1703 v1.3.0](Operating%20Systems/CIS-Microsoft-Windows-10-Enterprise-Release-1703-v1.3.0) | 474 | 0 | remediation.md |
 | [Microsoft Windows 10 Enterprise RTM Release 1507 v1.0.0](Operating%20Systems/CIS-Microsoft-Windows-10-Enterprise-RTM-Release-1507-v1.0.0) | 384 | 0 | remediation.md |
 | [Microsoft Windows 10 Enterprise v2.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-10-Enterprise-v2.0.0-archive) | 527 | 0 | remediation.md |
 | [Microsoft Windows 10 Enterprise v4.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-10-Enterprise-v4.0.0-archive) | 543 | 456 | PowerShell |
-| [Microsoft Windows 10 Enterprise v5.0.1](Operating%20Systems/CIS-Microsoft-Windows-10-Enterprise-v5.0.1) | 501 | 412 | PowerShell |
+| [Microsoft Windows 10 Enterprise v5.0.1](Operating%20Systems/CIS-Microsoft-Windows-10-Enterprise-v5.0.1) | 501 | 481 | PowerShell |
 | [Microsoft Windows 10 Stand alone v3.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-10-Stand-alone-v3.0.0-archive) | 489 | 402 | PowerShell |
 | [Microsoft Windows 10 Stand alone v4.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-10-Stand-alone-v4.0.0-archive) | 494 | 408 | PowerShell |
-| [Microsoft Windows 10 Stand alone v5.0.1](Operating%20Systems/CIS-Microsoft-Windows-10-Stand-alone-v5.0.1) | 456 | 369 | PowerShell |
-| [Microsoft Windows 11 Enterprise v5.1.1](Operating%20Systems/CIS-Microsoft-Windows-11-Enterprise-v5.1.1) | 535 | 447 | PowerShell |
+| [Microsoft Windows 10 Stand alone v5.0.1](Operating%20Systems/CIS-Microsoft-Windows-10-Stand-alone-v5.0.1) | 456 | 440 | PowerShell |
+| [Microsoft Windows 11 Enterprise v5.1.1](Operating%20Systems/CIS-Microsoft-Windows-11-Enterprise-v5.1.1) | 535 | 516 | PowerShell |
 | [Microsoft Windows 11 Stand alone v2.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-11-Stand-alone-v2.0.0-archive) | 502 | 0 | remediation.md |
-| [Microsoft Windows 11 Stand alone v5.0.1](Operating%20Systems/CIS-Microsoft-Windows-11-Stand-alone-v5.0.1) | 488 | 402 | PowerShell |
+| [Microsoft Windows 11 Stand alone v5.0.1](Operating%20Systems/CIS-Microsoft-Windows-11-Stand-alone-v5.0.1) | 488 | 473 | PowerShell |
 | [Microsoft Windows 7 Workstation v3.2.0 archive](Operating%20Systems/CIS-Microsoft-Windows-7-Workstation-v3.2.0-archive) | 392 | 0 | remediation.md |
 | [Microsoft Windows 8 v1.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-8-v1.0.0-archive) | 414 | 0 | remediation.md |
 | [Microsoft Windows 8.1 Workstation v2.4.0 archive](Operating%20Systems/CIS-Microsoft-Windows-8.1-Workstation-v2.4.0-archive) | 432 | 0 | remediation.md |
@@ -372,16 +372,16 @@ Test every script on a virtual machine first. Benchmark content is by the [Cente
 | [Microsoft Windows Server 2012 R2 v2.6.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v2.6.0-archive) | 359 | 0 | remediation.md |
 | [Microsoft Windows Server 2012 R2 v3.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-R2-v3.0.0-archive) | 363 | 0 | remediation.md |
 | [Microsoft Windows Server 2012 v1.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2012-v1.0.0-archive) | 245 | 0 | remediation.md |
-| [Microsoft Windows Server 2016 v4.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2016-v4.0.1) | 422 | 317 | PowerShell |
+| [Microsoft Windows Server 2016 v4.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2016-v4.0.1) | 422 | 399 | PowerShell |
 | [Microsoft Windows Server 2019 Stand alone v2.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2019-Stand-alone-v2.0.0-archive) | 356 | 273 | PowerShell |
 | [Microsoft Windows Server 2019 Stand alone v4.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2019-Stand-alone-v4.0.0-archive) | 363 | 275 | PowerShell |
-| [Microsoft Windows Server 2019 Stand alone v4.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2019-Stand-alone-v4.0.1) | 334 | 249 | PowerShell |
-| [Microsoft Windows Server 2019 v5.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2019-v5.0.1) | 400 | 292 | PowerShell |
+| [Microsoft Windows Server 2019 Stand alone v4.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2019-Stand-alone-v4.0.1) | 334 | 319 | PowerShell |
+| [Microsoft Windows Server 2019 v5.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2019-v5.0.1) | 400 | 376 | PowerShell |
 | [Microsoft Windows Server 2022 Stand alone v2.0.0 archive](Operating%20Systems/CIS-Microsoft-Windows-Server-2022-Stand-alone-v2.0.0-archive) | 342 | 257 | PowerShell |
-| [Microsoft Windows Server 2022 Stand alone v2.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2022-Stand-alone-v2.0.1) | 342 | 257 | PowerShell |
-| [Microsoft Windows Server 2022 v5.1.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2022-v5.1.0) | 408 | 301 | PowerShell |
-| [Microsoft Windows Server 2025 Stand alone v2.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2025-Stand-alone-v2.0.0) | 361 | 276 | PowerShell |
-| [Microsoft Windows Server 2025 v2.1.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2025-v2.1.1) | 428 | 321 | PowerShell |
+| [Microsoft Windows Server 2022 Stand alone v2.0.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2022-Stand-alone-v2.0.1) | 342 | 327 | PowerShell |
+| [Microsoft Windows Server 2022 v5.1.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2022-v5.1.0) | 408 | 384 | PowerShell |
+| [Microsoft Windows Server 2025 Stand alone v2.0.0](Operating%20Systems/CIS-Microsoft-Windows-Server-2025-Stand-alone-v2.0.0) | 361 | 345 | PowerShell |
+| [Microsoft Windows Server 2025 v2.1.1](Operating%20Systems/CIS-Microsoft-Windows-Server-2025-v2.1.1) | 428 | 404 | PowerShell |
 | [Microsoft Windows XP v3.1.0 archive](Operating%20Systems/CIS-Microsoft-Windows-XP-v3.1.0-archive) | 249 | 0 | remediation.md |
 | [Oracle Linux 10 v1.0.0](Operating%20Systems/CIS-Oracle-Linux-10-v1.0.0) | 328 | 75 | shell script |
 | [Oracle Linux 6 v2.0.0 archive](Operating%20Systems/CIS-Oracle-Linux-6-v2.0.0-archive) | 242 | 48 | shell script |

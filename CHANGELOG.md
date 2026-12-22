@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- `-Undo` in those scripts reads the backup file in a way that works in both Windows PowerShell 5.1 and PowerShell 7.
 - **Ready settings that could break a system.** The DoD PKI settings in the Ubuntu 20.04 STIG (4.6), Ubuntu 24.04 STIG (1.102) and Debian 11 STIG (4.6) commented out every certificate authority in `/etc/ca-certificates.conf`, which breaks HTTPS and `apt` unless the DoD certificates are installed. They are now **review**.
 - `sed -iE` in the Ubuntu 20.04 and Debian 11 STIG scripts is now `sed -i -E`. sed read `E` as a backup suffix, so the command failed.
 - `find ... -perm /022 -type d -exec chmod -R 755` in five STIG settings no longer uses `-R`, which could reset every file in a system folder to 755 and strip setuid from `sudo` and `passwd`.
@@ -24,6 +25,9 @@
 
 ### Added
 
+- Windows 10, 11 and Server 2016 to 2025 scripts now also set password and lockout policy, user rights (`secedit`) and audit policy (`auditpol`). They work with `-Audit`, `-WhatIf` and `-Undo`, and a value that is already stricter is kept.
+- `-Only` in those scripts runs settings by number. Settings that can lock people out are marked review and need it.
+- `tools/test_windows.ps1` also applies four settings on the runner, audits them and undoes them.
 - `check_repo.py` checks: every older version must be labelled archive, one product must not be spelled two ways, file names must follow `CIS_<Product>_Benchmark_v<version>`, and ready settings must not contain commands known to break systems. The `BENCHMARKS.md` section check, which always passed, now checks each row's section.
 - CI: ShellCheck, PSScriptAnalyzer, script tests on Ubuntu 22.04, Debian 12 and Rocky Linux 9 (`tools/test_linux.sh`), and an `-Audit` and `-WhatIf` run on Windows Server 2025 (`tools/test_windows.ps1`).
 - CI uses `actions/checkout` v6.1.0, pinned to its commit, with `persist-credentials: false`. `jsonschema` is pinned in `tools/requirements.txt`, and Dependabot keeps both up to date.
