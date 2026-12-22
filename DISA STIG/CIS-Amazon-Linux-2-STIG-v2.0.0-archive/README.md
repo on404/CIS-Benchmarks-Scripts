@@ -8,9 +8,9 @@ Working files for the CIS Amazon Linux 2 STIG Benchmark v2.0.0 (archived).
 | --- | --- |
 | `CIS_Amazon_Linux_2_STIG_Benchmark_v2.0.0_ARCHIVE.xlsx` | All 380 recommendations with their audit and remediation details |
 | `CIS_Amazon_Linux_2_STIG_Benchmark_v2.0.0_ARCHIVE.json` | The same recommendations as JSON |
-| `l1_amazon_linux_2_stig_v2.sh` | Shell script: 25 ready to run, 126 to review first |
+| `l1_amazon_linux_2_stig_v2.sh` | Shell script: 23 ready to run, 128 to review first |
 | `l2_amazon_linux_2_stig_v2.sh` | Shell script: 2 ready to run, 9 to review first |
-| `stig_amazon_linux_2_stig_v2.sh` | Shell script: 4 ready to run, 85 to review first |
+| `stig_amazon_linux_2_stig_v2.sh` | Shell script: 3 ready to run, 86 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -50,7 +50,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 
 `--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (217)
+## Review first (220)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
@@ -79,6 +79,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 1.5.3 | Ensure address space layout randomization (ASLR) is enabled (Automated) | it also needs file content or a setting that is not a command |
 | 1.5.4 | Ensure prelink is not installed (Automated) | it removes software, so check that nothing needs it |
 | 1.5.6 | Ensure the Ctrl-Alt-Delete key sequence is disabled. (Automated) | it also needs file content or a setting that is not a command |
+| 1.5.8 | Ensure DNS is servers are configured (Automated) | it empties the DNS settings, so names stop working unless this machine resolves them itself |
 | 1.5.9 | Ensure NIST FIPS-validated cryptography is configured (Automated) | part of it is file content or output, not a command; it also needs file content or a setting that is not a command; a mistake can block sign-in or start-up |
 | 1.6.1.2 | Ensure SELinux is not disabled in bootloader configuration (Automated) | a long script had wrapped lines; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up |
 | 1.6.1.4 | Ensure the SELinux mode is enforcing or permissive (Automated) | it also needs file content or a setting that is not a command; it has alternatives or conditions; a file has to be edited |
@@ -171,11 +172,13 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 3.5.3.2.3 | Ensure iptables rules exist for all open ports (Automated) | it has a placeholder to fill in; a firewall change can cut off remote access |
 | 3.5.3.2.4 | Ensure iptables default deny firewall policy (Automated) | a firewall change can cut off remote access |
 | 3.5.3.2.5 | Ensure iptables rules are saved (Automated) | part of it is file content or output, not a command; it also needs file content or a setting that is not a command; the next step depends on what the command shows; a firewall change can cut off remote access |
+| 3.5.3.2.6 | Ensure iptables is enabled and running (Automated) | a firewall change can cut off remote access |
 | 3.5.3.3.1 | Ensure ip6tables loopback traffic is configured (Automated) | a firewall change can cut off remote access |
 | 3.5.3.3.2 | Ensure ip6tables outbound and established connections are configured (Manual) | CIS marks it as Manual; a firewall change can cut off remote access |
 | 3.5.3.3.3 | Ensure ip6tables firewall rules exist for all open ports (Automated) | it has a placeholder to fill in; a firewall change can cut off remote access |
 | 3.5.3.3.4 | Ensure ip6tables default deny firewall policy (Automated) | a firewall change can cut off remote access |
 | 3.5.3.3.5 | Ensure ip6tables rules are saved (Automated) | part of it is file content or output, not a command; it also needs file content or a setting that is not a command; the next step depends on what the command shows; a firewall change can cut off remote access |
+| 3.5.3.3.6 | Ensure ip6tables is enabled and running (Automated) | a firewall change can cut off remote access |
 | 4.1.1.3 | Ensure auditing for processes that start prior to auditd is enabled (Automated) | a long script had wrapped lines; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up |
 | 4.1.2.4 | Ensure system notification is sent out when volume is 75% full (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command |
 | 4.1.2.7 | Ensure audit_backlog_limit is sufficient (Automated) | a long script had wrapped lines; it also needs file content or a setting that is not a command; a file has to be edited; a mistake can block sign-in or start-up |

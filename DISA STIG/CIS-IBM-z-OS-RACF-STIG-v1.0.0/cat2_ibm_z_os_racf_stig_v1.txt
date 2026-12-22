@@ -1,0 +1,343 @@
+* CIS IBM z OS RACF STIG Benchmark v1.0.0 - CAT II
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 1.7,1.9
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 1.7 | review | RACF-ES-000040 IBM RACF emergency USERIDs must be properly defined. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ALU UAUDIT
+
+* === 1.9 | review | RACF-ES-000060 IBM RACF must protect memory and privileged program dumps in accordance with proper security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF FACILITY IEAABD.** UACC(NONE) OWNER(owner group) AUDIT(ALL(READ)) IEAABD.DMPAUTH. READ access is limited to authorized users that have a valid job duties requirement for access. WRITE or greater access will be restricted to system programming personnel and access will be logged.
+* RDEF FACILITY IEAABD.DMPAUTH.** UACC(NONE) OWNER(owner group)
+* PERMIT IEAABD.DMPAUTH.** CLASS(FACILITY) ID(authusers) ACCESS(READ)
+* PERMIT IEAABD.DMPAUTH.** CLASS(FACILITY) ID(syspsmpl) ACCESS(UPDATE) IEAABD.DMPAKEY. access will be restricted to system programming personnel and access will be logged.
+* RDEF FACILITY IEAABD.DMPAKEY.** UACC(NONE) OWNER(owner group)
+* PERMIT IEAABD.DMPAKEY.** CLASS(FACILITY) ID(syspsmpl) ACCESS(READ)
+
+* === 1.10 | review | RACF-ES-000070 IBM z/OS system commands must be properly protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF OPERCMDS MVS.** UACC(NONE) OWNER() AUDIT(ALL(READ)) DATA("set up deny-by-default profile')
+* RDEF OPERCMDS UACC(NONE) OWNER() AUDIT(ALL(READ))
+* PERMIT CLASS(OPERCMDS) ID() ACCESS()
+
+* === 1.11 | review | RACF-ES-000080 IBM RACF must properly define users that have access to the CONSOLE resource in the TSOAUTH resource class. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF GLOBAL OPERCMDS ADDMEM(MVS.MCSOPER.&RACUID/READ)
+
+* === 1.16 | review | RACF-ES-000130 IBM RACF started tasks defined with the trusted attribute must be justified. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RALT STARTED STDATA(TRUSTED(NO))
+* RALT STARTED STDATA(PRIVILEGED(NO))
+
+* === 1.17 | review | RACF-ES-000140 IBM RACF USERIDs possessing the Tape Bypass Label Processing (BLP) privilege must be justified. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* PE ICHBLP CL(FACILITY) id() DELETE
+
+* === 1.18 | review | RACF-ES-000150 IBM RACF DASD volume-level protection must be properly defined. (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RDEF DASDVOL ** UACC(NONE) OWNER(<StgMgmtGrp>) AUDIT(ALL(READ)). More specific "DASDVOL" profiles should be defined to protect groups of "DASDVOLs". A sample command to create a profile protecting all DASDVOLs beginning with "SYS" is provided here:
+* RDEF DASDVOL SYS* UACC(NONE) OWNER(<StgMgmtGrp>) AUDIT(ALL(READ)). Permission can be granted to "DASDVOL" profiles. A sample command is provided here:
+* PE SYS* CLASS(DASDVOL) ID() ACCESS(ALTER)
+* RALT DASDVOL NOWARN.
+
+* === 1.19 | review | RACF-ES-000160 IBM Sensitive Utility Controls must be properly defined and protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF PROGRAM AHLGTF ADDMEM('SYS1.LINKLIB'//NOPADCHK) -
+* PERMIT AHLGTF CLASS(PROGRAM) ID(stcgsmpl)
+
+* === 1.20 | review | RACF-ES-000170 IBM RACF Global Access Checking must be restricted to appropriate classes and resources. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RALT GLOBAL class-name
+
+* === 1.27 | review | RACF-ES-000240 IBM RACF batch jobs must be properly secured. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEFINE SURROGAT execution-userid.SUBMIT UACC(NONE)
+* PERMIT execution-userid.SUBMIT CLASS(SURROGAT)
+
+* === 1.28 | review | RACF-ES-000250 IBM RACF batch jobs must be protected with propagation control. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF PROPCNTL controlm UACC(NONE) OWNER(ADMIN)
+
+* === 1.39 | review | RACF-ES-000365 The IBM RACF System REXX IRRPHREX security data set must be properly protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ad 'sys3.racf.rexxlib.' uacc(none) owner(sys3) -
+
+* === 1.45 | review | RACF-ES-000410 IBM z/OS MCS consoles access authorization(s) for CONSOLE resource(s) must be properly protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF CONSOLE MMDMST UACC(NONE) OWNER(syspsmpl)
+* RDEF CONSOLE MMD041 UACC(NONE) OWNER(syspsmpl)
+* RDEF CONSOLE MMDSCN UACC(NONE) OWNER(syspsmpl)
+* RDEF CONSOLE ** UACC(NONE) OWNER(syspsmpl) DATA(** represents all consoles not specifically defined)
+* PE MMDMST CL(CONSOLE) ID(mmdmst)
+* PE MMDSCN CL(CONSOLE) ID(mmdscn)
+* PE MMD041 CL(CONSOLE) ID(mmd041)
+* PE MMDMST CL(CONSOLE) ID(syspsmpl opersmpl)
+* PE MMDSCN CL(CONSOLE) ID(syspsmpl opersmpl)
+* PE MMD041 CL(CONSOLE) ID(syspsmpl opersmpl)
+
+* === 1.48 | review | RACF-ES-000440 The IBM RACF JES(BATCHALLRACF) SETROPTS value must be set to JES(BATCHALLRACF). (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS value to be set to
+
+* === 1.49 | review | RACF-ES-000460 The IBM z/OS JES(XBMALLRACF) SETROPTS value must be set to JES(XBMALLRACF). (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS value to be set to JES(XBMALLRACF).
+
+* === 1.51 | review | RACF-ES-000480 The IBM RACF PASSWORD(REVOKE) SETROPTS value must be specified to revoke the userid after three invalid logon attempts. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS value is set to "1" or "2". This specifies
+
+* === 1.68 | review | RACF-ES-000670 IBM RACF assignment of the RACF OPERATIONS attribute to individual userids must be fully justified. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ALU NOOPERATIONS
+
+* === 1.70 | review | RACF-ES-000690 IBM z/OS must properly protect MCS console userid(s). (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* PERMIT MVS.CONTROL.** CL(OPERCMDS) ID(consautolog) ACCESS(READ)
+* PERMIT MVS.DISPLAY.** CL(OPERCMDS) ID(consautolog) ACCESS(READ)
+* PERMIT MVS.MONITOR.** CL(OPERCMDS) ID(consautolog) ACCESS(READ)
+* PERMIT MVS.STOPMN.** CL(OPERCMDS) ID(consautolog) ACCESS(READ)
+* PERMIT consname CL(CONSOLE) ID(consname)
+
+* === 1.72 | review | RACF-ES-000710 IBM interactive USERIDs defined to RACF must have the required fields completed. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ALU RESUME
+
+* === 1.73 | review | RACF-ES-000720 IBM z/OS Started Tasks must be properly identified and defined to RACF. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF STARTED .** UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ))
+
+* === 1.80 | review | RACF-ES-000790 The IBM RACF SETROPTS PASSWORD(MINCHANGE) value must be set to 1. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS value number to "1". This specifies
+* SETROPTS PASSWORD(MINCHANGE(1))
+
+* === 1.81 | review | RACF-ES-000800 IBM RACF SETROPTS PASSWORD(INTERVAL) must be set to 60 days. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS value to "060" days. This specifies the
+
+* === 1.82 | review | RACF-ES-000810 The IBM RACF PASSWORD(HISTORY) SETROPTS value must be set to five or more. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS value is set to a minimum of "5".
+
+* === 1.85 | review | RACF-ES-000850 IBM RACF DASD Management USERIDs must be properly controlled. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ALU NOOPERATIONS
+* ALU NOPASS NOOIDCARD
+
+* === 1.96 | review | RACF-FT-000100 The IBM z/OS FTP server daemon must be defined with proper security parameters. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* AU FTPD NAME('STC, FTP Daemon') NOPASSWORD NOOIDCARD DFLTGRP(STCTCPX) OWNER(STCTCPX) OMVS(UID(0) HOME('/') PROGRAM('/bin/sh'))
+* RDEF STARTED FTPD.** UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) STDATA(USER(=MEMBER) GROUP(STCTCPX) TRACE(YES))
+
+* === 1.100 | review | RACF-IC-000020 IBM Integrated Crypto Service Facility (ICSF) install data sets are not properly protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ad 'SYS1.CSF.**' uacc(none) owner(sys1) -
+* audit(success(update) failures(read)) -
+* data('Vendor DS Profile: icsf')
+* pe 'SYS1.CSF.**' id(syspaudt tstcaudt) acc(a)
+* pe 'SYS1.CSF.**' id(icsfusrs) acc(r)
+* ad 'sys1.csf.scsfmod0.**' owner(sys1)
+* data('apf auth icsf ds') -
+* audit(success(update) failures(read)) uacc(none)
+* pe 'sys1.csf.scsfmod0.**' id(syspaudt tstcaudt) acc(a)
+* setr generic(dataset) refresh
+
+* === 1.101 | review | RACF-IC-000030 IBM Integrated Crypto Service Facility (ICSF) STC data sets must be properly protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ad 'sys3.csf.**' uacc(none) owner(sys3) -
+* audit(failures(read)) -
+* data('ICSF Output Data')
+* pe 'sys3.csf.**' id(syspaudt) acc(a)
+* pe 'sys3.csf.**' id(tstcaudt) acc(a)
+* pe 'sys3.csf.**' id(icsfstc) acc(a)
+* pe 'sys3.csf.**' id(audtaudt) acc(r)
+
+* === 1.109 | review | RACF-JS-000040 IBM z/OS JES2 output devices must be controlled in accordance with the proper security requirements. (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* setr classact(writer)
+* setr gencmd(writer) generic(writer)
+* setr raclist(writer)
+* RDEF WRITER JES2.** owner(admin) AUDIT(ALL) UACC(NONE) -
+* data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.LOCAL.** owner(admin) AUDIT(ALL) UACC(NONE) -data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.LOCAL.OFF*.JT owner(admin) audit(ALL) UACC(NONE) -data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.LOCAL.OFF*.ST owner(admin) audit(ALL) UACC(NONE) -data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.LOCAL.PRT* owner(admin) audit(ALL) UACC(NONE) -data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.LOCAL.PUN* owner(admin) audit(ALL) UACC(NONE) -data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.NJE.** owner(admin) audit(ALL) UACC(NONE) -
+* data('Reference SRR PDI ZJES0031')
+* RDEF WRITER JES2.RJE.** owner(admin) audit(ALL) UACC(NONE) -
+* data('Reference SRR PDI ZJES0031')
+* pe JES2.** cl(writer) id(<syspsmpl>)
+* pe JES2.LOCAL.** cl(writer) id(<syspsmpl>)
+* pe JES2.LOCAL.OFF*.JT cl(writer) id(<syspsmpl>)
+* pe JES2.LOCAL.OFF*.ST cl(writer) id(<syspsmpl>)
+* pe JES2.LOCAL.PRT* cl(writer) id(<syspsmpl>)
+* pe JES2.LOCAL.PUN* cl(writer) id(<syspsmpl>)
+* pe JES2.NJE.** cl(writer) id(<syspsmpl>)
+* pe JES2.RJE.** cl(writer) id(<syspsmpl>)
+* setr racl(writer) Ref
+
+* === 1.112 | review | RACF-JS-000070 IBM z/OS JESNEWS resources must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF OPERCMDS JES2.UPDATE.JESNEWS UACC(NONE) OWNER(ADMIN)
+* PERMIT JES2.UPDATE.JESNEWS CLASS(OPERCMDS) ID() ACCESS(CONTROL)
+
+* === 1.113 | review | RACF-JS-000080 IBM z/OS JESTRACE and/or SYSLOG resources must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it has alternatives: use only one; it can change who has access
+* RDEFINE JESSPOOL localnodeid.JES2.$TRCLOG.*.** audit(failures(read)) UACC(none) -
+* RDEFINE JESSPOOL localnodeid.+MASTER+.SYSLOG..** audit(failures(read)) UACC(none) -
+* RDEFINE JESSPOOL localnodeid.+BYPASS+.SYSLOG..** audit(failures(read)) UACC(none) -
+* PE localnodeid.JES2.$TRCLOG.** cl(jesspool) id( ) acc(a)
+* PE localnodeid.+MASTER+.SYSLOG..** cl(jesspool) id( ) acc(a)
+* PE localnodeid.+MASTER+.SYSLOG..** cl(jesspool) id( ) acc(r)
+* PE localnodeid.+BYPASS+.SYSLOG..** cl(jesspool) id( ) acc(a)
+* PE localnodeid.+BYPASS+.SYSLOG..** cl(jesspool) id( ) acc(r)
+
+* === 1.114 | review | RACF-JS-000090 IBM z/OS JES2 spool resources must be controlled in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF JESSPOOL localnodeid.** UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('PROTECT JESSPOOL AT HIGH LEVEL, REF ZJES0046')
+* PE localnodeid.** CL(JESSPOOL) ID(syspsmpl) ACC(A)
+* RDEF JESSPOOL localnode.userid.jobname.jobid.dsnumber.name -
+* PE localnode.userid.jobname.jobid.dsnumber.name CL(JESSPOOL)
+
+* === 1.115 | review | RACF-JS-000100 IBM z/OS JES2 system commands must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF OPERCMDS JES2.** UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('REQUIRED BY SRR PDI ZJES0052')
+* RDEF OPERCMDS JES2..** UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('REQUIRED BY SRR PDI ZJES0052')
+* PE JES2..** CL(OPERCMDS) ID() ACC(U)
+
+* === 1.116 | review | RACF-JS-000110 IBM z/OS surrogate users must be controlled in accordance with proper security requirements. (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* RDEF SURROGAT .SUBMIT UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) DATA('SUBMIT JOBS FOR , REFERENCE ZJES0060')
+* PE .SUBMIT CL(SURROGAT) ID(<authorized user such as CONTROLM>)
+
+* === 1.117 | review | RACF-JS-000120 IBM z/OS RJE workstations and NJE nodes must be controlled in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* PE RMT777 CL(JESINPUT) ID(RMT777)
+* RDEF FACILITY RJE.RMT777 UACC(NONE) OWNER(ADMIN) DATA('COMPLY WITH ZJES0011 FOR RJE 777')
+
+* === 1.169 | review | RACF-SL-000030 The IBM z/OS Syslog daemon must be properly defined and secured. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* AU SYSLOGD NAME('stc, tcpip') NOPASSWORD NOOIDCARD DFLTGRP(STC) -
+* OWNER(STC) DATA('Reference ISLG0020 for proper setup ')
+* ALU SYSLOGD DFLTGRP(stctcpx)
+* ALU SYSLOGD OMVS(UID(0) HOME('/') PROGRAM('/bin/sh'))
+* CO SYSLOGD GROUP(stctcpx) OWNER(stctcpx)
+
+* === 1.170 | review | RACF-SM-000010 IBM z/OS DFSMS Program Resources must be properly defined and protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF PROGRAM ACBFUTO2 ADDMEM('SYS1.DSF.DGTLLIB'//NOPADCHK) -
+* DATA('ADDED PER SRR PDI ZSMS0012 ') -
+* AUDIT(FAILURE(READ)) UACC(NONE) OWNER(ADMIN)
+* PERMIT ACBFUTO2 CLASS(PROGRAM) ID(********)
+
+* === 1.171 | review | RACF-SM-000020 IBM z/OS DFSMS control data sets must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* AD 'sys3.dfsms.mmd.commds.**' UACC(NONE) OWNER(SYS3) AUDIT(ALL(READ)) DATA('PROTECTED PER ZSMS0020')
+* PE 'sys3.dfsms.mmd.commds.**' ID(<syspsmpl>) ACC(A)
+
+* === 1.173 | review | RACF-SM-000040 IBM z/OS DFSMS resources must be protected in accordance with the proper security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF FACILITY STGADMIN.** OWNER(ADMIN) -
+* UACC(NONE) AUDIT(ALL(READ))
+* RDEF FACILITY STGADMIN.IGG.CATALOG.SECURITY.CHANGE OWNER(ADMIN) -
+* UACC(NONE) AUDIT(ALL(READ))
+* RDEF FACILITY STGADMIN.DPDSRN.olddsname OWNER(ADMIN) -
+* UACC(NONE) AUDIT(ALL(READ))
+* PE STGADMIN.DPDSRN.olddsname CL(FACILITY) ID(syspsmpl)
+* RDEF FACILITY STGADMIN.IGD.ACTIVATE.CONFIGURATION OWNER(ADMIN) -
+* UACC(NONE) AUDIT(ALL(READ))
+* PE STGADMIN.IGD.ACTIVATE.CONFIGURATION CL(FACILITY) ID(syspsmpl)
+* RDEF FACILITY STGADMIN.IGG.DEFDEL.UALIAS OWNER(ADMIN) -
+* UACC(NONE) AUDIT(ALL(READ))
+* PE STGADMIN.IGG.DEFDEL.UALIAS CL(FACILITY) ID(secasmpl)
+* PE STGADMIN.IGG.DEFDEL.UALIAS CL(FACILITY) ID(secdsmpl)
+* PE STGADMIN.IGG.DEFDEL.UALIAS CL(FACILITY) ID(syspsmpl)
+* RDEF FACILITY STGADMIN.ADR.COPY.CNCURRNT.** OWNER(ADMIN) -
+* UACC(NONE) AUDIT(FAILURE(READ))
+* PE STGADMIN.ADR.COPY.CNCURRNT.** CL(FACILITY) ID(endusers)
+* RDEF FACILITY STGADMIN.IDC.DCOLLECT.** OWNER(ADMIN) -
+* UACC(NONE) AUDIT(FAILURE(READ))
+* PE STGADMIN.IDC.DCOLLECT.** CL(FACILITY) ID(appssmpl)
+* PE STGADMIN.IDC.DCOLLECT.** CL(FACILITY) ID(autosmpl)
+* PE STGADMIN.IDC.DCOLLECT.** CL(FACILITY) ID(dasbsmpl)
+* PE STGADMIN.IDC.DCOLLECT.** CL(FACILITY) ID(dasdsmpl)
+* PE STGADMIN.IDC.DCOLLECT.** CL(FACILITY) ID(syspsmpl)
+* RDEF FACILITY STGADMIN.ARC.CANCEL.** OWNER(ADMIN) -
+* UACC(NONE) AUDIT(FAILURE(READ))
+* PE STGADMIN.ARC.CANCEL.** CL(FACILITY) ID(appssmpl)
+* PE STGADMIN.ARC.CANCEL.** CL(FACILITY) ID(dasbsmpl)
+* PE STGADMIN.ARC.CANCEL.** CL(FACILITY) ID(dasdsmpl)
+* PE STGADMIN.ARC.CANCEL.** CL(FACILITY) ID(syspsmpl)
+* RDEF FACILITY STGADMIN.ADR.** OWNER(ADMIN) -
+* UACC(NONE) AUDIT(FAILURE(READ))
+* PE STGADMIN.ADR.** CL(FACILITY) ID(dasbsmpl)
+* PE STGADMIN.ADR.** CL(FACILITY) ID(dasdsmpl)
+* PE STGADMIN.ADR.** CL(FACILITY) ID(syspsmpl)
+* RDEF FACILITY STGADMIN.ADR.STGADMIN.** OWNER(ADMIN) -
+* UACC(NONE) AUDIT(ALL(READ))
+* PE STGADMIN.ADR.STGADMIN.** CL(FACILITY) ID(dasbsmpl)
+* PE STGADMIN.ADR.STGADMIN.** CL(FACILITY) ID(dasdsmpl)
+* PE STGADMIN.ADR.STGADMIN.** CL(FACILITY) ID(syspsmpl)
+
+* === 1.179 | review | RACF-TC-000040 IBM z/OS TCP/IP resources must be properly protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF SERVAUTH EZB.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ))
+* RDEF SERVAUTH EZB.CSSMTP.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ)) RDEF SERVAUTH EZB.CSSMTP.sysname.writername.JESnode UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ))
+* RDEF SERVAUTH EZB.FTP.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ))
+* RDEF SERVAUTH EZB.NETACCESS.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ)) RDEF SERVAUTH EZB.PORTACCESS.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ)) RDEF SERVAUTH EZB.STACKACCESS.** UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ)) RDEF SERVAUTH EZB.INITSTACK.**  UACC(NONE) OWNER(ADMIN) AUDIT(FAILURE(READ)) PE EZB.CSSMTP.sysname.writername.JESnode CL(SERVAUTH) ID(authusers) ACC(READ) PE EZB.FTP.** CL(SERVAUTH) ID(authusers) ACC(READ)
+* PE EZB.FTP.sysname.ftpstc.ACCESS.HFS CL(SERVAUTH) ID(ftpprofile) ACC(READ) PE EZB.NETACCESS.** CL(SERVAUTH) ID(authusers) ACC(READ)
+* PE EZB.PORTACCESS.** CL(SERVAUTH) ID(authusers) ACC(READ)
+* PE EZB.STACKACCESS.** CL(SERVAUTH) ID(authusers) ACC(READ)
+* PE EZB.STACKACCESS.sysname.TCPIP CL(SERVAUTH) ID(ftpprofile) ACC(READ)
+* PE EZB.INITSTACK.** CL (SERVAUTH) ID(authusers)  ACC(READ)
+
+* === 1.181 | review | RACF-TC-000065 IBM z/OS started tasks for the Base TCP/IP component must be defined in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ADDUSER TCPIP NAME('STC, TCPIP') NOPASS DFLTGRP(STCTCPX)
+* RDEFINE STARTED TCPIP.** UACC(NONE) OWNER(ADMN) AUDIT(ALL(READ)) STDATA(USER(TCPIP) GROUP(STCTCPX) TRACE(YES))
+* RDEF STARTED EZAZSSI.** UACC(NONE) OWNER(ADMIN) AUDIT(ALL(READ)) STDATA(USER(EZAZSSI) GROUP(STCTCPX) TRACE(YES))
+
+* === 1.197 | review | RACF-US-000070 IBM z/OS UNIX resources must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF SURROGAT BPX.SRV.user UACC(NONE) OWNER(ADMIN)
+* RDEF SURROGAT BPX.SRV.user UACC(NONE) OWNER(ADMIN)
+* PE BPX.SRV.user CL(SURROGAT) ID()
+
+* === 1.206 | review | RACF-US-000160 IBM z/OS default profiles must be defined in the corresponding FACILITY Class Profile for classified systems. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* AU OEDFLTU DFLTGRP(OEDFLTG) NAME('OE DEFAULT USER') NOPASS -
+* OMVS(UID(99999) HOME('/u/oeflt') PROGRAM('/bin/echo')) -
+* DATA('DEFAULT OMVSUSERID ADDED WITH SOER5')
+* RDEF FACILITY BPX. UNIQUE.USER APPLDATA() -
+* DATA('ADDED TO SUPPORT THE DEFAULT USER') UACC(NONE) OWNER(ADMIN)
+* SETR RACLIST(FACILITY) REFRESH
+
+* === 1.221 | review | RACF-VT-000010 IBM z/OS System datasets used to support the VTAM network must be properly secured. (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* AD 'SYS1.VTAM*.**' UACC(NONE) OWNER(SYS1) -
+* AUDIT(SUCCESS(UPDATE) FAILURES(READ)) -
+* DATA('IBM VTAM DS PROFILE: REF SRR PDI ZVTM0018')
+* PE 'SYS1.VTAM.**' ID(<syspsmpl>) ACC(A)
+* AD 'SYS1.VTAMLIB.**' UACC(NONE) OWNER(SYS1) -
+* AUDIT(SUCCESS(UPDATE) FAILURES(READ)) -
+* DATA('IBM VTAM APF DS PROFILE: REF SRR PDI ZVTM0018')
+* PE 'SYS1.VTAMLIB.**' ID(<syspsmpl>) ACC(A)
+* AD 'SYS1.VTAM.SISTCLIB.**' UACC(NONE) OWNER(SYS1) -
+* AUDIT(SUCCESS(UPDATE) FAILURES(READ)) -
+* DATA('IBM VTAM APF DS PROFILE: REF SRR PDI ZVTM0018')
+* PE 'SYS1.VTAM.SISTCLIB.**' ID(<syspsmpl>) ACC(A)
+* AD 'SYS3.VTAM.**' UACC(NONE) OWNER(SYS3) -
+* AUDIT(SUCCESS(UPDATE) FAILURES(READ)) -
+* DATA('VTAM CUSTOMIZED DS: REF SRR PDI ZVTM0018')
+* PE 'SYS3.VTAM.**' ID(<syspsmpl>) ACC(A)
+* AD 'SYS3.VTAMLIB.**' UACC(NONE) OWNER(SYS3) -
+* AUDIT(SUCCESS(UPDATE) FAILURES(READ)) -
+* DATA('IBM VTAM APF DS PROFILE: REF SRR PDI ZVTM0018')
+* PE 'SYS3.VTAMLIB.**' ID(<syspsmpl>) ACC(A)
+* SETR GENERIC(DATASET) REFRESH

@@ -50,7 +50,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 
 `--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (233)
+## Review first (234)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
@@ -59,6 +59,8 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 1.1.1.3 | Ensure hfs kernel module is not available (Automated) | a long script had wrapped lines |
 | 1.1.1.4 | Ensure hfsplus kernel module is not available (Automated) | a long script had wrapped lines |
 | 1.1.1.5 | Ensure jffs2 kernel module is not available (Automated) | a long script had wrapped lines |
+| 1.1.1.6 | Ensure overlayfs kernel module is not available (Automated) | the commands were damaged when copied from the PDF |
+| 1.1.1.7 | Ensure squashfs kernel module is not available (Automated) | the commands were damaged when copied from the PDF |
 | 1.1.1.8 | Ensure udf kernel module is not available (Automated) | a long script had wrapped lines |
 | 1.1.1.9 | Ensure usb-storage kernel module is not available (Automated) | a long script had wrapped lines |
 | 1.1.2.1.1 | Ensure /tmp is a separate partition (Automated) | it also needs file content or a setting that is not a command |
@@ -221,6 +223,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 4.5.2 | Ensure system accounts are secured (Automated) | a long script had wrapped lines; it has a placeholder to fill in; it restarts the computer or removes data; a mistake can block sign-in or start-up |
 | 4.5.3 | Ensure default group for the root account is GID 0 (Automated) | a mistake can block sign-in or start-up |
 | 4.5.4 | Ensure default user umask is 027 or more restrictive (Automated) | it also needs file content or a setting that is not a command; it has alternatives or conditions; a file has to be edited; the next step depends on what the command shows |
+| 4.6 | Ensure /etc/ssl/certs only contains certificate files whose sha256 fingerprint match the fingerprint of DoD PKI-established certificate authorities (Automated) | it turns off every trusted certificate authority except DoD PKI, so HTTPS and apt stop working unless the DoD certificates are installed first |
 | 5.1.1.1.2 | Ensure systemd-journal-remote is configured (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command; a file has to be edited |
 | 5.1.1.1.3 | Ensure systemd-journal-remote is enabled (Manual) | CIS marks it as Manual |
 | 5.1.1.3 | Ensure journald is configured to compress large log files (Automated) | it also needs file content or a setting that is not a command; a file has to be edited |
@@ -285,8 +288,6 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 6.2.4 | Ensure shadow group is empty (Automated) | it has a placeholder to fill in; a mistake can block sign-in or start-up |
 | 6.2.11 | Ensure local interactive user home directories are configured (Automated) | a long script had wrapped lines; it has alternatives or conditions; a file has to be edited; a mistake can block sign-in or start-up |
 | 6.2.12 | Ensure local interactive user dot files access is configured (Automated) | a long script had wrapped lines; a mistake can block sign-in or start-up |
-| 1.1.1.6 | Ensure overlayfs kernel module is not available (Automated) | the commands were damaged when copied from the PDF |
-| 1.1.1.7 | Ensure squashfs kernel module is not available (Automated) | the commands were damaged when copied from the PDF |
 
 ## Not in the scripts (85)
 

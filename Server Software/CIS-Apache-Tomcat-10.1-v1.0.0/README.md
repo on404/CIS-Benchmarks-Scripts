@@ -8,8 +8,8 @@ Working files for the CIS Apache Tomcat 10.1 Benchmark v1.0.0.
 | --- | --- |
 | `CIS_Apache_Tomcat_10.1_Benchmark_v1.0.0.xlsx` | All 61 recommendations with their audit and remediation details |
 | `CIS_Apache_Tomcat_10.1_Benchmark_v1.0.0.json` | The same recommendations as JSON |
-| `l1_aparch_tomcat_10_1_v1.sh` | Shell script: 0 ready to run, 17 to review first |
-| `l2_aparch_tomcat_10_1_v1.sh` | Shell script: 0 ready to run, 6 to review first |
+| `l1_apache_tomcat_10_1_v1.sh` | Shell script: 0 ready to run, 17 to review first |
+| `l2_apache_tomcat_10_1_v1.sh` | Shell script: 0 ready to run, 6 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -29,11 +29,11 @@ Working files for the CIS Apache Tomcat 10.1 Benchmark v1.0.0.
 Test on a virtual machine or take a backup first. Without `--apply` nothing is changed.
 
 ```bash
-./l1_aparch_tomcat_10_1_v1.sh --show                 # list the settings and their commands
-sudo ./l1_aparch_tomcat_10_1_v1.sh --apply           # run the ready settings
-sudo ./l1_aparch_tomcat_10_1_v1.sh --apply --only ID # run one setting, also a review one
-./l1_aparch_tomcat_10_1_v1.sh --check                 # audit: what passes and fails, nothing changed
-sudo ./l1_aparch_tomcat_10_1_v1.sh --undo BACKUP --apply # undo a run from its backup folder
+./l1_apache_tomcat_10_1_v1.sh --show                 # list the settings and their commands
+sudo ./l1_apache_tomcat_10_1_v1.sh --apply           # run the ready settings
+sudo ./l1_apache_tomcat_10_1_v1.sh --apply --only ID # run one setting, also a review one
+./l1_apache_tomcat_10_1_v1.sh --check                 # audit: what passes and fails, nothing changed
+sudo ./l1_apache_tomcat_10_1_v1.sh --undo BACKUP --apply # undo a run from its backup folder
 ```
 
 Each script holds only its own level, so for Level 2 run the Level 1 script as well.

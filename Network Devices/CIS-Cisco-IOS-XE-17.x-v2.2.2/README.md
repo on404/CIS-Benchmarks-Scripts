@@ -8,6 +8,8 @@ Working files for the CIS Cisco IOS XE 17.x Benchmark v2.2.2.
 | --- | --- |
 | `CIS_Cisco_IOS_XE_17.x_Benchmark_v2.2.2.xlsx` | All 84 recommendations with their audit and remediation details |
 | `CIS_Cisco_IOS_XE_17.x_Benchmark_v2.2.2.json` | The same recommendations as JSON |
+| `l1_cisco_ios_xe_17_x_v2.cfg` | Device commands: 72 settings to review first |
+| `l2_cisco_ios_xe_17_x_v2.cfg` | Device commands: 9 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -16,6 +18,16 @@ Working files for the CIS Cisco IOS XE 17.x Benchmark v2.2.2.
 | --- | --- |
 | L1 | 75 |
 | L2 | 9 |
+
+## Usage
+
+```bash
+python3 ../../tools/cis_commands.py l1_cisco_ios_xe_17_x_v2.cfg                 # list the settings
+python3 ../../tools/cis_commands.py l1_cisco_ios_xe_17_x_v2.cfg --only 1.1.1,1.1.2   # print the commands to paste
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+81 of the 84 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

@@ -3,12 +3,13 @@
 
     python3 tools/check_repo.py            all checks
     python3 tools/check_repo.py --quick    skip the bash syntax check of every setting
+    python3 tools/check_repo.py --shellcheck    also run ShellCheck on the commands of every ready setting
 
 Errors: broken folder layout or file names, BENCHMARKS.md out of step, JSON not matching
 schema/benchmark.schema.json, scripts without --check/--undo, ready settings that do not parse,
-typographic quotes in commands, risky commands in ready settings, file names with
+typographic quotes in commands, command files with a line that is not commented out, risky commands in ready settings, file names with
 leftovers (_PDF, __imported__, _Archive, V1.0), older versions not labelled archive,
-one product spelled two ways.
+one product spelled two ways, scripts whose shared code differs, ready settings that change nothing.
 Warnings: recommendations with no audit or remediation text.
 """
 import argparse
@@ -19,6 +20,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,9 +40,22 @@ RISKY = [
     (re.compile(r'\b(apt-get|apt|dnf|yum|tdnf|zypper)\s+(install|remove|purge|erase)\b'
                 r'(?![^\n]*\s(-y|--yes|--assumeyes|-n|--non-interactive)\b)'),
      'runs a package command without -y, so it stops at the prompt'),
+    (re.compile(r'>>\s*"?/etc/'), 'adds a line on every run; use cis_add_lines'),
+    (re.compile(r'>\s*/etc/resolv\.conf'), 'empties the DNS settings'),
+    (re.compile(r'l_value="[^"]*\|'), 'sets one of several values that CIS accepts, so it can replace a good one'),
+    (re.compile(r'(?:\bmkdir|-exec|>)[ \t]*$', re.M), 'has a command that was cut off at the end of a line'),
+    (re.compile(r'\[[A-Z][A-Z _]{3,}[\]}]'), 'has a placeholder to fill in'),
+    (re.compile(r'systemctl[^\n]*\b(enable|start)\b[^\n]*\bip6?tables\b'), 'starts a firewall, which can cut off remote access'),
+    (re.compile(r"\.keytab'|find (-L )?/ [^\n]*(-exec rm\b|\| xargs rm\b)"), 'deletes files that people may need to sign in, or outside the backup'),
 ]
+# A ready setting that only makes a service or the kernel read its files again changes nothing
+RELOAD = re.compile(r'^\s*(set -e|:|#.*|export .*|(sudo )?(sysctl --system|systemctl (daemon-reload|(re(start|load)|reload-or-restart) \S+)|'
+                    r'dconf update|augenrules --load))?\s*$')
 BAD_FILE_NAME = re.compile(r'(_PDF|_FINAL_UPDATE|__|\._|_Archive|_ARCHVE|_V\d+\.\d|[Bb]enchmarkv|_benchmark_|_BENCHMARK_)')
 QUICK = False
+
+SHELLCHECK = {}      # code of each ready setting: the first place that has it
+SHARED = collections.defaultdict(lambda: collections.defaultdict(list))     # kind of script: {shared code: scripts}
 
 errors = collections.defaultdict(list)
 warnings = collections.defaultdict(list)
@@ -135,13 +150,23 @@ def check_shell(rel, path, bash):
     m = re.search(r'^TOTAL=(\d+);', text, re.M)
     if not m or int(m.group(1)) != len(blocks):
         err('TOTAL does not match the number of settings', '%s: TOTAL=%s, %d settings' % (rel, m and m.group(1), len(blocks)))
+    # Everything around the settings must be the same in every script
+    rest = BLOCK.sub('', text)
+    rest = rest[rest.index('\nAPPLY=0;'):] if '\nAPPLY=0;' in rest else rest
+    rest = re.sub(r"(?m)^(NEED_ROOT=|NAME='|TOTAL=\d).*$", '', rest)
+    SHARED['shell'][re.sub(r'\n+', '\n', rest)].append(rel)
     ready = set()
     for b in blocks:
         where = '%s setting %s' % (rel, b.group('id'))
+        if re.search(r'(?m)^cis_sysctl \S+\.flush ', b.group('check') or ''):
+            err('check that can never pass', where)
         if TYPO.search(b.group('code')):
             err('typographic quotes or dashes in commands', where)
         if b.group('state') == 'ready':
             ready.add(b.group('id'))
+            SHELLCHECK.setdefault(b.group('code'), where)
+            if not b.group('check') and all(RELOAD.match(x) for x in b.group('code').split('\n')):
+                err('ready setting that only reloads a service and changes nothing', where)
             for pattern, why in RISKY:
                 if pattern.search(b.group('code')):
                     err('risky command in a ready setting (fix it or move it to review)', '%s: %s' % (where, why))
@@ -158,11 +183,72 @@ def check_shell(rel, path, bash):
 
 
 def check_powershell(rel, path):
-    text = read(path)
+    text = read(path).replace('\r\n', '\n')
+    if re.search('(?m)^    @\\{ Id = .*[\u2018\u2019]', text):
+        err('curly quote in a PowerShell text, which ends the text there', rel)
+    if 'function Restore-RegistryBackup' in text:
+        code = text[text.index('\n$script:Applied = 0\n'):]
+        code = re.sub(r"-Activity '(?:[^']|\'\')*'|'(?:[^']|\'\')* finished: '", '', code)
+        SHARED['PowerShell'][re.sub(r'\$[a-z0-9]+(hklm|hku|policy)\b', r'$\1', code)].append(rel)
+        if re.search(r"Value = '(does not exist|containing )", text):
+            err('PowerShell rule writes a description as the value', rel)
+        if re.search(r"(?m)^    @\{ Id = .*; Key = '[^']*(Criteria:|If the value|Value for )", text):
+            err('PowerShell rule with page text in the registry path', rel)
+        title = ''
+        for line in text.split('\n'):
+            if re.match(r'    # \d', line):
+                title = line
+            only = re.search(r'\((?:STIG )?(MS|DC)[ -]*only\)', title, re.I)
+            if only and line.startswith('    @{') and "Role = '%s'" % only.group(1).upper() not in line:
+                err('PowerShell rule for domain controllers or member servers without its role', '%s:%s' % (rel, title[5:80]))
+    if '  The commands from the benchmark, one setting at a time. Nothing changes without -Apply.' in text:
+        for p in ('[switch]$Apply', '[string[]]$Only', 'if ($Apply -and $chosen.Count -eq 0)'):
+            if p not in text:
+                err('PowerShell command script without -Apply and -Only', rel)
+                break
+        return
     for p in ('[switch]$Audit', '[string]$Undo', 'function Restore-RegistryBackup'):
         if p not in text:
             err('PowerShell script without -Audit and -Undo', rel)
             break
+
+
+def check_commands(rel, path, numbers):
+    """Device, SQL and system command files: every line must be commented out, so the file changes nothing."""
+    lines = read(path).split('\n')
+    mark = lines[0].split(' ')[0]
+    if mark not in ('!', '#', '--', '*'):
+        err('command file does not start with a comment', rel)
+        return
+    found = 0
+    for n, line in enumerate(lines, 1):
+        if line and not (line == mark or line.startswith(mark + ' ')):
+            err('command file has a line that is not commented out', '%s:%d' % (rel, n))
+        m = re.match(re.escape(mark) + r' === (\S+) \| review \| ', line)
+        if m:
+            found += 1
+            if m.group(1) not in numbers:
+                err('command file has a setting the JSON does not have', '%s: %s' % (rel, m.group(1)))
+    if not found:
+        err('command file without settings', rel)
+
+
+def run_shellcheck():
+    """ShellCheck cannot see the commands inside the scripts, because they are quoted text. Give it each one as a file."""
+    if not shutil.which('shellcheck'):
+        sys.exit('--shellcheck needs shellcheck')
+    with tempfile.TemporaryDirectory() as tmp:
+        names = {}
+        for i, (code, where) in enumerate(SHELLCHECK.items()):
+            names['%d.sh' % i] = where
+            with open(os.path.join(tmp, '%d.sh' % i), 'w', encoding='utf-8') as f:
+                f.write(('' if code.startswith('#!') else '#!/usr/bin/env bash\n') + code + '\n')
+        files = sorted(names)
+        for i in range(0, len(files), 200):
+            r = subprocess.run(['shellcheck', '-S', 'error', '-f', 'gcc'] + files[i:i + 200], cwd=tmp, capture_output=True, text=True)
+            for line in r.stdout.splitlines():
+                err('ShellCheck error in a ready setting', '%s: %s' % (names.get(line.split(':')[0], '?'), line.split(': ', 1)[-1]))
+    print('ShellCheck read the commands of %d ready settings.' % len(names))
 
 
 # --- folders, names, BENCHMARKS.md ---------------------------------------------------
@@ -174,6 +260,7 @@ def version_key(folder):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--quick', action='store_true', help='skip the bash syntax check of every setting')
+    ap.add_argument('--shellcheck', action='store_true', help='also run ShellCheck on the commands of every ready setting')
     a = ap.parse_args()
     global QUICK
     QUICK = a.quick
@@ -217,12 +304,23 @@ def main():
             ready |= check_shell(os.path.join(rel, s), os.path.join(d, s), bash)
         for s in ps:
             check_powershell(os.path.join(rel, s), os.path.join(d, s))
+        numbers = {r.get('Number') for r in data['recommendations']} if data else set()
+        for s in files:
+            if s.endswith(('.cfg', '.sql', '.txt')):
+                check_commands(os.path.join(rel, s), os.path.join(d, s), numbers)
         found[rel] = (len(data['recommendations']) if data else None, len(ready), bool(sh), bool(ps))
         k = version_key(f)
         if k:
             groups[(cat, k[0].lower())].append((k[1], k[2], rel, k[0]))
         else:
             warn('folder name has no version (the PDF had none)', rel)
+
+    for kind, versions in SHARED.items():
+        for rels in sorted(versions.values(), key=len)[:-1]:
+            for rel in rels:
+                err('%s script whose shared code differs from the others' % kind, rel)
+    if a.shellcheck:
+        run_shellcheck()
 
     for product, items in groups.items():
         newest = max(v for v, arch, _, _ in items)

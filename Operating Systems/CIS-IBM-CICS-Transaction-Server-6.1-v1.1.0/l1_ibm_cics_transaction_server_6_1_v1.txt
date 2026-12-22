@@ -1,0 +1,37 @@
+* CIS IBM CICS Transaction Server 6.1 Benchmark v1.1.0 - Level 1
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 1.2.1,1.2.2
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 1.2.1 | review | Ensure that only authorized users can run transactions (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEFINE GCICSTRN memname OWNER(admin) AUDIT(ALL(READ)) UACC(NONE)
+* RALTER  GCICSTRN memname ADDMEM(tran1 tran2 tran3)
+* PERMIT memname CLASS(GICICSTRN) ID(group) ACCESS(READ)
+* SETROPTS RACLIST(TCICSTRN) REFRESH
+
+* === 1.2.2 | review | Ensure that only authorized users can access resources (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEFINE HCICSFCT memname OWNER(admin) AUDIT(ALL(READ)) UACC(NONE)
+* RALTER  HCICSFCT memname ADDMEM(file1 file2 file3)
+* PERMIT memname CLASS(HCICSFCT) ID(group) ACCESS(READ)
+* SETROPTS RACLIST(FCICSFCT) REFRESH
+
+* === 1.4.1 | review | Ensure that only authorized users can issue SPI commands (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEFINE VCICSCMD memname OWNER(admin) AUDIT(ALL(READ)) UACC(NONE)
+* RALTER  VCICSCMD memname ADDMEM(cmd1 cmd2 cmd3)
+* PERMIT memname CLASS(VCICSCMD) ID(group) ACCESS(READ)
+* SETROPTS RACLIST(CCICSCMD) REFRESH
+
+* === 1.4.2 | review | Ensure that a user requires authorization to start work under a different userid (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEFINE SURROGAT *.DFHSTART OWNER(admin) UACC(NONE)
+* RDEFINE SURROGAT *.DFHINSTL OWNER(admin) UACC(NONE)
+* RDEFINE SURROGAT *.DFHEXCI OWNER(admin) UACC(NONE)
+* RDEFINE SURROGAT *.DFHQUERY OWNER(admin) UACC(NONE)
+* SETROPTS RACLIST(SURROGAT) REFRESH
+* RDEFINE SURROGAT executionUserid.DFHSTART OWNER(admin) UACC(NONE)
+* PERMIT executionUserid.DFHSTART CLASS(SURROGAT) ID(group) ACCESS(READ)
+* SETROPTS RACLIST(SURROGAT) REFRESH

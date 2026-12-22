@@ -8,6 +8,7 @@ Working files for the CIS VMware vSphere 7.0 VAMI STIG Benchmark v1.0.0.
 | --- | --- |
 | `CIS_VMware_vSphere_7.0_VAMI_STIG_Benchmark_v1.0.0.xlsx` | All 28 recommendations with their audit and remediation details |
 | `CIS_VMware_vSphere_7.0_VAMI_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `cat2_vmware_vsphere_7_0_vami_stig_v1.sh` | Shell script: 3 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -16,6 +17,16 @@ Working files for the CIS VMware vSphere 7.0 VAMI STIG Benchmark v1.0.0.
 | --- | --- |
 | CAT I | 2 |
 | CAT II | 26 |
+
+## Usage
+
+```bash
+./cat2_vmware_vsphere_7_0_vami_stig_v1.sh --show                    # list the settings and their commands
+sudo ./cat2_vmware_vsphere_7_0_vami_stig_v1.sh --apply --only 1.4   # run one setting
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+3 of the 28 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

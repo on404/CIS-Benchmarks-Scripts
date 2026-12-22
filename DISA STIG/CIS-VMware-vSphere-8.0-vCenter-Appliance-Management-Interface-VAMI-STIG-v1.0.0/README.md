@@ -8,6 +8,7 @@ Working files for the CIS VMware vSphere 8.0 vCenter Appliance Management Interf
 | --- | --- |
 | `CIS_VMware_vSphere_8.0_vCenter_Appliance_Management_Interface_VAMI_STIG_Benchmark_v1.0.0.xlsx` | All 22 recommendations with their audit and remediation details |
 | `CIS_VMware_vSphere_8.0_vCenter_Appliance_Management_Interface_VAMI_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `cat2_vmware_vsphere_8_0_vcenter_appliance_management_interface_vami_stig_v1.sh` | Shell script: 9 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -15,6 +16,16 @@ Working files for the CIS VMware vSphere 8.0 vCenter Appliance Management Interf
 | Level | Count |
 | --- | --- |
 | CAT II | 22 |
+
+## Usage
+
+```bash
+./cat2_vmware_vsphere_8_0_vcenter_appliance_management_interface_vami_stig_v1.sh --show                    # list the settings and their commands
+sudo ./cat2_vmware_vsphere_8_0_vcenter_appliance_management_interface_vami_stig_v1.sh --apply --only 1.2   # run one setting
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+9 of the 22 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

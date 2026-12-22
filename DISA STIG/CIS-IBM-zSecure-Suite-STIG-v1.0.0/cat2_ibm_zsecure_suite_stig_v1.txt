@@ -1,0 +1,48 @@
+* CIS IBM zSecure Suite STIG Benchmark v1.0.0 - CAT II
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 1.1,1.2
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 1.1 | review | ZSEC-00-000040 Access to IBM Security zSecure installation data sets must be properly restricted and logged. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ad 'hlq.zsec.inst.dsn' uacc(none) owner(zSecure owner) -
+* pe 'hlq.zsec.inst.dsn' id(AUDTAUDT, SECAAUDT, SECBAUDT, SECDAUDT, TSTCAUDT) access(READ)
+* pe 'hlq.zsec.inst.dsn' id(SYSPAUDT) access(ALTER)
+
+* === 1.2 | review | ZSEC-00-000060 Access to IBM Security zSecure STC data sets must be properly restricted and logged. (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* ad 'hlq.zsec.alert.ckfreeze' uacc(none) owner(zSecure owner) -audit(success(update) failures(read))
+* pe 'hlq.zsec.alert.ckfreeze' id(SYSPAUDT, TSTCAUDT) access(READ)
+* ad 'hlq.zsec.access.monitor.dsn' uacc(none) owner(zSecure owner) -audit(success(UPDATE) failures(READ))
+* pe 'hlq.zsec.access.monitor.dsn' id(AUDTAUDT, SECAAUDT, SECDAUDT, SECBAUDT) access(READ)
+* pe 'hlq.zsec.access.monitor.dsn' id(SECBAUDT,
+* access(UPDATE)
+* pe 'hlq.zsec.access.monitor.dsn' id(SYSPAUDT, TSTCAUDT) access(ALTER)
+* rdef logstrm LSName uacc(none) owner(zSecure owner) - audit(success(UPDATE) failures(read))
+* pe LSName class(logstrm) id(AUDTAUDT, SECAAUDT, SECDAUDT) access(READ)
+* pe LSName class(logstrm) id(CKXLOG, SECBAUDT, AUTOAUDT, SYSPAUDT) access(ALTER)
+* rdef facility IXLSTR. <modelstrname> uacc(none) owner(zSecure owner) -audit(success(UPDATE) failures(READ))
+* pe IXLSTR.<modelstrname> class(facility) id(SYSPAUDT, TSTCAUDT) access(ALTER)
+
+* === 1.3 | review | ZSEC-00-000080 Access to IBM Security zSecure user data sets must be properly restricted and logged. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* ad 'hlq.zsec.user.assert/ckfreeze/unload.dsn' uacc(none) owner(zSecure owner) -
+* audit(success(update) failures(read))
+* pe 'hlq.zsec.user.assert/ckfreeze/unload.dsn' id(AUDTAUDT, AUTOAUDT, SECAAUDT, SECDAUDT, SECBAUDT, TSTCAUDT) access(READ)
+* pe 'hlq.zsec.user.assert/ckfreeze/unload.dsn' id(SECAAUDT, SECDAUDT, SECBAUDT, SYSPAUDT) access(ALTER)
+* ad 'hlq.zsec.accmon.user.dsn' uacc(none) owner(zSecure owner) -audit(success(update) failures(read))
+* pe 'hlq.zsec.accmon.user.dsn' id(AUDTAUDT, AUTOAUDT, SECAAUDT, SECDAUDT, SECBAUDT, TSTCAUDT) access(READ)
+* pe 'hlq.zsec.accmon.user.dsn' id(AUTOAUDT, SECBAUDT, TSTCAUDT, SYSPAUDT) access(ALTER)
+* ad ' hlq.zsec.user.ckcus*
+* audit(success(UPDATE) failures(READ))
+* pe 'hlq.zsec.user.ckcus*' id(AUDTAUDT, AUTOAUDT, SECAAUDT, SECDAUDT, SECBAUDT, TSTCAUDT) access(UPDATE)
+* pe 'hlq.zsec.user.ckcus*' id(SYSPAUDT) access(ALTER)
+* rdef logstrm LSName uacc(none) owner(zSecure owner) -
+* audit(success(UPDATE) failures(read))
+* pe LSName class(logstrm) id(AUDTAUDT, AUTOAUDT, SECAAUDT, SECDAUDT, TSTCAUDT, SYSPAUDT) access(READ)
+* pe LSName class(logstrm) id(AUTOAUDT, TSTCAUDT, SYSPAUDT) access(ALTER)
+
+* === 1.11 | review | ZSEC-00-000260 XFACILIT class, or alternate class if specified in module CKRSITE, must be active. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* SETROPTS CLASSACT(XFACILIT) or SETROPTS CLASSACT()

@@ -8,6 +8,7 @@ Working files for the CIS Microsoft SQL Server 2008 R2 Benchmark v1.7.0 (archive
 | --- | --- |
 | `CIS_Microsoft_SQL_Server_2008_R2_Benchmark_v1.7.0_ARCHIVE.xlsx` | All 39 recommendations with their audit and remediation details |
 | `CIS_Microsoft_SQL_Server_2008_R2_Benchmark_v1.7.0_ARCHIVE.json` | The same recommendations as JSON |
+| `l1_sql_server_2008_r2_v1.sql` | SQL commands: 27 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -15,6 +16,16 @@ Working files for the CIS Microsoft SQL Server 2008 R2 Benchmark v1.7.0 (archive
 | Level | Count |
 | --- | --- |
 | L1 | 39 |
+
+## Usage
+
+```bash
+python3 ../../tools/cis_commands.py l1_sql_server_2008_r2_v1.sql                 # list the settings
+python3 ../../tools/cis_commands.py l1_sql_server_2008_r2_v1.sql --only 2.1,2.2   # print the commands to paste
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+27 of the 39 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

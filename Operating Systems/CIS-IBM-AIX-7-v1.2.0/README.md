@@ -8,8 +8,8 @@ Working files for the CIS IBM AIX 7 Benchmark v1.2.0.
 | --- | --- |
 | `CIS_IBM_AIX_7_Benchmark_v1.2.0.xlsx` | All 232 recommendations with their audit and remediation details |
 | `CIS_IBM_AIX_7_Benchmark_v1.2.0.json` | The same recommendations as JSON |
-| `l1_ibm_aix_7_v1.sh` | Shell script: 65 ready to run, 95 to review first |
-| `l2_ibm_aix_7_v1.sh` | Shell script: 3 ready to run, 8 to review first |
+| `l1_ibm_aix_7_v1.sh` | Shell script: 64 ready to run, 96 to review first |
+| `l2_ibm_aix_7_v1.sh` | Shell script: 2 ready to run, 9 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -41,12 +41,13 @@ Each script holds only its own level, so for Level 2 run the Level 1 script as w
 
 `--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (103)
+## Review first (105)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
 | 2.1 | Ensure system configuration is documented and verified regularly | a long script had wrapped lines |
 | 2.2 | Ensure Trusted Execution Path is enabled | part of it is file content or output, not a command; it uses a value that you have to set first |
+| 2.7 | Ensure unused symbolic links are removed | it deletes files outside the backup, so --undo cannot bring them back |
 | 3.2 | Ensure world writable directories have the SVTX bit set | the next step depends on what the command shows; it uses a value that you have to set first |
 | 3.3 | Ensure there are no system 'default group' writable files (objects) | the next step depends on what the command shows |
 | 3.4 | Ensure world writable files are secured | a command was rejoined from several lines |
@@ -67,6 +68,7 @@ Each script holds only its own level, so for Level 2 run the Level 1 script as w
 | 4.1.2.10 | Ensure all directories in root PATH access are configured | part of it is file content or output, not a command; a command was rejoined from several lines; it has a placeholder to fill in; the next step depends on what the command shows |
 | 4.2.2 | Ensure NIS server services are not in use | it also needs file content or a setting that is not a command; it has alternatives or conditions; a file has to be edited |
 | 4.2.4 | Ensure all entries in /etc/hosts.equiv are removed | a command was rejoined from several lines |
+| 4.2.5 | Ensure that host based authentication files are not present | it deletes files outside the backup, so --undo cannot bring them back |
 | 4.3.1.5 | Ensure rcnfs service is not in use | a command was rejoined from several lines; it also needs file content or a setting that is not a command |
 | 4.3.2.1 | Ensure inetd daemon is disabled when no additional services are required | part of it is file content or output, not a command; the next step depends on what the command shows |
 | 4.3.2.2 | Ensure dhcp client services are not in use | it has alternatives or conditions |

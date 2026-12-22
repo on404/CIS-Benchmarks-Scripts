@@ -1,0 +1,346 @@
+* CIS IBM z OS TSS STIG Benchmark v1.0.0 - CAT II
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 1.13,1.17
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 1.13 | review | TSS0-ES-000120 The CA-TSS NEWPHRASE and PPSCHAR Control Options must be properly set. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS MODIFY
+* TSS MODIFY PPSCHAR(c,c,c,c,...)
+
+* === 1.17 | review | TSS0-ES-000160 The CA-TSS PPEXP Control Option must be properly set. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS MODIFY PPEXP(60)
+
+* === 1.19 | review | TSS0-ES-000180 The CA-TSS PPHIST Control Option must be properly set. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS MODIFY PPHIST(10)
+
+* === 1.43 | review | TSS0-ES-000430 CA-TSS must protect memory and privileged program dumps in accordance with proper security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* RDEF FACILITY IEAABD.** UACC(NONE) OWNER(owner group) AUDIT(ALL(READ))
+* RDEF FACILITY IEAABD.DMPAUTH.** UACC(NONE) OWNER(owner group) AUDIT(ALL(UPDATE))
+* PERMIT IEAABD.DMPAUTH.** CLASS(FACILITY) ID(authusers) ACCESS(READ)
+* PERMIT IEAABD.DMPAUTH.** CLASS(FACILITY) ID(syspsmpl) ACCESS(UPDATE)
+* RDEF FACILITY IEAABD.DMPAKEY.** UACC(NONE) OWNER(owner group) AUDIT(ALL(READ))
+* PERMIT IEAABD.DMPAKEY.** CLASS(FACILITY) ID(syspsmpl) ACCESS(READ)
+
+* === 1.45 | review | TSS0-ES-000450 IBM z/OS system commands must be properly protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADDTO(deptacid) OPERCMDS(MVS.)
+* TSS PERMIT(usracid) OPERCMDS(MVS.ACTIVATE) ACTION(AUDIT)
+* TSS PERMIT(usracid) OPERCMDS(MVS.CANCEL.JOB.) ACTION(AUDIT)
+* TSS PERMIT(usracid) OPERCMDS(MVS.CONTROL.) ACCESS(UPDATE)
+* ACTION(AUDIT)
+* TSS PERMIT(usracid) OPERCMDS(MVS.DISPLAY.) ACCESS(READ)
+* TSS PERMIT(usracid) OPERCMDS(MVS.MONITOR) ACCESS(READ)
+* TSS PERMIT(usracid) OPERCMDS(MVS.STOPMN) ACCESS(READ)
+
+* === 1.46 | review | TSS0-ES-000460 IBM z/OS MCS consoles access authorization(s) for CONSOLE resource(s) must be properly protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS PERMIT(opersmpl) SYSCONS(MMGMST) ACCESS(READ)
+* TSS PERMIT(Master SCA) SYSCONS(MMGMST) ACCESS(READ)
+* TSS PERMIT(syspsmpl) SYSCONS(MMGMST) ACCESS(READ)
+
+* === 1.47 | review | TSS0-ES-000470 CA-TSS must properly define users that have access to the CONSOLE resource in the TSOAUTH resource class. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADDTO (userid) MCSAUTH(INFO)
+* TSS PERMIT(userid) OPERCMDS(MVS.MCSOPER.userid)
+* ACCESS(READ) ACTION(AUDIT)
+* TSS PERMIT(oprprofileacid) TSOAUTH(CONSOLE)
+* ACCESS(READ) ACTION(AUDIT)
+
+* === 1.48 | review | TSS0-ES-000480 IBM z/OS Operating system commands (MVS.) of the OPERCMDS resource class must be properly owned. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADDTO(deptacid) OPERCMDS(MVS.)
+* TSS PERMIT(usracid) OPERCMDS(MVS.ACTIVATE) ACTION(AUDIT)
+* TSS PERMIT(usracid) OPERCMDS(MVS.CANCEL.JOB.) ACTION(AUDIT)
+* TSS PERMIT(usracid) OPERCMDS(MVS.CONTROL.) ACCESS(UPDATE)
+* ACTION(AUDIT)
+* TSS PERMIT(usracid) OPERCMDS(MVS.DISPLAY.) ACCESS(READ)
+* TSS PERMIT(usracid) OPERCMDS(MVS.MONITOR) ACCESS(READ)
+* TSS PERMIT(usracid) OPERCMDS(MVS.STOPMN) ACCESS(READ)
+
+* === 1.51 | review | TSS0-ES-000505 Data set masking characters must be properly defined to the CA-TSS security database. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADD(msca) DSN(*)
+* TSS ADD(msca) DSN(%)
+* TSS ADD(msca) DSN(+)
+
+* === 1.53 | review | TSS0-ES-000520 CA-TSS ACIDs must not have access to FAC(ALL). (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS REM(acid) FAC(ALL)
+
+* === 1.55 | review | TSS0-ES-000550 Data set masking characters allowing access to all data sets must be properly restricted in the CA-TSS security database. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADDTO(msca) DATASET(*.)
+* TSS PERMIT(smplsmpl) DATASET(*.) ACCESS(READ) ACTION(AUDIT)
+* TSS PERMIT(CA VTape STC) DATASET(*.) ACCESS(READ) ACTION(AUDIT)
+* TSS PERMIT(dasbsmpl) DATASET(*.) ACCESS(ALL) ACTION(AUDIT)
+* TSS PERMIT(dasdsmpl) DATASET(*.) ACCESS(ALL) ACTION(AUDIT)
+* TSS PERMIT(emersmpl) DATASET(*.) ACCESS(ALL) ACTION(AUDIT)
+* TSS PERMIT(tstcsmpl) DATASET(*.) ACCESS(ALL)
+
+* === 1.57 | review | TSS0-ES-000570 IBM z/OS Sensitive Utility Controls must be properly defined and protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADD(dept-acid) PROGRAM(AHLGTF)
+* TSS PERMIT(stcgsmpl) PROGRAM(AHLGTF) ACTION(AUDIT)
+
+* === 1.58 | review | TSS0-ES-000580 IBM z/OS Started tasks must be properly defined to CA-TSS. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADD(stc-acid) FACILITY(STC BATCH)
+* TSS REP(stc-acid) PASSWORD(xxxxxxxx,0)
+* TSS ADD(stc-acid) SOURCE(INTRDR)
+* TSS ADD(STC) PROCNAME(stc-proc) ACID(stc-acid)
+* TSS ADD(stc-acid) FACILITY(STC BATCH)
+* TSS REP(stc-acid) PASSWORD(xxxxxxxx,0)
+* TSS ADD(stc-acid) SOURCE(INTRDR)
+* TSS ADD(STC) PROCNAME(stc-proc) ACID(stc-acid)
+
+* === 1.59 | review | TSS0-ES-000590 The CA-TSS CANCEL Control Option must not be specified. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS MODIFY(control_option [(suboption_list)])
+
+* === 1.70 | review | TSS0-ES-000700 IBM z/OS must properly protect MCS console userid(s). (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS CREATE(consnoautolog) TYPE(PROFILE)
+* NAME('MCS consoles with no autolog')
+* DEPT('SYS1')
+* TSS CREATE(consautolog) TYPE(PROFILE) -
+* NAME('MCS consoles with autolog') -
+* DEPT('SYS1')
+* TSS CREATE(consname) NAME('MCS console name') -
+* FACILITY(CONSOLE) PASSWORD(password,0) -
+* PROFILE(consgroup)
+* TSS PER(consautolog) OPERCMDS(MVS.CONTROL) ACCESS(READ)
+* TSS PER(consautolog) OPERCMDS(MVS.DISPLAY) ACCESS(READ)
+* TSS PER(consautolog) OPERCMDS(MVS.MONITOR) ACCESS(READ)
+* TSS PER(consautolog) OPERCMDS(MVS.STOPMN) ACCESS(READ)
+* TSS PER(consname) SYSCONS(consname) ACCESS(READ)
+
+* === 1.80 | review | TSS0-ES-000810 The CA-TSS INACTIVE Control Option must be properly set. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS MODIFY INACTIVE(0)
+
+* === 1.84 | review | TSS0-ES-000850 CA-TSS ACID creation must use the EXP option. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS CREATE(USER02) NAME('ANDY POE')
+* TYPE(USER)
+* DEPARTMENT(PAYDEPT)
+* PASSWORD(INITIAL,60,EXP)
+* FACILITY(TSO)
+
+* === 1.86 | review | TSS0-ES-000870 CA-TSS must use propagation control to eliminate ACID inheritance. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADD(deptacid) PROPCNTL(control-m-acid)
+
+* === 1.91 | review | TSS0-ES-000920 The IBM z/OS IEASYMUP resource must be protected in accordance with proper security requirements. (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it can change who has access
+* TSS ADD(ADMIN) IBMFAC(IEASYMUP)
+* TSS PERMIT(<dasdsmpl>) IBMFAC(IEASYMUP) ACC(U) ACTION(AUDIT)
+* TSS PERMIT(<syspsmpl>) IBMFAC(IEASYMUP) ACC(U) ACTION(AUDIT)
+* TSS PERMIT(<tapesmpl>) IBMFAC(IEASYMUP) ACC(U) ACTION(AUDIT)
+
+* === 1.92 | review | TSS0-ES-000930 CA-TSS Default ACID must be properly defined. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADD(STC) PROCNAME(DEFAULT) ACID(FAIL)
+* TSS PERMIT(stc-acid) DSN(*****) ACCESS(NONE)
+* TSS ADD(STC) PROCNAME(DEFAULT) ACID(stc-acid)
+
+* === 1.104 | review | TSS0-FT-000070 The IBM z/OS FTP server daemon must be defined with proper security parameters. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS CREATE(FTPD) TYPE(USER) NAME(FTPD)
+* DEPT(existing-dept) FACILITY(STC) PASSWORD(password,0)
+* TSS ADD(FTPD) DFLTGRP(STCTCPX) GROUP(STCTCPX)
+* TSS ADD(FTPD) SOURCE(INTRDR)
+* TSS ADD(FTPD) UID(0) HOME(/) OMVSPGM(/bin/sh)
+* TSS ADD(FTPD) MASTFAC(TCP)
+* TSS ADD(STC) PROCNAME(FTPD) ACID(FTPD)
+* TSS PERMIT(FTPD) IBMFAC(BPX.DAEMON) ACCESS(READ)
+* TSS PERMIT(FTPD) IBMFAC(BPX.POE) ACCESS(READ)
+* TSS PERMIT(FTPD) SERVAUTH(EZB.STACKACCESS.)ACCESS(READ)
+
+* === 1.111 | review | TSS0-IC-000020 IBM Integrated Crypto Service Facility (ICSF) install data sets are not properly protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS PERMIT(syspaudt) DSN(SYS1.CSF.) ACCESS(R)
+* TSS PERMIT(tstcaudt) DSN(SYS1.CSF.) ACCESS(R)
+* TSS PERMIT(icsfusrs) DSN(SYS1.CSF.) ACCESS(R)
+* TSS PERMIT(syspaudt) DSN(SYS1.CSF.) ACCESS(ALL) ACTION(AUDIT)
+* TSS PERMIT(tstcaudt) DSN(SYS1.CSF.) ACCESS(ALL) ACTION(AUDIT)
+
+* === 1.112 | review | TSS0-IC-000030 IBM Integrated Crypto Service Facility (ICSF) STC data sets must be properly protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS PERMIT(audtaudt) DSN(SYS3.CDS.) ACCESS(R)
+* TSS PERMIT(syspaudt) DSN(SYS3.CDS.) ACCESS(R)
+* TSS PERMIT(tstcaudt) DSN(SYS3.CDS.) ACCESS(R)
+* TSS PERMIT(icsfstc) DSN(SYS3.CDS.) ACCESS(R)
+* TSS PERMIT(syspaudt) DSN(SYS3.CDS.) ACCESS(ALL)
+* TSS PERMIT(tstcaudt) DSN(SYS3.CDS.) ACCESS(ALL)
+* TSS PERMIT(icsfstc) DSN(SYS3.CDS.) ACCESS(ALL)
+
+* === 1.113 | review | TSS0-IC-000040 IBM Integrated Crypto Service Facility (ICSF) Started Task name is not properly identified / defined to the system ACP. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS CRE(CSFSTART) DEPT(Dept) NAME('ICSF STC') -
+* FAC(STC) PASSWORD(password,0) -
+* SOURCE(INTRDR)
+
+* === 1.114 | review | TSS0-IC-000050 IBM Integrated Crypto Service Facility (ICSF) Started task(s) must be properly defined to the Started Task Table ACID for Top Secret. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADD(STC) PROCNAME(CSFSTART) ACID(CSFSTART)
+
+* === 1.117 | review | TSS0-JS-000010 IBM z/OS JES2.** resource must be properly protected in the CA-TSS database. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADDTO(deptacid) OPERCMDS(JES2.)
+
+* === 1.119 | review | TSS0-JS-000030 IBM z/OS JES2 input sources must be controlled in accordance with the proper security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADDTO(deptacid) JESINPUT(OFFn.)
+* TSS PERMIT(jesopracid) JESINPUT(OFF*.) ACCESS(READ) ACTION(AUDIT)
+
+* === 1.121 | review | TSS0-JS-000050 IBM z/OS JES2 output devices must be controlled in accordance with the proper security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADDTO(deptacid) WRITER(JES2.)
+* TSS PERMIT(jesopracid) WRITER(JES2.LOCAL.OFF*.ST) -
+
+* === 1.123 | review | TSS0-JS-000070 IBM z/OS JESSPOOL resources must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADDTO(deptacid) JESSPOOL(localnodeid.)
+* TSS PERMIT(ALL) JESSPOOL(localnodeid.%) ACCESS(ALL)
+
+* === 1.124 | review | TSS0-JS-000080 IBM z/OS JESNEWS resources must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS PERMIT(ALL) JESSPOOL(localnodeid.jesid.$JESNEWS.*.*.JESNEWS) -ACCESS(READ)
+* TSS PERMIT(prodacid) OPERCMDS(JES2.UPDATE.JESNEWS) -
+* ACCESS(CONTROL) ACTION(AUDIT)
+
+* === 1.125 | review | TSS0-JS-000090 IBM z/OS JESTRACE and/or SYSLOG resources must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it has a value to fill in; it has alternatives: use only one; it can change who has access
+* TSS ADD(dept-acid) JESSPOOL(localnodeid)
+* TSS PERMIT(<syspsmpl>) JESSPOOL(localnodeid.JES2.$TRCLOG.) ACCESS(ALL)
+* TSS PERMIT(<secasmpl>) JESSPOOL(localnodeid.JES2.$TRCLOG.) ACCESS(ALL)
+* TSS PERMIT(<syspsmpl>) JESSPOOL(localnodeid.+MASTER+.SYSLOG.) ACCESS(ALL) TSS PERMIT(<secasmpl>) JESSPOOL(localnodeid.+MASTER+.SYSLOG.) ACCESS(ALL) TSS PERMIT(<appdsmpl>) JESSPOOL(localnodeid.+MASTER+.SYSLOG.) ACCESS(READ) TSS PERMIT(<appssmpl>) JESSPOOL(localnodeid.+MASTER+.SYSLOG.) ACCESS(READ) or
+* TSS PERMIT(<syspsmpl>) JESSPOOL(localnodeid.+BYPASS+.SYSLOG.) ACCESS(ALL) TSS PERMIT(<secasmpl>) JESSPOOL(localnodeid.+BYPASS+.SYSLOG.) ACCESS(ALL) TSS PERMIT(<appdsmpl>) JESSPOOL(localnodeid.+BYPASS+.SYSLOG.) ACCESS(READ) TSS PERMIT(<appssmpl>) JESSPOOL(localnodeid.+BYPASS+.SYSLOG.) ACCESS(READ)
+
+* === 1.126 | review | TSS0-JS-000100 IBM z/OS JES2 spool resources must be controlled in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADDTO(deptacid) JESSPOOL(localnode.)
+* TSS PERMIT(ALL) JESSPOOL(localnode.%.) ACCESS(ALL)
+* TSS PERMIT(syspsmpl) JESSPOOL(localnodeid.) ACCESS(ALL) ACTION(AUDIT)
+* TSS PERMIT(Project1-profile) JESSPOOL(localnodeid.UMO) ACCESS(ALL)
+
+* === 1.127 | review | TSS0-JS-000110 IBM z/OS JES2 system commands must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS PERMIT(opracid) OPRCMDS(JES2.DISPLAY.STC) ACCESS(READ)
+* TSS PERMIT(opracid) OPERCMDS(JES2.SEND.MESSAGE) -
+* TSS PERMIT(opracid) OPERCMDS(JES2.BACKSP.DEV) -
+* TSS PERMIT(opracid) OPERCMDS(JES2.HALT.INITIATOR) -
+* TSS PERMIT(opracid) OPERCMDS(JES2.HALT.SPOOL) -
+
+* === 1.128 | review | TSS0-JS-000120 IBM z/OS Surrogate users must be controlled in accordance with proper security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS PERMIT(ACID) ACID(Cross-Authorized ACID) ACTION(AUDIT)
+* TSS PER(CONTROLM)ACID(production user ACID)
+
+* === 1.174 | review | TSS0-SL-000030 The IBM z/OS Syslog daemon must be properly defined and secured. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS CREATE(SYSLOGD) TYPE(USER) NAME(SYSLOGD) -
+* DEPT(existing-dept) FACILITY(STC) -
+* PASSWORD(password,0)
+* TSS ADD(SYSLOGD) DFLTGRP(stctcpx) GROUP(stctcpx)
+* TSS ADD(SYSLOGD) SOURCE(INTRDR)
+* TSS ADD(SYSLOGD) UID(0) HOME(/) OMVSPGM(/bin/sh)
+
+* === 1.175 | review | TSS0-SM-000010 IBM z/OS DFSMS resources must be protected in accordance with the proper security requirements. (Manual)
+* why: CIS marks it as Manual; it has alternatives: use only one; it can change who has access
+* TSS PERMIT(syspsmpl) IBMFAC(STGADMIN.DPDSRN.olddsname) -
+* ACCESS(READ) ACTION(AUDIT)
+* TSS PERMIT(syspsmpl) IBMFAC(STGADMIN.IGD.ACTIVATE.CONFIGURATION) -ACCESS(READ) ACTION(AUDIT)
+* TSS PERMIT(secasmpl) IBMFAC(STGADMIN.IGG.DEFDEL.UALIAS) -
+* ACCESS(READ) ACTION(AUDIT)
+* TSS PERMIT(secdsmpl) IBMFAC(STGADMIN.IGG.DEFDEL.UALIAS) -
+* ACCESS(READ) ACTION(AUDIT)
+* TSS PERMIT(syspsmpl) IBMFAC(STGADMIN.IGG.DEFDEL.UALIAS) -
+* ACCESS(READ) ACTION(AUDIT)
+* TSS PERMIT(endusers) IBMFAC(STGADMIN.ADR.COPY.CNCURRNT.) -
+* ACCESS(READ)
+* TSS PERMIT(appssmpl) IBMFAC(STGADMIN.IDC.DCOLLECT) ACCESS(READ)
+* TSS PERMIT(autosmpl) IBMFAC(STGADMIN.IDC.DCOLLECT) ACCESS(READ)
+* TSS PERMIT(dasbsmpl) IBMFAC(STGADMIN.IDC.DCOLLECT) ACCESS(READ)
+* TSS PERMIT(dasdsmpl) IBMFAC(STGADMIN.IDC.DCOLLECT) ACCESS(READ)
+* TSS PERMIT(syspsmpl) IBMFAC(STGADMIN.IDC.DCOLLECT) ACCESS(READ)
+* TSS PERMIT(appssmpl) IBMFAC(STGADMIN.ARC.CANCEL) ACCESS(READ)
+* TSS PERMIT(dasbsmpl) IBMFAC(STGADMIN.ARC.CANCEL) ACCESS(READ)
+* TSS PERMIT(dasdsmpl) IBMFAC(STGADMIN.ARC.CANCEL) ACCESS(READ)
+* TSS PERMIT(syspsmpl) IBMFAC(STGADMIN.ARC.CANCEL) ACCESS(READ)
+* TSS PERMIT(dasbsmpl) IBMFAC(STGADMIN.ADR) ACCESS(READ)
+* TSS PERMIT(dasdsmpl) IBMFAC(STGADMIN.ADR) ACCESS(READ)
+* TSS PERMIT(syspsmpl) IBMFAC(STGADMIN.ADR) ACCESS(READ)
+* TSS PERMIT(dasbsmpl) IBMFAC(STGADMIN.ADR.STGADMIN.) ACCESS(READ) -ACTION(AUDIT)
+* TSS PERMIT(dasdsmpl) IBMFAC(STGADMIN.ADR.STGADMIN.) ACCESS(READ) -ACTION(AUDIT)
+* TSS PERMIT(syspsmpl) IBMFAC(STGADMIN.ADR.STGADMIN.) ACCESS(READ) -ACTION(AUDIT)
+
+* === 1.176 | review | TSS0-SM-000020 IBM z/OS DFSMS Program Resources must be properly defined and protected. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADD(dept-acid) PROGRAM(ACBFUTO2)
+* TSS PERMIT(smplsmpl) PROGRAM(ACBFUTO2)
+* TSS PERMIT(dasdsmpl) PROGRAM(ACBFUTO2)
+* TSS PERMIT(secasmpl) PROGRAM(ACBFUTO2)
+* TSS PERMIT(syspsmpl) PROGRAM(ACBFUTO2)
+* TSS PERMIT(tstcsmpl) PROGRAM(ACBFUTO2)
+
+* === 1.177 | review | TSS0-SM-000030 IBM z/OS DFSMS control data sets must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADD(user-id) DSN(data name)
+* TSS PERMIT(user-id) DSN(data name) ACC(UPDATE) ACTION(AUDIT)
+* TSS PERMIT(user-id) DSN(data name) ACC(ALL) ACTION(AUDIT)
+
+* === 1.184 | review | TSS0-TC-000030 IBM z/OS TCP/IP resources must be properly protected. (Manual)
+* why: CIS marks it as Manual; it has alternatives: use only one; it can change who has access
+* TSS ADD(ADMIN) SERVAUTH(EZB)
+* or
+* TSS REPLACE(RDT) RESCLASS(SERVAUTH) ATTR(DEFPROT)
+* TSS PER(authusers) SERVAUTH(EZB.CSSMTP.sysname.writername.JESnode) ACCESS(READ)
+* TSS PER(authusers) SERVAUTH(EZB.FTP.) ACCESS(READ)
+* TSS PER(ftpprofile)SERVAUTH(EZB.FTP.sysname.ftpstc.ACCESS.HFS)ACC(READ)
+* TSS PER(authusers) SERVAUTH(EZB.NETACCESS.) ACCESS(READ)
+* TSS PER(authusers) SERVAUTH(EZB.PORTACCESS.) ACCESS(READ)
+* TSS PER(authusers) SERVAUTH(EZB.STACKACCESS.) ACCESS(READ)
+* TSS PER(authusers) SERVAUTH(EZB.INITSTACK.) ACCESS(READ)
+* TSS PER(ftpprofile)SERVAUTH(EZB.STACKACCESS.sysname.TCPIP)ACC(READ)
+
+* === 1.187 | review | TSS0-TC-000060 IBM z/OS started tasks for the Base TCP/IP component must be defined in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS CREATE(TCPIP) TYPE(USER) NAME(TCPIP)
+* DEPT(existing-dept) FACILITY(STC) PASSWORD(password,0)
+* TSS ADD(TCPIP) DFLTGRP(STCTCPX) GROUP(STCTCPX)
+* TSS ADD(TCPIP) SOURCE(INTRDR)
+* TSS ADD(TCPIP) UID(0) HOME(/) OMVSPGM(/bin/sh)
+* TSS ADD(TCPIP) MASTFAC(TCP)
+* TSS ADD(STC) PROCNAME(TCPIP) ACID(TCPIP)
+* TSS PERMIT(TCPIP) IBMFAC(BPX.DAEMON) ACCESS(READ)
+* TSS CREATE(EZAZSSI) TYPE(USER) NAME(EZAZSSI)
+* DEPT(existing-dept) FACILITY(STC) PASSWORD(password,0)
+* TSS ADD(EZAZSSI) DFLTGRP(STCTCPX) GROUP(STCTCPX)
+* TSS ADD(EZAZSSI) SOURCE(INTRDR)
+* TSS ADD(EZAZSSI) UID(non-zero) HOME(/) OMVSPGM(/bin/sh)
+* TSS ADD(EZAZSSI) MASTFAC(TCP)
+* TSS ADD(STC) PROCNAME(EZAZSSI) ACID(EZAZSSI)
+
+* === 1.200 | review | TSS0-US-000030 IBM z/OS BPX resource(s) must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADD(ADMIN) IBMFAC(BPX.)
+* TSS PERMIT(ALL) IBMFAC(BPX.SAFFASTPATH) ACCESS(NONE)
+
+* === 1.201 | review | TSS0-US-000040 IBM z/OS UNIX resources must be protected in accordance with security requirements. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS ADD(dept) SURROGAT(BPX.)
+* TSS PERMIT() SURROGAT(BPX.SRV.)
+
+* === 1.228 | review | TSS0-VT-000010 IBM z/OS System data sets used to support the VTAM network must be properly secured. (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* TSS PERMIT(profile) DSN(SYS1.VTAM.) ACC(ALL)
+* TSS PERMIT(profile) DSN('SYS1.VTAMLIB.) ACC(ALL)
+* TSS PERMIT(profile) DSN(SYS1.VTAM.SISTCLIB.) ACC(ALL)
+* TSS PERMIT(profile) DSN(SYS3.VTAM.) ACC(ALL)
+* TSS PERMIT(profile) DSN(SYS3.VTAMLIB.) ACC(ALL)

@@ -40,6 +40,8 @@ jobs:
         run: |
           shellcheck --version
           find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -P 4 -n 20 shellcheck -S warning
+      - name: ShellCheck the commands of every ready setting (errors)
+        run: python3 tools/check_repo.py --quick --shellcheck
 
   powershell:
     name: PowerShell syntax and analysis
@@ -55,7 +57,7 @@ jobs:
       - name: PSScriptAnalyzer (errors)
         shell: pwsh
         run: |
-          Install-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -Scope CurrentUser -Force
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force
           $found = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error
           $found | Format-Table -AutoSize RuleName, ScriptName, Line, Message | Out-String -Width 300 | Write-Host
           if ($found) { exit 1 }
@@ -90,7 +92,7 @@ jobs:
       - name: List, check, apply twice, undo (in a container)
         if: matrix.image != ''
         run: |
-          docker run --rm -v "$PWD:/repo:ro" -w /repo "${{ matrix.image }}" bash -c '
+          docker run --rm -e CIS_TEST_ALL=1 -v "$PWD:/repo:ro" -w /repo "${{ matrix.image }}" bash -c '
             set -e
             if command -v apt-get >/dev/null; then
               apt-get update -qq && apt-get install -y -qq kmod procps >/dev/null

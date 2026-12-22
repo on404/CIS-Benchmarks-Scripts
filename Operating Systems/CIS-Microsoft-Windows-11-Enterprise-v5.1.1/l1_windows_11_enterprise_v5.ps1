@@ -52,7 +52,7 @@ $l1hklm = @(
     @{ Id = '2.3.6.4'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Netlogon\Parameters'; Name = 'DisablePasswordChange'; Type = 'DWord'; Value = 0 }
     # 2.3.6.5 Ensure 'Domain member: Maximum machine account password age' is set to '30 or fewer days, but not 0' (Automated)
     #   Benchmark: REG_DWORD value of 30 or less, but not 0
-    @{ Id = '2.3.6.5'; Role = ''; Key = 'System\CurrentControlSet\Services\Netlogon\Parameters'; Name = 'MaximumPasswordAge'; Type = 'DWord'; Value = 30 }
+    @{ Id = '2.3.6.5'; Role = ''; Key = 'System\CurrentControlSet\Services\Netlogon\Parameters'; Name = 'MaximumPasswordAge'; Type = 'DWord'; Value = 30; Min = 1; Max = 30 }
     # 2.3.6.6 Ensure 'Domain member: Require strong (Windows 2000 or later) session key' is set to 'Enabled' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '2.3.6.6'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Netlogon\Parameters'; Name = 'RequireStrongKey'; Type = 'DWord'; Value = 1 }
@@ -61,13 +61,13 @@ $l1hklm = @(
     @{ Id = '2.3.7.2'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'DontDisplayLastUserName'; Type = 'DWord'; Value = 1 }
     # 2.3.7.3 Ensure 'Interactive logon: Machine inactivity limit' is set to '900 or fewer second(s), but not 0' (Automated)
     #   Benchmark: REG_DWORD value of 900 or less, but not 0
-    @{ Id = '2.3.7.3'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'InactivityTimeoutSecs'; Type = 'DWord'; Value = 900 }
+    @{ Id = '2.3.7.3'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'InactivityTimeoutSecs'; Type = 'DWord'; Value = 900; Min = 1; Max = 900 }
     # 2.3.7.7 Ensure 'Interactive logon: Prompt user to change password before expiration' is set to 'between 5 and 14 days' (Automated)
     #   Benchmark: REG_DWORD value between 5 and 14
-    @{ Id = '2.3.7.7'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'PasswordExpiryWarning'; Type = 'DWord'; Value = 5 }
+    @{ Id = '2.3.7.7'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'PasswordExpiryWarning'; Type = 'DWord'; Value = 5; Min = 5; Max = 14 }
     # 2.3.7.8 Ensure 'Interactive logon: Smart card removal behavior' is set to 'Lock Workstation' or higher (Automated)
     #   Benchmark: REG_SZ value of 1, 2 or 3
-    @{ Id = '2.3.7.8'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'ScRemoveOption'; Type = 'String'; Value = '1' }
+    @{ Id = '2.3.7.8'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'; Name = 'ScRemoveOption'; Type = 'String'; Value = '1'; Allow = @(1, 2, 3) }
     # 2.3.8.1 Ensure 'Microsoft network client: Digitally sign communications (always)' is set to 'Enabled' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '2.3.8.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters'; Name = 'RequireSecuritySignature'; Type = 'DWord'; Value = 1 }
@@ -76,7 +76,7 @@ $l1hklm = @(
     @{ Id = '2.3.8.2'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters'; Name = 'EnablePlainTextPassword'; Type = 'DWord'; Value = 0 }
     # 2.3.9.1 Ensure 'Microsoft network server: Amount of idle time required before suspending session' is set to '15 or fewer minute(s)' (Automated)
     #   Benchmark: REG_DWORD value of 15 or less
-    @{ Id = '2.3.9.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'AutoDisconnect'; Type = 'DWord'; Value = 15 }
+    @{ Id = '2.3.9.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'AutoDisconnect'; Type = 'DWord'; Value = 15; Max = 15 }
     # 2.3.9.2 Ensure 'Microsoft network server: Digitally sign communications (always)' is set to 'Enabled' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '2.3.9.2'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'RequireSecuritySignature'; Type = 'DWord'; Value = 1 }
@@ -85,7 +85,7 @@ $l1hklm = @(
     @{ Id = '2.3.9.3'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'enableforcedlogoff'; Type = 'DWord'; Value = 1 }
     # 2.3.9.4 Ensure 'Microsoft network server: Server SPN target name validation level' is set to 'Accept if provided by client' or higher (Automated)
     #   Benchmark: REG_DWORD value of 1 or 2
-    @{ Id = '2.3.9.4'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'SMBServerNameHardeningLevel'; Type = 'DWord'; Value = 1 }
+    @{ Id = '2.3.9.4'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LanManServer\Parameters'; Name = 'SMBServerNameHardeningLevel'; Type = 'DWord'; Value = 1; Allow = @(1, 2) }
     # 2.3.10.2 Ensure 'Network access: Do not allow anonymous enumeration of SAM accounts' is set to 'Enabled' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '2.3.10.2'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'RestrictAnonymousSAM'; Type = 'DWord'; Value = 1 }
@@ -133,10 +133,10 @@ $l1hklm = @(
     @{ Id = '2.3.11.6'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa'; Name = 'LmCompatibilityLevel'; Type = 'DWord'; Value = 5 }
     # 2.3.11.7 Ensure 'Network security: LDAP client encryption requirements' is set to 'Negotiate sealing' or higher (Automated)
     #   Benchmark: REG_DWORD value of 1 or 2
-    @{ Id = '2.3.11.7'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LDAP'; Name = 'LDAPClientConfidentiality'; Type = 'DWord'; Value = 1 }
+    @{ Id = '2.3.11.7'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LDAP'; Name = 'LDAPClientConfidentiality'; Type = 'DWord'; Value = 1; Allow = @(1, 2) }
     # 2.3.11.8 Ensure 'Network security: LDAP client signing requirements' is set to 'Negotiate signing' or higher (Automated)
     #   Benchmark: REG_DWORD value of 1 or 2
-    @{ Id = '2.3.11.8'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LDAP'; Name = 'LDAPClientIntegrity'; Type = 'DWord'; Value = 1 }
+    @{ Id = '2.3.11.8'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\LDAP'; Name = 'LDAPClientIntegrity'; Type = 'DWord'; Value = 1; Allow = @(1, 2) }
     # 2.3.11.9 Ensure 'Network security: Minimum session security for NTLM SSP based (including secure RPC) clients' is set to 'Require NTLMv2 session security, Require 128-bit encryption' (Automated)
     #   Benchmark: REG_DWORD value of 537395200
     @{ Id = '2.3.11.9'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'; Name = 'NTLMMinClientSec'; Type = 'DWord'; Value = 537395200 }
@@ -148,7 +148,7 @@ $l1hklm = @(
     @{ Id = '2.3.11.11'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'; Name = 'AuditReceivingNTLMTraffic'; Type = 'DWord'; Value = 2 }
     # 2.3.11.12 Ensure 'Network security: Restrict NTLM: Outgoing NTLM traffic to remote servers' is set to 'Audit all' or higher (Automated)
     #   Benchmark: REG_DWORD value of 1 or 2
-    @{ Id = '2.3.11.12'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'; Name = 'RestrictSendingNTLMTraffic'; Type = 'DWord'; Value = 1 }
+    @{ Id = '2.3.11.12'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'; Name = 'RestrictSendingNTLMTraffic'; Type = 'DWord'; Value = 1; Allow = @(1, 2) }
     # 2.3.15.1 Ensure 'System objects: Require case insensitivity for non-Windows subsystems' is set to 'Enabled' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '2.3.15.1'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Session Manager\Kernel'; Name = 'ObCaseInsensitive'; Type = 'DWord'; Value = 1 }
@@ -160,7 +160,7 @@ $l1hklm = @(
     @{ Id = '2.3.17.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'FilterAdministratorToken'; Type = 'DWord'; Value = 1 }
     # 2.3.17.2 Ensure 'User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode' is set to 'Prompt for consent on the secure desktop' or higher (Automated)
     #   Benchmark: REG_DWORD value of 1 or 2
-    @{ Id = '2.3.17.2'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'ConsentPromptBehaviorAdmin'; Type = 'DWord'; Value = 1 }
+    @{ Id = '2.3.17.2'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'ConsentPromptBehaviorAdmin'; Type = 'DWord'; Value = 1; Allow = @(1, 2) }
     # 2.3.17.3 Ensure 'User Account Control: Behavior of the elevation prompt for standard users' is set to 'Automatically deny elevation requests' (Automated)
     #   Benchmark: REG_DWORD value of 0
     @{ Id = '2.3.17.3'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'ConsentPromptBehaviorUser'; Type = 'DWord'; Value = 0 }
@@ -247,7 +247,7 @@ $l1hklm = @(
     @{ Id = '9.1.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile'; Name = 'DisableNotifications'; Type = 'DWord'; Value = 1 }
     # 9.1.5 Ensure 'Windows Firewall: Domain: Logging: Size limit (KB)' is set to '16,384 KB or greater' (Automated)
     #   Benchmark: REG_DWORD value of 16384
-    @{ Id = '9.1.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging'; Name = 'LogFileSize'; Type = 'DWord'; Value = 16384 }
+    @{ Id = '9.1.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging'; Name = 'LogFileSize'; Type = 'DWord'; Value = 16384; Min = 16384 }
     # 9.1.6 Ensure 'Windows Firewall: Domain: Logging: Log dropped packets' is set to 'Yes' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '9.1.6'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging'; Name = 'LogDroppedPackets'; Type = 'DWord'; Value = 1 }
@@ -265,7 +265,7 @@ $l1hklm = @(
     @{ Id = '9.2.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile'; Name = 'DisableNotifications'; Type = 'DWord'; Value = 1 }
     # 9.2.5 Ensure 'Windows Firewall: Private: Logging: Size limit (KB)' is set to '16,384 KB or greater' (Automated)
     #   Benchmark: REG_DWORD value of 16384
-    @{ Id = '9.2.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging'; Name = 'LogFileSize'; Type = 'DWord'; Value = 16384 }
+    @{ Id = '9.2.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging'; Name = 'LogFileSize'; Type = 'DWord'; Value = 16384; Min = 16384 }
     # 9.2.6 Ensure 'Windows Firewall: Private: Logging: Log dropped packets' is set to 'Yes' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '9.2.6'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging'; Name = 'LogDroppedPackets'; Type = 'DWord'; Value = 1 }
@@ -289,7 +289,7 @@ $l1hklm = @(
     @{ Id = '9.3.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile'; Name = 'AllowLocalIPsecPolicyMerge'; Type = 'DWord'; Value = 0 }
     # 9.3.7 Ensure 'Windows Firewall: Public: Logging: Size limit (KB)' is set to '16,384 KB or greater' (Automated)
     #   Benchmark: REG_DWORD value of 16384
-    @{ Id = '9.3.7'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging'; Name = 'LogFileSize'; Type = 'DWord'; Value = 16384 }
+    @{ Id = '9.3.7'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging'; Name = 'LogFileSize'; Type = 'DWord'; Value = 16384; Min = 16384 }
     # 9.3.8 Ensure 'Windows Firewall: Public: Logging: Log dropped packets' is set to 'Yes' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '9.3.8'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging'; Name = 'LogDroppedPackets'; Type = 'DWord'; Value = 1 }
@@ -347,13 +347,13 @@ $l1hklm = @(
     @{ Id = '18.5.9'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Control\Session Manager'; Name = 'SafeDllSearchMode'; Type = 'DWord'; Value = 1 }
     # 18.5.12 Ensure 'MSS: (WarningLevel) Percentage threshold for the security event log at which the system will generate a warning' is set to 'Enabled: 90% or less' (Automated)
     #   Benchmark: REG_DWORD value of 90
-    @{ Id = '18.5.12'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Eventlog\Security'; Name = 'WarningLevel'; Type = 'DWord'; Value = 90 }
+    @{ Id = '18.5.12'; Role = ''; Key = 'SYSTEM\CurrentControlSet\Services\Eventlog\Security'; Name = 'WarningLevel'; Type = 'DWord'; Value = 90; Max = 90 }
     # 18.6.4.1 Ensure 'Configure multicast DNS (mDNS) protocol' is set to 'Disabled' (Automated)
     #   Benchmark: REG_DWORD value of 0
     @{ Id = '18.6.4.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\DNSClient'; Name = 'EnableMDNS'; Type = 'DWord'; Value = 0 }
     # 18.6.4.2 Ensure 'Configure NetBIOS settings' is set to 'Enabled: Disable NetBIOS name resolution on public networks' (Automated)
     #   Benchmark: REG_DWORD value of 0 or 2
-    @{ Id = '18.6.4.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\DNSClient'; Name = 'EnableNetbios'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.6.4.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\DNSClient'; Name = 'EnableNetbios'; Type = 'DWord'; Value = 0; Allow = @(0, 2) }
     # 18.6.4.4 Ensure 'Turn off multicast name resolution' is set to 'Enabled' (Automated)
     #   Benchmark: REG_DWORD value of 0
     @{ Id = '18.6.4.4'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\DNSClient'; Name = 'EnableMulticast'; Type = 'DWord'; Value = 0 }
@@ -377,7 +377,7 @@ $l1hklm = @(
     @{ Id = '18.6.7.6'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LanmanServer'; Name = 'MinSmb2Dialect'; Type = 'DWord'; Value = 785 }
     # 18.6.7.7 Ensure 'Set authentication rate limiter delay (milliseconds)' is set to 'Enabled: 2000' or more (Automated)
     #   Benchmark: REG_DWORD value of 2000 or more
-    @{ Id = '18.6.7.7'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LanmanServer'; Name = 'InvalidAuthenticationDelayTimeInMs'; Type = 'DWord'; Value = 2000 }
+    @{ Id = '18.6.7.7'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LanmanServer'; Name = 'InvalidAuthenticationDelayTimeInMs'; Type = 'DWord'; Value = 2000; Min = 2000 }
     # 18.6.8.1 Ensure 'Audit insecure guest logon' is set to 'Enabled' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '18.6.8.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\LanmanWorkstation'; Name = 'AuditInsecureGuestLogon'; Type = 'DWord'; Value = 1 }
@@ -438,7 +438,7 @@ $l1hklm = @(
     @{ Id = '18.7.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers\RPC'; Name = 'RpcProtocols'; Type = 'DWord'; Value = 5 }
     # 18.7.6 Ensure 'Configure RPC listener settings: Authentication protocol to use for incoming RPC connections:' is set to 'Enabled: Negotiate' or higher (Automated)
     #   Benchmark: REG_DWORD value of 0 or 1
-    @{ Id = '18.7.6'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers\RPC'; Name = 'ForceKerberosForRpc'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.7.6'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers\RPC'; Name = 'ForceKerberosForRpc'; Type = 'DWord'; Value = 0; Allow = @(0, 1) }
     # 18.7.7 Ensure 'Configure RPC over TCP port' is set to 'Enabled: 0' (Automated)
     #   Benchmark: REG_DWORD value of 0
     @{ Id = '18.7.7'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Printers\RPC'; Name = 'RpcTcpPort'; Type = 'DWord'; Value = 0 }
@@ -471,7 +471,7 @@ $l1hklm = @(
     @{ Id = '18.9.5.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DeviceGuard'; Name = 'EnableVirtualizationBasedSecurity'; Type = 'DWord'; Value = 1 }
     # 18.9.5.2 Ensure 'Turn On Virtualization Based Security: Select Platform Security Level' is set to 'Secure Boot' or higher (Automated)
     #   Benchmark: REG_DWORD value of 1 or 3
-    @{ Id = '18.9.5.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DeviceGuard'; Name = 'RequirePlatformSecurityFeatures'; Type = 'DWord'; Value = 1 }
+    @{ Id = '18.9.5.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DeviceGuard'; Name = 'RequirePlatformSecurityFeatures'; Type = 'DWord'; Value = 1; Allow = @(1, 3) }
     # 18.9.5.3 Ensure 'Turn On Virtualization Based Security: Virtualization Based Protection of Code Integrity' is set to 'Enabled with UEFI lock' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '18.9.5.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DeviceGuard'; Name = 'HypervisorEnforcedCodeIntegrity'; Type = 'DWord'; Value = 1 }
@@ -513,7 +513,7 @@ $l1hklm = @(
     @{ Id = '18.9.20.1.6'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoWebServices'; Type = 'DWord'; Value = 1 }
     # 18.9.26.1 Ensure 'Configure password backup directory' is set to 'Enabled: Active Directory' or 'Enabled: Azure Active Directory' (Automated)
     #   Benchmark: REG_DWORD value of 1 or 2
-    @{ Id = '18.9.26.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'BackupDirectory'; Type = 'DWord'; Value = 1 }
+    @{ Id = '18.9.26.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'BackupDirectory'; Type = 'DWord'; Value = 1; Allow = @(1, 2) }
     # 18.9.26.2 Ensure 'Do not allow password expiration time longer than required by policy' is set to 'Enabled' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '18.9.26.2'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'PasswordExpirationProtectionEnabled'; Type = 'DWord'; Value = 1 }
@@ -522,19 +522,19 @@ $l1hklm = @(
     @{ Id = '18.9.26.3'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'ADPasswordEncryptionEnabled'; Type = 'DWord'; Value = 1 }
     # 18.9.26.4 Ensure 'Password Settings: Password Complexity' is set to 'Enabled: Large letters + small letters + numbers + specials' or higher (Automated)
     #   Benchmark: REG_DWORD value of 4, 5, 6, 7, or 8
-    @{ Id = '18.9.26.4'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'PasswordComplexity'; Type = 'DWord'; Value = 4 }
+    @{ Id = '18.9.26.4'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'PasswordComplexity'; Type = 'DWord'; Value = 4; Allow = @(4, 5, 6, 7, 8) }
     # 18.9.26.5 Ensure 'Password Settings: Password Length' is set to 'Enabled: 15 or more' (Automated)
     #   Benchmark: REG_DWORD value of 15
-    @{ Id = '18.9.26.5'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'PasswordLength'; Type = 'DWord'; Value = 15 }
+    @{ Id = '18.9.26.5'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'PasswordLength'; Type = 'DWord'; Value = 15; Min = 15 }
     # 18.9.26.6 Ensure 'Password Settings: Password Age (Days)' is set to 'Enabled: 30 or fewer' (Automated)
     #   Benchmark: REG_DWORD value of 30
-    @{ Id = '18.9.26.6'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'PasswordAgeDays'; Type = 'DWord'; Value = 30 }
+    @{ Id = '18.9.26.6'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'PasswordAgeDays'; Type = 'DWord'; Value = 30; Max = 30 }
     # 18.9.26.7 Ensure 'Post-authentication actions: Grace period (hours)' is set to 'Enabled: 8 or fewer hours, but not 0' (Automated)
     #   Benchmark: REG_DWORD value of 8 or less, but not 0
-    @{ Id = '18.9.26.7'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'PostAuthenticationResetDelay'; Type = 'DWord'; Value = 8 }
+    @{ Id = '18.9.26.7'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'PostAuthenticationResetDelay'; Type = 'DWord'; Value = 8; Min = 1; Max = 8 }
     # 18.9.26.8 Ensure 'Post-authentication actions: Actions' is set to 'Enabled: Reset the password and logoff the managed account' or higher (Automated)
     #   Benchmark: REG_DWORD value of 3, 5 or 11
-    @{ Id = '18.9.26.8'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'PostAuthenticationActions'; Type = 'DWord'; Value = 3 }
+    @{ Id = '18.9.26.8'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'; Name = 'PostAuthenticationActions'; Type = 'DWord'; Value = 3; Allow = @(3, 5, 11) }
     # 18.9.27.1 Ensure 'Allow Custom SSPs and APs to be loaded into LSASS' is set to 'Disabled' (Automated)
     #   Benchmark: REG_DWORD value of 0
     @{ Id = '18.9.27.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'AllowCustomSSPsAPs'; Type = 'DWord'; Value = 0 }
@@ -633,7 +633,7 @@ $l1hklm = @(
     @{ Id = '18.10.13.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\CloudContent'; Name = 'DisableWindowsConsumerFeatures'; Type = 'DWord'; Value = 1 }
     # 18.10.14.1 Ensure 'Require pin for pairing' is set to 'Enabled: First Time' OR 'Enabled: Always' (Automated)
     #   Benchmark: REG_DWORD value of 1 or 2
-    @{ Id = '18.10.14.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Connect'; Name = 'RequirePinForPairing'; Type = 'DWord'; Value = 1 }
+    @{ Id = '18.10.14.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Connect'; Name = 'RequirePinForPairing'; Type = 'DWord'; Value = 1; Allow = @(1, 2) }
     # 18.10.15.1 Ensure 'Do not display the password reveal button' is set to 'Enabled' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '18.10.15.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\CredUI'; Name = 'DisablePasswordReveal'; Type = 'DWord'; Value = 1 }
@@ -645,7 +645,7 @@ $l1hklm = @(
     @{ Id = '18.10.15.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'NoLocalPasswordResetQuestions'; Type = 'DWord'; Value = 1 }
     # 18.10.16.1 Ensure 'Allow Diagnostic Data' is set to 'Enabled: Diagnostic data off (not recommended)' or 'Enabled: Send required diagnostic data' (Automated)
     #   Benchmark: REG_DWORD value of 0 or 1
-    @{ Id = '18.10.16.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'AllowTelemetry'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.10.16.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'AllowTelemetry'; Type = 'DWord'; Value = 0; Allow = @(0, 1) }
     # 18.10.16.3 Ensure 'Do not show feedback notifications' is set to 'Enabled' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '18.10.16.3'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'DoNotShowFeedbackNotifications'; Type = 'DWord'; Value = 1 }
@@ -669,25 +669,25 @@ $l1hklm = @(
     @{ Id = '18.10.26.1.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Application'; Name = 'Retention'; Type = 'String'; Value = '0' }
     # 18.10.26.1.2 Ensure 'Application: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Automated)
     #   Benchmark: REG_DWORD value of 32768 or greater
-    @{ Id = '18.10.26.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Application'; Name = 'MaxSize'; Type = 'DWord'; Value = 32768 }
+    @{ Id = '18.10.26.1.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Application'; Name = 'MaxSize'; Type = 'DWord'; Value = 32768; Min = 32768 }
     # 18.10.26.2.1 Ensure 'Security: Control Event Log behavior when the log file reaches its maximum size' is set to 'Disabled' (Automated)
     #   Benchmark: REG_SZ value of 0
     @{ Id = '18.10.26.2.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Security'; Name = 'Retention'; Type = 'String'; Value = '0' }
     # 18.10.26.2.2 Ensure 'Security: Specify the maximum log file size (KB)' is set to 'Enabled: 196,608 or greater' (Automated)
     #   Benchmark: REG_DWORD value of 196608 or greater
-    @{ Id = '18.10.26.2.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Security'; Name = 'MaxSize'; Type = 'DWord'; Value = 196608 }
+    @{ Id = '18.10.26.2.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Security'; Name = 'MaxSize'; Type = 'DWord'; Value = 196608; Min = 196608 }
     # 18.10.26.3.1 Ensure 'Setup: Control Event Log behavior when the log file reaches its maximum size' is set to 'Disabled' (Automated)
     #   Benchmark: REG_SZ value of 0
     @{ Id = '18.10.26.3.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Setup'; Name = 'Retention'; Type = 'String'; Value = '0' }
     # 18.10.26.3.2 Ensure 'Setup: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Automated)
     #   Benchmark: REG_DWORD value of 32768 or greater
-    @{ Id = '18.10.26.3.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Setup'; Name = 'MaxSize'; Type = 'DWord'; Value = 32768 }
+    @{ Id = '18.10.26.3.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\Setup'; Name = 'MaxSize'; Type = 'DWord'; Value = 32768; Min = 32768 }
     # 18.10.26.4.1 Ensure 'System: Control Event Log behavior when the log file reaches its maximum size' is set to 'Disabled' (Automated)
     #   Benchmark: REG_SZ value of 0
     @{ Id = '18.10.26.4.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\System'; Name = 'Retention'; Type = 'String'; Value = '0' }
     # 18.10.26.4.2 Ensure 'System: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Automated)
     #   Benchmark: REG_DWORD value of 32768 or greater
-    @{ Id = '18.10.26.4.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\System'; Name = 'MaxSize'; Type = 'DWord'; Value = 32768 }
+    @{ Id = '18.10.26.4.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\EventLog\System'; Name = 'MaxSize'; Type = 'DWord'; Value = 32768; Min = 32768 }
     # 18.10.29.2 Ensure 'Do not apply the Mark of the Web tag to files copied from insecure sources' is set to 'Disabled' (Automated)
     #   Benchmark: REG_DWORD value of 0
     @{ Id = '18.10.29.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'DisableMotWOnInsecurePathCopy'; Type = 'DWord'; Value = 0 }
@@ -744,7 +744,7 @@ $l1hklm = @(
     @{ Id = '18.10.57.3.9.5'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'MinEncryptionLevel'; Type = 'DWord'; Value = 3 }
     # 18.10.57.3.10.1 Ensure 'Set time limit for active but idle Remote Desktop Services sessions' is set to 'Enabled: 15 minutes or less, but not Never (0)' (Automated)
     #   Benchmark: REG_DWORD value of 900000 or less but not 0
-    @{ Id = '18.10.57.3.10.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'MaxIdleTime'; Type = 'DWord'; Value = 900000 }
+    @{ Id = '18.10.57.3.10.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'MaxIdleTime'; Type = 'DWord'; Value = 900000; Min = 1; Max = 900000 }
     # 18.10.57.3.11.1 Ensure 'Do not delete temp folders upon exit' is set to 'Disabled' (Automated)
     #   Benchmark: REG_DWORD value of 1
     @{ Id = '18.10.57.3.11.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'; Name = 'DeleteTempDirsOnExit'; Type = 'DWord'; Value = 1 }
@@ -799,7 +799,7 @@ $l1hklm = @(
     @{ Id = '18.10.80.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Policies\PassportForWork\Biometrics'; Name = 'EnableESSwithSupportedPeripherals'; Type = 'DWord'; Value = 1 }
     # 18.10.81.2 Ensure 'Allow Windows Ink Workspace' is set to 'Enabled: On, but disallow access above lock' OR 'Enabled: Disabled' (Automated)
     #   Benchmark: REG_DWORD value of 0 or 1
-    @{ Id = '18.10.81.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsInkWorkspace'; Name = 'AllowWindowsInkWorkspace'; Type = 'DWord'; Value = 0 }
+    @{ Id = '18.10.81.2'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\WindowsInkWorkspace'; Name = 'AllowWindowsInkWorkspace'; Type = 'DWord'; Value = 0; Allow = @(0, 1) }
     # 18.10.82.1 Ensure 'Allow user control over installs' is set to 'Disabled' (Automated)
     #   Benchmark: REG_DWORD value of 0
     @{ Id = '18.10.82.1'; Role = ''; Key = 'SOFTWARE\Policies\Microsoft\Windows\Installer'; Name = 'EnableUserControl'; Type = 'DWord'; Value = 0 }
@@ -869,7 +869,7 @@ $l1hklm = @(
     @{ Id = '18.11.1'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\WinHttp'; Name = 'DisableWpad'; Type = 'DWord'; Value = 1 }
     # 18.11.2 Ensure 'Disable HTTP proxy features: Disable proxy authentication' is set to 'Enabled: Disable authentication over loopback interfaces' or higher (Automated)
     #   Benchmark: REG_DWORD value of 256 or 287
-    @{ Id = '18.11.2'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings'; Name = 'DisableProxyAuthenticationSchemes'; Type = 'DWord'; Value = 256 }
+    @{ Id = '18.11.2'; Role = ''; Key = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings'; Name = 'DisableProxyAuthenticationSchemes'; Type = 'DWord'; Value = 256; Allow = @(256, 287) }
 )
 
 # User settings (applied to every user profile that is loaded)
@@ -1057,7 +1057,7 @@ $script:Applied = 0
 $script:Skipped = 0
 $script:Failed = 0
 $script:Passed = 0
-$script:Backup = New-Object System.Collections.ArrayList
+$script:BackupPath = ''
 $script:Report = New-Object System.Collections.ArrayList
 $script:Seen = @{}
 $script:Name = [System.IO.Path]::GetFileNameWithoutExtension($PSCommandPath)
@@ -1085,6 +1085,17 @@ function Get-RuleState {
     finally { $k.Close() }
 }
 
+# Save one old value just before it changes. It goes to the file at once, so -Undo also works after a run that was stopped
+function Add-BackupEntry {
+    param($Entry)
+    $json = ConvertTo-Json -InputObject $Entry -Depth 4 -Compress
+    if ($script:BackupPath) { [IO.File]::AppendAllText($script:BackupPath, ",`r`n" + $json, [Text.Encoding]::UTF8); return }
+    $path = Join-Path (Get-Location -PSProvider FileSystem).ProviderPath ($script:Name + '-backup-' + $script:Stamp + '.json')
+    [IO.File]::WriteAllText($path, "[`r`n" + $json, [Text.Encoding]::UTF8)
+    $script:BackupPath = $path
+    Write-Host ('Old values are saved in ' + $path)
+}
+
 # One text form for comparing: numbers as unsigned decimals, lists joined by new lines
 function ConvertTo-Comparable {
     param($Value, [string]$Type)
@@ -1100,18 +1111,41 @@ function ConvertTo-Comparable {
     return (@($Value) | ForEach-Object { [string]$_ }) -join "`n"
 }
 
+# Does the value on this computer meet the benchmark? Min, Max and Allow hold the other values it accepts
+function Test-RuleState {
+    param($State, $Rule)
+    if ($Rule.Type -eq 'Delete') { return (-not $State.Exists) }
+    if (-not $State.Exists -or $State.Type -ne $Rule.Type) { return $false }
+    $have = ConvertTo-Comparable -Value $State.Value -Type $State.Type
+    if ($have -eq (ConvertTo-Comparable -Value $Rule.Value -Type $Rule.Type)) { return $true }
+    $n = [int64]0
+    if (-not [int64]::TryParse($have, [ref]$n)) { return $false }
+    if ($Rule.Allow) { return ($Rule.Allow -contains $n) }
+    if ($null -eq $Rule.Min -and $null -eq $Rule.Max) { return $false }
+    return (($null -eq $Rule.Min -or $n -ge $Rule.Min) -and ($null -eq $Rule.Max -or $n -le $Rule.Max))
+}
+
+# The expected value, as text for the report
+function Get-RuleText {
+    param($Rule)
+    if ($Rule.Type -eq 'Delete') { return '(not set)' }
+    if ($Rule.Allow) { return ($Rule.Allow -join ' or ') }
+    if ($null -ne $Rule.Min -and $null -ne $Rule.Max) { return ([string]$Rule.Min + ' to ' + $Rule.Max) }
+    if ($null -ne $Rule.Min) { return ([string]$Rule.Min + ' or more') }
+    if ($null -ne $Rule.Max) { return ([string]$Rule.Max + ' or less') }
+    return (ConvertTo-Comparable -Value $Rule.Value -Type $Rule.Type)
+}
+
 # -Audit: compare one rule with the registry and keep the result for the report
 function Test-RuleValue {
     param([string]$Root, [string]$Key, $Rule)
     $state = Get-RuleState -Root $Root -Key $Key -Name $Rule.Name
-    $want = ConvertTo-Comparable -Value $Rule.Value -Type $Rule.Type
-    if (-not $state.Exists) {
-        $ok = $false; $have = '(not set)'
-    }
+    $ok = Test-RuleState -State $state -Rule $Rule
+    $want = Get-RuleText -Rule $Rule
+    if (-not $state.Exists) { $have = '(not set)' }
     else {
         $have = ConvertTo-Comparable -Value $state.Value -Type $state.Type
-        $ok = ($state.Type -eq $Rule.Type) -and ($have -eq $want)
-        if ($state.Type -ne $Rule.Type) { $have = $have + ' (' + $state.Type + ')' }
+        if ($state.Type -ne $Rule.Type -and $Rule.Type -ne 'Delete') { $have = $have + ' (' + $state.Type + ')' }
     }
     if ($ok) { $script:Passed++ } else { $script:Failed++ }
     [void]$script:Report.Add([pscustomobject]@{
@@ -1125,17 +1159,30 @@ function Set-RegistryValue {
     param([string]$Root, [string]$Key, $Rule)
     if ($Audit) { Test-RuleValue -Root $Root -Key $Key -Rule $Rule; return }
     $path = $Root + '\' + $Key
-    if (-not $script:Cmdlet.ShouldProcess($path + ' : ' + $Rule.Name, 'Set ' + $Rule.Type + ' = ' + ($Rule.Value -join ', '))) { return }
+    try { $old = Get-RuleState -Root $Root -Key $Key -Name $Rule.Name }
+    catch {
+        $script:Failed++
+        Write-Warning ($Rule.Id + ' not changed: ' + $_.Exception.Message)
+        return
+    }
+    if (Test-RuleState -State $old -Rule $Rule) { $script:Applied++; return }      # already right, or in the range the benchmark accepts
+    $action = $(if ($Rule.Type -eq 'Delete') { 'Remove' } else { 'Set ' + $Rule.Type + ' = ' + ($Rule.Value -join ', ') })
+    if (-not $script:Cmdlet.ShouldProcess($path + ' : ' + $Rule.Name, $action)) { return }
     try {
-        # Keep the old value once, for -Undo
+        # Save the old value once, for -Undo. When that fails, nothing is changed
         $seenId = $path + '\' + $Rule.Name
         if (-not $NoBackup -and -not $script:Seen.ContainsKey($seenId)) {
-            $script:Seen[$seenId] = $true
-            $old = Get-RuleState -Root $Root -Key $Key -Name $Rule.Name
-            [void]$script:Backup.Add([pscustomobject]@{
+            Add-BackupEntry ([pscustomobject]@{
                 Number = $Rule.Id; Root = $Root; Key = $Key; Name = $Rule.Name
                 Existed = $old.Exists; Type = $old.Type; Value = $old.Value
             })
+            $script:Seen[$seenId] = $true
+        }
+        if ($Rule.Type -eq 'Delete') {
+            $k = Open-RuleKey -Root $Root -Key $Key -Writable $true
+            try { $k.DeleteValue($Rule.Name, $false) } finally { $k.Close() }
+            $script:Applied++
+            return
         }
         $value = $Rule.Value
         if ($Rule.Type -eq 'MultiString') { $value = [string[]]@($Rule.Value) }
@@ -1152,7 +1199,15 @@ function Set-RegistryValue {
 # -Undo: put back the values a backup file holds, newest change first
 function Restore-RegistryBackup {
     param([string]$File)
-    $entries = Get-Content -LiteralPath $File -Raw | ConvertFrom-Json
+    if (-not (Test-Path -LiteralPath $File -PathType Leaf)) { throw ('There is no backup file ' + $File) }
+    $text = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $File).ProviderPath).TrimEnd()
+    if (-not $text.EndsWith(']')) {
+        # That run was stopped before its end: close the list, without a last line that was cut off
+        $lines = @($text -split "`r?`n")
+        if (-not $lines[-1].EndsWith('}')) { $lines = @($lines | Select-Object -SkipLast 1) }
+        $text = ($lines -join "`n").TrimEnd(',') + ']'
+    }
+    $entries = $text | ConvertFrom-Json
     $entries = @($entries)      # in two steps: Windows PowerShell 5.1 would keep the list as one item
     [array]::Reverse($entries)
     $policies = Restore-PolicyBackup -Entries @($entries | Where-Object { $_.Root -eq 'Policy' })
@@ -1316,11 +1371,11 @@ function Add-PolicyBackup {
     param($Rule, $Now)
     $id = $Rule.Section + '\' + $Rule.Key
     if ($NoBackup -or $script:Seen.ContainsKey($id)) { return }
-    $script:Seen[$id] = $true
-    [void]$script:Backup.Add([pscustomobject]@{
+    Add-BackupEntry ([pscustomobject]@{
         Number = $Rule.Id; Root = 'Policy'; Key = $Rule.Section; Name = $Rule.Key
         Existed = $Now.ContainsKey($Rule.Key); Type = 'Policy'; Value = $Now[$Rule.Key]
     })
+    $script:Seen[$id] = $true
 }
 
 # Audit or apply the password, lockout, user rights and audit policies
@@ -1371,7 +1426,12 @@ function Invoke-PolicyRules {
             continue
         }
         if (-not $script:Cmdlet.ShouldProcess($rule.Section + ' : ' + $rule.Name, 'Set to ' + $(if ($rule.Section -eq 'Audit') { $state.Want } elseif ($state.New) { $state.New } else { 'no one' }))) { continue }
-        Add-PolicyBackup -Rule $rule -Now $table
+        try { Add-PolicyBackup -Rule $rule -Now $table }
+        catch {
+            $script:Failed++
+            Write-Warning ($rule.Id + ' not changed: the old value could not be saved. ' + $_.Exception.Message)
+            continue
+        }
         if ($rule.Section -eq 'Audit') {
             if (Write-AuditPolicy -Guid $rule.Key -Value $state.New) { $script:Applied++ }
             else { $script:Failed++; Write-Warning ($rule.Id + ' failed: auditpol could not set ' + $rule.Name) }
@@ -1479,11 +1539,9 @@ if ($Audit) {
     exit 0
 }
 
-if ($script:Backup.Count -gt 0 -and -not $WhatIfPreference) {
-    $backupPath = Join-Path (Get-Location) ($script:Name + '-backup-' + $script:Stamp + '.json')
-    ConvertTo-Json -InputObject @($script:Backup) -Depth 4 | Set-Content -LiteralPath $backupPath -Encoding UTF8
-    Write-Host ('Old values saved in ' + $backupPath)
-    Write-Host ('To undo: .\' + $script:Name + '.ps1 -Undo "' + $backupPath + '"')
+if ($script:BackupPath) {
+    [IO.File]::AppendAllText($script:BackupPath, "`r`n]`r`n", [Text.Encoding]::UTF8)
+    Write-Host ('To undo: .\' + $script:Name + '.ps1 -Undo "' + $script:BackupPath + '"')
 }
 
 if (-not $WhatIfPreference) {

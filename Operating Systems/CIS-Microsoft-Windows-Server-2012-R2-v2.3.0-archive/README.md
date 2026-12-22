@@ -8,6 +8,8 @@ Working files for the CIS Microsoft Windows Server 2012 R2 Benchmark v2.3.0 (arc
 | --- | --- |
 | `CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.3.0_ARCHIVE.xlsx` | All 329 recommendations with their audit and remediation details |
 | `CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.3.0_ARCHIVE.json` | The same recommendations as JSON |
+| `l1_windows_server_2012_r2_v2.ps1` | PowerShell script with 70 recommendations |
+| `l2_windows_server_2012_r2_v2.ps1` | PowerShell script with 1 recommendations |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -16,6 +18,26 @@ Working files for the CIS Microsoft Windows Server 2012 R2 Benchmark v2.3.0 (arc
 | --- | --- |
 | L1 | 281 |
 | L2 | 48 |
+
+## Usage
+
+The scripts set password and lockout policy, user rights and audit policy. The registry settings of this version are not included: see `remediation.md`.
+
+```powershell
+.\l1_windows_server_2012_r2_v2.ps1 -WhatIf   # preview
+.\l1_windows_server_2012_r2_v2.ps1 -Audit    # compare with the benchmark, change nothing
+.\l1_windows_server_2012_r2_v2.ps1           # apply
+.\l1_windows_server_2012_r2_v2.ps1 -Undo .\l1_windows_server_2012_r2_v2-backup-DATE.json
+```
+
+These 4 can lock people out, so they run only when named with `-Only`:
+
+| Number | Recommendation |
+| --- | --- |
+| 1.1.2 | Ensure 'Maximum password age' is set to '60 or fewer days, but not 0' (Scored) |
+| 2.2.6 | Ensure 'Allow log on locally' is set to 'Administrators' (Scored) |
+| 2.3.1.1 | Ensure 'Accounts: Administrator account status' is set to 'Disabled' (MS only) (Scored) |
+| 2.2.29 | Ensure 'Log on as a batch job' is set to 'Administrators' (DC Only) (Scored) |
 
 ## Acknowledgments
 

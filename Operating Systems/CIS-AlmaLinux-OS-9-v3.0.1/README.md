@@ -8,7 +8,7 @@ Working files for the CIS AlmaLinux OS 9 Benchmark v3.0.1.
 | --- | --- |
 | `CIS_AlmaLinux_OS_9_Benchmark_v3.0.1.xlsx` | All 352 recommendations with their audit and remediation details |
 | `CIS_AlmaLinux_OS_9_Benchmark_v3.0.1.json` | The same recommendations as JSON |
-| `l1_almalinux_os_9_v3.sh` | Shell script: 72 ready to run, 161 to review first |
+| `l1_almalinux_os_9_v3.sh` | Shell script: 71 ready to run, 162 to review first |
 | `l2_almalinux_os_9_v3.sh` | Shell script: 16 ready to run, 70 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
@@ -44,7 +44,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 
 `--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (225)
+## Review first (226)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
@@ -170,6 +170,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 5.1.1 | Ensure access to /etc/ssh/sshd_config is configured (Automated) | it has alternatives or conditions; a mistake can block sign-in or start-up |
 | 5.1.3 | Ensure access to SSH private host key files is configured (Automated) | it has alternatives or conditions |
 | 5.1.5 | Ensure sshd Ciphers are configured (Automated) | it has alternatives or conditions |
+| 5.1.6 | Ensure sshd KexAlgorithms is configured (Automated) | it also needs file content or a setting that is not a command |
 | 5.1.7 | Ensure sshd MACs are configured (Automated) | it has alternatives or conditions |
 | 5.1.9 | Ensure sshd Banner is configured (Automated) | it also needs file content or a setting that is not a command; a file has to be edited; it comes with an example to adapt |
 | 5.1.20 | Ensure sshd PermitEmptyPasswords is disabled (Automated) | it also needs file content or a setting that is not a command; a file has to be edited |

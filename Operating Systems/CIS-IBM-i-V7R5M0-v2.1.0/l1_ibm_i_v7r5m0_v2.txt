@@ -1,0 +1,256 @@
+* CIS IBM i V7R5M0 Benchmark v2.1.0 - Level 1
+* System commands from the benchmark. Every setting is commented out, so running or pasting this file changes nothing.
+* Read a setting, replace the example names and <...> values, then take out the comment mark, or print it with:
+*   python3 tools/cis_commands.py FILE --only 4.1,4.2
+* There is no undo: save the current configuration first, and test on a test system.
+
+* === 4.1 | review | User Profile (*USRPRF) Access Controls (*PUBLIC authority) (Automated)
+* why: it has a value to fill in; it can change who has access
+* GRTOBJAUT OBJ(<xxxxxx>) OBJTYPE(*USRPRF) USER(*PUBLIC) AUT(*EXCLUDE) REPLACE(*YES)
+
+* === 4.2 | review | User Profile (*USRPRF) Access Controls (Private authority) (Automated)
+* why: it has a value to fill in; it can change who has access
+* RVKOBJAUT OBJ(<xxxxxx>) OBJTYPE(*USRPRF) USER(<xxxxxx>) AUT(*ALL) • Note: Replace xxxxxx for OBJ(<xxxxxx>) with the SYSTEM_OBJECT_NAME from the audit
+
+* === 4.3 | review | User Profile (*USRPRF) Object Ownership (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGOBJOWN OBJ(<xxxxxx>) OBJTYPE(*USRPRF) NEWOWN(QSECOFR)
+
+* === 4.4 | review | Administrative Special Authorities (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGUSRPRF USRPRF(<xxxxxx>) SPCAUT(<xxxxxx>)
+* CHGUSRPRF USRPRF(<xxxxxx>) SPCAUT(*NONE)
+
+* === 4.5 | review | User Profile Action Auditing (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGUSRAUD USRPRF(<xxxxxx>) AUDLVL(*CMD)
+
+* === 4.6 | review | Default Passwords (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGUSRPRF USRPRF(<xxxxxx>) PASSWORD(<xxxxxx>) PWDEXP(*YES)
+
+* === 4.7 | review | Inactive Profiles (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGUSRPRF USRPRF(<xxxxxx>) STATUS(*DISABLED)
+* DLTUSRPRF USRPRF(<xxxxxx>)
+
+* === 4.8 | review | User Profile With Non-Expiring Passwords (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGUSRPRF USRPRF(<xxxxxx>) PWDEXPITV(*SYSVAL)
+
+* === 4.9 | review | User Profiles With Command Line Access (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGUSRPRF USRPRF(<xxxxxx>) LMTCPB(*YES)
+
+* === 4.10 | review | IBM Supplied User Profiles (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGUSRPRF USRPRF(<xxxxxx>) <parameter>(<xxxxxx>)
+* CHGUSRPRF USRPRF(<xxxxxx>) GRPPRF(<xxxxxx>) SUPGRPPRF(<xxxxxx>)
+
+* === 4.11 | review | Group Profiles With Passwords (Automated) (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGUSRPRF USRPRF(<xxxxxx>) PASSWORD(*NONE)
+
+* === 5.1.1.1 | review | Set Allow Restoration of Security-Sensitive Objects (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QALWOBJRST) VALUE('*ALWPTF')
+
+* === 5.1.1.2 | review | Set Attention Program (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QATNPGM) VALUE('*NONE')
+
+* === 5.1.1.3 | review | Set Auditing Control (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QAUDCTL) VALUE('*NOQTEMP *OBJAUD *AUDLVL')
+
+* === 5.1.1.4 | review | Set Auditing End Action (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QAUDENDACN) VALUE('*NOTIFY')
+
+* === 5.1.1.5 | review | Set Auditing Force Level (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QAUDFRCLVL) VALUE('*SYS')
+
+* === 5.1.1.6 | review | Set Auditing Level (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QAUDLVL) VALUE('*AUTFAIL *CREATE *DELETE *OBJMGT *PGMFAIL *SAVRST *SECURITY *SERVICE *SYSMGT')
+
+* === 5.1.1.7 | review | Set Security Auditing Level Extensions (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QAUDLVL2) VALUE(*NONE)
+
+* === 5.1.1.8 | review | Set Automatic Device Configuration (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QAUTOCFG) VALUE('0')
+
+* === 5.1.1.9 | review | Set Automatic Remote Controller Configuration (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QAUTORMT) VALUE('0')
+
+* === 5.1.1.10 | review | Set Automatic Virtual Device Creation (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGSYSVAL SYSVAL(QAUTOVRT) VALUE(<XXXXXX>)
+
+* === 5.1.1.11 | review | Set Create Authority (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QCRTAUT) VALUE('*USE')
+
+* === 5.1.1.12 | review | Set Disconnect-Job Interval (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QDSCJOBITV) VALUE('30')
+
+* === 5.1.1.13 | review | Set Display User Sign-on Information (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QDSPSGNINF) VALUE('1')
+
+* === 5.1.1.14 | review | Set Force Conversion On Restore (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QFRCCVNRST) VALUE('3')
+
+* === 5.1.1.15 | review | Set Inactivity Time-out Interval (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QINACTITV) VALUE('30')
+
+* === 5.1.1.16 | review | Set Inactivity Message Queue (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QINACTMSGQ) VALUE('*DSCJOB')
+
+* === 5.1.1.17 | review | Set Limit Device Sessions (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGSYSVAL SYSVAL(QLMTDEVSSN) VALUE(<x>)
+
+* === 5.1.1.18 | review | Set Limit Security Officer Access to Workstations (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QLMTSECOFR) VALUE('0')
+
+* === 5.1.1.19 | review | Set Maximum Sign-on Action (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QMAXSGNACN) VALUE('2')
+
+* === 5.1.1.20 | review | Set Maximum Sign-on Attempts (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QMAXSIGN) VALUE('5')
+
+* === 5.1.1.21 | review | Set Block Password Change (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QPWDCHGBLK) VALUE('24')
+
+* === 5.1.1.22 | review | Set Password Expiration Interval (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QPWDEXPITV) VALUE('45')
+
+* === 5.1.1.23 | review | Set Password Expiration Warning (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QPWDEXPWRN) VALUE('7')
+
+* === 5.1.1.24 | review | Set Password Level (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QPWDLVL) VALUE(4)
+
+* === 5.1.1.25 | review | Set Required Difference in Passwords (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QPWDRQDDIF) VALUE('2')
+
+* === 5.1.1.28 | review | Set Remote IPL (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QRMTIPL) VALUE('0')
+
+* === 5.1.1.29 | review | Set Remote Sign-on Value (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QRMTSIGN) VALUE('*VERIFY')
+
+* === 5.1.1.30 | review | Set Remote Service Attribute (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QRMTSRVATR) VALUE('0')
+
+* === 5.1.1.31 | review | Set Scan File System (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QSCANFS) VALUE('*ROOTOPNUD')
+
+* === 5.1.1.32 | review | Set Scan File System Control (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QSCANFSCTL) VALUE('*ERRFAIL *NOWRTUPG')
+
+* === 5.1.1.33 | review | Set System Security Level (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QSECURITY) VALUE('40')
+
+* === 5.1.1.34 | review | Set Shared Memory Control (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QSHRMEMCTL) VALUE('1')
+
+* === 5.1.1.35 | review | Set Secure Sockets Layer Cipher Specification List (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QSSLCSLCTL) VALUE('*OPSYS')
+
+* === 5.1.1.36 | review | Set Secure Sockets Layer Cipher Control (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QSSLCSLCTL) VALUE('*OPSYS')
+
+* === 5.1.1.38 | review | Set System Library List (Automated)
+* why: it has a value to fill in; it can change who has access
+* GRTOBJAUT OBJ(<xxxxxx>) OBJTYPE(*LIB) USER(*PUBLIC) AUT(*USE)
+
+* === 5.1.1.40 | review | Set Verify Object On Restore (Automated)
+* why: it can change who has access
+* CHGSYSVAL SYSVAL(QVFYOBJRST) VALUE('3')
+
+* === 5.2.1 | review | Network Attribute JOBACN (Network Job Action) (Automated)
+* why: it can change who has access
+* CHGNETA JOBACN(*REJECT)
+
+* === 5.2.3 | review | DDM TCP/IP Attributes (Automated)
+* why: it can change who has access
+* CHGDDMTCPA AUTOSTART(*YES) PWDRQD(*USRENCPWD) ENCALG(*AES)
+
+* === 5.2.8 | review | Function Usage (Automated)
+* why: it can change who has access
+* CHGFCNUSG FCNID(QIBM_XXXXXX_XXXXXX) DEFAULT(*DENIED).
+
+* === 5.2.10 | review | Telnet Protocol (Automated)
+* why: it can change who has access
+* CHGTELNA ALWSSL(*ONLY)
+
+* === 5.2.11 | review | FTP Protocol (Automated)
+* why: it can change who has access
+* CHGFTPA ALWSSL(*ONLY)
+
+* === 5.2.12 | review | SMTP Mail Relay (Manual)
+* why: CIS marks it as Manual; it can change who has access
+* CHGSMTPA ALWRLY(*NONE) ALWAUTH(*NONE)
+
+* === 5.6.1 | review | System Service Tools Password Expiration Interval (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGSSTSECA REQUSRID(<xxxxxx>) REQPWD(<xxxxxx>) PWDEXPITV(365)
+
+* === 5.6.2 | review | System Service Tools Changing the maximum failed sign-on attempts (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGSSTSECA REQUSRID(<xxxxxx>) REQPWD(<xxxxxx>) MAXSGN(5)
+
+* === 5.6.3 | review | System Service Tools Changing the duplicate password control (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGSSTSECA REQUSRID(<xxxxxx>) REQPWD(<xxxxxx>) DUPPWDCTL(18)
+
+* === 5.6.4 | review | System Service Tools Password Level (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGSSTSECA REQUSRID(<xxxxxx>) REQPWD(<xxxxxx>) SSTPWDLVL(3)
+
+* === 5.6.5 | review | System Service Tools Allow New Digital Certificates (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGSSTSECA REQUSRID(<xxxxxx>) REQPWD(<xxxxxx>) ADDDIGCERT(*NO)
+
+* === 5.6.7 | review | System Service Tools locking security-related system values (Automated)
+* why: it has a value to fill in; it can change who has access
+* CHGSSTSECA REQUSRID(<xxxxxx>) REQPWD(<xxxxxx>) SECSYSVAL(*NO)
+
+* === 5.6.8 | review | System Service Tools Password Rules (Automated)
+* why: it can change who has access
+* CHGSSTSECA PWDRULES(*YES 24 14 128 *YES *NO *NO *NO 1 *NOMAX *NO *NO *NO *NONE *NOMAX *NO *NO *NO *NONE *NONE *NOMAX *NO *NO *NO)
+
+* === 5.6.9 | review | System Service Tools Allow add and remove of password exit programs (Automated)
+* why: it can change who has access
+* CHGSSTSECA REQUSRID() REQPWD() PWDEXITPGM(*NO)
+
+* === 6.1 | review | QSECOFR Profile Shall Be *DISABLED (Automated)
+* why: it can change who has access
+* CHGUSRPRF USRPRF(QSECOFR) STATUS(*DISABLED)

@@ -10,7 +10,7 @@ Working files for the CIS Red Hat Enterprise Linux 8 STIG Benchmark v2.0.0.
 | `CIS_Red_Hat_Enterprise_Linux_8_STIG_Benchmark_v2.0.0.json` | The same recommendations as JSON |
 | `l1_red_hat_enterprise_linux_8_stig_v2.sh` | Shell script: 33 ready to run, 163 to review first |
 | `l2_red_hat_enterprise_linux_8_stig_v2.sh` | Shell script: 12 ready to run, 43 to review first |
-| `stig_red_hat_enterprise_linux_8_stig_v2.sh` | Shell script: 36 ready to run, 123 to review first |
+| `stig_red_hat_enterprise_linux_8_stig_v2.sh` | Shell script: 32 ready to run, 127 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -52,7 +52,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 
 `--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (323)
+## Review first (327)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
@@ -122,6 +122,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 1.6.6 | Ensure system wide crypto policy disables chacha20- poly1305 for ssh (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command; it has a placeholder to fill in; it has alternatives or conditions; it comes with an example to adapt; it restarts the computer or removes data |
 | 1.6.7 | Ensure system wide crypto policy disables EtM for ssh (Manual) | CIS marks it as Manual; it also needs file content or a setting that is not a command; it has a placeholder to fill in; it has alternatives or conditions; it comes with an example to adapt; it restarts the computer or removes data |
 | 1.6.8 | Ensure system-wide crypto policy is FIPS (Automated) | it also needs file content or a setting that is not a command; it restarts the computer or removes data; FIPS mode can stop software and remote connections from working |
+| 1.6.10 | Ensure system-wide crypto policies are in effect (Automated) | the command in the PDF is not complete, so this one was written by hand |
 | 1.6.11 | Ensure the operating system implements certificate status checking for multifactor authentication (Automated) | it also needs file content or a setting that is not a command; the next step depends on what the command shows |
 | 1.6.12 | Ensure the OpenSSL library is configured to use only ciphers employing FIPS 140-2-approved algorithms (Automated) | FIPS mode can stop software and remote connections from working |
 | 1.7.1 | Ensure message of the day is configured properly (Automated) | it has alternatives or conditions; a file has to be edited |
@@ -169,6 +170,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 2.1.23 | Ensure mail transfer agents are configured for local-only mode (Automated) | it also needs file content or a setting that is not a command; a file has to be edited |
 | 2.1.24 | Ensure the sendmail package is not installed (Automated) | it removes software, so check that nothing needs it |
 | 2.1.25 | Ensure the rsh-server package is not installed (Automated) | it removes software, so check that nothing needs it |
+| 2.1.26 | Ensure system daemons are prevented from using Kerberos for authentication (Automated) | it deletes the Kerberos keys, which can block domain sign-in |
 | 2.1.27 | Ensure the operating system is configured to mask the debug-shell systemd service (Automated) | part of it is file content or output, not a command |
 | 2.1.28 | Ensure the gssproxy package has not been installed on the system (Automated) | it removes software, so check that nothing needs it |
 | 2.1.29 | Ensure the iprutils package has not been installed on the system (Automated) | it removes software, so check that nothing needs it |
@@ -212,6 +214,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 3.3.8 | Ensure source routed packets are not accepted (Automated) | it has alternatives or conditions |
 | 3.3.11 | Ensure ipv6 router advertisements are not accepted (Automated) | it has alternatives or conditions; computers that get their IPv6 address automatically can lose it |
 | 3.3.12 | Ensure net.ipv4.conf.all.forwarding is disabled (Automated) | it also needs file content or a setting that is not a command; a file has to be edited |
+| 3.4 | Ensure at least two name servers are configured if using DNS resolution (Automated) | it empties the DNS settings, so names stop working unless this machine resolves them itself |
 | 4.1.1.1 | Ensure nftables base chains exist (Automated) | part of it is file content or output, not a command; a command was rejoined from several lines; it has a placeholder to fill in; it has alternatives or conditions; it comes with an example to adapt; a firewall change can cut off remote access |
 | 4.1.1.2 | Ensure host based firewall loopback traffic is configured (Automated) | a long script had wrapped lines; a firewall change can cut off remote access |
 | 4.1.1.3 | Ensure firewalld drops unnecessary services and ports (Manual) | CIS marks it as Manual; it has a placeholder to fill in; it comes with an example to adapt; a firewall change can cut off remote access |
@@ -363,6 +366,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 7.1.14 | Ensure there are no ".shosts" files on the operating system (Automated) | it has a placeholder to fill in |
 | 7.1.16 | Ensure system-wide shared library directories have mode 755 or less permissive (Automated) | it has a placeholder to fill in |
 | 7.1.17 | Ensure system-wide shared library directories must be owned by root (Automated) | it has a placeholder to fill in |
+| 7.1.18 | Ensure the system-wide shared library directories are group-owned by root or a system account (Automated) | it has a placeholder to fill in |
 | 7.1.21 | Ensure local initialization files do not execute world- writable programs (Manual) | CIS marks it as Manual; it has a placeholder to fill in |
 | 7.1.22 | Ensure the /bin /sbin /usr/bin /usr/sbin /usr/local/bin and /usr/local/sbin directories are mode 0755 or more restrictive (Automated) | it has a placeholder to fill in |
 | 7.1.23 | Ensure the /bin /sbin /usr/bin /usr/sbin /usr/local/bin and /usr/local/sbin directories are owned by root (Automated) | it has a placeholder to fill in |

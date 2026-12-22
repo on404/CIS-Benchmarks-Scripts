@@ -8,7 +8,7 @@ Working files for the CIS TencentOS Linux 4 Benchmark v1.0.0.
 | --- | --- |
 | `CIS_TencentOS_Linux_4_Benchmark_v1.0.0.xlsx` | All 344 recommendations with their audit and remediation details |
 | `CIS_TencentOS_Linux_4_Benchmark_v1.0.0.json` | The same recommendations as JSON |
-| `l1_tencentos_linux_4_v1.sh` | Shell script: 66 ready to run, 158 to review first |
+| `l1_tencentos_linux_4_v1.sh` | Shell script: 65 ready to run, 159 to review first |
 | `l2_tencentos_linux_4_v1.sh` | Shell script: 15 ready to run, 65 to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
@@ -42,7 +42,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 
 `--apply` saves a copy of `/etc` first and prints the `--undo` command. `--check` tests the settings that have a check and lists the rest to check by hand. **Ready** settings run with `--apply`. **Review** settings need a decision or could lock you out, so they only run when you name them with `--only`.
 
-## Review first (223)
+## Review first (224)
 
 | Number | Recommendation | Why |
 | --- | --- | --- |
@@ -166,6 +166,7 @@ Some settings are only for one kind of computer. Choose it with `--profile serve
 | 5.1.1 | Ensure access to /etc/ssh/sshd_config is configured (Automated) | it has alternatives or conditions; a mistake can block sign-in or start-up |
 | 5.1.3 | Ensure access to SSH private host key files is configured (Automated) | it has alternatives or conditions |
 | 5.1.5 | Ensure sshd Ciphers are configured (Automated) | it has alternatives or conditions |
+| 5.1.6 | Ensure sshd KexAlgorithms is configured (Automated) | it also needs file content or a setting that is not a command |
 | 5.1.7 | Ensure sshd MACs are configured (Automated) | it has alternatives or conditions |
 | 5.1.9 | Ensure sshd Banner is configured (Automated) | it also needs file content or a setting that is not a command; a file has to be edited; it comes with an example to adapt |
 | 5.1.20 | Ensure sshd PermitEmptyPasswords is disabled (Automated) | it also needs file content or a setting that is not a command; a file has to be edited |

@@ -8,6 +8,9 @@ Working files for the CIS VMware vSphere 8.0 ESXi STIG Benchmark v1.0.0.
 | --- | --- |
 | `CIS_VMware_vSphere_8.0_ESXi_STIG_Benchmark_v1.0.0.xlsx` | All 75 recommendations with their audit and remediation details |
 | `CIS_VMware_vSphere_8.0_ESXi_STIG_Benchmark_v1.0.0.json` | The same recommendations as JSON |
+| `cat1_vmware_vsphere_8_0_esxi_stig_v1.ps1` | PowerShell script: 3 settings to review first |
+| `cat2_vmware_vsphere_8_0_esxi_stig_v1.ps1` | PowerShell script: 57 settings to review first |
+| `cat3_vmware_vsphere_8_0_esxi_stig_v1.ps1` | PowerShell script: 5 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -17,6 +20,17 @@ Working files for the CIS VMware vSphere 8.0 ESXi STIG Benchmark v1.0.0.
 | CAT I | 4 |
 | CAT II | 66 |
 | CAT III | 5 |
+
+## Usage
+
+```powershell
+.\cat1_vmware_vsphere_8_0_esxi_stig_v1.ps1 -Show                       # list the settings and their commands
+.\cat1_vmware_vsphere_8_0_esxi_stig_v1.ps1 -Apply -Only 1.5,1.18 -WhatIf   # preview
+.\cat1_vmware_vsphere_8_0_esxi_stig_v1.ps1 -Apply -Only 1.5,1.18
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+65 of the 75 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 

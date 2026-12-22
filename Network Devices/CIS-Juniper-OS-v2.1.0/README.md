@@ -8,6 +8,8 @@ Working files for the CIS Juniper OS Benchmark v2.1.0.
 | --- | --- |
 | `CIS_Juniper_OS_Benchmark_v2.1.0.xlsx` | All 178 recommendations with their audit and remediation details |
 | `CIS_Juniper_OS_Benchmark_v2.1.0.json` | The same recommendations as JSON |
+| `l1_juniper_os_v2.cfg` | Device commands: 110 settings to review first |
+| `l2_juniper_os_v2.cfg` | Device commands: 58 settings to review first |
 | `remediation.md` | Remediation steps and commands for every recommendation |
 
 ## Recommendations by level
@@ -16,6 +18,16 @@ Working files for the CIS Juniper OS Benchmark v2.1.0.
 | --- | --- |
 | L1 | 119 |
 | L2 | 59 |
+
+## Usage
+
+```bash
+python3 ../../tools/cis_commands.py l1_juniper_os_v2.cfg                 # list the settings
+python3 ../../tools/cis_commands.py l1_juniper_os_v2.cfg --only 2.1,3.1.1   # print the commands to paste
+```
+
+Every setting is marked **review**, so nothing runs by itself: read it, replace the example names and `<...>` values, and test it on a test system. There is no undo, so save the current configuration first.
+168 of the 178 recommendations have commands. The others are done in a console or need a decision: see `remediation.md`.
 
 ## Acknowledgments
 
