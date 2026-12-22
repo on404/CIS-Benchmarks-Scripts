@@ -65,7 +65,8 @@ powershell -ExecutionPolicy Bypass -File .\l1_windows_11_enterprise_v5.ps1
 powershell -ExecutionPolicy Bypass -File .\l1_windows_11_enterprise_v5.ps1 -Undo .\l1_windows_11_enterprise_v5-backup-DATE.json
 ```
 
-- The scripts set registry values. Password policy, user rights and audit policy are not included, and are listed in each benchmark's README.
+- The scripts set registry values. For Windows 10, 11 and Server 2016 to 2025 they also set password and lockout policy, user rights and audit policy; the STIG, Intune and archived benchmarks set registry values only.
+- Settings that can lock people out are marked review and run only when named: `-Only 2.2.2,2.2.5`. Each benchmark's README lists them.
 - Scripts for a Windows version stop on a different version. `-Force` skips that check.
 - User settings apply only to users whose profile is loaded when the script runs.
 
@@ -123,7 +124,7 @@ python3 tools/cis_json.py validate                                     # check e
 
 - The files were extracted from the CIS PDFs automatically. Check anything important against the original PDF.
 - Where CIS accepts a range of values, the PowerShell scripts use the first one. A comment above each rule shows the full range.
-- Undo covers files only: registry values on Windows, and files in `/etc` (on macOS also `/Library/Preferences`) plus any `--backup-path` on Linux and macOS. Installed or removed packages, services, kernel settings and cloud settings are not undone, so keep a snapshot as well.
+- Undo covers registry values and security policies on Windows, and files in `/etc` (on macOS also `/Library/Preferences`) plus any `--backup-path` on Linux and macOS. Installed or removed packages, services, kernel settings and cloud settings are not undone, so keep a snapshot as well.
 - `--check` only tests settings with simple commands (files, permissions, services, packages, sysctl, macOS defaults). The rest are listed as "check by hand"; their audit steps are in the JSON and the spreadsheet.
 - Benchmarks marked `archive` are outdated. Use the newest version for real systems.
 

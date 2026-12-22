@@ -2,18 +2,20 @@
 #Requires -RunAsAdministrator
 <#
   CIS Microsoft Windows Server 2016 Benchmark v4.0.1 - Level 2
-  Applies the registry settings for this level. Made by cis_repo_builder.py.
+  Applies the registry settings and security policies for this level. Made by cis_repo_builder.py.
   Preview without changing anything:   .\l2_windows_server_2016_v4.ps1 -WhatIf
   Audit only, change nothing:         .\l2_windows_server_2016_v4.ps1 -Audit
   Undo an earlier run:                .\l2_windows_server_2016_v4.ps1 -Undo .\l2_windows_server_2016_v4-backup-DATE.json
+  Settings marked review:             .\l2_windows_server_2016_v4.ps1 -Only 2.2.37
   Test on a virtual machine before you use it on real computers.
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [switch]$Force,     # run even if this is a different version of Windows
-    [switch]$Audit,     # compare the registry with the benchmark and write a report; change nothing
+    [switch]$Audit,     # compare the settings with the benchmark and write a report; change nothing
     [string]$Undo,      # put back the old values saved in this backup file by an earlier run
-    [switch]$NoBackup   # do not save the old values before changing them
+    [switch]$NoBackup,  # do not save the old values before changing them
+    [string[]]$Only     # run only these settings by number, including those marked review
 )
 
 $expected = 'Windows Server 2016(?! R2)(?![\d.])'
@@ -240,6 +242,12 @@ $l2hku = @(
     @{ Id = '19.7.46.2.1'; Role = ''; Key = 'Software\Policies\Microsoft\WindowsMediaPlayer'; Name = 'PreventCodecDownload'; Type = 'DWord'; Value = 1 }
 )
 
+# Password, lockout and user rights policies (secedit) and audit policies (auditpol)
+$l2policy = @(
+    # 2.2.37 Ensure 'Log on as a batch job' is set to 'Administrators' (DC Only) (Automated)
+    @{ Id = '2.2.37'; Role = 'DC'; Section = 'Privilege Rights'; Key = 'SeBatchLogonRight'; Name = 'Log on as a batch job'; Op = 'set'; Value = @('*S-1-5-32-544'); Review = $true }
+)
+
 $script:Applied = 0
 $script:Skipped = 0
 $script:Failed = 0
@@ -339,9 +347,12 @@ function Set-RegistryValue {
 # -Undo: put back the values a backup file holds, newest change first
 function Restore-RegistryBackup {
     param([string]$File)
-    $entries = @(Get-Content -LiteralPath $File -Raw | ConvertFrom-Json)
+    $entries = Get-Content -LiteralPath $File -Raw | ConvertFrom-Json
+    $entries = @($entries)      # in two steps: Windows PowerShell 5.1 would keep the list as one item
     [array]::Reverse($entries)
-    $restored = 0; $bad = 0
+    $policies = Restore-PolicyBackup -Entries @($entries | Where-Object { $_.Root -eq 'Policy' })
+    $entries = @($entries | Where-Object { $_.Root -ne 'Policy' })
+    $restored = $policies.Good; $bad = $policies.Bad
     foreach ($e in $entries) {
         $target = $e.Root + '\' + $e.Key + ' : ' + $e.Name
         if ($e.Root -ne 'HKEY_LOCAL_MACHINE' -and -not (Test-Path -LiteralPath ('Registry::' + ($e.Root -split '\\')[0] + '\' + ($e.Root -split '\\')[1]))) {
@@ -378,6 +389,243 @@ function Restore-RegistryBackup {
     if ($bad -gt 0) { exit 1 }
 }
 
+# -Only 2.2.2,2.2.5 arrives as one text when the script is started with powershell -File
+$Only = @($Only -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+$script:Review = 0
+
+# Settings marked review run only when -Only names them; -Audit reads them all
+function Test-Wanted {
+    param($Rule)
+    if ($Only.Count -gt 0) { return $Only -contains $Rule.Id }
+    if ($Rule.Review -and -not $Audit) { $script:Review++; return $false }
+    return $true
+}
+
+# Account name or *SID to a plain SID, or $null when this computer does not know the account
+function ConvertTo-Sid {
+    param([string]$Account)
+    $a = $Account.Trim()
+    if ($a.StartsWith('*')) { return $a.Substring(1) }
+    try { return (New-Object System.Security.Principal.NTAccount($a)).Translate([System.Security.Principal.SecurityIdentifier]).Value }
+    catch { return $null }
+}
+
+# Password, lockout and user rights policies as they are now: name and value
+function Get-SecurityPolicy {
+    $file = Join-Path ([IO.Path]::GetTempPath()) ('cis-' + [guid]::NewGuid() + '.inf')
+    try {
+        secedit.exe /export /cfg $file /areas SECURITYPOLICY USER_RIGHTS /quiet | Out-Null
+        if (-not [IO.File]::Exists($file)) { throw 'secedit could not read the security policy' }
+        $now = @{}
+        foreach ($line in [IO.File]::ReadAllLines($file)) {
+            if ($line -match '^\s*(\w+)\s*=\s*(.*?)\s*$') { $now[$Matches[1]] = $Matches[2] }
+        }
+        return $now
+    }
+    finally { [IO.File]::Delete($file) }
+}
+
+# Audit policies as they are now: subcategory GUID and 0 none, 1 success, 2 failure, 3 both
+function Get-AuditPolicy {
+    $file = Join-Path ([IO.Path]::GetTempPath()) ('cis-' + [guid]::NewGuid() + '.csv')
+    try {
+        auditpol.exe /backup "/file:$file" | Out-Null
+        if (-not [IO.File]::Exists($file)) { throw 'auditpol could not read the audit policy' }
+        $now = @{}
+        foreach ($line in [IO.File]::ReadAllLines($file)) {
+            if ($line -match '(\{[0-9A-Fa-f-]{36}\}).*,(\d)\s*$') { $now[$Matches[1].ToUpper()] = [int]$Matches[2] }
+        }
+        if ($now.Count -eq 0) { throw 'the audit policy could not be read' }
+        return $now
+    }
+    finally { [IO.File]::Delete($file) }
+}
+
+# Write policies with secedit. $Sections: section name and a table of names and values
+function Write-SecurityPolicy {
+    param($Sections)
+    $base = Join-Path ([IO.Path]::GetTempPath()) ('cis-' + [guid]::NewGuid())
+    $inf = @('[Unicode]', 'Unicode=yes', '[Version]', 'signature="$CHICAGO$"', 'Revision=1')
+    foreach ($section in $Sections.Keys) {
+        $inf += '[' + $section + ']'
+        foreach ($key in $Sections[$section].Keys) { $inf += $key + ' = ' + $Sections[$section][$key] }
+    }
+    try {
+        [IO.File]::WriteAllLines($base + '.inf', [string[]]$inf, [Text.Encoding]::Unicode)
+        secedit.exe /configure /db ($base + '.sdb') /cfg ($base + '.inf') /areas SECURITYPOLICY USER_RIGHTS /quiet | Out-Null
+    }
+    finally {
+        foreach ($f in [IO.Directory]::GetFiles([IO.Path]::GetTempPath(), [IO.Path]::GetFileName($base) + '*')) {
+            try { [IO.File]::Delete($f) } catch { Write-Verbose ('Could not delete ' + $f) }
+        }
+    }
+}
+
+function Write-AuditPolicy {
+    param([string]$Guid, [int]$Value)
+    $success = $(if ($Value -band 1) { 'enable' } else { 'disable' })
+    $failure = $(if ($Value -band 2) { 'enable' } else { 'disable' })
+    auditpol.exe /set "/subcategory:$Guid" "/success:$success" "/failure:$failure" | Out-Null
+    return ($LASTEXITCODE -eq 0)
+}
+
+# Compare one policy rule with this computer: Ok, Have, Want, New (value to write), Kept (accounts we do not remove unasked)
+function Get-PolicyState {
+    param($Rule, $Now)
+    $raw = $Now[$Rule.Key]
+    if ($Rule.Section -eq 'Audit') {
+        $have = [int]$raw
+        if ($Rule.Op -eq 'include') { $new = $have -bor $Rule.Value } else { $new = $Rule.Value }
+        $names = @('No Auditing', 'Success', 'Failure', 'Success and Failure')
+        return @{ Ok = ($have -eq $new); Have = $names[$have -band 3]; Want = $names[$Rule.Value]; New = $new; Kept = @() }
+    }
+    if ($Rule.Section -eq 'System Access') {
+        $n = 0
+        $known = [int]::TryParse([string]$raw, [ref]$n)
+        switch ($Rule.Op) {
+            'min' { $ok = $known -and $n -ge $Rule.Value; $want = [string]$Rule.Value + ' or more' }
+            'max' { $ok = $known -and $n -gt 0 -and $n -le $Rule.Value; $want = [string]$Rule.Value + ' or less, but not 0' }
+            default { $ok = $known -and $n -eq $Rule.Value; $want = [string]$Rule.Value }
+        }
+        return @{ Ok = $ok; Have = $(if ($known) { [string]$n } else { '(not set)' }); Want = $want; New = [string]$Rule.Value; Kept = @() }
+    }
+    # User rights: compare by SID, so names and Windows languages do not matter
+    $tokens = @([string]$raw -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    $haveSids = @($tokens | ForEach-Object { $s = ConvertTo-Sid $_; if ($s) { $s } else { $_ } })
+    $wantSids = @(); $unknown = @()
+    foreach ($a in $Rule.Value) { $s = ConvertTo-Sid $a; if ($s) { $wantSids += $s } else { $unknown += $a } }
+    $missing = @($wantSids | Where-Object { $haveSids -notcontains $_ })
+    $extra = @($haveSids | Where-Object { $wantSids -notcontains $_ })
+    $ok = $missing.Count -eq 0 -and $unknown.Count -eq 0 -and ($Rule.Op -eq 'include' -or $extra.Count -eq 0)
+    $kept = @()
+    if ($Rule.Op -eq 'include') { $new = @($tokens) + @($missing | ForEach-Object { '*' + $_ }) }
+    else {
+        $new = @($wantSids | ForEach-Object { '*' + $_ })
+        # Built-in groups can go; a named user, service or app pool may stop working without the right
+        $kept = @($extra | Where-Object { $_ -notmatch '^S-1-(1-0|5-\d{1,3}|5-32-\d+|5-90-0)$' })
+    }
+    return @{ Ok = $ok; Have = ($haveSids -join ','); Want = ((@($wantSids) + @($unknown)) -join ','); New = ($new -join ','); Kept = $kept; Unknown = $unknown }
+}
+
+function Add-PolicyBackup {
+    param($Rule, $Now)
+    $id = $Rule.Section + '\' + $Rule.Key
+    if ($NoBackup -or $script:Seen.ContainsKey($id)) { return }
+    $script:Seen[$id] = $true
+    [void]$script:Backup.Add([pscustomobject]@{
+        Number = $Rule.Id; Root = 'Policy'; Key = $Rule.Section; Name = $Rule.Key
+        Existed = $Now.ContainsKey($Rule.Key); Type = 'Policy'; Value = $Now[$Rule.Key]
+    })
+}
+
+# Audit or apply the password, lockout, user rights and audit policies
+function Invoke-PolicyRules {
+    param($Rules, [int]$Done, [int]$Total)
+    $wanted = @()
+    foreach ($rule in $Rules) {
+        if (($rule.Role -eq 'DC' -and -not $isDC) -or ($rule.Role -eq 'MS' -and $isDC)) { $script:Skipped++; continue }
+        # A domain controller takes password and lockout policy from the Default Domain Policy
+        if ($rule.Section -eq 'System Access' -and $isDC) { $script:Skipped++; continue }
+        if (Test-Wanted $rule) { $wanted += $rule }
+    }
+    if ($wanted.Count -eq 0) { return }
+    $now = @{ }
+    try {
+        if (@($wanted | Where-Object { $_.Section -ne 'Audit' }).Count -gt 0) { $now['Security'] = Get-SecurityPolicy }
+        if (@($wanted | Where-Object { $_.Section -eq 'Audit' }).Count -gt 0) { $now['Audit'] = Get-AuditPolicy }
+    }
+    catch {
+        $script:Failed += $wanted.Count
+        Write-Warning ('Policies were not checked or changed: ' + $_.Exception.Message)
+        return
+    }
+    $write = [ordered]@{ }; $changed = @()
+    foreach ($rule in $wanted) {
+        $Done++
+        Show-Progress -Done $Done -Total $Total -Id $rule.Id
+        $table = $(if ($rule.Section -eq 'Audit') { $now['Audit'] } else { $now['Security'] })
+        $state = Get-PolicyState -Rule $rule -Now $table
+        if ($Audit) {
+            if ($state.Ok) { $script:Passed++ } else { $script:Failed++ }
+            [void]$script:Report.Add([pscustomobject]@{
+                Number = $rule.Id; Result = $(if ($state.Ok) { 'pass' } else { 'fail' })
+                Path = $rule.Section; Name = $rule.Name; Expected = $state.Want; Actual = $state.Have
+            })
+            if (-not $state.Ok) { Write-Host ('[fail] ' + $rule.Id + ' ' + $rule.Name + ' is ' + $state.Have + ', should be ' + $state.Want) }
+            continue
+        }
+        if ($state.Ok) { $script:Applied++; continue }      # already right, or stricter
+        if ($state.Unknown) {
+            $script:Failed++
+            Write-Warning ($rule.Id + ' not changed: this computer does not know the account ' + ($state.Unknown -join ', '))
+            continue
+        }
+        if ($state.Kept.Count -gt 0 -and $Only -notcontains $rule.Id) {
+            $script:Review++
+            Write-Warning ($rule.Id + ' not changed: ' + $rule.Name + ' would be taken from ' + ($state.Kept -join ', ') + '. Check these accounts, then use -Only ' + $rule.Id)
+            continue
+        }
+        if (-not $script:Cmdlet.ShouldProcess($rule.Section + ' : ' + $rule.Name, 'Set to ' + $(if ($rule.Section -eq 'Audit') { $state.Want } elseif ($state.New) { $state.New } else { 'no one' }))) { continue }
+        Add-PolicyBackup -Rule $rule -Now $table
+        if ($rule.Section -eq 'Audit') {
+            if (Write-AuditPolicy -Guid $rule.Key -Value $state.New) { $script:Applied++ }
+            else { $script:Failed++; Write-Warning ($rule.Id + ' failed: auditpol could not set ' + $rule.Name) }
+            continue
+        }
+        if (-not $write.Contains($rule.Section)) { $write[$rule.Section] = [ordered]@{ } }
+        $write[$rule.Section][$rule.Key] = $state.New
+        $changed += $rule
+    }
+    if ($changed.Count -eq 0) { return }
+    # Write them together, then read them back to see what Windows accepted
+    try {
+        Write-SecurityPolicy -Sections $write
+        $after = Get-SecurityPolicy
+        foreach ($rule in $changed) {
+            if ((Get-PolicyState -Rule $rule -Now $after).Ok) { $script:Applied++ }
+            else { $script:Failed++; Write-Warning ($rule.Id + ' failed: Windows did not accept ' + $rule.Name + '. See %windir%\security\logs\scesrv.log') }
+        }
+    }
+    catch {
+        $script:Failed += $changed.Count
+        Write-Warning ('Security policy failed: ' + $_.Exception.Message)
+    }
+}
+
+# -Undo for the policies in a backup file. Returns the number put back and the number that failed
+function Restore-PolicyBackup {
+    param($Entries)
+    $write = [ordered]@{ }; $good = 0; $bad = 0; $count = 0
+    foreach ($e in $Entries) {
+        # Windows leaves lockout times out of the export while lockout is off
+        if ($e.Key -eq 'System Access' -and -not $e.Existed) { continue }
+        if (-not $script:Cmdlet.ShouldProcess($e.Key + ' : ' + $e.Name, 'Put back ' + $e.Value)) { continue }
+        if ($e.Key -eq 'Audit') {
+            if (Write-AuditPolicy -Guid $e.Name -Value ([int]$e.Value)) { $good++ }
+            else { $bad++; Write-Warning ('Could not put back audit policy ' + $e.Name) }
+            continue
+        }
+        if (-not $write.Contains($e.Key)) { $write[$e.Key] = [ordered]@{ } }
+        $write[$e.Key][$e.Name] = [string]$e.Value
+        $count++
+    }
+    if ($count -gt 0) {
+        try {
+            Write-SecurityPolicy -Sections $write
+            $after = Get-SecurityPolicy
+            foreach ($section in $write.Keys) {
+                foreach ($key in $write[$section].Keys) {
+                    $a = (@([string]$after[$key] -split ',' | Sort-Object) -join ',')
+                    $b = (@($write[$section][$key] -split ',' | Sort-Object) -join ',')
+                    if ($a -eq $b) { $good++ } else { $bad++; Write-Warning ('Could not put back ' + $key) }
+                }
+            }
+        }
+        catch { $bad += $count; Write-Warning ('Could not put back the security policy: ' + $_.Exception.Message) }
+    }
+    return @{ Good = $good; Bad = $bad }
+}
+
 $script:Cmdlet = $PSCmdlet
 if ($Undo) { Restore-RegistryBackup -File $Undo; return }
 $isDC = (Get-CimInstance Win32_ComputerSystem).DomainRole -ge 4
@@ -391,7 +639,7 @@ $sids = @()
 if ($l2hku.Count -gt 0) {
     $sids = @([Microsoft.Win32.Registry]::Users.GetSubKeyNames() | Where-Object { $_ -match '^S-1-(5-21|12-1)-[\d-]+$' })
 }
-$total = [Math]::Max(1, $l2hklm.Count + $sids.Count * $l2hku.Count)
+$total = [Math]::Max(1, $l2hklm.Count + $sids.Count * $l2hku.Count + $l2policy.Count)
 $done = 0
 
 foreach ($rule in $l2hklm) {
@@ -399,6 +647,7 @@ foreach ($rule in $l2hklm) {
     Show-Progress -Done $done -Total $total -Id $rule.Id
     # Rules marked DC or MS are only for domain controllers or member servers
     if (($rule.Role -eq 'DC' -and -not $isDC) -or ($rule.Role -eq 'MS' -and $isDC)) { $script:Skipped++; continue }
+    if (-not (Test-Wanted $rule)) { continue }
     # Do not create entries for Windows services that are not installed
     if ($rule.Name -eq 'Start' -and $rule.Key -match '\\Services\\[^\\]+$') {
         if (-not (Test-Path -LiteralPath ('HKLM:\' + $rule.Key))) { $script:Skipped++; continue }
@@ -410,9 +659,11 @@ foreach ($sid in $sids) {
     foreach ($rule in $l2hku) {
         $done++
         Show-Progress -Done $done -Total $total -Id $rule.Id
+        if (-not (Test-Wanted $rule)) { continue }
         Set-RegistryValue -Root ('HKEY_USERS\' + $sid) -Key $rule.Key -Rule $rule
     }
 }
+Invoke-PolicyRules -Rules $l2policy -Done $done -Total $total
 Write-Progress -Activity 'CIS Microsoft Windows Server 2016 Benchmark v4.0.1 - Level 2' -Completed
 
 if ($Audit) {
@@ -431,5 +682,5 @@ if ($script:Backup.Count -gt 0 -and -not $WhatIfPreference) {
 }
 
 if (-not $WhatIfPreference) {
-    Write-Host ('Level 2 finished: ' + $script:Applied + ' applied, ' + $script:Skipped + ' skipped, ' + $script:Failed + ' failed. Restart the computer.')
+    Write-Host ('Level 2 finished: ' + $script:Applied + ' applied, ' + $script:Skipped + ' skipped, ' + $script:Review + ' left to review (-Only), ' + $script:Failed + ' failed. Restart the computer.')
 }
