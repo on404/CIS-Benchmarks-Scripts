@@ -7,6 +7,8 @@ CIS Benchmarks as spreadsheets, JSON and remediation files, covering operating s
 
 **[Browse the full list of benchmarks](BENCHMARKS.md)**
 
+**[Get the desktop app](https://github.com/on404/CIS-Benchmarks-GUI)** to read the benchmarks, audit a computer, fix what fails and undo it in a window, on Windows, macOS and Linux. It uses the scripts in this repo. [Download](https://github.com/on404/CIS-Benchmarks-GUI/releases/latest)
+
 These are CIS **Benchmarks**, the configuration guides for each product. The **CIS Controls**, a separate CIS framework of security practices, are not in this repo.
 
 > [!WARNING]
